@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T13:30:11.820086+00:00",
+  "updated_at": "2026-11-28T21:53:01.395510+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 61,
+      "new_review_items_today": 58,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,8 +48,8 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 355,
-      "new_observations_today": 6,
+      "observations_collected": 358,
+      "new_observations_today": 3,
       "unreviewed_flagged_observations": 51,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 356,
-      "entities": 552,
+      "relationships": 358,
+      "entities": 556,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,22 +177,25 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 355,
-    "new_rows": 6,
+    "collected_tickers": 358,
+    "new_rows": 3,
     "failures": [
-      "SCP.JO",
-      "SCRC.BV",
-      "SDCC.BV",
-      "SDSC.BV",
-      "SDTI.CA",
-      "SEIG.CA"
+      "SEIGA.CA",
+      "SEMC.BV",
+      "SFN.JO",
+      "SFNP.JO",
+      "SFSREIT.LG",
+      "SGA.JO",
+      "SGBC.BV",
+      "SHEC.BV",
+      "SHF.JO"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 552,
-    "relationships": 356,
-    "source_links": 505,
+    "nodes": 556,
+    "relationships": 358,
+    "source_links": 508,
     "most_connected": [
       {
         "name": "Afreximbank",

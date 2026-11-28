@@ -2207,6 +2207,22 @@
     "sandstone worldwide": {
       "name": "Sandstone Worldwide",
       "kind": "organization"
+    },
+    "kbra": {
+      "name": "KBRA",
+      "kind": "organization"
+    },
+    "capital intelligence ratings and expand coverage": {
+      "name": "Capital Intelligence Ratings And Expand Coverage",
+      "kind": "organization"
+    },
+    "nutifood american nutrition science": {
+      "name": "Nutifood American Nutrition Science",
+      "kind": "organization"
+    },
+    "nutifood": {
+      "name": "Nutifood",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -7140,6 +7156,11 @@
           "title": "Apis Partners acquires majority stake in Korridor as ECP exits",
           "publisher": "africabusinessplus.com",
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaU9ucnVvVFV0amp0Z2FybHQxMWkyeW9Ub21TOEs5WjFaTVAtajVYUkdNRTIwaG9QaEZSYUs4NGZKcE1RUDZVcFdJUkdzLTdJZHhWTVN6TklEQm9OdGlTbE1rOHZLQkRqLURSbERUVDl0Qk1ycmNPWTUtWlBVQkY2T0ZtTWxhckxwWmYzUlVIZXU2eFgyX0k0N3JtTG5CNUxFeFNjb24ycExibWRi?oc=5"
+        },
+        {
+          "title": "Apis Partners Takes Majority Stake In Korridor To Expand Financial Services For African Freight Operators",
+          "publisher": "Pulse 2.0",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQVUkySzRvUE1TMnNhYk5SWk1GOVppM2V3OGs2aXBoeGoyWHBXUU5zZnVBeUJwNEhLdHI0amM4NXlOWVJPbTdNdVJvR21aRmZDN3AzbXFJb0tNZDBCeUtmc0d6YXNOLUI0QUJIQVFIaFMtc2haRnM2OEhaNWN6OHdUM2xhUDllbTNTVUtLbGNPaVJRWnVXSWRENnZwSXNGbGZfWXBqelVNdXp1cU9nOWQyakdZWUwtVmgyRXV2cVpsLUlwZms?oc=5"
         }
       ]
     },
@@ -7938,7 +7959,35 @@
           "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQU2ctUFdqakUzVUQyenBNbWd3ZmIwS2xyRmJCUllabmt4WWN5VUUzUURBUXJYLTRTTEl1OUJMVzVFTVp3bmk4ZDdyZnMxWHQxcEJ0S085SzRGYmZ1aEQycDJUeWZYd3BYTFVueDN2eWtOZWRmNXVJYldoSFlEcUMwSlBnUmowTEticnhLcWgtT08yaGpWMnF2Q2RZQ2xHTzZrZ3dvX3ZtdWNVZ2xkUldkVy1VOHRZa0NGd21TT2h5X1dkOVItdXVBSVlxVXhXNzZI?oc=5"
         }
       ]
+    },
+    "7df259d020707d8c82fe": {
+      "id": "7df259d020707d8c82fe",
+      "from": "kbra",
+      "to": "capital intelligence ratings and expand coverage",
+      "type": "acquisition",
+      "first_seen": "2026-11-28",
+      "sources": [
+        {
+          "title": "KBRA To Acquire Capital Intelligence Ratings And Expand Coverage Across The Middle East And North Africa",
+          "publisher": "Pulse 2.0",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUWpxeTVjZkFhd2k3RHJWeV90a3FDT1oxYnZRRngtRzlMcGZuT2pzVUJzMGpkbHd4eXpzWHo0UmlnTHRnUUdZNS1RVXY0SWMzbk5PRng2MnM2OC1wVlMwc3BldnE5QUFsTWxSWktBTkU5WW9RREQ5Rm9VNkM5TXhVSDhfRUxBTG1WYjdlMm9WdVVweTBmVXRra1VjdVZUWmM2ZnJNSWFHd0VlN3BTUDRFX2xvRHhOQXhEMGlwNVJ1Z2Jrdw?oc=5"
+        }
+      ]
+    },
+    "2804bdea3da970efd7e0": {
+      "id": "2804bdea3da970efd7e0",
+      "from": "nutifood american nutrition science",
+      "to": "nutifood",
+      "type": "acquisition",
+      "first_seen": "2026-11-28",
+      "sources": [
+        {
+          "title": "Nutifood American Nutrition Science acquires DFA’s Nutifood",
+          "publisher": "Dairy Business Middle East & Africa",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMl9xQlRGUzRtaEhkNkgwN0ktN3ByMmZBWjhBcElRNC0taHZQS19pQ2N2N0dJV3lZUEtnS2FCZWdwNTdTVTV6YU40ZmZEMmpuRVdabVJkRGk2UXZJX25nTjE4ajQzZFg0bGpoNXlFbHJwOU13U0VuUFhISk5fNG5LdUdkd0pQSGJSb1hOa2M2dC1wUEtldHlOdHkxUnBidXhC?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-28T13:30:07.137013+00:00"
+  "updated_at": "2026-11-28T21:52:58.683996+00:00"
 }
