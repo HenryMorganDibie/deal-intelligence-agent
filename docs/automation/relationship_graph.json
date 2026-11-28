@@ -2191,6 +2191,22 @@
     "new range rover": {
       "name": "New Range Rover",
       "kind": "organization"
+    },
+    "verizon reportedly": {
+      "name": "Verizon Reportedly",
+      "kind": "organization"
+    },
+    "fidium": {
+      "name": "Fidium",
+      "kind": "organization"
+    },
+    "conditionally": {
+      "name": "Conditionally",
+      "kind": "organization"
+    },
+    "sandstone worldwide": {
+      "name": "Sandstone Worldwide",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -7894,7 +7910,35 @@
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQlpkUDZQVm1BX2lmX2ZGQmZvNVYwQ1B5azV2WEpPcGtybmdMY1ZLRjBJMC12M0F5a2dyVGE2OGFpUUc4WHF6cmRPUmlfT1pMeFRVYXNOSGYxSlJoSlBnZDRyS1BTMjVwREJNNk1DWTJIdW15UXo1RXducHo5VkJJMzFPTTBjN1BSWk4zUHJBb1F2bl84X21oVNIBlwFBVV95cUxNYmZSbkQ3OFBlNTNBZjlfTzk3VDkwanRpa3Y0MVIzaWNQUWNGblVTV3lPVTFmUTBNWmI3R0Y4RmIwN282bXVZRk0zYmhWY2Q1ZEpEYng5ZG9CcjljLURnSEptQ2RSbFJmaHFNSE9uQjFoYk9vSXhNdm5KVF93UFdWSDFmMGxET2ZCUWxtQXpwNWgxd3NLRl9Z?oc=5"
         }
       ]
+    },
+    "620927a5847b833fb617": {
+      "id": "620927a5847b833fb617",
+      "from": "verizon reportedly",
+      "to": "fidium",
+      "type": "acquisition",
+      "first_seen": "2026-11-28",
+      "sources": [
+        {
+          "title": "Verizon Reportedly in Talks to Buy Fidium in $6 Billion Fibre Deal",
+          "publisher": "Dawan Africa",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSDYyUkE4NGFTYjdSRUFuaGJxWTBBWmV2ZU04NXNPME9telFGYkdNckJuZ1JicnVUODlWaGF4RmI5eTJSajFqUUZUUU9wbWNyTzZpSC1oU1BvV0hNaWNUeUVyYlVObnpmeU1xOFYwTkQ4NHllY3dSNjFldVp3cTRrTl83UjJQT0UwNnBkOUdHRWxtaUUtX1pNZGZORzg2cmdjQ3Nn?oc=5"
+        }
+      ]
+    },
+    "9ff92ec57b073f57644f": {
+      "id": "9ff92ec57b073f57644f",
+      "from": "conditionally",
+      "to": "sandstone worldwide",
+      "type": "acquisition",
+      "first_seen": "2026-11-27",
+      "sources": [
+        {
+          "title": "Lithium Africa to Conditionally Acquire 70% Stake in Sandstone Worldwide in the DRC",
+          "publisher": "marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQU2ctUFdqakUzVUQyenBNbWd3ZmIwS2xyRmJCUllabmt4WWN5VUUzUURBUXJYLTRTTEl1OUJMVzVFTVp3bmk4ZDdyZnMxWHQxcEJ0S085SzRGYmZ1aEQycDJUeWZYd3BYTFVueDN2eWtOZWRmNXVJYldoSFlEcUMwSlBnUmowTEticnhLcWgtT08yaGpWMnF2Q2RZQ2xHTzZrZ3dvX3ZtdWNVZ2xkUldkVy1VOHRZa0NGd21TT2h5X1dkOVItdXVBSVlxVXhXNzZI?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-27T22:54:18.325771+00:00"
+  "updated_at": "2026-11-28T13:30:07.137013+00:00"
 }
