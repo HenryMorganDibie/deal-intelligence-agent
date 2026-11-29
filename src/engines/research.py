@@ -1089,7 +1089,9 @@ TAVILY_SEARCH = "https://api.tavily.com/search"
 
 def _company_evidence_match(item: dict, companies: list[str], aliases: Optional[dict] = None) -> bool:
     """Require a named-company mention in the result itself; geography or sector overlap is not identity."""
-    haystack = " ".join(str(item.get(k) or "") for k in ("title", "snippet", "text", "url")).casefold()
+    title = str(item.get("title") or "").casefold()
+    body = " ".join(str(item.get(k) or "") for k in ("snippet", "text")).casefold()
+    haystack = " ".join((title, body, str(item.get("url") or "")))
     candidates = []
     for name in companies:
         candidates.append(name)
@@ -1104,8 +1106,14 @@ def _company_evidence_match(item: dict, companies: list[str], aliases: Optional[
         # Match the complete normalized phrase, allowing punctuation/spacing differences but not substrings
         # such as "Niteon" inside a different company name.
         pattern = r"(?<![a-z0-9])" + r"\s+".join(re.escape(t) for t in normalized.split()) + r"(?![a-z0-9])"
-        if re.search(pattern, deals_mod.normalise_name(haystack)):
+        if re.search(pattern, deals_mod.normalise_name(body)):
             return True
+        if re.search(pattern, deals_mod.normalise_name(title)):
+            # A company used only as a comparator ("X competitor/rival") is not evidence
+            # that the article is about X. Require an actual body mention in that case.
+            comparator = pattern + r"\\s+(?:competitor|rival|alternative)s?\\b"
+            if not re.search(comparator, deals_mod.normalise_name(title)):
+                return True
     return False
 
 

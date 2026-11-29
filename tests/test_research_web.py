@@ -80,3 +80,7 @@ def test_company_evidence_match_requires_complete_entity_name():
     assert match({"title": "Niteon announces new logistics hub"}, ["Niteon"])
     assert match({"title": "Niteon Capital wins accelerator award"}, ["Niteon"])
     assert not match({"title": "OPEC outlook for African markets"}, ["Niteon"])
+    assert not match({"title": "Niteon competitor raises funding",
+                      "text": "A different company in the same sector raised funding"}, ["Niteon"])
+    assert match({"title": "Niteon raises funding",
+                  "text": "Niteon announced a new funding round"}, ["Niteon"])
