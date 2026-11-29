@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 
 
 _AMOUNT = re.compile(
-    r"(?P<currency>US\\$|USD|\\$|EUR|€|GBP|£|NGN|₦|KES|KSh|ZAR|R)\\s*"
+    r"(?P<currency>US\\$|USD|\\$|EUR|€|GBP|£|NGN|₦|KES|KSh|ZAR|R|N)\\s*"
     r"(?P<value>\\d[\\d,]*(?:\\.\\d+)?)\\s*"
     r"(?P<unit>trillion|billion|million|mn|bn|m|k)?",
     re.IGNORECASE,
@@ -45,7 +45,7 @@ def _amounts(text: str) -> list[dict]:
     for match in _AMOUNT.finditer(text or ""):
         raw_currency = match.group("currency").upper()
         currency = {"$": "USD", "US$": "USD", "€": "EUR", "£": "GBP", "₦": "NGN",
-                    "KSH": "KES", "R": "ZAR"}.get(raw_currency, raw_currency)
+                    "KSH": "KES", "R": "ZAR", "N": "NGN"}.get(raw_currency, raw_currency)
         value = float(match.group("value").replace(",", "")) * _MULTIPLIER.get(
             (match.group("unit") or "").lower(), 1
         )
