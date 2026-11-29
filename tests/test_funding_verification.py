@@ -75,3 +75,27 @@ def test_equity_reports_are_compared_only_within_equity_category():
     assert audit["conflicts"][0]["event_type"] == "equity"
     assert audit["summary"]["cumulative_funding_total"] is None
     assert "not added together" in audit["methodology"]
+
+
+
+def test_research_response_exposes_funding_audit_and_shared_pool_warning(monkeypatch):
+    import src.engines.research as research_mod
+
+    monkeypatch.setattr(research_mod, "web_search", lambda *args, **kwargs: [])
+    source = {
+        "title": "Niteon and other companies secure N300 million grant",
+        "snippet": "Niteon, along with other entities, secured a N300 million grant from Wema Bank.",
+        "url": "https://business.example/niteon-wema-grant",
+        "date": "2026-11-11",
+        "publisher": "Business Post Nigeria",
+    }
+    result = research_mod.research(
+        "niteon",
+        live_news=True,
+        news=lambda query, country: [source],
+    )
+    assert result["funding_audit"]["summary"]["shared_pool_count"] == 1
+    assert result["funding_audit"]["summary"]["cumulative_funding_total"] is None
+    assert any("shared programme" in note.lower() for note in result["limitations"])
+    audited = next(item for item in result["evidence"] if item.get("funding_event"))
+    assert audited["funding_event"]["attribution"] == "shared_programme_pool"
