@@ -36,7 +36,8 @@ _EQUITY = re.compile(
     re.IGNORECASE,
 )
 _VALUATION = re.compile(r"\b(?:valuation|valued at|post[- ]money|pre[- ]money)\b", re.IGNORECASE)
-_CLOSED = re.compile(r"\b(?:closed|completed|received|disbursed|paid out)\b", re.IGNORECASE)
+_CLOSED = re.compile(r"\b(?:closed|completed|disbursed|paid out)\b", re.IGNORECASE)
+_RECEIVED = re.compile(r"\b(?:received|receives)\b", re.IGNORECASE)
 _ANNOUNCED = re.compile(r"\b(?:announced|secured|won|awarded|selected|invested|raised|raises|lands|receives)\b", re.IGNORECASE)
 
 
@@ -82,9 +83,19 @@ def classify_funding_evidence(item: dict, company: str) -> dict | None:
         event_type = "financing_unspecified"
 
     shared_pool = bool(_SHARED_POOL.search(text))
+    company_pattern = re.escape(company)
+    direct_company_action = re.search(
+        rf"\b{company_pattern}\b(?:[\\s,]+[\\w'-]+){{0,5}}[\\s,]+"
+        r"(?:raised|raises|received|receives|secured|secures|won|wins|was awarded|announced|closed)\\b",
+        text, re.IGNORECASE,
+    )
+    company_named_as_recipient = re.search(
+        rf"\\b(?:invested in|provided .{{0,50}}? to|extended .{{0,50}}? to)\\s+{company_pattern}\\b",
+        text, re.IGNORECASE,
+    )
     if shared_pool:
         attribution = "shared_programme_pool"
-    elif re.search(r"\b(?:company|startup|firm)\s+(?:raised|received|secured|won|was awarded)\b", text, re.I):
+    elif direct_company_action or company_named_as_recipient:
         attribution = "company_specific_reported"
     else:
         attribution = "company_mention_unverified"
@@ -102,7 +113,9 @@ def classify_funding_evidence(item: dict, company: str) -> dict | None:
     if _TARGET.search(text):
         transaction_status = "target_or_intention"
     elif _CLOSED.search(text):
-        transaction_status = "reported_closed_or_paid"
+        transaction_status = "reported_closed_or_disbursed"
+    elif _RECEIVED.search(text):
+        transaction_status = "reported_received_not_independently_verified"
     elif _ANNOUNCED.search(text):
         transaction_status = "reported_announcement"
     else:
