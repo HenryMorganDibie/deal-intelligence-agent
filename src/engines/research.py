@@ -1322,7 +1322,9 @@ Answer the question using ONLY the numbered evidence items provided. Rules:
 - If credible sources conflict, explicitly describe the disagreement and cite both sides rather than silently choosing one.
 - Distinguish a source's publication date from the transaction announcement date.
 - Treat different reported amounts as unresolved unless evidence explains currency, scope, stage, and whether the figure is funding or valuation.
-- For company funding evidence, use the attached funding-event classification. Keep equity, debt, grants, prizes, funding targets, and valuation references separate.\n- Never attribute a shared programme pool to one company unless a source states that company's individual allocation.\n- Never add different reported figures into a cumulative amount raised. A reported award, selection, announcement, or investment is not proof that funds were disbursed or a transaction closed.
+- For company funding evidence, use the attached funding-event classification. Keep equity, debt, grants, prizes, funding targets, and valuation references separate.
+- Never attribute a shared programme pool to one company unless a source states that company's individual allocation.
+- Never add different reported figures into a cumulative amount raised. A reported award, selection, announcement, or investment is not proof that funds were disbursed or a transaction closed.
 - Prefer direct primary documents for material figures, while retaining credible secondary reporting when primary evidence is unavailable.
 - Distinguish announced, signed, closed and completed transactions; do not treat them as interchangeable.
 - Cite with square brackets only, e.g. [4], never other bracket styles.
