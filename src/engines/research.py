@@ -40,7 +40,7 @@ from src.engines import deals as deals_mod
 from src.engines import company_profile as company_profile_mod
 from src.engines import investors as inv
 from src.engines import market_risk as mr
-from src.engines.funding_verification import build_funding_audit, classify_funding_evidence
+from src.engines.funding_verification import build_funding_audit
 from src.engines.research_quality import (
     build_follow_up_query, build_query_plan, detect_evidence_conflicts,
     identify_research_gaps, research_limitations,
@@ -1748,6 +1748,27 @@ def research(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
     result = answer(question, items, parsed, llm)
     conflicts = detect_evidence_conflicts(items, parsed.get("companies", []))
     limitations = research_limitations(parsed, items, conflicts)
+    if funding_audit and funding_audit["events"]:
+        summary = funding_audit["summary"]
+        limitations.append(
+            f"Funding-event audit classified {summary['event_count']} item(s) separately; "
+            "no cumulative funding total is calculated."
+        )
+        if summary["shared_pool_count"]:
+            limitations.append(
+                "A shared programme or multi-recipient funding pool was detected; its full amount "
+                "is not attributed to the named company."
+            )
+        if summary["unreconciled_conflict_count"]:
+            limitations.append(
+                "Funding amounts conflict within at least one event category and remain unreconciled; "
+                "different event types are not compared or added together."
+            )
+        if summary["snippet_only_count"]:
+            limitations.append(
+                f"{summary['snippet_only_count']} funding-related item(s) are supported only by search snippets; "
+                "open the source before relying on them."
+            )
     return {"question": question, "parsed": parsed, "evidence": items,
             "funding_audit": funding_audit,
             "evidence_coverage": evidence_coverage(items),
