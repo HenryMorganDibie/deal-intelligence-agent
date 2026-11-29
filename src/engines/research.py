@@ -1111,7 +1111,7 @@ def _company_evidence_match(item: dict, companies: list[str], aliases: Optional[
         if re.search(pattern, deals_mod.normalise_name(title)):
             # A company used only as a comparator ("X competitor/rival") is not evidence
             # that the article is about X. Require an actual body mention in that case.
-            comparator = pattern + r"\\s+(?:competitor|rival|alternative)s?\\b"
+            comparator = pattern + r"\s+(?:competitor|rival|alternative)s?\b"
             if not re.search(comparator, deals_mod.normalise_name(title)):
                 return True
     return False
