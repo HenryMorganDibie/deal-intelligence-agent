@@ -979,7 +979,7 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
             )
         ]
         initial_gaps = identify_research_gaps(p, [*items, *relevant_gap_news])
-        follow_up_query = build_follow_up_query(p, initial_gaps)
+        follow_up_query = build_follow_up_query(p, initial_gaps) if successful_queries else None
         p["research_gaps_before_follow_up"] = initial_gaps
         p["follow_up_query"] = follow_up_query
         if follow_up_query:
