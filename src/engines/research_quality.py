@@ -168,7 +168,10 @@ def research_limitations(parsed: dict, items: list[dict], conflicts: list[dict])
         notes.append("At least one company/amount disagreement needs human review before using the figure.")
     if parsed.get("since") or parsed.get("until"):
         notes.append("Date filtering excludes items with unknown dates; relevant undated coverage may therefore be missing.")
-    gaps = identify_research_gaps(parsed, items)\n    if gaps:\n        notes.append("Company research still has evidence gaps: " + ", ".join(gaps) + ". A missing result is not proof the activity did not occur.")\n    notes.append("Search results are a bounded sample, not a guarantee of exhaustive market coverage.")
+    gaps = identify_research_gaps(parsed, items)
+    if gaps:
+        notes.append("Company research still has evidence gaps: " + ", ".join(gaps) + ". A missing result is not proof the activity did not occur.")
+    notes.append("Search results are a bounded sample, not a guarantee of exhaustive market coverage.")
     return list(dict.fromkeys(notes))
 
 
