@@ -1131,7 +1131,7 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
                 and str(item["url"]).rstrip("/").casefold() not in seen_urls
                 and _date_in_scope(item.get("date"), p)
                 and _company_evidence_match(item, p["companies"], p.get("company_aliases"))
-            ][:3]
+            ][:min(3, max_items)]
             # Fetch only the two strongest publisher pages; search extracts remain usable
             # when a publisher blocks automated reading.
             if follow_up_web:
