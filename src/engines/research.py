@@ -40,6 +40,7 @@ from src.engines import deals as deals_mod
 from src.engines import company_profile as company_profile_mod
 from src.engines import investors as inv
 from src.engines import market_risk as mr
+from src.engines.funding_verification import build_funding_audit, classify_funding_evidence
 from src.engines.research_quality import (
     build_follow_up_query, build_query_plan, detect_evidence_conflicts,
     identify_research_gaps, research_limitations,
@@ -1320,7 +1321,7 @@ Answer the question using ONLY the numbered evidence items provided. Rules:
 - Treat missing publication dates as unknown; never imply undated evidence is recent.
 - If credible sources conflict, explicitly describe the disagreement and cite both sides rather than silently choosing one.
 - Distinguish a source's publication date from the transaction announcement date.
-- Treat different reported amounts as unresolved unless evidence explains currency, scope, stage, and whether the figure is funding or valuation.
+- Treat different reported amounts as unresolved unless evidence explains currency, scope, stage, and whether the figure is funding or valuation.\n- For company funding evidence, use the attached funding-event classification. Keep equity, debt, grants, prizes, funding targets, and valuation references separate.\n- Never attribute a shared programme pool to one company unless a source states that company's individual allocation.\n- Never add different reported figures into a cumulative amount raised. A reported award, selection, announcement, or investment is not proof that funds were disbursed or a transaction closed.
 - Prefer direct primary documents for material figures, while retaining credible secondary reporting when primary evidence is unavailable.
 - Distinguish announced, signed, closed and completed transactions; do not treat them as interchangeable.
 - Cite with square brackets only, e.g. [4], never other bracket styles.
@@ -1330,8 +1331,20 @@ Answer the question using ONLY the numbered evidence items provided. Rules:
 
 
 def _evidence_block(items: list[dict]) -> str:
-    return "\n".join(f"[{i['n']}] ({i['kind']}; {i.get('source') or ''}; {i.get('date') or 'undated'}) "
-                     f"{i['title']} | {i['text']}" for i in items)
+    def funding_context(item: dict) -> str:
+        event = item.get("funding_event")
+        if not event:
+            return ""
+        amounts = ", ".join(
+            f"{amount['reported']} ({amount['meaning']})" for amount in event.get("amounts", [])
+        ) or "no explicit amount"
+        return (f" | Funding-event classification: {event['event_type']}; "
+                f"attribution: {event['attribution']}; transaction status: {event['transaction_status']}; "
+                f"source status: {event['verification']}; amounts: {amounts}. {event['note']}")
+    return "\n".join(
+        f"[{i['n']}] ({i['kind']}; {i.get('source') or ''}; {i.get('date') or 'undated'}) "
+        f"{i['title']} | {i['text']}{funding_context(i)}" for i in items
+    )
 
 
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\-*•])")
@@ -1610,6 +1623,24 @@ def deterministic_answer(question: str, parsed: dict, items: list[dict]) -> str:
     acquisition_summary = _acquisition_summary(parsed, items, question)
     if acquisition_summary:
         lines.append(acquisition_summary)
+    if parsed.get("companies"):
+        funding_audit = build_funding_audit(parsed["companies"][0], items)
+        if funding_audit["events"]:
+            lines.append(
+                f"Funding-event audit: {funding_audit['summary']['event_count']} individually classified "
+                "funding-related evidence item(s). No cumulative funding total is calculated."
+            )
+            for event in funding_audit["events"][:8]:
+                lines.append(
+                    f"- {event['event_type']} | {event['attribution']} | {event['transaction_status']} | "
+                    f"{event['verification']}: {event['title']} [{event['evidence_id']}]. {event['note']}"
+                )
+            for conflict in funding_audit["conflicts"]:
+                lines.append(
+                    f"Unreconciled {conflict['event_type']} amount reports in {conflict['currency']}; "
+                    f"values: {', '.join(str(row['value']) for row in conflict['reports'])}. "
+                    "These may represent different events or scopes and must not be summed."
+                )
     audit_summary = _funding_audit_summary(parsed, items, question)
     if audit_summary:
         lines.append(audit_summary)
@@ -1704,10 +1735,21 @@ def _validation_summary(text: str, items: list[dict]) -> dict:
 def research(question: str, deals: Iterable[dict] = (), events: Iterable[dict] = (), briefs: Iterable[dict] = (),
              live_news: bool = True, llm: Optional[Callable] = None, news=None, today: Optional[date] = None) -> dict:
     parsed, items = retrieve(question, deals, events, briefs, live_news=live_news, news=news, today=today)
+    funding_audit = None
+    if parsed.get("companies"):
+        funding_audit = build_funding_audit(parsed["companies"][0], items)
+        event_by_id = {event.get("evidence_id"): event for event in funding_audit["events"]}
+        for item in items:
+            if item.get("n") in event_by_id:
+                item["funding_event"] = {
+                    key: value for key, value in event_by_id[item["n"]].items()
+                    if key not in {"evidence_id", "title", "date", "url", "source"}
+                }
     result = answer(question, items, parsed, llm)
     conflicts = detect_evidence_conflicts(items, parsed.get("companies", []))
     limitations = research_limitations(parsed, items, conflicts)
     return {"question": question, "parsed": parsed, "evidence": items,
+            "funding_audit": funding_audit,
             "evidence_coverage": evidence_coverage(items),
             "conflicts": conflicts, "limitations": limitations,
             "query_plan": parsed.get("query_plan", []),
