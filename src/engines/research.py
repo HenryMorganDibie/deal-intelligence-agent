@@ -55,7 +55,7 @@ _TYPE_WORDS = {
 }
 _SECTOR_WORDS = {name: rx for name, rx in deals_mod._SECTOR_RE}
 _STOP = set("""a an and are as at be by for from has have how in is it its of on or that the this to was were what which
-who when will with about across between during over into than then there these those why where most more many much
+who when will with audit about across between during over into than then there these those why where most more many much
 any all show list give tell me us our latest recent top biggest largest deals deal companies company africa african
 dfi dfis series seed private markets market risk investment investments development finance url urls source sources
 evidence cite citations link links provide include distinguish confirmed facts figures publicly disclosed reported
@@ -230,7 +230,7 @@ def parse_question(q: str, today: Optional[date] = None) -> dict:
                 or (_is_sector_phrase(phrase) and not countries_of_companies(phrase))
                 or any(re.fullmatch(pattern, phrase, re.IGNORECASE) for pattern in _REGION_ALIASES.values())):
             continue
-        phrase = re.sub(r"(?:\s+(?:IPO|M&A|SPAC|Deal|Deals))+$", "", phrase)     # "Airtel Africa IPO"
+        phrase = re.sub(r"(?:\s+(?:IPO|M&A|SPAC|Deal|Deals|Series\s+[A-G]))+$", "", phrase, flags=re.IGNORECASE)     # "Airtel Africa IPO"
         companies.append(phrase)
     kinds = [k for k, rx in (("dfi", r"\b(dfis?|development\s+finance)\b"), ("multilateral", r"\bmultilateral"),
                              ("private_equity", r"\bprivate\s+equity\b|\bpe\s+firms?\b"),
