@@ -1005,10 +1005,28 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
                     f"{it.get('title', '')} {it.get('snippet', '')}")]
         elif "equity_funding" in p["deal_types"]:
             requested_series = re.search(r"\bseries\s+([a-g])\b", question, re.IGNORECASE)
-            fetched_news = [it for it in fetched_news
-                            if (_has_relevant_news(query, [it]) if requested_series else
-                                _is_equity_funding_announcement(
-                                    f"{it.get('title', '')} {it.get('snippet', '')}"))]
+            if requested_series:
+                # Company identity has already been checked above. For a named funding round,
+                # validate the requested series and funding language directly; generic query-token
+                # overlap can reject valid headlines when the query contains audit instructions.
+                fetched_news = [
+                    it for it in fetched_news
+                    if re.search(
+                        rf"\bseries\s+{requested_series.group(1)}\b",
+                        f"{it.get('title', '')} {it.get('snippet', '')}",
+                        re.IGNORECASE,
+                    )
+                    and _is_equity_funding_announcement(
+                        f"{it.get('title', '')} {it.get('snippet', '')}"
+                    )
+                ]
+            else:
+                fetched_news = [
+                    it for it in fetched_news
+                    if _is_equity_funding_announcement(
+                        f"{it.get('title', '')} {it.get('snippet', '')}"
+                    )
+                ]
         valid_news = []
         news_limit = min(_NEWS_EVIDENCE_LIMIT, max_items)
         if news_limit:
