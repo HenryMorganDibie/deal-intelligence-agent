@@ -986,15 +986,17 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
         }
         log.info("research query plan completed: %d/%d successful, %d unique items",
                  successful_queries, len(query_plan), len(fetched_news))
-        if len(p["countries"]) == 1 and not p["regions"]:
-            code = p["countries"][0]
-            company_tokens = [deals_mod.normalise_name(name) for name in p["companies"]]
+        if p["companies"]:
+            # For company-specific research, a country match is not enough: every returned article must
+            # identify the target company (or an explicitly supplied alias). This prevents generic country
+            # news from filling a company brief with irrelevant evidence.
             fetched_news = [
                 item for item in fetched_news
-                if (_news_matches_country(item, code)
-                    or any(token and token in deals_mod.normalise_name(
-                        f"{item.get('title', '')} {item.get('snippet', '')}") for token in company_tokens))
+                if _company_evidence_match(item, p["companies"], p.get("company_aliases"))
             ]
+        elif len(p["countries"]) == 1 and not p["regions"]:
+            code = p["countries"][0]
+            fetched_news = [item for item in fetched_news if _news_matches_country(item, code)]
         if "acquisition" in p["deal_types"]:
             if p["companies"]:
                 fetched_news = [it for it in fetched_news if _has_relevant_news(query, [it])]
@@ -1085,18 +1087,58 @@ _WEB_EVIDENCE_LIMIT = 6
 TAVILY_SEARCH = "https://api.tavily.com/search"
 
 
+def _company_evidence_match(item: dict, companies: list[str], aliases: Optional[dict] = None) -> bool:
+    """Require a named-company mention in the result itself; geography or sector overlap is not identity."""
+    haystack = " ".join(str(item.get(k) or "") for k in ("title", "snippet", "text", "url")).casefold()
+    candidates = []
+    for name in companies:
+        candidates.append(name)
+        extra = (aliases or {}).get(name, [])
+        if isinstance(extra, str):
+            extra = [extra]
+        candidates.extend(v for v in extra if isinstance(v, str) and v.strip())
+    for candidate in candidates:
+        normalized = deals_mod.normalise_name(candidate)
+        if not normalized:
+            continue
+        # Match the complete normalized phrase, allowing punctuation/spacing differences but not substrings
+        # such as "Niteon" inside a different company name.
+        pattern = r"(?<![a-z0-9])" + r"\s+".join(re.escape(t) for t in normalized.split()) + r"(?![a-z0-9])"
+        if re.search(pattern, deals_mod.normalise_name(haystack)):
+            return True
+    return False
+
+
+def _company_search_query(question: str, parsed: dict) -> str:
+    """Build a compact, company-first query while retaining the user's requested research angle."""
+    companies = parsed.get("companies") or []
+    if not companies:
+        return question.strip()
+    aliases = parsed.get("company_aliases") or {}
+    labels = []
+    for name in companies[:2]:
+        labels.append(name)
+        extra = aliases.get(name, []) if isinstance(aliases, dict) else []
+        if isinstance(extra, str):
+            extra = [extra]
+        labels.extend(v for v in extra[:4] if isinstance(v, str) and v.strip())
+    identity = " OR ".join(f'"{label.replace(chr(34), "")}"' for label in dict.fromkeys(labels))
+    angle = question.strip()
+    if len(angle) > 180:
+        angle = angle[:180]
+    return f"({identity}) {angle} funding investment investors revenue partnership expansion acquisition grant company profile"
+
+
 def web_search(question: str, parsed: dict, client: Optional[httpx.Client] = None) -> list[dict]:
-    """Up to eight open-web results for the question from Tavily's search API (TAVILY_API_KEY), each with its page's
-    own URL and an extract of its text. One basic search (one credit) per question; nothing when no key is set or
-    the search fails, so research never depends on it."""
+    """Company-first open-web search with deterministic entity filtering; one basic Tavily request per question."""
     key = os.environ.get("TAVILY_API_KEY", "").strip()
     if not key:
         return []
     names = [get_country(c).name for c in parsed.get("countries", [])[:1] if get_country(c)]
-    query = question.strip()
+    query = _company_search_query(question, parsed)
     if names and names[0].lower() not in query.lower():
         query = f"{query} {names[0]}"
-    body = {"query": query[:380], "search_depth": "basic", "max_results": 8, "include_answer": False}
+    body = {"query": query[:380], "search_depth": "basic", "max_results": 10, "include_answer": False}
     if parsed.get("since"):
         body["start_date"] = str(parsed["since"])[:10]
     if parsed.get("until"):
@@ -1116,9 +1158,14 @@ def web_search(question: str, parsed: dict, client: Optional[httpx.Client] = Non
         if not url.startswith("https://") or len(text) < 40:
             continue
         host = (urlparse(url).hostname or "").lower().removeprefix("www.")
-        out.append({"title": str(row.get("title") or host)[:300], "text": text[:1500], "url": url,
-                    "date": (str(row.get("published_date") or "")[:10] or None), "source": host,
-                    "score": row.get("score")})
+        candidate = {"title": str(row.get("title") or host)[:300], "text": text[:1500], "url": url,
+                     "snippet": text[:1500],
+                     "date": (str(row.get("published_date") or "")[:10] or None), "source": host,
+                     "score": row.get("score")}
+        if parsed.get("companies") and not _company_evidence_match(
+                candidate, parsed["companies"], parsed.get("company_aliases")):
+            continue
+        out.append(candidate)
     return out
 
 
