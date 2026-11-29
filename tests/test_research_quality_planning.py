@@ -110,3 +110,56 @@ def test_company_research_uses_structured_transaction_and_valuation_context():
     kinds = {item["kind"] for item in items}
     assert "company_activity" in kinds
     assert "valuation_context" in kinds
+
+
+
+def test_company_research_gap_detection_and_single_follow_up_query():
+    from src.engines.research_quality import identify_research_gaps, build_follow_up_query
+
+    parsed = {"companies": ["Acme"], "deal_types": []}
+    gaps = identify_research_gaps(parsed, [])
+    assert gaps[0] == "equity funding and investors"
+    assert build_follow_up_query(parsed, gaps) == (
+        '"Acme" equity funding and investors official announcement investor relations'
+    )
+    assert identify_research_gaps({"companies": []}, []) == []
+    assert build_follow_up_query({"companies": []}, gaps) is None
+
+
+def test_research_runs_at_most_one_adaptive_follow_up_for_company_gaps():
+    from src.engines.research import research
+
+    calls = []
+
+    def news(query, country):
+        calls.append(query)
+        if "official announcement investor relations" in query:
+            return [{
+                "title": "Acme announces Series A funding",
+                "snippet": "Acme announced an equity funding round with new investors.",
+                "url": "https://publisher.example/acme-series-a",
+                "publisher": "Publisher",
+                "date": "2026-11-20",
+            }]
+        return []
+
+    result = research("Acme company profile", live_news=True, news=news)
+    assert len(calls) <= 5
+    assert result["parsed"]["follow_up_attempted"] is True
+    assert result["parsed"]["follow_up_succeeded"] is True
+    assert result["parsed"]["query_execution"]["follow_up_queries"] == 1
+    assert result["parsed"]["query_execution"]["planned_queries"] == len(calls)
+    assert any(item["kind"] == "news" and "Acme" in item["title"] for item in result["evidence"])
+
+
+def test_non_company_research_never_spends_follow_up_search_budget():
+    from src.engines.research import research
+
+    calls = []
+    result = research(
+        "What is the outlook for Kenya?",
+        live_news=True,
+        news=lambda query, country: calls.append(query) or [],
+    )
+    assert result["parsed"]["follow_up_attempted"] is False
+    assert len(calls) <= 4

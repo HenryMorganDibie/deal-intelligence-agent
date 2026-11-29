@@ -40,7 +40,10 @@ from src.engines import deals as deals_mod
 from src.engines import company_profile as company_profile_mod
 from src.engines import investors as inv
 from src.engines import market_risk as mr
-from src.engines.research_quality import build_query_plan, detect_evidence_conflicts, research_limitations
+from src.engines.research_quality import (
+    build_follow_up_query, build_query_plan, detect_evidence_conflicts,
+    identify_research_gaps, research_limitations,
+)
 
 log = logging.getLogger(__name__)
 _NEWS_EVIDENCE_LIMIT = 8
@@ -969,6 +972,33 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
                 successful_queries += 1
             else:
                 log.error("research news search failed for %r: %s", planned_query, error)
+        # One adaptive follow-up is permitted only for named-company research with a detected gap.
+        # This adds at most one RSS request to the existing four-query plan; no extra Tavily call,
+        # article fetch batch, database write, or persistent cache is introduced.
+        relevant_gap_news = [
+            item for item in fetched_news
+            if not p.get("companies") or _company_evidence_match(
+                item, p["companies"], p.get("company_aliases")
+            )
+        ]
+        initial_gaps = identify_research_gaps(p, [*items, *relevant_gap_news])
+        follow_up_query = build_follow_up_query(p, initial_gaps) if successful_queries else None
+        p["research_gaps_before_follow_up"] = initial_gaps
+        p["follow_up_query"] = follow_up_query
+        if follow_up_query:
+            found, error = one(follow_up_query)
+            p["follow_up_attempted"] = True
+            if error is None:
+                fetched_news.extend(found)
+                successful_queries += 1
+                p["follow_up_succeeded"] = True
+            else:
+                p["follow_up_succeeded"] = False
+                log.warning("research follow-up search failed for %r: %s", follow_up_query, error)
+            p["query_plan"] = [*query_plan, follow_up_query]
+        else:
+            p["follow_up_attempted"] = False
+            p["follow_up_succeeded"] = False
         # De-duplicate across queries before relevance ranking; preserve publisher metadata.
         unique_news = {}
         for item in fetched_news:
@@ -978,11 +1008,13 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
             if key and key not in unique_news:
                 unique_news[key] = item
         fetched_news = _rank_news(query, list(unique_news.values()))
+        executed_query_count = len(p.get("query_plan", query_plan))
         p["query_execution"] = {
-            "planned_queries": len(query_plan),
+            "planned_queries": executed_query_count,
             "successful_queries": successful_queries,
             "unique_results_before_filters": len(fetched_news),
-            "provider_failures": len(query_plan) - successful_queries,
+            "provider_failures": max(0, executed_query_count - successful_queries),
+            "follow_up_queries": int(bool(follow_up_query)),
         }
         log.info("research query plan completed: %d/%d successful, %d unique items",
                  successful_queries, len(query_plan), len(fetched_news))
@@ -1098,6 +1130,7 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
                 add("web", w["title"], w["text"], w["url"], w.get("date"), w["source"])
                 items[-1]["content_status"] = "search_extract"
         p.setdefault("query_execution", {})["web_results"] = len(web)
+    p["research_gaps"] = identify_research_gaps(p, items)
     return p, items[:max_items]
 
 

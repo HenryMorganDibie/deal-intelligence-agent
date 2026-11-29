@@ -51,6 +51,47 @@ def build_query_plan(question: str, parsed: dict, base_query: str, limit: int = 
     return queries[:max(1, limit)]
 
 
+
+def identify_research_gaps(parsed: dict, items: list[dict]) -> list[str]:
+    """Identify a small set of company-research topics not represented in retrieved evidence."""
+    companies = [str(name).strip() for name in parsed.get("companies", []) if str(name).strip()]
+    if not companies:
+        return []
+    text = " ".join(
+        f"{item.get('title', '')} {item.get('text', '')} {item.get('snippet', '')}"
+        for item in items
+    ).casefold()
+    topics = {
+        "equity funding and investors": r"\b(funding|raised|raises|series [a-g]|seed round|investor|investment round)\b",
+        "revenue and financial performance": r"\b(revenue|turnover|sales|profit|financial results|earnings)\b",
+        "acquisitions and exits": r"\b(acquir|acquisition|merger|takeover|exit|divest)\w*\b",
+        "partnerships and commercial expansion": r"\b(partner|partnership|distribution agreement|launch|expansion|market entry)\w*\b",
+    }
+    requested = parsed.get("deal_types") or []
+    if requested:
+        allowed = []
+        if "equity_funding" in requested or "debt_financing" in requested or "fund_raise" in requested:
+            allowed.append("equity funding and investors")
+        if "acquisition" in requested or "exit" in requested or "ipo" in requested:
+            allowed.append("acquisitions and exits")
+        if not allowed:
+            allowed = list(topics)
+    else:
+        allowed = list(topics)
+    return [label for label in allowed if not re.search(topics[label], text)]
+
+
+def build_follow_up_query(parsed: dict, gaps: list[str]) -> str | None:
+    """Create at most one focused follow-up query; callers enforce the request-level budget."""
+    companies = [str(name).strip() for name in parsed.get("companies", [])[:1] if str(name).strip()]
+    if not companies or not gaps:
+        return None
+    company = companies[0].replace('"', "")
+    intent = gaps[0]
+    return f'"{company}" {intent} official announcement investor relations'
+
+
+
 def _amounts(text: str) -> list[tuple[str, float]]:
     """Return explicit currency-tagged amounts normalised to base currency units."""
     pattern = re.compile(
@@ -127,6 +168,9 @@ def research_limitations(parsed: dict, items: list[dict], conflicts: list[dict])
         notes.append("At least one company/amount disagreement needs human review before using the figure.")
     if parsed.get("since") or parsed.get("until"):
         notes.append("Date filtering excludes items with unknown dates; relevant undated coverage may therefore be missing.")
+    gaps = identify_research_gaps(parsed, items)
+    if gaps:
+        notes.append("Company research still has evidence gaps: " + ", ".join(gaps) + ". A missing result is not proof the activity did not occur.")
     notes.append("Search results are a bounded sample, not a guarantee of exhaustive market coverage.")
     return list(dict.fromkeys(notes))
 
