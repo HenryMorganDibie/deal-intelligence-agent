@@ -1004,3 +1004,15 @@
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-28", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Standard-Group-Plc-Audited-Group-Results-for-the-year-ended-31-December-2023.pdf", "status": "collected", "ticker": "SGL.NR"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "SHEC.BV"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "SHF.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SHFF.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SHG.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SHP.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SIAMLETF40.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SIBC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SIC.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SICC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SID.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SIMO.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SIPC.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SIVC.BV"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SKL.NR"}

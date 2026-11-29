@@ -2223,6 +2223,26 @@
     "nutifood": {
       "name": "Nutifood",
       "kind": "organization"
+    },
+    "beltone vc verod kepple egyptian logistics startup trella": {
+      "name": "Beltone VC & Verod-Kepple. Egyptian Logistics Startup Trella",
+      "kind": "organization"
+    },
+    "trella": {
+      "name": "Trella",
+      "kind": "organization"
+    },
+    "beltone": {
+      "name": "Beltone",
+      "kind": "organization"
+    },
+    "amadou kon": {
+      "name": "Amadou Koné",
+      "kind": "organization"
+    },
+    "el hadj ballo adama": {
+      "name": "El Hadj Ballo Adama",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -7987,7 +8007,49 @@
           "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMl9xQlRGUzRtaEhkNkgwN0ktN3ByMmZBWjhBcElRNC0taHZQS19pQ2N2N0dJV3lZUEtnS2FCZWdwNTdTVTV6YU40ZmZEMmpuRVdabVJkRGk2UXZJX25nTjE4ajQzZFg0bGpoNXlFbHJwOU13U0VuUFhISk5fNG5LdUdkd0pQSGJSb1hOa2M2dC1wUEtldHlOdHkxUnBidXhC?oc=5"
         }
       ]
+    },
+    "b8431262e30420096672": {
+      "id": "b8431262e30420096672",
+      "from": "beltone vc verod kepple egyptian logistics startup trella",
+      "to": "trella",
+      "type": "equity_funding",
+      "first_seen": "2026-11-29",
+      "sources": [
+        {
+          "title": "Egyptian Logistics Startup Trella Raises USD 22M Pre-Series C Led By Beltone VC & Verod-Kepple",
+          "publisher": "waya.media",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQ21CWFZrOTZUTlozQ2tWazRFTGxSNzhuX05qXzRfanVTZG5Mc0ZwdFlRVjZ4a2NHS2Q2X0dueUt3Q3pENS1vNUNZUXltSGI3WmdtTzF5RU5ndElNSFh1Wi0xOEpvaDM1T1VSSkZVXzFCRC16SDhWNDBRYUR5RDdiMjQwejY0a21iY0pVLWZwVmFPamVRVjUwR3BUQ0JKOHNRaTk1T0RKNzhnbGltU3MzbjZn?oc=5"
+        }
+      ]
+    },
+    "4d043883d23ad362ea61": {
+      "id": "4d043883d23ad362ea61",
+      "from": "beltone",
+      "to": "trella",
+      "type": "equity_funding",
+      "first_seen": "2026-11-29",
+      "sources": [
+        {
+          "title": "Egypt's Trella raises $22M pre-Series C led by Beltone, Verod-Kepple",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQTFzZzFtb2pqdFhyYW1ERGE3XzdlU0tuMjdfQmtEdjdSVUUzbmtVaU5QUTg2NWhjNFNBVEowbWRQbG42cVdMX3RQV2lKLVE3TU94QXFaZXNxZ0J5dnNJT0dfY2lkNnJJV0tYYlExTmM2VHBjNEFHSlhxYXFZODRzQW5hNzdDdkVscmhnWndzYXBKeWNmbEVPaHNPcGM0TVpDcmc?oc=5"
+        }
+      ]
+    },
+    "0f89677be345e73ec118": {
+      "id": "0f89677be345e73ec118",
+      "from": "amadou kon",
+      "to": "el hadj ballo adama",
+      "type": "equity_funding",
+      "first_seen": "2026-11-28",
+      "sources": [
+        {
+          "title": "Côte d'Ivoire : Gagnoa, Amadou Koné investit El Hadj Ballo Adama chef central des Sénoufo du Gôh",
+          "publisher": "koaci",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNZHNBZzMtUlNpV1ZZY2ZFUk9GU2F2TjRfdEt0d1ZaeXhURzRBcTVmUWxSdm45YWVpNTl3RW5zRXZRVF9nMXlkbFZTSzVqb1N1UGQ3ZDh5TkE2a3l0Z3RuWWpYcDU1TVJ2V0hveEdMWVdEdzdlbS1GeW1ZbEk0N2JkSUxSSXl4TWlxeHJ4OEtGY2pac0JrdDlPbUduLVc5ZVpFdzBOQzJBZkxXclJmVWZ1RjY0YUIwRGhHYkhvYUpaX3RpbUNsbWtLWEVyV0RGZm05SEZWYzE5clVjNlMzdWlXWFpNbE5XakdZRFVSZEhUckxvY1lqUGFUN2FR?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-28T21:52:58.683996+00:00"
+  "updated_at": "2026-11-29T13:42:25.031631+00:00"
 }
