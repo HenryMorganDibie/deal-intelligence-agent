@@ -1005,11 +1005,13 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
             if key and key not in unique_news:
                 unique_news[key] = item
         fetched_news = _rank_news(query, list(unique_news.values()))
+        executed_query_count = len(p.get("query_plan", query_plan))
         p["query_execution"] = {
-            "planned_queries": len(query_plan),
+            "planned_queries": executed_query_count,
             "successful_queries": successful_queries,
             "unique_results_before_filters": len(fetched_news),
-            "provider_failures": len(query_plan) - successful_queries,
+            "provider_failures": max(0, executed_query_count - successful_queries),
+            "follow_up_queries": int(bool(follow_up_query)),
         }
         log.info("research query plan completed: %d/%d successful, %d unique items",
                  successful_queries, len(query_plan), len(fetched_news))
