@@ -55,7 +55,7 @@ _TYPE_WORDS = {
 }
 _SECTOR_WORDS = {name: rx for name, rx in deals_mod._SECTOR_RE}
 _STOP = set("""a an and are as at be by for from has have how in is it its of on or that the this to was were what which
-who when will with about across between during over into than then there these those why where most more many much
+who when will with audit about across between during over into than then there these those why where most more many much
 any all show list give tell me us our latest recent top biggest largest deals deal companies company africa african
 dfi dfis series seed private markets market risk investment investments development finance url urls source sources
 evidence cite citations link links provide include distinguish confirmed facts figures publicly disclosed reported
@@ -230,7 +230,7 @@ def parse_question(q: str, today: Optional[date] = None) -> dict:
                 or (_is_sector_phrase(phrase) and not countries_of_companies(phrase))
                 or any(re.fullmatch(pattern, phrase, re.IGNORECASE) for pattern in _REGION_ALIASES.values())):
             continue
-        phrase = re.sub(r"(?:\s+(?:IPO|M&A|SPAC|Deal|Deals))+$", "", phrase)     # "Airtel Africa IPO"
+        phrase = re.sub(r"(?:\s+(?:IPO|M&A|SPAC|Deal|Deals|Series(?:\s+[A-G])?))+$", "", phrase, flags=re.IGNORECASE)     # "Airtel Africa IPO"
         companies.append(phrase)
     kinds = [k for k, rx in (("dfi", r"\b(dfis?|development\s+finance)\b"), ("multilateral", r"\bmultilateral"),
                              ("private_equity", r"\bprivate\s+equity\b|\bpe\s+firms?\b"),
@@ -986,15 +986,17 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
         }
         log.info("research query plan completed: %d/%d successful, %d unique items",
                  successful_queries, len(query_plan), len(fetched_news))
-        if len(p["countries"]) == 1 and not p["regions"]:
-            code = p["countries"][0]
-            company_tokens = [deals_mod.normalise_name(name) for name in p["companies"]]
+        if p["companies"]:
+            # For company-specific research, a country match is not enough: every returned article must
+            # identify the target company (or an explicitly supplied alias). This prevents generic country
+            # news from filling a company brief with irrelevant evidence.
             fetched_news = [
                 item for item in fetched_news
-                if (_news_matches_country(item, code)
-                    or any(token and token in deals_mod.normalise_name(
-                        f"{item.get('title', '')} {item.get('snippet', '')}") for token in company_tokens))
+                if _company_evidence_match(item, p["companies"], p.get("company_aliases"))
             ]
+        elif len(p["countries"]) == 1 and not p["regions"]:
+            code = p["countries"][0]
+            fetched_news = [item for item in fetched_news if _news_matches_country(item, code)]
         if "acquisition" in p["deal_types"]:
             if p["companies"]:
                 fetched_news = [it for it in fetched_news if _has_relevant_news(query, [it])]
@@ -1003,10 +1005,28 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
                     f"{it.get('title', '')} {it.get('snippet', '')}")]
         elif "equity_funding" in p["deal_types"]:
             requested_series = re.search(r"\bseries\s+([a-g])\b", question, re.IGNORECASE)
-            fetched_news = [it for it in fetched_news
-                            if (_has_relevant_news(query, [it]) if requested_series else
-                                _is_equity_funding_announcement(
-                                    f"{it.get('title', '')} {it.get('snippet', '')}"))]
+            if requested_series:
+                # Company identity has already been checked above. For a named funding round,
+                # validate the requested series and funding language directly; generic query-token
+                # overlap can reject valid headlines when the query contains audit instructions.
+                fetched_news = [
+                    it for it in fetched_news
+                    if re.search(
+                        rf"\bseries\s+{requested_series.group(1)}\b",
+                        f"{it.get('title', '')} {it.get('snippet', '')}",
+                        re.IGNORECASE,
+                    )
+                    and _is_equity_funding_announcement(
+                        f"{it.get('title', '')} {it.get('snippet', '')}"
+                    )
+                ]
+            else:
+                fetched_news = [
+                    it for it in fetched_news
+                    if _is_equity_funding_announcement(
+                        f"{it.get('title', '')} {it.get('snippet', '')}"
+                    )
+                ]
         valid_news = []
         news_limit = min(_NEWS_EVIDENCE_LIMIT, max_items)
         if news_limit:
@@ -1085,18 +1105,65 @@ _WEB_EVIDENCE_LIMIT = 6
 TAVILY_SEARCH = "https://api.tavily.com/search"
 
 
+def _company_evidence_match(item: dict, companies: list[str], aliases: Optional[dict] = None) -> bool:
+    """Require a named-company mention in the result itself; geography or sector overlap is not identity."""
+    title = str(item.get("title") or "").casefold()
+    body = " ".join(str(item.get(k) or "") for k in ("snippet", "text")).casefold()
+    candidates = []
+    for name in companies:
+        candidates.append(name)
+        extra = (aliases or {}).get(name, [])
+        if isinstance(extra, str):
+            extra = [extra]
+        candidates.extend(v for v in extra if isinstance(v, str) and v.strip())
+    for candidate in candidates:
+        normalized = deals_mod.normalise_name(candidate)
+        if not normalized:
+            continue
+        # Match the complete normalized phrase, allowing punctuation/spacing differences but not substrings
+        # such as "Niteon" inside a different company name.
+        pattern = r"(?<![a-z0-9])" + r"\s+".join(re.escape(t) for t in normalized.split()) + r"(?![a-z0-9])"
+        if re.search(pattern, deals_mod.normalise_name(body)):
+            return True
+        if re.search(pattern, deals_mod.normalise_name(title)):
+            # A company used only as a comparator ("X competitor/rival") is not evidence
+            # that the article is about X. Require an actual body mention in that case.
+            comparator = pattern + r"\s+(?:competitor|rival|alternative)s?\b"
+            if not re.search(comparator, deals_mod.normalise_name(title)):
+                return True
+    return False
+
+
+def _company_search_query(question: str, parsed: dict) -> str:
+    """Build a compact, company-first query while retaining the user's requested research angle."""
+    companies = parsed.get("companies") or []
+    if not companies:
+        return question.strip()
+    aliases = parsed.get("company_aliases") or {}
+    labels = []
+    for name in companies[:2]:
+        labels.append(name)
+        extra = aliases.get(name, []) if isinstance(aliases, dict) else []
+        if isinstance(extra, str):
+            extra = [extra]
+        labels.extend(v for v in extra[:4] if isinstance(v, str) and v.strip())
+    identity = " OR ".join(f'"{label.replace(chr(34), "")}"' for label in dict.fromkeys(labels))
+    angle = question.strip()
+    if len(angle) > 180:
+        angle = angle[:180]
+    return f"({identity}) {angle} funding investment investors revenue partnership expansion acquisition grant company profile"
+
+
 def web_search(question: str, parsed: dict, client: Optional[httpx.Client] = None) -> list[dict]:
-    """Up to eight open-web results for the question from Tavily's search API (TAVILY_API_KEY), each with its page's
-    own URL and an extract of its text. One basic search (one credit) per question; nothing when no key is set or
-    the search fails, so research never depends on it."""
+    """Company-first open-web search with deterministic entity filtering; one basic Tavily request per question."""
     key = os.environ.get("TAVILY_API_KEY", "").strip()
     if not key:
         return []
     names = [get_country(c).name for c in parsed.get("countries", [])[:1] if get_country(c)]
-    query = question.strip()
+    query = _company_search_query(question, parsed)
     if names and names[0].lower() not in query.lower():
         query = f"{query} {names[0]}"
-    body = {"query": query[:380], "search_depth": "basic", "max_results": 8, "include_answer": False}
+    body = {"query": query[:380], "search_depth": "basic", "max_results": 10, "include_answer": False}
     if parsed.get("since"):
         body["start_date"] = str(parsed["since"])[:10]
     if parsed.get("until"):
@@ -1116,9 +1183,14 @@ def web_search(question: str, parsed: dict, client: Optional[httpx.Client] = Non
         if not url.startswith("https://") or len(text) < 40:
             continue
         host = (urlparse(url).hostname or "").lower().removeprefix("www.")
-        out.append({"title": str(row.get("title") or host)[:300], "text": text[:1500], "url": url,
-                    "date": (str(row.get("published_date") or "")[:10] or None), "source": host,
-                    "score": row.get("score")})
+        candidate = {"title": str(row.get("title") or host)[:300], "text": text[:1500], "url": url,
+                     "snippet": text[:1500],
+                     "date": (str(row.get("published_date") or "")[:10] or None), "source": host,
+                     "score": row.get("score")}
+        if parsed.get("companies") and not _company_evidence_match(
+                candidate, parsed["companies"], parsed.get("company_aliases")):
+            continue
+        out.append(candidate)
     return out
 
 

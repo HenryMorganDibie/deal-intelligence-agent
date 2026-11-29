@@ -48,3 +48,45 @@ def test_gemini_falls_through_busy_models(monkeypatch):
     client = httpx.Client(transport=httpx.MockTransport(handler), base_url="https://example.test")
     assert sa._call_llm_uncached(client, "gemini", "s", "u", 100) == "answer [1]"
     assert calls == ["busy", "good"] and sa._last_model["gemini"] == "good"
+
+
+
+def test_company_web_search_is_company_first_and_filters_unrelated_results(monkeypatch):
+    monkeypatch.setenv("TAVILY_API_KEY", "test")
+    seen = {}
+
+    def handler(request):
+        import json
+        body = json.loads(request.read())
+        seen["query"] = body["query"]
+        return httpx.Response(200, json={"results": [
+            {"url": "https://disruptafrica.com/niteon-growth", "title": "Niteon expands trade platform",
+             "content": "Niteon reported growth in its African trade platform " * 4},
+            {"url": "https://example.com/opec", "title": "OPEC outlook",
+             "content": "Oil producers discussed market outlook and supply " * 5},
+            {"url": "https://example.com/another", "title": "Niteon competitor raises funding",
+             "content": "A different company in the same sector raised funding " * 4},
+        ]})
+
+    out = research.web_search("Niteon company profile", {"companies": ["Niteon"]}, _client(handler))
+    assert len(out) == 1
+    assert "niteon" in out[0]["title"].casefold()
+    assert '"Niteon"' in seen["query"]
+    assert "funding" in seen["query"]
+
+
+def test_company_evidence_match_requires_complete_entity_name():
+    match = research._company_evidence_match
+    assert match({"title": "Niteon announces new logistics hub"}, ["Niteon"])
+    assert match({"title": "Niteon Capital wins accelerator award"}, ["Niteon"])
+    assert not match({"title": "OPEC outlook for African markets"}, ["Niteon"])
+    assert not match({"title": "Niteon competitor raises funding",
+                      "text": "A different company in the same sector raised funding"}, ["Niteon"])
+    assert match({"title": "Niteon raises funding",
+                  "text": "Niteon announced a new funding round"}, ["Niteon"])
+
+def test_funding_audit_parser_does_not_include_instruction_or_series_in_company_name():
+    parsed = research.parse_question(
+        "Audit Flutterwave Series E: separate amount raised from valuation."
+    )
+    assert parsed["companies"] == ["Flutterwave"]
