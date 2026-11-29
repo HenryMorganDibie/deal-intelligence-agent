@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T13:42:29.593582+00:00",
+  "updated_at": "2026-11-29T21:55:10.791290+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 68,
+      "new_review_items_today": 55,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,8 +48,8 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 360,
-      "new_observations_today": 2,
+      "observations_collected": 364,
+      "new_observations_today": 4,
       "unreviewed_flagged_observations": 51,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 361,
-      "entities": 561,
+      "relationships": 365,
+      "entities": 568,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,26 +177,24 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 360,
-    "new_rows": 2,
+    "collected_tickers": 364,
+    "new_rows": 4,
     "failures": [
-      "SHFF.JO",
-      "SIAMLETF40.LG",
-      "SIBC.BV",
-      "SIC.GH",
-      "SICC.BV",
-      "SID.CS",
-      "SIMO.CA",
-      "SIPC.CA",
-      "SIVC.BV",
-      "SKL.NR"
+      "SKYEBANK.LG",
+      "SLBC.BV",
+      "SLF.CS",
+      "SLTD.CA",
+      "SMBC.BV",
+      "SMCS.CA",
+      "SMCSA.CA",
+      "SMER.NR"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 561,
-    "relationships": 361,
-    "source_links": 511,
+    "nodes": 568,
+    "relationships": 365,
+    "source_links": 515,
     "most_connected": [
       {
         "name": "Afreximbank",

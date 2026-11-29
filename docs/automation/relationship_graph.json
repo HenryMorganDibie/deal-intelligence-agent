@@ -2243,6 +2243,34 @@
     "el hadj ballo adama": {
       "name": "El Hadj Ballo Adama",
       "kind": "organization"
+    },
+    "raya holding": {
+      "name": "Raya Holding",
+      "kind": "organization"
+    },
+    "gpx egypt": {
+      "name": "GPX Egypt",
+      "kind": "organization"
+    },
+    "nbe": {
+      "name": "NBE",
+      "kind": "organization"
+    },
+    "horizon egypt": {
+      "name": "Horizon Egypt",
+      "kind": "organization"
+    },
+    "ccba": {
+      "name": "CCBA",
+      "kind": "organization"
+    },
+    "usaid": {
+      "name": "USAID",
+      "kind": "organization"
+    },
+    "thousands of journalists": {
+      "name": "Thousands of Journalists",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8049,7 +8077,63 @@
           "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNZHNBZzMtUlNpV1ZZY2ZFUk9GU2F2TjRfdEt0d1ZaeXhURzRBcTVmUWxSdm45YWVpNTl3RW5zRXZRVF9nMXlkbFZTSzVqb1N1UGQ3ZDh5TkE2a3l0Z3RuWWpYcDU1TVJ2V0hveEdMWVdEdzdlbS1GeW1ZbEk0N2JkSUxSSXl4TWlxeHJ4OEtGY2pac0JrdDlPbUduLVc5ZVpFdzBOQzJBZkxXclJmVWZ1RjY0YUIwRGhHYkhvYUpaX3RpbUNsbWtLWEVyV0RGZm05SEZWYzE5clVjNlMzdWlXWFpNbE5XakdZRFVSZEhUckxvY1lqUGFUN2FR?oc=5"
         }
       ]
+    },
+    "ec97e59d3e2a0b0581ea": {
+      "id": "ec97e59d3e2a0b0581ea",
+      "from": "raya holding",
+      "to": "gpx egypt",
+      "type": "acquisition",
+      "first_seen": "2026-11-29",
+      "sources": [
+        {
+          "title": "Raya Holding to acquire GPX Egypt in $145m deal",
+          "publisher": "Daily News Egypt",
+          "url": "https://dailynewsegypt.com/2026/11/29/raya-holding-to-acquire-gpx-egypt-in-145m-deal/"
+        }
+      ]
+    },
+    "404b90401654a35fd751": {
+      "id": "404b90401654a35fd751",
+      "from": "nbe",
+      "to": "horizon egypt",
+      "type": "equity_funding",
+      "first_seen": "2026-11-29",
+      "sources": [
+        {
+          "title": "Horizon Egypt secures EGP 15.5bn financing from NBE, Ajman Bank for SA’ADA New Cairo",
+          "publisher": "Daily News Egypt",
+          "url": "https://dailynewsegypt.com/2026/11/29/horizon-egypt-secures-egp-15-5bn-financing-from-nbe-ajman-bank-for-saada-new-cairo/"
+        }
+      ]
+    },
+    "1e74f5a3ea9e1ef4e860": {
+      "id": "1e74f5a3ea9e1ef4e860",
+      "from": "coca cola hbc",
+      "to": "ccba",
+      "type": "acquisition",
+      "first_seen": "2026-11-29",
+      "sources": [
+        {
+          "title": "Coca-Cola HBC completes CCBA takeover, deepens stake in Nigerian market",
+          "publisher": "Blueprint Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYmkyMHQxcWF5NUFWYnhRNkhXOS1RbUc5VGhmMXpvVmdFM1BMWnV1LW1rejhQckp0X09YY2ZkYWM0WnZkWXNuXzdnQlRsZ2lXdHhid1NwTjVPQU5PVzIyTVpZeU9NbFVPRU42TENpcGktUVhKZXRlTkFXaGRQTkZCVlVva3JvVVRnYzd2ekdyZTlxazV1OGZZ?oc=5"
+        }
+      ]
+    },
+    "dec34bc986c9e5146960": {
+      "id": "dec34bc986c9e5146960",
+      "from": "usaid",
+      "to": "thousands of journalists",
+      "type": "acquisition",
+      "first_seen": "2026-11-29",
+      "sources": [
+        {
+          "title": "Elon Musk Claims 'USAID Bought Thousands of Journalists' as NYT Reporter Revisits South Sudan Deaths",
+          "publisher": "inkl",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbzhhUm55cHpvN1JDdnFGYnVJbXVBRHl2WmhmTTNudTRvb0ZPRWk3RmFhNjNNQ21RTkxSbW9tWmZkYzJBSjBBeWk3ZklabW13amcxQlhVNVFHZXE5RWlQUXdETElNdkpkY2ZRWHN3Q2ZTZ1pzOWVVTG45SGlDYVAycWd1QWpvWnZ5bGo1UjhpOHdxb1hoNU1NbklpWlV3STlvOHRuSkhlSHdfMXExQlpZYU83My1CMm5PNXRDVkJXNFBsUQ?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-11-29T13:42:25.031631+00:00"
+  "updated_at": "2026-11-29T21:55:08.012656+00:00"
 }
