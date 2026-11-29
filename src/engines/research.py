@@ -1091,7 +1091,6 @@ def _company_evidence_match(item: dict, companies: list[str], aliases: Optional[
     """Require a named-company mention in the result itself; geography or sector overlap is not identity."""
     title = str(item.get("title") or "").casefold()
     body = " ".join(str(item.get(k) or "") for k in ("snippet", "text")).casefold()
-    haystack = " ".join((title, body, str(item.get("url") or "")))
     candidates = []
     for name in companies:
         candidates.append(name)
