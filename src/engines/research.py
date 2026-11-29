@@ -972,7 +972,13 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
         # One adaptive follow-up is permitted only for named-company research with a detected gap.
         # This adds at most one RSS request to the existing four-query plan; no extra Tavily call,
         # article fetch batch, database write, or persistent cache is introduced.
-        initial_gaps = identify_research_gaps(p, [*items, *fetched_news])
+        relevant_gap_news = [
+            item for item in fetched_news
+            if not p.get("companies") or _company_evidence_match(
+                item, p["companies"], p.get("company_aliases")
+            )
+        ]
+        initial_gaps = identify_research_gaps(p, [*items, *relevant_gap_news])
         follow_up_query = build_follow_up_query(p, initial_gaps)
         p["research_gaps_before_follow_up"] = initial_gaps
         p["follow_up_query"] = follow_up_query
