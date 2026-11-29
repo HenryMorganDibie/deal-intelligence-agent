@@ -988,7 +988,7 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
             "successful_queries": successful_queries,
             "unique_results_before_filters": len(fetched_news),
             "provider_failures": max(0, executed_query_count - successful_queries),
-            "follow_up_queries": int(bool(follow_up_query)),
+            "follow_up_queries": 0,
         }
         log.info("research query plan completed: %d/%d successful, %d unique items",
                  successful_queries, len(query_plan), len(fetched_news))
