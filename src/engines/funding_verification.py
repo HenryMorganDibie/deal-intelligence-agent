@@ -36,7 +36,7 @@ _EQUITY = re.compile(
     re.IGNORECASE,
 )
 _VALUATION = re.compile(r"\b(?:valuation|valued at|post[- ]money|pre[- ]money)\b", re.IGNORECASE)
-_CLOSED = re.compile(r"\b(?:closed|completed|disbursed|paid out)\b", re.IGNORECASE)
+_CLOSED = re.compile(r"\b(?:close[ds]?|completed|disbursed|paid out)\b", re.IGNORECASE)
 _RECEIVED = re.compile(r"\b(?:received|receives)\b", re.IGNORECASE)
 _ANNOUNCED = re.compile(r"\b(?:announced|secured|won|awarded|selected|invested|raised|raises|lands|receives)\b", re.IGNORECASE)
 
@@ -63,7 +63,7 @@ def classify_funding_evidence(item: dict, company: str) -> dict | None:
     text = f"{title}. {body}"
     if company.casefold() not in text.casefold():
         return None
-    if not re.search(r"\b(?:fund|rais|invest|grant|award|prize|loan|debt|capital|financ|valuation)\w*\b",
+    if not re.search(r"\b(?:fund|rais|invest|grant|award|prize|loan|debt|capital|financ|valuation|series|seed|equity|round)\w*\b",
                      text, re.IGNORECASE):
         return None
 
@@ -86,7 +86,7 @@ def classify_funding_evidence(item: dict, company: str) -> dict | None:
     company_pattern = re.escape(company)
     direct_company_action = re.search(
         rf"\b{company_pattern}\b(?:\s+(?:has|had|was|is))?[, ]+"
-        r"(?:raised|raises|received|receives|secured|secures|won|wins|awarded|announced|closed)\b",
+        r"(?:raised|raises|received|receives|secured|secures|won|wins|awarded|announced|closed|closes)\b",
         text, re.IGNORECASE,
     )
     company_named_as_recipient = re.search(
