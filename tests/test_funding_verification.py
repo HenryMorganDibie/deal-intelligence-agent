@@ -37,6 +37,7 @@ def test_un_fund_award_is_not_mislabelled_as_equity():
     )
     result = classify_funding_evidence(item, "Niteon")
     assert result["event_type"] == "grant_or_award"
+    assert result["attribution"] == "company_specific_reported"
     assert result["verification"] == "secondary_reported"
     assert result["transaction_status"] == "reported_announcement"
 
@@ -55,7 +56,9 @@ def test_prize_debt_and_funding_target_are_separate_event_types():
         "Niteon",
     )
     assert prize["event_type"] == "prize"
+    assert prize["attribution"] == "company_mention_unverified"
     assert debt["event_type"] == "debt"
+    assert debt["attribution"] == "company_specific_reported"
     assert target["event_type"] == "funding_target"
     assert target["amounts"][0]["meaning"] == "target_not_raised"
 
