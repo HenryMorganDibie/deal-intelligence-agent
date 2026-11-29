@@ -84,3 +84,9 @@ def test_company_evidence_match_requires_complete_entity_name():
                       "text": "A different company in the same sector raised funding"}, ["Niteon"])
     assert match({"title": "Niteon raises funding",
                   "text": "Niteon announced a new funding round"}, ["Niteon"])
+
+def test_funding_audit_parser_does_not_include_instruction_or_series_in_company_name():
+    parsed = research.parse_question(
+        "Audit Flutterwave Series E: separate amount raised from valuation."
+    )
+    assert parsed["companies"] == ["Flutterwave"]
