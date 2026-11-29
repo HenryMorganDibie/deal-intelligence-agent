@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Container } from "../../../components/primitives";
 import { ErrorNote, PageHeader, Pill, words } from "../../../components/app/ui";
 import { ResultFeedback } from "../../../components/app/ResultFeedback";
+import { ShareResearch } from "../../../components/app/ShareResearch";
 import { ApiError } from "../../../lib/api";
 import { get, post, type Event as MarketEvent, type ResearchResult } from "../../../lib/market";
 import { trackProductAction } from "../../../lib/tracking";
@@ -380,6 +381,8 @@ export default function ResearchPage() {
               </ol>
             </details>
           )}
+          {result.shareable && <ShareResearch id={result.result_id} />}
+          {!result.shareable && <p className="mt-4 text-xs text-[color:var(--muted)]">This result could not be saved for sharing. You can still read it here.</p>}
           <FormattedAnswer text={result.answer} />
           {result.conflicts && result.conflicts.length > 0 && (
             <section className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4" aria-label="Evidence disagreements">
