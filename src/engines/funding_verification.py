@@ -11,33 +11,33 @@ from urllib.parse import urlparse
 
 
 _AMOUNT = re.compile(
-    r"(?P<currency>US\\$|USD|\\$|EUR|€|GBP|£|NGN|₦|KES|KSh|ZAR|R|N)\\s*"
-    r"(?P<value>\\d[\\d,]*(?:\\.\\d+)?)\\s*"
+    r"(?P<currency>US\$|USD|\$|EUR|€|GBP|£|NGN|₦|KES|KSh|ZAR|R|N)\s*"
+    r"(?P<value>\d[\d,]*(?:\.\d+)?)\s*"
     r"(?P<unit>trillion|billion|million|mn|bn|m|k)?",
     re.IGNORECASE,
 )
 _MULTIPLIER = {"k": 1e3, "m": 1e6, "mn": 1e6, "million": 1e6,
                "bn": 1e9, "billion": 1e9, "trillion": 1e12}
 _SHARED_POOL = re.compile(
-    r"\\b(?:along with|among|across|shared by|split between|selected companies|"
-    r"other (?:companies|startups|entities|recipients)|\\d+\\s+others?|"
-    r"total (?:grant|fund|award) pool|collectively)\\b", re.IGNORECASE,
+    r"\b(?:along with|among|across|shared by|split between|selected companies|"
+    r"other (?:companies|startups|entities|recipients)|\d+\s+others?|"
+    r"total (?:grant|fund|award) pool|collectively)\b", re.IGNORECASE,
 )
 _TARGET = re.compile(
-    r"\\b(?:plans? to raise|aims? to raise|seeks? to raise|target(?:s|ing)?|"
-    r"fundraising plans?|looking to raise|up to)\\b", re.IGNORECASE,
+    r"\b(?:plans? to raise|aims? to raise|seeks? to raise|target(?:s|ing)?|"
+    r"fundraising plans?|looking to raise|up to)\b", re.IGNORECASE,
 )
-_PRIZE = re.compile(r"\\b(?:prize|competition|hackathon|winner of the award)\\b", re.IGNORECASE)
-_GRANT = re.compile(r"\\b(?:grant|accelerator fund|non[- ]dilutive|award(?:ed)? funding)\\b", re.IGNORECASE)
-_DEBT = re.compile(r"\\b(?:loan|debt|credit facility|debt facility|lending facility|borrow(?:ed|ing)?)\\b", re.IGNORECASE)
+_PRIZE = re.compile(r"\b(?:prize|competition|hackathon|winner of the award)\b", re.IGNORECASE)
+_GRANT = re.compile(r"\b(?:grant|accelerator fund|non[- ]dilutive|award(?:ed)? funding)\b", re.IGNORECASE)
+_DEBT = re.compile(r"\b(?:loan|debt|credit facility|debt facility|lending facility|borrow(?:ed|ing)?)\b", re.IGNORECASE)
 _EQUITY = re.compile(
-    r"\\b(?:equity|seed round|pre[- ]seed|series [a-g]|venture round|"
-    r"raises? (?:a |an )?(?:seed|series|equity)|investment round|funding round)\\b",
+    r"\b(?:equity|seed round|pre[- ]seed|series [a-g]|venture round|"
+    r"raises? (?:a |an )?(?:seed|series|equity)|investment round|funding round)\b",
     re.IGNORECASE,
 )
-_VALUATION = re.compile(r"\\b(?:valuation|valued at|post[- ]money|pre[- ]money)\\b", re.IGNORECASE)
-_CLOSED = re.compile(r"\\b(?:closed|completed|received|disbursed|paid out)\\b", re.IGNORECASE)
-_ANNOUNCED = re.compile(r"\\b(?:announced|secured|won|awarded|selected|invested|raised|raises|lands|receives)\\b", re.IGNORECASE)
+_VALUATION = re.compile(r"\b(?:valuation|valued at|post[- ]money|pre[- ]money)\b", re.IGNORECASE)
+_CLOSED = re.compile(r"\b(?:closed|completed|received|disbursed|paid out)\b", re.IGNORECASE)
+_ANNOUNCED = re.compile(r"\b(?:announced|secured|won|awarded|selected|invested|raised|raises|lands|receives)\b", re.IGNORECASE)
 
 
 def _amounts(text: str) -> list[dict]:
@@ -62,7 +62,7 @@ def classify_funding_evidence(item: dict, company: str) -> dict | None:
     text = f"{title}. {body}"
     if company.casefold() not in text.casefold():
         return None
-    if not re.search(r"\\b(?:fund|rais|invest|grant|award|prize|loan|debt|capital|financ|valuation)\\w*\\b",
+    if not re.search(r"\b(?:fund|rais|invest|grant|award|prize|loan|debt|capital|financ|valuation)\w*\b",
                      text, re.IGNORECASE):
         return None
 
@@ -84,7 +84,7 @@ def classify_funding_evidence(item: dict, company: str) -> dict | None:
     shared_pool = bool(_SHARED_POOL.search(text))
     if shared_pool:
         attribution = "shared_programme_pool"
-    elif re.search(r"\\b(?:company|startup|firm)\\s+(?:raised|received|secured|won|was awarded)\\b", text, re.I):
+    elif re.search(r"\b(?:company|startup|firm)\s+(?:raised|received|secured|won|was awarded)\b", text, re.I):
         attribution = "company_specific_reported"
     else:
         attribution = "company_mention_unverified"
