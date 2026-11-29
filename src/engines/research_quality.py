@@ -171,6 +171,17 @@ def research_limitations(parsed: dict, items: list[dict], conflicts: list[dict])
     gaps = identify_research_gaps(parsed, items)
     if gaps:
         notes.append("Company research still has evidence gaps: " + ", ".join(gaps) + ". A missing result is not proof the activity did not occur.")
+    if parsed.get("companies"):
+        if parsed.get("follow_up_attempted"):
+            count = int(parsed.get("follow_up_results") or 0)
+            topic = (parsed.get("research_gaps_before_follow_up") or ["unresolved company information"])[0]
+            if count:
+                notes.append(f"Adaptive follow-up search ran for {topic} and added {count} relevant result(s).")
+            else:
+                notes.append(f"Adaptive follow-up search ran for {topic} but found no additional relevant results.")
+        elif gaps:
+            notes.append("Adaptive follow-up search was not executed for this company brief; unresolved topics remain: "
+                         + ", ".join(gaps) + ".")
     notes.append("Search results are a bounded sample, not a guarantee of exhaustive market coverage.")
     return list(dict.fromkeys(notes))
 

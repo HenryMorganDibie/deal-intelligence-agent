@@ -235,6 +235,15 @@ def parse_question(q: str, today: Optional[date] = None) -> dict:
             continue
         phrase = re.sub(r"(?:\s+(?:IPO|M&A|SPAC|Deal|Deals|Series(?:\s+[A-G])?))+$", "", phrase, flags=re.IGNORECASE)     # "Airtel Africa IPO"
         companies.append(phrase)
+    # A one-word company name typed in lowercase (e.g. "niteon") is otherwise
+    # invisible to the title-case entity extractor. Treat a bare, otherwise
+    # unclassified identifier as a company query so company research and its
+    # adaptive evidence-gap follow-up can run.
+    bare_query = q.strip().strip("\"'")
+    if (not companies and re.fullmatch(r"[A-Za-z][A-Za-z0-9&'-]{1,39}", bare_query)
+            and not countries and not regions and not types and not sectors and not investors
+            and bare_query.casefold() not in _STOP):
+        companies.append(bare_query)
     kinds = [k for k, rx in (("dfi", r"\b(dfis?|development\s+finance)\b"), ("multilateral", r"\bmultilateral"),
                              ("private_equity", r"\bprivate\s+equity\b|\bpe\s+firms?\b"),
                              ("venture_capital", r"\bventure\s+capital|\bvcs?\b"), ("sovereign", r"\bsovereign\s+wealth"))

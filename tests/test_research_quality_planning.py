@@ -201,3 +201,54 @@ def test_non_company_research_never_spends_follow_up_search_budget():
     )
     assert result["parsed"]["follow_up_attempted"] is False
     assert len(calls) <= 4
+
+
+def test_bare_lowercase_company_name_is_parsed_for_company_research():
+    from src.engines.research import parse_question
+
+    parsed = parse_question("niteon")
+    assert parsed["companies"] == ["niteon"]
+    assert parse_question("funding")["companies"] == []
+
+
+def test_bare_lowercase_company_query_triggers_adaptive_follow_up(monkeypatch):
+    import src.engines.research as research_mod
+
+    rss_calls = []
+    web_calls = []
+
+    def news(query, country):
+        rss_calls.append(query)
+        return []
+
+    def web_search(query, parsed, client=None, max_results=10):
+        web_calls.append((query, max_results))
+        return [{
+            "title": "Niteon secures new investment",
+            "text": "Niteon announced a new investment round.",
+            "snippet": "Niteon announced a new investment round.",
+            "url": "https://publisher.example/niteon-investment",
+            "source": "publisher.example",
+            "date": "2026-11-20",
+        }]
+
+    monkeypatch.setattr(research_mod, "web_search", web_search)
+    monkeypatch.setattr(
+        research_mod, "_fetch_article_content",
+        lambda item: {
+            **item,
+            "content_status": "snippet_only",
+            "content_text": None,
+        },
+    )
+
+    result = research_mod.research("niteon", live_news=True, news=news)
+    parsed = result["parsed"]
+    assert parsed["companies"] == ["niteon"]
+    assert len(rss_calls) >= 1
+    assert len(web_calls) == 1
+    assert web_calls[0][1] == 6
+    assert parsed["follow_up_attempted"] is True
+    assert parsed["follow_up_succeeded"] is True
+    assert parsed["follow_up_results"] == 1
+    assert any("Adaptive follow-up search ran" in note for note in result["limitations"])
