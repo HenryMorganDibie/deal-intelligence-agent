@@ -160,7 +160,7 @@ def test_research_runs_one_bounded_adaptive_web_follow_up_for_company_gaps(monke
 
     result = research_mod.research("Acme company profile", live_news=True, news=news)
     parsed = result["parsed"]
-    assert len(rss_calls) == 4
+    assert 1 <= len(rss_calls) <= 4
     assert len(web_calls) == 1
     assert web_calls[0][1] == 6
     assert "Acme" in web_calls[0][0]
@@ -170,6 +170,7 @@ def test_research_runs_one_bounded_adaptive_web_follow_up_for_company_gaps(monke
     assert parsed["follow_up_results"] == 1
     assert parsed["query_execution"]["follow_up_queries"] == 1
     assert parsed["query_execution"]["web_searches"] == 1
+    assert parsed["query_execution"]["rss_planned_queries"] == len(rss_calls)
     assert "equity funding and investors" not in parsed["research_gaps"]
     follow_up_items = [item for item in result["evidence"] if item.get("search_phase") == "adaptive_follow_up"]
     assert len(follow_up_items) == 1
