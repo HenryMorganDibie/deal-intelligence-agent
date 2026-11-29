@@ -230,7 +230,7 @@ def parse_question(q: str, today: Optional[date] = None) -> dict:
                 or (_is_sector_phrase(phrase) and not countries_of_companies(phrase))
                 or any(re.fullmatch(pattern, phrase, re.IGNORECASE) for pattern in _REGION_ALIASES.values())):
             continue
-        phrase = re.sub(r"(?:\s+(?:IPO|M&A|SPAC|Deal|Deals|Series\s+[A-G]))+$", "", phrase, flags=re.IGNORECASE)     # "Airtel Africa IPO"
+        phrase = re.sub(r"(?:\s+(?:IPO|M&A|SPAC|Deal|Deals|Series(?:\s+[A-G])?))+$", "", phrase, flags=re.IGNORECASE)     # "Airtel Africa IPO"
         companies.append(phrase)
     kinds = [k for k, rx in (("dfi", r"\b(dfis?|development\s+finance)\b"), ("multilateral", r"\bmultilateral"),
                              ("private_equity", r"\bprivate\s+equity\b|\bpe\s+firms?\b"),
