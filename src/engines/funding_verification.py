@@ -85,8 +85,8 @@ def classify_funding_evidence(item: dict, company: str) -> dict | None:
     shared_pool = bool(_SHARED_POOL.search(text))
     company_pattern = re.escape(company)
     direct_company_action = re.search(
-        rf"\b{company_pattern}\b(?:[\s,]+[\w'-]+){{0,5}}[\s,]+"
-        r"(?:raised|raises|received|receives|secured|secures|won|wins|was awarded|announced|closed)\b",
+        rf"\b{company_pattern}\b(?:\s+(?:has|had|was|is))?[, ]+"
+        r"(?:raised|raises|received|receives|secured|secures|won|wins|awarded|announced|closed)\b",
         text, re.IGNORECASE,
     )
     company_named_as_recipient = re.search(
