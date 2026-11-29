@@ -1378,7 +1378,45 @@ async def research(body: ResearchBody, request: Request) -> dict:
         result = await run_in_threadpool(research_mod.research, body.question, deals(), events())
     finally:
         await _finish(run_id)
-    return {**result, "result_id": str(uuid.uuid4())}
+
+    # Store the completed result behind an unguessable UUID so recipients can read it
+    # without an account. Running another research query still goes through plans.use_ai.
+    result_id = str(uuid.uuid4())
+    shared = {**result, "result_id": result_id, "shareable": True}
+    if _configured():
+        try:
+            async with httpx.AsyncClient(timeout=15) as client:
+                saved = await _rpc(client, "save_shared_research", {
+                    "p_id": result_id, "p_result": shared,
+                })
+            if saved.status_code != 200:
+                log.warning("shared research save failed: %s %s", saved.status_code, saved.text[:300])
+                shared["shareable"] = False
+        except Exception:
+            log.exception("shared research save failed")
+            shared["shareable"] = False
+    else:
+        shared["shareable"] = False
+    return shared
+
+
+@router.get("/api/shared-research/{result_id}")
+async def get_shared_research(result_id: str) -> dict:
+    try:
+        parsed_id = uuid.UUID(result_id)
+    except ValueError:
+        raise HTTPException(404, "Shared research not found.")
+    if not _configured():
+        raise HTTPException(503, "The API is not configured.")
+    async with httpx.AsyncClient(timeout=15) as client:
+        response = await _rpc(client, "get_shared_research", {"p_id": str(parsed_id)})
+    if response.status_code != 200:
+        log.error("get_shared_research failed: %s %s", response.status_code, response.text[:300])
+        raise HTTPException(502, "Shared research is temporarily unavailable.")
+    saved = response.json()
+    if not isinstance(saved, dict) or not saved:
+        raise HTTPException(404, "Shared research not found or its link has expired.")
+    return saved
 
 
 @router.post("/api/reports/country/{code}")
