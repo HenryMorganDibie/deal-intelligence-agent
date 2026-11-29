@@ -251,6 +251,8 @@ export type EvidenceItem = {
 
 export type ResearchResult = {
   result_id: string;
+  shareable?: boolean;
+  share_expires_at?: string;
   question: string;
   answer: string;
   mode: "llm" | "deterministic";
