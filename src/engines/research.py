@@ -742,6 +742,7 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
     """(parsed question, numbered evidence items)."""
     max_items = max(0, max_items)
     p = parse_question(question, today)
+    p["company_aliases"] = _resolve_company_aliases(p)
     deals, events = list(deals), list(events)
     items: list[dict] = []
 
@@ -972,33 +973,6 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
                 successful_queries += 1
             else:
                 log.error("research news search failed for %r: %s", planned_query, error)
-        # One adaptive follow-up is permitted only for named-company research with a detected gap.
-        # This adds at most one RSS request to the existing four-query plan; no extra Tavily call,
-        # article fetch batch, database write, or persistent cache is introduced.
-        relevant_gap_news = [
-            item for item in fetched_news
-            if not p.get("companies") or _company_evidence_match(
-                item, p["companies"], p.get("company_aliases")
-            )
-        ]
-        initial_gaps = identify_research_gaps(p, [*items, *relevant_gap_news])
-        follow_up_query = build_follow_up_query(p, initial_gaps) if successful_queries else None
-        p["research_gaps_before_follow_up"] = initial_gaps
-        p["follow_up_query"] = follow_up_query
-        if follow_up_query:
-            found, error = one(follow_up_query)
-            p["follow_up_attempted"] = True
-            if error is None:
-                fetched_news.extend(found)
-                successful_queries += 1
-                p["follow_up_succeeded"] = True
-            else:
-                p["follow_up_succeeded"] = False
-                log.warning("research follow-up search failed for %r: %s", follow_up_query, error)
-            p["query_plan"] = [*query_plan, follow_up_query]
-        else:
-            p["follow_up_attempted"] = False
-            p["follow_up_succeeded"] = False
         # De-duplicate across queries before relevance ranking; preserve publisher metadata.
         unique_news = {}
         for item in fetched_news:
@@ -1014,7 +988,7 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
             "successful_queries": successful_queries,
             "unique_results_before_filters": len(fetched_news),
             "provider_failures": max(0, executed_query_count - successful_queries),
-            "follow_up_queries": int(bool(follow_up_query)),
+            "follow_up_queries": 0,
         }
         log.info("research query plan completed: %d/%d successful, %d unique items",
                  successful_queries, len(query_plan), len(fetched_news))
@@ -1130,6 +1104,85 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
                 add("web", w["title"], w["text"], w["url"], w.get("date"), w["source"])
                 items[-1]["content_status"] = "search_extract"
         p.setdefault("query_execution", {})["web_results"] = len(web)
+
+        # After the initial RSS and open-web evidence is assembled, spend at most one
+        # additional Tavily request on the highest-priority unresolved company topic.
+        # The search is capped at six results and at most two public article pages are fetched.
+        initial_gaps = identify_research_gaps(p, items)
+        follow_up_query = build_follow_up_query(p, initial_gaps) if (successful_queries or web) else None
+        p["research_gaps_before_follow_up"] = initial_gaps
+        p["follow_up_query"] = follow_up_query
+        p["follow_up_attempted"] = bool(follow_up_query)
+        follow_up_web: list[dict] = []
+        fetched_follow_up_text: list[dict] = []
+        if follow_up_query:
+            try:
+                follow_up_web = web_search(follow_up_query, p, max_results=6)
+            except Exception as exc:
+                log.warning("research adaptive web search failed for %r: %s", follow_up_query, exc)
+                follow_up_web = []
+            seen_urls = {
+                str(item.get("url") or "").rstrip("/").casefold()
+                for item in items if item.get("url")
+            }
+            follow_up_web = [
+                item for item in follow_up_web
+                if item.get("url")
+                and str(item["url"]).rstrip("/").casefold() not in seen_urls
+                and _date_in_scope(item.get("date"), p)
+                and _company_evidence_match(item, p["companies"], p.get("company_aliases"))
+            ][:min(3, max_items)]
+            # Fetch only the two strongest publisher pages; search extracts remain usable
+            # when a publisher blocks automated reading.
+            if follow_up_web:
+                with ThreadPoolExecutor(max_workers=min(2, len(follow_up_web))) as article_pool:
+                    fetched_follow_up_text = list(article_pool.map(
+                        _fetch_article_content, follow_up_web[:2]
+                    ))
+            if len(items) + len(follow_up_web) > max_items:
+                items = items[:max(0, max_items - len(follow_up_web))]
+            for idx, candidate in enumerate(follow_up_web):
+                enriched = fetched_follow_up_text[idx] if idx < len(fetched_follow_up_text) else {
+                    **candidate, "content_status": "search_extract", "content_text": None,
+                }
+                body_text = enriched.get("content_text") or enriched.get("text") or enriched.get("snippet") or ""
+                if enriched.get("content_status") == "article_text_retrieved":
+                    body_text = (
+                        "Direct article text retrieved from the publisher page; this is not an independent "
+                        "verification of the claims. "
+                    ) + body_text
+                add("web_follow_up", enriched.get("title") or "Company research follow-up",
+                    body_text, enriched.get("url"), enriched.get("date"), enriched.get("source"))
+                items[-1]["content_status"] = enriched.get("content_status") or "search_extract"
+                items[-1]["search_phase"] = "adaptive_follow_up"
+                items[-1]["research_topic"] = initial_gaps[0] if initial_gaps else None
+                if enriched.get("content_url"):
+                    items[-1]["content_url"] = enriched["content_url"]
+            p["follow_up_succeeded"] = bool(follow_up_web)
+            p["follow_up_results"] = len(follow_up_web)
+            p["follow_up_article_texts"] = sum(
+                item.get("content_status") == "article_text_retrieved" for item in fetched_follow_up_text
+            )
+            if follow_up_query:
+                p["query_plan"] = [*query_plan, follow_up_query]
+        else:
+            p["follow_up_succeeded"] = False
+            p["follow_up_results"] = 0
+            p["follow_up_article_texts"] = 0
+
+        p["query_execution"] = {
+            "planned_queries": len(query_plan) + int(web_future is not None) + int(bool(follow_up_query)),
+            "successful_queries": successful_queries + int(bool(web)) + int(bool(follow_up_web)),
+            "provider_failures": max(0, len(query_plan) - successful_queries)
+                                + int(web_future is not None and not web)
+                                + int(bool(follow_up_query) and not follow_up_web),
+            "rss_planned_queries": len(query_plan),
+            "rss_successful_queries": successful_queries,
+            "web_searches": int(web_future is not None) + int(bool(follow_up_query)),
+            "web_results": len(web) + len(follow_up_web),
+            "follow_up_queries": int(bool(follow_up_query)),
+            "follow_up_results": len(follow_up_web),
+        }
     p["research_gaps"] = identify_research_gaps(p, items)
     return p, items[:max_items]
 
@@ -1167,6 +1220,27 @@ def _company_evidence_match(item: dict, companies: list[str], aliases: Optional[
     return False
 
 
+def _resolve_company_aliases(parsed: dict) -> dict:
+    """Read known canonical names and aliases without registering or persisting new entities."""
+    resolved: dict[str, list[str]] = {}
+    try:
+        from src.engines.entity_resolver import resolve_entity
+        for name in parsed.get("companies", [])[:2]:
+            entity = resolve_entity(name)
+            if not entity:
+                continue
+            values = [entity.get("canonical_name"), *(entity.get("aliases") or [])]
+            aliases = list(dict.fromkeys(
+                str(value).strip() for value in values
+                if isinstance(value, str) and value.strip() and value.strip().casefold() != name.casefold()
+            ))
+            if aliases:
+                resolved[name] = aliases[:8]
+    except Exception as exc:
+        log.debug("company alias resolution unavailable: %s", type(exc).__name__)
+    return resolved
+
+
 def _company_search_query(question: str, parsed: dict) -> str:
     """Build a compact, company-first query while retaining the user's requested research angle."""
     companies = parsed.get("companies") or []
@@ -1187,8 +1261,9 @@ def _company_search_query(question: str, parsed: dict) -> str:
     return f"({identity}) {angle} funding investment investors revenue partnership expansion acquisition grant company profile"
 
 
-def web_search(question: str, parsed: dict, client: Optional[httpx.Client] = None) -> list[dict]:
-    """Company-first open-web search with deterministic entity filtering; one basic Tavily request per question."""
+def web_search(question: str, parsed: dict, client: Optional[httpx.Client] = None,
+               max_results: int = 10) -> list[dict]:
+    """Company-first open-web search with deterministic entity filtering and a caller-bounded result count."""
     key = os.environ.get("TAVILY_API_KEY", "").strip()
     if not key:
         return []
@@ -1196,7 +1271,8 @@ def web_search(question: str, parsed: dict, client: Optional[httpx.Client] = Non
     query = _company_search_query(question, parsed)
     if names and names[0].lower() not in query.lower():
         query = f"{query} {names[0]}"
-    body = {"query": query[:380], "search_depth": "basic", "max_results": 10, "include_answer": False}
+    body = {"query": query[:380], "search_depth": "basic",
+            "max_results": max(1, min(10, int(max_results))), "include_answer": False}
     if parsed.get("since"):
         body["start_date"] = str(parsed["since"])[:10]
     if parsed.get("until"):

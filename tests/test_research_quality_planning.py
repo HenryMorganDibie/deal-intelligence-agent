@@ -126,30 +126,68 @@ def test_company_research_gap_detection_and_single_follow_up_query():
     assert build_follow_up_query({"companies": []}, gaps) is None
 
 
-def test_research_runs_at_most_one_adaptive_follow_up_for_company_gaps():
-    from src.engines.research import research
+def test_research_runs_one_bounded_adaptive_web_follow_up_for_company_gaps(monkeypatch):
+    import src.engines.research as research_mod
 
-    calls = []
+    rss_calls = []
+    web_calls = []
 
     def news(query, country):
-        calls.append(query)
-        if "official announcement investor relations" in query:
-            return [{
-                "title": "Acme announces Series A funding",
-                "snippet": "Acme announced an equity funding round with new investors.",
-                "url": "https://publisher.example/acme-series-a",
-                "publisher": "Publisher",
-                "date": "2026-11-20",
-            }]
+        rss_calls.append(query)
         return []
 
-    result = research("Acme company profile", live_news=True, news=news)
-    assert len(calls) <= 5
-    assert result["parsed"]["follow_up_attempted"] is True
-    assert result["parsed"]["follow_up_succeeded"] is True
-    assert result["parsed"]["query_execution"]["follow_up_queries"] == 1
-    assert result["parsed"]["query_execution"]["planned_queries"] == len(calls)
-    assert any(item["kind"] == "news" and "Acme" in item["title"] for item in result["evidence"])
+    def web_search(query, parsed, client=None, max_results=10):
+        web_calls.append((query, max_results))
+        return [{
+            "title": "Acme announces Series A funding and new investors",
+            "text": "Acme announced a Series A funding round with two new investors.",
+            "snippet": "Acme announced a Series A funding round with two new investors.",
+            "url": "https://publisher.example/acme-series-a",
+            "source": "publisher.example",
+            "date": "2026-11-20",
+        }]
+
+    monkeypatch.setattr(research_mod, "web_search", web_search)
+    monkeypatch.setattr(
+        research_mod, "_fetch_article_content",
+        lambda item: {
+            **item,
+            "content_status": "article_text_retrieved",
+            "content_text": "Acme announced a Series A funding round with two new investors.",
+            "content_url": item["url"],
+        },
+    )
+
+    result = research_mod.research("Acme company profile", live_news=True, news=news)
+    parsed = result["parsed"]
+    assert 1 <= len(rss_calls) <= 4
+    assert len(web_calls) == 1
+    assert web_calls[0][1] == 6
+    assert "Acme" in web_calls[0][0]
+    assert "equity funding and investors" in web_calls[0][0]
+    assert parsed["follow_up_attempted"] is True
+    assert parsed["follow_up_succeeded"] is True
+    assert parsed["follow_up_results"] == 1
+    assert parsed["query_execution"]["follow_up_queries"] == 1
+    assert parsed["query_execution"]["web_searches"] == 1
+    assert parsed["query_execution"]["rss_planned_queries"] == len(rss_calls)
+    assert "equity funding and investors" not in parsed["research_gaps"]
+    follow_up_items = [item for item in result["evidence"] if item.get("search_phase") == "adaptive_follow_up"]
+    assert len(follow_up_items) == 1
+    assert follow_up_items[0]["content_status"] == "article_text_retrieved"
+    assert "two new investors" in follow_up_items[0]["text"]
+
+
+def test_company_aliases_are_resolved_read_only(monkeypatch):
+    from src.engines import entity_resolver
+    from src.engines.research import _resolve_company_aliases
+
+    monkeypatch.setattr(entity_resolver, "resolve_entity", lambda name: {
+        "canonical_name": "Acme Holdings",
+        "aliases": ["Acme", "Acme Group"],
+    })
+    aliases = _resolve_company_aliases({"companies": ["Acme"]})
+    assert aliases == {"Acme": ["Acme Holdings", "Acme Group"]}
 
 
 def test_non_company_research_never_spends_follow_up_search_budget():
