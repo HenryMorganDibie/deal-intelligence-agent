@@ -62,10 +62,10 @@ def identify_research_gaps(parsed: dict, items: list[dict]) -> list[str]:
         for item in items
     ).casefold()
     topics = {
-        "equity funding and investors": r"\\b(funding|raised|raises|series [a-g]|seed round|investor|investment round)\\b",
-        "revenue and financial performance": r"\\b(revenue|turnover|sales|profit|financial results|earnings)\\b",
-        "acquisitions and exits": r"\\b(acquir|acquisition|merger|takeover|exit|divest)\\w*\\b",
-        "partnerships and commercial expansion": r"\\b(partner|partnership|distribution agreement|launch|expansion|market entry)\\w*\\b",
+        "equity funding and investors": r"\b(funding|raised|raises|series [a-g]|seed round|investor|investment round)\b",
+        "revenue and financial performance": r"\b(revenue|turnover|sales|profit|financial results|earnings)\b",
+        "acquisitions and exits": r"\b(acquir|acquisition|merger|takeover|exit|divest)\w*\b",
+        "partnerships and commercial expansion": r"\b(partner|partnership|distribution agreement|launch|expansion|market entry)\w*\b",
     }
     requested = parsed.get("deal_types") or []
     if requested:
