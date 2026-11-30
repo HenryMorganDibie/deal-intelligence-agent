@@ -4,6 +4,11 @@
     "since": "2026-11-23",
     "reason": "preferred feed: stale since 2026-10-08"
   },
+  "Business Daily Africa": {
+    "url": "https://news.google.com/rss/search?q=site%3Abusinessdailyafrica.com%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
+    "since": "2026-11-30",
+    "reason": "preferred feed: HTTPStatusError 404"
+  },
   "Launch Base Africa": {
     "url": "https://news.google.com/rss/search?q=site%3Alaunchbaseafrica.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
     "since": "2026-11-29",
