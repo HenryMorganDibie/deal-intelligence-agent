@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { NairaRate } from "../../lib/catalog";
 import { renewalTerms } from "../../lib/legal";
-import { planFeatures, approxDollars, defaultCurrency, money, priceOf, type CatalogPlan, type Currency } from "../../lib/pricing";
+import { planFeatures, approxDollars, INSTITUTIONAL_FROM_USD_YEAR, defaultCurrency, money, priceOf, type CatalogPlan, type Currency } from "../../lib/pricing";
 
 type Props = {
   catalog: CatalogPlan[];
@@ -55,7 +55,13 @@ export function PricingTable({ catalog, current = null, onChoose, busy = null, r
               </div>
               <p className="mt-1 text-sm text-[color:var(--muted)]">{info?.blurb}</p>
               <p className="mt-5">
-                {price === null ? (
+                {price === null && p.id === "institutional" ? (
+                  <>
+                    <span className="text-sm text-[color:var(--muted)]">From </span>
+                    <span className="font-display text-3xl font-semibold">{money(INSTITUTIONAL_FROM_USD_YEAR, "USD")}</span>
+                    <span className="text-sm text-[color:var(--muted)]"> / year</span>
+                  </>
+                ) : price === null ? (
                   <span className="font-display text-2xl font-semibold">Contact us</span>
                 ) : price === 0 ? (
                   <span className="font-display text-3xl font-semibold">{money(0, currency)}</span>
