@@ -1028,3 +1028,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMCS.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMCSA.CA"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMER.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMFR.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMI.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMPP.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMURFIT.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SMWF.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNA.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNFC.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNFI.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNH.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNP.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SNT.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNTS.BV"}
