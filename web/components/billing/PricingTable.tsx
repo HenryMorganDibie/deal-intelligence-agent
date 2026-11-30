@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { NairaRate } from "../../lib/catalog";
 import { renewalTerms } from "../../lib/legal";
-import { planFeatures, approxDollars, INSTITUTIONAL_FROM_USD_YEAR, defaultCurrency, money, priceOf, type CatalogPlan, type Currency } from "../../lib/pricing";
+import { planFeatures, approxDollars, FOUNDING_NOTE, defaultCurrency, money, priceOf, type CatalogPlan, type Currency } from "../../lib/pricing";
 
 type Props = {
   catalog: CatalogPlan[];
@@ -55,13 +55,7 @@ export function PricingTable({ catalog, current = null, onChoose, busy = null, r
               </div>
               <p className="mt-1 text-sm text-[color:var(--muted)]">{info?.blurb}</p>
               <p className="mt-5">
-                {price === null && p.id === "institutional" ? (
-                  <>
-                    <span className="text-sm text-[color:var(--muted)]">From </span>
-                    <span className="font-display text-3xl font-semibold">{money(INSTITUTIONAL_FROM_USD_YEAR, "USD")}</span>
-                    <span className="text-sm text-[color:var(--muted)]"> / year</span>
-                  </>
-                ) : price === null ? (
+                {price === null ? (
                   <span className="font-display text-2xl font-semibold">Contact us</span>
                 ) : price === 0 ? (
                   <span className="font-display text-3xl font-semibold">{money(0, currency)}</span>
@@ -72,6 +66,9 @@ export function PricingTable({ catalog, current = null, onChoose, busy = null, r
                   </>
                 )}
               </p>
+              {price && (p.id === "pro" || p.id === "team") ? (
+                <p className="mt-1 text-xs font-medium text-verified" data-testid={`founding-${p.id}`}>{FOUNDING_NOTE}</p>
+              ) : null}
               {currency === "NGN" && price && rate ? (
                 <p className="mt-1 text-xs text-[color:var(--muted)]">
                   {approxDollars(price, rate.perUsd)} {yearly ? "a year" : "a month"} at ₦{rate.perUsd.toLocaleString("en-US", { maximumFractionDigits: 2 })} per $1

@@ -24,13 +24,13 @@ export type Currency = "NGN" | "USD";
 /** Used only if the database cannot be reached, so the page still renders; the database is the source of truth. */
 export const FALLBACK_CATALOG: CatalogPlan[] = [
   { id: "free", label: "Free", monthly_requests: 30, seats: 1, self_serve: false, price_month_ngn: 0, price_year_ngn: 0, price_month_usd: 0, price_year_usd: 0, currencies: ["NGN"] },
-  { id: "pro", label: "Pro", monthly_requests: 3000, seats: 1, self_serve: true, price_month_ngn: 35000, price_year_ngn: 350000, price_month_usd: 25, price_year_usd: 250, currencies: ["NGN"] },
-  { id: "team", label: "Team", monthly_requests: 15000, seats: 5, self_serve: true, price_month_ngn: 275000, price_year_ngn: 2750000, price_month_usd: 199, price_year_usd: 1990, currencies: ["NGN"] },
+  { id: "pro", label: "Pro", monthly_requests: 3000, seats: 1, self_serve: true, price_month_ngn: 15000, price_year_ngn: 150000, price_month_usd: 11, price_year_usd: 110, currencies: ["NGN"] },
+  { id: "team", label: "Team", monthly_requests: 15000, seats: 5, self_serve: true, price_month_ngn: 75000, price_year_ngn: 750000, price_month_usd: 54, price_year_usd: 540, currencies: ["NGN"] },
   { id: "institutional", label: "Institutional", monthly_requests: 100000, seats: 25, self_serve: false, price_month_ngn: null, price_year_ngn: null, price_month_usd: null, price_year_usd: null, currencies: ["NGN"] },
 ];
 
-/** Institutional is sold by contract, so it shows a starting price rather than a checkout price. */
-export const INSTITUTIONAL_FROM_USD_YEAR = 5000;
+/** Shown under the Pro and Team prices: early subscribers keep today's price for at least a year. */
+export const FOUNDING_NOTE = "Founding price, locked for 12 months";
 
 export const PLAN_FEATURES: Record<CatalogPlan["id"], { blurb: string; features: string[] }> = {
   free: {
