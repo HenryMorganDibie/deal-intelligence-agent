@@ -803,7 +803,12 @@ def reclassify(deal: dict) -> Optional[dict]:
         parties_fix.update(fix)
         deal = {**deal, **fix}
     change = _reclassify_type(deal, headline)
-    return {**parties_fix, **(change or {})} if (parties_fix or change) else None
+    from src.engines import deal_quality
+    q = deal_quality.review({**deal, **parties_fix, **(change or {})})
+    if q and "excluded" in q:
+        return q
+    combined = {**parties_fix, **(change or {}), **(q or {})}
+    return combined or None
 
 
 def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
@@ -1020,13 +1025,13 @@ SECTORS: tuple[tuple[str, str], ...] = (
     ("fintech", r"fintech|payments?|mobile\s+money|wallet|neobank|digital\s+bank|lending\s+app|remittance|bnpl|insurtech|crypto"),
     ("banking", r"\bbank(ing)?\b|microfinance|lender|tier\s+1|deposit"),
     ("insurance", r"insur(ance|er)|reinsur|takaful|assurance"),
-    ("energy", r"energy|power|solar|electricity|renewable|wind\s+farm|hydro|utility|grid|mini-grid|off-grid"),
+    ("energy", r"energy|\bpower\b|solar|electricity|renewable|wind\s+farm|hydro|utility|grid|mini-grid|off-grid"),
     ("oil_gas", r"(?<!non-)(?<!non )\boil\b|\bgas\b|petroleum|refinery|upstream|downstream|lng|crude|oilfield"),
     ("mining", r"mining|\bmine\b|gold|copper|lithium|cobalt|platinum|iron\s+ore|bauxite|manganese"),
     ("telecom", r"telecom|telco|mobile\s+operator|\bmtn\b|airtel|safaricom|vodacom|orange|fibre|fiber|data\s+cent(er|re)|tower"),
     ("agriculture", r"agri|agritech|farm|food\s+security|cocoa|coffee|tea\b|fertili[sz]er|poultry|crop|dairy"),
     ("healthcare", r"health|hospital|pharma|clinic|medical|healthtech|diagnostic|drug"),
-    ("logistics", r"logistics|delivery|freight|shipping|supply\s+chain|port\b|trucking|courier|last-mile"),
+    ("logistics", r"logistics|delivery|freight|shipping|supply\s+chain|\bports?\b|trucking|courier|last-mile"),
     ("mobility", r"mobility|ride-hailing|electric\s+vehicle|\bevs?\b|motorbike|e-bike|transport"),
     ("ecommerce_retail", r"e-commerce|ecommerce|retail|marketplace|supermarket|grocery|b2b\s+commerce|fmcg|consumer\s+goods"),
     ("real_estate", r"real\s+estate|property|proptech|housing|reit\b|mortgage|\bmalls?\b|shopping\s+(?:centre|center)|"
@@ -1034,8 +1039,9 @@ SECTORS: tuple[tuple[str, str], ...] = (
                     r"\bdevelopers?\b.{0,30}\b(?:homes|houses|units)\b|\bhomes\b"),
     ("infrastructure", r"infrastructure|toll\s+road|airport|railway|rail\b|bridge\b|water\s+utility"),
     ("education", r"edtech|education|school|university|learning"),
-    ("media_tech", r"media|software|saas|\bai\b|artificial\s+intelligence|cloud|cybersecurity|gaming|streaming"),
-    ("manufacturing", r"manufactur|cement|steel|factory|industrial|plastics|packaging"),
+    ("media_tech", r"\bmedia\b|software|saas|\bai\b|artificial\s+intelligence|cloud|cybersecurity|gaming|streaming"),
+    ("manufacturing", r"manufactur|cement|steel|factory|industrial|plastics|packaging|beverages?|brewer(?:y|ies)?|"
+                      r"bottl(?:er|ing)|textiles?|tobacco|food\s+(?:process\w*|manufactur\w*|producer)|tyres?|tires?"),
     ("hospitality", r"hotel|hospitality|tourism|restaurant"),
 )
 _SECTOR_RE = [(name, re.compile(rf"(?:{pat})", re.IGNORECASE)) for name, pat in SECTORS]
@@ -1416,7 +1422,8 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
     if deal_type == "ipo" and amount and not re.search(
             r"(?i)\b(?:(?:rais\w*|offer\w*|ipo)\s+(?:of\s+|worth\s+|up\s+to\s+)?|(?:listing|float)\s+(?:to\s+raise\s+)?)"
             r"(?:US\$|\$|€|£|₦|N\d|R\d|KSh|USD)"
-            r"|(?:billion|million|bn|m)\s+(?:ipo|offer\w*|listing|float)\b", deal_title):
+            r"|(?:billion|million|bn|mn|m)\s+(?:[A-Za-z’']+\s+){0,3}(?:ipo|offer\w*|listing|float)\b"
+            r"|\blaunch\w*\s+(?:an?\s+)?(?:US\$|\$|€|£|₦|R\d|KSh|USD)", deal_title):
         amount = currency = None                 # the figure is a company or asset value, not the offer size
 
     # Funding wording that is really debt or a fund close.
@@ -1773,6 +1780,11 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
     if deal["deal_type"] in ("equity_funding", "debt_financing") and (fix := beneficiary_target_fix(deal)) \
             and "target" in fix:
         deal["target"] = fix["target"]
+    from src.engines import deal_quality
+    if (q := deal_quality.review(deal)):
+        if "excluded" in q:
+            return None
+        deal.update(q)
     deal["id"] = deal_id(deal)
     # Last-mile invariant: a series numeral alone is never a valid fund target.
     if deal["deal_type"] == "fund_raise" and re.fullmatch(r"(?i)(?:ii|iii|iv|v|vi|vii|viii|ix|x)", str(deal.get("target") or "").strip()):
@@ -1828,7 +1840,10 @@ def _merged_type(a: dict, b: dict) -> str:
 
 
 def merge(existing: dict, new: dict) -> dict:
-    """Combine two reports of one deal: keep known fields, the most advanced stage, every source."""
+    """Combine two reports of one deal: keep known fields, the most advanced stage, every source. A reviewed record
+    keeps every field a reviewer set; a new report only adds its sources, investors and countries."""
+    if existing.get("reviewed_on"):
+        return _merge_rest(dict(existing), existing, new)
     out = dict(existing)
     for k, v in new.items():
         # Review markers belong to the stored record; an incoming report never hides or re-points it.

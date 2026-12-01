@@ -1,0 +1,93 @@
+"""Regressions from the audit of deals collected 20 November to 1 December 2026: real headlines, what was stored, and
+what the rules now do. Each case is a record that was wrong in the data."""
+import pytest
+
+from src.engines import deal_quality
+from src.engines import deals as dl
+
+
+def extract(headline: str):
+    return dl.extract_deal(headline, published="2026-11-30", url="https://example.com/a", publisher="Test")
+
+
+@pytest.mark.parametrize("headline", [
+    "MTN Ghana invests GH₵23.6m in girls in ICT, supports 15,000 girls across 13 regions",            # CSR
+    "LRB Invests KSh17.3 Million in Kenyan Volleyball, Boosting Women's Sport",                        # sponsorship
+    "Côte d'Ivoire : Gagnoa, Amadou Koné investit El Hadj Ballo Adama chef central des Sénoufo du Gôh",  # enthronement
+    "Share Purchase Agreement Namibia: A 2026 Guide to Risk, Price and Closing",                        # explainer
+    "Business Rescue Asset Purchase South Africa Guide",
+    "Gold Fields has injected more than $5bn into Tarkwa Mine over 30 years – MD",                     # cumulative
+    "Nasarawa attracts $2.3bn investments in seven years — Abdullahi",
+    "Ignite Energy Access Secures $30m Five-Currency Hedge in Landmark African Distributed Energy Financing",
+    "Elon Musk Claims 'USAID Bought Thousands of Journalists' as NYT Reporter Revisits South Sudan Deal",
+    "NGX Listing: Those Who Invested Just ₦5,250 Will Receive Same Protection As Those Who Invested Billions",
+    "Tamara Lands $400M as Africa, Mideast Raise $552.6M",                                             # roundup
+    "Tanzanian Billionaire Buys One of Nairobi's Biggest Malls for KSh 7.5 Billion",                   # no name
+    "Cape Town International Airport gets R11.4 billion investment as a new competitor is built around it",
+    "Verizon Reportedly in Talks to Buy Fidium in $6 Billion Fibre Deal",                              # not Africa
+    "Gulftainer completes Suksawat Terminal acquisition in Bangkok",
+    "Borrower-In-Chief Tinubu Commits Nigeria To Fresh $500m World Bank Loan Repayments Until 2050",
+])
+def test_not_a_transaction(headline):
+    assert extract(headline) is None
+
+
+@pytest.mark.parametrize("headline,expected", [
+    ("Nyle, Epic Edges back Kenyan beverage maker African Originals with $423,000", {"target": "African Originals"}),
+    ("Aeon doubles pre-seed funding to $2m as Launch Africa, Octerra back Nigerian cyber defence startup", {"target": "Aeon"}),
+    ("VP Capital Invests In Nigeria-Based Biochar Carbon Removal By AirSmat", {"target": "AirSmat"}),
+    ("Health Textiles Nigeria secures $13 million commitment for U.S. financing to scale mosquito net production",
+     {"target": "Health Textiles Nigeria"}),
+    ("EBRD invests up to US$ 75 million in African Development Partners IV", {"target": "African Development Partners IV"}),
+    ("China–Africa Development Fund takes 15% stake in Sailun Egypt subsidiary", {"buyer": "China–Africa Development Fund"}),
+    ("KBRA To Acquire Capital Intelligence Ratings And Expand Coverage Across The Middle East And North Africa",
+     {"target": "Capital Intelligence Ratings"}),
+    ("Kenyans secure Ksh8.44 billion stake in Dangote refinery", {"target": "Dangote refinery", "buyer": "Kenyan investors"}),
+    ("Top Africa Fund Manager Buys Grit’s Embassy, Data-Center Assets", {"buyer": None, "buyer_description": "Top Africa Fund Manager"}),
+    ("AfDB approves $13.6M credit line for Mauritanian SMEs via BCI", {"target": "BCI", "deal_type": "debt_financing"}),
+    ("Horizon Egypt secures EGP 15.5bn financing from NBE, Ajman Bank for SA’ADA New Cairo",
+     {"deal_type": "debt_financing"}),
+    ("Maroc : Laprophan lève 220 millions $ en Bourse pour financer son expansion", {"deal_type": "ipo"}),
+    ("Kenya Airways plans to raise $1.5 billion from investor in 2027", {"stage": "rumoured"}),
+    ("Coca-Cola HBC completes Coca-Cola Beverages Africa acquisition", {"sector": "manufacturing"}),
+])
+def test_parties_types_and_stage_are_corrected(headline, expected):
+    d = extract(headline)
+    assert d, headline
+    for k, v in expected.items():
+        assert d.get(k) == v, (headline, k, d.get(k))
+
+
+def test_sector_words_need_word_boundaries():
+    assert dl.classify_sector("TrustBank Amanah secures funding to support businesses") != "logistics"   # "Support"
+    assert dl.classify_sector("Renaissance Energy secures $4.3bn to empower contractors") == "energy"       # via "Energy"
+    assert dl.classify_sector("Firm to empower women traders") is None                                     # not "power"
+
+
+def test_a_reviewed_record_keeps_its_fields_when_a_new_report_arrives():
+    reviewed = {"id": "x", "deal_type": "acquisition", "target": "Waterfront Karen Mall", "buyer": "Ally Awadh",
+                "country": "KE", "sector": "real_estate", "reviewed_on": "2026-12-01",
+                "sources": [{"url": "https://a"}], "investors": ["Ally Awadh"], "countries": ["KE"]}
+    report = {"id": "x", "deal_type": "equity_funding", "target": "Waterfront Karen Mall", "buyer": None, "country": "TZ",
+              "sector": None, "sources": [{"url": "https://b"}], "investors": [], "countries": ["TZ"]}
+    out = dl.merge(reviewed, report)
+    assert out["deal_type"] == "acquisition" and out["country"] == "KE" and out["buyer"] == "Ally Awadh"
+    assert [s["url"] for s in out["sources"]] == ["https://a", "https://b"]          # the new source is still kept
+    assert deal_quality.review({**reviewed, "headline": "LRB invests in Kenyan Volleyball"}) is None
+
+
+def test_stored_records_are_cleaned_by_the_same_rules():
+    stored = {"deal_type": "equity_funding", "target": "ICT", "buyer": "MTN Ghana", "sector": "telecom",
+              "headline": "MTN Ghana invests GH₵23.6m in girls in ICT, supports 15,000 girls across 13 regions"}
+    assert "excluded" in dl.reclassify(stored)
+    real = {"deal_type": "equity_funding", "target": "Trella", "sector": "logistics", "stage": "completed",
+            "headline": "Trella Raises $22M to Expand Regional Freight and Logistics Operations"}
+    assert not (dl.reclassify(real) or {}).get("excluded")
+
+
+def test_ipo_amounts_and_the_listing_market():
+    a = extract("Burkinabe tycoon Idrissa Nassa's Coris launches $105 million Ivorian bank IPO")
+    b = extract("Coris Bank Côte d'Ivoire Plans $105M IPO as Group Expands")
+    assert (a["country"], a["amount_usd"]) == ("CI", 105e6)          # the bank's market, not its owner's
+    assert dl.same_transaction(a, b)                                  # one IPO, reported twice
+    assert extract("Ghana’s Fidelity Bank launches $135mn IPO ahead of December listing")["amount_usd"] == 135e6
