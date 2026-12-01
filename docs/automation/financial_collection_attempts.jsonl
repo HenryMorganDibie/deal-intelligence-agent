@@ -1040,3 +1040,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNP.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SNT.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNTS.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SNU.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SNV.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SOGC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SOGEGH.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SOH.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SOL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SOT.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-01", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46488_SOVEREIGN_TRUST_INSURANCE_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "SOVRENINS.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SPA.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SPG.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SPHC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SPHT.CA"}

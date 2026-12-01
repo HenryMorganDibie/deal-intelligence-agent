@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T16:29:07.017568+00:00",
+  "updated_at": "2026-12-01T04:57:14.110507+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 90,
+      "new_review_items_today": 47,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 3,
+      "new_review_items_today": 1,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,17 +48,17 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 365,
-      "new_observations_today": 1,
-      "unreviewed_flagged_observations": 51,
+      "observations_collected": 371,
+      "new_observations_today": 6,
+      "unreviewed_flagged_observations": 52,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
     {
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 378,
-      "entities": 589,
+      "relationships": 384,
+      "entities": 599,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,27 +177,22 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 365,
-    "new_rows": 1,
+    "collected_tickers": 371,
+    "new_rows": 6,
     "failures": [
-      "SMFR.CA",
-      "SMI.CS",
-      "SMPP.CA",
-      "SMURFIT.LG",
-      "SMWF.NR",
-      "SNA.CS",
-      "SNFC.CA",
-      "SNFI.CA",
-      "SNH.JO",
-      "SNP.CS",
-      "SNTS.BV"
+      "SNU.JO",
+      "SOGC.BV",
+      "SOGEGH.GH",
+      "SOT.CS",
+      "SPA.JO",
+      "SPHC.BV"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 589,
-    "relationships": 378,
-    "source_links": 530,
+    "nodes": 599,
+    "relationships": 384,
+    "source_links": 539,
     "most_connected": [
       {
         "name": "Afreximbank",
