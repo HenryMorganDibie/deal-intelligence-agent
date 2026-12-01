@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T20:28:08.270525+00:00",
+  "updated_at": "2026-12-01T08:34:11.840064+00:00",
   "current": {
-    "company": "Kenya Power",
-    "company_url": "/companies?name=Kenya%20Power",
-    "headline": "City county fined Sh20m for dumping waste at Kenya Power offices",
+    "company": "Nigeria Airways",
+    "company_url": "/companies?name=Nigeria%20Airways",
+    "headline": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
     "deal_type": "regulatory_action",
     "amount_usd": null,
-    "country": "KE",
-    "sector": "energy",
-    "announced": "2026-11-29",
+    "country": "NG",
+    "sector": null,
+    "announced": "2026-11-30",
     "score": 53.9,
     "independent_stories": 1,
     "transaction_records": 0,
@@ -22,28 +22,28 @@
     ],
     "sources": [
       {
-        "publisher": "Business Daily",
-        "title": "City county fined Sh20m for dumping waste at Kenya Power offices",
-        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQjdvWmxhV1dTR0tWMFhZWFNWUkN6MnJ6blF5Y1N2cTJHR0FaNmxjd0xtNW1lZTRoMzRjTDgzdDE0UVA0S2lYeTBMVDQ2bC12TWtmdkpnU1l2Sl9yLVcxeG9KQ3FYZUxYTEUyU3dyM3c1RHI4T19WeHVMV0ZSRkV2N2thNXZPc0t1Ym9uLTJUb01WTWtacWJSVUFjcGNNR1ZPdGg4ZVhSUTZWT2JQTHg4WGdnWS1fZl9tMktUWmpsUHR6cFk?oc=5",
-        "date": "2026-11-29",
+        "publisher": "Vanguard News",
+        "title": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeTVPWXo4TndNWW1wN2EzYmdFWjUzLVlMMTBmM0s0a1dqWnJaUGwtMzM0WHdleXJYS0YzVElhRnBoampEQl9xZ1AwdmZhekt6cjhmMW15aTFDYmJ2d2pEUGI1dkRWcTNMaGJ3VWVuSFJXeGJ3NFo2SjhxWl9NRnBqU2ZRRTAyNkZwMExhSGI5TVNleFZyMjhySVdkd2t4Tmgz0gGmAUFVX3lxTE1iQmRBSGRiUjU5OEZ1Sm0tdFpHNW91ODdkV3VUWFVhdWdoZGl5eU1Kbkl0MERhbGpvM2NJWVJMZTNNbGE4N09sV3JxVW1nSm5wVldiQV9jRFgwaUFSOXI1VjNiRUxqUVA4ZktYRmNBV0o2eTgwX1pkaWUzRjNKZVg5RE8ybXdPN0U1MWVabVNJd2RMNUV0allFVWExNURDd3hFQVBZcVE?oc=5",
+        "date": "2026-11-30",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-11-23",
-    "period_end": "2026-11-29",
-    "selected_at": "2026-11-30T20:28:08.267960+00:00",
+    "period_start": "2026-11-24",
+    "period_end": "2026-11-30",
+    "selected_at": "2026-12-01T08:34:11.836935+00:00",
     "selection_version": 5,
     "companies": [
       {
-        "company": "Kenya Power",
-        "company_url": "/companies?name=Kenya%20Power",
-        "headline": "City county fined Sh20m for dumping waste at Kenya Power offices",
+        "company": "Nigeria Airways",
+        "company_url": "/companies?name=Nigeria%20Airways",
+        "headline": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
         "deal_type": "regulatory_action",
         "amount_usd": null,
-        "country": "KE",
-        "sector": "energy",
-        "announced": "2026-11-29",
+        "country": "NG",
+        "sector": null,
+        "announced": "2026-11-30",
         "score": 53.9,
         "independent_stories": 1,
         "transaction_records": 0,
@@ -56,70 +56,63 @@
         ],
         "sources": [
           {
-            "publisher": "Business Daily",
-            "title": "City county fined Sh20m for dumping waste at Kenya Power offices",
-            "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPQjdvWmxhV1dTR0tWMFhZWFNWUkN6MnJ6blF5Y1N2cTJHR0FaNmxjd0xtNW1lZTRoMzRjTDgzdDE0UVA0S2lYeTBMVDQ2bC12TWtmdkpnU1l2Sl9yLVcxeG9KQ3FYZUxYTEUyU3dyM3c1RHI4T19WeHVMV0ZSRkV2N2thNXZPc0t1Ym9uLTJUb01WTWtacWJSVUFjcGNNR1ZPdGg4ZVhSUTZWT2JQTHg4WGdnWS1fZl9tMktUWmpsUHR6cFk?oc=5",
-            "date": "2026-11-29",
+            "publisher": "Vanguard News",
+            "title": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeTVPWXo4TndNWW1wN2EzYmdFWjUzLVlMMTBmM0s0a1dqWnJaUGwtMzM0WHdleXJYS0YzVElhRnBoampEQl9xZ1AwdmZhekt6cjhmMW15aTFDYmJ2d2pEUGI1dkRWcTNMaGJ3VWVuSFJXeGJ3NFo2SjhxWl9NRnBqU2ZRRTAyNkZwMExhSGI5TVNleFZyMjhySVdkd2t4Tmgz0gGmAUFVX3lxTE1iQmRBSGRiUjU5OEZ1Sm0tdFpHNW91ODdkV3VUWFVhdWdoZGl5eU1Kbkl0MERhbGpvM2NJWVJMZTNNbGE4N09sV3JxVW1nSm5wVldiQV9jRFgwaUFSOXI1VjNiRUxqUVA4ZktYRmNBV0o2eTgwX1pkaWUzRjNKZVg5RE8ybXdPN0U1MWVabVNJd2RMNUV0allFVWExNURDd3hFQVBZcVE?oc=5",
+            "date": "2026-11-30",
             "kind": "corporate_event"
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-23",
-        "period_end": "2026-11-29",
-        "selected_at": "2026-11-30T20:28:08.267960+00:00",
+        "period_start": "2026-11-24",
+        "period_end": "2026-11-30",
+        "selected_at": "2026-12-01T08:34:11.836935+00:00",
         "selection_version": 5
       },
       {
-        "company": "Coronation Insurance",
-        "company_url": "/companies?name=Coronation%20Insurance",
-        "headline": "NGX suspends trading in Coronation Insurance shares ahead of voluntary delisting",
-        "deal_type": "regulatory_action",
+        "company": "COCOBOD",
+        "company_url": "/companies?name=COCOBOD",
+        "headline": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
+        "deal_type": "leadership_change",
         "amount_usd": null,
-        "country": "NG",
-        "sector": "insurance",
-        "announced": "2026-11-28",
-        "score": 62.42,
-        "independent_stories": 2,
+        "country": "GH",
+        "sector": "agriculture",
+        "announced": "2026-11-30",
+        "score": 53.0,
+        "independent_stories": 1,
         "transaction_records": 0,
-        "related_events": 2,
+        "related_events": 1,
         "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "2 distinct source-linked corporate event(s) found in the period",
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
           "Selected from corporate-event monitoring, not the transaction headline feed"
         ],
         "sources": [
           {
-            "publisher": "Nairametrics",
-            "title": "NGX suspends trading in Coronation Insurance shares ahead of voluntary delisting",
-            "url": "https://nairametrics.com/2026/11/28/ngx-suspends-trading-in-coronation-insurance-shares-ahead-of-voluntary-delisting/",
-            "date": "2026-11-28",
-            "kind": "corporate_event"
-          },
-          {
-            "publisher": "ThisDay Nigeria",
-            "title": "Coronation Insurance Advances Court-sanctioned Scheme at N2.88 Per Share",
-            "url": "https://www.thisdaylive.com/2026/11/26/coronation-insurance-advances-court-sanctioned-scheme-at-n2-88-per-share/",
-            "date": "2026-11-26",
+            "publisher": "MyJoyOnline",
+            "title": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
+            "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOHFCTW5idC1PTm0wWmF3MDR0LWNOOS05RWxJaWQtR3lIMWYzNGhBWjlRcDVsZ2p2aWdMckNucW9paERNMDVuX1g0NUQ3UWFTTm52Z2l4RUd6Q1hHMjk4aHhodk9jS2o1aWZFVFo2TTBOZUlJMVVCcHREelVQNXRmRU5sWlYwSzJIZEZyRHM0X2JXUU8xZlFzQUVVaUpkUUM3a3VSNXBITktXRG00bDVia0VqWTNSWVQ2?oc=5",
+            "date": "2026-11-30",
             "kind": "corporate_event"
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-23",
-        "period_end": "2026-11-29",
-        "selected_at": "2026-11-30T20:28:08.267960+00:00",
+        "period_start": "2026-11-24",
+        "period_end": "2026-11-30",
+        "selected_at": "2026-12-01T08:34:11.836935+00:00",
         "selection_version": 5
       },
       {
-        "company": "Kenya Airways",
-        "company_url": "/companies?name=Kenya%20Airways",
-        "headline": "Kenya Airways Issues Profit Warning, Projects 25% Drop in 2026 Earnings",
+        "company": "Sasini",
+        "company_url": "/companies?name=Sasini",
+        "headline": "Sasini Issues Third Profit Warning in Five Years",
         "deal_type": "earnings_surprise",
         "amount_usd": null,
         "country": "KE",
         "sector": null,
-        "announced": "2026-11-27",
-        "score": 49.54,
+        "announced": "2026-11-30",
+        "score": 52.4,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -131,120 +124,113 @@
         ],
         "sources": [
           {
-            "publisher": "Uzalendo News",
-            "title": "Kenya Airways Issues Profit Warning, Projects 25% Drop in 2026 Earnings",
-            "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNRzNXdnNQcVZRclgxT3RMSkFGMEIwODVQX1dZeC1ReXJXQ2RKRUpYeFVJaW51MUVPNnZ5RFNneHBBR2lyQWdvTWVheTg1cnVEYXJ0M0xNY3dydFJrWGt3QlBnaGtSNUVnOHNfR2NHMUdLT2JEWU4zQTVHWS1aemdPT0g5ODZ1X29IbERTYUJPcjd6M29WclJ3Vm1vRXE?oc=5",
-            "date": "2026-11-27",
+            "publisher": "The Kenyan Wallstreet",
+            "title": "Sasini Issues Third Profit Warning in Five Years",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBKQlB1a2RBeDVTQl9yOE5ENUQ2QWRKSzRJam9RbUJKTEJfS2V2YW5iQk9nTVJ0ZXR4S3NST3pRNVA1b2xsTnhLT1Q1MjdWT1ZLeTUwWXI0QzdGanNUR09Tb2NZbkE5Zw?oc=5",
+            "date": "2026-11-30",
             "kind": "corporate_event"
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-23",
-        "period_end": "2026-11-29",
-        "selected_at": "2026-11-30T20:28:08.267960+00:00",
+        "period_start": "2026-11-24",
+        "period_end": "2026-11-30",
+        "selected_at": "2026-12-01T08:34:11.836935+00:00",
         "selection_version": 5
       },
       {
-        "company": "Dangote Refinery",
-        "company_url": "/companies?name=Dangote%20Refinery",
-        "headline": "Nigerian stocks lost N7 Trillion as investors liquidate ahead of Dangote Refinery debut",
-        "deal_type": "distressed_asset",
+        "company": "Société Générale",
+        "company_url": "/companies?name=Soci%C3%A9t%C3%A9%20G%C3%A9n%C3%A9rale",
+        "headline": "Cameroun : l’État s’apprête à boucler un prêt syndiqué pour refinancer le rachat de Société Générale",
+        "deal_type": "debt_restructuring",
         "amount_usd": null,
-        "country": "NG",
-        "sector": "oil_gas",
-        "announced": "2026-11-26",
-        "score": 55.66,
-        "independent_stories": 2,
-        "transaction_records": 0,
-        "related_events": 2,
-        "reasons": [
-          "Corporate signal: distressed asset",
-          "Event rule confidence: 0.80",
-          "2 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Nairametrics",
-            "title": "Nigerian stocks lost N7 Trillion as investors liquidate ahead of Dangote Refinery debut",
-            "url": "https://nairametrics.com/2026/11/26/nigerian-stocks-lost-n7-trillion-as-investors-liquidate-ahead-of-dangote-refinery-debut/",
-            "date": "2026-11-26",
-            "kind": "corporate_event"
-          },
-          {
-            "publisher": "Legit News",
-            "title": "Dangote Refinery Secures SEC Approval for IPO Share Allocation, Moves Closer to Stock Market Debut",
-            "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOQ1hGLTJOYUxNYUxsYWxNaWVRVUZBRTNJMG1JNVpFS1E0QmpfTmxYWWdVNGxhaUNWR1l4OWdlempCbGVoN1RIZmxEWWhoVWo1VWFWSEwwRk9raUpyWWtaR2JWal9hb3ZaUWt4STdkVXZiajY1UV81dlpPcFJkTWZkYjlxNE94YlREZEo1UDdpZFEtcWs4TVRGNWVhYnh5cENPazZmSWxrX0F3Wkl0X2dNNFpZVlZZRU5fZktBWDhrSlY0bkxDNDJVOWpyalplcC1iai1DQXVmcU5lUS1EbExxWnMzOXl3M28?oc=5",
-            "date": "2026-11-24",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-23",
-        "period_end": "2026-11-29",
-        "selected_at": "2026-11-30T20:28:08.267960+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Keystone Bank",
-        "company_url": "/companies?name=Keystone%20Bank",
-        "headline": "BREAKING: CBN appoints Murtala Mohammed as acting CEO of Keystone Bank",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": "banking",
-        "announced": "2026-11-26",
-        "score": 49.16,
+        "country": "CM",
+        "sector": null,
+        "announced": "2026-11-30",
+        "score": 47.6,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
         "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
+          "Corporate signal: debt restructuring",
+          "Event rule confidence: 0.72",
           "1 distinct source-linked corporate event(s) found in the period",
           "Selected from corporate-event monitoring, not the transaction headline feed"
         ],
         "sources": [
           {
-            "publisher": "Nairametrics",
-            "title": "BREAKING: CBN appoints Murtala Mohammed as acting CEO of Keystone Bank",
-            "url": "https://nairametrics.com/2026/11/26/cbn-appoints-murtala-mohammed-as-acting-ceo-of-keystone-bank/",
-            "date": "2026-11-26",
+            "publisher": "EcoMatin",
+            "title": "Cameroun : l’État s’apprête à boucler un prêt syndiqué pour refinancer le rachat de Société Générale",
+            "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOEVkRmF2NEFqaXpKUXY5Ymw0TVVmUEpjcGtsYWVIbEIwV0ZIWllBcXBtcWlTQzg5V2hjX0pJd1NZQ25jcWw2b2V6NXhzVWZIbElZTklNRFJSVENpZWc3NTVNRG9yTWFzdzNQYkZkQ25KOUJVWEcwYU5ZWEJWV3FpRjMzSnJrZmdNRXc4QWxjREc4SVh4am1lV3ducGx4d2hUbV9LcHRaMmVKeUpCYUo5Tl9qQWt5XzZZ?oc=5",
+            "date": "2026-11-30",
             "kind": "corporate_event"
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-23",
-        "period_end": "2026-11-29",
-        "selected_at": "2026-11-30T20:28:08.267960+00:00",
+        "period_start": "2026-11-24",
+        "period_end": "2026-11-30",
+        "selected_at": "2026-12-01T08:34:11.836935+00:00",
+        "selection_version": 5
+      },
+      {
+        "company": "General Bank",
+        "company_url": "/companies?name=General%20Bank",
+        "headline": "Financement bancaire : EDC orchestre un prêt syndiqué de 250 milliards de FCFA pour le rachat de General Bank of Cameroon",
+        "deal_type": "debt_restructuring",
+        "amount_usd": null,
+        "country": "CM",
+        "sector": "banking",
+        "announced": "2026-11-30",
+        "score": 47.6,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: debt restructuring",
+          "Event rule confidence: 0.72",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "leconomie.info",
+            "title": "Financement bancaire : EDC orchestre un prêt syndiqué de 250 milliards de FCFA pour le rachat de General Bank of Cameroon",
+            "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPNW05dUxkdGFGeFZtbFhYY0hza3RyajVDeDJGYl93bWJzbEtubXk2dHBSQnBqalFjUjFDTXdkRzIzS0Y2V2RXOFNYVGlrNHFNZzBjekJUSXIzLVE4U0l4LXV5ZTVWeS1EaW1DQURIRWw5cEhWZE5jTnJFSEdYZUw0TDBJVVRSdDdsZ3B4X3RYX0trOVhkRkhkZzVva2pyanczajJSQjVDanc5Qktnb25kbXI3a0J4allsSDhveVBjT3NEREVBOWdobGRCUkM0WG5OVUtmUExlMnZkRnZWckJJd2lxWi0?oc=5",
+            "date": "2026-11-30",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-11-24",
+        "period_end": "2026-11-30",
+        "selected_at": "2026-12-01T08:34:11.836935+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
-        "company": "Perseus Mining",
-        "score": 48.71,
+        "company": "Kenya Power",
+        "score": 52.47,
         "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Saham Bank",
-        "score": 44.21,
+        "company": "Coronation Insurance",
+        "score": 60.99,
         "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period"
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "2 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "SOGB",
-        "score": 47.59,
+        "company": "Kenya Airways",
+        "score": 48.11,
         "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.88",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -8176,6 +8162,241 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Nigeria Airways",
+      "company_url": "/companies?name=Nigeria%20Airways",
+      "headline": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+      "deal_type": "regulatory_action",
+      "amount_usd": null,
+      "country": "NG",
+      "sector": null,
+      "announced": "2026-11-30",
+      "score": 53.9,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: regulatory action",
+        "Event rule confidence: 0.93",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Vanguard News",
+          "title": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeTVPWXo4TndNWW1wN2EzYmdFWjUzLVlMMTBmM0s0a1dqWnJaUGwtMzM0WHdleXJYS0YzVElhRnBoampEQl9xZ1AwdmZhekt6cjhmMW15aTFDYmJ2d2pEUGI1dkRWcTNMaGJ3VWVuSFJXeGJ3NFo2SjhxWl9NRnBqU2ZRRTAyNkZwMExhSGI5TVNleFZyMjhySVdkd2t4Tmgz0gGmAUFVX3lxTE1iQmRBSGRiUjU5OEZ1Sm0tdFpHNW91ODdkV3VUWFVhdWdoZGl5eU1Kbkl0MERhbGpvM2NJWVJMZTNNbGE4N09sV3JxVW1nSm5wVldiQV9jRFgwaUFSOXI1VjNiRUxqUVA4ZktYRmNBV0o2eTgwX1pkaWUzRjNKZVg5RE8ybXdPN0U1MWVabVNJd2RMNUV0allFVWExNURDd3hFQVBZcVE?oc=5",
+          "date": "2026-11-30",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-11-24",
+      "period_end": "2026-11-30",
+      "selected_at": "2026-12-01T08:34:11.836935+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "Nigeria Airways",
+          "company_url": "/companies?name=Nigeria%20Airways",
+          "headline": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": null,
+          "announced": "2026-11-30",
+          "score": 53.9,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Vanguard News",
+              "title": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeTVPWXo4TndNWW1wN2EzYmdFWjUzLVlMMTBmM0s0a1dqWnJaUGwtMzM0WHdleXJYS0YzVElhRnBoampEQl9xZ1AwdmZhekt6cjhmMW15aTFDYmJ2d2pEUGI1dkRWcTNMaGJ3VWVuSFJXeGJ3NFo2SjhxWl9NRnBqU2ZRRTAyNkZwMExhSGI5TVNleFZyMjhySVdkd2t4Tmgz0gGmAUFVX3lxTE1iQmRBSGRiUjU5OEZ1Sm0tdFpHNW91ODdkV3VUWFVhdWdoZGl5eU1Kbkl0MERhbGpvM2NJWVJMZTNNbGE4N09sV3JxVW1nSm5wVldiQV9jRFgwaUFSOXI1VjNiRUxqUVA4ZktYRmNBV0o2eTgwX1pkaWUzRjNKZVg5RE8ybXdPN0U1MWVabVNJd2RMNUV0allFVWExNURDd3hFQVBZcVE?oc=5",
+              "date": "2026-11-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-24",
+          "period_end": "2026-11-30",
+          "selected_at": "2026-12-01T08:34:11.836935+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "COCOBOD",
+          "company_url": "/companies?name=COCOBOD",
+          "headline": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "GH",
+          "sector": "agriculture",
+          "announced": "2026-11-30",
+          "score": 53.0,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "MyJoyOnline",
+              "title": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOHFCTW5idC1PTm0wWmF3MDR0LWNOOS05RWxJaWQtR3lIMWYzNGhBWjlRcDVsZ2p2aWdMckNucW9paERNMDVuX1g0NUQ3UWFTTm52Z2l4RUd6Q1hHMjk4aHhodk9jS2o1aWZFVFo2TTBOZUlJMVVCcHREelVQNXRmRU5sWlYwSzJIZEZyRHM0X2JXUU8xZlFzQUVVaUpkUUM3a3VSNXBITktXRG00bDVia0VqWTNSWVQ2?oc=5",
+              "date": "2026-11-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-24",
+          "period_end": "2026-11-30",
+          "selected_at": "2026-12-01T08:34:11.836935+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Sasini",
+          "company_url": "/companies?name=Sasini",
+          "headline": "Sasini Issues Third Profit Warning in Five Years",
+          "deal_type": "earnings_surprise",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": null,
+          "announced": "2026-11-30",
+          "score": 52.4,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "The Kenyan Wallstreet",
+              "title": "Sasini Issues Third Profit Warning in Five Years",
+              "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBKQlB1a2RBeDVTQl9yOE5ENUQ2QWRKSzRJam9RbUJKTEJfS2V2YW5iQk9nTVJ0ZXR4S3NST3pRNVA1b2xsTnhLT1Q1MjdWT1ZLeTUwWXI0QzdGanNUR09Tb2NZbkE5Zw?oc=5",
+              "date": "2026-11-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-24",
+          "period_end": "2026-11-30",
+          "selected_at": "2026-12-01T08:34:11.836935+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Société Générale",
+          "company_url": "/companies?name=Soci%C3%A9t%C3%A9%20G%C3%A9n%C3%A9rale",
+          "headline": "Cameroun : l’État s’apprête à boucler un prêt syndiqué pour refinancer le rachat de Société Générale",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "CM",
+          "sector": null,
+          "announced": "2026-11-30",
+          "score": 47.6,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "EcoMatin",
+              "title": "Cameroun : l’État s’apprête à boucler un prêt syndiqué pour refinancer le rachat de Société Générale",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQOEVkRmF2NEFqaXpKUXY5Ymw0TVVmUEpjcGtsYWVIbEIwV0ZIWllBcXBtcWlTQzg5V2hjX0pJd1NZQ25jcWw2b2V6NXhzVWZIbElZTklNRFJSVENpZWc3NTVNRG9yTWFzdzNQYkZkQ25KOUJVWEcwYU5ZWEJWV3FpRjMzSnJrZmdNRXc4QWxjREc4SVh4am1lV3ducGx4d2hUbV9LcHRaMmVKeUpCYUo5Tl9qQWt5XzZZ?oc=5",
+              "date": "2026-11-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-24",
+          "period_end": "2026-11-30",
+          "selected_at": "2026-12-01T08:34:11.836935+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "General Bank",
+          "company_url": "/companies?name=General%20Bank",
+          "headline": "Financement bancaire : EDC orchestre un prêt syndiqué de 250 milliards de FCFA pour le rachat de General Bank of Cameroon",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "CM",
+          "sector": "banking",
+          "announced": "2026-11-30",
+          "score": 47.6,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "leconomie.info",
+              "title": "Financement bancaire : EDC orchestre un prêt syndiqué de 250 milliards de FCFA pour le rachat de General Bank of Cameroon",
+              "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPNW05dUxkdGFGeFZtbFhYY0hza3RyajVDeDJGYl93bWJzbEtubXk2dHBSQnBqalFjUjFDTXdkRzIzS0Y2V2RXOFNYVGlrNHFNZzBjekJUSXIzLVE4U0l4LXV5ZTVWeS1EaW1DQURIRWw5cEhWZE5jTnJFSEdYZUw0TDBJVVRSdDdsZ3B4X3RYX0trOVhkRkhkZzVva2pyanczajJSQjVDanc5Qktnb25kbXI3a0J4allsSDhveVBjT3NEREVBOWdobGRCUkM0WG5OVUtmUExlMnZkRnZWckJJd2lxWi0?oc=5",
+              "date": "2026-11-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-24",
+          "period_end": "2026-11-30",
+          "selected_at": "2026-12-01T08:34:11.836935+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Kenya Power",
+          "score": 52.47,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Coronation Insurance",
+          "score": 60.99,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "2 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Kenya Airways",
+          "score": 48.11,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
