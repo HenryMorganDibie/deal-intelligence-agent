@@ -1072,6 +1072,43 @@ def _listing_for(name: str, ticker: Optional[str], country: Optional[str]) -> Op
     return markets.resolve(snap, name, country)
 
 
+# Exchanges whose statements are read live from filings: their last good copy is kept for when the exchange is down.
+_STORED_STATEMENT_EXCHANGES = {"ngx", "nse"}
+
+
+async def _statements_fallback(profile: dict, listing: Optional[dict]) -> None:
+    """Keep the last good statements of a filing-based listing, and serve that copy, dated, when the exchange returns
+    none (NGX's data API stopped answering on 1 December 2026 and every Lagos profile lost its statements)."""
+    ref = profile.get("listing") or listing or {}
+    exchange, symbol = str(ref.get("exchange") or "").lower(), str(ref.get("symbol") or "").upper()
+    if exchange not in _STORED_STATEMENT_EXCHANGES or not symbol or not _configured():
+        return
+    key = f"{exchange}:{symbol}"
+    try:
+        async with httpx.AsyncClient(timeout=8) as client:
+            if profile.get("financials"):
+                await _rpc(client, "save_listing_statements", {"p_listing": key, "p_data": {
+                    "financials": profile["financials"], "filings": profile.get("filings") or []}})
+                return
+            r = await _rpc(client, "get_listing_statements", {"p_listing": key})
+    except Exception as e:                            # the live profile stands; the copy is a bonus
+        log.warning("stored statements unavailable for %s: %s", key, e)
+        return
+    saved = r.json() if r.status_code == 200 else None
+    if not isinstance(saved, dict) or not saved.get("financials"):
+        return
+    day = str(saved.get("saved_at") or "")[:10]
+    fin = dict(saved["financials"])
+    fin["source"] = f"{fin.get('source') or 'Exchange statements'} (stored copy, last read {day})"
+    fin["stored_copy"] = {"saved_at": saved.get("saved_at"),
+                          "note": f"The exchange did not answer; these are the statements as last read on {day}."}
+    profile["financials"] = fin
+    if not profile.get("filings"):
+        profile["filings"] = saved.get("filings") or []
+    profile.pop("financials_note", None)
+    profile.setdefault("sources", []).append(fin["source"])
+
+
 @router.get("/api/companies/profile")
 async def company(name: str = Query(..., min_length=1, max_length=120), ticker: Optional[str] = None,
                   country: Optional[str] = None, cik: Optional[int] = None,
@@ -1095,6 +1132,7 @@ async def company(name: str = Query(..., min_length=1, max_length=120), ticker: 
         listing = await run_in_threadpool(_listing_for, name, ticker, country)
     profile = await run_in_threadpool(company_profile.build, name, ticker.upper() if ticker else None, country,
                                       deals(), cik, None, listing, None, False)
+    await _statements_fallback(profile, listing)
     profile["valuation"] = market_risk.valuation_view(profile.get("name") or name, deals(), profile)
     # Official records naming the company: competition-authority merger decisions and development-finance
     # investment disclosures (dated, linked to the publisher's own document).
