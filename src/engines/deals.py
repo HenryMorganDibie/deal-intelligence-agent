@@ -2964,6 +2964,11 @@ def is_company_name(name: Optional[str]) -> bool:
         return True
     if any(w in _PROJECT_WORDS for w in lowered) and not any(w in _ANCHOR_WORDS for w in lowered):
         return False
+    # "Kenya Pipeline Company", "Nigerian National Petroleum Corporation": three or more capitalised words ending in a
+    # legal form name a company, even when the other words are a place and a sector.
+    if len(words) >= 3 and all(w[:1].isupper() for w in words) and lowered[-1] in ("company", "corporation", "plc",
+                                                                               "limited", "ltd"):
+        return True
     meaningful = [w for w in lowered if w and w not in _EMPTY_WORDS and not _is_place(w) and not _is_descriptor(w)
                   and not _LEGAL.match(w)]
     if meaningful:

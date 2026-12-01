@@ -1,5 +1,7 @@
 """Regressions from the audit of deals collected 20 November to 1 December 2026: real headlines, what was stored, and
 what the rules now do. Each case is a record that was wrong in the data."""
+import re
+
 import pytest
 
 from src.engines import deal_quality
@@ -93,10 +95,30 @@ def test_ipo_amounts_and_the_listing_market():
     assert extract("Ghana’s Fidelity Bank launches $135mn IPO ahead of December listing")["amount_usd"] == 135e6
 
 
-def test_a_middle_east_and_africa_publication_does_not_make_a_deal_african():
-    src = [{"publisher": "Food Business Middle East & Africa", "url": "https://x"}]
-    chomps = {"deal_type": "equity_funding", "target": "Chomps", "buyer": "Sixth Street", "country": None, "sources": src,
-              "headline": "Chomps secures US$350M investment from Sixth Street for expansion"}
-    assert "excluded" in deal_quality.review(chomps)
-    nigerian = {**chomps, "target": "Chi Ltd", "headline": "Nigeria's Chi Ltd secures $50M from Sixth Street"}
-    assert not (deal_quality.review(nigerian) or {}).get("excluded")
+def test_a_national_company_name_is_a_company():
+    from src.engines.deals import resolve_company
+    assert resolve_company("Kenya Pipeline Company")[1] is None
+
+
+
+@pytest.mark.parametrize("headline", [
+    "Platinum Credit raises $7.48M in Uganda's first corporate bond since 2013",
+    "Airtel Money Gets $200m Investment, To List In 4 Years",
+    "Africa Go Green Fund provides $18m debt facility for Rwanda cold storage",
+    "Citibank grants N500 million loan to Nigerian microfinance bank",
+    "Afreximbank Extends US$ 36.4mn Loan for Uganda's AFCON Stadium",
+    "Logistique : Bénin Terminal lève 75 millions d’euros auprès d’un pool bancaire",
+    "Ethiopia’s Tulu Kapi Gold Mine Gets $135mln Finance",
+])
+def test_real_deals_are_not_caught_by_the_new_rules(headline):
+    d = extract(headline)
+    assert d is None or not (deal_quality.review(d) or {}).get("excluded"), headline
+    stored = {"deal_type": "debt_financing" if re.search(r"(?i)loan|facility|lève|finance", headline) else "equity_funding",
+              "target": None, "headline": headline, "buyer": None}
+    assert not (deal_quality.review(stored) or {}).get("excluded", "").startswith("reviewed: a cumulative"), headline
+
+
+def test_a_description_before_the_name_keeps_the_name():
+    d = {"deal_type": "acquisition", "target": "Africa’s Largest Coffee Chain", "buyer": "Abraaj",
+         "headline": "Africa’s Largest Coffee Chain Java House Acquired by Dubai Firm Abraaj"}
+    assert deal_quality.review(d)["target"] == "Java House"

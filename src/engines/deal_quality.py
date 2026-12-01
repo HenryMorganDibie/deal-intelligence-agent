@@ -16,15 +16,16 @@ _PROPER = r"[A-Z][\w&'’.-]*(?:\s+(?:[A-Z][\w&'’.-]*|of|de|du|&))*"
 
 _SOCIAL = re.compile(
     r"(?i)\b(?:girls?|boys|women['’]?s\s+(?:sport|football|team|league)|volleyball|basketball|netball|rugby|athletics|"
-    r"stadium|journalists|traditional\s+ruler|member\s+associations|scholarships?|bursar(?:y|ies)|orphans?|"
+    r"journalists|traditional\s+ruler|member\s+associations|scholarships?|bursar(?:y|ies)|orphans?|"
     r"orphanages?|widows)\b")
 _GUIDE = re.compile(r"(?i)\b(?:a\s+\d{4}\s+guide|guide\s+to|(?<!\w)guide$|explainer|checklist|what\s+to\s+know|"
                     r"how\s+to\s+(?:buy|sell|invest|acquire|raise))\b|\bguide\b(?=.*\b(?:risk|closing|price)\b)")
 _CUMULATIVE = re.compile(
     r"(?i)\bover\s+(?:the\s+)?(?:past\s+|last\s+)?\d+\s+years\b|"
-    r"\bin\s+(?:the\s+)?(?:past\s+|last\s+)?(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+years\b|"
+    r"(?<!list\s)(?<!ipo\s)\bin\s+(?:the\s+)?(?:past\s+|last\s+)?(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+years"
+    r"(?:\s+of\s+\w+)?\s*(?:[—–,-]|$|\bsays\b)|"
     r"\bhas\s+(?:injected|poured|invested)\s+(?:more\s+than|over|about|nearly)?\b|"
-    r"\bsince\s+(?:inception|its\s+founding|its\s+launch|\d{4})\b|\bso\s+far\s+this\s+year\b|\bto\s+date\b")
+    r"\bsince\s+(?:inception|its\s+founding|its\s+launch)\b|\bso\s+far\s+this\s+year\b|\bto\s+date\b")
 _INVESTITURE = re.compile(r"(?i)\binvesti(?:t|r|e|ture)\b.{0,90}\bchef\b|\bchef\s+(?:central|supérieur|de\s+canton|"
                           r"traditionnel|coutumier)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
@@ -59,17 +60,15 @@ _IPO = re.compile(r"(?i)\blève\b.{0,50}\ben\s+bourse\b|\braises?\b.{0,50}\b(?:o
 _PLANNED = re.compile(r"(?i)\b(?:plans?|seeks?|aims?|targets?|looks?|hopes?|wants?|intends?)\s+to\s+raise\b|"
                       r"\bto\s+raise\b.{0,60}\b(?:in|by)\s+20\d\d\b")
 _STAKE_IN = re.compile(r"\bstake\s+in\s+(?P<t>[A-Z][\w'’&-]*(?:\s+(?:[A-Z][\w'’&-]*|refinery|bank|plc))*)")
-_LENDER_NAME = re.compile(r"(?i)\b(?:bank|banque|afreximbank|ifc|afdb|ebrd|eib|bii|fmo|proparco|dfc|nbe|cib|"
-                          r"ecobank|stanbic|absa|nedbank|equity\s+bank|kcb)\b")
+_LENDER_NAME = re.compile(r"(?i)(?:bank|banque)\b|\b(?:fund|fonds|afreximbank|ifc|afdb|ebrd|eib|bii|fmo|proparco|dfc|nbe|cib|"
+                          r"ecobank|stanbic|absa|nedbank|kcb|exim|development\s+finance|investment\s+corporation)\b|"
+                          r"\b(?:hungary|china|india|japan|korea|saudi|kuwait|abu\s+dhabi|qatar|uae|france|germany)\b")
 _VERB_AFTER_SUBJECT = re.compile(r"\s+(?:raises?|secures?|lands?|closes?|bags?|gets?|doubles?|extends?|obtains?|"
                                  r"announces?)\b")
 
 
 _NOT_A_NAME = re.compile(r"(?i)^(?:just|this|that|now|also|has|have|is)\b|\b(?:raised?|raises|secures?|secured|lands?|"
                          r"landed|closes?|closed|gets?|got|bags?|bagged|usd|million|billion)\b")
-
-
-_MIXED_REGION = re.compile(r"(?i)middle\s+east|\bmea\b|\bgulf\b|\bglobal\b|\bworld\b|\binternational\b")
 
 
 def _excluded(reason: str) -> dict:
@@ -96,14 +95,7 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a funding roundup, not one transaction")
     if dtype == "investment_opportunity":
         return None                              # solicitations follow their own rules
-    # A publication covering the Middle East and Africa (or the world) carries non-African deals too: with no
-    # African country, place or institution anywhere in the reports, the deal is not African.
-    pubs = [str(x.get("publisher") or "") for x in deal.get("sources") or []]
-    if not deal.get("country") and pubs and all(_MIXED_REGION.search(p) for p in pubs):
-        from src.engines import deals as dl
-        if not dl.african_text_link(deal):
-            return _excluded("no African company, investor or market in the reports")
-    if _SOCIAL.search(h):
+    if _SOCIAL.search(h) or (re.search(r"(?i)\bstadium\b", h) and dtype != "debt_financing"):
         return _excluded("social spending or sponsorship, not a transaction")
     if _CUMULATIVE.search(h):
         return _excluded("a cumulative total over years, not one transaction")
@@ -124,7 +116,11 @@ def review(deal: dict) -> Optional[dict]:
         fix["buyer"] = (who[:-1] if who.endswith("s") and not who.endswith("ese") else who) + " investors"
         target = fix["target"]
     if target and _GENERIC_TARGET.search(target.strip()):
-        return _excluded("a description, not a named company")
+        m = re.search(re.escape(target) + r"\s+(?P<n>" + _PROPER + r")", h)
+        if m and not _NOT_A_NAME.search(m.group("n")):
+            fix["target"] = target = re.split(r"\s+(?:Acquired|Bought|Sold|Raises|Secures)\b", m.group("n"))[0]
+        else:
+            return _excluded("a description, not a named company")
     # A company named after its description ("back Kenyan beverage maker African Originals"), or the headline's
     # subject ("Aeon doubles pre-seed funding ... back Nigerian cyber defence startup").
     if target and target.lower().startswith("undisclosed "):
@@ -210,6 +206,8 @@ def review(deal: dict) -> Optional[dict]:
     # Spending on an asset by its owner, with no investor: capital expenditure, not a deal.
     final_target = fix.get("target", target)
     has_party = fix.get("buyer", buyer) or fix.get("buyer_description") or deal.get("buyer_description") or deal.get("investors")
-    if dtype == "equity_funding" and final_target and _ASSET_SPEND.search(final_target.strip()) and not has_party:
+    if dtype == "equity_funding" and final_target and _ASSET_SPEND.search(final_target.strip()) and not has_party \
+            and re.search(r"(?i)\b(?:investment|expansion)\b", h) \
+            and not re.search(r"(?i)\b(?:financ\w*|loan|credit|lève|raises?|secures?|bonds?)\b", h):
         return _excluded("spending on an asset, not a transaction")
     return fix or None
