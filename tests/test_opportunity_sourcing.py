@@ -1,4 +1,6 @@
 """Opportunity sourcing: which real headlines are solicitations, how reports combine, and stored records."""
+import pytest
+
 from src.engines import opportunities as op
 
 
@@ -71,3 +73,21 @@ def test_bid_rounds_name_the_offering_party_and_sector():
     assert op.extract(item("Guinea seeks investors for $3.8bn of road, rail and solar projects at Simandou summit"))["target"] \
         == "$3.8bn of road, rail and solar projects"
     assert op.extract(item("Business: Uganda seeks investors to boost mineral value addition"))["headline"].startswith("Uganda")
+
+
+@pytest.mark.parametrize("title", [
+    "Kenya targets private investors to power industrial growth ambitions",
+    "Kenya Seeks Private Investment To Accelerate Africa's Clean Energy Transition",
+    "Ghana seeks investors to drive its economic transformation agenda",
+])
+def test_purposes_aimed_at_broad_goals_are_general_calls(title):
+    assert op.extract(item(title)) is None
+
+
+@pytest.mark.parametrize("title", [
+    "Uganda seeks investors to boost mineral value addition",
+    "Kenya seeks investors to accelerate growth of its special economic zones",
+    "Nigeria seeks partners to build a gas pipeline for industrial growth",
+])
+def test_purposes_with_a_sector_need_or_an_asset_stay(title):
+    assert op.extract(item(title)) is not None, title

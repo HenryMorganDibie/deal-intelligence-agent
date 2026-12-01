@@ -17,10 +17,12 @@ const NAV = [
 ];
 
 export function SiteNav() {
-  // Open app goes through sign-in to the app's Deals page: a signed-in visitor is forwarded straight on, and a
+  // Sign in goes through sign-in to the app's Deals page: a signed-in visitor is forwarded straight on, and a
   // signed-out one signs in first instead of landing on the public deals list, which looks like the app but is not.
   // Public navigation stays independent of account and subscription lookups.
   const appHref = "/account?next=%2Fdeals";
+  // Sign-up is visible at every width: most first visits from a newsletter or a shared link are on a phone.
+  const signUpHref = "/account?mode=sign-up&next=%2Fdeals";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -62,8 +64,11 @@ export function SiteNav() {
           <a href={LINKS.methodology} className="btn btn-ghost hidden h-9 px-3.5 text-sm xl:inline-flex">
             Methodology
           </a>
-          <a href={appHref} className="btn btn-primary hidden h-9 px-3.5 text-sm sm:inline-flex">
-            Open app
+          <a href={appHref} className="btn btn-ghost hidden h-9 px-3.5 text-sm sm:inline-flex">
+            Sign in
+          </a>
+          <a href={signUpHref} className="btn btn-primary h-9 px-3 text-sm sm:px-3.5">
+            Sign up
           </a>
           <button
             type="button"
@@ -97,12 +102,16 @@ export function SiteNav() {
                 {n.label}
               </a>
             ))}
+            <a href={LINKS.methodology} onClick={() => setOpen(false)}
+               className="py-3 text-[0.9375rem] text-[color:var(--muted)] hover:text-[color:var(--text)]">
+              Methodology
+            </a>
             <div className="mt-2 flex gap-2 pb-2">
-              <a href={LINKS.methodology} className="btn btn-ghost h-10 flex-1 text-sm">
-                Methodology
+              <a href={appHref} className="btn btn-ghost h-10 flex-1 text-sm">
+                Sign in
               </a>
-              <a href={appHref} className="btn btn-primary h-10 flex-1 text-sm">
-                Open app
+              <a href={signUpHref} className="btn btn-primary h-10 flex-1 text-sm">
+                Sign up free
               </a>
             </div>
           </Container>

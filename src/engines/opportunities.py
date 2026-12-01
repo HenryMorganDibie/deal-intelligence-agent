@@ -8,7 +8,8 @@ totals. A headline is an opportunity only when all of these hold:
   * the object is specific: a project, an asset, a sector or a bid round ("for a $26bn gas pipeline", "to build AI
     data centres"), not just a place or an event ("woos investors to Ghana at a summit");
   * it is placed in an African country;
-  * it does not report a completed deal (raises, secures, acquires) or a call for more investment in general.
+  * it does not report a completed deal (raises, secures, acquires) or a call for more investment in general,
+    including one aimed at a broad goal ("seeks investors to power industrial growth ambitions").
 Reports of one opportunity by several outlets are combined into one record with every source.
 """
 from __future__ import annotations
@@ -52,6 +53,21 @@ _GENERAL = re.compile(
     r"(?i)\b(?:more|greater|increased|additional|sustained)\s+(?:investment|funding|investors)\b|\bcalls?\s+for\b|"
     r"\binvestment\s+climate\b|\bconducive\b|\benabling\s+environment\b|\bban\b|\bbans\b|\bsupport\s+to\s+fight\b|"
     r"\bhate\s+speech\b|\bmisinformation\b|\bcampaign\s+against\b|\bvictims\b|\belection")
+# A purpose aimed at a broad goal rather than an object: "seeks investors to power industrial growth ambitions",
+# "to accelerate Africa's clean energy transition". These are general calls for investment. A purpose aimed at a
+# sector need ("to boost electricity supply", "to boost mineral value addition") or naming an asset stays.
+_PURPOSE = re.compile(
+    r"(?i)^\s*to\s+(?:power|accelerate|boost|drive|support|fuel|grow|spur|strengthen|deepen|expand|transform|achieve|"
+    r"meet|close|bridge|unlock|advance|promote|enhance|improve|reach|reali[sz]e|revive|scale(?:\s+up)?|speed\s+up|"
+    r"tackle|address|diversify|industriali[sz]e|moderni[sz]e|stimulate|catalyse|catalyze|deliver)\b")
+_GOAL = re.compile(
+    r"(?i)\b(?:growth|ambitions?|transition|agenda|goals?|targets?|vision|transformation|development|"
+    r"industriali[sz]ation|economy|economic|prosperity|future|recovery|aspirations?|plans?|strategy)\b")
+_CONCRETE = re.compile(
+    r"(?i)\b(?:projects?|pipelines?|refiner(?:y|ies)|ports?|seaports?|terminals?|rail(?:way)?s?|standard\s+gauge|"
+    r"roads?|highways?|bridges?|airports?|plants?|factor(?:y|ies)|mines?|blocks?|fields?|data\s+cent(?:re|er)s?|"
+    r"hospitals?|dams?|parks?|zones?|estates?|stakes?|shares?|concessions?|(?:bid|licensing)\s+round|"
+    r"farms?|hubs?|facilit(?:y|ies)|hotels?|satellites?)\b")
 _COMPLETED = re.compile(
     r"(?i)\b(?:raises?|raised|secures?|secured|closes?|closed|acquires?|acquired|completes?|completed|bags?|lands?|"
     r"signs?|signed|inks?|injects?|invested|commits?|committed|backs|backed|wins?|won|approves?|approved|"
@@ -119,6 +135,8 @@ def extract(item: dict) -> Optional[dict]:
         what = _object_phrase(title, m.end())
         if not _SPECIFIC.search(what):
             return None                                 # "woos investors to Ghana", "seeks funding for a campaign"
+        if _PURPOSE.match(title[m.end():]) and _GOAL.search(what) and not _CONCRETE.search(what):
+            return None                                 # "seeks investors to power industrial growth ambitions"
         party = _soliciting_party(title, m.start())
     else:
         status = "Open for bids"

@@ -632,3 +632,13 @@ test("on Free the financial model shows Monte Carlo and LBO as Pro features", as
   await page.getByRole("tab", { name: "Comparables and LBO" }).click();
   await expect(page.getByText("A sponsor case on this company", { exact: false })).toBeVisible();
 });
+
+test("sign-up is visible in the site header on a phone, without opening the menu", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/");
+  const signUp = page.getByRole("banner").getByRole("link", { name: "Sign up", exact: true });
+  await expect(signUp).toBeVisible();
+  await expect(signUp).toHaveAttribute("href", /\/account\?mode=sign-up/);
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Sign up free" })).toBeVisible();
+});
