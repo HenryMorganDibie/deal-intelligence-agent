@@ -10,8 +10,11 @@ export const metadata: Metadata = {
   description: "Request a demonstration, discuss a pilot, or ask about the methodology and evaluation data.",
 };
 
-export default async function ContactPage(props: { searchParams?: Promise<{ topic?: string }> }) {
+export default async function ContactPage(props: { searchParams?: Promise<{ topic?: string; ref?: string }> }) {
   const searchParams = await props.searchParams;
+  // A partner link (?ref=boardlot) is carried into the request so the inbox shows who sent the visitor.
+  const ref = /^[a-z0-9][a-z0-9_-]{0,39}$/i.test(searchParams?.ref ?? "") ? searchParams!.ref!.toLowerCase() : undefined;
+  const refQuery = ref ? `&ref=${ref}` : "";
   const topic = CONTACT_TOPICS.some(([k]) => k === searchParams?.topic) ? (searchParams?.topic as ContactTopic) : "demo";
   return (
     <>
@@ -28,7 +31,7 @@ export default async function ContactPage(props: { searchParams?: Promise<{ topi
             {REQUESTS.map((r) => (
               <a
                 key={r.key}
-                href={`?topic=${r.key}#form`}
+                href={`?topic=${r.key}${refQuery}#form`}
                 className="panel group block p-6 transition-colors hover:bg-white/[0.02]"
               >
                 <h2 className="h3 flex items-center justify-between gap-3">
@@ -40,7 +43,7 @@ export default async function ContactPage(props: { searchParams?: Promise<{ topi
             ))}
           </div>
           <div className="mt-8">
-            <ContactForm initialTopic={topic} />
+            <ContactForm initialTopic={topic} referral={ref} />
           </div>
           <section aria-labelledby="senders-title" className="mt-12 border-t hairline pt-8">
             <h2 id="senders-title" className="h3">Emails we send</h2>

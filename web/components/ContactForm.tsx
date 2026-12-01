@@ -6,7 +6,7 @@ import { post } from "../lib/market";
 import { CONTACT_EMAIL, CONTACT_TOPICS, type ContactTopic } from "../lib/site";
 
 /** The site's contact form: sends to the team's inbox through the API, so it works without a mail app. */
-export function ContactForm({ initialTopic = "demo" }: { initialTopic?: ContactTopic }) {
+export function ContactForm({ initialTopic = "demo", referral }: { initialTopic?: ContactTopic; referral?: string }) {
   const [topic, setTopic] = useState<ContactTopic>(initialTopic);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -27,7 +27,7 @@ export function ContactForm({ initialTopic = "demo" }: { initialTopic?: ContactT
     try {
       const r = await post<{ sent: boolean; reply_to: string | null }>("/api/contact", {
         topic, name: name.trim(), email: email.trim(), organisation: organisation.trim() || null, message: message.trim(),
-        website, elapsed_ms: Date.now() - opened.current,
+        website, elapsed_ms: Date.now() - opened.current, ref: referral || null,
       });
       setDone(`Thank you. Your request has been sent${r.reply_to ? `, and the reply will go to ${r.reply_to}` : ""}.`);
       setMessage("");

@@ -90,3 +90,24 @@ def test_bots_are_accepted_quietly_and_public_requests_are_capped(monkeypatch):
     with pytest.raises(HTTPException) as e:
         asyncio.run(contact.submit(None, "none", contact.ContactIn(**base, elapsed_ms=9000), "6.6.6.6"))
     assert e.value.status_code == 429 and len(sent) == 2
+
+
+def test_partner_referral_is_shown_and_tagged(monkeypatch):
+    sent = []
+
+    async def fake_send(client, to, subject, page, text, unsub, key, **kw):
+        sent.append((subject, text, kw))
+        return {"sent": True, "status": 200, "error": None}
+    monkeypatch.setattr(email_alerts, "send", fake_send)
+    monkeypatch.setattr(contact, "_account_email", lambda owner: "fund@example.org")
+    contact._recent.clear()
+    body = contact.ContactIn(topic="institutional", message="We would like institutional access.", ref="Boardlot")
+    asyncio.run(contact.submit("user-9", "free", body))
+    subject, text, kw = sent[0]
+    assert subject == "[Request via boardlot] Institutional access"
+    assert "Referred by: boardlot" in text and "ref-boardlot" in kw["tags"]
+
+
+@pytest.mark.parametrize("ref", ["", "<script>", "a b", "x" * 41, None])
+def test_malformed_referrals_are_ignored(ref):
+    assert contact.referral(ref) is None

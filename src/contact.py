@@ -39,6 +39,7 @@ _PUBLIC_HOURLY = 30               # signed-out requests per hour, per instance
 _MIN_SECONDS = 3                  # a person takes longer than this to fill the form
 _recent: dict[str, list[float]] = {}
 _public: list[float] = []
+_REF = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
 _EMAIL = re.compile(r"^[^@\s<>\"']{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$")
 
 
@@ -51,6 +52,7 @@ class ContactIn(BaseModel):
     email: Optional[str] = Field(None, max_length=254)              # signed out only
     website: Optional[str] = Field(None, max_length=200)            # hidden from people; bots fill it
     elapsed_ms: Optional[int] = Field(None, ge=0)                   # time the form was open
+    ref: Optional[str] = Field(None, max_length=40)                 # partner that sent the visitor (?ref=)
 
 
 def inbox() -> str:
@@ -62,15 +64,24 @@ def _account_email(owner: str) -> Optional[str]:
     return (r.json() or None) if r.status_code == 200 else None
 
 
+def referral(ref: Optional[str]) -> Optional[str]:
+    """The partner a visitor came from, as a short lowercase slug; anything else is ignored."""
+    r = (ref or "").strip().lower()
+    return r if _REF.match(r) else None
+
+
 def render(topic: str, owner: Optional[str], email: Optional[str], plan: str, body: ContactIn) -> tuple[str, str, str]:
     title = TOPICS[topic] + (f": {body.subject_detail.strip()}" if body.subject_detail and body.subject_detail.strip() else "")
-    subject = f"[Request] {title}"
+    ref = referral(body.ref)
+    subject = f"[Request{' via ' + ref if ref else ''}] {title}"
     if owner:
         lines = [("From", email or "unconfirmed email"), ("Account", owner), ("Plan", plan)]
     else:
         lines = [("From", f"{(body.name or '').strip()} <{email}>"), ("Account", "not signed in")]
     if body.organisation and body.organisation.strip():
         lines.append(("Organisation", body.organisation.strip()))
+    if ref:
+        lines.append(("Referred by", ref))
     text = "\n".join(f"{k}: {v}" for k, v in lines) + "\n\n" + body.message.strip()
     rows = "".join(f"<tr><td style='color:#64748b;padding:2px 12px 2px 0'>{html.escape(k)}</td>"
                    f"<td>{html.escape(str(v))}</td></tr>" for k, v in lines)
@@ -109,7 +120,8 @@ async def submit(owner: Optional[str], plan: str, body: ContactIn, ip: str = "un
     subject, page, text = render(body.topic, owner, email, plan, body)
     async with httpx.AsyncClient() as client:
         result = await email_alerts.send(client, inbox(), subject, page, text, None, "contact-" + uuid.uuid4().hex,
-                                         tags=["contact-request"], reply_to_address=email)
+                                         tags=["contact-request"] + ([f"ref-{referral(body.ref)}"] if referral(body.ref) else []),
+                                         reply_to_address=email)
     if not result["sent"]:
         raise HTTPException(503, "Your request could not be sent just now. Please try again in a few minutes.")
     _recent[key] = recent + [now]
