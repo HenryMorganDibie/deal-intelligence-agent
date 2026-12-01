@@ -732,7 +732,10 @@ def reclassify(deal: dict) -> Optional[dict]:
                                                        for i in deal["investors"]):
         deal = {**deal, "investors": [i for i in deal["investors"] if not _AMOUNT_AS_NAME.match(str(i).strip())]}
         parties_fix["investors"] = deal["investors"]
-    if isinstance(deal.get("target"), str) and deal["target"].strip() and not deal["target"].lower().startswith("undisclosed"):
+    from src.engines import deal_quality as _dq
+    is_asset_deal = bool(_dq.asset_fix(deal))       # a licence, block, field, mine or project: kept, named as the asset
+    if not is_asset_deal and isinstance(deal.get("target"), str) and deal["target"].strip() \
+            and not deal["target"].lower().startswith("undisclosed"):
         cleaned, category = resolve_company(deal["target"])
         if category in ("people", "phrases_products_and_generic"):
             return {"excluded": f"reviewed: the target is not a company ({category.split('_')[0]})"}
@@ -2969,6 +2972,14 @@ def is_company_name(name: Optional[str]) -> bool:
     if len(words) >= 3 and all(w[:1].isupper() for w in words) and lowered[-1] in ("company", "corporation", "plc",
                                                                                "limited", "ltd"):
         return True
+    # "West African Energy", "Sahara Power Group"-style names: capitalised words ending in a sector noun companies
+    # use in their names, as the object of a takeover verb.
+    if len(words) >= 2 and all(w[:1].isupper() for w in words) and lowered[-1] in ("energy", "power", "resources",
+                                                                               "minerals", "mining", "petroleum", "gas"):
+        return not all(_is_place(w) or w.lower() in _NATIONALITIES or w.lower() in ("south", "north", "east", "west",
+                                                                                     "central", "southern")
+                       for w in words[:-1]) or words[0].lower() in ("west", "east", "north", "south") and len(words) >= 3 \
+            and words[1].lower() in ("african", "africa")
     meaningful = [w for w in lowered if w and w not in _EMPTY_WORDS and not _is_place(w) and not _is_descriptor(w)
                   and not _LEGAL.match(w)]
     if meaningful:

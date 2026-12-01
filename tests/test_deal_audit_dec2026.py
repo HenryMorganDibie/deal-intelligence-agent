@@ -122,3 +122,27 @@ def test_a_description_before_the_name_keeps_the_name():
     d = {"deal_type": "acquisition", "target": "Africa’s Largest Coffee Chain", "buyer": "Abraaj",
          "headline": "Africa’s Largest Coffee Chain Java House Acquired by Dubai Firm Abraaj"}
     assert deal_quality.review(d)["target"] == "Java House"
+
+
+@pytest.mark.parametrize("headline,target,kind", [
+    ("QatarEnergy to acquire 25% stake in Namibia’s PEL82 licence", "PEL82", "licence"),
+    ("Equinor acquires 17.4% interest in Namibia’s PEL 90", "PEL 90", "licence"),
+    ("Eni Acquires Offshore Block A1 Near The Gambia Coast", "Offshore Block A1", "licence"),
+    ("Etu Energias Acquires Block 14/14K Stakes in Chariot-Backed Angola Venture", "Block 14/14K", "licence"),
+    ("AuKing to Acquire High-Grade Tundulu Rare Earths Project in Malawi", "Tundulu Rare Earths Project", "project"),
+    ("Lithium Africa to acquire stake in DRC's Manono West project", "Manono West Project", "project"),
+    ("Airtel Kenya Acquires 100MHz of 5G Spectrum for $65 Million", "100MHz of 5G Spectrum", "spectrum"),
+])
+def test_asset_deals_are_kept_and_named_by_the_asset(headline, target, kind):
+    d = extract(headline)
+    assert d and d["target"] == target and d["asset_type"] == kind, (headline, d and d.get("target"))
+    assert not (dl.reclassify(d) or {}).get("excluded")
+
+
+def test_an_asset_sale_names_the_seller():
+    d = extract("TotalEnergies sells 40% stake in Nigeria’s OPL257")
+    assert (d["target"], d["seller"], d["asset_type"]) == ("OPL257", "TotalEnergies", "licence")
+
+
+def test_an_asset_with_nobody_named_is_not_kept_as_an_asset_deal():
+    assert deal_quality.asset_fix({"deal_type": "acquisition", "headline": "Stake in PEL 90 changes hands"}) is None

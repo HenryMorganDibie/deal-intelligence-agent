@@ -71,6 +71,63 @@ _NOT_A_NAME = re.compile(r"(?i)^(?:just|this|that|now|also|has|have|is)\b|\b(?:r
                          r"landed|closes?|closed|gets?|got|bags?|bagged|usd|million|billion)\b")
 
 
+# ── Asset deals ───────────────────────────────────────────────────────────────
+# A stake in a licence, block, field, mine, project or spectrum is a transaction between companies even though the
+# thing changing hands is not a company ("QatarEnergy to acquire 25% stake in Namibia's PEL82").
+_LICENCE_CODE = re.compile(r"\b(?:(?:Offshore|Onshore|Deepwater)\s+)?(?:Block\s+[A-Z0-9][\w/.-]*|(?:PEL|OPL|OML|PPL|PML|EL|ML|PL|KON|CI|"
+                           r"WAB|SL|OPIC)\s?-?\s?\d+[A-Z]?(?:/\d+[A-Z]?)?)")
+_PROJECT_ASSET = re.compile(r"(?P<n>(?:[A-Z][\w'’-]*\s+){1,4}?(?:(?:Rare\s+Earths?|Gold|Lithium|Copper|Graphite|Uranium|Nickel|"
+                            r"Manganese|Iron\s+Ore|Phosphate|Oil|Gas|Solar|Wind|Hydro)\s+)?"
+                            r"(?i:project|mine|field|fields|deposit|prospect|concession|licen[cs]e|permit|tenement))\b")
+_LEAD_VERB = re.compile(r"^(?:(?:to|will)\s+)?(?:Acquires?|Buys?|Sells?|Takes?|Completes?|Agrees?|Farms?|Enters?|Signs?)\s+", re.I)
+_SPECTRUM = re.compile(r"(?i)\b(?P<n>\d+\s?MHz\s+of\s+(?:5G\s+|4G\s+)?spectrum|(?:5G|4G|LTE)\s+spectrum|spectrum\s+licen[cs]e)\b")
+_ASSET_TYPES = (("licence", _LICENCE_CODE), ("spectrum", _SPECTRUM))
+_ADJECTIVES = re.compile(r"^(?:High-Grade|Flagship|Giant|Major|Key|Prolific|World-Class|Tier-One|Tier\s+1)\s+", re.I)
+_SELLER_SUBJECT = re.compile(r"^(?P<s>[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,3})\s+(?:sells|divests|offloads|exits|"
+                             r"farms\s+out|agrees\s+to\s+sell|to\s+sell|completes\s+sale\s+of)\b")
+_BUYER_TO = re.compile(r"\bto\s+(?:[A-Z][\w'’]*['’]s\s+)?(?P<b>[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,2})\s*$")
+
+
+def asset_deal(deal: dict) -> Optional[dict]:
+    """The asset changing hands in an acquisition, sale or stake deal: {"asset_type", "asset"}, or None. Used to
+    keep such deals although their target is not a company, provided a company is buying or selling."""
+    if deal.get("deal_type") not in ("acquisition", "merger", "exit", "equity_funding"):
+        return None
+    h = str(deal.get("headline") or "")
+    for kind, rx in _ASSET_TYPES:
+        if (m := rx.search(h)):
+            return {"asset_type": kind, "asset": (m.groupdict().get("n") or m.group(0)).strip()}
+    if (m := _PROJECT_ASSET.search(h)):
+        name = _ADJECTIVES.sub("", _LEAD_VERB.sub("", m.group("n").strip()))
+        name = re.sub(r"^[\w-]+['’]s\s+", "", name)               # "DRC's Manono West project"
+        name = re.sub(r"\b(project|mine|field|fields|deposit|prospect|concession|licen[cs]e|permit|tenement)$",
+                      lambda k: k.group(1).title(), name)
+        kind = re.search(r"(?i)(project|mine|field|deposit|prospect|concession|licen[cs]e|permit|tenement)s?$", name)
+        if len(name.split()) >= 2:
+            return {"asset_type": (kind.group(1).lower() if kind else "project").replace("license", "licence"),
+                    "asset": name}
+    return None
+
+
+def asset_fix(deal: dict) -> Optional[dict]:
+    """For an asset deal: the asset as the target, and the seller or buyer the headline names."""
+    a = asset_deal(deal)
+    if not a:
+        return None
+    h = str(deal.get("headline") or "")
+    fix: dict = {**a, "target": a["asset"]}
+    if (m := _SELLER_SUBJECT.match(h)) and not deal.get("seller"):
+        fix["seller"] = m.group("s")
+        if deal.get("buyer") == m.group("s"):
+            fix["buyer"] = None
+        if not deal.get("buyer") and (b := _BUYER_TO.search(h)):
+            fix["buyer"] = b.group("b")
+    parties = [fix.get("buyer", deal.get("buyer")), fix.get("seller", deal.get("seller")), *(deal.get("investors") or [])]
+    if not any(isinstance(p, str) and p.strip() for p in parties):
+        return None                              # nobody named on either side: not a usable deal record
+    return fix
+
+
 def _excluded(reason: str) -> dict:
     return {"excluded": f"reviewed: {reason}"}
 
@@ -106,6 +163,10 @@ def review(deal: dict) -> Optional[dict]:
             return _excluded("a sentence, not a named party")
 
     fix: dict = {}
+    if (af := asset_fix(deal)):
+        fix.update(af)
+        target = fix["target"]
+        buyer = fix.get("buyer", buyer)
     # "Kenyans secure ... stake in Dangote refinery": the people are the buyers, the company the target.
     if target and _DEMONYM_PLURAL.match(target.strip()):
         m = _STAKE_IN.search(h)
