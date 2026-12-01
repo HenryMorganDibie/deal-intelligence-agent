@@ -41,7 +41,9 @@ SIKA_ALIASES = {"nse": {
     "KQ": "KAL.ke", "KUKZ": "KAKUZI.ke", "KURV": "KVL.ke", "LAPR": "LAPTRUST.ke", "LBTY": "CFCI.ke", "LIMT": "LIMURU.ke",
     "MSC": "MUMIAS.ke", "NBV": "NBVL.ke", "PORT": "EAPORTLAND.ke", "XPRS": "EXP.ke", "SBIC": "CFC.ke", "NCBA": "NIC.ke",
     "SASN": "SASINI.ke", "TOTL": "TOTAL.ke", "TPSE": "TPS.ke", "UMME": "UMEME.ke", "SMER": "SAMEER.ke",
-    "UCHM": "UCHUMI.ke", "CGEN": "C&G.ke", "NASI": "NASI.ke"}}
+    "UCHM": "UCHUMI.ke", "CGEN": "C&G.ke", "NASI": "NASI.ke",
+    # Same code on both, but past the 50 names sikafinance's listing page shows.
+    "SCBK": "SCBK.ke", "NMG": "NMG.ke", "UNGA": "UNGA.ke", "OCH": "OCH.ke", "TCL": "TCL.ke"}}
 # Official indices stored beside the shares, as the market series for betas (the exchange's own all-share index).
 INDEX_SYMBOLS = {"nse": "NASI"}
 
