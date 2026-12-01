@@ -49,11 +49,23 @@ EVENT_TERMS = {
     "fr": '(défaut OR dégradation OR démission OR sanction OR restructuration OR "avertissement sur résultats")',
     "pt": '(incumprimento OR rebaixamento OR demissão OR multa OR reestruturação)',
 }
+# Property deals use their own words (REITs, malls, developers, housing finance): the general deal terms miss them,
+# so markets with active property sectors get a property search of their own.
+PROPERTY_TERMS = {
+    "en": '(REIT OR "real estate" OR property OR housing OR mall OR hotel OR developer) '
+          '(acquires OR acquisition OR sells OR buys OR stake OR financing OR loan OR invests OR "joint venture")',
+    "fr": '(immobilier OR "promoteur immobilier" OR logements OR hôtel OR "centre commercial") '
+          '(rachat OR acquisition OR cède OR vend OR financement OR investit OR "prise de participation")',
+}
+PROPERTY_MARKETS = {"KE", "NG", "ZA", "EG", "MA", "GH", "CI", "SN", "RW", "TZ", "UG", "MU", "ET", "ZM", "NA", "BW"}
 PAN_AFRICAN_QUERIES = (
     "Africa startup raises", "African fintech raises Series", "Africa private equity acquires",
     "Africa fund final close", "Africa fund first close", "IFC invests Africa", "British International Investment Africa",
     "Proparco Africa investment", "Afreximbank facility", "AfDB loan approves", "Africa acquisition completes",
     "Africa exits stake", "Africa venture debt", "Africa IPO listing", "Africa joint venture",
+    # Property: REITs, developers, malls and housing finance.
+    "Africa REIT acquires", "Africa real estate private equity", "Africa property developer financing",
+    "Africa hotel acquisition", "Africa affordable housing financing", "Shelter Afrique",
     # Credit risk: rating actions (agencies and Africa's own), missed payments, insolvency and bad loans.
     "Fitch downgrades Africa", "Moody's downgrades Africa", "S&P downgrades Africa", "GCR downgrades",
     "Agusto downgrade", "\"rating watch negative\" Africa", "\"outlook to negative\" Africa",
@@ -116,6 +128,9 @@ def country_queries(window: str = "when:2d", events: bool = True) -> list[tuple[
             if events and lang in EVENT_TERMS:
                 urls.append((c.news_url(f"{_query_name(c, lang)} {EVENT_TERMS[lang]} {window}", lang),
                              f"{c.name} events ({lang})", c))
+            if c.iso2 in PROPERTY_MARKETS and lang in PROPERTY_TERMS:
+                urls.append((c.news_url(f"{_query_name(c, lang)} {PROPERTY_TERMS[lang]} {window}", lang),
+                             f"{c.name} property ({lang})", c))
     return urls
 
 

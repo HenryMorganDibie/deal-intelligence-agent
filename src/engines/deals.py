@@ -1029,7 +1029,9 @@ SECTORS: tuple[tuple[str, str], ...] = (
     ("logistics", r"logistics|delivery|freight|shipping|supply\s+chain|port\b|trucking|courier|last-mile"),
     ("mobility", r"mobility|ride-hailing|electric\s+vehicle|\bevs?\b|motorbike|e-bike|transport"),
     ("ecommerce_retail", r"e-commerce|ecommerce|retail|marketplace|supermarket|grocery|b2b\s+commerce|fmcg|consumer\s+goods"),
-    ("real_estate", r"real\s+estate|property|proptech|housing|reit\b|mortgage"),
+    ("real_estate", r"real\s+estate|property|proptech|housing|reit\b|mortgage|\bmalls?\b|shopping\s+(?:centre|center)|"
+                    r"office\s+(?:park|block)s?|hostels?|apartments?|(?:property|real\s+estate|housing)\s+developers?|"
+                    r"\bdevelopers?\b.{0,30}\b(?:homes|houses|units)\b|\bhomes\b"),
     ("infrastructure", r"infrastructure|toll\s+road|airport|railway|rail\b|bridge\b|water\s+utility"),
     ("education", r"edtech|education|school|university|learning"),
     ("media_tech", r"media|software|saas|\bai\b|artificial\s+intelligence|cloud|cybersecurity|gaming|streaming"),

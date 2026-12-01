@@ -386,6 +386,32 @@ def test_country_deal_queries_include_undisclosed_equity_and_backing_terms():
                for query in queries)
 
 
+def test_property_markets_get_their_own_property_search():
+    labels = {label for _, label, _ in mf.country_queries(events=False)}
+    assert "Kenya property (en)" in labels and "Nigeria property (en)" in labels
+    assert "Côte d'Ivoire property (fr)" in labels
+    assert not any(label.startswith("Chad property") for label in labels)       # not a property market
+    kenya = [unquote(u) for u, label, _ in mf.country_queries(events=False) if label == "Kenya property (en)"][0]
+    assert "REIT" in kenya and "mall" in kenya and "sells" in kenya
+    assert any("REIT" in q for q in mf.PAN_AFRICAN_QUERIES)
+
+
+@pytest.mark.parametrize("headline", [
+    "Tanzanian billionaire Ally Awadh buys Nairobi's Waterfront Karen mall for $58 million",
+    "Shelter Afrique extends $10m loan to Kenyan developer Karibu Homes",
+    "Mara Developers secures KSh 800m financing for Nairobi apartments",
+])
+def test_property_deals_are_classed_as_real_estate(headline):
+    deal = dl.extract_deal(headline, published="2026-11-29")
+    assert deal and deal["sector"] == "real_estate", (headline, deal and deal.get("sector"))
+
+
+def test_buying_nairobis_mall_places_the_deal_in_kenya():
+    deal = dl.extract_deal("Tanzanian billionaire Ally Awadh buys Nairobi's Waterfront Karen mall for $58 million",
+                              published="2026-11-29")
+    assert deal["country"] == "KE" and deal["buyer"] == "Ally Awadh"
+
+
 def test_country_queries_cover_every_country():
     labels = {c.iso2 for _, _, c in mf.country_queries()}
     assert labels == {c.iso2 for c in ac.COUNTRIES}
