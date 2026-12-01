@@ -91,12 +91,12 @@
     "BI": {
       "country_code": "BI",
       "country_name": "Burundi",
-      "fetched_at": "2026-11-23T15:19:42Z",
-      "generated_at": "2026-11-23T15:19:42.660738Z",
+      "fetched_at": "2026-12-01T23:13:43Z",
+      "generated_at": "2026-12-01T23:13:43.303426Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -105,7 +105,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "BIF per USD",
-          "value": 3002.2762
+          "value": 3008.7529
         },
         {
           "as_of_period": "2026-10",
@@ -120,8 +120,6 @@
           "value": 2998.338
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:19:42Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -229,12 +227,12 @@
     "CD": {
       "country_code": "CD",
       "country_name": "Democratic Republic of the Congo",
-      "fetched_at": "2026-11-23T15:18:49Z",
-      "generated_at": "2026-11-23T15:18:49.932992Z",
+      "fetched_at": "2026-12-01T23:12:22Z",
+      "generated_at": "2026-12-01T23:12:22.501819Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -243,7 +241,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "CDF per USD",
-          "value": 2315.1407
+          "value": 2314.4493
         },
         {
           "as_of_period": "2026-09",
@@ -258,8 +256,6 @@
           "value": 2305.859
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:18:49Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -467,12 +463,12 @@
     "CV": {
       "country_code": "CV",
       "country_name": "Cabo Verde",
-      "fetched_at": "2026-11-23T15:14:39Z",
-      "generated_at": "2026-11-23T15:14:39.684298Z",
+      "fetched_at": "2026-12-01T23:04:29Z",
+      "generated_at": "2026-12-01T23:04:29.030521Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -481,7 +477,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "CVE per USD",
-          "value": 100.4711
+          "value": 101.248
         },
         {
           "as_of_period": "2026-07",
@@ -496,8 +492,6 @@
           "value": 96.6337
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:14:39Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -505,12 +499,12 @@
     "DJ": {
       "country_code": "DJ",
       "country_name": "Djibouti",
-      "fetched_at": "2026-11-23T15:20:08Z",
-      "generated_at": "2026-11-23T15:20:08.555986Z",
+      "fetched_at": "2026-12-01T23:14:32Z",
+      "generated_at": "2026-12-01T23:14:32.830785Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -524,7 +518,7 @@
         {
           "as_of_period": "2026-08",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -534,8 +528,6 @@
           "value": 177.721
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:20:08Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -717,12 +709,12 @@
     "GA": {
       "country_code": "GA",
       "country_name": "Gabon",
-      "fetched_at": "2026-11-23T15:19:16Z",
-      "generated_at": "2026-11-23T15:19:16.075333Z",
+      "fetched_at": "2026-12-01T23:13:02Z",
+      "generated_at": "2026-12-01T23:13:02.157849Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -731,12 +723,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XAF per USD",
-          "value": 597.6939
+          "value": 602.3158
         },
         {
           "as_of_period": "2026-08",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -758,8 +750,6 @@
           "value": 4.5
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:19:16Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -903,12 +893,12 @@
     "GQ": {
       "country_code": "GQ",
       "country_name": "Equatorial Guinea",
-      "fetched_at": "2026-11-23T15:19:02Z",
-      "generated_at": "2026-11-23T15:19:02.942220Z",
+      "fetched_at": "2026-12-01T23:12:49Z",
+      "generated_at": "2026-12-01T23:12:49.072281Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -917,12 +907,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XAF per USD",
-          "value": 597.6939
+          "value": 602.3158
         },
         {
           "as_of_period": "2026-08",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -944,8 +934,6 @@
           "value": 4.5
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:19:02Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -1001,12 +989,12 @@
     "KE": {
       "country_code": "KE",
       "country_name": "Kenya",
-      "fetched_at": "2026-11-23T15:20:46Z",
-      "generated_at": "2026-11-23T15:20:46.686369Z",
+      "fetched_at": "2026-12-01T23:15:25Z",
+      "generated_at": "2026-12-01T23:15:25.423579Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1015,7 +1003,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "KES per USD",
-          "value": 129.9153
+          "value": 130.1779
         },
         {
           "as_of_period": "2026-10",
@@ -1024,7 +1012,7 @@
           "location_name": null,
           "metric_key": "inflation_cpi_latest_yoy_pct",
           "name": "inflation_cpi_latest_yoy_pct",
-          "retrieved_at": "2026-11-23T09:30:51.872397Z",
+          "retrieved_at": "2026-12-01T13:26:18.093923Z",
           "source": "cbk_ke_signals",
           "unit": "percent",
           "value": 7.32
@@ -1042,16 +1030,16 @@
           "value": 129.74
         },
         {
-          "as_of_period": "2026-11-20",
+          "as_of_period": "2026-11-30",
           "frequency": "ad_hoc",
           "freshness": "current",
           "location_name": null,
           "metric_key": "overnight_interbank_rate_pct",
           "name": "overnight_interbank_rate_pct",
-          "retrieved_at": "2026-11-23T09:30:51.872397Z",
+          "retrieved_at": "2026-12-01T13:26:18.093923Z",
           "source": "cbk_ke_signals",
           "unit": "percent",
-          "value": 8.754
+          "value": 8.7532
         },
         {
           "as_of_period": "2026-10-07",
@@ -1060,14 +1048,12 @@
           "location_name": null,
           "metric_key": "policy_rate_pct",
           "name": "policy_rate_pct",
-          "retrieved_at": "2026-11-23T09:30:51.872397Z",
+          "retrieved_at": "2026-12-01T13:26:18.093923Z",
           "source": "cbk_ke_signals",
           "unit": "percent",
           "value": 8.75
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:20:46Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -1075,12 +1061,12 @@
     "KM": {
       "country_code": "KM",
       "country_name": "Comoros",
-      "fetched_at": "2026-11-23T15:19:55Z",
-      "generated_at": "2026-11-23T15:19:55.621830Z",
+      "fetched_at": "2026-12-01T23:14:02Z",
+      "generated_at": "2026-12-01T23:14:02.827412Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1089,7 +1075,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "KMF per USD",
-          "value": 448.2704
+          "value": 451.7368
         },
         {
           "as_of_period": "2026-10",
@@ -1104,8 +1090,6 @@
           "value": 434.466
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:19:55Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -1339,12 +1323,12 @@
     "ML": {
       "country_code": "ML",
       "country_name": "Mali",
-      "fetched_at": "2026-11-23T15:16:12Z",
-      "generated_at": "2026-11-23T15:16:12.214547Z",
+      "fetched_at": "2026-12-01T23:06:42Z",
+      "generated_at": "2026-12-01T23:06:42.677819Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1353,12 +1337,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 597.6939
+          "value": 602.3158
         },
         {
           "as_of_period": "2026-08",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -1380,8 +1364,6 @@
           "value": 3.0
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:16:12Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -1389,12 +1371,12 @@
     "MR": {
       "country_code": "MR",
       "country_name": "Mauritania",
-      "fetched_at": "2026-11-23T15:16:25Z",
-      "generated_at": "2026-11-23T15:16:25.271969Z",
+      "fetched_at": "2026-12-01T23:07:05Z",
+      "generated_at": "2026-12-01T23:07:05.631820Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1403,7 +1385,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "MRU per USD",
-          "value": 40.7188
+          "value": 40.7604
         },
         {
           "as_of_period": "2024-08",
@@ -1418,8 +1400,6 @@
           "value": 39.17266
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:16:25Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -1739,12 +1719,12 @@
     "RW": {
       "country_code": "RW",
       "country_name": "Rwanda",
-      "fetched_at": "2026-11-23T15:21:51Z",
-      "generated_at": "2026-11-23T15:21:51.226182Z",
+      "fetched_at": "2026-12-01T23:17:41Z",
+      "generated_at": "2026-12-01T23:17:41.714087Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1753,7 +1733,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "RWF per USD",
-          "value": 1478.9834
+          "value": 1481.856
         },
         {
           "as_of_period": "2026-10",
@@ -1768,8 +1748,6 @@
           "value": 1474.522
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:21:51Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -2077,12 +2055,12 @@
     "TD": {
       "country_code": "TD",
       "country_name": "Chad",
-      "fetched_at": "2026-11-23T15:18:23Z",
-      "generated_at": "2026-11-23T15:18:23.227267Z",
+      "fetched_at": "2026-12-01T23:11:33Z",
+      "generated_at": "2026-12-01T23:11:33.482323Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-11-23",
+          "as_of_period": "2026-12-01",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2091,12 +2069,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XAF per USD",
-          "value": 597.6939
+          "value": 602.3158
         },
         {
           "as_of_period": "2026-08",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -2118,8 +2096,6 @@
           "value": 4.5
         }
       ],
-      "retained": true,
-      "retained_since": "2026-11-23T15:18:23Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -2499,11 +2475,11 @@
       "status": "available"
     }
   },
-  "countries_failed": 49,
-  "countries_kept_from_this_week": 0,
-  "countries_refreshed": 5,
+  "countries_failed": 37,
+  "countries_kept_from_this_week": 5,
+  "countries_refreshed": 12,
   "countries_requested": 54,
-  "generated_at": "2026-11-30T16:26:17Z",
+  "generated_at": "2026-12-01T23:22:57Z",
   "source": "Africa API country signals endpoint",
   "source_url": "https://africa-api.com/docs/signals"
 }

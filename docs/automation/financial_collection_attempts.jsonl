@@ -1052,3 +1052,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SPG.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SPHC.BV"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SPHT.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SPIN.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SPL.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SPMD.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SPP.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SRE.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SRM.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "SRWA.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SSK.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SSS.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SSW.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "STA.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "STAC.BV"}

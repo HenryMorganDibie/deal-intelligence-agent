@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T04:57:14.110507+00:00",
+  "updated_at": "2026-12-01T23:23:28.803288+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 47,
+      "new_review_items_today": 98,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 1,
+      "new_review_items_today": 4,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,17 +48,17 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 371,
-      "new_observations_today": 6,
-      "unreviewed_flagged_observations": 52,
+      "observations_collected": 376,
+      "new_observations_today": 5,
+      "unreviewed_flagged_observations": 53,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
     {
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 384,
-      "entities": 599,
+      "relationships": 399,
+      "entities": 619,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,22 +177,23 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 371,
-    "new_rows": 6,
+    "collected_tickers": 376,
+    "new_rows": 5,
     "failures": [
-      "SNU.JO",
-      "SOGC.BV",
-      "SOGEGH.GH",
-      "SOT.CS",
-      "SPA.JO",
-      "SPHC.BV"
+      "SPIN.CA",
+      "SPL.GH",
+      "SPMD.CA",
+      "SRM.CS",
+      "SRWA.CA",
+      "STA.JO",
+      "STAC.BV"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 599,
-    "relationships": 384,
-    "source_links": 539,
+    "nodes": 619,
+    "relationships": 399,
+    "source_links": 557,
     "most_connected": [
       {
         "name": "Afreximbank",
@@ -200,18 +201,22 @@
       },
       {
         "name": "EBRD",
-        "degree": 14
+        "degree": 15
       },
       {
         "name": "QatarEnergy",
         "degree": 12
       },
       {
+        "name": "IFC",
+        "degree": 7
+      },
+      {
         "name": "BII",
         "degree": 6
       },
       {
-        "name": "IFC",
+        "name": "AfDB",
         "degree": 6
       },
       {
@@ -223,15 +228,11 @@
         "degree": 5
       },
       {
-        "name": "AfDB",
-        "degree": 5
-      },
-      {
         "name": "IDC",
         "degree": 5
       },
       {
-        "name": "Network Expansion",
+        "name": "Proparco",
         "degree": 4
       }
     ]

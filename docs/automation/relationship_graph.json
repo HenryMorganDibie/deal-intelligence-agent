@@ -2395,6 +2395,86 @@
     "steelmaker arcelormittal": {
       "name": "Steelmaker ArcelorMittal",
       "kind": "organization"
+    },
+    "epic edges": {
+      "name": "Epic Edges",
+      "kind": "organization"
+    },
+    "african originals": {
+      "name": "African Originals",
+      "kind": "organization"
+    },
+    "self": {
+      "name": "SELF",
+      "kind": "organization"
+    },
+    "lolc tanzania": {
+      "name": "LOLC Tanzania",
+      "kind": "organization"
+    },
+    "novastar ventures and norrsken22": {
+      "name": "Novastar Ventures and Norrsken22",
+      "kind": "organization"
+    },
+    "chowdeck": {
+      "name": "Chowdeck",
+      "kind": "organization"
+    },
+    "farm": {
+      "name": "Farm",
+      "kind": "organization"
+    },
+    "bci": {
+      "name": "BCI",
+      "kind": "organization"
+    },
+    "saputo dairy australia": {
+      "name": "Saputo Dairy Australia",
+      "kind": "organization"
+    },
+    "kayan group chairman karim naggar": {
+      "name": "Kayan Group Chairman Karim Naggar",
+      "kind": "organization"
+    },
+    "mayelia participations": {
+      "name": "Mayelia Participations",
+      "kind": "organization"
+    },
+    "cosmos yopougon": {
+      "name": "Cosmos Yopougon",
+      "kind": "organization"
+    },
+    "kenyan investors": {
+      "name": "Kenyan investors",
+      "kind": "organization"
+    },
+    "dangote refinery": {
+      "name": "Dangote refinery",
+      "kind": "organization"
+    },
+    "eu and eib": {
+      "name": "EU and EIB",
+      "kind": "organization"
+    },
+    "vodafone": {
+      "name": "Vodafone",
+      "kind": "organization"
+    },
+    "eu": {
+      "name": "EU",
+      "kind": "organization"
+    },
+    "mutapa fund": {
+      "name": "Mutapa Fund",
+      "kind": "organization"
+    },
+    "sable chemicals": {
+      "name": "Sable Chemicals",
+      "kind": "organization"
+    },
+    "balwin properties": {
+      "name": "Balwin Properties",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -7149,6 +7229,11 @@
           "title": "CANEX Creations Invests In D’Banj’s C.R.E.A.M Platform",
           "publisher": "News Agency of Nigeria",
           "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBXSjNXYVZsQ2E5U3gxUGVtcXh1YXFYdzY4ZDJTRDRYU2JLUzlycE9QX0hZSHRzT29iNmZZaC1VUGF0aEpidzlfZWh1RGhjMmVsSGJVOGVXUDlMZ3BkRmFQanppaUZpVDFIXzV0TlItb1daSF9WcWRlejVZNU8?oc=5"
+        },
+        {
+          "title": "Afreximbank’s CANEX Creations Invests in D’Banj’s C.R.E.A.M. Platform to Scale African IP",
+          "publisher": "FF News",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObE14aGpUdFRWMTNyb3ZkYlNmRFFXOFZwZWFEZHgxV0NUMkJ1XzNQaEpPcVQzajl4ZDBzQkVOa1ZoODRFaHhxQnB0QUNaM1VFNjgxUmdBaHpXaFdTNHVIaHg2M1p3ZDVFODBVSjhlNWVWSzlXVTRrekhfWnZ6MHRGOV9IQmc3eUlGS0ZjZkhR?oc=5"
         }
       ]
     },
@@ -8013,6 +8098,11 @@
           "title": "Coca-Cola HBC completes Coca-Cola Beverages Africa acquisition",
           "publisher": "Global Coffee Report",
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOMUZqZC1oV2xXN3VFMEprM3J4aGFPT042NXlKN09ldGVjcG1FSENMLXpNUk1JbU9xTXRGSGhRWE9teGN0MnBwUGdKYmlFRmV6c0tYbGwyeFdsUF9WQ3FXakNsOXkycWwwbU9uSkp0NS1wREJ3Q21pRFlRQk9VOVhacGx1d294VFppdHRkSS1Zcw?oc=5"
+        },
+        {
+          "title": "Coca-Cola HBC completes Coca-Cola Beverages Africa acquisition",
+          "publisher": "FoodBev Media",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNckh1VWFSQ0hFcWtQQUh6QTY3MUJ3MktTM083QTBSWEliRmFyeXJHZGloZTFiZGp5WjZ4Rm5KMmE0aW1HYldNSjZmdWJsOXpRVFBmV1p4ZTc1eGdQMEZwMUpIOHZzVE9ScXNMVGxzeXFJZWlvWUZQWkcyNzlpYWFJcEpYT1E2blR1RElQU1AwREJkT1lvQUE?oc=5"
         }
       ]
     },
@@ -8462,6 +8552,11 @@
           "title": "IDC to acquire majority stake in ArcelorMittal South Africa under recapitalization deal",
           "publisher": "SteelOrbis",
           "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPdHM0WGd6d0tvQklCeFdFOExUQ1psMWp1RGUyWW5iUmZmY3M0NTAteEVVVnFZbDNyUm9TS01HdGhMaWxXUW9zakkyaW5HUjZXQVBacnhocV9wTFJDd2s5b0cycUNmZ3V0NWJCVG9BdGxZRGFQT2xYRWEzYUg5UVRtQXA3OFEzYTk1WlZ2MmctdU5MS2lERkJ3QWxORjhKV1VTUUVaSlF1VVZiOW1BRmJsSlVzRzMtMVlsSUtSMy1WSGtJcmhGOFYwQUZ6c1NyQVNJaEJsaWpEcXJpakdyRFBSM1VfZw?oc=5"
+        },
+        {
+          "title": "South Africa: IDC aims to acquire nearly 78% of ArcelorMittal South Africa",
+          "publisher": "Bénin Web TV",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSVc5UHN4SUVRN21WVGFpZ1JEYm1FUHktMF90Q1NQR2hlNGtfSW9sWG1obkJUNmdwakRZVWZleEYyQmtfS1AyZWFoMkVfMkNHbUFRYTJvZHduX2pnSDhTejNENTNva0RDdTJTazd3VExRNnVINkt4Z2N5OUt1d0VlWW5rdnB4d1VUU2ZGcmY4WElQbkRPN0RCVHBjVUxUSWs?oc=5"
         }
       ]
     },
@@ -8548,7 +8643,217 @@
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObDkyckc4THNKNWdsckduMF9tZGtPeERsTEs2dXBkOGVpcks5dnJfa1hnMDdNcXR2ZVBCYlZtRWlyakVrRTdadHFTSHZqWk5jbHUtc0cwTFpkWHpvMm5fMF81ekZVWTIwWjJUY1VqM3ZUUlRyX2dpRThXbHB6MkFPaVY3VWVWNm55SXkxRmhIN0dXdw?oc=5"
         }
       ]
+    },
+    "46009ebce662b4de5271": {
+      "id": "46009ebce662b4de5271",
+      "from": "epic edges",
+      "to": "african originals",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Nyle, Epic Edges back Kenyan beverage maker African Originals with $423,000",
+          "publisher": "TechCabal",
+          "url": "https://techcabal.com/2026/12/01/nyle-epic-edges-back-kenyan-drinks-maker/"
+        }
+      ]
+    },
+    "9b64e6ad0ae4cb5ca4ca": {
+      "id": "9b64e6ad0ae4cb5ca4ca",
+      "from": "self",
+      "to": "lolc tanzania",
+      "type": "debt_financing",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "SELF extends Sh5bn financing to LOLC Tanzania to boost access to credit",
+          "publisher": "thecitizen.co.tz",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOanFIQkZGdDNsTHVsNW14R1pET3c1NHJlT05rSnFRaTRoaUFvQVc0Y1hRbTdQZ1BKV2JXTFR1X2JGLTZ2MG4xY19KbVJzNFBpTER6cUtZbXVwVzJiMHZTd21nNkFHTU9uYVY5cXg2a0ZnNFNoaDVQNnhVWHdLLW5OYTF5YnJBT040dU1oa3dCR0FUNGRxMDRDWEJqTXJVbjM4NnpramkzOUJMOG1BRVZDRURac18wcVFUM09QdFowYXc1NXZ2NUxJ?oc=5"
+        }
+      ]
+    },
+    "90f0cdbc67aec3f49f1d": {
+      "id": "90f0cdbc67aec3f49f1d",
+      "from": "novastar ventures and norrsken22",
+      "to": "chowdeck",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Chowdeck Raises $21 Million to Expand Delivery and Quick Commerce Across Africa",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/02/chowdeck-raises-21-million-to-expand-delivery-and-quick-commerce-across-africa/"
+        }
+      ]
+    },
+    "a681fb8c504d6bcfd5e7": {
+      "id": "a681fb8c504d6bcfd5e7",
+      "from": "ebrd",
+      "to": "ksh",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Kenyan businesses set for capital boost as EBRD commits Ksh. 9.68B to pan-African fund",
+          "publisher": "HapaKenya -",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPMHF2UnZ5RHE4TUpLYXg4Q2h1MGhPdm5mT2htYWZvZmo1cVhHbUU3OXVPTHZBQ1dBUWMtSFJjbzZ6bS1vU3otXzdtWC0yMThZRzluRDZzMlZPa3JjSHJmbDNpdDNPcktnekNWSUN1Z0NqYzltN0U0dUtmdjUxbFh6d21UVkFrdm9qbFhrSGpyUmE4WnhoQjdBVG0wQU9wbldfTThTeHZ6TllNamJ0d0VyMmJNZW93TU44UEo0?oc=5"
+        }
+      ]
+    },
+    "783201699799111e0051": {
+      "id": "783201699799111e0051",
+      "from": "proparco",
+      "to": "farm",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Proparco invests US$163,737.6 in Kenya’s Farm to Feed",
+          "publisher": "Food Business Middle East & Africa",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNM3BrTVZkUXdWT25rSk1lQWg4YzBmNk9HOWxzVnY0Um5KYVJvMnNfM3hUWl85S256MjVRUVhvNjN3NmNfT3QzVldKbjRhdGxPTDVDMnJUeUk2WHYtQXRCY205RjJvSUFmaVB3bngzU0ZDV0tNbXJqNUhzZThpYWFoc1NTVkpZTUNhcDRr?oc=5"
+        }
+      ]
+    },
+    "12b6590946ab3f7d08d7": {
+      "id": "12b6590946ab3f7d08d7",
+      "from": "afdb",
+      "to": "bci",
+      "type": "debt_financing",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "AfDB approves $13.6M credit line for Mauritanian SMEs via BCI",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQUpRZDlwNHBMUzVaXzJ2MHdHZFM0UmlYUlFrOGJfamZ4b01qXzV4a0piWXU3Z1JIeFEyb1dIUzVXem9HY3ZJQzVvb3ZOem82ZWlJd256VFBubzN4S2Z6VTFzdkJnQktHTmV0Ti1uaU5Cc3doYzZ5V0tJZnMyRmhVQldXajVCeGp2SVFLdDB2TllUSE1wanlwd01n?oc=5"
+        }
+      ]
+    },
+    "8676632072e98ad51e8a": {
+      "id": "8676632072e98ad51e8a",
+      "from": "danone",
+      "to": "saputo dairy australia",
+      "type": "acquisition",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Danone acquires remaining stake in Saputo Dairy Australia",
+          "publisher": "Dairy Business Middle East & Africa",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcFN6YWdVcDR4NGVnRk9xTEs3ZmwzaHYyaGkwQTVnektGSmJNSWNVYWRjWUdSVGRnYlEyQ0dtTllXWmhiOF9WRjduc056TkpCVE5WakktbVZtakQ2elVnNkZxWVpCVlJXQVcwcFBOZnFuYkRiNHpWaTdORlZLY2hZcTQzc2lVZVFtZ1ZOZGRwMm9faDliV0c5YzBMN3Y3dHM?oc=5"
+        }
+      ]
+    },
+    "8f51522f52fd744e0295": {
+      "id": "8f51522f52fd744e0295",
+      "from": "kayan group chairman karim naggar",
+      "to": "biddex",
+      "type": "acquisition",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Kayan Group Chairman Karim Naggar Takes Big Stake in Egypt’s Biddex",
+          "publisher": "أراجيك - Arageek",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdzc0MF9fQktKVFlrU2xGQmxfd1Z3S21tbjRUUVY2WXdOWl80eUVTdENaWjNqLVNnOW51X0JzWmx5ZzRGeE8tYnFHZlRYMFZ2T0xvR3RiVnZpcjFSTmg5amZ2QTlEc09YUktKaGFQRjJGeFNIS0c2SkRvLVZKSGlGSUdRYWg0WU1ZRjVVZks3Qk82THcwUGhpcA?oc=5"
+        }
+      ]
+    },
+    "f73e1ad837662cce2dd4": {
+      "id": "f73e1ad837662cce2dd4",
+      "from": "mayelia participations",
+      "to": "cosmos yopougon",
+      "type": "acquisition",
+      "first_seen": "2026-08-11",
+      "sources": [
+        {
+          "title": "Côte d’Ivoire : Mayelia Participations acquiert Cosmos Yopougon pour environ 16 millions d’euros",
+          "publisher": "Financial Afrik",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPWDhmZzIzV1BhWHBGeVpjY05tQ0ZWNnNvV0R5bEFLcUpEYzRVUTVPdV9XQ0dTT3hrdVgyZHd5Y2NaYmtuWUlZRGc5MVU4U0lzZkRaNEVPMnctakItcFF5RUVPRGRMQ1EydmlmcVVWcXVneHNTaVhfTDQtNWFkdmtyLUVzaEgwVGdpQ0ZFS2dZbXNueE9HRXIzOXlNYjBaVGw4YWptVDluMEpBa3NHbWhDZnV6X0c2emw2UGhqOUtvU2h0VFM0REpUNEFJdV9tUUNj?oc=5"
+        }
+      ]
+    },
+    "fdf6adb73b380de7d799": {
+      "id": "fdf6adb73b380de7d799",
+      "from": "kenyan investors",
+      "to": "dangote refinery",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Kenyans secure Ksh8.44 billion stake in Dangote refinery",
+          "publisher": "People Daily",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPb21QY0FTQTUzODdtZzJnUWNuRjRTeXhkajBTUjBPRkVUQUEybTBZTlhhTkFKZE9Vcjhpb2N0a09tbjJDUjRKNGZTbGhNSGZXUnBOTmlHQnZxQ0xBd2pzRUdlbkJMek95anFxRldMT3o2NnhVMURWWWMtUG5hbWgwOUJmdzhYd2pGN2pTalhIcjRRa3pRclpINQ?oc=5"
+        }
+      ]
+    },
+    "8f3b7717ea8e2f4885f2": {
+      "id": "8f3b7717ea8e2f4885f2",
+      "from": "eu and eib",
+      "to": "vodafone",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "EU and EIB back Vodafone - €433mn for African connectivity",
+          "publisher": "CNBC Africa",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQUDJUV0MtSXphQ1l0ckxmRDJIWXdYYmNTZ0NYUVR4SkpNczkzNWc0MDFBMnktWXE4dTN0OW1nTE1jUHhKXy05OHFZRTZpRU0tOHJqT2hOdnhWV01LS0pkdDlkb3NHb1V5RlFEdDlDWTBQemFXa2EtLUlVQlBLTmY5UHpEVW03TEV5ZGROQXFJMW5VaFNPc2o1NExiZHJtcHZSWDZ5bA?oc=5"
+        }
+      ]
+    },
+    "05f8672ddad1f8014ed4": {
+      "id": "05f8672ddad1f8014ed4",
+      "from": "nedbank",
+      "to": "ncba group",
+      "type": "acquisition",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Nedbank Takes Controlling Stake in NCBA Group",
+          "publisher": "Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPLWVsbGFTRTVBRXpJU1ltTl9QNV96UVFCU0hFWmhOakRXekZCN2NTb1hSdE9EOFRlLTRzWjQxeGtNTEItMERDWHI1aXVabWZfVjhlZWxjS2VaQVdVUFV2RmczZDQyb0NSa2pTdkxqZjlSRjBJZmJPakhZSnFmcDFNM1BRMjVfblEyNzk0ZQ?oc=5"
+        }
+      ]
+    },
+    "4a8c721b73c590c60157": {
+      "id": "4a8c721b73c590c60157",
+      "from": "eu",
+      "to": "vodafone",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "EU Backs Vodafone With €433 Million for Africa",
+          "publisher": "Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYmpXUXFfcURKejhnczZSZnBKcDA4a0N2UXdVX24xdmVHajM5Ui1mcFI0Y1BNZ2Z4RXRFQS1UZ2JOb1cxX3U1VHg2WHFCZnBja19wbHE0dWdVNXBhTTBIVkpiUktIdFRVbTkxUmJ4UXNfTHlzbDlkM1Fsa3JLTi16dmRIdE9ob2tzZ2pCMWZmNDJUUTA?oc=5"
+        }
+      ]
+    },
+    "8ecc549440c34be00c62": {
+      "id": "8ecc549440c34be00c62",
+      "from": "mutapa fund",
+      "to": "sable chemicals",
+      "type": "acquisition",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Mutapa Fund Takes 63% Stake in Sable Chemicals to Revive Output",
+          "publisher": "The Zimbabwe Mail",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZWJZbVFQaHVCZk5kMlpiX3BuTFdObGxkNVZsbzY0aFJudkJaV18wUGt0Q1BxOUZRbk5YZHFFSDZRbjJsQjRQa0NXR3NZaXFBeDlYTjZrWnFXX0tuam81RGdSTUJLM2E2eUFrd1lOVFVDSWtLWWQ4UHMzbnBnb0RXeXhkWnEwQjFBckt0UE1LTkptMnhaUVNPalhhT0JhUV9BNnFGSk51RUdXeEdH?oc=5"
+        }
+      ]
+    },
+    "6dd2ffa7668e9cb1a9d3": {
+      "id": "6dd2ffa7668e9cb1a9d3",
+      "from": "ifc",
+      "to": "balwin properties",
+      "type": "equity_funding",
+      "first_seen": "2025-04-15",
+      "sources": [
+        {
+          "title": "IFC Invests ZAR 1 Billion in Balwin Properties to Support Quality Housing in South Africa",
+          "publisher": "International Finance Corporation (IFC)",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZjNuQXpFQl9QUlMwMUZJbkp2ZDZuNmhFckE4YVQ2YjRMRUh1S2N0OV9iZ1dZMFZSeWtrSGZfZDRVWUFoQU1OYjhpS3JLOW56bUtDaFpYWjFMZFZPX1FhQnplTUdUVUlqSEhPVmFudE5jYWRuQ1V5YkVYSWVTbDYtREc4N2Z6b0dScFRCV0ZYcnRWOENPTzl2NURHc1VGQkhUZEtwS2NabmhjZlVJcGRQQjdLMnlORktDVG53WWZ0SHVBMUZudlE?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T04:57:09.520304+00:00"
+  "updated_at": "2026-12-01T23:23:24.276047+00:00"
 }
