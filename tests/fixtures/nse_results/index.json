@@ -1,0 +1,50 @@
+{
+ "note": "Text extracted with pypdf (layout mode, and plain) from results announcements filed with NSE Kenya (public documents); the PDFs themselves are not stored.",
+ "documents": {
+  "East_African_Breweries_0": {
+   "title": "East African Breweries Plc \u2013 Audited Results for the Year Ended 30th June 2024",
+   "url": "https://www.nse.co.ke/wp-content/uploads/East-African-Breweries-Plc-Audited-Results-for-the-Year-Ended-30th-June-2024.pdf",
+   "filed": "2024-07-30"
+  },
+  "East_African_Breweries_1": {
+   "title": "East African Breweries Plc \u2013 Audited Results for the Year Ended 30th June 2023",
+   "url": "https://www.nse.co.ke/wp-content/uploads/East-African-Breweries-Plc-Audited-Results-for-the-Year-Ended-30th-June-2023.pdf",
+   "filed": "2023-08-09"
+  },
+  "East_African_Breweries_2": {
+   "title": "East African Breweries Plc \u2013 Unaudited Results for the Half-Year Ended 31st December 2024",
+   "url": "https://www.nse.co.ke/wp-content/uploads/East-African-Breweries-Plc-Unaudited-Results-for-the-Half-Year-Ended-31st-December-2024.pdf",
+   "filed": "2025-01-31"
+  },
+  "Safaricom_0": {
+   "title": "Safaricom Plc \u2013Audited Results for the Year Ended 31 March 2026",
+   "url": "https://www.nse.co.ke/wp-content/uploads/Safaricom-Plc-\u2013Audited-Results-for-the-Year-Ended-31-March-2026.pdf",
+   "filed": "2026-05-07"
+  },
+  "Safaricom_1": {
+   "title": "Safaricom PLC- Full Year Financial Results as of 31st March 2025",
+   "url": "https://www.nse.co.ke/wp-content/uploads/Safaricom-PLC-Full-Year-Financial-Results-as-of-31st-March-2025.pdf",
+   "filed": "2025-05-09"
+  },
+  "Safaricom_2": {
+   "title": "Safaricom Plc \u2013 Condensed Unaudited Results for the Six Months Ended 30 September 2026",
+   "url": "https://www.nse.co.ke/wp-content/uploads/Safaricom-Plc-\u2013-Condensed-Unaudited-Results-for-the-Six-Months-Ended-30-September-2026.pdf",
+   "filed": "2026-11-05"
+  },
+  "BAT_Kenya_0": {
+   "title": "BAT Kenya Plc \u2013 Audited Results for the Year Ended 31-Dec-2025",
+   "url": "https://www.nse.co.ke/wp-content/uploads/BAT-Kenya-Plc-Audited-Results-for-the-Year-Ended-31-Dec-2025.pdf",
+   "filed": "2026-02-27"
+  },
+  "KenGen_0": {
+   "title": "KenGen Plc \u2013 Audited Financial Results for the Year Ended 30 June 2026",
+   "url": "https://www.nse.co.ke/wp-content/uploads/KenGen-Plc-\u2013-Audited-Financial-Results-for-the-Year-Ended-30-June-2026.pdf",
+   "filed": "2026-09-07"
+  },
+  "Sasini_1": {
+   "title": "Sasini Plc \u2013 Audited Financial Results for the Year Ended 30-Sep-2023",
+   "url": "https://www.nse.co.ke/wp-content/uploads/Sasini-Plc-Audited-Financial-Results-for-the-Year-Ended-30-Sep-2023.pdf",
+   "filed": "2024-01-08"
+  }
+ }
+}

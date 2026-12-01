@@ -108,8 +108,8 @@ def _model_sheet(s: Sheet, m: dict) -> dict:
     driver("da_pct", "D&A (% of revenue)", d["da_pct"], "pct_input")
     driver("capex_pct", "Capex (% of revenue)", d["capex_pct"], "pct_input")
     driver("dso", "Receivable days (on revenue)", d["dso"], "int_input")
-    driver("dio", "Inventory days (on cost of sales)", d["dio"], "int_input")
-    driver("dpo", "Payable days (on cost of sales)", d["dpo"], "int_input")
+    driver("dio", "Inventory days (on cost of sales; on revenue where there is none)", d["dio"], "int_input")
+    driver("dpo", "Payable days (on cost of sales; on revenue where there is none)", d["dpo"], "int_input")
     driver("oca_pct", "Other current assets (% of revenue)", d["other_ca_pct"], "pct_input")
     driver("ocl_pct", "Other current liabilities (% of revenue)", d["other_cl_pct"], "pct_input")
     driver("tax_rate", "Effective tax rate", d["tax_rate"], "pct_input")
@@ -176,13 +176,13 @@ def _model_sheet(s: Sheet, m: dict) -> dict:
     r = bs_start
     line("cash", "Cash", ob["cash"], F("{c}{cash_pre}+{c}{draw}-{c}{repay_rev}"), "num", "num_input")
     line("ar", "Receivables", ob["receivables"], F("{c}{rev}*{c}{dso}/365"), "num", "num_input")
-    line("inv", "Inventory", ob["inventory"], F("{c}{cogs}*{c}{dio}/365"), "num", "num_input")
+    line("inv", "Inventory", ob["inventory"], F("IF($B${cogs}>0,{c}{cogs},{c}{rev})*{c}{dio}/365"), "num", "num_input")
     line("oca", "Other current assets", ob["other_current_assets"], F("{c}{rev}*{c}{oca_pct}"), "num", "num_input")
     line("ppe", "PP&E", ob["ppe"], F("{p}{ppe}+{c}{capex}-{c}{da}"), "num", "num_input")
     line("onca", "Other non-current assets", ob["other_noncurrent_assets"], F("{p}{onca}"), "num", "num_input")
     s.set(R["ta"], 2, f"=SUM(B{R['cash']}:B{R['onca']})", "num_bold")
     line("ta", "Total assets", None, F("SUM({c}{cash}:{c}{onca})"), "num_bold")
-    line("ap", "Payables", ob["payables"], F("{c}{cogs}*{c}{dpo}/365"), "num", "num_input")
+    line("ap", "Payables", ob["payables"], F("IF($B${cogs}>0,{c}{cogs},{c}{rev})*{c}{dpo}/365"), "num", "num_input")
     line("ocl", "Other current liabilities", ob["other_current_liabilities"], F("{c}{rev}*{c}{ocl_pct}"), "num", "num_input")
     line("debt", "Term debt", ob["debt"], F("MAX(0,{p}{debt}-{c}{repay}+{c}{new_debt})"), "num", "num_input")
     line("revolver", "Revolver", ob["revolver"], F("{p}{revolver}+{c}{draw}-{c}{repay_rev}"), "num", "num_input")
@@ -522,6 +522,55 @@ def _precedents(s: Sheet, pb: dict) -> None:
         s.set(r + 1, 7, pb["model_ev_usd"], "num")
 
 
+def _debt_leases(s: Sheet, out: dict, n: int, first_year: int) -> None:
+    """Repayments by tranche and the lease run-off, as live formulas of each tranche's amount, rate and term."""
+    d, ls = out.get("debt_schedule"), out.get("leases")
+    s.width(1, 44)
+    for c in range(2, 6 + n):
+        s.width(c, 13)
+    s.set(1, 1, "Debt maturity and leases", "title")
+    s.set(2, 1, "Repayments: bullet in the final year, or the amount over the term each year. Leases: straight-line principal over the remaining term, interest on the opening balance.", "note")
+    heads = ["Tranche", "Amount", "Rate", "Years", "Straight-line (1) / bullet (0)"] + [str(first_year + i) for i in range(n)]
+    for j, h in enumerate(heads):
+        s.set(4, 1 + j, h, "header")
+    r = 5
+    if d:
+        top = r
+        for t in d["tranches"]:
+            s.set(r, 1, t["name"])
+            s.set(r, 2, t["amount"], "num_input")
+            s.set(r, 3, t["rate"], "pct_input")
+            s.set(r, 4, t["maturity_years"], "int_input")
+            s.set(r, 5, 1 if t["amortisation"] == "straight" else 0, "int_input")
+            for i in range(n):
+                c = col_letter(6 + i)
+                yr = i + 1
+                s.set(r, 6 + i, f"=IF(E{r}=1,IF({yr}<=D{r},B{r}/D{r},0),IF({yr}=D{r},B{r},0))", "num")
+            r += 1
+        s.set(r, 1, "Total repayments", "bold")
+        for i in range(n):
+            c = col_letter(6 + i)
+            s.set(r, 6 + i, f"=SUM({c}{top}:{c}{r - 1})", "num_bold")
+        r += 2
+    if ls:
+        s.set(r, 1, "Lease liability", "section")
+        s.set(r + 1, 1, "Balance at the base date")
+        s.set(r + 1, 2, ls["balance"], "num_input")
+        s.set(r + 2, 1, "Rate")
+        s.set(r + 2, 2, ls["rate"], "pct_input")
+        s.set(r + 3, 1, "Remaining term (years)")
+        s.set(r + 3, 2, ls["years"], "int_input")
+        b, rt, yrs = f"$B${r + 1}", f"$B${r + 2}", f"$B${r + 3}"
+        for k, lab in enumerate(("Lease: opening", "Lease: interest", "Lease: principal", "Lease: closing")):
+            s.set(r + 4 + k, 1, lab)
+        for i in range(n):
+            c, p = col_letter(6 + i), col_letter(5 + i)
+            s.set(r + 4, 6 + i, f"={b}" if i == 0 else f"={p}{r + 7}", "num")
+            s.set(r + 5, 6 + i, f"={c}{r + 4}*{rt}", "num")
+            s.set(r + 6, 6 + i, f"=MIN({c}{r + 4},{b}/{yrs})", "num")
+            s.set(r + 7, 6 + i, f"={c}{r + 4}-{c}{r + 6}", "num")
+
+
 def _validation(s: Sheet, v: dict) -> None:
     for c, w in enumerate((14, 8, 18, 18, 12, 18, 14), 1):
         s.width(c, w)
@@ -753,6 +802,8 @@ def build_workbook(raw: dict) -> bytes:
         _peers(wb.add("Peers"), out["peer_capital"])
     if out.get("precedent_benchmark") and out["precedent_benchmark"]["deals"]:
         _precedents(wb.add("Precedents"), out["precedent_benchmark"])
+    if out.get("debt_schedule") or out.get("leases"):
+        _debt_leases(wb.add("Debt and leases"), out, m["years"], m["base"]["year"] + 1)
     if out.get("validation") and out["validation"]["rows"]:
         _validation(wb.add("Validation"), out["validation"])
     _sensitivity(wb.add("Sensitivity"), out)

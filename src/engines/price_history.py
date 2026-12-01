@@ -30,6 +30,20 @@ YAHOO_SUFFIX = {"jse": ".JO", "egx": ".CA"}
 SIKA_PLACE = {"brvm": "br", "gse": "gh", "dse": "et", "mse": "mw", "rse": "rw", "bvc": "ma",
               "sem": "mu", "bse": "bw", "luse": "zm", "bvmt": "tn", "nse": "ke", "use": "ug", "sgbv": "dz"}
 SOURCE_NAME = {"yahoo": "Yahoo Finance history", "sika": "sikafinance history"}
+# sikafinance lists some exchanges under their older codes; these map today's symbol to its ticker there, checked by
+# company name against sikafinance's listing pages (December 2026). Its Nairobi listing page shows only the first
+# 50 names, so the rest were found by their older codes directly. Safaricom is not on sikafinance.
+SIKA_ALIASES = {"nse": {
+    "ABSA": "BBLK.ke", "ARM": "ATHI.ke", "BAMB": "BAMBURI.ke", "BAT": "BATK.ke", "BRIT": "BRITAM.ke", "CABL": "EACABLES.ke",
+    "CARB": "CIL.ke", "COOP": "CBKL.ke", "CRWN": "CPKL.ke", "CTUM": "CENTUM.ke", "DCON": "DEAP.ke", "DTK": "DTB.ke",
+    "EABL": "EABREW.ke", "EGAD": "EAAGADS.ke", "EQTY": "EBL.ke", "EVRD": "EVREADY.ke", "HAFR": "HAL.ke", "HBE": "HEL.ke",
+    "HFCB": "HFCK.ke", "IMH": "CTL.ke", "JUB": "JUBILEE.ke", "KAPC": "KTCL.ke", "KEGN": "KENGEN.ke", "KNRE": "KENRE.ke",
+    "KQ": "KAL.ke", "KUKZ": "KAKUZI.ke", "KURV": "KVL.ke", "LAPR": "LAPTRUST.ke", "LBTY": "CFCI.ke", "LIMT": "LIMURU.ke",
+    "MSC": "MUMIAS.ke", "NBV": "NBVL.ke", "PORT": "EAPORTLAND.ke", "XPRS": "EXP.ke", "SBIC": "CFC.ke", "NCBA": "NIC.ke",
+    "SASN": "SASINI.ke", "TOTL": "TOTAL.ke", "TPSE": "TPS.ke", "UMME": "UMEME.ke", "SMER": "SAMEER.ke",
+    "UCHM": "UCHUMI.ke", "CGEN": "C&G.ke", "NASI": "NASI.ke"}}
+# Official indices stored beside the shares, as the market series for betas (the exchange's own all-share index).
+INDEX_SYMBOLS = {"nse": "NASI"}
 
 
 def exchanges() -> list[str]:
@@ -178,7 +192,8 @@ def history_for(client: httpx.Client, exchange: str, symbol: str, sika_map: Opti
     """(points, source name) for one listing; empty when no source has it."""
     if exchange in YAHOO_SUFFIX:
         return yahoo_history(client, exchange, symbol, start, end), SOURCE_NAME["yahoo"]
-    ticker = (sika_map or {}).get(symbol.upper().split(".")[0])
+    code = symbol.upper().split(".")[0]
+    ticker = SIKA_ALIASES.get(exchange, {}).get(code) or (sika_map or {}).get(code)
     if not ticker:
         return [], SOURCE_NAME["sika"]
     return sika_history(sika_fetcher(client, ticker), start, end), SOURCE_NAME["sika"]

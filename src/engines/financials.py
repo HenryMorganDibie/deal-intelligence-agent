@@ -34,22 +34,32 @@ _HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) deal-intelligence-age
 
 # field -> label patterns (line starts). First match wins, so specific labels come first.
 LINE_ITEMS: tuple[tuple[str, str], ...] = (
-    ("revenue", r"(?:total\s+)?revenue(?:\s+from\s+contracts\s+with\s+customers)?|gross\s+earnings|turnover"),
+    ("revenue", r"(?:total\s+|net\s+)?revenue(?:\s+from\s+contracts\s+with\s+customers)?|net\s+sales|gross\s+earnings|turnover"),
     ("cost_of_sales", r"(?:production\s+)?cost\s+of\s+(?:sales|revenue|goods\s+sold)"),
     ("gross_profit", r"gross\s+profit"),
     ("net_interest_income", r"net\s+interest\s+income"),
     ("operating_profit", r"(?:profit|income)\s+from\s+operati(?:ng\s+activities|ons)|operating\s+(?:profit|income)|results\s+from\s+operating\s+activities"),
-    ("finance_costs", r"finance\s+costs?|interest\s+expense"),
+    ("depreciation", r"depreciation(?:,|\s+and)\s+(?:impairment\s+and\s+)?amorti[sz]ation|depreciation\s+(?:on|of)\s+property|depreciation\s+charge|depreciation(?=\s+[\d(])"),
+    ("interest_income", r"(?:finance|interest|investment)\s+income"),
+    ("finance_costs", r"(?:net\s+)?finance\s+costs?|interest\s+expense"),
     ("profit_before_tax", r"(?:profit|\(loss\)/profit|profit/\(loss\))\s+before\s+(?:income\s+)?tax(?:ation)?"),
     ("income_tax", r"income\s+tax\s+(?:expense|credit)|taxation|tax\s+expense"),
     ("profit_after_tax", r"profit\s+for\s+the\s+(?:year|period)(?:/year)?|profit\s+after\s+tax(?:ation)?|profit/\(loss\)\s+for\s+the\s+(?:year|period)"),
     ("eps", r"(?:basic\s+)?earnings\s+per\s+share(?:,?\s+basic(?:\s+and\s+diluted)?)?"),
     ("total_assets", r"total\s+assets"),
     ("total_liabilities", r"total\s+liabilities"),
-    ("total_equity", r"total\s+equity(?:\s+attributable)?"),
+    ("total_equity", r"total\s+(?:shareholders['’]?\s+)?equity(?!\s+and)(?:\s+attributable)?"),
+    ("minority_interest", r"non[- ]controlling\s+interests?(?!\s+in\s+profit)"),
+    ("receivables", r"trade\s+and\s+other\s+receivables|trade\s+receivables|accounts\s+receivable"),
+    ("inventory", r"inventor(?:y|ies)|stocks?(?=\s+[\d(])"),
+    ("ppe", r"property,?\s+(?:plant\s+)?(?:and|&)\s+equipment"),
+    ("payables", r"trade\s+and\s+other\s+payables|trade\s+payables|accounts\s+payable|payables\s+and\s+accrued\s+expenses"),
+    ("lease_liabilities", r"lease\s+liabilit(?:y|ies)"),
+    ("right_of_use", r"right[- ]of[- ]use\s+assets?"),
+    ("dividends_paid", r"dividends?\s+paid(?:\s+to\s+(?:the\s+)?(?:company['’]s\s+)?(?:share|equity)holders)?"),
     ("loans_to_customers", r"loans\s+and\s+advances\s+to\s+customers"),
     ("customer_deposits", r"deposits\s+from\s+customers"),
-    ("cash", r"cash\s+and\s+cash\s+equivalents\s+at\s+(?:the\s+)?end|cash\s+and\s+(?:cash\s+)?equivalents\s*$|cash\s+and\s+(?:cash\s+)?equivalents(?=\s+[\d(])"),
+    ("cash", r"cash\s+and\s+bank\s+balances|cash\s+and\s+cash\s+equivalents\s+at\s+(?:the\s+)?end|cash\s+and\s+(?:cash\s+)?equivalents\s*$|cash\s+and\s+(?:cash\s+)?equivalents(?=\s+[\d(])"),
     ("total_debt", r"(?:total\s+)?(?:(?:non-?\s?)?current\s+)?(?:interest[- ]bearing\s+)?(?:loans\s+and\s+)?borrowings(?:\s*[-–:]\s*(?:non-?\s?)?current)?|bank\s+loans|debt\s+securities\s+in\s+issue"),
     ("capex", r"(?:purchases?|acquisitions?|additions?)\s+(?:of|to)\s+property,?\s+plant\s+(?:and|&)\s+equipment"),
     ("operating_cash_flow", r"net\s+cash\s+(?:generated\s+from|from|provided\s+by|\(used\s+in\)/generated\s+from|generated\s+from/\(used\s+in\))\s+operating\s+activities"),
@@ -58,9 +68,10 @@ LINE_ITEMS: tuple[tuple[str, str], ...] = (
 )
 _ITEM_RES = [(f, re.compile(rf"^\s*(?:{p})\b", re.IGNORECASE)) for f, p in LINE_ITEMS]
 _NUM = re.compile(r"\(?-?\d{1,3}(?:,\d{3})+(?:\.\d+)?\)?|\(?-?\d+(?:\.\d+)?\)?")
-_UNIT = re.compile(r"(?<![A-Za-z])(?:₦|N|=N=|NGN|KShs?|KES|R|ZAR|GH¢|GHS|\$|US\$)\s*['’]?\s*(million|000|billion|m|bn)\b|"
+_UNIT = re.compile(r"(?<![A-Za-z])(₦|N|=N=|NGN|KShs?|KES|R|ZAR|GH¢|GHS|\$|US\$)\s*['’‘]?\s*(million|000|billion|mn|m|bn)\b|"
                    r"\bin\s+(millions?|thousands?|billions?)\s+of\b", re.IGNORECASE)
-_PERIOD = re.compile(r"(?:for\s+the\s+)?(year|six\s+months|nine\s+months|three\s+months|period)\s+ended\s+"
+_UNIT_WORDS = {"million": 1e6, "mn": 1e6, "m": 1e6, "000": 1e3, "thousand": 1e3, "billion": 1e9, "bn": 1e9}
+_PERIOD = re.compile(r"(?:for\s+the\s+)?(year|half[- ]year|six\s+months|nine\s+months|three\s+months|period)\s+ended:?\s+"
                      r"(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+),?\s+(\d{4})", re.IGNORECASE)
 _MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                         "september", "october", "november", "december"], 1)}
@@ -82,6 +93,7 @@ def _line_numbers(line: str) -> list[float]:
     body = re.sub(r"^[^\d(\-]*(?:\([A-Za-z][^)]*\)\s*)?", "", line)       # label text and "(Naira)"
     body = re.sub(r"^\s*\d{1,2}(?:\.\d+){2,}\s+", "", body)                 # "30.6.1"
     tokens = _NUM.findall(body)
+    tokens = _merge_split_group(tokens)
     # Statements have an even number of columns (current/prior, Group/Company): an extra leading
     # integer is a note reference ("5", "13"), a two-part one like "18.3" too.
     if len(tokens) >= 3 and len(tokens) % 2 == 1 and re.fullmatch(r"\d{1,2}(?:\.\d)?", tokens[0]):
@@ -90,20 +102,57 @@ def _line_numbers(line: str) -> list[float]:
     return [v for v in values if v is not None]
 
 
+_SECTION_TOTAL = re.compile(r"^\s*(?:total\s+)?(non[- ]?current|current)\s+liabilities\b(?!\s+and)", re.I)
+
+
+def statement_unit(text: str) -> tuple[Optional[str], float]:
+    """The statements' unit ("KShs Mn", "N'000"): the most frequent unit printed with a currency. A bare "R" or "N"
+    counts only when no unit with a fuller currency code appears (it matches inside ordinary words)."""
+    found = []
+    for m in _UNIT.finditer(text):
+        if m.group(3):
+            found.append((m.group(0), _UNIT_WORDS.get(m.group(3).lower().rstrip("s"), 1), False))
+        else:
+            bare = m.group(1).upper() in ("R", "N", "$")
+            found.append((m.group(0), _UNIT_WORDS.get(m.group(2).lower(), 1), bare))
+    if any(not b for *_, b in found):
+        found = [f for f in found if not f[2]]
+    if not found:
+        return None, 1
+    counts: dict[float, int] = {}
+    for _, mult, _ in found:
+        counts[mult] = counts.get(mult, 0) + 1
+    best = max(counts, key=lambda k: counts[k])
+    return next(u for u, mult, _ in found if mult == best), best
+
+
+def _merge_split_group(tokens: list[str]) -> list[str]:
+    """ "10 4,050.1 80,344.8": a figure's leading digits split off by a space (104,050.1), not a note reference. The
+    two are joined only when the joined figure is in proportion to the next column (0.2x to 5x) and the split one is
+    not (under 1%)."""
+    if len(tokens) < 3 or not re.fullmatch(r"\d{1,2}", tokens[0]) or not re.fullmatch(r"\(?\d{1,2},\d{3}.*", tokens[1]):
+        return tokens
+    head = tokens[1].lstrip("(")
+    joined = tokens[0] + head
+    if len(joined.split(",")[0]) > 3:
+        return tokens
+    j, a, b = _value(joined), _value(tokens[1]), _value(tokens[2])
+    if j and a and b and 0.2 <= abs(j / b) <= 5 and abs(int(tokens[0]) / a) < 0.01:
+        return [("(" if tokens[1].startswith("(") else "") + joined] + tokens[2:]
+    return tokens
+
+
 def parse_statement_text(text: str) -> dict:
     """
     Group current- and prior-period figures from statement text.
     Returns {"period": {...}, "unit": ..., "multiplier": ..., "items": {field: {"current", "prior", "line"}}}.
     """
-    unit_m = _UNIT.search(text)
-    unit = unit_m.group(0) if unit_m else None
-    word = (unit_m.group(1) or unit_m.group(2) or "").lower().rstrip("s") if unit_m else ""
-    mult = {"million": 1e6, "m": 1e6, "000": 1e3, "thousand": 1e3, "billion": 1e9, "bn": 1e9}.get(word, 1)
+    unit, mult = statement_unit(text)
     period = None
     pm = _PERIOD.search(text)
     if pm:
-        months = {"year": 12, "six months": 6, "nine months": 9, "three months": 3, "period": None}[
-            re.sub(r"\s+", " ", pm.group(1).lower())]
+        months = {"year": 12, "half year": 6, "half-year": 6, "six months": 6, "nine months": 9, "three months": 3,
+                  "period": None}[re.sub(r"\s+", " ", pm.group(1).lower())]
         mon = _MONTHS.get(pm.group(3).lower())
         if mon:
             period = {"months": months, "end": f"{pm.group(4)}-{mon:02d}-{int(pm.group(2)):02d}",
@@ -111,10 +160,17 @@ def parse_statement_text(text: str) -> dict:
     items: dict[str, dict] = {}
     debt_parts: list[tuple[float, float, str]] = []
     debt_total = False
+    # Borrowings are classed current or non-current by the section total that follows them.
+    pending: list[tuple[float, float]] = []
+    by_section: dict[str, list[tuple[float, float]]] = {"current": [], "noncurrent": []}
     for raw in text.splitlines():
-        line = raw.strip()
+        line = _unspace(raw.strip())
         if not line or _SEPARATOR_ONLY.match(line):
             continue
+        sec = _SECTION_TOTAL.match(line)
+        if sec and len(_line_numbers(line[sec.end():])) >= 2:
+            by_section["current" if sec.group(1).lower() == "current" else "noncurrent"].extend(pending)
+            pending = []
         for field, rx in _ITEM_RES:
             if field in items or not rx.match(line):
                 continue
@@ -129,6 +185,7 @@ def parse_statement_text(text: str) -> dict:
                     # unless the statement prints one. A part repeated in a note is counted once.
                     if (nums[0], nums[1]) not in {(c, p) for c, p, _ in debt_parts}:
                         debt_parts.append((nums[0], nums[1], line[:80]))
+                        pending.append((nums[0], nums[1]))
                     break
                 if field == "total_debt":
                     debt_total = True
@@ -137,6 +194,14 @@ def parse_statement_text(text: str) -> dict:
     if debt_parts and not debt_total:
         items["total_debt"] = {"current": sum(c for c, _, _ in debt_parts), "prior": sum(p for _, p, _ in debt_parts),
                                "line": "sum of " + "; ".join(ln for _, _, ln in debt_parts)[:160]}
+    for section, field in (("current", "debt_current"), ("noncurrent", "debt_noncurrent")):
+        parts = by_section[section]
+        # Only when every part was placed and both sections hold some: a split from one section alone is more
+        # often a layout the reading could not follow than a company with no current (or no long-term) debt.
+        if (parts and by_section["current"] and by_section["noncurrent"]
+                and len(by_section["current"]) + len(by_section["noncurrent"]) == len(debt_parts)):
+            items[field] = {"current": sum(abs(c) for c, _ in parts), "prior": sum(abs(p) for _, p in parts),
+                            "line": f"borrowings in {'current' if section == 'current' else 'non-current'} liabilities"}
     return {"period": period, "unit": unit, "multiplier": mult, "items": items}
 
 
@@ -200,6 +265,69 @@ def item_status(items: dict, checks: list[dict]) -> dict[str, str]:
     return status
 
 
+_LIGATURE = re.compile(r"/f_(?=[a-z])")
+_NUM_TOKEN = re.compile(r"^\(?-?\d[\d,]*(?:\.\d+)?\)?%?$|^[-–—]$")
+
+
+def layout_rows(text: str) -> str:
+    """Statement rows from layout-mode text, one label with its figures per line. Results announcements print
+    two or three statements side by side; each run of label text followed by figures becomes its own row, so
+    "Revenue  124,080  109,436      Borrowings  43,290  51,017" yields two rows."""
+    rows = []
+    for line in text.splitlines():
+        line = _LIGATURE.sub("f", line)
+        tokens = [t for t in re.split(r"\s{2,}", line.strip()) if t]
+        seg_label: list[str] = []
+        seg_nums: list[str] = []
+        for tok in tokens:
+            parts = tok.split()
+            if all(_NUM_TOKEN.match(p) for p in parts):
+                seg_nums.extend(p for p in parts if not re.fullmatch(r"[-–—]", p) or seg_label)
+                continue
+            if seg_nums:                         # text after figures starts the next statement's row
+                rows.extend(_row(seg_label, seg_nums))
+                seg_label, seg_nums = [], []
+            seg_label.append(tok)
+        if seg_label or seg_nums:
+            rows.extend(_row(seg_label, seg_nums))
+    return "\n".join(_unspace(r) for r in rows if r.strip())
+
+
+def _row(label: list[str], nums: list[str]) -> list[str]:
+    """One statement row: the figures go with the text block right before them; earlier blocks in the same run (a
+    heading from the next column, a unit line) become rows of their own."""
+    if not nums:
+        return [" ".join(label)] if label else []
+    return label[:-1] + [" ".join(label[-1:] + nums)]
+
+
+_SPACED = re.compile(r"(?<![\d.])(\d{1,3})\s*,\s*(\d)\s?(\d)\s?(\d)(?!\d)")
+
+
+_LEAD_UNITS = re.compile(r"^(?:(?:K?Shs?|KES|NGN|N|₦|R|US\$|GH[₵¢])\s*['’‘]?\s*(?:Mn|M|m|000|Bn|million|billion)\s+)+", re.I)
+
+
+def _unspace(line: str) -> str:
+    """Letter-spaced figures from some typesetting: "7, 4 7 5" is 7,475, "6 ,6 4 2" is 6,642, "(2, 425)" is (2,425).
+    Column headers left in front of a label ("Kshs 'M Kshs 'M Borrowings ...") are dropped."""
+    line = _SPACED.sub(r"\1,\2\3\4", _LEAD_UNITS.sub("", line))
+    # A space inside a thousands group: "349,4 47.2" is 349,447.2.
+    return re.sub(r",(\d)\s(\d{2})(?=[.)\s]|$)|,(\d{2})\s(\d)(?=[.)\s]|$)",
+                  lambda m: "," + (m.group(1) or m.group(3)) + (m.group(2) or m.group(4)), line)
+
+
+def _pdf_layout_text(data: bytes, max_pages: int = 45) -> str:
+    from pypdf import PdfReader
+    reader = PdfReader(io.BytesIO(data))
+    pages = []
+    for p in reader.pages[:max_pages]:
+        try:
+            pages.append(p.extract_text(extraction_mode="layout") or "")
+        except Exception:                       # malformed page, or a pypdf without layout mode
+            continue
+    return layout_rows("\n".join(pages))
+
+
 def _pdf_text(data: bytes, max_pages: int = 45) -> str:
     from pypdf import PdfReader
     reader = PdfReader(io.BytesIO(data))
@@ -261,7 +389,12 @@ def statement_from_bytes(data: bytes, url: str) -> Optional[dict]:
     except Exception as e:
         log.warning("statement %s unreadable: %s", url, e)
         return None
-    parsed = parse_statement_text(text)
+    try:
+        rows = _pdf_layout_text(data)
+    except Exception:                           # layout mode is an improvement, never a requirement
+        rows = ""
+    # Layout rows keep each label with its own figures; the plain text fills anything they miss.
+    parsed = parse_statement_text(rows + "\n" + text if rows else text)
     if len(parsed["items"]) < 2:
         return None
     parsed["checks"] = verify(parsed["items"])
@@ -271,6 +404,90 @@ def statement_from_bytes(data: bytes, url: str) -> Optional[dict]:
     parsed["basis"] = "Group (consolidated), first two figure columns: current and prior period"
     parsed["currency"] = currency_from_unit(parsed.get("unit"))
     return parsed
+
+
+# ── Several years from several filings ──────────────────────────────────────
+
+_INTERIM_TITLE = re.compile(r"(?i)six\s+months|half[- ]year|nine\s+months|three\s+months|first\s+quarter|third\s+quarter|interim\s+(?:financial\s+)?(?:results|statements)")
+_NOT_RESULTS = re.compile(r"(?i)dividend|notice|calendar|board|agm|annual\s+general|circular|prospectus|change|appointment")
+_PERIOD_TITLE = re.compile(r"(?i)(\d{1,2})(?:st|nd|rd|th)?[\s-]+([A-Za-z]{3,9})[\s,-]+(\d{2,4})")
+
+
+def _title_period(title: str, months: Optional[int]) -> Optional[dict]:
+    """A period end from a filing's title ("... Year Ended 30th June 2024", "31-Mar-25"), for statements whose own
+    period line could not be read."""
+    m = None
+    for m in _PERIOD_TITLE.finditer(title or ""):
+        pass
+    if not m:
+        return None
+    mon = next((i for name, i in _MONTHS.items() if name.startswith(m.group(2).lower()[:3])), None)
+    year = int(m.group(3)) + (2000 if len(m.group(3)) == 2 else 0)
+    if not mon:
+        return None
+    return {"months": months, "end": f"{year}-{mon:02d}-{int(m.group(1)):02d}", "label": title}
+
+
+_STABLE_LINES = {"revenue", "cost_of_sales", "total_assets", "total_liabilities", "total_equity", "ppe", "receivables",
+                 "inventory", "payables", "total_debt", "depreciation", "operating_profit"}
+
+
+def _scaled(items: dict, mult: float) -> tuple[dict, dict]:
+    return {k: (v["current"] if k == "eps" else v["current"] * mult) for k, v in items.items()}, \
+           {k: (v["prior"] if k == "eps" else v["prior"] * mult) for k, v in items.items()}
+
+
+def statement_history(docs: list[dict], fetch: Optional[Callable[[str], bytes]] = None, default_mult: float = 1.0,
+                      max_annual: int = 3) -> dict:
+    """Up to `max_annual` audited annual filings and the latest interim after them, parsed and merged by year.
+    Each annual filing gives two years (current and prior); where two filings give the same year, the newer one
+    (with any restatement) is kept. Amounts are multiplied out to whole currency units.
+
+    Returns {"annual": {period end: {field: value}}, "interim": {...} | None, "documents": [...]}."""
+    annual_docs = [d for d in docs if d.get("audited") and d.get("url")][:max_annual]
+    newest = annual_docs[0]["filed"] if annual_docs else ""
+    interim_doc = next((d for d in docs if d.get("url") and not d.get("audited") and _INTERIM_TITLE.search(d.get("title") or "")
+                        and not _NOT_RESULTS.search(d.get("title") or "") and (d.get("filed") or "") > newest), None)
+    targets = annual_docs + ([interim_doc] if interim_doc else [])
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        parsed = list(pool.map(lambda d: statement_from_pdf(d["url"], fetch), targets))
+    annual: dict[str, dict] = {}
+    used = []
+    for doc, st in zip(annual_docs, parsed[:len(annual_docs)]):
+        if not st:
+            used.append({"title": doc.get("title"), "url": doc["url"], "read": False})
+            continue
+        period = st.get("period") if (st.get("period") or {}).get("months") == 12 else _title_period(doc.get("title"), 12)
+        if not period:
+            used.append({"title": doc.get("title"), "url": doc["url"], "read": False})
+            continue
+        mult = st["multiplier"] if st.get("unit") else default_mult
+        cur, pri = _scaled(st["items"], mult)
+        end = period["end"]
+        prior_end = f"{int(end[:4]) - 1}{end[4:]}"
+        annual.setdefault(end, {**cur, "_source": doc["url"]})
+        # A prior-year figure twenty times off the current one, on a line that does not swing like that, is a misread
+        # column: it is left out rather than carried into the history.
+        pri = {k: v for k, v in pri.items() if not (k in _STABLE_LINES and cur.get(k) and v
+                                                    and not 1 / 20 <= abs(v / cur[k]) <= 20)}
+        annual.setdefault(prior_end, {**pri, "_source": doc["url"], "_as_prior_year": True})
+        used.append({"title": doc.get("title"), "url": doc["url"], "read": True, "period_end": end,
+                     "checks_passed": all(c["passed"] for c in st.get("checks", []))})
+    interim = None
+    if interim_doc and parsed[-1]:
+        st = parsed[-1]
+        period = st.get("period") or {}
+        if not period.get("months") or period["months"] >= 12:
+            months = 9 if re.search(r"(?i)nine", interim_doc["title"]) else 3 if re.search(r"(?i)three|quarter", interim_doc["title"]) else 6
+            period = _title_period(interim_doc["title"], months) or {**period, "months": months}
+        mult = st["multiplier"] if st.get("unit") else default_mult
+        cur, pri = _scaled(st["items"], mult)
+        interim = {"period": period, "current": cur, "prior": pri, "source_url": interim_doc["url"],
+                   "title": interim_doc.get("title"), "checks_passed": all(c["passed"] for c in st.get("checks", []))}
+        used.append({"title": interim_doc.get("title"), "url": interim_doc["url"], "read": True,
+                     "period_end": period.get("end"), "interim": True})
+    return {"annual": dict(sorted(annual.items(), reverse=True)), "interim": interim, "documents": used}
 
 
 # ── NGX ───────────────────────────────────────────────────────────────────────
@@ -539,9 +756,23 @@ def yahoo_financials(ticker: str, years: int = 4) -> Optional[dict]:
                 row[field] = v
     ordered = dict(sorted(periods.items(), reverse=True))
     latest = next(iter(ordered.values()), {})
+    trailing = None
+    try:
+        flows = ("revenue", "cost_of_sales", "operating_profit", "ebitda", "profit_before_tax", "income_tax",
+                 "profit_after_tax", "finance_costs", "depreciation")
+        ttm = yahoo.annual_statements(ticker, [n for f in flows for n in _YAHOO_ROWS[f]], years=1, prefix="trailing")
+        if ttm:
+            period, values = next(iter(ttm.items()))
+            items = {f: next(values[n] for n in _YAHOO_ROWS[f] if n in values) for f in flows
+                     if any(n in values for n in _YAHOO_ROWS[f])}
+            if items.get("revenue") and (not ordered or period > max(ordered)):
+                trailing = {"period": period, "items": items, "source": "Yahoo Finance trailing twelve months"}
+    except Exception as e:                       # noqa: BLE001 - trailing figures are an addition
+        log.warning("Yahoo trailing figures unavailable for %s: %s", ticker, e)
     items = {f: {"current": v} for f, v in latest.items()}
     return {"source": "Yahoo Finance", "ticker": ticker, "info": {k: info.get(k) for k in _YAHOO_INFO if info.get(k) is not None},
-            "annual": ordered, "checks": verify(items), "unit": info.get("financialCurrency") or info.get("currency")}
+            "annual": ordered, "trailing": trailing, "checks": verify(items),
+            "unit": info.get("financialCurrency") or info.get("currency")}
 
 
 # ── SEC XBRL cross-check ──────────────────────────────────────────────────────

@@ -135,10 +135,12 @@ def historical_metrics(hist: list[dict], provided: dict) -> dict[str, list[tuple
                 out["capex_pct"].append((y, h["capex"] / rev))
             if _has(provided, y, "receivables"):
                 out["dso"].append((y, h["receivables"] / rev * 365))
-            if _has(provided, y, "inventory", "cogs") and h["cogs"] > 0:
-                out["dio"].append((y, h["inventory"] / h["cogs"] * 365))
-            if _has(provided, y, "payables", "cogs") and h["cogs"] > 0:
-                out["dpo"].append((y, h["payables"] / h["cogs"] * 365))
+            # Days on cost of sales; on revenue where no cost of sales is reported, as the projection does.
+            cost = h["cogs"] if (_has(provided, y, "cogs") and h["cogs"] > 0) else rev
+            if _has(provided, y, "inventory"):
+                out["dio"].append((y, h["inventory"] / cost * 365))
+            if _has(provided, y, "payables"):
+                out["dpo"].append((y, h["payables"] / cost * 365))
         ebt = h["net_income"] + h["tax"]
         if _has(provided, y, "tax", "net_income") and ebt > 0:
             out["tax_rate"].append((y, h["tax"] / ebt))
@@ -213,7 +215,7 @@ def peer_capital(peers: list[dict], default_tax: float) -> Optional[dict]:
     dws = [r["debt_weight"] for r in rows if r["debt_weight"] is not None]
     return {"rows": rows, "betas": len(bus), "median_unlevered_beta": _q(bus, 0.5), "q1_unlevered_beta": _q(bus, 0.25),
             "q3_unlevered_beta": _q(bus, 0.75), "median_debt_weight": _q(dws, 0.5), "structures": len(dws),
-            "note": "Levered betas are estimated on three years of weekly returns against the exchange, weighted by current market cap, "
+            "note": "Levered betas are estimated on three years of weekly returns against the exchange (its official all-share index where stored, as for Nairobi; otherwise every stored share weighted by current market cap), "
                     "with one lag and one lead of the market (Dimson) because thinly traded shares react late, then "
                     "shrunk toward 1 (Blume). Each is unlevered at the peer's own debt to market capitalisation."}
 

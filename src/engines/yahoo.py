@@ -188,11 +188,12 @@ def summary(symbol: str) -> dict:
     return out
 
 
-def annual_statements(symbol: str, lines: Iterable[str], years: int = 4) -> dict[str, dict[str, float]]:
+def annual_statements(symbol: str, lines: Iterable[str], years: int = 4, prefix: str = "annual") -> dict[str, dict[str, float]]:
     """{period end "YYYY-MM-DD": {statement line: value}} for the latest `years` fiscal years. Line names are
-    yfinance's ("Total Revenue", "Net Income"), which map one to one onto Yahoo's timeseries keys."""
+    yfinance's ("Total Revenue", "Net Income"), which map one to one onto Yahoo's timeseries keys. `prefix`
+    "trailing" gives the trailing twelve months instead (income-statement and cash-flow lines)."""
     names = list(dict.fromkeys(lines))
-    keys = {"annual" + n.replace(" ", ""): n for n in names}
+    keys = {prefix + n.replace(" ", ""): n for n in names}
     now = int(time.time())
     data = _json("GET", f"/ws/fundamentals-timeseries/v1/finance/timeseries/{symbol}",
                  params={"type": ",".join(keys), "period1": now - 8 * 366 * 86400, "period2": now})

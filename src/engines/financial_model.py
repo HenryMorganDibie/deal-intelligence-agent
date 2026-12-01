@@ -381,6 +381,24 @@ def normalise(raw: dict) -> dict:
                "fees_pct": _num(L.get("fees_pct"), "LBO transaction fees", 0, 0.2, 0.02),
                "sweep": _num(L.get("sweep"), "LBO cash sweep", 0, 1, 1.0)}
 
+    from src.engines import debt_schedule as ds
+    trs = ds.tranches((raw.get("debt_schedule") or {}).get("tranches") if isinstance(raw.get("debt_schedule"), dict) else None)
+    sched = ds.debt_schedule(trs, years) if trs else None
+    if sched:                                  # the tranches set the repayments and the interest rate
+        drivers["debt_repayment"] = sched["repayment"]
+        drivers["interest_rate_debt"] = sched["rate"]
+    lease = ds.leases(raw.get("leases"), years)
+    if lease and (raw.get("bridge") or {}).get("leases") in (None, ""):
+        bridge["leases"] = lease["balance"]
+    ltm_raw = raw.get("ltm") if isinstance(raw.get("ltm"), dict) else None
+    ltm = None
+    if ltm_raw and isinstance(ltm_raw.get("items"), dict):
+        items = {k: float(v) for k, v in ltm_raw["items"].items()
+                 if isinstance(v, (int, float)) and math.isfinite(v) and k in ds.LTM_FLOWS}
+        if items.get("revenue"):
+            ltm = {"period_end": str(ltm_raw.get("period_end") or "")[:10], "items": items,
+                   "basis": str(ltm_raw.get("basis") or "")[:300], "source": str(ltm_raw.get("source") or "")[:500]}
+
     bank = None
     if isinstance(raw.get("bank"), dict) and raw["bank"].get("enabled", True):
         B = raw["bank"]
@@ -401,7 +419,8 @@ def normalise(raw: dict) -> dict:
             "assumptions": assumptions(raw.get("assumptions")), "capital_peers": peers(raw.get("capital_peers")),
             "precedent_deals": precedent_deals(raw.get("precedent_deals")),
             "usd_rate": (_num(raw.get("usd_rate"), "local currency per dollar", 1e-6, 1e9)
-                         if raw.get("usd_rate") not in (None, "") else None)}
+                         if raw.get("usd_rate") not in (None, "") else None),
+            "debt_schedule": sched, "leases": lease, "ltm": ltm}
 
 
 # ── 1. Three statements ───────────────────────────────────────────────────────
@@ -428,6 +447,9 @@ def project(m: dict, growth_shift: float = 0.0, margin_shift: float = 0.0) -> di
     """The three statements and free cash flows, year by year. Shifts move every year's revenue growth and gross
     margin by the same amount (used by scenarios, sensitivities and the simulation)."""
     d, n, base = m["drivers"], m["years"], m["base"]
+    # A company that reports no cost of sales has its working-capital days measured on revenue, in every year and
+    # every scenario (a per-year switch would jump when a scenario shifts the margin).
+    days_on_revenue = base["cogs"] <= 0
     open_bs = opening_balance_sheet(base)
     prev = {**open_bs, "revenue": base["revenue"], "cogs": base["cogs"] or base["revenue"] * (1 - d["gross_margin"][0])}
     prev_nwc = (prev["receivables"] + prev["inventory"] + prev["other_current_assets"]
@@ -438,7 +460,7 @@ def project(m: dict, growth_shift: float = 0.0, margin_shift: float = 0.0) -> di
     for i in range(n):
         y: dict = {"year": base["year"] + i + 1}
         g = d["revenue_growth"][i] + growth_shift
-        gm = min(d["gross_margin"][i] + margin_shift, 0.99)
+        gm = min(d["gross_margin"][i] + margin_shift, 1.0)
         y["revenue"] = prev["revenue"] * (1 + g)
         y["cogs"] = y["revenue"] * (1 - gm)
         y["gross_profit"] = y["revenue"] - y["cogs"]
@@ -457,8 +479,9 @@ def project(m: dict, growth_shift: float = 0.0, margin_shift: float = 0.0) -> di
         y["net_income"] = y["ebt"] - y["tax"]
 
         y["receivables"] = y["revenue"] * d["dso"][i] / 365
-        y["inventory"] = y["cogs"] * d["dio"][i] / 365
-        y["payables"] = y["cogs"] * d["dpo"][i] / 365
+        cost_base = y["revenue"] if days_on_revenue else y["cogs"]     # no cost of sales line: days on revenue
+        y["inventory"] = cost_base * d["dio"][i] / 365
+        y["payables"] = cost_base * d["dpo"][i] / 365
         y["other_current_assets"] = y["revenue"] * d["other_ca_pct"][i]
         y["other_current_liabilities"] = y["revenue"] * d["other_cl_pct"][i]
         nwc = (y["receivables"] + y["inventory"] + y["other_current_assets"] - y["payables"]
@@ -722,6 +745,19 @@ def relative_valuation(m: dict, proj: dict) -> dict:
     ebitda_ltm = base["revenue"] - base["cogs"] - base["opex"] if base["cogs"] or base["opex"] else None
     metrics = {"ev_ebitda": ebitda_ltm, "ev_sales": base["revenue"], "pe": base["net_income"] or None,
                "pb": base["equity"] or None}
+    basis = f"base year {base['year']}"
+    L = m.get("ltm")
+    if L:                                        # the latest twelve months, where an interim report gives them
+        it = L["items"]
+        ebitda = it.get("ebitda")
+        if ebitda is None and it.get("operating_profit") is not None and it.get("depreciation") is not None:
+            ebitda = it["operating_profit"] + abs(it["depreciation"])
+        metrics.update({"ev_sales": it["revenue"]})
+        if ebitda:
+            metrics["ev_ebitda"] = ebitda
+        if it.get("profit_after_tax"):
+            metrics["pe"] = it["profit_after_tax"]
+        basis = f"last twelve months to {L['period_end']}"
     forward = {"ev_ebitda": y1["ebitda"], "ev_sales": y1["revenue"], "pe": y1["net_income"], "pb": y1["equity"]}
 
     def apply(rows: list[dict], keys: tuple[str, ...]) -> list[dict]:
@@ -741,7 +777,7 @@ def relative_valuation(m: dict, proj: dict) -> dict:
                         "per_share_low": ps(q1, metrics[k]), "per_share_median": ps(med, metrics[k]),
                         "per_share_high": ps(q3, metrics[k])})
         return out
-    return {"net_claims": net_claims, "comps": apply(m["comps"], ("ev_ebitda", "ev_sales", "pe", "pb")),
+    return {"net_claims": net_claims, "metric_basis": basis, "comps": apply(m["comps"], ("ev_ebitda", "ev_sales", "pe", "pb")),
             "precedents": apply(m["precedents"], ("ev_ebitda", "ev_sales")), "peers": m["comps"],
             "transactions": m["precedents"]}
 
@@ -913,6 +949,14 @@ def evidence_checks(m: dict, review: dict, register: dict, peer_cap: Optional[di
         lo, hi = peer_cap["q1_unlevered_beta"], peer_cap["q3_unlevered_beta"]
         add("Unlevered beta within the peer interquartile range", lo - 1e-9 <= bu <= hi + 1e-9,
             f"{bu:.2f} against peers {lo:.2f} to {hi:.2f} ({peer_cap['betas']} measured)")
+    sched = m.get("debt_schedule")
+    if sched:
+        gap = sched["total"] - (m["base"]["debt"] + m["base"]["revolver"])
+        add("Debt tranches add up to base-year debt", abs(gap) <= 0.02 * max(1.0, sched["total"]),
+            f"Tranches {sched['total']:,.0f} against the balance sheet's {m['base']['debt'] + m['base']['revolver']:,.0f}")
+    if m.get("leases"):
+        add("Lease liability deducted in the equity bridge", m["bridge"]["leases"] >= m["leases"]["balance"] - 1e-6,
+            f"Bridge leases {m['bridge']['leases']:,.0f} against a lease liability of {m['leases']['balance']:,.0f}")
     if validation and validation["summary"].get("revenue"):
         s = validation["summary"]["revenue"]
         add("Backtest: revenue forecast within 15% on average", s["mape"] <= 0.15,
@@ -979,6 +1023,7 @@ def build(raw: dict) -> dict:
         "sensitivities": sens, "scenarios": scen, "monte_carlo": mc, "relative": rel, "lbo": lbo_r, "bank": bank,
         "checks": checks(m, proj, w, dc, bridge) + evidence_checks(m, review, register, peer_cap, validation),
         "historical_review": review, "assumptions": register, "peer_capital": peer_cap,
+        "debt_schedule": m["debt_schedule"], "leases": m["leases"], "ltm": m["ltm"],
         "precedent_benchmark": prec, "validation": validation,
     }
     out["football_field"] = football_field(m, sens, scen, mc, rel, bank, lbo_r, bridge)
@@ -1034,7 +1079,7 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
             if isinstance(v, (int, float)) and math.isfinite(v) and dst not in row:
                 row[dst] = abs(v) if dst in _POSITIVE else v
         for k in ("total_assets", "total_liabilities", "gross_profit", "operating_profit", "ebitda", "profit_before_tax",
-                  "minority_interest", "shares"):
+                  "minority_interest", "shares", "lease_liabilities", "debt_current", "debt_noncurrent"):
             v = items.get(k)
             if isinstance(v, (int, float)) and math.isfinite(v):
                 row.setdefault(f"_{k}", v)
@@ -1059,6 +1104,11 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
     reported: dict[int, dict] = {}
     for h in hist:
         rev, est = h["revenue"], estimated.setdefault(h["year"], [])
+        # Tax as the statements' own difference where both profits are given: filings print the charge in brackets.
+        if h.get("_profit_before_tax") is not None and h.get("net_income") is not None:
+            h["tax"] = h["_profit_before_tax"] - h["net_income"] if h.get("_minority_interest") is None else abs(h.get("tax", 0.0))
+        elif "tax" in h:
+            h["tax"] = abs(h["tax"])
         if "cogs" not in h and "_gross_profit" in h:
             h["cogs"] = rev - h["_gross_profit"]
         ebit = h.get("_operating_profit")
@@ -1080,7 +1130,8 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
     days = {k: (avg(k) if avg(k) is not None else d) for k, d in placeholder_days.items()}
     for h in hist:
         rev, cogs, est = h["revenue"], h.get("cogs", 0.0), estimated[h["year"]]
-        for line, key, base_amt in (("receivables", "dso", rev), ("inventory", "dio", cogs), ("payables", "dpo", cogs)):
+        cost_base = cogs if cogs > 0 else rev
+        for line, key, base_amt in (("receivables", "dso", rev), ("inventory", "dio", cost_base), ("payables", "dpo", cost_base)):
             if line not in h:
                 h[line] = base_amt * days[key] / 365     # so the first forecast year does not book a jump from zero
                 est.append(line)
@@ -1110,7 +1161,14 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
                             "detail": f"{label} as reported, averaged over {span_txt}"}
         return min(hi, max(lo, v))
 
-    gm = own("gross_margin", "Gross margin", -0.5, 0.95, 0.35, "No cost of sales or gross profit reported")
+    if not any("cogs" in h for h in hist):
+        # No cost of sales line: every cost sits in operating costs (derived from operating profit), so the gross
+        # margin is 100% by construction. A partial margin here would count the same costs twice.
+        gm = 1.0
+        assumptions["gross_margin"] = {"basis": "No cost of sales line reported", "source": source,
+                                       "detail": "All costs are carried in operating costs, so gross margin is 100%"}
+    else:
+        gm = own("gross_margin", "Gross margin", -0.5, 1.0, 0.35, "No cost of sales or gross profit reported")
     da_pct = own("da_pct", "D&A / revenue", 0.0, 0.3, 0.03, "No depreciation or EBITDA reported")
     opex_pct = own("opex_pct", "Operating costs / revenue", 0.0, 1.5, max(0.0, gm - 0.15 - da_pct),
                    "No operating profit reported")
@@ -1217,6 +1275,37 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
                "dso": [round(days["dso"], 1)] * yrs, "dio": [round(days["dio"], 1)] * yrs, "dpo": [round(days["dpo"], 1)] * yrs,
                "tax_rate": [round(t_eff, 4)] * yrs, "interest_rate_debt": [round(int_rate, 4)] * yrs,
                "interest_rate_cash": [0.0] * yrs, "payout_ratio": [round(payout, 4)] * yrs, "min_cash_pct": [0.02] * yrs}
+    # Debt by maturity where the balance sheet splits current from non-current borrowings; leases where reported.
+    from src.engines import debt_schedule as ds
+    debt_schedule = None
+    cur_debt, nc_debt = base.get("_debt_current"), base.get("_debt_noncurrent")
+    if cur_debt and nc_debt and base.get("debt"):
+        debt_schedule = {"tranches": [
+            {"name": "Current borrowings (due within 12 months)", "amount": abs(cur_debt), "rate": round(int_rate, 4),
+             "maturity_years": 1, "amortisation": "bullet", "basis": f"Balance sheet, {base['year']}: current liabilities"},
+            {"name": "Non-current borrowings", "amount": abs(nc_debt), "rate": round(int_rate, 4), "maturity_years": 4,
+             "amortisation": "straight", "basis": "Placeholder term: the maturity profile is in the notes to the accounts"}]}
+        assumptions["debt_schedule"] = {"basis": "Balance sheet split; placeholder term for non-current debt", "source": source,
+                                        "detail": f"Current {abs(cur_debt):,.0f} repaid in year 1; non-current {abs(nc_debt):,.0f} straight-line over 4 years"}
+    leases = None
+    if base.get("_lease_liabilities"):
+        leases = {"balance": abs(base["_lease_liabilities"]), "rate": round(int_rate, 4), "years": 5,
+                  "basis": "Lease liability from the balance sheet; 5-year run-off is a placeholder"}
+        assumptions["leases"] = {"basis": "Balance sheet (IFRS 16)", "source": source,
+                                 "detail": f"Lease liability {abs(base['_lease_liabilities']):,.0f}, deducted in the equity bridge"}
+    ltm = None
+    trailing = fin.get("trailing") if isinstance(fin.get("trailing"), dict) else None
+    if isinstance(annual, dict) and annual and fin.get("interim"):
+        ltm = ds.ltm(annual, fin["interim"])
+    if not ltm and trailing and trailing.get("items", {}).get("revenue"):
+        ltm = {"period_end": trailing.get("period"), "items": trailing["items"],
+               "basis": "Trailing twelve months as reported", "source": trailing.get("source") or source}
+    base_end = str((fin.get("period") or {}).get("end") or (max(annual) if isinstance(annual, dict) and annual else f"{base['year']}-12-31"))[:10]
+    if ltm and str(ltm.get("period_end") or "") <= base_end:        # no later than the last financial year: adds nothing
+        ltm = None
+    if ltm:
+        notes.append(f"Trailing twelve months to {ltm['period_end']}: revenue {ltm['items']['revenue']:,.0f} ({ltm.get('basis')}).")
+
     placeholders = sorted(k for k, a in assumptions.items() if a.get("basis") == "Placeholder")
     notes.append(f"Historicals from {source}: {len(hist)} year(s), {hist[0]['year']} to {hist[-1]['year']}.")
     notes.append(f"Drivers are the company's own averages over {span_txt} where its statements give the lines; "
@@ -1244,6 +1333,8 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
                    **({"minority_interest": abs(base["_minority_interest"])} if base.get("_minority_interest") else {})},
         "comps": comps, "precedents": precedents, "capital_peers": capital_peers or [],
         "precedent_deals": precedent_deals or [], "usd_rate": 1.0 if currency == "USD" else usd_rate,
+        **({"debt_schedule": debt_schedule} if debt_schedule else {}), **({"leases": leases} if leases else {}),
+        **({"ltm": ltm} if ltm else {}),
     }
     return {"inputs": raw, "notes": notes, "placeholders": placeholders}
 

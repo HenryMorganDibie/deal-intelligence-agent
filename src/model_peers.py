@@ -50,7 +50,7 @@ def fundamentals(fin: Optional[dict]) -> Optional[dict]:
     return {"period": period, "currency": fin.get("unit"), "revenue": rev, "ebitda": ebitda,
             "debt": row.get("total_debt"), "cash": row.get("cash"),
             "minority_interest": abs(row["minority_interest"]) if row.get("minority_interest") is not None else 0.0,
-            "tax_rate": (tax / pbt) if (tax is not None and pbt and pbt > 0 and 0 <= tax / pbt <= 0.6) else None,
+            "tax_rate": (abs(tax) / pbt) if (tax is not None and pbt and pbt > 0 and abs(tax) / pbt <= 0.6) else None,
             "source": fin.get("source") or "Yahoo Finance annual statements"}
 
 
@@ -97,20 +97,28 @@ def peer_row(listing: dict, fund: Optional[dict], beta: Optional[dict], rates: d
 def betas_for(exchange: str, symbols: list[str], rpc: Callable[[str, dict], object], today: date,
               weights: Optional[dict[str, float]] = None) -> dict[str, dict]:
     """Dimson betas for the listed symbols on one exchange, from three years of stored weekly prices, against the
-    exchange weighted by current market cap."""
+    exchange's official all-share index where one is stored (Nairobi's NASI: the largest share there has no stored
+    history, so an index built from the others would misstate the market), otherwise against every stored share
+    weighted by current market cap."""
+    from src.engines.price_history import INDEX_SYMBOLS
+    index = INDEX_SYMBOLS.get(exchange)
     key = (exchange, tuple(sorted(symbols)), today.isoformat())
     hit = _beta_cache.get(key)
     if hit and time.monotonic() - hit[0] < _TTL:
         return hit[1]
     since = today - timedelta(weeks=peer_beta.LOOKBACK_WEEKS + 2)
     try:
-        r = rpc("peer_beta_inputs", {"p_exchange": exchange, "p_symbols": symbols, "p_since": since.isoformat(),
+        asked = symbols + ([index] if index else [])
+        r = rpc("peer_beta_inputs", {"p_exchange": exchange, "p_symbols": asked, "p_since": since.isoformat(),
                                      "p_weights": weights or None})
         body = r.json() if getattr(r, "status_code", 0) == 200 else {}
     except Exception as e:                       # noqa: BLE001 - betas are optional evidence
         log.warning("peer betas unavailable for %s: %s", exchange, e)
         body = {}
     market = {w: float(v) for w, v in (body.get("market") or {}).items()}
+    official = {w: float(v) for w, v in ((body.get("peers") or {}).get(index or "") or {}).items()}
+    if len(official) >= peer_beta.MIN_WEEKS:
+        market = official
     out = {}
     for sym in symbols:
         series = {w: float(v) for w, v in ((body.get("peers") or {}).get(sym.upper()) or {}).items()}
@@ -121,7 +129,32 @@ def betas_for(exchange: str, symbols: list[str], rpc: Callable[[str, dict], obje
     return out
 
 
-def statements_for(listing: dict, fetch: Callable[[str], Optional[dict]]) -> Optional[dict]:
+def nse_statements(name: str) -> Optional[dict]:
+    """A Nairobi peer's latest filed results, in the Yahoo-style shape `fundamentals` reads."""
+    from src.engines import financials as fin
+    st = (fin.nse_financials(name) or {}).get("annual")
+    if not st or not (st.get("period") or {}).get("end"):
+        return None
+    mult = st["multiplier"] if st.get("unit") else 1e6
+    return {"unit": "KES", "source": f"Results filed with NSE Kenya: {st.get('document') or 'latest annual results'}",
+            "annual": {st["period"]["end"]: {k: (v["current"] if k == "eps" else v["current"] * mult)
+                                            for k, v in st["items"].items()}}}
+
+
+def statements_for(listing: dict, fetch: Callable[[str], Optional[dict]],
+                   nse_fetch: Optional[Callable[[str], Optional[dict]]] = None) -> Optional[dict]:
+    if listing.get("exchange") == "nse" and nse_fetch and listing.get("name"):
+        key = "nse:" + listing["name"]
+        hit = _fund_cache.get(key)
+        if hit and time.monotonic() - hit[0] < _TTL:
+            return hit[1]
+        try:
+            fund = fundamentals(nse_fetch(listing["name"]))
+        except Exception as e:                   # noqa: BLE001
+            log.warning("peer statements unavailable for %s: %s", listing["name"], e)
+            fund = None
+        _fund_cache[key] = (time.monotonic(), fund)
+        return fund
     suffix = YAHOO_SUFFIX.get(listing.get("exchange") or "")
     if not suffix or not listing.get("symbol"):
         return None
@@ -146,7 +179,8 @@ def cap_weights(listings: list[dict], exchange: str) -> dict[str, float]:
 
 def gather_peers(peers: list[dict], rates: dict, rpc: Callable[[str, dict], object],
                  fetch: Callable[[str], Optional[dict]], today: Optional[date] = None,
-                 listings: Optional[list[dict]] = None) -> list[dict]:
+                 listings: Optional[list[dict]] = None,
+                 nse_fetch: Optional[Callable[[str], Optional[dict]]] = None) -> list[dict]:
     """The peer set with betas, structures and EV multiples, as `capital_peers` rows for the model. `listings` (every
     quote in the snapshot) supplies the index weights."""
     today = today or date.today()
@@ -161,7 +195,7 @@ def gather_peers(peers: list[dict], rates: dict, rpc: Callable[[str, dict], obje
             betas[(ex, s)] = b
     funds: dict[int, Optional[dict]] = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {pool.submit(statements_for, p, fetch): i for i, p in enumerate(peers)}
+        futures = {pool.submit(statements_for, p, fetch, nse_fetch): i for i, p in enumerate(peers)}
         done, _ = wait(futures, timeout=STATEMENT_TIMEOUT)
         for f in done:
             funds[futures[f]] = f.result()

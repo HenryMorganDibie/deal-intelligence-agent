@@ -10,6 +10,7 @@ import { get, post, postFile } from "../../../../lib/market";
 import {
   DRIVERS, HIST_ROWS, MULTIPLE_NAMES, SCALES, amount, autoScale, completeInputs, exampleInputs, fade, mult, pct, perShare,
   resizeDrivers, type DriverKey, type HistKey, type ModelInputs, type ModelOutput, type Multiples, type ProjYear, type RegisterRow,
+  type Tranche,
 } from "../../../../lib/financial-model";
 
 const STORAGE_KEY = "deal-intelligence-financial-model-v1";
@@ -435,6 +436,7 @@ function Assumptions({ m, update, div }: { m: ModelInputs; update: (fn: (m: Mode
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
+        <TrancheEditor m={m} update={update} />
         <Panel title="Scenarios" hint="Shifts apply to every forecast year's revenue growth and gross margin, and to the WACC.">
           <table className="w-full text-[0.8125rem]">
             <thead><tr className="text-left text-[color:var(--muted)]"><th className="font-normal">Name</th><th className="font-normal">Prob. %</th><th className="font-normal">Growth ±%</th><th className="font-normal">Margin ±%</th><th className="font-normal">WACC ±%</th></tr></thead>
@@ -864,6 +866,8 @@ function Evidence({ out, div }: { out: ModelOutput; div: number }) {
   const r = out.historical_review, reg = out.assumptions, pc = out.peer_capital, pb = out.precedent_benchmark, v = out.validation;
   return (
     <div className="space-y-5" data-testid="evidence">
+      {out.ltm && <LtmPanel out={out} div={div} />}
+      {(out.debt_schedule || out.leases) && <DebtPanel out={out} div={div} />}
       {r && (
         <Panel title="Historical statements" hint={r.note}>
           <p className="mb-3 text-[0.8125rem]">
@@ -1003,5 +1007,106 @@ function Evidence({ out, div }: { out: ModelOutput; div: number }) {
         )}
       </Panel>
     </div>
+  );
+}
+
+const LTM_LINES: [string, string][] = [["revenue", "Revenue"], ["ebitda", "EBITDA"], ["operating_profit", "Operating profit"],
+  ["profit_before_tax", "Profit before tax"], ["profit_after_tax", "Profit after tax"]];
+
+function LtmPanel({ out, div }: { out: ModelOutput; div: number }) {
+  const L = out.ltm!;
+  const base = out.historicals[out.historicals.length - 1];
+  const fy: Record<string, number | undefined> = { revenue: base?.revenue, profit_after_tax: base?.net_income,
+    ebitda: base && base.revenue != null ? base.revenue - (base.cogs ?? 0) - (base.opex ?? 0) : undefined };
+  const ebitda = L.items.ebitda ?? (L.items.operating_profit != null && L.items.depreciation != null ? L.items.operating_profit + Math.abs(L.items.depreciation) : undefined);
+  const items: Record<string, number | undefined> = { ...L.items, ebitda };
+  return (
+    <Panel title={`Last twelve months to ${L.period_end}`} hint={L.basis}>
+      <table className="w-full text-[0.8125rem]" data-testid="ltm">
+        <thead className="text-[color:var(--muted)]"><tr><Th>Line</Th><Th right>Last twelve months</Th><Th right>Base year {out.base_year}</Th><Th right>Change</Th></tr></thead>
+        <tbody>
+          {LTM_LINES.filter(([k]) => items[k] != null).map(([k, label]) => (
+            <tr key={k} className="border-t hairline">
+              <td className="py-1 pr-3">{label}</td>
+              <td className="kbd py-1 pr-3 text-right">{amount(items[k] ?? null, div, 1)}</td>
+              <td className="kbd py-1 pr-3 text-right">{amount(fy[k] ?? null, div, 1)}</td>
+              <td className="kbd py-1 text-right">{fy[k] ? pct((items[k] as number) / (fy[k] as number) - 1) : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-2 text-[0.75rem] text-[color:var(--muted)]">Comparables apply to {out.relative.metric_basis ?? "the base year"}.</p>
+    </Panel>
+  );
+}
+
+function DebtPanel({ out, div }: { out: ModelOutput; div: number }) {
+  const d = out.debt_schedule, l = out.leases;
+  const years = out.projection.years.map((y) => y.year);
+  return (
+    <Panel title="Debt maturity and leases" hint="Repayments by tranche set the model's debt repayments and, weighted by opening balances, its interest rate. The lease liability is deducted in the equity bridge (EBITDA after IFRS 16 carries no lease cost).">
+      <div className="overflow-x-auto">
+        <table className="w-full text-[0.8125rem]" data-testid="debt-schedule">
+          <thead className="text-[color:var(--muted)]"><tr><Th>Repayments</Th><Th right>Amount</Th><Th right>Rate</Th>{years.map((y) => <Th key={y} right>{y}</Th>)}<Th right>Later</Th></tr></thead>
+          <tbody>
+            {d?.tranches.map((t) => (
+              <tr key={t.name} className="border-t hairline align-top">
+                <td className="py-1 pr-3">{t.name}<span className="block text-[0.75rem] text-[color:var(--muted)]">{t.amortisation === "bullet" ? "Bullet" : "Straight-line"}, {t.maturity_years} yr. {t.basis}</span></td>
+                <td className="kbd py-1 pr-3 text-right">{amount(t.amount, div, 1)}</td>
+                <td className="kbd py-1 pr-3 text-right">{pct(t.rate)}</td>
+                {t.repayments.map((r, i) => <td key={i} className="kbd py-1 pr-3 text-right">{amount(r, div, 1)}</td>)}
+                <td className="kbd py-1 text-right">{amount(t.beyond_horizon, div, 1)}</td>
+              </tr>
+            ))}
+            {d && (
+              <tr className="border-t hairline font-semibold">
+                <td className="py-1 pr-3">Total debt</td><td className="kbd py-1 pr-3 text-right">{amount(d.total, div, 1)}</td>
+                <td className="kbd py-1 pr-3 text-right">{pct(d.rate[0])}</td>
+                {d.repayment.map((r, i) => <td key={i} className="kbd py-1 pr-3 text-right">{amount(r, div, 1)}</td>)}
+                <td className="kbd py-1 text-right">{amount(d.beyond_horizon, div, 1)}</td>
+              </tr>
+            )}
+            {l && (
+              <tr className="border-t hairline">
+                <td className="py-1 pr-3">Lease liability (principal run-off)<span className="block text-[0.75rem] text-[color:var(--muted)]">{l.basis}</span></td>
+                <td className="kbd py-1 pr-3 text-right">{amount(l.balance, div, 1)}</td><td className="kbd py-1 pr-3 text-right">{pct(l.rate)}</td>
+                {l.rows.map((r) => <td key={r.year} className="kbd py-1 pr-3 text-right">{amount(r.principal, div, 1)}</td>)}
+                <td className="kbd py-1 text-right">{amount(l.beyond_horizon, div, 1)}</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </Panel>
+  );
+}
+
+function TrancheEditor({ m, update }: { m: ModelInputs; update: (fn: (m: ModelInputs) => ModelInputs) => void }) {
+  const rows: Tranche[] = m.debt_schedule?.tranches ?? [];
+  const set = (next: Tranche[]) => update((x) => ({ ...x, debt_schedule: next.length ? { tranches: next } : null }));
+  const edit = (i: number, patch: Partial<Tranche>) => set(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)));
+  return (
+    <Panel title="Debt by tranche" hint="Optional. When tranches are entered they replace the debt repayment and interest rate drivers. Rates are percentages.">
+      <table className="w-full text-[0.8125rem]">
+        <thead className="text-[color:var(--muted)]"><tr><Th>Tranche</Th><Th right>Amount</Th><Th right>Rate %</Th><Th right>Years</Th><Th>Repayment</Th><Th>{""}</Th></tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-t hairline">
+              <td className="py-1 pr-2"><input className="field" aria-label={`Tranche ${i + 1} name`} value={r.name} onChange={(e) => edit(i, { name: e.target.value })} /></td>
+              <td className="py-1 pr-2"><NumInput label={`Tranche ${i + 1} amount`} value={r.amount} onChange={(v) => edit(i, { amount: v ?? 0 })} /></td>
+              <td className="py-1 pr-2"><NumInput label={`Tranche ${i + 1} rate`} value={r.rate} scale={100} onChange={(v) => edit(i, { rate: v ?? 0 })} /></td>
+              <td className="py-1 pr-2"><NumInput label={`Tranche ${i + 1} years`} value={r.maturity_years} onChange={(v) => edit(i, { maturity_years: Math.max(1, Math.round(v ?? 1)) })} /></td>
+              <td className="py-1 pr-2">
+                <select className="field" aria-label={`Tranche ${i + 1} repayment`} value={r.amortisation} onChange={(e) => edit(i, { amortisation: e.target.value as Tranche["amortisation"] })}>
+                  <option value="bullet">Bullet at maturity</option><option value="straight">Straight-line</option>
+                </select>
+              </td>
+              <td className="py-1"><button type="button" className="btn btn-ghost !px-2 !py-1 text-xs" onClick={() => set(rows.filter((_, j) => j !== i))}>Remove</button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button type="button" className="btn btn-ghost mt-2 text-xs" onClick={() => set([...rows, { name: `Tranche ${rows.length + 1}`, amount: 0, rate: 0.15, maturity_years: 3, amortisation: "bullet" }])}>Add tranche</button>
+    </Panel>
   );
 }

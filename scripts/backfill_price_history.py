@@ -73,6 +73,8 @@ def main() -> int:
                 print(f"::warning::{ex}: no history source", flush=True)
                 continue
             symbols = by_exchange.get(ex) or []
+            if ph.INDEX_SYMBOLS.get(ex):                 # the exchange's index, for betas
+                symbols = [ph.INDEX_SYMBOLS[ex]] + symbols
             done = saved(ex) if not args.dry_run else set()
             todo = [s for s in symbols if s.upper() not in done]
             if args.limit:

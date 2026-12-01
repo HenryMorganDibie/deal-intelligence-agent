@@ -1362,6 +1362,7 @@ async def valuation_model_seed(request: Request, name: str = Query(..., min_leng
             coe = None
     from src import model_peers
     from src.engines import financials as fin_mod
+    profile = await run_in_threadpool(_with_statement_history, profile)
     snap = await run_in_threadpool(_market_snapshot)
     # The listing's own sector, as the screener names it, finds peers more reliably than the profile's wording.
     listing = profile.get("listing") or {}
@@ -1370,7 +1371,8 @@ async def valuation_model_seed(request: Request, name: str = Query(..., min_leng
     rates = (snap.get("fx") or {}).get("rates") or {}
     chosen = model_peers.choose_peers(peers, profile)
     capital_peers = (await run_in_threadpool(lambda: model_peers.gather_peers(
-        chosen, rates, _rpc_sync, fin_mod.yahoo_financials, listings=markets.enrich(snap))) if chosen else [])
+        chosen, rates, _rpc_sync, fin_mod.yahoo_financials, listings=markets.enrich(snap),
+        nse_fetch=model_peers.nse_statements)) if chosen else [])
     deal_sector = model_peers.deal_sector(" ".join(filter(None, [sector, (profile.get("identity") or {}).get("industry")])))
     precedents = model_peers.precedent_deals(deals(), deal_sector, code)
     currency = ((profile.get("financials") or {}).get("currency") or "").upper()
@@ -1382,6 +1384,31 @@ async def valuation_model_seed(request: Request, name: str = Query(..., min_leng
         raise HTTPException(422, str(e)) from None
     await plans.use_model_load(request)          # counted only when there was a model to load
     return seeded
+
+
+def _with_statement_history(profile: dict) -> dict:
+    """For a Nairobi or Lagos listing, several years of statements from the filings (up to three audited annual
+    results and the interim since), in place of the single filing the profile reads. Unchanged when fewer than two
+    years can be read."""
+    from src.engines import financials as fin_mod
+    exchange = (profile.get("listing") or {}).get("exchange")
+    docs = profile.get("filings") or []
+    if exchange not in ("nse", "ngx") or not docs:
+        return profile
+    try:
+        hist = fin_mod.statement_history(docs, default_mult=1e6 if exchange == "nse" else 1.0)
+    except Exception as e:                       # noqa: BLE001 - the single-filing profile still stands
+        log.warning("statement history unavailable: %s", e)
+        return profile
+    if len(hist["annual"]) < 2:
+        return profile
+    fin = dict(profile.get("financials") or {})
+    read = [d for d in hist["documents"] if d.get("read")]
+    fin.update({"annual": hist["annual"], "interim": hist["interim"], "documents": hist["documents"],
+                "currency": fin.get("currency") or ("KES" if exchange == "nse" else "NGN"),
+                "period": {"end": max(hist["annual"]), "months": 12},
+                "source": f"Results filed with {'NSE Kenya' if exchange == 'nse' else 'NGX'} ({len(read)} filings read)"})
+    return {**profile, "financials": fin}
 
 
 # The parts of the model that Pro, Team and Institutional add; Free runs everything else.

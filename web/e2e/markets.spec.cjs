@@ -663,6 +663,36 @@ test("a seeded model shows its evidence: reconciliation, assumption sources, pee
   await expect(validation.getByRole("row", { name: /Revenue/ })).toContainText("7.4%");
 });
 
+test("a Nairobi model from NSE filings shows the last twelve months, debt maturity and an editable tranche table", async ({ page }) => {
+  const { seed, output } = JSON.parse(await fs.readFile(require("node:path").join(__dirname, "fixtures", "financial-model-nairobi.json"), "utf8"));
+  await page.route("**/api/data/valuation/model/seed**", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(seed) }));
+  let posted = null;
+  await page.route("**/api/data/valuation/model", async route => {
+    posted = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(output) });
+  });
+  await page.goto("/markets/model");
+  await page.getByPlaceholder("e.g. Dangote Cement").fill("EABL");
+  await page.getByRole("button", { name: "Load financials" }).click();
+  await expect.poll(() => posted && posted.company).toBe("East African Breweries Plc");
+  expect(posted.debt_schedule.tranches).toHaveLength(2);
+  expect(posted.ltm.period_end).toBe("2024-12-31");
+
+  await page.getByRole("tab", { name: "Evidence" }).click();
+  await expect(page.getByRole("heading", { name: "Last twelve months to 2024-12-31" })).toBeVisible();
+  await expect(page.getByTestId("ltm").getByRole("row", { name: /Revenue/ })).toBeVisible();
+  await expect(page.getByText("Comparables apply to last twelve months to 2024-12-31.")).toBeVisible();
+  const debt = page.getByTestId("debt-schedule");
+  await expect(debt.getByRole("row", { name: /Current borrowings/ })).toContainText("Bullet, 1 yr");
+  await expect(debt.getByRole("row", { name: /Non-current borrowings/ })).toContainText("Placeholder term");
+
+  // Editing a tranche on the Assumptions tab sends it with the next run.
+  await page.getByRole("tab", { name: "Assumptions" }).click();
+  await page.getByLabel("Tranche 2 years").fill("6");
+  await page.getByRole("button", { name: "Run model (inputs changed)" }).click();
+  await expect.poll(() => posted.debt_schedule.tranches[1].maturity_years).toBe(6);
+});
+
 test("on Free the financial model shows Monte Carlo and LBO as Pro features", async ({ page }) => {
   const out = JSON.parse(await fs.readFile(require("node:path").join(__dirname, "fixtures", "financial-model.json"), "utf8"));
   const free = { ...out, monte_carlo: null, lbo: null, locked: ["monte_carlo", "lbo"],

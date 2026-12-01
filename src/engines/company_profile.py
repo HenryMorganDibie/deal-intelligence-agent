@@ -235,7 +235,7 @@ def _yahoo_section(ticker: str) -> Optional[dict]:
                                                "enterpriseToEbitda", "dividendYield", "beta") if info.get(k) is not None},
         "financials": {"source": "Yahoo Finance annual statements", "currency": y.get("unit"),
                        "period": {"end": latest_period, "months": 12} if latest_period else None,
-                       "annual": y["annual"],
+                       "annual": y["annual"], "trailing": y.get("trailing"),
                        "items": {k: {"current": v} for k, v in latest.items()},
                        "checks": y["checks"],
                        "verified": bool(y["checks"]) and all(c["passed"] for c in y["checks"])},

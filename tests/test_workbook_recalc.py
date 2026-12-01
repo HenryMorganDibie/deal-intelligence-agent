@@ -100,7 +100,25 @@ CASES = {
         lbo={"entry_multiple": 6, "exit_multiple": 6.5, "leverage": 3, "interest_rate": 0.2, "hold_years": 5},
         bridge={"shares_basic": 100, "price": 9, "leases": 40, "options": [{"count": 5, "strike": 3}]}),
     "bank": lambda: constructed(bank={"book_equity": 300, "roe": 0.2, "payout": 0.4, "growth": 0.08}),
+    "debt tranches and leases": lambda: constructed(
+        debt_schedule={"tranches": [{"name": "Bond", "amount": 200, "rate": 0.14, "maturity_years": 3, "amortisation": "bullet"},
+                                    {"name": "Term loan", "amount": 100, "rate": 0.18, "maturity_years": 4, "amortisation": "straight"}]},
+        leases={"balance": 60, "rate": 0.12, "years": 4}),
+    **{f"Nairobi: {co}": (lambda co=co: nairobi(co)) for co in ("East_African_Breweries", "Safaricom")},
 }
+
+
+def nairobi(co: str) -> dict:
+    """A Kenyan company seeded from its NSE filings (text fixtures), with history, interim and schedules."""
+    from tests.test_nse_statements import history_for
+    h = history_for(co)
+    profile = {"name": co, "country": "KE", "identity": {"sector": "x"}, "market": {"price": 30.0, "shares_outstanding": 2e9},
+               "financials": {"source": "NSE Kenya filings", "currency": "KES", "annual": h["annual"], "interim": h["interim"],
+                              "period": {"end": max(h["annual"]), "months": 12}}}
+    coe = {**COE, "country": "KE", "country_premium": 0.06, "local_inflation": 0.05}
+    raw = fm.seed_from_profile(profile, coe, [], today=date(2026, 12, 1))["inputs"]
+    raw["monte_carlo"] = {"runs": 100}
+    return raw
 
 
 def recalc(raw: dict, tmp: Path) -> dict[str, list[list[str]]]:
@@ -167,6 +185,14 @@ def test_workbook_recalculates_to_the_engine(case, tmp_path):
     if out["precedent_benchmark"]:
         prec = sheets["Precedents"]
         assert num(row(prec, "Median value of 100% ($)")[6]) == pytest.approx(out["precedent_benchmark"]["median_implied_usd"], rel=1e-9)
+    if out["debt_schedule"]:
+        rep = row(sheets["Debt and leases"], "Total repayments")
+        for i, x in enumerate(out["debt_schedule"]["repayment"]):
+            assert num(rep[5 + i]) == pytest.approx(x, rel=1e-9, abs=1e-6)
+    if out["leases"]:
+        principal = row(sheets["Debt and leases"], "Lease: principal")
+        for i, r in enumerate(out["leases"]["rows"]):
+            assert num(principal[5 + i]) == pytest.approx(r["principal"], rel=1e-9)
     if out["validation"]:
         v = sheets["Validation"]
         for metric, s in out["validation"]["summary"].items():

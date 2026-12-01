@@ -50,6 +50,12 @@ export type ModelInputs = {
   /** Historical lines the seed estimated (by year), and the totals the statements reported. */
   historicals_estimated?: Record<string, string[]>;
   historicals_reported?: Record<string, Record<string, number>>;
+  /** Debt by tranche: sets the yearly repayments and the interest rate. */
+  debt_schedule?: { tranches: Tranche[] } | null;
+  /** The IFRS 16 lease liability and its run-off. */
+  leases?: { balance: number; rate: number; years: number; basis?: string } | null;
+  /** The last twelve months, where an interim report or a trailing series gives them. */
+  ltm?: { period_end: string; items: Record<string, number>; basis?: string; source?: string } | null;
   /** Units of the model currency per US dollar, for the precedent benchmark. */
   usd_rate?: number | null;
   lbo?: { enabled: boolean; entry_multiple: number; exit_multiple: number; leverage: number; interest_rate: number; hold_years: number; fees_pct: number; sweep: number } | null;
@@ -57,6 +63,7 @@ export type ModelInputs = {
 };
 
 type Num = number | null;
+export type Tranche = { name: string; amount: number; rate: number; maturity_years: number; amortisation: "bullet" | "straight"; basis?: string };
 export type PeerRow = {
   name: string; exchange?: string; symbol?: string; mcap?: number; debt?: number; cash?: number; ev?: number; ebitda?: number;
   revenue?: number; ev_ebitda?: number; ev_sales?: number; pe?: number; pb?: number; levered_beta?: number; raw_beta?: number;
@@ -99,7 +106,7 @@ export type ModelOutput = {
   monte_carlo: null | { runs: number; valid: number; failed: number; mean?: number; sd?: number; percentiles?: Record<string, number>;
     probability_above_price?: Num; histogram?: { start: number; width: number; counts: number[] } };
   relative: {
-    net_claims: number;
+    net_claims: number; metric_basis?: string;
     comps: RelRow[]; precedents: RelRow[]; peers: Multiples[]; transactions: Multiples[];
   };
   lbo: null | { error?: string; entry_ev: number; fees: number; entry_debt: number; entry_equity: number; exit_ev: number; exit_debt: number; exit_cash: number;
@@ -112,6 +119,11 @@ export type ModelOutput = {
   /** Analyses the account's plan does not include (Free): monte_carlo, lbo, bank. */
   locked?: string[];
   football_field: { label: string; low: number; high: number; mid: Num }[];
+  debt_schedule?: null | { tranches: (Tranche & { repayments: number[]; interest: number[]; beyond_horizon: number })[];
+    repayment: number[]; rate: number[]; opening: number[]; total: number; beyond_horizon: number };
+  leases?: null | { balance: number; rate: number; years: number; basis?: string; beyond_horizon: number;
+    rows: { year: number; opening: number; interest: number; principal: number; closing: number }[] };
+  ltm?: null | { period_end: string; items: Record<string, number>; basis?: string; source?: string };
   historical_review?: { years: ReviewYear[]; completeness: number; issues: string[]; income_ties: boolean; balance_ties: boolean;
     income_tested: number; balance_tested: number; note: string };
   assumptions?: { rows: RegisterRow[]; outside_range: string[]; placeholders: string[] };

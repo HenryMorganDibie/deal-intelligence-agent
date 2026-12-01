@@ -1,0 +1,218 @@
+  CONDENSED AUDITED RESULTS FOR THE YEAR
+  SAFARICOM PLC  ENDED 31 MARCH 2025
+
+
+  The Board is pleased with the management’s continued execution of the  The year ended 31 March 2025 marks the final year of our five -
+  company ’s strategy which has resulted in another strong performance for  year strategy cycle and was also the foundational year for the
+  the year ended 31 March 2025. Despite difficulties such as af fordabilit y pressures,  Vision 2030 strategy cycle. Despite a challenging environment, we delivered
+  competition from traditional and emerging players, and increased regulatory  robust performance, with results from Kenya and Ethiopia within the guidance
+  scrutiny, the company continues to sustain great momentum. The Board will continue  previously provided. In Kenya, we delivered grow th across all business units while
+  to support management in navigating the various challenges and the various  Ethiopia recorded accelerated commercial progress, reaffirming our commitment
+  initiatives being undertaken to reinforce consumer trust by increasing community  to transform Ethiopia’s digital future. The robust performance achieved and
+  engagements and ensuring safe, reliable, and secure operations. The Board has  strong topline growth attained underscore our commitment to the execution of
+  proposed a final dividend of KShs 0.65 per ordinar y share to be approved at the  our strategy. Our investments in Big Data and AI have yielded tangible
+  Annual General Meeting (AGM) in July. This brings the total dividend for  benefits, enabling better pricing, provision of personalised integrated
+  FY25 to KShs 1.20 which is similar to last year ’s dividend despite the impact  ser vices to our customers and increased operational efficiencies.
+  of currency reforms in Ethiopia, demonstrating the Group’s resilience.
+  Adil Arshed Khawaja (MGH)  Dr. Peter Ndegwa (CBS)
+  Chairman of the Board  Chief Executive Officer
+
+
+Condensed consolidated statement of profit  Group (KShs Mn)  Company (KShs Mn)  Group (KShs Mn)  Company (KShs Mn)
+or loss and other comprehensive income for the  Condensed consolidated statement of
+year ended:  31-Mar -25  31-Mar -24  31-Mar -25  31-Mar -24  cash flows for the year ended:  31-Mar -25  31-Mar -24  31-Mar -25  31-Mar -24
+Ser vice revenue  371,415.4  335,353.1  360,857.3  326,564.6 Cash flows from operating activities
+Handsets and other revenue  13,018.0  10,540.3  12,635.1  8,766.2 Cash generated from operations  183,648.6  149,469.2  200,014.5  178,939.7
+Other income  4,255.5  3,553.8  6,985.8  4,386.5 Interest received  2,671.7  2,155.0  2,252.9  1,940.2
+Total revenue  388,688.9  349,4 47.2  380,478.3  339,717.3 Income tax paid  (48,626.4)  (43,700.6)  (47,524.0)  (41,618.4)
+Direct costs  (101,081.3)  (97,046.9)  (95,716.2)  (89,261.9)Net cash generated from operating activities  137,693.9  107,923.6  154,743.4  139,261.5
+Expected credit losses financial assets  (11,146.0)  (5,807.4)  (11,206.4)  (6,073.4)Net cash used in investing activities  (75,514.2)  (100,218.2)  (88,705.1)  (81,461.4)
+Other operating expenses  (104,310.7)  (83,300.3)  (68,627.3)  (59,146.1)Cash flows from financing ac tivities
+Earnings Before Interest, Tax, Depreciation &  Dividends paid  (53,227.8)  (42,010.4)  (53,227.8)  (42,010.4)
+Amortisation (EBITDA)  172,150.9  163,292.6  20 4,928.4  185,235.9 Interest paid on borrowings  (14,893.5)  (12,776.5)  (12,764.8)  (10,907.6)
+Depreciation and amor tisation  (68,100.8)  (82,947.8)  (47,580.9)  (46,945.2)Other investing activities  27,444.2  45,090.4  (3,209.5)  (3,871.9)
+Operating profit (EBIT)  10 4,050.1  80,34 4.8  157,347.5  138,29 0.7 Net cash used in financing activities  (40,677.1)  (9,696.5)  (69,202.1)  (56,789.9)
+Net finance cost  (20,909.4)  (16,641.5)  (14,899.3)  (13,106.5)Increase/(decrease) in cash and cash equivalents  21,502.6  (1,991.1)  (3,163.8)  1,010.2
+Share of associate and joint venture loss  (1,177.5)  (  1,  379.1  )  (1,221.5)  (  1,  379.1  )Movement in cash and cash equivalents:
+Fair value adjustment to investment proper ties  25.0  -  25.0  - At star t of year  22,868.2  22,098.1  19,  072  .1  18,061.9
+Hyperinflationar y monetar y gain  11,222.3  22,363.2  -  - Net foreign exchange dif ferences  (4,409.6)  1,923.5  -  -
+Profit before income tax  93,210.5  84,687.4  141,251.7  123,805.1 Net monetar y (gain)/loss on cash and cash equivalents  (9,965.5)  837.7  -  -
+Income tax expense  (47,453.3)  (42,029.0)  (46,297.6)  (41,151.3)Increase/(decrease) in cash and cash equivalents  21,502.6  (1,991.1)  (3,163.8)  1,010.2
+Profit af ter tax  45,757.2  42,658.4  94,954.1  82,653.8 At end of year  29,995.7  22,868.2  15,9 08.3  19,072.1
+At tributable to:  MESSAGE FROM THE DIREC TORS
+  Equit y holders of the parent  69,798.7  62,991.7  94,954.1  82,653.8 The Board of Directors is pleased to release the audited results for the year ended 31 March 2025. The same accounting policies and basis of preparation
+  Non-controlling interests  (24,041.5)  (20,333.3)  -  - have been used in the last financial statements.
+Profit for the year  45,757.2  42,658.4  94,954.1  82,653.8 Business review – Group
+Basic and diluted earnings per share (EPS)  1.  74  1.57  2.37  2.06 We are pleased with our performance in FY25 despite the various challenges that faced the operating environment including economic disruptions,
+Other comprehensive income:  slowdown in GDP growth and impact of foreign exchange regime reforms in Ethiopia. Our Group Service revenue grew 10.8% YoY to KShs 371.42Bn
+  mainly supported by growth across most revenue lines. Overall Group customers grew 16.4% YoY to 57.08Mn while one -month active customers grew by
+  Exchange dif ferences on translation of foreign operations  (153,790.2)  (7,278.1)  -  - 17.7% YoY to 44.36Mn. Safaricom Kenya’s overall market share stood at 65.2% as at December 2024 according to the quarterly statistics report by the
+Other comprehensive loss for the year  (153,79 0.2)  (7,278.1)  -  - Communication Authorit y of Kenya. Group capital expenditure for the year ended 31 March 2025 stood at KShs 91.3Bn (-2.4% YoY) with KShs 39.2Bn
+Total comprehensive income for the year  (10 8,033.0)  35,380.3  94,954.1  82,653.8  (-15.3% YoY) being investment in rolling out operations in Ethiopia.
+
+At tributable to:  Business Review – Kenya
+  Equit y holders of the parent  (9,668.2)  59,230.9  94,954.1  82,653.8 Voice and Messaging
+  Non-controlling interests  (98,364.8)  (23,850.6)  -  - Voice revenue grew 1.6% YoY to KShs 80.78Bn driven by increased usage and growth in customers. Minutes of use per subscriber grew by 6.0% YoY to
+  200.9 while one  -month active customers rose by 6.5% to 30.12Mn. We continue to enhance af fordabilit y through our Customer Value Management (CMV)
+Total comprehensive income for the year  (108,033.0)  35,380.3  94,954.1  82,653.8  initiatives with rate per minute declining by 11.4% YoY to KShs 1.11 during the year. Messaging revenue rose marginally by 1.6% YoY to KShs 12.48Bn driven
+  by 16.0% YoY growth in rate per message to KShs 0.31 cents. Voice and messaging revenue are now 25.6% of total ser vice revenue for Kenya.
+  M-PESA
+  Group (KShs Mn)  Company (KShs Mn)  M-PESA revenue grew by 15.2% YoY to KShs 161.1Bn suppor ted by increased usage and growth in chargeable transactions per one  -month active customers
+Condensed statement of financial position as at:  31-Mar -25  31-Mar -24  31-Mar -25  31-Mar -24  which grew 20.3% YoY to 37.92. M-PESA ARPU rose by 9.4% YoY to KShs 395.22. One -month active customers grew by 10.5% YoY to 35.82Mn while
+  the M-PESA Agent net work continues to expand as agents rose by 14.1% YoY to 298.89k. Total M-PESA transaction value rose 1.6% YoY to KShs 38.29Trn
+Non-current assets  431,235.0  558,622.4  374,232.3  316,743.4 while volumes grew by 29.5% YoY to 37.15Bn. Lipa Na M-PESA active merchants grew 6.8% YoY to 675.86k. Pochi tills rose 81.7% YoY to 1.15Mn while
+Current assets  merchant overdraf t customers stood at 45.15k as at FY25. M-PESA now accounts for 44.2% of ser vice revenue for our Kenyan operations.
+Current income tax  -  -  -  7.  9  Mobile Data
+  Mobile data revenue recorded strong double -digit growth of 15.2% YoY to KShs 72.86Bn driven by increased data usage per chargeable subscriber
+Inventories  2,937.0  4,526.0  2,208.0  2,639.0 which grew by 13.9% YoY to 4.22GBs. Rate per MB declined further by 3.3% YoY to 6.19 cents, as we continue to enhance affordabilit y through our
+Trade and other receivables  43,739.3  48,119.0  3  3  ,  919  .  0  28  ,  079.9  CVM initiatives. Mobile Data ARPU grew by 10.1% YoY to KShs 267.11. One -month active customers also increased by 11.2% YoY to 30.69Mn while data
+Net cash and cash equivalents  29,995.7  22,868.2  15,908.3  19,  072  .1  subscribers using more than 1GB grew 18.15% YoY to 11.86Mn. During the year, we continued to grow Mobile Data by driving penetration of 4G+ devices
+  to enhance usage for customers who consume less than 1GB, by partnering with the open market for devices and our dealer net work to drive affordable
+Restricted cash - let ter of credit  456.9  1,563.4  -  - 4G devices supply and uptake in the industr y. The number of smart phones on our net work grew by 19.4% YoY to 27.37Mn. 4G devices rose by 32.4%
+Contract assets  6,351.2  5,202.0  6,280.4  4,748.8 YoY to 22.31Mn with 49.4% customers using more than 1GB while 5G devices increased by 57.0% YoY to 1.05Mn. Mobile data now accounts for 20.0%
+  of Ser vice Revenue in Kenya.
+Mobile financial deposit  569.1  263.3  -  - Fixed service and Wholesale transit
+  84,0 49.2  82,541.9  58,315.7  54,547.7  Fixed service and wholesale transit revenue recorded a growth of 12.9% YoY to KShs 17.07Bn driven by increased connections. Consumer revenue rose
+Total assets  515,284.2  6 41,16 4.3  432,548.0  371,291.1 by 16.6% YoY to KShs 7.56Bn while Enterprise & Wholesale revenue grew by 10.2% YoY KShs 9.51Bn. FT TH customers grew 21.3% YoY to 301.45k. FT TH
+Equit y  penetration rose to 73.0% with homes connected growing by 36.3% YoY to 506.89k while homes passed increased by 23.9% YoY to 694.29k. Fixed
+  Enterprise customers grew by 17.5% YoY to 69.87k. FT TH and fixed enterprise now account for 5.0% of ser vice revenue in Kenya.
+Share capital  2,003.3  2,003.3  2,003.3  2,003.3
+Share premium  2,200.0  2,200.0  2,200.0  2,200.0 Business Review – Ethiopia
+  Safaricom Ethiopia recorded KShs 8.90Bn in ser vice revenue (SR) excluding for IAS 29 impact, in the year with over 8.8Mn active three -month customers.
+Retained earnings  153,881.8  134,314.0  218,516.1  171,640.5 Mobile data revenue grew by 71.7% to KShs 6.71Bn (KShs 5.68Bn adjusted for IAS 29 impact) and now accounts for 75.4% of total SR with 5.3Mn one -
+Other reser ves  (6,432.3)  61,789.3  -  - month active customers and great usage levels of 6.46GB per user. Voice revenue stood at KShs 1.34Bn (KShs 1.18Bn adjusted for IAS 29 impact) with
+Proposed dividend  26,042.5  26,042.5  26,042.5  26,042.5 one  -month active voice customers at 6.1Mn and minutes of use at 127.3. Messaging revenue closed the FY25 at KShs 92.93Mn with one  -month active SMS
+  customers at 2.98Mn and SMS per subscriber growing to 17.9. M-PESA now has 2.4Mn 90-day active customers, 5.3k active agents, 33.9k active Lipa
+Equit y at tributable to equit y holders of the parent  177,695.3  226,349.1  248,761.9  201,886.3  na M-PESA merchants and closed the period with KShs 21.04Mn (KShs 12.6Mn including IAS 29 impact) in revenues. We have rolled out 3,141 active sites
+Non-controlling interests  46,325.8  109,398.8  -  - covering 50% of the population in Ethiopia, in line with license obligations.
+Total equit y  224,021.1  335,747.9  248,761.9  201,886.3 Dividend
+Non-current liabilities  136,230.8  137,594.3  69,030.6  60,693.5 During the year, an interim dividend of KShs 0.55 per ordinar y share (2024: KShs 0.55) amounting to KShs 22.04 billion (2024: KShs 22.04 billion) was
+Current liabilities  declared and paid on or about 31 March 2025. The directors have proposed a final dividend in respect of the year ended 31 March 2025 of KShs 0.65
+  per ordinar y share (2024: KShs 0.65) amounting to a total of KShs 26.04 billion (2024: KShs 26.04 billion) to be approved at the Annual general Meeting
+Current income tax  2,257.5  19  3  .1  2,042.0  - (AGM) to be held on 25 July 2025. This brings the total dividend for the year to KShs 48.08 billion (2024: KShs 48.08 billion) which represents KShs 1.20
+Dividend payable  1,499.9  6,649.2  1,499.9  6,649.2 per share in respect of the year ended 31 March 2025 (2024: KShs 1.20 per share). The final dividend will be payable on or about 31 August 2025 to the
+Shareholder loan  404.0  -  -  - Shareholders on the Register of Members as at the close of business on 31 July 2025. Dividend is calculated based on profit af ter tax at tributable to equit y
+  holders of the Company and excluding hyperinflationar y impact from Ethiopia numbers.
+Borrowings  42,686.0  45,053.6  40,499.0  41,555.8
+Lease liabilities  6,336.8  6,411.0  5,780.6  5  ,1 6  3  .1  Taxation
+Payables and accrued expenses  84,571.5  94,919.5  48,962.1  41,822.5 The Group continues to be a major contributor to the revenues of the Government of Kenya and remit ted KShs 162.80Bn in duties, taxes and license fees in
+  the year ended 31 March 2025. This increased the total duties, taxes and fees paid since inception to KShs 1.48Trn.
+Provisions  5,220.1  2,938.9  5,220.1  2,938.9 These results were duly approved by the Board of Directors on 8th May 2025 and signed on its behalf by;
+Mobile financial payable  569.1  263.3  -  -
+Contract liabilities  11,487.4  11,393.5  10,751.8  10,581.8
+  155,032.3  167,822.1  114,755.5  108,711.3  Adil Arshed Khawaja (MGH)  Dr. Peter Ndegwa (CBS)
+Total liabilities  291,263.1  305,416.4  183,786.1  169,40 4.8 Chairman and Non-Executive Director  Chief Executive Officer
+Total equit y and liabilities  515,284.2  6 41,16 4.3  432,548.0  371,291.1
+Safaricom Kenya | What We Delivered in FY25  FY25 Per formance | Outstanding Performance for the Group
+
+
+
+
+
+
+
+
+
+  Strong Toplin  e Growth  TechCo  Capabilities  Purpose and Brand  Service Revenue  EBIT  Net Income*
+  •  Consumer business growth  •  Agile structure ramp up to  •  AsanteKwaMiaka24
+  above inﬂation  75% □of business  •  Sambaza Furaha
+  •  Double digit growth in FS  •  2+1 skills transformation program  •  M-PESA@18  Safaricom  +11.4% YoY  +13.0% YoY  +12.7% YoY
+  •  M-PESA Foundation@15  Kenya  KShs 381.2Bn  KShs 158.1Bn  KShs 95.5Bn
+
+
+
+  Group Underlying
+  Performance  12.9% YoY  +16.9% YoY  +14.2% YoY
+  excluding impact of  KShs 390.1Bn  KShs 133.3Bn  KShs 80.1Bn*
+  Birr depr  eciation &  IAS29
+
+  Customer F  irst (enabled by AI)  Big Data & AI  Group  +11.2% YoY  +29.5% YoY  +10.8% YoY
+  Performance  KShs 388.7Bn  KShs 104.1Bn  KShs 69.8Bn
+  •  Segment led execution- Emerald,  •  Scaled AI use cases - Cluster  Reported
+  Shine, Enterprise Segments, S-Hook  based pricing, integrated
+  •  Customer base acceleration  propositions, customer
+  protection against fraud
+  *Group numbers are exclusive of hyper-inﬂationar y Adjustments on Ethiopia numbers
+
+
+
+Safaricom Ethiopia Per formance in FY25 | Strong Commercial Momentum  CAPEX | Sustained Investment to Suppor t Expansion in New Grow th Areas
+
+
+
+  Group CAPEX Evolution
+
+  96.1  93.5  91.3Kenya  Ethiopia*  Group
+
+  KShs  52.1Bn  KShs  39.2Bn  KShs  91.3Bn
+  49.8  55.8  46.3  39.2  +10.2% YoY  -  15.3% YoY  -  2.4% YoY
+  39.3  40.4  47.3  52.1
+
+  10.4  CAPEX
+  Customers  M-PESA  Network  People  Intensity  13.7%  416.6%  23.4%
+  FY 22  FY 23  FY 24  FY 25
+
+  E th iopia  K en ya  G rou p
+  8.8Mn,  2.4Mn,  3,141  898
+  +103.2  % YoY  +68.7%  YoY  Sites  Permane  nt Employ  eesFY25 C  apex Sp  lit - Kenya  FY25 Capex Split - Ethiopia
+  90-day  Active - Total  90-day Active Customers  Core Network, 2.4Bn,
+  0.9Bn, Operations, 1.7%  6.0%
+  7.1Mn,  30-Day Active  Sites S  plit  2.5Bn,
+  42k  95%  IT Capex,17.1Bn,  17.6Bn,  Transmission, 6.4%
+  +155.8%  YoY  1,718  3  Ethiopi  ans  5%Expats  32.9%  Radio Access,
+  90-day  Active - D  ataUniﬁed Merchants  Ow  n bu  ilt  1,42Co  lloc  ated  33.8%  2.9Bn,
+
+  27.1Bn,  IT Capex,
+  Radio Access,  7.4%
+  6.5GB,  KShs  20.6B  n Value  50%  591  7  Fixed Network,4.2Bn,  3.1Bn,  69.0%  0.7Bn,
+  +53.1%  YoY  &  164.  6Mn  Popul  atio  n Coverage  Male  30Female  8.0%  Core Network,  Operations,
+  Per Mob  ile D  ata User  Volume of transactions  6.3Bn,  5.9%  3.7Bn,  1.8%
+  2.9Bn, Other  Transmission  Other Capex,
+  Network Mobile  12.1%  9.4%
+  5.6%
+
+  *Safaricom Ethiopia Capex include  s Bi  rr deprecia  tion impact
+  A  ll numbers are i  n KSh  s
+
+
+  SAFARICOM @25 | Thank You for Inspiring Us to Reach New Heights!  M-PESA @18 | Revolutionizing Kenya ’s Financial Landscape
+
+
+
+
+  Launched in  With +  35Mn  +200  Supporting  Capacity to support
+  March  2007  Customers  IMT Corridors  55k Integratio  ns,  4,500 transactions
+  +100k Developers  per sec
+
+
+  Driven Formal Financial  >8% C  ontribution  to  +1Mn  p.a.
+  Social Valu  e  Incl  usio  n to 84.8%  GDP growth  in Kenya  Jobs  Sustained through
+  of M-PESA  in 2024 from 19% in  2006¹  as of 2023²  the Eco-system; Dealers
+  Agents, Developers³
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  Sources;
+  1  FinAccess Household Survey Report by CBK
+  ²The State of the Industr y Report 2025 by GSMA
+  ³Safaricom True Value Assessment by KPMG from annual Sustainability Reports on our Website
