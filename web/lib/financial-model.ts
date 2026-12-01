@@ -79,6 +79,8 @@ export type ModelOutput = {
     equity_value_excess_return: number; equity_value_ddm: number; justified_pb: number; implied_pb: number;
     rows: { year: number; opening_book: number; roe: number; net_income: number; dividends: number; excess_return: number }[] };
   checks: Check[];
+  /** Analyses the account's plan does not include (Free): monte_carlo, lbo, bank. */
+  locked?: string[];
   football_field: { label: string; low: number; high: number; mid: Num }[];
 };
 export type RelRow = { multiple: "ev_ebitda" | "ev_sales" | "pe" | "pb"; peers: number; low: number; median: number; high: number;

@@ -618,3 +618,17 @@ test("financial model runs, shows statements, risk and checks, and explains a lo
   await page.getByRole("button", { name: "Download Excel" }).click();
   await expect(page.getByText("The Excel financial model is included in Pro and Team", { exact: false })).toBeVisible();
 });
+
+test("on Free the financial model shows Monte Carlo and LBO as Pro features", async ({ page }) => {
+  const out = JSON.parse(await fs.readFile(require("node:path").join(__dirname, "fixtures", "financial-model.json"), "utf8"));
+  const free = { ...out, monte_carlo: null, lbo: null, locked: ["monte_carlo", "lbo"],
+    football_field: out.football_field.filter(r => !r.label.startsWith("Monte Carlo")) };
+  await page.route("**/api/data/valuation/model", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(free) }));
+  await page.goto("/markets/model");
+  await expect(page.getByTestId("fm-per-share")).toHaveText("NGN 29.28");
+  await page.getByRole("tab", { name: "Risk and scenarios" }).click();
+  await expect(page.getByRole("heading", { name: "Monte Carlo simulation" })).toBeVisible();
+  await expect(page.getByText("Included in Pro, Team and Institutional.").first()).toBeVisible();
+  await page.getByRole("tab", { name: "Comparables and LBO" }).click();
+  await expect(page.getByText("A sponsor case on this company", { exact: false })).toBeVisible();
+});

@@ -1303,11 +1303,12 @@ async def valuation_evidence(body: EvidenceBody) -> dict:
 
 
 @router.get("/api/valuation/model/seed")
-async def valuation_model_seed(name: str = Query(..., min_length=1, max_length=120),
+async def valuation_model_seed(request: Request, name: str = Query(..., min_length=1, max_length=120),
                                ticker: Optional[str] = Query(None, max_length=24),
                                country: Optional[str] = Query(None, max_length=60)) -> dict:
     """Financial model inputs drafted from a company's profile: historicals, drivers, discount rate and peers."""
     import asyncio
+    from src import plans
     from src.engines import financial_model as fm, markets
     try:
         profile = await asyncio.wait_for(company(name=name, ticker=ticker, country=country, cik=None, exchange=None,
@@ -1327,20 +1328,39 @@ async def valuation_model_seed(name: str = Query(..., min_length=1, max_length=1
         snap = await run_in_threadpool(_market_snapshot)
         peers = markets.screener(snap, sector=sector, limit=40).get("rows", [])
     try:
-        return await run_in_threadpool(fm.seed_from_profile, profile, coe, peers)
+        seeded = await run_in_threadpool(fm.seed_from_profile, profile, coe, peers)
     except fm.ModelError as e:
         raise HTTPException(422, str(e)) from None
+    await plans.use_model_load(request)          # counted only when there was a model to load
+    return seeded
+
+
+# The parts of the model that Pro, Team and Institutional add; Free runs everything else.
+_ADVANCED_MODEL_PARTS = ("monte_carlo", "lbo", "bank")
 
 
 @router.post("/api/valuation/model")
-async def valuation_model(body: dict = Body(...)) -> dict:
+async def valuation_model(request: Request, body: dict = Body(...)) -> dict:
     """The full financial model: three statements, WACC, DCF, bridge, sensitivities, scenarios, simulation,
-    comparables, LBO and checks."""
+    comparables, LBO and checks. On Free, the simulation, LBO and bank model are left out and listed as locked."""
+    from src import plans
     from src.engines import financial_model as fm
+    locked: list[str] = []
+    if not await plans.model_access(request):
+        body = dict(body)
+        if (body.get("monte_carlo") or {}).get("runs", 1000) not in (0, "0"):
+            locked.append("monte_carlo")
+        body["monte_carlo"] = {**(body.get("monte_carlo") or {}), "runs": 0}
+        for part in ("lbo", "bank"):
+            if isinstance(body.get(part), dict) and body[part].get("enabled", True):
+                locked.append(part)
+            body[part] = None
     try:
-        return await run_in_threadpool(fm.build, body)
+        out = await run_in_threadpool(fm.build, body)
     except fm.ModelError as e:
         raise HTTPException(422, str(e)) from None
+    out["locked"] = locked
+    return out
 
 
 @router.post("/api/valuation/model/xlsx")
@@ -2257,14 +2277,14 @@ async def admin_set_site(request: Request) -> dict:
     return {"key": key, "value": value}
 
 
-_PLAN_FIELDS = {"price_month_ngn": 100_000_000, "price_year_ngn": 1_000_000_000, "price_month_usd": 1_000_000,
-                "price_year_usd": 10_000_000, "monthly_requests": 10_000_000, "ai_monthly": 100_000,
-                "alerts_max": 10_000, "max_keys": 100, "seats": 1_000}
+_PLAN_FIELDS = {"price_month_ngn": 100_000_000, "price_year_ngn": 1_000_000_000, "monthly_requests": 10_000_000,
+                "ai_monthly": 100_000, "alerts_max": 10_000, "max_keys": 100, "seats": 1_000,
+                "model_loads_monthly": 100_000}
 
 
 @router.post("/api/admin/settings/plan")
 async def admin_set_plan_terms(request: Request) -> Response:
-    """Change one plan's prices (whole naira or dollars) or limits; people already subscribed keep their price."""
+    """Change one plan's prices (whole naira) or limits; people already subscribed keep their price."""
     body = await _admin_body(request)
     plan = str(body.get("plan") or "")
     raw = body.get("fields") if isinstance(body.get("fields"), dict) else {}
@@ -2278,8 +2298,9 @@ async def admin_set_plan_terms(request: Request) -> Response:
         if isinstance(value, bool) or not str(value).isdigit() or int(value) > cap:
             raise HTTPException(status_code=422, detail=f"{name.replace('_', ' ')} must be a whole number up to {cap:,}.")
         fields[name] = int(value)
-    if raw.get("exports") in (True, False):
-        fields["exports"] = raw["exports"]
+    for flag in ("exports", "model_advanced"):
+        if raw.get(flag) in (True, False):
+            fields[flag] = raw[flag]
     if not fields:
         raise HTTPException(status_code=422, detail="Nothing to change.")
     async with httpx.AsyncClient(timeout=15) as client:

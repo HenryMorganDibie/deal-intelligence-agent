@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { MarketsTitle } from "../../../../components/app/MarketsNav";
 import { Container } from "../../../../components/primitives";
 import { ErrorNote } from "../../../../components/app/ui";
+import { ProBadge, SeePlansLink } from "../../../../components/app/PlanLinks";
 import { ApiError } from "../../../../lib/api";
 import { get, post, postFile } from "../../../../lib/market";
 import {
@@ -119,7 +120,10 @@ export default function FinancialModelPage() {
       <MarketsTitle title="Financial model"
         actions={<div className="flex flex-wrap gap-2">
           <button type="button" className="btn btn-primary" onClick={() => run(inputs)} disabled={busy}>{busy ? "Running…" : stale ? "Run model (inputs changed)" : "Run model"}</button>
-          <button type="button" className="btn btn-ghost" onClick={download} disabled={downloading || !out}>{downloading ? "Preparing…" : "Download Excel"}</button>
+          <span className="flex items-center gap-2">
+            <button type="button" className="btn btn-ghost" onClick={download} disabled={downloading || !out}>{downloading ? "Preparing…" : "Download Excel"}</button>
+            {out?.locked?.length ? <ProBadge source="model_excel" /> : null}
+          </span>
         </div>}>
         A three-statement model with WACC, DCF, scenarios, Monte Carlo, comparables and LBO, checked line by line. Load a
         listed company&apos;s statements or start from the illustrative company, then change any assumption.
@@ -209,6 +213,19 @@ function Stat({ label, value, sub, strong, testId }: { label: string; value: str
       <p data-testid={testId} className={`font-display font-semibold ${strong ? "text-2xl" : "text-xl"}`}>{value}</p>
       {sub && <p className="text-[0.75rem] text-[color:var(--dim)]">{sub}</p>}
     </div>
+  );
+}
+
+/** What a locked analysis would add, with the way to unlock it. */
+function Locked({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <Panel title={title}>
+      <div className="flex flex-wrap items-center gap-2">
+        <ProBadge source="model_locked" />
+        <p className="text-sm text-[color:var(--muted)]">{children}</p>
+      </div>
+      <p className="mt-2 text-sm">Included in Pro, Team and Institutional. <SeePlansLink source="model_locked" /></p>
+    </Panel>
   );
 }
 
@@ -645,6 +662,9 @@ function Risk({ out, price }: { out: ModelOutput; price: number | null }) {
             </tbody>
           </table>
         </Panel>
+        {out.locked?.includes("monte_carlo") ? (
+          <Locked title="Monte Carlo simulation">Thousands of runs that shock growth, margins, WACC and terminal growth together, giving a value range, percentiles and the probability the value beats the share price.</Locked>
+        ) : (
         <Panel title="Monte Carlo simulation" hint={mc?.valid ? `${mc.valid.toLocaleString()} valid runs of ${mc.runs.toLocaleString()}` : undefined}>
           {mc?.percentiles && mc.histogram ? (
             <>
@@ -659,6 +679,7 @@ function Risk({ out, price }: { out: ModelOutput; price: number | null }) {
             </>
           ) : <p className="text-sm text-[color:var(--muted)]">Set runs above zero to simulate.</p>}
         </Panel>
+        )}
       </div>
     </div>
   );
@@ -751,6 +772,9 @@ function Relative({ out, m, update, div }: { out: ModelOutput; m: ModelInputs; u
                 <td className="kbd text-right">{perShare(r.per_share_low)} – {perShare(r.per_share_high)} <span className="font-semibold">({perShare(r.per_share_median)})</span></td></tr>))}</tbody>
           </table>
         </Panel>
+      )}
+      {out.locked?.includes("lbo") && (
+        <Locked title="LBO returns">A sponsor case on this company: entry and exit multiples, leverage, a debt schedule with cash sweep, IRR and money multiple, and an IRR grid. Your LBO inputs below are kept.</Locked>
       )}
       <Panel title="LBO returns" hint="A sponsor buys at the entry multiple of base-year EBITDA, sweeps free cash flow to debt, and exits at the exit multiple.">
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!lbo?.enabled}

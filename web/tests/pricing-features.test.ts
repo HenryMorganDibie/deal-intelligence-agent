@@ -24,3 +24,11 @@ test("Team seats come from the catalog", () => {
   const team = planFeatures(plan({ id: "team", seats: 8 })).features;
   assert.ok(team.includes("Up to 8 people sharing the plan"));
 });
+
+test("the financial model lines follow the catalog's model limits", () => {
+  const free = planFeatures(plan({ id: "free", model_loads_monthly: 5, model_advanced: false })).features;
+  assert.ok(free.includes("Financial model on screen: three statements, DCF, scenarios; 5 company loads a month"));
+  const pro = planFeatures(plan({ model_advanced: true })).features;
+  assert.ok(pro.some((f) => f.startsWith("Full financial model: Monte Carlo, LBO and Excel")));
+  assert.ok(!planFeatures(plan({ model_advanced: false })).features.some((f) => f.startsWith("Full financial model")));
+});

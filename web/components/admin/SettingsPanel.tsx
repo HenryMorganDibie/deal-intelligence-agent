@@ -5,8 +5,8 @@ import { apiUrl } from "../../lib/api-base";
 
 type Plan = {
   plan: string; label: string; price_month_ngn: number | null; price_year_ngn: number | null;
-  price_month_usd: number | null; price_year_usd: number | null; monthly_requests: number; ai_monthly: number;
-  alerts_max: number; max_keys: number; seats: number; exports: boolean;
+  monthly_requests: number; ai_monthly: number; alerts_max: number; max_keys: number; seats: number; exports: boolean;
+  model_loads_monthly: number; model_advanced: boolean;
 };
 type Site = {
   announcement: { on?: boolean; text?: string; link?: string | null; tone?: "info" | "warning" };
@@ -21,9 +21,9 @@ type Deal = {
 };
 
 const PLAN_COLUMNS: [keyof Plan & string, string][] = [
-  ["price_month_ngn", "₦ a month"], ["price_year_ngn", "₦ a year"], ["price_month_usd", "$ a month"], ["price_year_usd", "$ a year"],
+  ["price_month_ngn", "₦ a month"], ["price_year_ngn", "₦ a year"],
   ["monthly_requests", "API requests"], ["ai_monthly", "Briefs"], ["alerts_max", "Alerts"], ["max_keys", "API keys"],
-  ["seats", "Seats"],
+  ["seats", "Seats"], ["model_loads_monthly", "Model loads"],
 ];
 const DEAL_TYPES = ["acquisition", "merger", "equity_funding", "debt_financing", "fund_raise", "ipo", "exit"];
 
@@ -151,7 +151,7 @@ function PlansEditor({ plans, usd, adminKey, act }: {
         <table className="w-full min-w-[980px] text-left text-sm">
           <thead className="text-[color:var(--muted)]">
             <tr><th className="py-2 pr-2 font-normal">Plan</th>{PLAN_COLUMNS.map(([, l]) => <th key={l} className="py-2 pr-2 font-normal">{l}</th>)}
-              <th className="py-2 pr-2 font-normal">CSV</th><th /></tr>
+              <th className="py-2 pr-2 font-normal">CSV</th><th className="py-2 pr-2 font-normal" title="Monte Carlo, LBO, bank model and the Excel model">Full model</th><th /></tr>
           </thead>
           <tbody>
             {plans.map((p) => (
@@ -167,6 +167,10 @@ function PlansEditor({ plans, usd, adminKey, act }: {
                 <td className="py-2 pr-2">
                   <input type="checkbox" aria-label={`${p.label} CSV export`} checked={Boolean(value(p, "exports"))}
                     onChange={(e) => change(p.plan, "exports", e.target.checked)} />
+                </td>
+                <td className="py-2 pr-2">
+                  <input type="checkbox" aria-label={`${p.label} full financial model`} checked={Boolean(value(p, "model_advanced"))}
+                    onChange={(e) => change(p.plan, "model_advanced", e.target.checked)} />
                 </td>
                 <td className="py-2 text-right">
                   <button type="button" disabled={!edits[p.plan]} className={smallBtn}

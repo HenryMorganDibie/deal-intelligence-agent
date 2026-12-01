@@ -116,15 +116,43 @@ async def check_alert_slot(request: Request) -> Optional[str]:
     return user
 
 
-async def check_model_export(request: Request) -> None:
-    """The Excel financial model is a paid export, like the screener CSV."""
+async def model_access(request: Request) -> bool:
+    """Whether the account gets the financial model's advanced analyses (Monte Carlo, LBO, bank model) and its Excel
+    workbook: Pro, Team, Institutional and trials. Callers that are not limited (internal, tests) get them."""
+    user = _who(request)
+    if not user or not hm._configured():
+        return True
+    return bool((await limits(user)).get("model_advanced"))
+
+
+async def use_model_load(request: Request) -> None:
+    """Count one company loaded into the financial model, or refuse once this month's are used (Free: 3)."""
     user = _who(request)
     if not user or not hm._configured():
         return
-    if not (await limits(user)).get("exports"):
+    async with httpx.AsyncClient(timeout=10) as client:
+        r = await hm._rpc(client, "consume_feature", {"p_user": user, "p_feature": "model_load"})
+    if r.status_code != 200:
+        log.error("consume_feature (model_load) failed: %s %s", r.status_code, r.text[:200])
+        raise HTTPException(503, "Your plan could not be checked. Try again shortly.")
+    out = r.json() or {}
+    _cache.pop(user, None)
+    if not out.get("ok"):
+        await record(user, "limit_model_load", str(out.get("limit", 0)))
+        raise _upgrade(f"Your plan includes {out.get('limit', 0)} company loads a month in the financial model, and "
+                       "they are used. Upgrade to Pro for unlimited loads, or enter the figures by hand: the model "
+                       "itself stays free.")
+
+
+async def check_model_export(request: Request) -> None:
+    """The Excel financial model is part of Pro and Team."""
+    if await model_access(request):
+        return
+    user = _who(request)
+    if user:
         await record(user, "limit_export", "model")
-        raise _upgrade("The Excel financial model is included in Pro and Team. The model itself stays free to run "
-                       "on the platform.")
+    raise _upgrade("The Excel financial model is included in Pro and Team. The model itself stays free to run on the "
+                   "platform.")
 
 
 async def check_export(request: Request) -> None:

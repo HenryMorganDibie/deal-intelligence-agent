@@ -57,6 +57,13 @@ def test_plan_terms_take_whole_numbers_only(monkeypatch):
     assert _post(client, "/api/admin/settings/plan", plan="gold", fields={"ai_monthly": 1}).status_code == 404
 
 
+def test_plan_terms_include_the_financial_model_limits(monkeypatch):
+    client, calls = _client(monkeypatch)
+    r = _post(client, "/api/admin/settings/plan", plan="free", fields={"model_loads_monthly": "5", "model_advanced": False})
+    assert r.status_code == 200
+    assert calls[-1] == ("admin_update_plan", {"p_plan": "free", "p_fields": {"model_loads_monthly": 5, "model_advanced": False}})
+
+
 def test_dollar_checkout_switch(monkeypatch):
     client, calls = _client(monkeypatch)
     assert _post(client, "/api/admin/settings/currencies", usd="yes").status_code == 422
