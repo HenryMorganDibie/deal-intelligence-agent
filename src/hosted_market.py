@@ -17,6 +17,9 @@ Hosted API routes for market data (mounted by api/index.py):
   GET  /api/valuation                  valuation view for a company
   GET  /api/valuation/cost-of-equity   country cost of equity (dollar and local currency) with its build-up
   POST /api/valuation/evidence         each valuation input checked against exchange data, the filing and the source
+  GET  /api/valuation/model/seed       financial model inputs drafted from a company profile
+  POST /api/valuation/model            three-statement model, WACC, DCF, scenarios, simulation, comparables, LBO
+  POST /api/valuation/model/xlsx       the model as an Excel workbook with live formulas (Pro and Team)
   POST /api/research                   source-grounded AI answer (rate-limited)
   POST /api/reports/country/{code}     country research report (rate-limited)
   POST /api/reports/sector/{sector}    sector research report (rate-limited)
@@ -52,7 +55,7 @@ from typing import Literal, Optional
 from urllib.parse import urlparse
 
 import httpx
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Body, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, field_validator
@@ -1297,6 +1300,64 @@ async def valuation_evidence(body: EvidenceBody) -> dict:
     inputs = body.model_dump()
     return await run_in_threadpool(lambda: ve.check(inputs, listing, profile.get("financials"),
                                                     (profile.get("identity") or {}).get("website")))
+
+
+@router.get("/api/valuation/model/seed")
+async def valuation_model_seed(name: str = Query(..., min_length=1, max_length=120),
+                               ticker: Optional[str] = Query(None, max_length=24),
+                               country: Optional[str] = Query(None, max_length=60)) -> dict:
+    """Financial model inputs drafted from a company's profile: historicals, drivers, discount rate and peers."""
+    import asyncio
+    from src.engines import financial_model as fm, markets
+    try:
+        profile = await asyncio.wait_for(company(name=name, ticker=ticker, country=country, cik=None, exchange=None,
+                                                 symbol=None), timeout=40)
+    except asyncio.TimeoutError:
+        raise HTTPException(504, "The company profile took too long to load. Try again.") from None
+    code = profile.get("country") if isinstance(profile.get("country"), str) else None
+    coe = None
+    if code:
+        try:
+            coe = market_risk.cost_of_equity(_country_or_404(code))
+        except HTTPException:
+            coe = None
+    sector = (profile.get("identity") or {}).get("sector")
+    peers: list = []
+    if sector:
+        snap = await run_in_threadpool(_market_snapshot)
+        peers = markets.screener(snap, sector=sector, limit=40).get("rows", [])
+    try:
+        return await run_in_threadpool(fm.seed_from_profile, profile, coe, peers)
+    except fm.ModelError as e:
+        raise HTTPException(422, str(e)) from None
+
+
+@router.post("/api/valuation/model")
+async def valuation_model(body: dict = Body(...)) -> dict:
+    """The full financial model: three statements, WACC, DCF, bridge, sensitivities, scenarios, simulation,
+    comparables, LBO and checks."""
+    from src.engines import financial_model as fm
+    try:
+        return await run_in_threadpool(fm.build, body)
+    except fm.ModelError as e:
+        raise HTTPException(422, str(e)) from None
+
+
+@router.post("/api/valuation/model/xlsx")
+async def valuation_model_xlsx(request: Request, body: dict = Body(...)) -> Response:
+    """The financial model as an Excel workbook with live formulas (Pro and Team)."""
+    import re as _re
+    from src import plans
+    from src.engines import financial_model as fm, model_workbook
+    await plans.check_model_export(request)
+    try:
+        data = await run_in_threadpool(model_workbook.build_workbook, body)
+    except fm.ModelError as e:
+        raise HTTPException(422, str(e)) from None
+    name = _re.sub(r"[^A-Za-z0-9]+", "-", str(body.get("company") or "company")).strip("-")[:60] or "company"
+    return Response(data, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{name}-financial-model.xlsx"',
+                             "Cache-Control": "private, no-store"})
 
 
 @router.get("/api/valuation")

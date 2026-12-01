@@ -6,6 +6,7 @@ const routes = [
   "/markets/screener",
   "/markets/investments",
   "/markets/valuation",
+  "/markets/model",
   "/markets/portfolio",
   "/markets/compare",
   "/markets/portfolio/cloud",
@@ -577,4 +578,43 @@ test("countries can be compared side by side: choosing and removing countries", 
 test("a country's alerts link opens a ready watchlist draft", async ({ page }) => {
   await page.goto("/watchlists?country=ke");
   await expect(page.getByText(/KE was added to this draft/)).toBeVisible();
+});
+
+test("financial model runs, shows statements, risk and checks, and explains a locked Excel export", async ({ page }) => {
+  const fixture = await fs.readFile(require("node:path").join(__dirname, "fixtures", "financial-model.json"), "utf8");
+  let posted = null;
+  await page.route("**/api/data/valuation/model", async route => {
+    posted = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: "application/json", body: fixture });
+  });
+  await page.route("**/api/data/valuation/model/xlsx", route => route.fulfill({
+    status: 402, contentType: "application/json",
+    body: JSON.stringify({ detail: "The Excel financial model is included in Pro and Team. Upgrade to download it." }),
+  }));
+  await page.goto("/markets/model");
+  await expect(page.getByRole("heading", { name: "Financial model", exact: true })).toBeVisible();
+  await expect(page.getByTestId("fm-per-share")).toHaveText("NGN 29.28");
+  expect(posted.company).toBe("Illustrative Manufacturing Co.");
+  expect(posted.drivers.revenue_growth).toHaveLength(5);
+
+  await page.getByRole("tab", { name: "Statements" }).click();
+  await expect(page.getByRole("heading", { name: "Income statement" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Balance sheet" })).toBeVisible();
+  await page.getByRole("tab", { name: "Valuation" }).click();
+  await expect(page.getByRole("heading", { name: "Enterprise value to equity value" })).toBeVisible();
+  await page.getByRole("tab", { name: "Risk and scenarios" }).click();
+  await expect(page.getByRole("img", { name: "Football field of value per share by method" })).toBeVisible();
+  await page.getByRole("tab", { name: "Checks" }).click();
+  await expect(page.getByText("Balance sheet balances every year")).toBeVisible();
+
+  // Editing an assumption marks the model as changed and the next run sends the new value.
+  await page.getByRole("tab", { name: "Assumptions" }).click();
+  const growth = page.getByLabel("Terminal growth", { exact: true });
+  await growth.fill("9");
+  await expect(page.getByRole("button", { name: "Run model (inputs changed)" })).toBeVisible();
+  await page.getByRole("button", { name: "Run model (inputs changed)" }).click();
+  await expect.poll(() => posted.terminal.growth).toBeCloseTo(0.09, 6);
+
+  await page.getByRole("button", { name: "Download Excel" }).click();
+  await expect(page.getByText("The Excel financial model is included in Pro and Team", { exact: false })).toBeVisible();
 });

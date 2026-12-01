@@ -15,6 +15,25 @@ export async function post<T>(path: string, body?: unknown): Promise<T> {
   });
 }
 
+/** POST that returns a file (e.g. the Excel model): the bytes and the server's file name. */
+export async function postFile(path: string, body: unknown): Promise<{ blob: Blob; filename: string }> {
+  // In the browser calls go through this site's /api/data proxy, which answers the same 503 when the API is unset.
+  if (!API_CONFIGURED && typeof window === "undefined") throw new ApiError("The API is not configured.", 503);
+  let resp: Response;
+  try {
+    resp = await fetch(baseApiUrl(path), { method: "POST", body: JSON.stringify(body),
+      headers: apiHeaders({ "Content-Type": "application/json" }) });
+  } catch {
+    throw new ApiError("Could not reach the service. Check your connection and try again.", 0);
+  }
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => null);
+    throw new ApiError(typeof err?.detail === "string" ? err.detail : "The file could not be prepared. Try again.", resp.status);
+  }
+  const name = /filename="([^"]+)"/.exec(resp.headers.get("content-disposition") || "")?.[1] || "download";
+  return { blob: await resp.blob(), filename: name };
+}
+
 export async function del<T>(path: string): Promise<T> {
   return request<T>(path, { method: "DELETE" });
 }
@@ -30,7 +49,8 @@ function query(params?: Record<string, string | number | undefined | null>): str
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  if (!API_CONFIGURED) throw new ApiError("The API is not configured.", 503);
+  // In the browser calls go through this site's /api/data proxy, which answers the same 503 when the API is unset.
+  if (!API_CONFIGURED && typeof window === "undefined") throw new ApiError("The API is not configured.", 503);
   let resp: Response;
   try {
     resp = await fetch(baseApiUrl(path), { ...init, headers: apiHeaders(init?.headers) });

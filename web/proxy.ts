@@ -91,7 +91,7 @@ const SHARED = [/^\/deals$/, /^\/deals\/[^/]+$/, /^\/markets$/, /^\/markets\/com
 const APP_ONLY = [
   /^\/api-keys$/, /^\/briefs$/, /^\/briefs\/[^/]+$/, /^\/companies$/, /^\/countries(\/[^/]+)?$/, /^\/elections(\/.*)?$/, /^\/evaluation$/,
   /^\/investors(\/[^/]+)?$/, /^\/market-briefs\/.+$/, /^\/research$/, /^\/watchlists(\/[^/]+)?$/,
-  /^\/markets\/(investments|monitoring|portfolio|portfolio\/cloud|screener|valuation)$/,
+  /^\/markets\/(investments|monitoring|portfolio|portfolio\/cloud|screener|valuation|model)$/,
 ];
 
 /** Which kind of page a path is: one only the app has, one with a public version too, or neither. */

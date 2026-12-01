@@ -126,6 +126,8 @@ AnalystBrief → Terminal | JSON | Markdown
 | Entity Resolver | `engines/entity_resolver.py` | Canonical registry, LEI/CIK/ticker deduplication |
 | Graph Intelligence | `engines/graph_intelligence.py` | NetworkX entity graph, contagion risk |
 | Monitoring Engine | `engines/monitoring.py` | Watchlist, continuous polling, Slack/webhook alerts |
+| Financial Model | `engines/financial_model.py` | Driver-based three-statement model, WACC (CAPM + country premium, synthetic rating), DCF with stub and mid-year timing, three terminal values, equity bridge, sensitivities, scenarios, Monte Carlo, comparables, LBO, bank excess-return model, integrity checks |
+| Model Workbook | `engines/model_workbook.py`, `engines/xlsx_writer.py` | The financial model as .xlsx with live formulas (no spreadsheet dependency) |
 
 ---
 

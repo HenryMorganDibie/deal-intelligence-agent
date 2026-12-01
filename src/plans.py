@@ -116,6 +116,17 @@ async def check_alert_slot(request: Request) -> Optional[str]:
     return user
 
 
+async def check_model_export(request: Request) -> None:
+    """The Excel financial model is a paid export, like the screener CSV."""
+    user = _who(request)
+    if not user or not hm._configured():
+        return
+    if not (await limits(user)).get("exports"):
+        await record(user, "limit_export", "model")
+        raise _upgrade("The Excel financial model is included in Pro and Team. The model itself stays free to run "
+                       "on the platform.")
+
+
 async def check_export(request: Request) -> None:
     user = _who(request)
     if not user or not hm._configured():

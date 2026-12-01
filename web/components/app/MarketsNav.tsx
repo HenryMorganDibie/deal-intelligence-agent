@@ -10,6 +10,7 @@ const TABS: [string, string][] = [
   ["/markets/investments", "Funds & fixed income"],
   ["/markets/compare", "Compare"],
   ["/markets/valuation", "Valuation"],
+  ["/markets/model", "Financial model"],
   ["/markets/portfolio", "Portfolio"],
 ];
 
