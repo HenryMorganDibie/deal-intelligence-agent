@@ -1360,13 +1360,24 @@ async def valuation_model_seed(request: Request, name: str = Query(..., min_leng
             coe = market_risk.cost_of_equity(_country_or_404(code))
         except HTTPException:
             coe = None
-    sector = (profile.get("identity") or {}).get("sector")
-    peers: list = []
-    if sector:
-        snap = await run_in_threadpool(_market_snapshot)
-        peers = markets.screener(snap, sector=sector, limit=40).get("rows", [])
+    from src import model_peers
+    from src.engines import financials as fin_mod
+    snap = await run_in_threadpool(_market_snapshot)
+    # The listing's own sector, as the screener names it, finds peers more reliably than the profile's wording.
+    listing = profile.get("listing") or {}
+    sector = listing.get("sector") or (profile.get("identity") or {}).get("sector")
+    peers: list = markets.screener(snap, sector=sector, limit=60).get("rows", []) if sector else []
+    rates = (snap.get("fx") or {}).get("rates") or {}
+    chosen = model_peers.choose_peers(peers, profile)
+    capital_peers = (await run_in_threadpool(lambda: model_peers.gather_peers(
+        chosen, rates, _rpc_sync, fin_mod.yahoo_financials, listings=markets.enrich(snap))) if chosen else [])
+    deal_sector = model_peers.deal_sector(" ".join(filter(None, [sector, (profile.get("identity") or {}).get("industry")])))
+    precedents = model_peers.precedent_deals(deals(), deal_sector, code)
+    currency = ((profile.get("financials") or {}).get("currency") or "").upper()
+    usd_rate = 1.0 if currency == "USD" else rates.get(currency)
     try:
-        seeded = await run_in_threadpool(fm.seed_from_profile, profile, coe, peers)
+        seeded = await run_in_threadpool(lambda: fm.seed_from_profile(profile, coe, peers, capital_peers=capital_peers,
+                                                                      precedent_deals=precedents, usd_rate=usd_rate))
     except fm.ModelError as e:
         raise HTTPException(422, str(e)) from None
     await plans.use_model_load(request)          # counted only when there was a model to load

@@ -349,9 +349,10 @@ def _valuation_sheet(s: Sheet, m: dict, out: dict, R: dict) -> dict:
         f"=B{V['ev']}+B{V['cash']}+B{V['inv']}-B{V['debt']}-B{V['leases']}-B{V['mi']}-B{V['pref']}-B{V['pens']}", "num_bold")
     shares = out["bridge"].get("diluted_shares") or b["shares_basic"]
     put("shares", "Diluted shares (treasury stock method, as exported)", shares, "num_input")
-    put("per_share", "Value per share", f"=B{V['equity']}/B{V['shares']}", "dec_bold")
+    # Withheld when claims exceed enterprise value, as the platform does: a negative value per share means nothing.
+    put("per_share", "Value per share", f'=IF(B{V["equity"]}<=0,"n/a: claims exceed enterprise value",B{V["equity"]}/B{V["shares"]})', "dec_bold")
     put("price", "Share price", b["price"] or 0, "dec_input")
-    put("upside", "Upside (downside) to price", f'=IF(B{V["price"]}>0,B{V["per_share"]}/B{V["price"]}-1,"")', "pct_bold")
+    put("upside", "Upside (downside) to price", f'=IF(AND(B{V["price"]}>0,ISNUMBER(B{V["per_share"]})),B{V["per_share"]}/B{V["price"]}-1,"")', "pct_bold")
     return V
 
 
@@ -384,16 +385,165 @@ def _grid(s: Sheet, r: int, title: str, row_label: str, col_label: str, rows: li
 
 
 def _historicals(s: Sheet, m: dict) -> None:
-    s.width(1, 34)
+    """The historicals as entered, then the reconciliation as live formulas of those cells: the income statement
+    against reported net income, and the balance sheet (on the lines given, or on the reported totals where the
+    lines include a residual)."""
+    s.width(1, 46)
     s.set(1, 1, "Historical financials as entered", "title")
     s.set(3, 1, "Fiscal year", "header")
     for j, h in enumerate(m["historicals"]):
         s.set(3, 2 + j, h["year"], "header")
-        s.width(2 + j, 14)
+        s.width(2 + j, 16)
+    row = {}
     for i, k in enumerate(fm.HIST_KEYS):
+        row[k] = 4 + i
         s.set(4 + i, 1, k.replace("_", " ").capitalize())
         for j, h in enumerate(m["historicals"]):
             s.set(4 + i, 2 + j, h[k], "num")
+    r = 4 + len(fm.HIST_KEYS) + 1
+    s.set(r, 1, "Reconciliation (live formulas)", "section")
+    for j in range(len(m["historicals"])):
+        s.set(r, 2 + j, None, "section")
+    labels = ("Income statement: computed net income", "Income statement: reported less computed",
+              "Income statement gap, % of revenue", "Balance sheet: total assets", "Balance sheet: claims",
+              "Balance sheet gap, % of assets", "Balance sheet basis")
+    for i, lab in enumerate(labels):
+        s.set(r + 1 + i, 1, lab)
+    for j, h in enumerate(m["historicals"]):
+        c = col_letter(2 + j)
+        ref = lambda k: f"{c}{row[k]}"  # noqa: E731
+        s.set(r + 1, 2 + j, f"={ref('revenue')}-{ref('cogs')}-{ref('opex')}-{ref('da')}-{ref('interest_expense')}"
+                            f"+{ref('interest_income')}-{ref('tax')}", "num")
+        s.set(r + 2, 2 + j, f"={ref('net_income')}-{c}{r + 1}", "num")
+        s.set(r + 3, 2 + j, f"=IF({ref('revenue')}=0,0,{c}{r + 2}/{ref('revenue')})", "pct")
+        totals = m["hist_reported"].get(h["year"])
+        if totals:
+            s.set(r + 4, 2 + j, totals["total_assets"], "num_input")
+            s.set(r + 5, 2 + j, totals["total_liabilities"] + totals["equity"] + totals.get("minority_interest", 0.0), "num_input")
+            s.set(r + 7, 2 + j, "reported totals")
+        else:
+            s.set(r + 4, 2 + j, f"={ref('cash')}+{ref('receivables')}+{ref('inventory')}+{ref('other_current_assets')}"
+                                f"+{ref('ppe')}+{ref('other_noncurrent_assets')}", "num")
+            s.set(r + 5, 2 + j, f"={ref('payables')}+{ref('other_current_liabilities')}+{ref('debt')}+{ref('revolver')}"
+                                f"+{ref('other_noncurrent_liabilities')}+{ref('equity')}", "num")
+            s.set(r + 7, 2 + j, "lines given")
+        s.set(r + 6, 2 + j, f"=IF({c}{r + 4}=0,0,({c}{r + 4}-{c}{r + 5})/{c}{r + 4})", "pct")
+
+
+def _assumptions(s: Sheet, out: dict) -> None:
+    reg = out["assumptions"]
+    for c, w in ((1, 34), (2, 13), (3, 13), (4, 13), (5, 13), (6, 13), (7, 44), (8, 60)):
+        s.width(c, w)
+    s.set(1, 1, "Assumption register", "title")
+    s.set(2, 1, "Each driver against the company's own record, with its basis and source.", "note")
+    for j, h in enumerate(["Assumption", "Forecast yr 1", "Final year", "Company avg", "Low", "High", "Basis", "Source and detail"]):
+        s.set(4, 1 + j, h, "header")
+    for i, x in enumerate(reg["rows"]):
+        r = 5 + i
+        fmt = "dec" if x["kind"] in ("days", "x", "beta") else "pct"
+        s.set(r, 1, x["label"] + ("  [outside the company's record]" if x.get("flag") else ""))
+        for j, k in enumerate(("first", "last", "hist_avg", "hist_low", "hist_high")):
+            s.set(r, 2 + j, x.get(k), fmt)
+        s.set(r, 7, x["basis"])
+        s.set(r, 8, ". ".join(t for t in (x.get("source"), x.get("detail")) if t))
+
+
+def _peers(s: Sheet, pc: dict) -> dict:
+    """Peers' betas unlevered at their own structure and EV multiples, as live formulas, with the set's medians."""
+    heads = ["Peer", "Exchange", "Levered beta", "Market cap", "Debt", "Cash", "Minorities", "Tax rate", "EBITDA",
+             "Revenue", "Debt / equity", "Unlevered beta", "Debt / capital", "EV", "EV/EBITDA", "EV/Sales"]
+    s.width(1, 30)
+    for c in range(2, len(heads) + 1):
+        s.width(c, 13)
+    s.set(1, 1, "Peer set: beta, capital structure and EV multiples", "title")
+    s.set(2, 1, pc["note"], "note")
+    for j, h in enumerate(heads):
+        s.set(4, 1 + j, h, "header")
+    first, rows = 5, pc["rows"]
+    for i, p in enumerate(rows):
+        r = first + i
+        s.set(r, 1, p.get("name"))
+        s.set(r, 2, f"{(p.get('exchange') or '').upper()} {p.get('symbol') or ''}".strip())
+        for col, k, f in ((3, "levered_beta", "dec_input"), (4, "mcap", "num_input"), (5, "debt", "num_input"),
+                          (6, "cash", "num_input"), (7, "minority_interest", "num_input"), (8, "tax_used", "pct_input"),
+                          (9, "ebitda", "num_input"), (10, "revenue", "num_input")):
+            s.set(r, col, p.get(k), f)
+        s.set(r, 11, f'=IF(OR(D{r}="",E{r}="",D{r}=0),"",E{r}/D{r})', "dec")
+        s.set(r, 12, f'=IF(OR(C{r}="",K{r}=""),"",C{r}/(1+(1-H{r})*K{r}))', "dec")
+        s.set(r, 13, f'=IF(K{r}="","",E{r}/(E{r}+D{r}))', "pct")
+        s.set(r, 14, f'=IF(OR(D{r}="",E{r}="",F{r}=""),"",D{r}+E{r}-F{r}+N(G{r}))', "num")
+        s.set(r, 15, f'=IF(OR(N{r}="",N(I{r})<=0),"",N{r}/I{r})', "mult")
+        s.set(r, 16, f'=IF(OR(N{r}="",N(J{r})<=0),"",N{r}/J{r})', "dec")
+    last = first + max(len(rows), 1) - 1
+    r = last + 2
+    out = {}
+    for lab, formula, f in (("Median unlevered beta", f"=MEDIAN(L{first}:L{last})", "dec"),
+                            ("Unlevered beta, 25th percentile", f"=QUARTILE(L{first}:L{last},1)", "dec"),
+                            ("Unlevered beta, 75th percentile", f"=QUARTILE(L{first}:L{last},3)", "dec"),
+                            ("Median debt / capital", f"=MEDIAN(M{first}:M{last})", "pct"),
+                            ("Median EV/EBITDA", f"=MEDIAN(O{first}:O{last})", "mult")):
+        s.set(r, 1, lab, "bold")
+        s.set(r, 2, formula, f)
+        out[lab] = r
+        r += 1
+    return out
+
+
+def _precedents(s: Sheet, pb: dict) -> None:
+    heads = ["Date", "Target", "Buyer", "Country", "Price ($)", "Stake", "Value of 100% ($)", "Basis", "EV/EBITDA", "EV/Sales", "Record"]
+    for c, w in enumerate((12, 30, 28, 9, 15, 9, 17, 34, 11, 11, 52), 1):
+        s.width(c, w)
+    s.set(1, 1, "Precedent transactions in the sector", "title")
+    s.set(2, 1, pb["note"], "note")
+    for j, h in enumerate(heads):
+        s.set(4, 1 + j, h, "header")
+    for i, d in enumerate(pb["deals"]):
+        r = 5 + i
+        s.set(r, 1, d.get("date"))
+        s.set(r, 2, d.get("target"))
+        s.set(r, 3, d.get("buyer"))
+        s.set(r, 4, d.get("country"))
+        s.set(r, 5, d.get("value_usd"), "num_input")
+        stake = d.get("stake_pct")
+        s.set(r, 6, (stake / 100 if stake and stake > 1 else stake), "pct_input")
+        if (d.get("basis") or "").startswith("price over"):
+            s.set(r, 7, f"=E{r}/F{r}", "num")
+        else:
+            s.set(r, 7, d.get("implied_value_usd"), "num_input")
+        s.set(r, 8, d.get("basis"))
+        s.set(r, 9, d.get("ev_ebitda"), "mult")
+        s.set(r, 10, d.get("ev_sales"), "dec")
+        s.set(r, 11, d.get("url"))
+    r = 6 + len(pb["deals"])
+    s.set(r, 1, "Median value of 100% ($)", "bold")
+    s.set(r, 7, f"=IF(COUNT(G5:G{r - 2})=0,\"\",MEDIAN(G5:G{r - 2}))", "num_bold")
+    if pb.get("model_ev_usd") is not None:
+        s.set(r + 1, 1, "This model's enterprise value ($), as exported", "bold")
+        s.set(r + 1, 7, pb["model_ev_usd"], "num")
+
+
+def _validation(s: Sheet, v: dict) -> None:
+    for c, w in enumerate((14, 8, 18, 18, 12, 18, 14), 1):
+        s.width(c, w)
+    s.set(1, 1, "Validation: the forecasting method on the company's own years", "title")
+    s.set(2, 1, v["method"], "note")
+    for j, h in enumerate(["Line", "Year", "Forecast", "Actual", "Error", "Repeating last year", "Absolute error"]):
+        s.set(4, 1 + j, h, "header")
+    n = len(v["rows"])
+    for i, x in enumerate(v["rows"]):
+        r = 5 + i
+        s.set(r, 1, x["metric"])
+        s.set(r, 2, x["year"], "int")
+        s.set(r, 3, x["forecast"], "num")
+        s.set(r, 4, x["actual"], "num")
+        s.set(r, 5, f"=C{r}/D{r}-1", "pct")
+        s.set(r, 6, x["naive_error"], "pct")
+        s.set(r, 7, f"=ABS(E{r})", "pct")
+    r = 6 + n
+    for metric in v["summary"]:
+        s.set(r, 1, f"Mean absolute error: {metric}", "bold")
+        s.set(r, 7, f'=AVERAGEIF(A5:A{4 + n},"{metric}",G5:G{4 + n})', "pct_bold")
+        r += 1
 
 
 def _sensitivity(s: Sheet, out: dict) -> None:
@@ -597,6 +747,14 @@ def build_workbook(raw: dict) -> bytes:
     _fix_optax(model, R, V)
     _cover(cover, m, out, V)
     _historicals(wb.add("Historicals"), m)
+    if out.get("assumptions") and out["assumptions"]["rows"]:
+        _assumptions(wb.add("Assumptions"), out)
+    if out.get("peer_capital") and out["peer_capital"]["rows"]:
+        _peers(wb.add("Peers"), out["peer_capital"])
+    if out.get("precedent_benchmark") and out["precedent_benchmark"]["deals"]:
+        _precedents(wb.add("Precedents"), out["precedent_benchmark"])
+    if out.get("validation") and out["validation"]["rows"]:
+        _validation(wb.add("Validation"), out["validation"])
     _sensitivity(wb.add("Sensitivity"), out)
     _scenarios(wb.add("Scenarios"), out)
     if out.get("monte_carlo") and out["monte_carlo"].get("percentiles"):

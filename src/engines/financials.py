@@ -483,8 +483,10 @@ def nse_financials(company: str, client: Optional[httpx.Client] = None,
 
 _YAHOO_ROWS = {
     "revenue": ("Total Revenue", "Operating Revenue"),
+    "cost_of_sales": ("Cost Of Revenue",),
     "gross_profit": ("Gross Profit",),
     "operating_profit": ("Operating Income", "EBIT"),
+    "finance_costs": ("Interest Expense",),
     "ebitda": ("EBITDA", "Normalized EBITDA"),
     "profit_before_tax": ("Pretax Income",),
     "income_tax": ("Tax Provision",),
@@ -498,6 +500,16 @@ _YAHOO_ROWS = {
     "operating_cash_flow": ("Operating Cash Flow",),
     "capex": ("Capital Expenditure",),
     "free_cash_flow": ("Free Cash Flow",),
+    # Detail the financial model uses, where Yahoo reports it: working capital, fixed assets, D&A and dividends.
+    "receivables": ("Accounts Receivable", "Receivables"),
+    "inventory": ("Inventory",),
+    "payables": ("Accounts Payable", "Payables"),
+    "ppe": ("Net PPE",),
+    "depreciation": ("Reconciled Depreciation", "Depreciation And Amortization"),
+    "interest_income": ("Interest Income",),
+    "dividends_paid": ("Cash Dividends Paid",),
+    "minority_interest": ("Minority Interest",),
+    "shares": ("Ordinary Shares Number", "Share Issued"),
 }
 _YAHOO_INFO = ("longName", "sector", "industry", "country", "website", "fullTimeEmployees", "longBusinessSummary",
                "currency", "financialCurrency", "marketCap", "enterpriseValue", "trailingPE", "forwardPE",

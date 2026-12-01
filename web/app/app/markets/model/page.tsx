@@ -9,13 +9,13 @@ import { ApiError } from "../../../../lib/api";
 import { get, post, postFile } from "../../../../lib/market";
 import {
   DRIVERS, HIST_ROWS, MULTIPLE_NAMES, SCALES, amount, autoScale, completeInputs, exampleInputs, fade, mult, pct, perShare,
-  resizeDrivers, type DriverKey, type HistKey, type ModelInputs, type ModelOutput, type Multiples, type ProjYear,
+  resizeDrivers, type DriverKey, type HistKey, type ModelInputs, type ModelOutput, type Multiples, type ProjYear, type RegisterRow,
 } from "../../../../lib/financial-model";
 
 const STORAGE_KEY = "deal-intelligence-financial-model-v1";
-type Tab = "assumptions" | "statements" | "valuation" | "risk" | "relative" | "checks";
+type Tab = "assumptions" | "statements" | "valuation" | "risk" | "relative" | "evidence" | "checks";
 const TABS: [Tab, string][] = [["assumptions", "Assumptions"], ["statements", "Statements"], ["valuation", "Valuation"],
-  ["risk", "Risk and scenarios"], ["relative", "Comparables and LBO"], ["checks", "Checks"]];
+  ["risk", "Risk and scenarios"], ["relative", "Comparables and LBO"], ["evidence", "Evidence"], ["checks", "Checks"]];
 const METHOD_NAMES: Record<string, string> = { gordon: "Perpetuity growth", value_driver: "Value driver (RONIC)", exit_multiple: "Exit multiple" };
 
 export default function FinancialModelPage() {
@@ -174,6 +174,7 @@ export default function FinancialModelPage() {
         {tab === "valuation" && (out ? <Valuation out={out} div={div} /> : <Empty busy={busy} />)}
         {tab === "risk" && (out ? <Risk out={out} price={inputs.bridge.price ?? null} /> : <Empty busy={busy} />)}
         {tab === "relative" && (out ? <Relative out={out} m={inputs} update={update} div={div} /> : <Empty busy={busy} />)}
+        {tab === "evidence" && (out ? <Evidence out={out} div={div} /> : <Empty busy={busy} />)}
         {tab === "checks" && (out ? <Checks out={out} /> : <Empty busy={busy} />)}
       </div>
       <p className="mt-8 text-[0.75rem] text-[color:var(--dim)]">
@@ -837,5 +838,170 @@ function Checks({ out }: { out: ModelOutput }) {
         ))}
       </ul>
     </Panel>
+  );
+}
+
+// ── Evidence ──────────────────────────────────────────────────────────────────
+
+const METRIC_NAMES: Record<string, string> = { revenue: "Revenue", ebitda: "EBITDA", net_income: "Net income" };
+
+function usdShort(v: number | null | undefined): string {
+  if (v == null || !Number.isFinite(v)) return "–";
+  const a = Math.abs(v);
+  return a >= 1e9 ? `$${(v / 1e9).toFixed(2)}bn` : a >= 1e6 ? `$${(v / 1e6).toFixed(1)}m` : `$${Math.round(v / 1e3)}k`;
+}
+
+function regValue(r: RegisterRow, v: number | null): string {
+  if (v == null) return "–";
+  return r.kind === "days" ? `${v.toFixed(0)} days` : r.kind === "x" ? mult(v) : r.kind === "beta" ? v.toFixed(2) : pct(v);
+}
+
+function Th({ children, right = false }: { children: ReactNode; right?: boolean }) {
+  return <th className={`py-1.5 pr-3 font-medium ${right ? "text-right" : "text-left"}`}>{children}</th>;
+}
+
+function Evidence({ out, div }: { out: ModelOutput; div: number }) {
+  const r = out.historical_review, reg = out.assumptions, pc = out.peer_capital, pb = out.precedent_benchmark, v = out.validation;
+  return (
+    <div className="space-y-5" data-testid="evidence">
+      {r && (
+        <Panel title="Historical statements" hint={r.note}>
+          <p className="mb-3 text-[0.8125rem]">
+            <span className="font-semibold">{pct(r.completeness, 0)}</span> of the core lines given across {r.years.length} year(s).{" "}
+            Income statement {r.income_tested ? (r.income_ties ? "ties to net income in every year tested." : "does not tie in every year: see below.") : "not tested (lines missing)."}{" "}
+            Balance sheet {r.balance_tested ? (r.balance_ties ? "balances in every year tested." : "does not balance in every year.") : "not tested."}
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-[0.8125rem]" data-testid="historical-review">
+              <thead className="text-[color:var(--muted)]"><tr><Th>Year</Th><Th right>Lines given</Th><Th right>Income statement gap</Th><Th right>Balance sheet gap</Th><Th right>Cash change not explained</Th><Th>Missing</Th></tr></thead>
+              <tbody>
+                {r.years.map((y) => (
+                  <tr key={y.year} className="border-t hairline">
+                    <td className="py-1 pr-3">{y.year}</td>
+                    <td className="kbd py-1 pr-3 text-right">{y.provided} / {y.of}</td>
+                    <td className={`kbd py-1 pr-3 text-right ${y.income_gap_pct != null && Math.abs(y.income_gap_pct) > 0.02 ? "text-[color:var(--warning,#b7791f)]" : ""}`}>
+                      {y.income_gap_pct == null ? "–" : `${amount(y.income_gap, div, 2)} (${pct(y.income_gap_pct)} of revenue)`}
+                    </td>
+                    <td className="kbd py-1 pr-3 text-right" title={y.balance_basis ? `Tested on ${y.balance_basis}` : undefined}>
+                      {y.balance_gap_pct == null ? "–" : `${pct(y.balance_gap_pct, 2)} of assets`}
+                    </td>
+                    <td className="kbd py-1 pr-3 text-right">{y.cash_unexplained_pct == null ? "–" : `${pct(y.cash_unexplained_pct)} of revenue`}</td>
+                    <td className="py-1 text-[color:var(--muted)]">{y.missing.length ? y.missing.join(", ") : "None"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {r.issues.length > 0 && <ul className="mt-3 list-disc space-y-1 pl-5 text-[0.8125rem] text-[color:var(--muted)]">{r.issues.map((i) => <li key={i}>{i}</li>)}</ul>}
+        </Panel>
+      )}
+      {reg && (
+        <Panel title="Assumption register" hint="Every driver against the company's own record, with where the figure came from. A flag means the forecast leaves the range the company has reported.">
+          <div className="overflow-x-auto">
+            <table className="w-full text-[0.8125rem]" data-testid="assumption-register">
+              <thead className="text-[color:var(--muted)]"><tr><Th>Assumption</Th><Th right>Forecast</Th><Th right>Company record</Th><Th>Basis and source</Th></tr></thead>
+              <tbody>
+                {reg.rows.map((x) => (
+                  <tr key={x.key} className="border-t hairline align-top">
+                    <td className="py-1 pr-3">{x.label}{x.flag && <span className="tag ml-2 text-[color:var(--warning,#b7791f)]">Outside record</span>}</td>
+                    <td className="kbd py-1 pr-3 text-right">{x.first === x.last ? regValue(x, x.first) : `${regValue(x, x.first)} → ${regValue(x, x.last)}`}</td>
+                    <td className="kbd py-1 pr-3 text-right">{x.hist_avg == null ? "–" : `${regValue(x, x.hist_avg)} avg (${regValue(x, x.hist_low)} to ${regValue(x, x.hist_high)}, ${x.hist_years.length} yr)`}</td>
+                    <td className="py-1">
+                      <span className={x.basis === "Placeholder" ? "text-[color:var(--warning,#b7791f)]" : ""}>{x.basis}</span>
+                      {(x.source || x.detail) && <span className="block text-[0.75rem] text-[color:var(--muted)]">{[x.source, x.detail].filter(Boolean).join(". ")}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+      )}
+      <Panel title="Peer set: beta and capital structure" hint={pc?.note}>
+        {!pc || !pc.rows.length ? (
+          <p className="text-[0.8125rem] text-[color:var(--muted)]">No peer set. Load a listed company to measure its sector peers&apos; betas and capital structures.</p>
+        ) : (
+          <>
+            <p className="mb-3 text-[0.8125rem]">
+              {pc.betas} measured beta(s): median unlevered <span className="kbd font-semibold">{pc.median_unlevered_beta?.toFixed(2) ?? "–"}</span>
+              {pc.q1_unlevered_beta != null && <> (interquartile {pc.q1_unlevered_beta.toFixed(2)} to {pc.q3_unlevered_beta?.toFixed(2)})</>}.
+              {" "}Median debt / capital <span className="kbd font-semibold">{pct(pc.median_debt_weight, 0)}</span> across {pc.structures} peer(s).
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-[0.8125rem]" data-testid="peer-capital">
+                <thead className="text-[color:var(--muted)]"><tr><Th>Peer</Th><Th right>Levered beta</Th><Th right>R²</Th><Th right>Weeks</Th><Th right>Debt / capital</Th><Th right>Unlevered</Th><Th right>EV/EBITDA</Th><Th right>EV/Sales</Th></tr></thead>
+                <tbody>
+                  {pc.rows.map((p) => (
+                    <tr key={`${p.exchange}:${p.symbol}:${p.name}`} className="border-t hairline">
+                      <td className="py-1 pr-3">{p.name}<span className="ml-1 text-[0.75rem] text-[color:var(--muted)]">{p.exchange?.toUpperCase()} {p.symbol}</span>
+                        {p.beta_note && <span className="block text-[0.75rem] text-[color:var(--muted)]">No beta: {p.beta_note}</span>}</td>
+                      <td className="kbd py-1 pr-3 text-right">{p.levered_beta?.toFixed(2) ?? "–"}</td>
+                      <td className="kbd py-1 pr-3 text-right">{p.beta_r2 != null ? p.beta_r2.toFixed(2) : "–"}</td>
+                      <td className="kbd py-1 pr-3 text-right">{p.beta_weeks ?? "–"}</td>
+                      <td className="kbd py-1 pr-3 text-right">{pct(p.debt_weight, 0)}</td>
+                      <td className="kbd py-1 pr-3 text-right">{p.unlevered_beta != null ? p.unlevered_beta.toFixed(2) : "–"}</td>
+                      <td className="kbd py-1 pr-3 text-right">{mult(p.ev_ebitda)}</td>
+                      <td className="kbd py-1 text-right">{mult(p.ev_sales, 2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </Panel>
+      <Panel title="Precedent transactions" hint={pb?.note}>
+        {!pb || !pb.deals.length ? (
+          <p className="text-[0.8125rem] text-[color:var(--muted)]">No precedent transactions in the sector on record. Enter any you know under Comparables and LBO.</p>
+        ) : (
+          <>
+            <p className="mb-3 text-[0.8125rem]">
+              {pb.deals.length} deal(s) in the sector; {pb.valued} with a value for 100% of the target{pb.valued ? <> (median {usdShort(pb.median_implied_usd)})</> : null}.
+              {pb.model_ev_usd != null && <> This model&apos;s enterprise value is {usdShort(pb.model_ev_usd)}{pb.model_rank != null && <>, larger than {pct(pb.model_rank, 0)} of them</>}.</>}
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-[0.8125rem]" data-testid="precedents">
+                <thead className="text-[color:var(--muted)]"><tr><Th>Date</Th><Th>Target</Th><Th>Buyer</Th><Th right>Price</Th><Th right>Stake</Th><Th right>Value of 100%</Th><Th right>Multiple</Th></tr></thead>
+                <tbody>
+                  {pb.deals.map((d) => (
+                    <tr key={d.record ?? `${d.target}-${d.date}`} className="border-t hairline">
+                      <td className="kbd py-1 pr-3">{d.date ?? "–"}</td>
+                      <td className="py-1 pr-3">{d.url ? <a href={d.url} className="text-verified hover:underline">{d.target}</a> : d.target}<span className="ml-1 text-[0.75rem] text-[color:var(--muted)]">{d.country}</span></td>
+                      <td className="py-1 pr-3">{d.buyer ?? "–"}</td>
+                      <td className="kbd py-1 pr-3 text-right">{usdShort(d.value_usd)}</td>
+                      <td className="kbd py-1 pr-3 text-right">{d.stake_pct != null ? `${d.stake_pct > 1 ? d.stake_pct : d.stake_pct * 100}%` : "–"}</td>
+                      <td className="kbd py-1 pr-3 text-right" title={d.basis}>{usdShort(d.implied_value_usd)}</td>
+                      <td className="kbd py-1 text-right">{d.ev_ebitda ? `${mult(d.ev_ebitda)} EBITDA` : d.ev_sales ? `${mult(d.ev_sales, 2)} sales` : "–"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </Panel>
+      <Panel title="Validation against the company's own years" hint={v?.method}>
+        {!v ? (
+          <p className="text-[0.8125rem] text-[color:var(--muted)]">At least three years of revenue are needed to test the forecasting method on the company&apos;s own history.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-[0.8125rem]" data-testid="validation">
+              <thead className="text-[color:var(--muted)]"><tr><Th>Line</Th><Th right>Mean absolute error</Th><Th right>Repeating last year</Th><Th right>Years tested</Th><Th>Year by year</Th></tr></thead>
+              <tbody>
+                {Object.entries(v.summary).map(([k, s]) => (
+                  <tr key={k} className="border-t hairline">
+                    <td className="py-1 pr-3">{METRIC_NAMES[k] ?? k}</td>
+                    <td className={`kbd py-1 pr-3 text-right ${s.mape <= s.naive_mape ? "text-verified" : ""}`}>{pct(s.mape)}</td>
+                    <td className="kbd py-1 pr-3 text-right">{pct(s.naive_mape)}</td>
+                    <td className="kbd py-1 pr-3 text-right">{s.n}</td>
+                    <td className="kbd py-1 text-[color:var(--muted)]">{v.rows.filter((x) => x.metric === k).map((x) => `${x.year}: ${x.error > 0 ? "+" : ""}${pct(x.error)}`).join(", ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
+    </div>
   );
 }

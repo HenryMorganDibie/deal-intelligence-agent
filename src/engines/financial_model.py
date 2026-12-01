@@ -68,6 +68,11 @@ HIST_KEYS = ("revenue", "cogs", "opex", "da", "interest_expense", "interest_inco
              "dividends")
 
 
+# Descriptive fields a comparable or precedent row may carry, shown beside its multiples.
+_ROW_TEXT = ("date", "buyer", "seller", "country", "source", "url", "record", "exchange", "symbol", "period", "basis")
+_ROW_NUMBERS = ("stake_pct", "value_usd", "implied_value_usd", "mcap", "ev", "ebitda", "revenue", "net_debt")
+
+
 class ModelError(ValueError):
     """An input the model cannot use; the message says which and why."""
 
@@ -167,6 +172,19 @@ def irr(cash_flows: list[float]) -> Optional[float]:
 
 # ── Inputs ────────────────────────────────────────────────────────────────────
 
+def reported_totals(raw: dict) -> dict[int, dict]:
+    """Totals the statements reported (assets, liabilities, equity, minorities), by year, for the balance-sheet test
+    when the detailed lines include a residual."""
+    out = {}
+    for y, t in (raw.get("historicals_reported") or {}).items() if isinstance(raw.get("historicals_reported"), dict) else ():
+        if str(y).isdigit() and isinstance(t, dict):
+            vals = {k: float(t[k]) for k in ("total_assets", "total_liabilities", "equity", "minority_interest")
+                    if isinstance(t.get(k), (int, float)) and math.isfinite(t[k])}
+            if {"total_assets", "total_liabilities", "equity"} <= set(vals):
+                out[int(y)] = vals
+    return out
+
+
 def normalise(raw: dict) -> dict:
     """Validated inputs with defaults filled. Raises ModelError on anything unusable."""
     if not isinstance(raw, dict):
@@ -176,9 +194,11 @@ def normalise(raw: dict) -> dict:
     if not hist:
         raise ModelError("at least one historical year (the base year) is required")
     hist = sorted(hist, key=lambda h: int(_num(h.get("year"), "historical year", 1900, 2100, 0)))
-    clean_hist = []
+    clean_hist, provided = [], {}
     for h in hist[-6:]:
         row: dict = {"year": int(_num(h.get("year"), "historical year", 1900, 2100))}
+        guessed = set((raw.get("historicals_estimated") or {}).get(str(row["year"])) or ())
+        provided[row["year"]] = sorted(k for k in HIST_KEYS if h.get(k) not in (None, "") and k not in guessed)
         for k in HIST_KEYS:
             row[k] = _num(h.get(k), f"{k} ({row['year']})", -1e16, 1e16, 0.0)
         for k in ("cogs", "opex", "da", "interest_expense", "capex", "dividends"):
@@ -308,8 +328,46 @@ def normalise(raw: dict) -> dict:
             for k in keys:
                 v = r.get(k)
                 item[k] = _num(v, f"{k} for {item['name'] or 'peer'}", 0, 500) if v not in (None, "") else None
+            for k in _ROW_TEXT:                  # where the figure came from, carried through for display
+                if r.get(k) not in (None, ""):
+                    item[k] = str(r[k])[:300]
+            for k in _ROW_NUMBERS:
+                if isinstance(r.get(k), (int, float)) and math.isfinite(r[k]):
+                    item[k] = float(r[k])
             if any(item[k] for k in keys):
                 out.append(item)
+        return out
+
+    def assumptions(v: Any) -> dict:
+        out = {}
+        for k, a in (v or {}).items() if isinstance(v, dict) else ():
+            if isinstance(a, dict) and isinstance(k, str) and len(k) <= 40:
+                out[k] = {f: str(a[f])[:300] for f in ("basis", "source", "detail") if a.get(f) not in (None, "")}
+        return out
+
+    def peers(v: Any) -> list[dict]:
+        out = []
+        for p in (v or [])[:30] if isinstance(v, list) else ():
+            if not isinstance(p, dict):
+                continue
+            row = {k: str(p[k])[:120] for k in ("name", "exchange", "symbol", "source", "period", "beta_note") if p.get(k)}
+            for k in ("levered_beta", "raw_beta", "beta_r2", "beta_weeks", "zero_weeks", "mcap", "debt", "cash",
+                      "minority_interest", "tax_rate", "ebitda", "revenue", "ev", "ev_ebitda", "ev_sales", "pe", "pb"):
+                if isinstance(p.get(k), (int, float)) and math.isfinite(p[k]):
+                    row[k] = float(p[k])
+            out.append(row)
+        return out
+
+    def precedent_deals(v: Any) -> list[dict]:
+        out = []
+        for d in (v or [])[:60] if isinstance(v, list) else ():
+            if not isinstance(d, dict):
+                continue
+            row = {k: str(d[k])[:300] for k in _ROW_TEXT + ("target",) if d.get(k) not in (None, "")}
+            for k in _ROW_NUMBERS + ("ev_ebitda", "ev_sales"):
+                if isinstance(d.get(k), (int, float)) and math.isfinite(d[k]):
+                    row[k] = float(d[k])
+            out.append(row)
         return out
 
     lbo = None
@@ -339,7 +397,11 @@ def normalise(raw: dict) -> dict:
             "base_period_end": pend, "mid_year": bool(raw.get("mid_year", True)), "scenarios": scen,
             "monte_carlo": mc, "comps": multiples(raw.get("comps"), ("ev_ebitda", "ev_sales", "pe", "pb")),
             "precedents": multiples(raw.get("precedents"), ("ev_ebitda", "ev_sales")), "lbo": lbo, "bank": bank,
-            "sector": str(raw.get("sector") or "")[:80]}
+            "sector": str(raw.get("sector") or "")[:80], "hist_provided": provided, "hist_reported": reported_totals(raw),
+            "assumptions": assumptions(raw.get("assumptions")), "capital_peers": peers(raw.get("capital_peers")),
+            "precedent_deals": precedent_deals(raw.get("precedent_deals")),
+            "usd_rate": (_num(raw.get("usd_rate"), "local currency per dollar", 1e-6, 1e9)
+                         if raw.get("usd_rate") not in (None, "") else None)}
 
 
 # ── 1. Three statements ───────────────────────────────────────────────────────
@@ -828,6 +890,36 @@ def checks(m: dict, proj: dict, w: dict, dc: dict, bridge: dict) -> list[dict]:
     return out
 
 
+def evidence_checks(m: dict, review: dict, register: dict, peer_cap: Optional[dict], validation: Optional[dict]) -> list[dict]:
+    """Checks on the evidence behind the inputs: warnings, never errors, since the model still computes."""
+    out: list[dict] = []
+
+    def add(name: str, passed: bool, detail: str) -> None:
+        out.append({"name": name, "passed": bool(passed), "detail": detail, "severity": "ok" if passed else "warning"})
+    add("Historical statements at least 80% complete", review["completeness"] >= 0.8,
+        f"{review['completeness']:.0%} of the core lines given across {len(review['years'])} year(s)")
+    if review["income_tested"]:
+        add("Historical income statements tie to net income (within 2% of revenue)", review["income_ties"],
+            "; ".join(i for i in review["issues"] if "net income" in i) or f"{review['income_tested']} year(s) tie")
+    if review["balance_tested"]:
+        add("Historical balance sheets balance", review["balance_ties"],
+            "; ".join(i for i in review["issues"] if "assets exceed" in i) or f"{review['balance_tested']} year(s) balance")
+    add("Forecast drivers within the company's historical range", not register["outside_range"],
+        "Outside: " + ", ".join(register["outside_range"]) if register["outside_range"] else "All within range or no history")
+    add("No placeholder assumptions left", not register["placeholders"],
+        "Placeholders: " + ", ".join(register["placeholders"]) if register["placeholders"] else "Every assumption has a basis")
+    if peer_cap and peer_cap["q1_unlevered_beta"] is not None and peer_cap["betas"] >= 3:
+        bu = m["capital"]["unlevered_beta"]
+        lo, hi = peer_cap["q1_unlevered_beta"], peer_cap["q3_unlevered_beta"]
+        add("Unlevered beta within the peer interquartile range", lo - 1e-9 <= bu <= hi + 1e-9,
+            f"{bu:.2f} against peers {lo:.2f} to {hi:.2f} ({peer_cap['betas']} measured)")
+    if validation and validation["summary"].get("revenue"):
+        s = validation["summary"]["revenue"]
+        add("Backtest: revenue forecast within 15% on average", s["mape"] <= 0.15,
+            f"Mean absolute error {s['mape']:.1%} over {s['n']} year(s); repeating last year: {s['naive_mape']:.1%}")
+    return out
+
+
 def football_field(m: dict, sens: dict, scen: dict, mc: Optional[dict], rel: dict, bank: Optional[dict],
                    lbo_r: Optional[dict], bridge: dict) -> list[dict]:
     rows = []
@@ -874,12 +966,20 @@ def build(raw: dict) -> dict:
     lbo_r = lbo(m, proj)
     bank = bank_model(m)
     by_method = {k: _per_share(m, v) for k, v in dc["enterprise_values"].items()}
+    from src.engines import model_evidence as ev
+    review = ev.review_historicals(m["historicals"], m["hist_provided"], m["hist_reported"])
+    register = ev.assumption_register(m)
+    peer_cap = ev.peer_capital(m["capital_peers"], m["capital"]["marginal_tax"])
+    prec = ev.precedent_benchmark(m["precedent_deals"], dc["enterprise_value"], m["usd_rate"])
+    validation = ev.backtest(m["historicals"], m["hist_provided"])
     out = {
         "company": m["company"], "currency": m["currency"], "years": m["years"], "valuation_date": m["valuation_date"].isoformat(),
         "base_year": m["base"]["year"], "historicals": m["historicals"], "drivers": m["drivers"],
         "projection": proj, "cost_of_capital": w, "dcf": dc, "bridge": bridge, "per_share_by_method": by_method,
         "sensitivities": sens, "scenarios": scen, "monte_carlo": mc, "relative": rel, "lbo": lbo_r, "bank": bank,
-        "checks": checks(m, proj, w, dc, bridge),
+        "checks": checks(m, proj, w, dc, bridge) + evidence_checks(m, review, register, peer_cap, validation),
+        "historical_review": review, "assumptions": register, "peer_capital": peer_cap,
+        "precedent_benchmark": prec, "validation": validation,
     }
     out["football_field"] = football_field(m, sens, scen, mc, rel, bank, lbo_r, bridge)
     return _clean(out)
@@ -900,15 +1000,24 @@ def _clean(v: Any) -> Any:
 
 _PROFILE_MAP = {"revenue": "revenue", "cost_of_sales": "cogs", "finance_costs": "interest_expense",
                 "income_tax": "tax", "profit_after_tax": "net_income", "cash": "cash", "total_debt": "debt",
-                "total_equity": "equity", "capex": "capex"}
+                "total_equity": "equity", "capex": "capex", "receivables": "receivables", "inventory": "inventory",
+                "payables": "payables", "ppe": "ppe", "depreciation": "da", "interest_income": "interest_income",
+                "dividends_paid": "dividends"}
+_POSITIVE = ("cogs", "interest_expense", "capex", "da", "dividends")
+HIST_WINDOW = 3          # drivers average the latest three years the company reported
 
 
 def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], today: Optional[date] = None,
-                      beta_for: Callable[[Optional[str]], tuple[float, str]] = unlevered_beta_for) -> dict:
-    """Model inputs drafted from a company profile: historicals from its statements, drivers from their ratios, the
-    discount rate from the country's cost of equity, and P/E and P/B comparables from listed peers. Every figure is
-    a starting point to review; notes say where each came from."""
+                      beta_for: Callable[[Optional[str]], tuple[float, str]] = unlevered_beta_for,
+                      capital_peers: Optional[list[dict]] = None, precedent_deals: Optional[list[dict]] = None,
+                      usd_rate: Optional[float] = None) -> dict:
+    """Model inputs drafted from a company profile. Historicals come from its statements; each driver is the
+    company's own average over its latest years where the statements give the lines, a peer median where peers do,
+    and a labelled placeholder only where neither does. Beta and capital structure come from measured peers when
+    at least three have them. `assumptions` records the basis and source of every driver."""
+    from src.engines import model_evidence as ev
     fin = profile.get("financials") or {}
+    source = fin.get("source") or "the company profile"
     notes: list[str] = []
     years: dict[int, dict] = {}
 
@@ -923,8 +1032,9 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
         for src, dst in _PROFILE_MAP.items():
             v = items.get(src)
             if isinstance(v, (int, float)) and math.isfinite(v) and dst not in row:
-                row[dst] = abs(v) if dst in ("cogs", "interest_expense", "capex") else v
-        for k in ("total_assets", "total_liabilities", "gross_profit", "operating_profit", "ebitda", "profit_before_tax"):
+                row[dst] = abs(v) if dst in _POSITIVE else v
+        for k in ("total_assets", "total_liabilities", "gross_profit", "operating_profit", "ebitda", "profit_before_tax",
+                  "minority_interest", "shares"):
             v = items.get(k)
             if isinstance(v, (int, float)) and math.isfinite(v):
                 row.setdefault(f"_{k}", v)
@@ -940,97 +1050,206 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
         put(y, {k: v.get("current") for k, v in items.items() if isinstance(v, dict)})
         if y:
             put(y - 1, {k: v.get("prior") for k, v in items.items() if isinstance(v, dict)})
-    hist = [years[k] for k in sorted(years)]
-    if not hist or not hist[-1].get("revenue"):
+    hist = [years[k] for k in sorted(years) if years[k].get("revenue")]
+    if not hist:
         raise ModelError("The profile has no annual revenue to build a model on")
+    hist = hist[-6:]
 
+    estimated: dict[int, list[str]] = {}
+    reported: dict[int, dict] = {}
     for h in hist:
-        rev = h["revenue"]
+        rev, est = h["revenue"], estimated.setdefault(h["year"], [])
         if "cogs" not in h and "_gross_profit" in h:
             h["cogs"] = rev - h["_gross_profit"]
         ebit = h.get("_operating_profit")
-        if "_ebitda" in h and ebit is not None:
+        if "da" not in h and "_ebitda" in h and ebit is not None:
             h["da"] = max(0.0, h["_ebitda"] - ebit)
-        cogs = h.get("cogs", 0.0)
         if ebit is not None:
-            h["opex"] = max(0.0, rev - cogs - ebit - h.get("da", 0.0))
-        # Balance sheet: known lines, with the rest of assets and liabilities in "other".
+            h["opex"] = max(0.0, rev - h.get("cogs", 0.0) - ebit - h.get("da", 0.0))
         ta, tl, te = h.get("_total_assets"), h.get("_total_liabilities"), h.get("equity")
         if te is None and ta is not None and tl is not None:
             h["equity"] = te = ta - tl
-        # Working capital at the placeholder days, so the first forecast year does not book a jump from zero.
-        h["receivables"] = rev * 45 / 365
-        h["inventory"] = cogs * 45 / 365
-        h["payables"] = cogs * 60 / 365
+    # Working-capital days the company reported, averaged; the placeholder only where it reported none.
+    hm_raw = {h["year"]: sorted(k for k in h if not k.startswith("_")) for h in hist}
+    metrics = ev.historical_metrics([_hist_row(h) for h in hist], hm_raw)
+    placeholder_days = {"dso": 45.0, "dio": 45.0, "dpo": 60.0}
+
+    def avg(key: str) -> Optional[float]:
+        v = [x for _, x in metrics.get(key, [])][-HIST_WINDOW:]
+        return sum(v) / len(v) if v else None
+    days = {k: (avg(k) if avg(k) is not None else d) for k, d in placeholder_days.items()}
+    for h in hist:
+        rev, cogs, est = h["revenue"], h.get("cogs", 0.0), estimated[h["year"]]
+        for line, key, base_amt in (("receivables", "dso", rev), ("inventory", "dio", cogs), ("payables", "dpo", cogs)):
+            if line not in h:
+                h[line] = base_amt * days[key] / 365     # so the first forecast year does not book a jump from zero
+                est.append(line)
+        ta, te = h.get("_total_assets"), h.get("equity")
         if ta is not None:
-            h["other_noncurrent_assets"] = max(0.0, ta - h.get("cash", 0.0) - h["receivables"] - h["inventory"])
+            h["other_noncurrent_assets"] = max(0.0, ta - h.get("cash", 0.0) - h["receivables"] - h["inventory"] - h.get("ppe", 0.0))
+            est.append("other_noncurrent_assets")            # a residual, so it cannot test the balance sheet
         if ta is not None and te is not None:
             h["other_noncurrent_liabilities"] = max(0.0, ta - te - h.get("debt", 0.0) - h["payables"])
+            est.append("other_noncurrent_liabilities")
+        if ta is not None and h.get("_total_liabilities") is not None and te is not None:
+            reported[h["year"]] = {"total_assets": ta, "total_liabilities": h["_total_liabilities"], "equity": te,
+                                   "minority_interest": abs(h.get("_minority_interest") or 0.0)}
     base = hist[-1]
     rev = base["revenue"]
+    window = [h["year"] for h in hist][-HIST_WINDOW:]
+    span_txt = f"{window[0]}–{window[-1]}" if len(window) > 1 else str(window[0])
+    assumptions: dict[str, dict] = {}
 
-    def ratio(num: Optional[float], den: Optional[float], lo: float, hi: float, default: float) -> float:
-        if isinstance(num, (int, float)) and isinstance(den, (int, float)) and den:
-            return min(hi, max(lo, num / den))
-        return default
+    def own(key: str, label: str, lo: float, hi: float, fallback: float, why: str) -> float:
+        v = avg(key)
+        n = len(metrics.get(key, [])[-HIST_WINDOW:])
+        if v is None:
+            assumptions[key] = {"basis": "Placeholder", "detail": why}
+            return fallback
+        assumptions[key] = {"basis": f"Company average, {n} year(s) to {window[-1]}", "source": source,
+                            "detail": f"{label} as reported, averaged over {span_txt}"}
+        return min(hi, max(lo, v))
 
-    gm = ratio(rev - base["cogs"], rev, -0.5, 0.95, 0.35) if base.get("cogs") else 0.35
-    ebit_m = ratio(base.get("_operating_profit"), rev, -0.5, 0.8, 0.15)
-    da_pct = ratio(base.get("da"), rev, 0.0, 0.3, 0.03)
-    opex_pct = max(0.0, gm - ebit_m - da_pct)
-    capex_pct = ratio(base.get("capex"), rev, 0.0, 0.5, max(da_pct * 1.1, 0.03))
-    if len(hist) >= 2 and hist[0].get("revenue", 0) > 0:
+    gm = own("gross_margin", "Gross margin", -0.5, 0.95, 0.35, "No cost of sales or gross profit reported")
+    da_pct = own("da_pct", "D&A / revenue", 0.0, 0.3, 0.03, "No depreciation or EBITDA reported")
+    opex_pct = own("opex_pct", "Operating costs / revenue", 0.0, 1.5, max(0.0, gm - 0.15 - da_pct),
+                   "No operating profit reported")
+    capex_pct = own("capex_pct", "Capex / revenue", 0.0, 0.5, max(da_pct * 1.1, 0.03), "No capex reported")
+    for key, label in (("dso", "Receivable days"), ("dio", "Inventory days"), ("dpo", "Payable days")):
+        if avg(key) is None:
+            assumptions[key] = {"basis": "Placeholder", "detail": f"{label} not reported: replace from the notes to the accounts"}
+        else:
+            n = len(metrics[key][-HIST_WINDOW:])
+            assumptions[key] = {"basis": f"Company average, {n} year(s) to {window[-1]}", "source": source,
+                                "detail": f"{label} from the balance sheet, averaged over {span_txt}"}
+    if len(hist) >= 2 and hist[0]["revenue"] > 0:
         span = hist[-1]["year"] - hist[0]["year"]
         cagr = (hist[-1]["revenue"] / hist[0]["revenue"]) ** (1 / span) - 1 if span else 0.1
+        assumptions["revenue_growth"] = {"basis": f"Company compound growth {hist[0]['year']}–{hist[-1]['year']}, faded",
+                                         "source": source, "detail": f"{cagr:.1%} a year, fading to the terminal rate plus up to 4 points"}
     else:
         cagr = 0.1
+        assumptions["revenue_growth"] = {"basis": "Placeholder", "detail": "Only one year of revenue: 10% assumed"}
     cagr = min(0.35, max(-0.1, cagr))
     country = (coe or {}).get("country")
     t_stat = STATUTORY_TAX.get(country or "", 0.30)
-    t_eff = ratio(base.get("tax"), base.get("_profit_before_tax"), 0.0, 0.5, t_stat)
-    int_rate = ratio(base.get("interest_expense"), base.get("debt"), 0.03, 0.35, 0.15)
+    t_eff = own("tax_rate", "Effective tax rate", 0.0, 0.5, t_stat, f"No tax reported: statutory rate {t_stat:.0%}")
+    if assumptions["tax_rate"]["basis"] == "Placeholder":
+        assumptions["tax_rate"] = {"basis": "Statutory rate", "source": "Corporate income tax schedule",
+                                   "detail": f"{country or 'default'} statutory rate {t_stat:.0%}"}
+    int_rate = own("interest_rate_debt", "Interest / opening debt", 0.03, 0.35, 0.15, "No interest or debt reported")
+    payout = own("payout_ratio", "Dividends / net income", 0.0, 1.0, 0.3, "No dividends reported")
     infl = (coe or {}).get("local_inflation")
     currency = (fin.get("currency") or "").upper()
     local = bool(coe) and currency not in ("", "USD") and infl is not None
     rf_local = to_local((coe or {}).get("risk_free_usd", 0.042), infl, (coe or {}).get("us_inflation", 0.025)) if local else (coe or {}).get("risk_free_usd", 0.042)
     g_term = min(0.08, max(0.02, rf_local - 0.01)) if local else 0.025
     sector = ((profile.get("identity") or {}).get("sector") or (profile.get("identity") or {}).get("industry"))
-    beta_u, beta_note = beta_for(sector)
     yrs = 5
     end_growth = max(g_term, min(cagr, g_term + 0.04))
+
+    # Discount rate: peers first, then the sector table.
+    price = (profile.get("market") or {}).get("price")
+    shares = (profile.get("market") or {}).get("shares_outstanding") or base.get("_shares")
+    if not shares and price and (profile.get("market") or {}).get("market_cap"):
+        shares = profile["market"]["market_cap"] / price
+    peer_cap = ev.peer_capital(capital_peers or [], t_stat)
+    if peer_cap and peer_cap["betas"] >= 3:
+        beta_u = round(peer_cap["median_unlevered_beta"], 3)
+        assumptions["unlevered_beta"] = {"basis": f"Peer median of {peer_cap['betas']} measured betas",
+                                         "source": "Weekly prices on the peers' exchanges (Dimson, Blume-adjusted)",
+                                         "detail": f"Interquartile {peer_cap['q1_unlevered_beta']:.2f} to {peer_cap['q3_unlevered_beta']:.2f}"}
+    else:
+        beta_u, beta_note = beta_for(sector)
+        assumptions["unlevered_beta"] = {"basis": "Sector average", "source": "Global industry betas (approximate)",
+                                         "detail": f"{beta_note}; fewer than three peers had a measurable beta"}
+    debt_now = base.get("debt") or 0.0
+    if peer_cap and peer_cap["structures"] >= 3 and peer_cap["median_debt_weight"] is not None:
+        dw = round(min(0.8, peer_cap["median_debt_weight"]), 4)
+        assumptions["target_debt_weight"] = {"basis": f"Peer median of {peer_cap['structures']} capital structures",
+                                             "source": "Peers' reported debt against market capitalisation",
+                                             "detail": f"Debt / (debt + market cap) {dw:.0%}"}
+    elif price and shares:
+        dw = round(min(0.8, debt_now / (debt_now + price * shares)), 4)
+        assumptions["target_debt_weight"] = {"basis": "Company's current structure", "source": source,
+                                             "detail": f"Debt {debt_now:,.0f} against market cap {price * shares:,.0f}"}
+    else:
+        dw = 0.2
+        assumptions["target_debt_weight"] = {"basis": "Placeholder", "detail": "No market value or peers: 20% assumed"}
+    if coe:
+        for key, label in (("risk_free", "US 10-year Treasury yield"), ("erp", "Mature-market equity risk premium"),
+                           ("crp", "Country risk premium")):
+            assumptions[key] = {"basis": label, "source": coe.get("source") or "Country cost-of-equity build",
+                                "detail": f"{country or ''} cost of equity, as of {coe.get('as_of') or 'latest'}"}
+    assumptions["terminal_growth"] = {"basis": "Risk-free rate in the model currency, less 1 point" if local else "Long-run dollar growth",
+                                      "detail": f"{g_term:.2%}, capped between 2% and 8%"}
+
+    # Comparables: P/E and P/B from listed peers; EV/EBITDA and EV/Sales from peers with statements.
+    comps = []
+    by_name = {}
+    for p in peers:
+        if p.get("name") and p.get("name") != profile.get("name") and (p.get("pe") or p.get("pb")):
+            by_name[p["name"]] = {"name": p.get("name"), "pe": p.get("pe"), "pb": p.get("pb")}
+    for p in capital_peers or []:
+        if p.get("name") in by_name or p.get("ev_ebitda") or p.get("ev_sales"):
+            row = by_name.setdefault(p["name"], {"name": p["name"]})
+            for k in ("ev_ebitda", "ev_sales"):
+                if p.get(k):
+                    row[k] = p[k]
+            for k in ("exchange", "symbol", "period", "source"):
+                if p.get(k):
+                    row[k] = p[k]
+    comps = list(by_name.values())[:15]
+    ebitda_peers = [c["ev_ebitda"] for c in comps if c.get("ev_ebitda")]
+    exit_mult = 6.0
+    if len(ebitda_peers) >= 3:
+        exit_mult = round(ev._q(ebitda_peers, 0.5), 2)
+        assumptions["exit_multiple"] = {"basis": f"Peer median EV/EBITDA ({len(ebitda_peers)} peers)",
+                                        "source": "Peers' statements and market capitalisation"}
+    else:
+        assumptions["exit_multiple"] = {"basis": "Placeholder", "detail": "Fewer than three peers with EV/EBITDA: 6.0x assumed"}
+    precedents = [{"name": d.get("target") or d.get("name"), **{k: d[k] for k in ("ev_ebitda", "ev_sales", "date", "buyer", "url", "record") if d.get(k)}}
+                  for d in precedent_deals or [] if d.get("ev_ebitda") or d.get("ev_sales")]
+
     drivers = {"revenue_growth": [round(x, 4) for x in fade(cagr, end_growth, yrs)],
                "gross_margin": [round(gm, 4)] * yrs, "opex_pct": [round(opex_pct, 4)] * yrs,
                "da_pct": [round(da_pct, 4)] * yrs, "capex_pct": [round(capex_pct, 4)] * yrs,
-               "dso": [45.0] * yrs, "dio": [45.0] * yrs, "dpo": [60.0] * yrs,
+               "dso": [round(days["dso"], 1)] * yrs, "dio": [round(days["dio"], 1)] * yrs, "dpo": [round(days["dpo"], 1)] * yrs,
                "tax_rate": [round(t_eff, 4)] * yrs, "interest_rate_debt": [round(int_rate, 4)] * yrs,
-               "interest_rate_cash": [0.0] * yrs, "payout_ratio": [0.3] * yrs, "min_cash_pct": [0.02] * yrs}
-    notes += [f"Historicals from {fin.get('source') or 'the company profile'}; balance-sheet lines the statements do not "
-              "split out (receivables, inventory, payables, PP&E) are held in other assets and liabilities.",
-              f"Revenue growth starts at the historical compound rate ({cagr:.1%}) and fades to {end_growth:.1%}.",
-              "Working-capital days (45 receivable, 45 inventory, 60 payable) and the 30% payout are placeholders: "
-              "replace them from the notes to the accounts.",
-              f"Unlevered beta {beta_u:.2f}: {beta_note}."]
-    price = (profile.get("market") or {}).get("price")
-    shares = (profile.get("market") or {}).get("shares_outstanding")
-    if not shares and price and (profile.get("market") or {}).get("market_cap"):
-        shares = profile["market"]["market_cap"] / price
-    comps = [{"name": p.get("name"), "pe": p.get("pe"), "pb": p.get("pb")} for p in peers
-             if (p.get("pe") or p.get("pb")) and p.get("name") != profile.get("name")][:15]
-    if comps:
-        notes.append(f"{len(comps)} listed peers in the same sector supply P/E and P/B; add EV/EBITDA peers by hand.")
+               "interest_rate_cash": [0.0] * yrs, "payout_ratio": [round(payout, 4)] * yrs, "min_cash_pct": [0.02] * yrs}
+    placeholders = sorted(k for k, a in assumptions.items() if a.get("basis") == "Placeholder")
+    notes.append(f"Historicals from {source}: {len(hist)} year(s), {hist[0]['year']} to {hist[-1]['year']}.")
+    notes.append(f"Drivers are the company's own averages over {span_txt} where its statements give the lines; "
+                 f"revenue growth starts at the historical compound rate ({cagr:.1%}) and fades to {end_growth:.1%}.")
+    if placeholders:
+        notes.append("Placeholders to replace: " + ", ".join(placeholders) + ".")
+    notes.append(f"Unlevered beta {beta_u:.2f}: {assumptions['unlevered_beta']['basis']}.")
+    if ebitda_peers:
+        notes.append(f"{len(ebitda_peers)} peer(s) have EV/EBITDA from their statements.")
     raw = {
         "company": profile.get("name"), "currency": currency, "sector": sector, "years": yrs,
         "valuation_date": (today or date.today()).isoformat(),
         "base_period_end": str((fin.get("period") or {}).get("end") or f"{base['year']}-12-31")[:10],
         "historicals": [{k: v for k, v in h.items() if not k.startswith("_")} for h in hist],
-        "drivers": drivers,
+        "historicals_estimated": {str(y): v for y, v in estimated.items() if v},
+        "historicals_reported": {str(y): v for y, v in reported.items()},
+        "drivers": drivers, "assumptions": assumptions,
         "capital": {"basis": "local" if local else "usd", "risk_free": (coe or {}).get("risk_free_usd", 0.042),
                     "erp": (coe or {}).get("mature_equity_premium", 0.046), "crp": (coe or {}).get("country_premium", 0.0),
-                    "lambda": 1.0, "unlevered_beta": beta_u, "target_debt_weight": 0.2, "marginal_tax": t_stat,
+                    "lambda": 1.0, "unlevered_beta": beta_u, "target_debt_weight": dw, "marginal_tax": t_stat,
                     "country_default_spread": round((coe or {}).get("country_premium", 0.0) / 1.4, 4),
                     "local_inflation": infl if local else None, "us_inflation": (coe or {}).get("us_inflation", 0.025)},
-        "terminal": {"method": "gordon", "growth": round(g_term, 4), "ronic": None, "exit_multiple": 6.0},
-        "bridge": {"shares_basic": shares, "price": price, "cash": base.get("cash"), "debt": base.get("debt")},
-        "comps": comps,
+        "terminal": {"method": "gordon", "growth": round(g_term, 4), "ronic": None, "exit_multiple": exit_mult},
+        "bridge": {"shares_basic": shares, "price": price, "cash": base.get("cash"), "debt": base.get("debt"),
+                   **({"minority_interest": abs(base["_minority_interest"])} if base.get("_minority_interest") else {})},
+        "comps": comps, "precedents": precedents, "capital_peers": capital_peers or [],
+        "precedent_deals": precedent_deals or [], "usd_rate": 1.0 if currency == "USD" else usd_rate,
     }
-    return {"inputs": raw, "notes": notes}
+    return {"inputs": raw, "notes": notes, "placeholders": placeholders}
+
+
+def _hist_row(h: dict) -> dict:
+    """A seeded historical row with every line the metrics read, zero where absent."""
+    row = {k: 0.0 for k in HIST_KEYS}
+    row.update({k: v for k, v in h.items() if not k.startswith("_")})
+    return row

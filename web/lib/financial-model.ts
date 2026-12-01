@@ -41,11 +41,41 @@ export type ModelInputs = {
   monte_carlo: { runs: number; seed: number; growth_sd: number; margin_sd: number; wacc_sd: number; terminal_sd: number };
   comps: Multiples[];
   precedents: Multiples[];
+  /** Where each assumption came from (seeded models fill this; the register shows it). */
+  assumptions?: Record<string, { basis?: string; source?: string; detail?: string }>;
+  /** Peers with measured betas, capital structures and EV multiples, from the seed. */
+  capital_peers?: PeerRow[];
+  /** Precedent transactions in the sector, from the deal record. */
+  precedent_deals?: PrecedentDeal[];
+  /** Historical lines the seed estimated (by year), and the totals the statements reported. */
+  historicals_estimated?: Record<string, string[]>;
+  historicals_reported?: Record<string, Record<string, number>>;
+  /** Units of the model currency per US dollar, for the precedent benchmark. */
+  usd_rate?: number | null;
   lbo?: { enabled: boolean; entry_multiple: number; exit_multiple: number; leverage: number; interest_rate: number; hold_years: number; fees_pct: number; sweep: number } | null;
   bank?: { enabled: boolean; book_equity: number; roe: number[]; payout: number[]; cost_of_equity?: number | null; growth?: number } | null;
 };
 
 type Num = number | null;
+export type PeerRow = {
+  name: string; exchange?: string; symbol?: string; mcap?: number; debt?: number; cash?: number; ev?: number; ebitda?: number;
+  revenue?: number; ev_ebitda?: number; ev_sales?: number; pe?: number; pb?: number; levered_beta?: number; raw_beta?: number;
+  beta_r2?: number; beta_weeks?: number; zero_weeks?: number; beta_note?: string; tax_rate?: number; period?: string; source?: string;
+  debt_to_equity?: Num; debt_weight?: Num; unlevered_beta?: Num;
+};
+export type PrecedentDeal = {
+  target?: string; buyer?: string; seller?: string; date?: string; country?: string; record?: string; url?: string;
+  value_usd?: number; stake_pct?: number; implied_value_usd?: number; basis?: string; ev_ebitda?: number; ev_sales?: number;
+};
+export type RegisterRow = {
+  key: string; label: string; kind: "pct" | "days" | "x" | "beta"; first: Num; last: Num; hist_avg: Num; hist_low: Num; hist_high: Num;
+  hist_years: number[]; basis: string; source?: string | null; detail?: string | null; flag?: string | null;
+};
+export type ReviewYear = {
+  year: number; provided: number; of: number; missing: string[]; income_gap?: number; income_gap_pct?: Num;
+  total_assets?: number; balance_gap?: number; balance_gap_pct?: Num; balance_basis?: string;
+  cash_change?: number; cash_explained?: number; cash_unexplained?: number; cash_unexplained_pct?: Num;
+};
 export type ProjYear = Record<string, Num> & { year: number };
 export type Check = { name: string; passed: boolean; detail: string; severity: "ok" | "warning" | "error" };
 export type ModelOutput = {
@@ -82,6 +112,15 @@ export type ModelOutput = {
   /** Analyses the account's plan does not include (Free): monte_carlo, lbo, bank. */
   locked?: string[];
   football_field: { label: string; low: number; high: number; mid: Num }[];
+  historical_review?: { years: ReviewYear[]; completeness: number; issues: string[]; income_ties: boolean; balance_ties: boolean;
+    income_tested: number; balance_tested: number; note: string };
+  assumptions?: { rows: RegisterRow[]; outside_range: string[]; placeholders: string[] };
+  peer_capital?: null | { rows: PeerRow[]; betas: number; median_unlevered_beta: Num; q1_unlevered_beta: Num; q3_unlevered_beta: Num;
+    median_debt_weight: Num; structures: number; note: string };
+  precedent_benchmark?: null | { deals: PrecedentDeal[]; valued: number; median_implied_usd: Num; q1_implied_usd: Num; q3_implied_usd: Num;
+    model_ev_usd: Num; model_rank: Num; with_multiples: number; note: string };
+  validation?: null | { rows: { year: number; metric: string; forecast: number; actual: number; error: number; naive_error: number }[];
+    summary: Record<string, { mape: number; naive_mape: number; n: number }>; method: string };
 };
 export type RelRow = { multiple: "ev_ebitda" | "ev_sales" | "pe" | "pb"; peers: number; low: number; median: number; high: number;
   per_share_low: Num; per_share_median: Num; per_share_high: Num };

@@ -619,6 +619,50 @@ test("financial model runs, shows statements, risk and checks, and explains a lo
   await expect(page.getByText("The Excel financial model is included in Pro and Team", { exact: false })).toBeVisible();
 });
 
+test("a seeded model shows its evidence: reconciliation, assumption sources, peers, precedents and backtest", async ({ page }) => {
+  // Shoprite's published statements, seeded with real JSE betas for its peers (fixture built by the engine).
+  const { seed, output } = JSON.parse(await fs.readFile(require("node:path").join(__dirname, "fixtures", "financial-model-seeded.json"), "utf8"));
+  let seedQuery = null;
+  await page.route("**/api/data/valuation/model/seed**", async route => {
+    seedQuery = new URL(route.request().url()).searchParams.get("name");
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(seed) });
+  });
+  let posted = null;
+  await page.route("**/api/data/valuation/model", async route => {
+    posted = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(output) });
+  });
+  await page.goto("/markets/model");
+  await page.getByPlaceholder("e.g. Dangote Cement").fill("Shoprite");
+  await page.getByRole("button", { name: "Load financials" }).click();
+  await expect.poll(() => seedQuery).toBe("Shoprite");
+  await expect.poll(() => posted && posted.company).toBe("Shoprite Holdings Ltd");
+  expect(posted.assumptions.gross_margin.basis).toMatch(/^Company average/);
+  expect(posted.capital_peers.length).toBe(3);
+  await expect(page.getByText(/Placeholders to replace: .*payout_ratio/)).toBeVisible();
+
+  await page.getByRole("tab", { name: "Evidence" }).click();
+  const review = page.getByTestId("historical-review");
+  await expect(review.locator("tbody tr")).toHaveCount(4);
+  await expect(review.getByRole("cell", { name: "15 / 15" }).first()).toBeVisible();
+  await expect(page.getByText("100% of the core lines given across 4 year(s).", { exact: false })).toBeVisible();
+
+  const register = page.getByTestId("assumption-register");
+  await expect(register.getByRole("row", { name: /Gross margin/ })).toContainText("Company average, 3 year(s) to 2026");
+  await expect(register.getByRole("row", { name: /Payout ratio/ })).toContainText("Placeholder");
+
+  const peers = page.getByTestId("peer-capital");
+  await expect(peers.getByRole("row", { name: /TBS/ })).toBeVisible();
+  await expect(peers.getByText("No beta: the price did not move in 45% of weeks", { exact: false })).toBeVisible();
+
+  const precedents = page.getByTestId("precedents");
+  await expect(precedents.getByRole("row", { name: /Stake case/ })).toContainText("$300.0m");
+
+  const validation = page.getByTestId("validation");
+  await expect(validation.getByRole("row", { name: /Revenue/ })).toContainText("1.0%");
+  await expect(validation.getByRole("row", { name: /Revenue/ })).toContainText("7.4%");
+});
+
 test("on Free the financial model shows Monte Carlo and LBO as Pro features", async ({ page }) => {
   const out = JSON.parse(await fs.readFile(require("node:path").join(__dirname, "fixtures", "financial-model.json"), "utf8"));
   const free = { ...out, monte_carlo: null, lbo: null, locked: ["monte_carlo", "lbo"],
