@@ -69,6 +69,9 @@ _NOT_A_NAME = re.compile(r"(?i)^(?:just|this|that|now|also|has|have|is)\b|\b(?:r
                          r"landed|closes?|closed|gets?|got|bags?|bagged|usd|million|billion)\b")
 
 
+_MIXED_REGION = re.compile(r"(?i)middle\s+east|\bmea\b|\bgulf\b|\bglobal\b|\bworld\b|\binternational\b")
+
+
 def _excluded(reason: str) -> dict:
     return {"excluded": f"reviewed: {reason}"}
 
@@ -93,6 +96,13 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a funding roundup, not one transaction")
     if dtype == "investment_opportunity":
         return None                              # solicitations follow their own rules
+    # A publication covering the Middle East and Africa (or the world) carries non-African deals too: with no
+    # African country, place or institution anywhere in the reports, the deal is not African.
+    pubs = [str(x.get("publisher") or "") for x in deal.get("sources") or []]
+    if not deal.get("country") and pubs and all(_MIXED_REGION.search(p) for p in pubs):
+        from src.engines import deals as dl
+        if not dl.african_text_link(deal):
+            return _excluded("no African company, investor or market in the reports")
     if _SOCIAL.search(h):
         return _excluded("social spending or sponsorship, not a transaction")
     if _CUMULATIVE.search(h):

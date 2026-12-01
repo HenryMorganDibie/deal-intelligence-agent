@@ -91,3 +91,12 @@ def test_ipo_amounts_and_the_listing_market():
     assert (a["country"], a["amount_usd"]) == ("CI", 105e6)          # the bank's market, not its owner's
     assert dl.same_transaction(a, b)                                  # one IPO, reported twice
     assert extract("Ghana’s Fidelity Bank launches $135mn IPO ahead of December listing")["amount_usd"] == 135e6
+
+
+def test_a_middle_east_and_africa_publication_does_not_make_a_deal_african():
+    src = [{"publisher": "Food Business Middle East & Africa", "url": "https://x"}]
+    chomps = {"deal_type": "equity_funding", "target": "Chomps", "buyer": "Sixth Street", "country": None, "sources": src,
+              "headline": "Chomps secures US$350M investment from Sixth Street for expansion"}
+    assert "excluded" in deal_quality.review(chomps)
+    nigerian = {**chomps, "target": "Chi Ltd", "headline": "Nigeria's Chi Ltd secures $50M from Sixth Street"}
+    assert not (deal_quality.review(nigerian) or {}).get("excluded")
