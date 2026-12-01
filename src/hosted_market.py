@@ -1463,7 +1463,8 @@ async def research(body: ResearchBody, request: Request) -> dict:
     # Store the completed result behind an unguessable UUID so recipients can read it
     # without an account. Running another research query still goes through plans.use_ai.
     result_id = str(uuid.uuid4())
-    shared = {**result, "result_id": result_id, "shareable": True}
+    shared = {**result, "result_id": result_id, "shareable": True,
+              "researched_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if _configured():
         try:
             async with httpx.AsyncClient(timeout=15) as client:
@@ -1497,7 +1498,8 @@ async def get_shared_research(result_id: str) -> dict:
     saved = response.json()
     if not isinstance(saved, dict) or not saved:
         raise HTTPException(404, "Shared research not found or its link has expired.")
-    return saved
+    from src.engines import shared_research
+    return shared_research.public_view(saved)      # contacts redacted, scraped markup cleaned, audit fields left out
 
 
 @router.post("/api/reports/country/{code}")

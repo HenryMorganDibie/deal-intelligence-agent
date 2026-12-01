@@ -246,8 +246,10 @@ export default function MarketsComparePage({ publicPreview = false }: { publicPr
                             {r.facts?.kind === "private" || (!r.ref.symbol && !r.profile.market) ? "Private" : [r.ref.symbol ?? r.profile.ticker, r.facts?.exchange_name ?? r.profile.exchange].filter(Boolean).join(" · ")}
                           </p>
                         </div>
-                        <button type="button" className="text-xs text-[color:var(--muted)] hover:text-[color:var(--text)]" aria-label={`Remove ${r.profile.name}`}
-                          onClick={() => setRows((cur) => cur.filter((x) => x !== r))}>✕</button>
+                        {!publicPreview && (
+                          <button type="button" className="text-xs text-[color:var(--muted)] hover:text-[color:var(--text)]" aria-label={`Remove ${r.profile.name}`}
+                            onClick={() => setRows((cur) => cur.filter((x) => x !== r))}>✕</button>
+                        )}
                       </div>
                     </th>
                   ))}

@@ -3,120 +3,152 @@
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
 import { Container } from "../../../../components/primitives";
-import { Loading, PageHeader, Pill, words } from "../../../../components/app/ui";
+import { Loading, words } from "../../../../components/app/ui";
 import { ApiError } from "../../../../lib/api";
-import { get, type ResearchResult } from "../../../../lib/market";
+import { get } from "../../../../lib/market";
+import {
+  answerBlocks, briefKind, briefTitle, inlineParts, researchedOn, type SharedResearch,
+} from "../../../../lib/shared-research";
 
-function PublicAnswer({ text }: { text: string }) {
-  const paragraphs = text.split(/\n\s*\n/).filter(Boolean);
+function Rich({ text }: { text: string }) {
   return (
-    <article className="panel mt-4 space-y-4 p-5 text-[0.9375rem] leading-relaxed">
-      {paragraphs.map((paragraph, index) => (
-        <p key={index} className="whitespace-pre-wrap">
-          {paragraph.split(/(\[\d{1,3}\]|\*\*[^*]+\*\*)/g).map((part, partIndex) => {
-            const citation = /^\[(\d{1,3})\]$/.exec(part);
-            const bold = /^\*\*(.+)\*\*$/.exec(part);
-            if (citation) return <a key={partIndex} href={`#ev-${citation[1]}`} className="mx-0.5 align-super text-xs text-verified hover:underline">{citation[1]}</a>;
-            if (bold) return <strong key={partIndex}>{bold[1]}</strong>;
-            return part;
-          })}
-        </p>
-      ))}
-    </article>
+    <>
+      {inlineParts(text).map((part, i) => {
+        if (part.kind === "bold") return <strong key={i}>{part.text}</strong>;
+        if (part.kind === "text") return <span key={i}>{part.text}</span>;
+        return (
+          <sup key={i} className="ml-0.5 whitespace-nowrap text-[0.7rem] text-[color:var(--dim)]">
+            [{part.refs.map((n, j) => (
+              <span key={n}>{j > 0 && ", "}<a href={`#source-${n}`} className="text-verified hover:underline">{n}</a></span>
+            ))}]
+          </sup>
+        );
+      })}
+    </>
+  );
+}
+
+function Answer({ text }: { text: string }) {
+  return (
+    <div className="space-y-4 text-[1rem] leading-[1.75]">
+      {answerBlocks(text).map((b, i) => {
+        if (b.kind === "heading") return <h2 key={i} className="pt-3 font-display text-lg font-semibold">{b.text}</h2>;
+        if (b.kind === "list") return <ul key={i} className="list-disc space-y-1.5 pl-5">{b.items.map((t, j) => <li key={j}><Rich text={t} /></li>)}</ul>;
+        return <p key={i}><Rich text={b.text} /></p>;
+      })}
+    </div>
+  );
+}
+
+function CopyLink() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button type="button" className="btn btn-ghost h-9 px-3 text-sm" onClick={async () => {
+      try { await navigator.clipboard.writeText(window.location.href); setCopied(true); window.setTimeout(() => setCopied(false), 2000); }
+      catch { /* the address bar still has the link */ }
+    }}>{copied ? "Link copied" : "Copy link"}</button>
   );
 }
 
 export default function SharedResearchPage(props: { params: Promise<{ id: string }> }) {
   const { id } = use(props.params);
-  const [result, setResult] = useState<ResearchResult | null>(null);
+  const [brief, setBrief] = useState<SharedResearch | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState<Set<number>>(new Set());
 
   useEffect(() => {
-    get<ResearchResult>(`/api/shared-research/${encodeURIComponent(id)}`)
-      .then(setResult)
+    get<SharedResearch>(`/api/shared-research/${encodeURIComponent(id)}`)
+      .then(setBrief)
       .catch((err) => setError(err instanceof ApiError ? err.message : "This research link is unavailable."));
   }, [id]);
 
   if (error) {
     return (
-      <Container className="max-w-4xl py-14">
-        <PageHeader eyebrow="Shared research" title="This research link is unavailable." />
-        <p className="mt-3 text-sm text-[color:var(--muted)]">{error}</p>
+      <Container className="max-w-3xl pb-16 pt-28">
+        <p className="eyebrow">Shared research</p>
+        <h1 className="h2 mt-2 text-[1.75rem]">This research link is unavailable.</h1>
+        <p className="mt-3 text-sm text-[color:var(--muted)]">{error} Shared links last 180 days.</p>
         <Link href="/account?mode=sign-up&next=%2Fresearch" className="btn btn-primary mt-6 inline-flex">Create a free account</Link>
       </Container>
     );
   }
-  if (!result) return <Container className="max-w-4xl py-14"><Loading /></Container>;
+  if (!brief) return <Container className="max-w-3xl pb-16 pt-28"><Loading /></Container>;
 
-  const validation = result.validation;
+  const date = researchedOn(brief.researched_at);
+  const sources = brief.evidence.length;
+  const grounded = brief.validation?.grounded_share;
   return (
-    <Container className="max-w-4xl py-10 lg:py-14">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Pill value="Shared research" title="Read-only public link" />
-        <Link href="/account?mode=sign-up&next=%2Fresearch" className="text-sm text-verified hover:underline">Create an account to run your own research →</Link>
-      </div>
-      <PageHeader eyebrow="Deal Intelligence · Research brief" title={result.question}>
-        This is a read-only research brief shared by its creator. You do not need an account to review the answer, evidence or limitations.
-      </PageHeader>
-
-      <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-[color:var(--dim)]">
-        <Pill value={result.mode === "llm" ? "LLM-written" : "deterministic"} title="Answer mode" />
-        <span>{result.mode === "llm" ? `Written by ${result.model ?? "the LLM"} from the evidence below` : "Deterministic summary"}</span>
-        {validation && <span>· {Math.round(validation.grounded_share * 100)}% of factual sentences have a citation, not a claim-accuracy score</span>}
+    <Container className="max-w-3xl pb-16 pt-24 lg:pt-28">
+      <p className="eyebrow">{briefKind(brief.question)}{date ? ` · ${date}` : ""}</p>
+      <h1 className="h2 mt-2 text-[1.75rem] leading-tight sm:text-[2.25rem]">{briefTitle(brief.question)}</h1>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b hairline pb-5">
+        <p className="text-sm text-[color:var(--muted)]">
+          Shared from Deal Intelligence. Written from {sources} source{sources === 1 ? "" : "s"}, each numbered and linked below.
+        </p>
+        <CopyLink />
       </div>
 
-      {validation && (validation.uncited_sentences.length > 0 || validation.grounded_share < 1 || (validation.weakly_supported_sentences?.length ?? 0) > 0) && (
-        <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm">
-          <strong>Evidence review needed.</strong> Some factual statements are uncited or have low keyword overlap with cited sources. Citation presence does not prove correctness; verify material claims against the linked source documents.
-        </div>
-      )}
+      <article className="mt-6"><Answer text={brief.answer} /></article>
 
-      <h2 className="eyebrow mt-8">Research answer</h2>
-      <PublicAnswer text={result.answer} />
-
-      {result.limitations?.length ? (
-        <details className="mt-5 rounded-xl border hairline p-4" open>
-          <summary className="cursor-pointer text-sm font-semibold">Research scope and limitations ({result.limitations.length})</summary>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-[color:var(--muted)]">
-            {result.limitations.map((note, index) => <li key={index}>{note}</li>)}
-          </ul>
-        </details>
-      ) : null}
-
-      {result.evidence_coverage?.length ? (
-        <section className="mt-6 rounded-xl border hairline p-4" aria-label="Evidence coverage">
-          <h2 className="text-sm font-semibold">Evidence retrieved</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {result.evidence_coverage.map((item) => (
-              <li key={item.kind} className="rounded-full border hairline px-3 py-1 text-xs text-[color:var(--muted)]">
-                {words(item.kind)}: {item.items}{item.latest_source_date ? ` · latest ${item.latest_source_date}` : ""}{item.distinct_source_domains ? ` · ${item.distinct_source_domains} domains` : ""}
+      <section className="mt-12" aria-labelledby="sources">
+        <h2 id="sources" className="font-display text-lg font-semibold">Sources ({sources})</h2>
+        <p className="mt-1 text-xs text-[color:var(--dim)]">
+          Each source as found; publishers are not all independently rated. Check material figures against the source itself.
+        </p>
+        <ol className="mt-4 space-y-4">
+          {brief.evidence.map((item) => {
+            const expanded = open.has(item.n);
+            const showText = item.text && item.text !== item.title;
+            return (
+              <li key={item.n} id={`source-${item.n}`} className="scroll-mt-24 border-b hairline pb-4 text-[0.875rem]">
+                <div className="flex gap-3">
+                  <span className="kbd w-7 shrink-0 pt-0.5 text-verified">{item.n}</span>
+                  <div className="min-w-0">
+                    <p className="font-medium">{item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" className="hover:underline">{item.title}</a> : item.title}</p>
+                    <p className="mt-0.5 text-xs text-[color:var(--dim)]">
+                      {[item.source, item.date, words(item.kind), item.content_status === "snippet_only" ? "excerpt only" : null].filter(Boolean).join(" · ")}
+                    </p>
+                    {showText && (
+                      <>
+                        <p className={`mt-1.5 text-[color:var(--muted)] ${expanded ? "" : "line-clamp-2"}`}>{item.text}</p>
+                        {item.text.length > 160 && (
+                          <button type="button" className="mt-1 text-xs text-verified hover:underline" onClick={() => setOpen((s) => {
+                            const n = new Set(s); if (n.has(item.n)) n.delete(item.n); else n.add(item.n); return n;
+                          })}>{expanded ? "Show less" : "Show more"}</button>
+                        )}
+                      </>
+                    )}
+                  </div>
+                </div>
               </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-xs text-[color:var(--dim)]">Counts describe the evidence retrieved for this question, not all information available in the market.</p>
-        </section>
-      ) : null}
+            );
+          })}
+        </ol>
+      </section>
 
-      <h2 className="eyebrow mt-10">Evidence ({result.evidence.length})</h2>
-      <ol className="mt-3 space-y-3">
-        {result.evidence.map((item) => (
-          <li key={item.n} id={`ev-${item.n}`} className="border-b hairline pb-3 text-[0.8125rem]">
-            <div className="flex flex-wrap items-baseline gap-2">
-              <span className="kbd text-verified">[{item.n}]</span>
-              <span className="text-xs text-[color:var(--dim)]">{words(item.kind)}{item.source ? ` · ${item.source}` : ""}{item.date ? ` · ${item.date}` : ""}{item.source_quality ? ` · ${item.source_quality}` : ""}{item.content_status === "snippet_only" ? " · snippet only" : ""}</span>
-            </div>
-            <p className="mt-1">{item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" className="hover:underline">{item.title}</a> : item.title}</p>
-            {item.text !== item.title && <p className="mt-1 text-[color:var(--muted)]">{item.text}</p>}
-            {item.source_quality_note && <p className="mt-1 text-xs text-[color:var(--dim)]">{item.source_quality_note}</p>}
-          </li>
-        ))}
-      </ol>
+      <details className="mt-10 rounded-xl border hairline p-4 text-sm">
+        <summary className="cursor-pointer font-medium">How this brief was made</summary>
+        <div className="mt-3 space-y-2 text-[color:var(--muted)]">
+          <p>
+            {brief.mode === "llm"
+              ? "The answer was written by AI using only the numbered sources above; it was not allowed to add figures of its own."
+              : "The answer was assembled by rules from the numbered sources above, without AI writing."}
+            {grounded != null && ` ${Math.round(grounded * 100)}% of its factual sentences cite a source. A citation shows where a claim comes from; it does not prove the source is right.`}
+          </p>
+          {brief.validation?.needs_review && <p>Some statements cite a source only loosely or not at all; treat those as leads to check.</p>}
+          {brief.limitations?.length ? (
+            <ul className="list-disc space-y-1 pl-5 text-xs">{brief.limitations.map((note, i) => <li key={i}>{note}</li>)}</ul>
+          ) : null}
+        </div>
+      </details>
 
       <div className="mt-10 rounded-2xl border hairline bg-[color:var(--panel)] p-5">
-        <p className="text-sm font-semibold">Want to research another company or market?</p>
-        <p className="mt-1 text-sm text-[color:var(--muted)]">Create a free Deal Intelligence account to run your own research briefs, save your work and explore the platform.</p>
-        <Link href="/account?mode=sign-up&next=%2Fresearch" className="btn btn-primary mt-4 inline-flex">Create a free account</Link>
-        <p className="mt-3 text-xs text-[color:var(--dim)]">Already have an account? <Link href="/account?next=%2Fresearch" className="underline hover:text-[color:var(--text)]">Sign in</Link>.</p>
+        <p className="font-medium">Research any African company or market the same way</p>
+        <p className="mt-1 text-sm text-[color:var(--muted)]">A free account runs source-linked research briefs, saves your work, and covers deals, listed markets and companies across 54 countries.</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Link href="/account?mode=sign-up&next=%2Fresearch" className="btn btn-primary inline-flex">Create a free account</Link>
+          <Link href="/account?next=%2Fresearch" className="text-sm text-[color:var(--muted)] underline-offset-4 hover:underline">Sign in</Link>
+        </div>
       </div>
     </Container>
   );

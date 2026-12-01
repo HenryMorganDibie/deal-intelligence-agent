@@ -49,7 +49,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default function PublicMarketsComparePage() {
   return (
     <PublicPage>
-      <CompareCompanies publicPreview />
+      {/* The site header is fixed and 64px tall; the app screen inside assumes the app's own header. */}
+      <div className="pt-16 lg:pt-20">
+        <CompareCompanies publicPreview />
+      </div>
     </PublicPage>
   );
 }
