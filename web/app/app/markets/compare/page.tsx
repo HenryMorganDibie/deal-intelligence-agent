@@ -21,7 +21,7 @@ const PUBLIC_PREVIEW_REFS: EntryRef[] = [
   { name: "Zenith Bank Plc", exchange: "ngx", symbol: "ZENITHBANK" },
 ];
 const MOVES = new Set(["chg_1d", "ytd", "growth"]);   // changes, shown with a sign; levels (margins, yields) without
-type Row = Entry & { ref: EntryRef };
+export type Row = Entry & { ref: EntryRef };
 
 function usd(v: number): string {
   const a = Math.abs(v);
@@ -69,15 +69,15 @@ async function load(ref: EntryRef, facts?: DirectoryFacts | null): Promise<Row> 
   return { ref, profile, facts: facts ?? (match ? factsOf(match) : null) };
 }
 
-export default function MarketsComparePage({ publicPreview = false }: { publicPreview?: boolean }) {
-  const [rows, setRows] = useState<Row[]>([]);
+export default function MarketsComparePage({ publicPreview = false, initialRows }: { publicPreview?: boolean; initialRows?: Row[] }) {
+  const [rows, setRows] = useState<Row[]>(initialRows ?? []);
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<DirectoryRow[]>([]);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const restored = useRef(false);
+  const restored = useRef(initialRows !== undefined);
 
   // A shared link (?c=...) restores its comparison once.
   useEffect(() => {
