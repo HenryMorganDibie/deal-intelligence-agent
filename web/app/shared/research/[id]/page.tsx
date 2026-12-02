@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CopyLink } from "../../../../components/CopyLink";
 import { Container } from "../../../../components/primitives";
 import { apiHeaders, apiUrl } from "../../../../lib/api-base";
 import {
@@ -79,7 +80,7 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
         <p className="text-sm text-[color:var(--muted)]">
           Shared from Deal Intelligence. Written from {sources} source{sources === 1 ? "" : "s"}, each numbered and linked below.
         </p>
-        <a href="#sources" className="text-sm text-verified underline-offset-4 hover:underline">View sources</a>
+        <div className="flex items-center gap-3"><a href="#sources" className="text-sm text-verified underline-offset-4 hover:underline">View sources</a><CopyLink /></div>
       </div>
 
       <article className="mt-6"><Answer text={brief.answer} /></article>
@@ -102,7 +103,14 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
                     {[item.source, item.date, item.kind?.replace(/_/g, " "), item.content_status === "snippet_only" ? "excerpt only" : null].filter(Boolean).join(" · ")}
                   </p>
                   {item.text && item.text !== item.title && (
-                    <p className="mt-1.5 whitespace-pre-wrap text-[color:var(--muted)]">{item.text}</p>
+                    item.text.length > 160 ? (
+                      <details className="mt-1.5">
+                        <summary className="cursor-pointer text-xs text-verified">Read source excerpt</summary>
+                        <p className="mt-1 whitespace-pre-wrap text-[color:var(--muted)]">{item.text}</p>
+                      </details>
+                    ) : (
+                      <p className="mt-1.5 whitespace-pre-wrap text-[color:var(--muted)]">{item.text}</p>
+                    )
                   )}
                 </div>
               </div>
