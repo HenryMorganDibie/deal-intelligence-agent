@@ -1,4 +1,4 @@
-"import Link from "next/link";
+import Link from "next/link";
 import { Container } from "../../../../components/primitives";
 import { apiHeaders, apiUrl } from "../../../../lib/api-base";
 import {
