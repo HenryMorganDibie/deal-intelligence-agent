@@ -1196,6 +1196,23 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
         assumptions["tax_rate"] = {"basis": "Statutory rate", "source": "Corporate income tax schedule",
                                    "detail": f"{country or 'default'} statutory rate {t_stat:.0%}"}
     int_rate = own("interest_rate_debt", "Interest / opening debt", 0.03, 0.35, 0.15, "No interest or debt reported")
+    # Finance costs often carry lease interest and FX losses (IFRS 16, hyperinflation), so finance costs over
+    # borrowings can far exceed any borrowing rate. Above a plausible cost of debt for the country, the rate comes
+    # from the country's own build: the risk-free rate in the model currency plus the country default spread and a
+    # B-grade corporate spread.
+    if coe:
+        infl_c = coe.get("local_inflation")
+        currency_c = (fin.get("currency") or "").upper()
+        rf_c = (to_local(coe.get("risk_free_usd", 0.042), infl_c, coe.get("us_inflation", 0.025))
+                if infl_c is not None and currency_c not in ("", "USD") else coe.get("risk_free_usd", 0.042))
+        kd_country = rf_c + coe.get("country_premium", 0.0) / 1.4 + 0.0361
+        if assumptions.get("interest_rate_debt", {}).get("basis", "").startswith("Company") and int_rate > kd_country + 0.06:
+            implied_rate = int_rate
+            int_rate = round(kd_country, 4)
+            assumptions["interest_rate_debt"] = {
+                "basis": "Country cost of debt", "source": "Country cost-of-equity build",
+                "detail": f"Finance costs over borrowings is {implied_rate:.0%}, which includes lease interest and other "
+                          f"finance costs; risk-free rate in the model currency plus default and credit spreads used"}
     payout = own("payout_ratio", "Dividends / net income", 0.0, 1.0, 0.3, "No dividends reported")
     infl = (coe or {}).get("local_inflation")
     currency = (fin.get("currency") or "").upper()

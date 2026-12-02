@@ -59,7 +59,7 @@ LINE_ITEMS: tuple[tuple[str, str], ...] = (
     ("dividends_paid", r"dividends?\s+paid(?:\s+to\s+(?:the\s+)?(?:company['’]s\s+)?(?:share|equity)holders)?"),
     ("loans_to_customers", r"loans\s+and\s+advances\s+to\s+customers"),
     ("customer_deposits", r"deposits\s+from\s+customers"),
-    ("cash", r"cash\s+and\s+bank\s+balances|cash\s+and\s+cash\s+equivalents\s+at\s+(?:the\s+)?end|cash\s+and\s+(?:cash\s+)?equivalents\s*$|cash\s+and\s+(?:cash\s+)?equivalents(?=\s+[\d(])"),
+    ("cash", r"(?:net\s+)?cash\s+and\s+bank\s+balances|net\s+cash\s+and\s+cash\s+equivalents(?=\s+[\d(])|cash\s+and\s+cash\s+equivalents\s+at\s+(?:the\s+)?end|cash\s+and\s+(?:cash\s+)?equivalents\s*$|cash\s+and\s+(?:cash\s+)?equivalents(?=\s+[\d(])"),
     ("total_debt", r"(?:total\s+)?(?:(?:non-?\s?)?current\s+)?(?:interest[- ]bearing\s+)?(?:loans\s+and\s+)?borrowings(?:\s*[-–:]\s*(?:non-?\s?)?current)?|bank\s+loans|debt\s+securities\s+in\s+issue"),
     ("capex", r"(?:purchases?|acquisitions?|additions?)\s+(?:of|to)\s+property,?\s+plant\s+(?:and|&)\s+equipment"),
     ("operating_cash_flow", r"net\s+cash\s+(?:generated\s+from|from|provided\s+by|\(used\s+in\)/generated\s+from|generated\s+from/\(used\s+in\))\s+operating\s+activities"),
