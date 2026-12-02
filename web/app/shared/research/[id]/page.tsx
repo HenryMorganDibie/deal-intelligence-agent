@@ -1,14 +1,27 @@
-"use client";
-
 import Link from "next/link";
-import { use, useEffect, useState } from "react";
+import { CopyLink } from "../../../../components/CopyLink";
 import { Container } from "../../../../components/primitives";
-import { Loading, words } from "../../../../components/app/ui";
-import { ApiError } from "../../../../lib/api";
-import { get } from "../../../../lib/market";
+import { apiHeaders, apiUrl } from "../../../../lib/api-base";
 import {
   answerBlocks, briefKind, briefTitle, inlineParts, researchedOn, type SharedResearch,
 } from "../../../../lib/shared-research";
+
+// Shared briefs must be present in the initial HTML. Client-only loading left crawlers,
+// link unfurlers and no-JS readers with an empty "Loading..." shell.
+export const revalidate = 300;
+
+async function loadBrief(id: string): Promise<SharedResearch | null> {
+  try {
+    const response = await fetch(apiUrl(`/api/shared-research/${encodeURIComponent(id)}`), {
+      headers: apiHeaders(),
+      next: { revalidate: 300 },
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as SharedResearch;
+  } catch {
+    return null;
+  }
+}
 
 function Rich({ text }: { text: string }) {
   return (
@@ -31,52 +44,34 @@ function Rich({ text }: { text: string }) {
 function Answer({ text }: { text: string }) {
   return (
     <div className="space-y-4 text-[1rem] leading-[1.75]">
-      {answerBlocks(text).map((b, i) => {
-        if (b.kind === "heading") return <h2 key={i} className="pt-3 font-display text-lg font-semibold">{b.text}</h2>;
-        if (b.kind === "list") return <ul key={i} className="list-disc space-y-1.5 pl-5">{b.items.map((t, j) => <li key={j}><Rich text={t} /></li>)}</ul>;
-        return <p key={i}><Rich text={b.text} /></p>;
+      {answerBlocks(text).map((block, i) => {
+        if (block.kind === "heading") return <h2 key={i} className="pt-3 font-display text-lg font-semibold">{block.text}</h2>;
+        if (block.kind === "list") return <ul key={i} className="list-disc space-y-1.5 pl-5">{block.items.map((item, j) => <li key={j}><Rich text={item} /></li>)}</ul>;
+        return <p key={i}><Rich text={block.text} /></p>;
       })}
     </div>
   );
 }
 
-function CopyLink() {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button type="button" className="btn btn-ghost h-9 px-3 text-sm" onClick={async () => {
-      try { await navigator.clipboard.writeText(window.location.href); setCopied(true); window.setTimeout(() => setCopied(false), 2000); }
-      catch { /* the address bar still has the link */ }
-    }}>{copied ? "Link copied" : "Copy link"}</button>
-  );
-}
+export default async function SharedResearchPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const brief = await loadBrief(id);
 
-export default function SharedResearchPage(props: { params: Promise<{ id: string }> }) {
-  const { id } = use(props.params);
-  const [brief, setBrief] = useState<SharedResearch | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [open, setOpen] = useState<Set<number>>(new Set());
-
-  useEffect(() => {
-    get<SharedResearch>(`/api/shared-research/${encodeURIComponent(id)}`)
-      .then(setBrief)
-      .catch((err) => setError(err instanceof ApiError ? err.message : "This research link is unavailable."));
-  }, [id]);
-
-  if (error) {
+  if (!brief) {
     return (
       <Container className="max-w-3xl pb-16 pt-28">
         <p className="eyebrow">Shared research</p>
         <h1 className="h2 mt-2 text-[1.75rem]">This research link is unavailable.</h1>
-        <p className="mt-3 text-sm text-[color:var(--muted)]">{error} Shared links last 180 days.</p>
+        <p className="mt-3 text-sm text-[color:var(--muted)]">The brief may have expired or the research service may be temporarily unavailable. Shared links last 180 days.</p>
         <Link href="/account?mode=sign-up&next=%2Fresearch" className="btn btn-primary mt-6 inline-flex">Create a free account</Link>
       </Container>
     );
   }
-  if (!brief) return <Container className="max-w-3xl pb-16 pt-28"><Loading /></Container>;
 
   const date = researchedOn(brief.researched_at);
   const sources = brief.evidence.length;
   const grounded = brief.validation?.grounded_share;
+
   return (
     <Container className="max-w-3xl pb-16 pt-24 lg:pt-28">
       <p className="eyebrow">{briefKind(brief.question)}{date ? ` · ${date}` : ""}</p>
@@ -85,7 +80,7 @@ export default function SharedResearchPage(props: { params: Promise<{ id: string
         <p className="text-sm text-[color:var(--muted)]">
           Shared from Deal Intelligence. Written from {sources} source{sources === 1 ? "" : "s"}, each numbered and linked below.
         </p>
-        <CopyLink />
+        <div className="flex items-center gap-3"><a href="#sources" className="text-sm text-verified underline-offset-4 hover:underline">View sources</a><CopyLink /></div>
       </div>
 
       <article className="mt-6"><Answer text={brief.answer} /></article>
@@ -96,33 +91,31 @@ export default function SharedResearchPage(props: { params: Promise<{ id: string
           Each source as found; publishers are not all independently rated. Check material figures against the source itself.
         </p>
         <ol className="mt-4 space-y-4">
-          {brief.evidence.map((item) => {
-            const expanded = open.has(item.n);
-            const showText = item.text && item.text !== item.title;
-            return (
-              <li key={item.n} id={`source-${item.n}`} className="scroll-mt-24 border-b hairline pb-4 text-[0.875rem]">
-                <div className="flex gap-3">
-                  <span className="kbd w-7 shrink-0 pt-0.5 text-verified">{item.n}</span>
-                  <div className="min-w-0">
-                    <p className="font-medium">{item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" className="hover:underline">{item.title}</a> : item.title}</p>
-                    <p className="mt-0.5 text-xs text-[color:var(--dim)]">
-                      {[item.source, item.date, words(item.kind), item.content_status === "snippet_only" ? "excerpt only" : null].filter(Boolean).join(" · ")}
-                    </p>
-                    {showText && (
-                      <>
-                        <p className={`mt-1.5 text-[color:var(--muted)] ${expanded ? "" : "line-clamp-2"}`}>{item.text}</p>
-                        {item.text.length > 160 && (
-                          <button type="button" className="mt-1 text-xs text-verified hover:underline" onClick={() => setOpen((s) => {
-                            const n = new Set(s); if (n.has(item.n)) n.delete(item.n); else n.add(item.n); return n;
-                          })}>{expanded ? "Show less" : "Show more"}</button>
-                        )}
-                      </>
-                    )}
-                  </div>
+          {brief.evidence.map((item) => (
+            <li key={item.n} id={`source-${item.n}`} className="scroll-mt-24 border-b hairline pb-4 text-[0.875rem]">
+              <div className="flex gap-3">
+                <span className="kbd w-7 shrink-0 pt-0.5 text-verified">{item.n}</span>
+                <div className="min-w-0">
+                  <p className="font-medium">
+                    {item.url ? <a href={item.url} target="_blank" rel="noreferrer noopener" className="hover:underline">{item.title}</a> : item.title}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[color:var(--dim)]">
+                    {[item.source, item.date, item.kind?.replace(/_/g, " "), item.content_status === "snippet_only" ? "excerpt only" : null].filter(Boolean).join(" · ")}
+                  </p>
+                  {item.text && item.text !== item.title && (
+                    item.text.length > 160 ? (
+                      <details className="mt-1.5">
+                        <summary className="cursor-pointer text-xs text-verified">Read source excerpt</summary>
+                        <p className="mt-1 whitespace-pre-wrap text-[color:var(--muted)]">{item.text}</p>
+                      </details>
+                    ) : (
+                      <p className="mt-1.5 whitespace-pre-wrap text-[color:var(--muted)]">{item.text}</p>
+                    )
+                  )}
                 </div>
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ol>
       </section>
 
