@@ -64,11 +64,19 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
   const where = country(d.country);
   const title = `${d.target ?? d.headline}${d.amount_usd ? `: ${usd(d.amount_usd)}` : ""} ${words(d.deal_type).toLowerCase()} | Deal Intelligence`;
   const description = `${sentence(d)}${where ? ` ${where}.` : ""} Reported ${d.announced ?? ""}, with ${d.sources.length} source${d.sources.length === 1 ? "" : "s"}.`;
+  const image = `/deals/${d.id}/opengraph-image`;
   return {
     title,
     description,
     alternates: { canonical: `/deals/${d.id}` },
-    openGraph: { title, description, type: "article", url: `/deals/${d.id}`, siteName: "Deal Intelligence" },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      url: `/deals/${d.id}`,
+      siteName: "Deal Intelligence",
+      images: [{ url: image, width: 1200, height: 630, alt: `Deal Intelligence: ${d.target ?? d.headline}` }],
+    },
     twitter: { card: "summary_large_image", title, description },
   };
 }
