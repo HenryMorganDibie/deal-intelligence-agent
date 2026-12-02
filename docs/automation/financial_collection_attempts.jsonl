@@ -1064,3 +1064,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SSW.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "STA.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-01", "market": "africa", "status": "no_annual_data_returned", "ticker": "STAC.BV"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-02", "market": "africa", "status": "no_annual_data_returned", "ticker": "STACO.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-02", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46694_STANBIC_IBTC__HOLDINGS_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "STANBIC.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "status": "no_annual_data_returned", "ticker": "STBC.BV"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-02", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47009_STERLING_FINANCIAL_HOLDINGS_COMPANY_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MAY_2026.pdf", "status": "collected", "ticker": "STERLINGNG.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "status": "no_annual_data_returned", "ticker": "STP.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "status": "no_annual_data_returned", "ticker": "STR.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-02", "market": "africa", "status": "no_annual_data_returned", "ticker": "STUDPRESS.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "status": "no_annual_data_returned", "ticker": "SUCE.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "status": "no_annual_data_returned", "ticker": "SUGR.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SUI.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-02", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46459_SUNU_ASSURANCES_NIGERIA_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "SUNUASSUR.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SUR.JO"}

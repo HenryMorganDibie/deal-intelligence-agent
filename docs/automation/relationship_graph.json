@@ -2475,6 +2475,38 @@
     "balwin properties": {
       "name": "Balwin Properties",
       "kind": "organization"
+    },
+    "safaricom": {
+      "name": "Safaricom",
+      "kind": "organization"
+    },
+    "kodong klan concert as it deepens investment in kenya s creative economy": {
+      "name": "Kodong Klan Concert as It Deepens Investment in Kenya’s Creative Economy",
+      "kind": "organization"
+    },
+    "new mauritius hotels": {
+      "name": "New Mauritius Hotels",
+      "kind": "organization"
+    },
+    "zuri zanzibar resort": {
+      "name": "Zuri Zanzibar Resort",
+      "kind": "organization"
+    },
+    "atlas metals": {
+      "name": "Atlas Metals",
+      "kind": "organization"
+    },
+    "ml129": {
+      "name": "ML129",
+      "kind": "organization"
+    },
+    "puma energy": {
+      "name": "Puma Energy",
+      "kind": "organization"
+    },
+    "foodforward sa": {
+      "name": "FoodForward SA",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8557,6 +8589,11 @@
           "title": "South Africa: IDC aims to acquire nearly 78% of ArcelorMittal South Africa",
           "publisher": "Bénin Web TV",
           "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSVc5UHN4SUVRN21WVGFpZ1JEYm1FUHktMF90Q1NQR2hlNGtfSW9sWG1obkJUNmdwakRZVWZleEYyQmtfS1AyZWFoMkVfMkNHbUFRYTJvZHduX2pnSDhTejNENTNva0RDdTJTazd3VExRNnVINkt4Z2N5OUt1d0VlWW5rdnB4d1VUU2ZGcmY4WElQbkRPN0RCVHBjVUxUSWs?oc=5"
+        },
+        {
+          "title": "IDC to acquire 78% stake in ArcelorMittal South Africa",
+          "publisher": "Windhoek Observer",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY3IzcE1VRzY1dVM2WVIzbTFSX2RJOWk3cTRsLXBZY2VLLWFFbkRVUXhmVU93Z2J0bWFBVDVrY0hPUV9sdEVOR2JWT0lLZE1CS1A3dnVlU2xEWE9INTA5WXpHOHp4S0s2LXdHZW83amJndU9IOF96ZkJiZWFnUzdsdTZHQ3BCaU0?oc=5"
         }
       ]
     },
@@ -8853,7 +8890,82 @@
           "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZjNuQXpFQl9QUlMwMUZJbkp2ZDZuNmhFckE4YVQ2YjRMRUh1S2N0OV9iZ1dZMFZSeWtrSGZfZDRVWUFoQU1OYjhpS3JLOW56bUtDaFpYWjFMZFZPX1FhQnplTUdUVUlqSEhPVmFudE5jYWRuQ1V5YkVYSWVTbDYtREc4N2Z6b0dScFRCV0ZYcnRWOENPTzl2NURHc1VGQkhUZEtwS2NabmhjZlVJcGRQQjdLMnlORktDVG53WWZ0SHVBMUZudlE?oc=5"
         }
       ]
+    },
+    "6bf998a6e271d2bc1fee": {
+      "id": "6bf998a6e271d2bc1fee",
+      "from": "afdb",
+      "to": "scanning systems",
+      "type": "equity_funding",
+      "first_seen": "2026-12-02",
+      "sources": [
+        {
+          "title": "West Africa: AfDB invests over $10 million in Scanning Systems border posts",
+          "publisher": "Africa News Agency",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPa0tNeXZvUEI0bk5qZkhLRS1vVF9FVWVTU3dOZkF2bnQwaXlFbklHTWFrcnAtSnZsMm15dmdCYzYxT0xzQUlhT0RxeHE1blZUeFpDc2t5SzlDdldBb2NiNHBvMWN2SVRobV9ybnRzenRPRWNGU1pjN09jdzFNei1IVzZJUFNhN051TGZldjZudmpQd1VRZjZPNWh0X3MyaHdFNVB0eUR6cWw?oc=5"
+        }
+      ]
+    },
+    "1cd7f8b864a1657c80b6": {
+      "id": "1cd7f8b864a1657c80b6",
+      "from": "safaricom",
+      "to": "kodong klan concert as it deepens investment in kenya s creative economy",
+      "type": "equity_funding",
+      "first_seen": "2026-12-02",
+      "sources": [
+        {
+          "title": "Safaricom Backs Kodong Klan Concert as It Deepens Investment in Kenya’s Creative Economy",
+          "publisher": "newstrends.co.ke",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcExpamUtUXZUZmlXOWVqaHI5OEdLdEhNaEZGbVc0WEgybGRfMXFYZXA3Z21hOUotdVkwNFM2U3Ffc2dtWWd1STdQenpnMVBSYUgwN1BYYVhlYVkwUU1BYjNoY0p4VXhnc1JUQzh1WWxuTzJMSDkwRkZUWmxnQkNHN3l3S29vckg3c0kwa0tZUG1EUUtRS09CS0ZyTVJ3X0wzbUhHWW1FNUozbWk5RTNHZ2RQYw?oc=5"
+        }
+      ]
+    },
+    "c9b602eefb928ec8e9dd": {
+      "id": "c9b602eefb928ec8e9dd",
+      "from": "new mauritius hotels",
+      "to": "zuri zanzibar resort",
+      "type": "acquisition",
+      "first_seen": "2026-12-02",
+      "sources": [
+        {
+          "title": "New Mauritius Hotels Buys Zuri Zanzibar Resort",
+          "publisher": "Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQVm14enhnVEhzQ29zQW53cVgzOHFhVnRSV2hscXVRN3lMbFpMUHJVMVd5MFpobFBqZU10b0g2RmM4M1dTX2c0QU1EdHlRQkxjVVgzeHNRdXI0UGpfa0g4NW1FemExVlFDNG1XNndPWnoyYnZZYmVZdWFTVEl1WUJJTFJhcGs?oc=5"
+        }
+      ]
+    },
+    "b926b1c5501f612b5aef": {
+      "id": "b926b1c5501f612b5aef",
+      "from": "atlas metals",
+      "to": "ml129",
+      "type": "acquisition",
+      "first_seen": "2026-12-02",
+      "sources": [
+        {
+          "title": "Atlas Metals Advances ML129 Acquisition And Expands Namibia Project Pipeline",
+          "publisher": "DirectorsTalk Interviews",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMjE3Q2trTUpEeXNZdVNHdFBwWVV6UFNBbzRiNVFubjFGeUVDWTgzdF9ZczFTZHN0MDlDN2hXT2xXSjRaRTRNdUx1TUZhb21zZDctSlZTbGFJb1pTNS1ZWHFCRTZFaE9XYXdId01LclVLNUNWU1ZjSzdqd0ZIQXBtRmtQb3p4UkwtWVJDcDFHVEtaMDRncHRFQncyQWd4NTlsbWxyTFlpaEZNUUNUSVg0MV9SczRjZDJmR0VvYVlobXdVa3I4Y1E?oc=5"
+        }
+      ]
+    },
+    "5ce5e1330b45b33bdc49": {
+      "id": "5ce5e1330b45b33bdc49",
+      "from": "puma energy",
+      "to": "foodforward sa",
+      "type": "equity_funding",
+      "first_seen": "2026-12-02",
+      "sources": [
+        {
+          "title": "Puma Energy invests R1 million in FoodForward SA to reach 190,000 rural South Africans",
+          "publisher": "thenational.co.za",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQUlV1cm1OOU9mVi1fSlhwSDhtMnJEYnNjdzZ0ck5kT0NBTmJRY0IyNDBTZFdSamJmUWhFQ2JuemRXa1BKX3ZhT0NzSEt1ODJ3X0V6SzBXa0FPUFB4MU1hd25pdEJ1ZE5iSldQN01MT0lXdmxYaTE2RDl5QkZGQTc4bkVxM2lrdkxscDRzQ24tdUZ2VUplWEpWb2hDZ01za3hEd3U0X0wxNDdLZFBIdEpfUm12Mkp0VHQ4bWo3bWwzRkNMdGZMajV2QQ?oc=5"
+        },
+        {
+          "title": "Puma Energy invests R1m in FoodForward SA to reach 190 000 rural South Africans | Cape Times - newspaper",
+          "publisher": "Magzter",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxONURIR2h0TGFOQnBZVVA3QVNQOFBaVWZsbXZENGJLMFduT3QyMHdVbGxWeDczT256ZnhxUmJqbkR4RHpvWWttRXA4MGYyWW1YTmx2SGdKZ2o0ZVBwM2p4YTdWeEtUQlJvWWpocWtaVlM3dEJubGFVeDQ4MVVWVXBrNGJxNDlaZFNKalU4dUJtY3BGZGpha2dhU1B2YlhYVWtQR0FRZ3gycDZFR2h0czBNQ1Z0bzM1cGlxVWxFZ0pDQ3FyeHp6TlZZdTBwRkQ?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-01T23:23:24.276047+00:00"
+  "updated_at": "2026-12-02T12:39:45.636235+00:00"
 }
