@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T04:52:22.675751+00:00",
+  "updated_at": "2026-12-02T11:25:00.590926+00:00",
   "current": {
     "company": "Dangote",
     "company_url": "/companies?name=Dangote",
@@ -39,7 +39,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-11-25",
     "period_end": "2026-12-01",
-    "selected_at": "2026-12-02T04:52:22.673861+00:00",
+    "selected_at": "2026-12-02T11:25:00.587980+00:00",
     "selection_version": 5,
     "companies": [
       {
@@ -80,7 +80,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-25",
         "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T04:52:22.673861+00:00",
+        "selected_at": "2026-12-02T11:25:00.587980+00:00",
         "selection_version": 5
       },
       {
@@ -114,7 +114,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-25",
         "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T04:52:22.673861+00:00",
+        "selected_at": "2026-12-02T11:25:00.587980+00:00",
         "selection_version": 5
       },
       {
@@ -148,7 +148,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-25",
         "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T04:52:22.673861+00:00",
+        "selected_at": "2026-12-02T11:25:00.587980+00:00",
         "selection_version": 5
       },
       {
@@ -182,7 +182,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-25",
         "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T04:52:22.673861+00:00",
+        "selected_at": "2026-12-02T11:25:00.587980+00:00",
         "selection_version": 5
       },
       {
@@ -216,7 +216,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-25",
         "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T04:52:22.673861+00:00",
+        "selected_at": "2026-12-02T11:25:00.587980+00:00",
         "selection_version": 5
       }
     ],
@@ -8454,7 +8454,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-11-25",
       "period_end": "2026-12-01",
-      "selected_at": "2026-12-02T04:52:22.673861+00:00",
+      "selected_at": "2026-12-02T11:25:00.587980+00:00",
       "selection_version": 5,
       "companies": [
         {
@@ -8495,7 +8495,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-25",
           "period_end": "2026-12-01",
-          "selected_at": "2026-12-02T04:52:22.673861+00:00",
+          "selected_at": "2026-12-02T11:25:00.587980+00:00",
           "selection_version": 5
         },
         {
@@ -8529,7 +8529,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-25",
           "period_end": "2026-12-01",
-          "selected_at": "2026-12-02T04:52:22.673861+00:00",
+          "selected_at": "2026-12-02T11:25:00.587980+00:00",
           "selection_version": 5
         },
         {
@@ -8563,7 +8563,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-25",
           "period_end": "2026-12-01",
-          "selected_at": "2026-12-02T04:52:22.673861+00:00",
+          "selected_at": "2026-12-02T11:25:00.587980+00:00",
           "selection_version": 5
         },
         {
@@ -8597,7 +8597,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-25",
           "period_end": "2026-12-01",
-          "selected_at": "2026-12-02T04:52:22.673861+00:00",
+          "selected_at": "2026-12-02T11:25:00.587980+00:00",
           "selection_version": 5
         },
         {
@@ -8631,7 +8631,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-25",
           "period_end": "2026-12-01",
-          "selected_at": "2026-12-02T04:52:22.673861+00:00",
+          "selected_at": "2026-12-02T11:25:00.587980+00:00",
           "selection_version": 5
         }
       ],
