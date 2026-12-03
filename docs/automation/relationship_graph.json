@@ -2519,6 +2519,46 @@
     "r a": {
       "name": "R&a",
       "kind": "organization"
+    },
+    "trade expansion": {
+      "name": "Trade Expansion",
+      "kind": "organization"
+    },
+    "royal swinkels": {
+      "name": "Royal Swinkels",
+      "kind": "organization"
+    },
+    "habesha breweries": {
+      "name": "Habesha Breweries",
+      "kind": "organization"
+    },
+    "norwest": {
+      "name": "Norwest",
+      "kind": "organization"
+    },
+    "dp chocolates": {
+      "name": "DP Chocolates",
+      "kind": "organization"
+    },
+    "latitude hotels": {
+      "name": "Latitude Hotels",
+      "kind": "organization"
+    },
+    "sf tanzania": {
+      "name": "SF Tanzania",
+      "kind": "organization"
+    },
+    "vodacom": {
+      "name": "Vodacom",
+      "kind": "organization"
+    },
+    "pareto": {
+      "name": "Pareto",
+      "kind": "organization"
+    },
+    "liberty": {
+      "name": "Liberty",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8877,6 +8917,11 @@
           "title": "EU Backs Vodafone With €433 Million for Africa",
           "publisher": "Wisevoter",
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYmpXUXFfcURKejhnczZSZnBKcDA4a0N2UXdVX24xdmVHajM5Ui1mcFI0Y1BNZ2Z4RXRFQS1UZ2JOb1cxX3U1VHg2WHFCZnBja19wbHE0dWdVNXBhTTBIVkpiUktIdFRVbTkxUmJ4UXNfTHlzbDlkM1Fsa3JLTi16dmRIdE9ob2tzZ2pCMWZmNDJUUTA?oc=5"
+        },
+        {
+          "title": "Vodafone Secures $472 Million From EU to Expand African Telecom Networks",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/03/vodafone-secures-472-million-from-eu-to-expand-african-telecom-networks/"
         }
       ]
     },
@@ -9029,7 +9074,91 @@
           "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOG1KTmhFTC1CY1VibHlSYWhpMnVudS1PLVZqaFFMQ2YyUzQ1T3NoRDhhU3BVeHQ3MW44TzBjRjhxRi1URVhtMWpoNUpsTFUta0NkMEJuTnM2S3RCZ1g0eHp4UDBHMlZPY21nYjVKTlRmRS1seUZXNGoybW5OY2k2WkVrS3JSM21yX0FxUUFwc3JDa2RMUGhobHByN04?oc=5"
         }
       ]
+    },
+    "9374e745d247fe00e960": {
+      "id": "9374e745d247fe00e960",
+      "from": "ebrd",
+      "to": "trade expansion",
+      "type": "debt_financing",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "EBRD Backs Kenya’s Trade Expansion with $100 Mln KCB Financing Deal",
+          "publisher": "Birr Metrics",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPczdtQjJ6cFBfZlZaNDYzR2ZoN2d0SzJsdVFJeENyWmIwNWJOYVFRVTVLUURyb0tsQUh5NGR4RTBqMFExR0VBR1l2WkZKcWZ5ZjZhWFVSRmpIcEZrbHRPb0pDS3A2WUI3OFdjMXdDZXg1UVRjRVZjbzI3WlZaUGZQeXlBVHQ1dnQ4ZTh4QUkySFJiWnBU?oc=5"
+        }
+      ]
+    },
+    "1cb8a04460ccccf951c0": {
+      "id": "1cb8a04460ccccf951c0",
+      "from": "royal swinkels",
+      "to": "habesha breweries",
+      "type": "acquisition",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "Royal Swinkels raises stake in Ethiopia’s Habesha Breweries",
+          "publisher": "Food Business Middle East & Africa",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTS1HS2txTUU4YkZ0TjlhOV9wVmI3ZlVMLW5UTDdHWFZyMms3aHNybEtfakw1SVdiYnJrQWZmbFZuZTlOd0Y4VlZyYnA1WER3R3hRRF81TS1kNy1aS1ppZXY2SE1ndnRuYllxVW8xdnBqelpKSGwxMTFpNW5Ub2FraDItb2lzZ3FOemVlYmR1OWxxbmt1VVE?oc=5"
+        }
+      ]
+    },
+    "4939b39345722618e13b": {
+      "id": "4939b39345722618e13b",
+      "from": "norwest",
+      "to": "dp chocolates",
+      "type": "acquisition",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "Samara Capital, Norwest acquire controlling stake in India’s DP Chocolates",
+          "publisher": "Food Business Middle East & Africa",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxON2JzcFlqLWFFUHEwaF93SjNWa05nMjh6SHIyaGJ0NV95dTZOaDIxcEtBR3FVVHlpQ2pDckMtLUxUaTJnMjdYbWtESmtLM3hOQ3RLcC1CVTlTSy00NWRyb25aUmZPcmFHa0hMdXJiS0ZwR3RpZ2s4VDVnWHFzd0F2U0NfX2FHVi1JQzBMdHBqZFZCZFZpQzlxdklvVnU3WDBqQjg5d1FaNHQ?oc=5"
+        }
+      ]
+    },
+    "37a6ebc748322058217f": {
+      "id": "37a6ebc748322058217f",
+      "from": "latitude hotels",
+      "to": "sf tanzania",
+      "type": "joint_venture",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "Latitude Hotels and SF Tanzania launch joint venture",
+          "publisher": "Travel Daily Media",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQWJ3MG1aZS1ZMjlRY0F4RndvQXh6WTNYbEVwUjU0N1UzSy1VWTRWN2k0aGFyYm9lVTMtMkNKYlR3YTBMRGcyck5qTENfQldHcDUtNUQ2NXlySkxaUHQtY09RSzZtUWRXVXdXSHRVRnFJNEJXODk0WkNTS1BOWmtWSVNCM09PelhIVkhFWE55Zw?oc=5"
+        }
+      ]
+    },
+    "262acb803161801230fe": {
+      "id": "262acb803161801230fe",
+      "from": "vodacom",
+      "to": "network expansion",
+      "type": "equity_funding",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "Vodacom Invests R1.2 Billion in Network Expansion Across Northern Gauteng",
+          "publisher": "TechAfrica News",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLTRPOWZ5RkJkSWtQQ09KQ0tUQklUTHB5azNreUo5ZV80THB5ZEJaOVRtVkk3STRXTGxGMm1rcG1BcC1vdTFxbXhRME00YzhNNHZUb2YwVkE0RFZPc09USmpyN1dBQXh6aDg2NW1ud2JzVldXNVNNTHZ4N3JURVpZZWVpZW9nTHNXRXVkUEozd2hUTm1VczlDdWZSTmI5UmNfMkxRSQ?oc=5"
+        }
+      ]
+    },
+    "f0a8a8fa1fc12caf1255": {
+      "id": "f0a8a8fa1fc12caf1255",
+      "from": "pareto",
+      "to": "liberty",
+      "type": "acquisition",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "Pareto to buy Liberty property portfolio in R14.3 billion South Africa deal",
+          "publisher": "Traders Union",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbHloQy1CUU9GM084d3BCZVpab2dfa3JkS3VranhpMnFCS2I5RS14LWdrZmRPaUdfZ3RPZUFqX0hUcG5vTnNJdC1CM3lWZFJmMkN4RW11aVA2QWVDRmYwRHpHTE14dWNFaVI0czBmNHRkV3ZQd19fc3RUeTRGMks0LXlscEhnc0lZZUxrZnJtT3JJNUVBWXZQUHVwMA?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-03T04:27:16.656169+00:00"
+  "updated_at": "2026-12-03T16:49:23.867656+00:00"
 }

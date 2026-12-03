@@ -2,34 +2,34 @@
   "status": "promoted",
   "promoted": true,
   "source": "docs/backtest_predictions.csv",
-  "eligible_rows": 5978,
-  "training_rows": 4500,
-  "holdout_rows": 1478,
+  "eligible_rows": 5986,
+  "training_rows": 4503,
+  "holdout_rows": 1483,
   "training_positive_labels": 1055,
   "holdout_positive_labels": 282,
   "train_through": "2026-02-15",
   "holdout_from": "2026-03-15",
   "metrics": {
     "learned_ranker": {
-      "n": 1478,
+      "n": 1483,
       "positives": 282,
-      "base_rate": 0.190798,
-      "precision_at_20pct": 0.462838,
-      "brier": 0.124992
+      "base_rate": 0.190155,
+      "precision_at_20pct": 0.464646,
+      "brier": 0.12463
     },
     "alpha_baseline": {
-      "n": 1478,
+      "n": 1483,
       "positives": 282,
-      "base_rate": 0.190798,
-      "precision_at_20pct": 0.337838,
-      "brier": 0.269698
+      "base_rate": 0.190155,
+      "precision_at_20pct": 0.329966,
+      "brier": 0.27045
     },
     "prevalence_baseline": {
-      "n": 1478,
+      "n": 1483,
       "positives": 282,
-      "base_rate": 0.190798,
-      "precision_at_20pct": 0.190798,
-      "brier": 0.156299
+      "base_rate": 0.190155,
+      "precision_at_20pct": 0.190155,
+      "brier": 0.155944
     }
   },
   "promotion_rule": "Promote only if holdout precision@top-20% beats alpha by at least 2 percentage points and Brier score beats the prevalence baseline."
