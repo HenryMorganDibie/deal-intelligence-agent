@@ -2507,6 +2507,18 @@
     "foodforward sa": {
       "name": "FoodForward SA",
       "kind": "organization"
+    },
+    "south africa hotel firm": {
+      "name": "South Africa Hotel Firm",
+      "kind": "organization"
+    },
+    "iconic johannesburg venues": {
+      "name": "Iconic Johannesburg Venues",
+      "kind": "organization"
+    },
+    "r a": {
+      "name": "R&a",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -2752,6 +2764,11 @@
           "title": "Nedbank acquires 66% stake in NCBA for N$2.93 billion",
           "publisher": "Windhoek Observer",
           "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU2ZERXE2ckhtem90SThRNVB1MUxoUW5qemZzWFJQRjVqTnNianlpRGttVjM4X0VYN243ZUNKNWp4azNaclNuaXQxWF9qeUJadUFzRXdMb2YzTGg0UmczblJqN1FpZ3VZN1FHb01YRTVfdmRuSUs1c0U0YzVrTldwUGZ3TTY?oc=5"
+        },
+        {
+          "title": "South Africa’s Nedbank to buy majority stake in Kenya’s NCBA for $856 million",
+          "publisher": "CNBC Africa",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWVQ3U2RVTzFGcXpmU3kta1dsSTFDaEFtbnJ3MjRTak1DX0RxM0lPbkUxQ0FMUzQ1eXVqNGNPbE5uLXpkcHdyOVprbGdJbTNJcVhqMFJhR2xJXzJQYk5oYUNlRkkxUURqYlRLUjlIeE5HTFNqQ0JXZkxzMUl5WkdrWXJTN3BLZFRvdlB2TTR3VlVHWTFiUjBJNDNfNFlSLXdERDBxaGJQTXlfZw?oc=5"
         }
       ]
     },
@@ -8916,6 +8933,11 @@
           "title": "Safaricom Backs Kodong Klan Concert as It Deepens Investment in Kenya’s Creative Economy",
           "publisher": "newstrends.co.ke",
           "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcExpamUtUXZUZmlXOWVqaHI5OEdLdEhNaEZGbVc0WEgybGRfMXFYZXA3Z21hOUotdVkwNFM2U3Ffc2dtWWd1STdQenpnMVBSYUgwN1BYYVhlYVkwUU1BYjNoY0p4VXhnc1JUQzh1WWxuTzJMSDkwRkZUWmxnQkNHN3l3S29vckg3c0kwa0tZUG1EUUtRS09CS0ZyTVJ3X0wzbUhHWW1FNUozbWk5RTNHZ2RQYw?oc=5"
+        },
+        {
+          "title": "Safaricom Backs Kodong Klan Concert as It Deepens Investment in Kenya’s Creative Economy",
+          "publisher": "https://newstrends.co.ke/",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcExpamUtUXZUZmlXOWVqaHI5OEdLdEhNaEZGbVc0WEgybGRfMXFYZXA3Z21hOUotdVkwNFM2U3Ffc2dtWWd1STdQenpnMVBSYUgwN1BYYVhlYVkwUU1BYjNoY0p4VXhnc1JUQzh1WWxuTzJMSDkwRkZUWmxnQkNHN3l3S29vckg3c0kwa0tZUG1EUUtRS09CS0ZyTVJ3X0wzbUhHWW1FNUozbWk5RTNHZ2RQYw?oc=5"
         }
       ]
     },
@@ -8965,7 +8987,49 @@
           "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxONURIR2h0TGFOQnBZVVA3QVNQOFBaVWZsbXZENGJLMFduT3QyMHdVbGxWeDczT256ZnhxUmJqbkR4RHpvWWttRXA4MGYyWW1YTmx2SGdKZ2o0ZVBwM2p4YTdWeEtUQlJvWWpocWtaVlM3dEJubGFVeDQ4MVVWVXBrNGJxNDlaZFNKalU4dUJtY3BGZGpha2dhU1B2YlhYVWtQR0FRZ3gycDZFR2h0czBNQ1Z0bzM1cGlxVWxFZ0pDQ3FyeHp6TlZZdTBwRkQ?oc=5"
         }
       ]
+    },
+    "7341f2548338f3d65051": {
+      "id": "7341f2548338f3d65051",
+      "from": "ebrd",
+      "to": "kcb",
+      "type": "equity_funding",
+      "first_seen": "2026-12-02",
+      "sources": [
+        {
+          "title": "KCB Secures $100 Million From EBRD to Boost Kenya’s Cross-Border Trade",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/02/kcb-secures-100-million-from-ebrd-to-boost-kenyas-cross-border-trade/"
+        }
+      ]
+    },
+    "d354d1e4079c164bce1b": {
+      "id": "d354d1e4079c164bce1b",
+      "from": "south africa hotel firm",
+      "to": "iconic johannesburg venues",
+      "type": "acquisition",
+      "first_seen": "2026-02-03",
+      "sources": [
+        {
+          "title": "South Africa Hotel Firm Buys Stake in Iconic Johannesburg Venues",
+          "publisher": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRlVtdVVodTJTZTh3TWRwcmI4SnBsWWVLeHNPekMxWmxoSmVuclMtR0tDQnNuTW0weWZOTjJkLXRWRTYtYW1yazlYNl83U3hMMWRTRnk3S0l1cE1KSzlyUkFfdzlOSEQtWW1IdGptVnJheUh6eUVoTC1NeGVNdEtRYkNKN29WeTRBXzd4Sm1oeTlsTnhfd1VxV204TElTRnA1OVhmazBLVUtwU2sxb01ha2JfTFNDZw?oc=5"
+        }
+      ]
+    },
+    "f9638a67c6b41e4a7d19": {
+      "id": "f9638a67c6b41e4a7d19",
+      "from": "shoprite",
+      "to": "r a",
+      "type": "acquisition",
+      "first_seen": "2026-09-01",
+      "sources": [
+        {
+          "title": "Shoprite buys Vida e Caffe, stake in R&A as earnings rise 12.2%",
+          "publisher": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOG1KTmhFTC1CY1VibHlSYWhpMnVudS1PLVZqaFFMQ2YyUzQ1T3NoRDhhU3BVeHQ3MW44TzBjRjhxRi1URVhtMWpoNUpsTFUta0NkMEJuTnM2S3RCZ1g0eHp4UDBHMlZPY21nYjVKTlRmRS1seUZXNGoybW5OY2k2WkVrS3JSM21yX0FxUUFwc3JDa2RMUGhobHByN04?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-02T12:39:45.636235+00:00"
+  "updated_at": "2026-12-03T04:27:16.656169+00:00"
 }

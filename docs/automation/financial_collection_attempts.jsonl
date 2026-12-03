@@ -1076,3 +1076,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SUI.JO"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-12-02", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46459_SUNU_ASSURANCES_NIGERIA_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "SUNUASSUR.LG"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-02", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SUR.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "status": "no_annual_data_returned", "ticker": "SVB.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SVCE.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "status": "no_annual_data_returned", "ticker": "SVOC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SWDY.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "status": "no_annual_data_returned", "ticker": "SWL.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SYG.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "SZK.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "status": "no_annual_data_returned", "ticker": "T2S.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TALM.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "status": "no_annual_data_returned", "ticker": "TANM.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-03", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46207_TANTALIZERS_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "TANTALIZER.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "status": "no_annual_data_returned", "ticker": "TAS.JO"}
