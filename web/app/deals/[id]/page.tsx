@@ -13,14 +13,15 @@ import { distinctSources, type Deal, type Verification } from "../../../lib/mark
  * on LinkedIn or X open to the deal instead of a sign-in form, and search engines can index it. Comparables,
  * investor histories and alerts stay in the app behind sign-in.
  */
-// A published deal rarely changes: one refresh a day keeps crawlers from costing database egress.
-export const revalidate = 300;
+// A published deal rarely changes. Crawlers walk thousands of these pages, and each render runs a function here and
+// another in the API, so a page is rebuilt at most every six hours (a correction shows within that time).
+export const revalidate = 21600;
 
 type DealResponse = { deal: Deal; parties: { name: string; role: string }[]; verification?: Verification };
 
 async function load(id: string): Promise<DealResponse | null> {
   try {
-    const r = await fetch(apiUrl(`/api/deals/${encodeURIComponent(id)}?comparables=false`), { headers: apiHeaders(), next: { revalidate: 300 } });
+    const r = await fetch(apiUrl(`/api/deals/${encodeURIComponent(id)}?comparables=false`), { headers: apiHeaders(), next: { revalidate: 21600 } });
     return r.ok ? ((await r.json()) as DealResponse) : null;
   } catch {
     return null;

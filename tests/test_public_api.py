@@ -182,3 +182,10 @@ def test_metering_still_works_before_the_database_knows_about_areas(metering):
     status = asyncio.run(public_api._consume(None, KEY, True, "deals"))
     assert status.status_code == 200
     assert "p_scope" in metering["calls"][0][1] and "p_scope" not in metering["calls"][1][1]
+
+
+def test_one_deal_is_cached_for_hours_and_the_list_for_minutes():
+    """Crawlers walk thousands of public deal pages; each page reads one deal record. A record is served from the edge
+    for six hours so a crawl does not run a function per page; the list behind the home page stays at five minutes."""
+    assert api._public_market_cache_ttl("/api/deals/0916683315a4dad2") == 21600
+    assert api._public_market_cache_ttl("/api/deals") == 300

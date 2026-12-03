@@ -119,10 +119,13 @@ def _public_market_cache_ttl(path: str) -> int | None:
         return 1800
     if path in ("/api/showcase", "/api/evaluation", "/api/return-forecast", "/api/coverage", "/api/currencies"):
         return 3600
-    # Deal records can be corrected or merged by an analyst at any time. Keep their shared
-    # edge cache short so a merge or correction becomes visible promptly.
-    if path == "/api/deals" or path.startswith("/api/deals/"):
-        return 60
+    # The deal list feeds the home page and the sitemap: a few minutes. One deal's record is read by its public page,
+    # which crawlers walk across thousands of deals: six hours, so a crawl is served from the edge and does not run
+    # a function per page. A correction or merge shows within six hours.
+    if path == "/api/deals":
+        return 300
+    if path.startswith("/api/deals/"):
+        return 21600
     if path in _PUBLIC_MARKET_CACHE_EXACT:
         return 1800
     if path.startswith("/api/evaluation/files/"):
