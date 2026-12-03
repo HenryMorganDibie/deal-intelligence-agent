@@ -1,47 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T23:34:42.814896+00:00",
+  "updated_at": "2026-12-03T09:19:59.835811+00:00",
   "current": {
-    "company": "Dangote",
-    "company_url": "/companies?name=Dangote",
-    "headline": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
-    "deal_type": "regulatory_action",
+    "company": "Airtel Money",
+    "company_url": "/companies?name=Airtel%20Money",
+    "headline": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+    "deal_type": "leadership_change",
     "amount_usd": null,
-    "country": "NG",
-    "sector": "oil_gas",
-    "announced": "2026-12-01",
-    "score": 64.9,
-    "independent_stories": 2,
+    "country": "KE",
+    "sector": "telecom",
+    "announced": "2026-12-02",
+    "score": 48.5,
+    "independent_stories": 1,
     "transaction_records": 0,
-    "related_events": 2,
+    "related_events": 1,
     "reasons": [
-      "Corporate signal: regulatory action",
-      "Event rule confidence: 0.93",
-      "2 distinct source-linked corporate event(s) found in the period",
+      "Corporate signal: leadership change",
+      "Event rule confidence: 0.75",
+      "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "BusinessDay Nigeria",
-        "title": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
-        "url": "https://businessday.ng/markets/article/ngx-suspends-10-price-limit-on-ipo-shares-ahead-of-dangote-refinery-listing/",
-        "date": "2026-12-01",
-        "kind": "corporate_event"
-      },
-      {
-        "publisher": "Nairametrics",
-        "title": "Nigerian stocks lost N7 Trillion as investors liquidate ahead of Dangote Refinery debut",
-        "url": "https://nairametrics.com/2026/11/26/nigerian-stocks-lost-n7-trillion-as-investors-liquidate-ahead-of-dangote-refinery-debut/",
-        "date": "2026-11-26",
+        "publisher": "https://newstrends.co.ke/",
+        "title": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQlpfUlgxVTRSQWFLSDRmWnJkUXF5NmdtQm9WRlpUWHVSdXFvWmdBY0VwRDVSTllaTm1NSVJ4N1NfOGZLclhWeWMwdFVUQ3F1VExFQXJ4dXptTjVnQWU3dXY5NVVXNFFXOXVVMFNNZ21TOE5YSGxVU1pEa0VqNGE2ZFNZUm9oX1BpaEZ0dHJ3eU5vLXpyanBnenpvSmVjR1dUblRLLTMtVmNlUEI3TVdSS2lHUi1zQQ?oc=5",
+        "date": "2026-12-02",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-11-25",
-    "period_end": "2026-12-01",
-    "selected_at": "2026-12-02T23:34:42.812041+00:00",
+    "period_start": "2026-11-26",
+    "period_end": "2026-12-02",
+    "selected_at": "2026-12-03T09:19:59.831876+00:00",
     "selection_version": 5,
     "companies": [
+      {
+        "company": "Airtel Money",
+        "company_url": "/companies?name=Airtel%20Money",
+        "headline": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "KE",
+        "sector": "telecom",
+        "announced": "2026-12-02",
+        "score": 48.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "https://newstrends.co.ke/",
+            "title": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+            "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQlpfUlgxVTRSQWFLSDRmWnJkUXF5NmdtQm9WRlpUWHVSdXFvWmdBY0VwRDVSTllaTm1NSVJ4N1NfOGZLclhWeWMwdFVUQ3F1VExFQXJ4dXptTjVnQWU3dXY5NVVXNFFXOXVVMFNNZ21TOE5YSGxVU1pEa0VqNGE2ZFNZUm9oX1BpaEZ0dHJ3eU5vLXpyanBnenpvSmVjR1dUblRLLTMtVmNlUEI3TVdSS2lHUi1zQQ?oc=5",
+            "date": "2026-12-02",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-11-26",
+        "period_end": "2026-12-02",
+        "selected_at": "2026-12-03T09:19:59.831876+00:00",
+        "selection_version": 5
+      },
       {
         "company": "Dangote",
         "company_url": "/companies?name=Dangote",
@@ -51,7 +78,7 @@
         "country": "NG",
         "sector": "oil_gas",
         "announced": "2026-12-01",
-        "score": 64.9,
+        "score": 63.47,
         "independent_stories": 2,
         "transaction_records": 0,
         "related_events": 2,
@@ -78,9 +105,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-25",
-        "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T23:34:42.812041+00:00",
+        "period_start": "2026-11-26",
+        "period_end": "2026-12-02",
+        "selected_at": "2026-12-03T09:19:59.831876+00:00",
         "selection_version": 5
       },
       {
@@ -92,7 +119,7 @@
         "country": "ZA",
         "sector": "banking",
         "announced": "2026-12-01",
-        "score": 58.85,
+        "score": 57.42,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -112,9 +139,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-25",
-        "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T23:34:42.812041+00:00",
+        "period_start": "2026-11-26",
+        "period_end": "2026-12-02",
+        "selected_at": "2026-12-03T09:19:59.831876+00:00",
         "selection_version": 5
       },
       {
@@ -126,7 +153,7 @@
         "country": "NG",
         "sector": null,
         "announced": "2026-11-30",
-        "score": 52.47,
+        "score": 51.04,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -146,9 +173,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-25",
-        "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T23:34:42.812041+00:00",
+        "period_start": "2026-11-26",
+        "period_end": "2026-12-02",
+        "selected_at": "2026-12-03T09:19:59.831876+00:00",
         "selection_version": 5
       },
       {
@@ -160,7 +187,7 @@
         "country": "GH",
         "sector": "agriculture",
         "announced": "2026-11-30",
-        "score": 51.57,
+        "score": 50.14,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -180,50 +207,25 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-25",
-        "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T23:34:42.812041+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Sasini",
-        "company_url": "/companies?name=Sasini",
-        "headline": "Sasini Issues Third Profit Warning in Five Years",
-        "deal_type": "earnings_surprise",
-        "amount_usd": null,
-        "country": "KE",
-        "sector": null,
-        "announced": "2026-11-30",
-        "score": 50.97,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.88",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "The Kenyan Wallstreet",
-            "title": "Sasini Issues Third Profit Warning in Five Years",
-            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBKQlB1a2RBeDVTQl9yOE5ENUQ2QWRKSzRJam9RbUJKTEJfS2V2YW5iQk9nTVJ0ZXR4S3NST3pRNVA1b2xsTnhLT1Q1MjdWT1ZLeTUwWXI0QzdGanNUR09Tb2NZbkE5Zw?oc=5",
-            "date": "2026-11-30",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-25",
-        "period_end": "2026-12-01",
-        "selected_at": "2026-12-02T23:34:42.812041+00:00",
+        "period_start": "2026-11-26",
+        "period_end": "2026-12-02",
+        "selected_at": "2026-12-03T09:19:59.831876+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
+        "company": "Sasini",
+        "score": 49.54,
+        "reasons": [
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.88",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
         "company": "Société Générale",
-        "score": 46.17,
+        "score": 44.74,
         "reasons": [
           "Corporate signal: debt restructuring",
           "Event rule confidence: 0.72",
@@ -232,19 +234,10 @@
       },
       {
         "company": "General Bank",
-        "score": 46.17,
+        "score": 44.74,
         "reasons": [
           "Corporate signal: debt restructuring",
           "Event rule confidence: 0.72",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Kenya Power",
-        "score": 51.04,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -8660,6 +8653,248 @@
           "reasons": [
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Airtel Money",
+      "company_url": "/companies?name=Airtel%20Money",
+      "headline": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+      "deal_type": "leadership_change",
+      "amount_usd": null,
+      "country": "KE",
+      "sector": "telecom",
+      "announced": "2026-12-02",
+      "score": 48.5,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: leadership change",
+        "Event rule confidence: 0.75",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "https://newstrends.co.ke/",
+          "title": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQlpfUlgxVTRSQWFLSDRmWnJkUXF5NmdtQm9WRlpUWHVSdXFvWmdBY0VwRDVSTllaTm1NSVJ4N1NfOGZLclhWeWMwdFVUQ3F1VExFQXJ4dXptTjVnQWU3dXY5NVVXNFFXOXVVMFNNZ21TOE5YSGxVU1pEa0VqNGE2ZFNZUm9oX1BpaEZ0dHJ3eU5vLXpyanBnenpvSmVjR1dUblRLLTMtVmNlUEI3TVdSS2lHUi1zQQ?oc=5",
+          "date": "2026-12-02",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-11-26",
+      "period_end": "2026-12-02",
+      "selected_at": "2026-12-03T09:19:59.831876+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "Airtel Money",
+          "company_url": "/companies?name=Airtel%20Money",
+          "headline": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "telecom",
+          "announced": "2026-12-02",
+          "score": 48.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "https://newstrends.co.ke/",
+              "title": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+              "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQlpfUlgxVTRSQWFLSDRmWnJkUXF5NmdtQm9WRlpUWHVSdXFvWmdBY0VwRDVSTllaTm1NSVJ4N1NfOGZLclhWeWMwdFVUQ3F1VExFQXJ4dXptTjVnQWU3dXY5NVVXNFFXOXVVMFNNZ21TOE5YSGxVU1pEa0VqNGE2ZFNZUm9oX1BpaEZ0dHJ3eU5vLXpyanBnenpvSmVjR1dUblRLLTMtVmNlUEI3TVdSS2lHUi1zQQ?oc=5",
+              "date": "2026-12-02",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-26",
+          "period_end": "2026-12-02",
+          "selected_at": "2026-12-03T09:19:59.831876+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Dangote",
+          "company_url": "/companies?name=Dangote",
+          "headline": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "oil_gas",
+          "announced": "2026-12-01",
+          "score": 63.47,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay Nigeria",
+              "title": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
+              "url": "https://businessday.ng/markets/article/ngx-suspends-10-price-limit-on-ipo-shares-ahead-of-dangote-refinery-listing/",
+              "date": "2026-12-01",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Nairametrics",
+              "title": "Nigerian stocks lost N7 Trillion as investors liquidate ahead of Dangote Refinery debut",
+              "url": "https://nairametrics.com/2026/11/26/nigerian-stocks-lost-n7-trillion-as-investors-liquidate-ahead-of-dangote-refinery-debut/",
+              "date": "2026-11-26",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-26",
+          "period_end": "2026-12-02",
+          "selected_at": "2026-12-03T09:19:59.831876+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Sanlam",
+          "company_url": "/companies?name=Sanlam",
+          "headline": "Mike Brown joins Sanlam board amid retail banking push",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "banking",
+          "announced": "2026-12-01",
+          "score": 57.42,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay SA",
+              "title": "Mike Brown joins Sanlam board amid retail banking push",
+              "url": "https://www.businessday.co.za/companies/2026-12-02-mike-brown-joins-sanlam-board-amid-retail-banking-push/",
+              "date": "2026-12-01",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-26",
+          "period_end": "2026-12-02",
+          "selected_at": "2026-12-03T09:19:59.831876+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Nigeria Airways",
+          "company_url": "/companies?name=Nigeria%20Airways",
+          "headline": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": null,
+          "announced": "2026-11-30",
+          "score": 51.04,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Vanguard News",
+              "title": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeTVPWXo4TndNWW1wN2EzYmdFWjUzLVlMMTBmM0s0a1dqWnJaUGwtMzM0WHdleXJYS0YzVElhRnBoampEQl9xZ1AwdmZhekt6cjhmMW15aTFDYmJ2d2pEUGI1dkRWcTNMaGJ3VWVuSFJXeGJ3NFo2SjhxWl9NRnBqU2ZRRTAyNkZwMExhSGI5TVNleFZyMjhySVdkd2t4Tmgz0gGmAUFVX3lxTE1iQmRBSGRiUjU5OEZ1Sm0tdFpHNW91ODdkV3VUWFVhdWdoZGl5eU1Kbkl0MERhbGpvM2NJWVJMZTNNbGE4N09sV3JxVW1nSm5wVldiQV9jRFgwaUFSOXI1VjNiRUxqUVA4ZktYRmNBV0o2eTgwX1pkaWUzRjNKZVg5RE8ybXdPN0U1MWVabVNJd2RMNUV0allFVWExNURDd3hFQVBZcVE?oc=5",
+              "date": "2026-11-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-26",
+          "period_end": "2026-12-02",
+          "selected_at": "2026-12-03T09:19:59.831876+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "COCOBOD",
+          "company_url": "/companies?name=COCOBOD",
+          "headline": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "GH",
+          "sector": "agriculture",
+          "announced": "2026-11-30",
+          "score": 50.14,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "MyJoyOnline",
+              "title": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOHFCTW5idC1PTm0wWmF3MDR0LWNOOS05RWxJaWQtR3lIMWYzNGhBWjlRcDVsZ2p2aWdMckNucW9paERNMDVuX1g0NUQ3UWFTTm52Z2l4RUd6Q1hHMjk4aHhodk9jS2o1aWZFVFo2TTBOZUlJMVVCcHREelVQNXRmRU5sWlYwSzJIZEZyRHM0X2JXUU8xZlFzQUVVaUpkUUM3a3VSNXBITktXRG00bDVia0VqWTNSWVQ2?oc=5",
+              "date": "2026-11-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-26",
+          "period_end": "2026-12-02",
+          "selected_at": "2026-12-03T09:19:59.831876+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Sasini",
+          "score": 49.54,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Société Générale",
+          "score": 44.74,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "General Bank",
+          "score": 44.74,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
