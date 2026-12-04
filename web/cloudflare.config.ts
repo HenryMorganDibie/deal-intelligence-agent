@@ -24,7 +24,7 @@ export default defineConfig({
       DEAL_INTEL_WEB_SECRET: bindings.secret(),
       SUPABASE_URL: bindings.text("https://ygvpormskihofvgntldo.supabase.co"),
       SUPABASE_PUBLISHABLE_KEY: bindings.text("sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn"),
-      NEXT_PUBLIC_API_URL: bindings.text("https://api.deal-intelligence.app"),
+      NEXT_PUBLIC_API_URL: bindings.text(process.env.NEXT_PUBLIC_API_URL || "https://api.deal-intelligence.app"),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://deal-intelligence.app"),
       SUPABASE_SITE_SETTINGS_EDGE_ENABLED: bindings.text("0"),
       SUPABASE_TRACKING_EDGE_ENABLED: bindings.text("0"),
