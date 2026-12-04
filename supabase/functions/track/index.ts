@@ -55,12 +55,16 @@ export function createHandler(
     if (!webSecret) return json({ ok: false }, 503);
     if (!constantTimeEqual(presentedSecret, webSecret)) return json({ ok: false }, 401);
 
-    try {\n      if (await isRateLimited(request)) {
-      return json(
-        { detail: "Too many requests. Try again in a minute." },
-        429,
-        { "retry-after": "60" },
-      );
+    try {
+      if (await isRateLimited(request)) {
+        return json(
+          { detail: "Too many requests. Try again in a minute." },
+          429,
+          { "retry-after": "60" },
+        );
+      }
+    } catch {
+      return json({ ok: false }, 503);
     }
 
     const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
