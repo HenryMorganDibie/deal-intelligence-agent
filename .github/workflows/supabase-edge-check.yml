@@ -1,0 +1,35 @@
+name: Supabase Edge Function checks
+
+on:
+  push:
+    branches:
+      - cloudflare-migration-check
+    paths:
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - ".github/workflows/supabase-edge-check.yml"
+  pull_request:
+    branches:
+      - cloudflare-migration-check
+    paths:
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - ".github/workflows/supabase-edge-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  edge-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Format check
+        run: deno fmt --check supabase/functions
+      - name: Type-check tracking function
+        run: deno check supabase/functions/track/index.ts
+      - name: Type-check public site settings function
+        run: deno check supabase/functions/site-settings/index.ts
