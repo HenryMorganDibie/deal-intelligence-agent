@@ -63,6 +63,11 @@ jobs:
           set -euo pipefail
           ready=0
           for attempt in $(seq 1 40); do
+            if ! kill -0 "$(cat "$RUNNER_TEMP/python-worker.pid")" 2>/dev/null; then
+              echo "Python Worker process exited before serving HTTP."
+              cat "$RUNNER_TEMP/python-worker.log" || true
+              exit 1
+            fi
             status="$(curl --silent --output "$RUNNER_TEMP/api-health.json" --write-out '%{http_code}' --connect-timeout 2 --max-time 5 http://127.0.0.1:8787/api/health || true)"
             if [ "$status" = "200" ]; then
               ready=1
