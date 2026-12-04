@@ -32,6 +32,7 @@ export default defineConfig({
       SUPABASE_PLAN_EVENT_EDGE_ENABLED: bindings.text("0"),
     SUPABASE_MARKET_BRIEFS_EDGE_ENABLED: bindings.text("0"),
     SUPABASE_BRIEFS_EDGE_ENABLED: bindings.text("0"),
+    SUPABASE_DEALS_EDGE_ENABLED: bindings.text("0"),
     },
   }),
 });
