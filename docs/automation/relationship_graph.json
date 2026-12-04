@@ -2559,6 +2559,30 @@
     "liberty": {
       "name": "Liberty",
       "kind": "organization"
+    },
+    "billionaire johann rupert s remgro": {
+      "name": "Billionaire Johann Rupert’s Remgro",
+      "kind": "organization"
+    },
+    "stitch in rare domestic fintech bet": {
+      "name": "Stitch in Rare Domestic Fintech Bet",
+      "kind": "organization"
+    },
+    "novastar and norrsken22": {
+      "name": "Novastar and Norrsken22",
+      "kind": "organization"
+    },
+    "marsa maroc": {
+      "name": "Marsa Maroc",
+      "kind": "organization"
+    },
+    "sntl": {
+      "name": "SNTL",
+      "kind": "organization"
+    },
+    "ghanaian entrepreneurs through business pitch competition": {
+      "name": "Ghanaian Entrepreneurs Through Business Pitch Competition",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -6572,6 +6596,11 @@
           "title": "A. P. Moller Capital completes acquisition of Mainstream Renewable Power South Africa",
           "publisher": "thenational.co.za",
           "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbEprR2NFbzNaYlBTOXhHZ2VWZ2dKY2ZlNldGdlVDdWhRc2habWVuV3FRUjRjT1Foby10TDl2eDg3UVNFd20zUWswTzIzS2hUbFNxMGM5OWhnLWEyeFlYXzM0bGplM0dYcnFQVldGSFJBb01KU0tKc1RZek1IaFQtV2tRSDdtYnVqVHRoa01Lalk1eXlGRGlaQlcxSFZrdXBIRW1GVkUzSFdmcnB0allHNktUS2ZHbWJ1SzcwSFl1Q3Fpb2xw?oc=5"
+        },
+        {
+          "title": "A.P. Moller Capital acquires Mainstream Renewable Power South Africa",
+          "publisher": "Engineering News",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSFl5dUhJOGMzUzVvTU9PMXhRNHpvcUFkY1RpbnMzR0ZiQ1BBOFFQbWpjS3lQM0RVN2R2TmQ3MENIa2pxeF8zZlcyTWxBMnlxc0ZORkZRdVcwSjEydlNkRHR1S0hQZEhCYWZ0dlFPLXVfalJvUmxaT1BqQVEwdEFZZXRxWDNtMEh3X2g5bjZMeVY3aGszdFBJNGFJU2FIQjlCcDBkS0o3czZ5QVM3OU1wZk5GTGtoZmhrLUpV?oc=5"
         }
       ]
     },
@@ -9158,7 +9187,63 @@
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbHloQy1CUU9GM084d3BCZVpab2dfa3JkS3VranhpMnFCS2I5RS14LWdrZmRPaUdfZ3RPZUFqX0hUcG5vTnNJdC1CM3lWZFJmMkN4RW11aVA2QWVDRmYwRHpHTE14dWNFaVI0czBmNHRkV3ZQd19fc3RUeTRGMks0LXlscEhnc0lZZUxrZnJtT3JJNUVBWXZQUHVwMA?oc=5"
         }
       ]
+    },
+    "8a2f97ce1eb3ac648fa8": {
+      "id": "8a2f97ce1eb3ac648fa8",
+      "from": "billionaire johann rupert s remgro",
+      "to": "stitch in rare domestic fintech bet",
+      "type": "equity_funding",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "Billionaire Johann Rupert’s Remgro Backs Payments Startup Stitch in Rare Domestic Fintech Bet",
+          "publisher": "Launch Base Africa",
+          "url": "https://launchbaseafrica.com/2026/12/03/payments-startup-stitch-billionaire-johann-rupert/?utm_source=rss&utm_medium=rss&utm_campaign=payments-startup-stitch-billionaire-johann-rupert"
+        }
+      ]
+    },
+    "52cdfa1900b074fc4098": {
+      "id": "52cdfa1900b074fc4098",
+      "from": "novastar and norrsken22",
+      "to": "chowdeck",
+      "type": "equity_funding",
+      "first_seen": "2026-12-01",
+      "sources": [
+        {
+          "title": "Nigerian Food Delivery Startup Chowdeck Raises $21m for Dark Stores and Fintech Pivot",
+          "publisher": "Launch Base Africa",
+          "url": "https://launchbaseafrica.com/2026/12/01/nigerian-food-delivery-startup-chowdeck-raises-21m-for-dark-stores-and-fintech-pivot/?utm_source=rss&utm_medium=rss&utm_campaign=nigerian-food-delivery-startup-chowdeck-raises-21m-for-dark-stores-and-fintech-pivot"
+        }
+      ]
+    },
+    "ef3453207737d7906df5": {
+      "id": "ef3453207737d7906df5",
+      "from": "marsa maroc",
+      "to": "sntl",
+      "type": "acquisition",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "Marsa Maroc Acquires SNTL and Takes 88.7% of Grain Silo Operator SOSIPO",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU2l1REJ5dVdHSGMxVGo1Rm5UZjVJYWs5UktVR0JPaGVaSTd1dENFYm8wQVFMRldtY0ttb2hDWTJzcGVLdXdqanFrcG0tOVhzeXk0bnp5VGJ1dkNPUk1XaldZdUtIZjJHNm5RNmNtZjBWbkpMN2lLSXU5UnU3U1RET01kTnVuT3dLZG02X3ZxaTlXME4weEc2ZHZMbzFnQ2VlakdIbXhxcHRPMldyOHZ4MW5xTnJyT2RHUEJv?oc=5"
+        }
+      ]
+    },
+    "c1919b3dc5401c6d3098": {
+      "id": "c1919b3dc5401c6d3098",
+      "from": "mtn ghana",
+      "to": "ghanaian entrepreneurs through business pitch competition",
+      "type": "equity_funding",
+      "first_seen": "2026-12-03",
+      "sources": [
+        {
+          "title": "MTN Ghana Invests In Ghanaian Entrepreneurs Through Business Pitch Competition",
+          "publisher": "Peacefmonline.com",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSHVoN3dnOVZXRy01LUZHQXNlcVVxN0tqYTFzRk1pTTRIdzhSX1FGZ01UTEM5YmRPUnZIeU9neUZlWE1LaUhKUDFpM0lJclFoUGlHY3hMZ2ZxNWIwY2VVaFd4dV9tUEdWamRhRDJpTlBjelZjaHNPbVRMSEhGMXI3WnpSRUtlMHRKcnhiTEo3Tk1CREpJUnpoODFfZl90dlE2NVExNjR4NkFLUXpIUlBkOFg5V2k0enJvV3kwN2Rn?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-03T16:49:23.867656+00:00"
+  "updated_at": "2026-12-04T05:44:31.495892+00:00"
 }

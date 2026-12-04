@@ -1100,3 +1100,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TEX.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TFG.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-03", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TFGP.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TGA.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TGC.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TGO.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "THA.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47480_THOMAS_WYATT_NIG._PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2026_FINANCIAL_STATEMENTS_JULY_2026.pdf", "status": "collected", "ticker": "THOMASWY.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TIM.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46455_THE_INITIATES_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "TIP.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TKG.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TLM.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TLW.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TMA.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TMGH.CA"}

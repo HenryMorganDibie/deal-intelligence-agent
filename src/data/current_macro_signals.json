@@ -2462,10 +2462,10 @@
     }
   },
   "countries_failed": 30,
-  "countries_kept_from_this_week": 17,
-  "countries_refreshed": 7,
+  "countries_kept_from_this_week": 24,
+  "countries_refreshed": 0,
   "countries_requested": 54,
-  "generated_at": "2026-12-03T04:26:50Z",
+  "generated_at": "2026-12-04T05:43:55Z",
   "source": "Africa API country signals endpoint",
   "source_url": "https://africa-api.com/docs/signals"
 }
