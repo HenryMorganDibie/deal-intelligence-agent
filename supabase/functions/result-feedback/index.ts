@@ -55,12 +55,16 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch, clock
     if (!webSecret) return json({ detail: "Feedback is not configured." }, 503);
     if (!constantTimeEqual(presentedSecret, webSecret)) return json({ detail: "Not authorized." }, 401);
 
-    try {\n      if (await isRateLimited(request)) {
-      return json(
-        { detail: "Too many requests. Try again in a minute." },
-        429,
-        { "retry-after": "60" },
-      );
+    try {
+      if (await isRateLimited(request)) {
+        return json(
+          { detail: "Too many requests. Try again in a minute." },
+          429,
+          { "retry-after": "60" },
+        );
+      }
+    } catch {
+      return json({ detail: "Feedback is unavailable." }, 503);
     }
 
     const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
