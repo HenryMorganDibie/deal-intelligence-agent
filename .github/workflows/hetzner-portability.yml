@@ -48,6 +48,31 @@ jobs:
           docker compose --env-file deploy/hetzner/.env.build.example --file deploy/hetzner/compose.yaml config --quiet
       - name: Build the combined FastAPI app as a container
         run: docker build --file deploy/hetzner/Dockerfile.api --tag deal-intelligence-api:ci .
+      - name: Validate Caddy configuration
+        run: |
+          docker run --rm \
+            --volume "$PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Start the API container and verify its health endpoint
+        run: |
+          docker run --detach --name deal-intel-api-ci --publish 127.0.0.1:18000:8000 \
+            --env SUPABASE_URL=https://ci-project.supabase.co \
+            --env SUPABASE_PUBLISHABLE_KEY=ci-publishable-key \
+            --env DEAL_INTEL_API_SECRET=ci-api-secret \
+            --env CRON_SECRET=ci-cron-secret \
+            deal-intelligence-api:ci
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18000/api/health > /tmp/deal-intel-health.json; then
+              break
+            fi
+            sleep 2
+          done
+          if [ ! -s /tmp/deal-intel-health.json ]; then
+            docker logs deal-intel-api-ci
+            exit 1
+          fi
+          python -c "import json; data=json.load(open('/tmp/deal-intel-health.json')); assert data['ok'] and data['configured']; print(data)"
+          docker rm --force deal-intel-api-ci
 
   web-container:
     runs-on: ubuntu-24.04
