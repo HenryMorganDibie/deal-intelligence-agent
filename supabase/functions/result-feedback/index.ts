@@ -44,7 +44,7 @@ async function clientHash(secret: string, ip: string): Promise<string> {
 
 /** Port of POST /api/feedback; daily abuse limits remain enforced by the existing database RPC. */
 export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch, clock: () => number = Date.now) {
-  const isRateLimited = createIpRateLimiter(getEnv, clock);
+  const isRateLimited = createIpRateLimiter(getEnv, fetcher, clock);
 
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -55,7 +55,7 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch, clock
     if (!webSecret) return json({ detail: "Feedback is not configured." }, 503);
     if (!constantTimeEqual(presentedSecret, webSecret)) return json({ detail: "Not authorized." }, 401);
 
-    if (isRateLimited(request)) {
+    try {\n      if (await isRateLimited(request)) {
       return json(
         { detail: "Too many requests. Try again in a minute." },
         429,
