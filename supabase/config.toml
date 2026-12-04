@@ -432,3 +432,9 @@ verify_jwt = false
 
 [functions.market-snapshot-page]
 verify_jwt = false
+
+[functions.market-briefs]
+verify_jwt = false
+
+[functions.briefs]
+verify_jwt = false
