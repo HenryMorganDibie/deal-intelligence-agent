@@ -1,0 +1,53 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    expose:
+      - "8080"
+    environment:
+      PORT: "8080"
+      DEAL_INTEL_DATA_DIR: /tmp/deal-intel-data
+      SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in the protected env file}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in the protected env file}
+      DEAL_INTEL_API_SECRET: ${DEAL_INTEL_API_SECRET:?Set DEAL_INTEL_API_SECRET in the protected env file}
+      DEAL_INTEL_WEB_SECRET: ${DEAL_INTEL_WEB_SECRET:?Set DEAL_INTEL_WEB_SECRET in the protected env file}
+      DEAL_INTEL_APP_URL: ${DEAL_INTEL_APP_URL:-https://deal-intelligence.app}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://deal-intelligence.app}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://deal-intelligence.app}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY:-}
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      SENDBYTE_API_KEY: ${SENDBYTE_API_KEY:-}
+      CRON_SECRET: ${CRON_SECRET:-}
+      DEAL_INTEL_ADMIN_KEY: ${DEAL_INTEL_ADMIN_KEY:-}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=5)"
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in the protected env file}
+    depends_on:
+      api:
+        condition: service_healthy
