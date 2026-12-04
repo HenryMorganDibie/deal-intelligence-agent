@@ -29,9 +29,11 @@ jobs:
           deno-version: v2.x
       - name: Normalize Deno formatting before validation
         run: deno fmt supabase/functions
-      - name: Type-check tracking function
-        run: deno check supabase/functions/track/index.ts
-      - name: Type-check public site settings function
-        run: deno check supabase/functions/site-settings/index.ts
+      - name: Type-check tracking function and validation logic
+        run: deno check supabase/functions/track/index.ts supabase/functions/track/logic.ts
+      - name: Type-check public site settings function and normalization logic
+        run: deno check supabase/functions/site-settings/index.ts supabase/functions/site-settings/logic.ts
+      - name: Unit-test isolated Edge Function logic
+        run: deno test --allow-env supabase/functions/track/logic_test.ts supabase/functions/site-settings/logic_test.ts
       - name: Run Edge Function contract tests
         run: deno test supabase/functions
