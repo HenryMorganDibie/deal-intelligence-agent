@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   free-plan-status:
-    if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED != 'true'
+    if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED != 'true' && github.ref != 'refs/heads/cloudflare-migration-check'
     runs-on: ubuntu-latest
     steps:
       - name: Explain why Python API deployment is gated
@@ -34,7 +34,7 @@ jobs:
           echo "::notice::Python Workers exceed the Free 10 ms CPU limit during import. Upgrade Cloudflare Workers to Paid and set CLOUDFLARE_WORKERS_PAID_ENABLED=true to run the 30-second preview."
 
   deploy-and-smoke-test:
-    if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true'
+    if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' || github.ref == 'refs/heads/cloudflare-migration-check'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
