@@ -1,16 +1,12 @@
-name: Hetzner portability build
+name: Portable hosting validation
 
 on:
-  workflow_dispatch:
   push:
     branches: [feat/hetzner-portable-hosting]
     paths:
       - "api/**"
       - "src/**"
-      - "docs/**"
-      - "evaluation/**"
       - "requirements*.txt"
-      - ".dockerignore"
       - "deploy/hetzner/**"
       - "web/**"
       - ".github/workflows/hetzner-portability.yml"
@@ -19,19 +15,17 @@ on:
     paths:
       - "api/**"
       - "src/**"
-      - "docs/**"
-      - "evaluation/**"
       - "requirements*.txt"
-      - ".dockerignore"
       - "deploy/hetzner/**"
       - "web/**"
       - ".github/workflows/hetzner-portability.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: hetzner-portability-${{ github.event.pull_request.number || github.ref }}
+  group: portable-hosting-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -39,21 +33,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Validate Docker Compose configuration
+      - uses: actions/checkout@v4
+      - name: Prepare placeholder environment files
         run: |
           cp deploy/hetzner/.env.api.example deploy/hetzner/.env.api
-          cp deploy/hetzner/.env.web.example deploy/hetzner/.env.web
-          docker compose --env-file deploy/hetzner/.env.build.example --file deploy/hetzner/compose.yaml config --quiet
-      - name: Build the combined FastAPI app as a container
+      - name: Validate API-only Compose and Tunnel configuration
+        run: docker compose --env-file deploy/hetzner/.env.tunnel.example --file deploy/hetzner/compose.yaml config --quiet
+      - name: Build combined FastAPI image
         run: docker build --file deploy/hetzner/Dockerfile.api --tag deal-intelligence-api:ci .
-      - name: Validate Caddy configuration
-        run: |
-          docker run --rm \
-            --volume "$PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro" \
-            caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
-      - name: Start the API container and verify its health endpoint
+      - name: Start API container and verify health
         run: |
           docker run --detach --name deal-intel-api-ci --publish 127.0.0.1:18000:8000 \
             --env SUPABASE_URL=https://ci-project.supabase.co \
@@ -62,31 +50,38 @@ jobs:
             --env CRON_SECRET=ci-cron-secret \
             deal-intelligence-api:ci
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:18000/api/health > /tmp/deal-intel-health.json; then
-              break
-            fi
+            if curl --fail --silent http://127.0.0.1:18000/api/health > /tmp/deal-intel-health.json; then break; fi
             sleep 2
           done
-          if [ ! -s /tmp/deal-intel-health.json ]; then
-            docker logs deal-intel-api-ci
-            exit 1
-          fi
-          python -c "import json; data=json.load(open('/tmp/deal-intel-health.json')); assert data['ok'] and data['configured']; print(data)"
+          test -s /tmp/deal-intel-health.json || { docker logs deal-intel-api-ci; exit 1; }
+          python -c "import json; d=json.load(open('/tmp/deal-intel-health.json')); assert d['ok'] and d['configured']; print(d)"
           docker rm --force deal-intel-api-ci
 
-  web-container:
+  cloudflare-frontend:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-      - name: Build the existing Next.js app as a container
+    timeout-minutes: 30
+    defaults:
+      run:
         working-directory: web
-        run: |
-          docker build \
-            --file Dockerfile.hetzner \
-            --tag deal-intelligence-web:ci \
-            --build-arg NEXT_PUBLIC_API_URL=http://127.0.0.1:3000 \
-            --build-arg NEXT_PUBLIC_SITE_URL=https://test.example \
-            --build-arg DI_E2E_AUTH_BYPASS=1 \
-            .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check TypeScript
+        run: npm run typecheck
+      - name: Run existing frontend tests
+        run: npm run test:markets
+      - name: Check Next.js compatibility
+        run: npx --yes vinext check
+      - name: Build Cloudflare Worker (no deployment)
+        env:
+          NEXT_PUBLIC_API_URL: https://api.deal-intelligence.app
+          NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
+          NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: npm run build:vinext
