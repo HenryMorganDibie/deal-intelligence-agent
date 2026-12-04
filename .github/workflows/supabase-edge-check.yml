@@ -78,6 +78,24 @@ jobs:
           END;
           $$;
           SQL
+          rm -f /tmp/edge-rate-results
+          for request in $(seq 1 12); do
+            psql -h localhost -U postgres -d postgres -Atqc "SELECT public.check_edge_request_limit('test-secret', repeat('c', 64), 1, 60)" >> /tmp/edge-rate-results &
+          done
+          wait
+          test "$(grep -c '^t
+        run: deno fmt supabase/functions
+      - name: Type-check tracking function and validation logic
+        run: deno check supabase/functions/track/index.ts supabase/functions/track/logic.ts
+      - name: Type-check public site settings function and normalization logic
+        run: deno check supabase/functions/site-settings/index.ts supabase/functions/site-settings/logic.ts
+      - name: Type-check result feedback function
+        run: deno check supabase/functions/result-feedback/index.ts
+      - name: Type-check plan event function
+        run: deno check supabase/functions/plan-event/index.ts
+      - name: Run Edge Function handler and logic tests
+        run: deno test supabase/functions
+ /tmp/edge-rate-results)" -eq 1
       - name: Normalize Deno formatting before validation
         run: deno fmt supabase/functions
       - name: Type-check tracking function and validation logic
