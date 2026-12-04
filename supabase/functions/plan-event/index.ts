@@ -33,7 +33,7 @@ function json(body: unknown, status = 200, extraHeaders: Record<string, string> 
 
 /** Port of POST /api/plan-event. Account identity is injected only by the verified web proxy. */
 export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch, clock: () => number = Date.now) {
-  const isRateLimited = createIpRateLimiter(getEnv, clock);
+  const isRateLimited = createIpRateLimiter(getEnv, fetcher, clock);
 
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -44,7 +44,7 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch, clock
     if (!webSecret) return json({ ok: false }, 503);
     if (!constantTimeEqual(presentedSecret, webSecret)) return json({ detail: "Not authorized." }, 401);
 
-    if (isRateLimited(request)) {
+    try {\n      if (await isRateLimited(request)) {
       return json({ detail: "Too many requests. Try again in a minute." }, 429, { "retry-after": "60" });
     }
 
