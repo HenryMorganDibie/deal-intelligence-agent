@@ -423,3 +423,6 @@ verify_jwt = false
 
 [functions.result-feedback]
 verify_jwt = false
+
+[functions.plan-event]
+verify_jwt = false
