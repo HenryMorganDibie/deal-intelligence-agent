@@ -223,8 +223,12 @@ jobs:
             -X OPTIONS "$base/briefs")"
           assert_status 204 brief-options "$brief_options" /dev/null
 
+          deals_unauthenticated="$(curl --silent --output /tmp/deals-unauthenticated.json --write-out '%{http_code}' \
+            "$base/deals?country=NG")"
+          assert_status 401 deals-unauthenticated "$deals_unauthenticated" /tmp/deals-unauthenticated.json
+
           deals_invalid_country="$(curl --silent --output /tmp/deals-invalid-country.json --write-out '%{http_code}' \
-            "$base/deals?country=ZZZ")"
+            -H "x-deal-intel-client: ci-only-web-secret" "$base/deals?country=ZZZ")"
           assert_status 404 deals-invalid-country "$deals_invalid_country" /tmp/deals-invalid-country.json
 
           deals_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
