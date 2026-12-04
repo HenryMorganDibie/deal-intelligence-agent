@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Iterable, Optional
 
 import httpx
+from src.utils.storage import read_text_or_gzip
 
 log = logging.getLogger(__name__)
 
@@ -135,7 +136,7 @@ def load() -> dict:
     global _SNAPSHOT
     if _SNAPSHOT is None:
         try:
-            _SNAPSHOT = json.loads(SNAPSHOT_PATH.read_text())
+            _SNAPSHOT = json.loads(read_text_or_gzip(SNAPSHOT_PATH))
         except (OSError, ValueError):
             _SNAPSHOT = {"records": []}
     return _SNAPSHOT

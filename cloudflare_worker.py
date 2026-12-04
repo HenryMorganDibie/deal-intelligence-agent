@@ -1,15 +1,11 @@
 """Branch-only Cloudflare Python Worker adapter for the existing FastAPI app."""
-import gzip
 import os
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "python_modules" / "src" / "data"
 os.environ.setdefault("DEAL_INTEL_STATIC_DATA_DIR", str(DATA_DIR))
 
-_REFERENCE_CACHE = Path("/tmp/deal-intel-reference-data")
-_REFERENCE_CACHE.mkdir(parents=True, exist_ok=True)
 _APP = None
 
 _ENV_NAMES = (
@@ -43,22 +39,6 @@ def _apply_worker_environment(env):
             continue
         if value is not None:
             os.environ[name] = str(value)
-
-
-def _inflate_reference(filename: str):
-    compressed = DATA_DIR / f"{filename}.gz"
-    if not compressed.exists():
-        return None
-    # Worker isolates may restore their filesystem from a deployment snapshot;
-    # recreate the ephemeral directory in the request isolate before writing.
-    _REFERENCE_CACHE.mkdir(parents=True, exist_ok=True)
-    target = _REFERENCE_CACHE / filename
-    if not target.exists():
-        with gzip.open(compressed, "rb") as source, target.open("wb") as output:
-            shutil.copyfileobj(source, output)
-    if not target.exists():
-        raise RuntimeError(f"Could not stage compressed reference data: {filename}")
-    return target
 
 
 def _load_app():
@@ -146,21 +126,7 @@ def _load_app():
     import starlette.concurrency
     import starlette.routing
 
-    # Import modules before api.index so their paths can be redirected before
-    # any request handler reads the compressed reference snapshots.
-    from src.engines import dfi_disclosures, measured, merger_filings
-    from src import ng_candidates
-
-    for module, attribute, filename in (
-        (dfi_disclosures, "SNAPSHOT_PATH", "dfi_disclosures.json"),
-        (measured, "TABLES_PATH", "measured_outcomes.json"),
-        (merger_filings, "FILINGS_PATH", "merger_filings.json"),
-        (ng_candidates, "PATH", "ng_candidates_2027.json"),
-    ):
-        expanded = _inflate_reference(filename)
-        if expanded is not None:
-            setattr(module, attribute, expanded)
-
+    # Reference-data readers transparently fall back to sibling .json.gz files.
     from api.index import app
     _APP = app
     return _APP
