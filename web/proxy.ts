@@ -180,6 +180,51 @@ async function proxyToResultFeedbackEdge(request: NextRequest): Promise<NextResp
   }
 }
 
+async function proxyToPlanEventEdge(request: NextRequest): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY || !WEB_SECRET) {
+    return NextResponse.json({ detail: "Plan event Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "POST") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  const headers = new Headers({
+    apikey: SUPABASE_KEY,
+    "content-type": request.headers.get("content-type") || "application/json",
+    "x-deal-intel-client": WEB_SECRET,
+  });
+  // Only a JWT verified against Supabase's published signing keys can supply the account ID.
+  const claims = await verify(request.cookies.get(ACCESS)?.value);
+  if (claims?.sub) headers.set("x-deal-intel-user", claims.sub);
+
+  const ip = (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-real-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0]
+  ).trim();
+  if (ip) headers.set("x-deal-intel-client-ip", ip);
+
+  try {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/plan-event`, {
+      method: "POST",
+      headers,
+      body: await request.arrayBuffer(),
+      cache: "no-store",
+    });
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": "no-store",
+        ...(upstream.headers.get("retry-after") ? { "retry-after": upstream.headers.get("retry-after")! } : {}),
+      },
+    });
+  } catch {
+    // Plan-funnel analytics must not break the plans page.
+    return NextResponse.json({ ok: true }, { status: 200, headers: { "cache-control": "no-store" } });
+  }
+}
+
 async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   if (!API_ORIGIN) return NextResponse.json({ detail: "The API is not configured." }, { status: 503 });
   const rest = request.nextUrl.pathname.slice("/api/data/".length);
@@ -235,6 +280,9 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   }
   if (path === "/api/data/feedback" && process.env.SUPABASE_FEEDBACK_EDGE_ENABLED === "1") {
     return await proxyToResultFeedbackEdge(request);
+  }
+  if (path === "/api/data/plan-event" && process.env.SUPABASE_PLAN_EVENT_EDGE_ENABLED === "1") {
+    return await proxyToPlanEventEdge(request);
   }
   if (path.startsWith("/api/data/")) return await proxyToApi(request);
   if (path === "/app" || path.startsWith("/app/")) {             // old links: the short address, permanently
