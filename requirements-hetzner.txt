@@ -1,0 +1,4 @@
+# Hetzner-only ASGI server dependency. Keep requirements.txt unchanged so
+# Vercel's serverless function bundle does not gain an unnecessary dependency.
+-r requirements.txt
+uvicorn[standard]>=0.30.0,<1.0
