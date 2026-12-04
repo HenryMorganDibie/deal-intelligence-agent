@@ -22,7 +22,7 @@ The hosted Supabase project is healthy in `us-east-1`. It currently has no deplo
 | `POST /api/track` | `src/hosted_market.py` | `track` | Handler and RPC contract are covered by local mocks. **Not production-cutover ready:** the existing FastAPI per-IP 120/minute throttle is not reproduced, and Supabase's trusted client-IP header contract must be confirmed before implementing an equivalent distributed limiter. |
 | `GET /api/site-settings` | `src/hosted_market.py` | `site-settings` | Public read-only RPC; safe to cache briefly. No schema change. |
 
-These are source-only candidates. They are not yet wired into the frontend or deployed. Of the two, \`site-settings\` is the first cutover candidate. \`track\` remains blocked on equivalent abuse/rate limiting.
+These are source-only candidates. They are not yet wired into the frontend or deployed. Of the two, `site-settings` is the first cutover candidate. `track` remains blocked on equivalent abuse/rate limiting.
 
 ### Candidates requiring more review before implementation
 
@@ -60,7 +60,7 @@ Before frontend routing is changed, each migrated handler must pass:
 
 ## Current implementation status
 
-- `track`: source scaffold in progress.
-- `site-settings`: source scaffold in progress.
-- CI run \`47329908053\`: 9 contract tests passed (4 site-settings, 5 track); both functions type-check.
+- `track`: handler and validation logic implemented; 9 handler/logic tests pass. Not ready for cutover until equivalent distributed rate limiting is implemented.
+- `site-settings`: handler and normalization logic implemented; 6 handler/logic tests pass. First candidate for isolated preview integration.
+- CI run `47330665794`: 15 tests passed (6 site-settings, 9 track); both functions and their logic modules type-check.
 - No hosted Edge Function deployment and no production database or configuration changes.
