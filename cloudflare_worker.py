@@ -49,10 +49,15 @@ def _inflate_reference(filename: str):
     compressed = DATA_DIR / f"{filename}.gz"
     if not compressed.exists():
         return None
+    # Worker isolates may restore their filesystem from a deployment snapshot;
+    # recreate the ephemeral directory in the request isolate before writing.
+    _REFERENCE_CACHE.mkdir(parents=True, exist_ok=True)
     target = _REFERENCE_CACHE / filename
     if not target.exists():
         with gzip.open(compressed, "rb") as source, target.open("wb") as output:
             shutil.copyfileobj(source, output)
+    if not target.exists():
+        raise RuntimeError(f"Could not stage compressed reference data: {filename}")
     return target
 
 
