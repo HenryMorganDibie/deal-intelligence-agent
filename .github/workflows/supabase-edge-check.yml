@@ -94,6 +94,8 @@ jobs:
         run: deno check supabase/functions/result-feedback/index.ts
       - name: Type-check plan event function
         run: deno check supabase/functions/plan-event/index.ts
+      - name: Type-check signed visible-data functions
+        run: deno check supabase/functions/_shared/visible_cdn.ts supabase/functions/visible-page/index.ts supabase/functions/market-snapshot-page/index.ts
       - name: Run Edge Function handler and logic tests
         run: deno test supabase/functions
 
@@ -184,6 +186,22 @@ jobs:
             -X POST "$base/plan-event" -H 'content-type: application/json' \
             -H 'x-deal-intel-client: wrong-secret' --data '{}')"
           assert_status 401 plan-event "$plan_status" /tmp/plan-event.json
+
+          visible_status="$(curl --silent --output /tmp/visible-page.json --write-out '%{http_code}' \
+            "$base/visible-page?kind=deals&v=ci&since=2026-12-01&limit=10&k=invalid")"
+          assert_status 404 visible-page-unsigned "$visible_status" /tmp/visible-page.json
+
+          snapshot_status="$(curl --silent --output /tmp/market-snapshot-page.json --write-out '%{http_code}' \
+            "$base/market-snapshot-page?kind=quotes&b=2026-12-04T13&k=invalid")"
+          assert_status 404 market-snapshot-page-unsigned "$snapshot_status" /tmp/market-snapshot-page.json
+
+          visible_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/visible-page")"
+          assert_status 204 visible-page-options "$visible_options" /dev/null
+
+          snapshot_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/market-snapshot-page")"
+          assert_status 204 market-snapshot-page-options "$snapshot_options" /dev/null
 
           options_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
             -X OPTIONS "$base/track")"
