@@ -61,6 +61,23 @@ def _load_app():
     if _APP is not None:
         return _APP
 
+    # Python Workers do not provide OS threads. FastAPI/Starlette normally use
+    # AnyIO's thread pool for synchronous helpers, so run those helpers inline
+    # in the request task. This is safe for the Worker event loop because the
+    # adapter is single-threaded; asynchronous network work remains awaitable.
+    async def _run_inline(func, *args, **kwargs):
+        return func(*args, **kwargs)
+
+    import fastapi.concurrency
+    import fastapi.routing
+    import starlette.concurrency
+    import starlette.routing
+
+    fastapi.concurrency.run_in_threadpool = _run_inline
+    fastapi.routing.run_in_threadpool = _run_inline
+    starlette.concurrency.run_in_threadpool = _run_inline
+    starlette.routing.run_in_threadpool = _run_inline
+
     # Import modules before api.index so their paths can be redirected before
     # any request handler reads the compressed reference snapshots.
     from src.engines import dfi_disclosures, measured, merger_filings
