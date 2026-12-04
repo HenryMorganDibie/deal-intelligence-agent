@@ -14,9 +14,6 @@ const corsHeaders = {
   "access-control-max-age": "86400",
 };
 
-type EnvReader = (name: string) => string | undefined;
-type Fetcher = typeof fetch;
-
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -24,21 +21,23 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-export function createHandler(
-  env: EnvReader = (name) => Deno.env.get(name),
-  fetcher: Fetcher = fetch,
-): (request: Request) => Promise<Response> {
+type EnvGetter = (name: string) => string | undefined;
+type Fetcher = typeof fetch;
+
+/** Factory makes the HTTP contract testable without a hosted Supabase project. */
+export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch) {
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
     if (request.method !== "POST") return json({ detail: "Method not allowed." }, 405);
 
-    const supabaseUrl = env("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
-    const supabaseKey = env("SUPABASE_ANON_KEY") ?? env("SUPABASE_PUBLISHABLE_KEY") ?? "";
-    const apiSecret = env("DEAL_INTEL_API_SECRET")?.trim() ?? "";
-    if (!supabaseUrl || !supabaseKey || !apiSecret) return json({ ok: false }, 503);
+    const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
+    const supabaseKey = getEnv("SUPABASE_ANON_KEY") ?? getEnv("SUPABASE_PUBLISHABLE_KEY") ?? "";
+    const apiSecret = getEnv("DEAL_INTEL_API_SECRET")?.trim() ?? "";
+    if (!supabaseUrl || !supabaseKey || !apiSecret) return json({ ok: false });
 
     const parsed = parseTrackPayload(await request.text());
-    if (!parsed.ok) return json({ ok: false }, parsed.status);
+    // The existing FastAPI route deliberately acknowledges invalid beacons with {ok:false}, HTTP 200.
+    if (!parsed.ok) return json({ ok: false });
     const { visitor, path, action, targetId, eventId, referrer, utmSource, utmMedium, utmCampaign, context } = parsed.value;
 
     const headers = {
@@ -84,9 +83,9 @@ export function createHandler(
       }
       return json({ ok: true });
     } catch {
-      return json({ ok: false }, 502);
+      return json({ ok: false });
     }
   };
 }
 
-if (import.meta.main) Deno.serve(createHandler());
+Deno.serve(createHandler((name) => Deno.env.get(name)));
