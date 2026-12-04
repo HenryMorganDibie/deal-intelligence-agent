@@ -35,5 +35,7 @@ jobs:
         run: deno check supabase/functions/site-settings/index.ts supabase/functions/site-settings/logic.ts
       - name: Type-check result feedback function
         run: deno check supabase/functions/result-feedback/index.ts
+      - name: Type-check plan event function
+        run: deno check supabase/functions/plan-event/index.ts
       - name: Run Edge Function handler and logic tests
         run: deno test supabase/functions
