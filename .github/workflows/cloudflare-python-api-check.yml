@@ -6,6 +6,7 @@ on:
       - cloudflare-migration-check
     paths:
       - "api/**"
+      - "cloudflare_worker.py"
       - "src/**"
       - "requirements.txt"
       - "pyproject.toml"
