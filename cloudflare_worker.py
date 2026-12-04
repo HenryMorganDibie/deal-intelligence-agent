@@ -136,12 +136,19 @@ def _load_app():
 
 from workers import WorkerEntrypoint, Response, asgi
 
+# Preload FastAPI and its route modules during Worker startup. Cloudflare Free
+# has a 10 ms per-request CPU budget; doing this lazy import on the first HTTP
+# request exceeds that budget. Startup has its own initialization allowance.
+_APP = _load_app()
+
 
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         try:
             _apply_worker_environment(self.env)
             app = _load_app()
+            from api.index import configure_worker_runtime
+            configure_worker_runtime()
             return await asgi.fetch(app, request.js_object, self.env)
         except Exception as exc:
             # Never return exception details or environment-derived values to callers.
