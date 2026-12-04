@@ -22,7 +22,7 @@ The hosted Supabase project is healthy in `us-east-1`. It currently has no deplo
 | `POST /api/track` | `src/hosted_market.py` | `track` | Small validated payload; invokes existing tracking RPCs. Public endpoint; requires input validation and API-secret-backed RPC calls. |
 | `GET /api/site-settings` | `src/hosted_market.py` | `site-settings` | Public read-only RPC; safe to cache briefly. No schema change. |
 
-These are source-only candidates. They are not yet wired into the frontend or deployed.
+These are source-only candidates. They are not yet wired into the frontend or deployed. Of the two, \`site-settings\` is the first cutover candidate. \`track\` remains blocked on equivalent abuse/rate limiting.
 
 ### Candidates requiring more review before implementation
 
