@@ -63,6 +63,21 @@ jobs:
       - name: Set up gcloud
         uses: google-github-actions/setup-gcloud@v2
 
+      - name: Create least-privilege Cloud Run runtime identity
+        run: |
+          set -euo pipefail
+          RUNTIME_SA="deal-intel-api-runtime@${GCP_PROJECT_ID}.iam.gserviceaccount.com"
+          if ! gcloud iam service-accounts describe "$RUNTIME_SA" --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+            gcloud iam service-accounts create deal-intel-api-runtime \
+              --display-name="Deal Intelligence API preview runtime" \
+              --project "$GCP_PROJECT_ID" >/dev/null
+          fi
+          gcloud iam service-accounts add-iam-policy-binding "$RUNTIME_SA" \
+            --member="serviceAccount:$GCP_SERVICE_ACCOUNT" \
+            --role="roles/iam.serviceAccountUser" \
+            --project "$GCP_PROJECT_ID" >/dev/null
+          echo "GCP_RUNTIME_SERVICE_ACCOUNT=$RUNTIME_SA" >> "$GITHUB_ENV"
+
       - name: Store API secrets in Secret Manager
         run: |
           set -euo pipefail
