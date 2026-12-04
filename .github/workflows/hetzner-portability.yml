@@ -1,0 +1,87 @@
+name: Portable hosting validation
+
+on:
+  push:
+    branches: [feat/hetzner-portable-hosting]
+    paths:
+      - "api/**"
+      - "src/**"
+      - "requirements*.txt"
+      - "deploy/hetzner/**"
+      - "web/**"
+      - ".github/workflows/hetzner-portability.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "api/**"
+      - "src/**"
+      - "requirements*.txt"
+      - "deploy/hetzner/**"
+      - "web/**"
+      - ".github/workflows/hetzner-portability.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portable-hosting-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare placeholder environment files
+        run: |
+          cp deploy/hetzner/.env.api.example deploy/hetzner/.env.api
+      - name: Validate API-only Compose and Tunnel configuration
+        run: docker compose --env-file deploy/hetzner/.env.tunnel.example --file deploy/hetzner/compose.yaml config --quiet
+      - name: Build combined FastAPI image
+        run: docker build --file deploy/hetzner/Dockerfile.api --tag deal-intelligence-api:ci .
+      - name: Start API container and verify health
+        run: |
+          docker run --detach --name deal-intel-api-ci --publish 127.0.0.1:18000:8000 \
+            --env SUPABASE_URL=https://ci-project.supabase.co \
+            --env SUPABASE_PUBLISHABLE_KEY=ci-publishable-key \
+            --env DEAL_INTEL_API_SECRET=ci-api-secret \
+            --env CRON_SECRET=ci-cron-secret \
+            deal-intelligence-api:ci
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:18000/api/health > /tmp/deal-intel-health.json; then break; fi
+            sleep 2
+          done
+          test -s /tmp/deal-intel-health.json || { docker logs deal-intel-api-ci; exit 1; }
+          python -c "import json; d=json.load(open('/tmp/deal-intel-health.json')); assert d['ok'] and d['configured']; print(d)"
+          docker rm --force deal-intel-api-ci
+
+  cloudflare-frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check TypeScript
+        run: npm run typecheck
+      - name: Run existing frontend tests
+        run: npm run test:markets
+      - name: Check Next.js compatibility
+        run: npx --yes vinext check
+      - name: Build Cloudflare Worker (no deployment)
+        env:
+          NEXT_PUBLIC_API_URL: https://api.deal-intelligence.app
+          NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
+          NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+        run: npm run build:vinext

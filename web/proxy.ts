@@ -81,7 +81,7 @@ async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   headers.delete("authorization");
   if (WEB_SECRET) headers.set("x-deal-intel-client", WEB_SECRET);
   // NextRequest.ip was removed in Next 15; Vercel sets x-real-ip and x-forwarded-for.
-  const ip = (request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "").split(",")[0]).trim();
+  const ip = (request.headers.get("cf-connecting-ip") || request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "").split(",")[0]).trim();
   if (ip) headers.set("x-deal-intel-client-ip", ip);
   else headers.delete("x-deal-intel-client-ip");
   return NextResponse.rewrite(target, { request: { headers } });
