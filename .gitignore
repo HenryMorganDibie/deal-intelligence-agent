@@ -6,3 +6,8 @@ __pycache__/
 .env
 .env*.local
 .vercel
+# Local production deployment secrets
+deploy/hetzner/.env.api
+deploy/hetzner/.env.tunnel
+web/.dev.vars
+web/.dev.vars.*
