@@ -49,7 +49,7 @@ jobs:
           PGPASSWORD: postgres
         run: |
           psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
-          CREATE SCHEMA private;
+          CREATE ROLE anon NOLOGIN;\n          CREATE ROLE authenticated NOLOGIN;\n          CREATE SCHEMA private;
           CREATE FUNCTION private.check_secret(secret text) RETURNS void
           LANGUAGE plpgsql AS $$
           BEGIN
