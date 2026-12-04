@@ -44,8 +44,13 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch, clock
     if (!webSecret) return json({ ok: false }, 503);
     if (!constantTimeEqual(presentedSecret, webSecret)) return json({ detail: "Not authorized." }, 401);
 
-    try {\n      if (await isRateLimited(request)) {
-      return json({ detail: "Too many requests. Try again in a minute." }, 429, { "retry-after": "60" });
+    try {
+      if (await isRateLimited(request)) {
+        return json({ detail: "Too many requests. Try again in a minute." }, 429, { "retry-after": "60" });
+      }
+    } catch {
+      // Plan-event analytics are intentionally fail-open, matching the existing Python endpoint.
+      return json({ ok: true });
     }
 
     let body: Record<string, unknown>;
