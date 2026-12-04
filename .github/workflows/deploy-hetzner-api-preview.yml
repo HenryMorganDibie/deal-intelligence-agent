@@ -114,7 +114,8 @@ jobs:
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --build
             for attempt in $(seq 1 45); do
-              if sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps --format json | grep -q "\\"Health\\":\\"healthy\\""; then
+              api_id="$(sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps -q api)"
+              if [ -n "$api_id" ] && [ "$(sudo docker inspect --format '{{.State.Health.Status}}' "$api_id")" = "healthy" ]; then
                 echo "API container reports healthy."
                 exit 0
               fi
