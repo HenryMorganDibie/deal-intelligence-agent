@@ -149,7 +149,20 @@ jobs:
           assert payload.get("ok") is True
           assert payload.get("configured") is True
           PY
-          for path in "/api/countries" "/api/deals?limit=5&chronological=true" "/api/investors?limit=5" "/api/countries/NG"; do
+          for path in \
+            "/api/currencies" \
+            "/api/coverage" \
+            "/api/countries" \
+            "/api/deals?limit=5&chronological=true" \
+            "/api/investors?limit=5" \
+            "/api/countries/NG" \
+            "/api/events?limit=5" \
+            "/api/funds?limit=5" \
+            "/api/companies/directory?limit=5" \
+            "/api/markets/overview" \
+            "/api/valuation/cost-of-equity?country=NG" \
+            "/api/pulse" \
+            "/api/opportunities?limit=5"; do
             output="$RUNNER_TEMP/api-response.json"
             status="$(curl --silent --output "$output" --write-out '%{http_code}' \
               --connect-timeout 3 --max-time 60 \
@@ -161,5 +174,19 @@ jobs:
               echo
               exit 1
             fi
+            python - "$output" "$path" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          path = sys.argv[2]
+          if path == "/api/countries":
+              assert isinstance(payload.get("countries"), list) and len(payload["countries"]) == 54
+          elif path.startswith("/api/deals"):
+              assert isinstance(payload.get("deals"), list)
+          elif path.startswith("/api/investors"):
+              assert isinstance(payload.get("investors"), list)
+              assert isinstance(payload.get("registry"), list)
+          elif path == "/api/countries/NG":
+              assert payload.get("country", {}).get("iso2") == "NG"
+          PY
           done
           echo "CLOUD_RUN_API_URL=$SERVICE_URL" >> "$GITHUB_STEP_SUMMARY"
