@@ -1,97 +1,64 @@
-# Hetzner portability migration
+# Cloudflare frontend + Hetzner API portability plan
 
-Status: web/API containers, Compose and Caddy scaffolds committed; CI validation in progress  
+Status: isolated implementation and CI validation in progress  
 Working branch: `feat/hetzner-portable-hosting`  
-Production status: unchanged. This branch does not switch DNS, deploy to a server, or modify Vercel projects.
+Production status: unchanged. No server, tunnel, DNS, Supabase or Vercel production settings have been changed.
 
-## Goals
+## Target architecture
 
-- Run the existing Next.js web app and FastAPI API on a general-purpose Linux host.
-- Keep Supabase as the managed Postgres/Auth platform.
-- Keep GitHub Actions as the existing collection, refresh, evaluation, and maintenance runner where practical.
-- Preserve Vercel project configuration and a clean return to Vercel Hobby.
-- Keep host-specific details in deployment files and environment configuration, not application business logic.
+- **Frontend:** existing Next.js application deployed to Cloudflare Workers using the Vinext compatibility layer and Cloudflare Vite plugin. Static assets are served through the Worker asset binding; the cache adapter uses Workers Cache and KV.
+- **Python API:** the combined FastAPI application runs alone in one small Hetzner Cloud VM under Uvicorn.
+- **Private connectivity:** Cloudflare Tunnel runs beside the API in Docker Compose. No API port is exposed publicly on the VM. Configure the tunnel hostname `api.deal-intelligence.app` to route to `http://api:8000` on the Compose network.
+- **Data:** Supabase remains the database, authentication and storage platform. No database migration or Supabase plan change is part of this work.
+- **Vercel:** existing root and web Vercel configs remain unchanged for a future return.
 
-## Repository facts confirmed
+## Cost intent
 
-- The web application is a Next.js 16 app under `web/`, with Node.js `>=20.9`.
-- The web app has a separate Vercel configuration at `web/vercel.json`.
-- The API is FastAPI. The primary app is `api/index.py`; two auxiliary FastAPI apps are `api/market_snapshot.py` and `api/visible_page.py`.
-- The root Vercel config sets a 180-second function limit for `api/index.py`, a 300-second limit for `api/market_snapshot.py`, and a weekday market-snapshot cron.
-- The market snapshot app was placed in Paris on Vercel because at least one exchange source returned 403 from the US region. A European Hetzner region is therefore the first region to evaluate.
-- The root `requirements.txt` is the deliberately small hosted API dependency set. It does not include an ASGI server because Vercel supplies the function runtime.
-- `requirements-hetzner.txt` adds Uvicorn without changing Vercel's `requirements.txt`.
-- The web app calls the API using `NEXT_PUBLIC_API_URL`; its public site URL is configured with `NEXT_PUBLIC_SITE_URL`. These public values are compiled into Next.js at build time.
-- The web app also uses server-only configuration including `DEAL_INTEL_WEB_SECRET`, `AUTH_STATE_SECRET`, Supabase credentials, and other integration secrets. Inject these at runtime; never bake them into images.
-- The README describes GitHub Actions as the runner for many ingestion, refresh, enrichment, evaluation, and maintenance jobs. Those jobs should not be blindly duplicated as host cron tasks.
-- The API defaults `DEAL_INTEL_DATA_DIR` to a temporary directory for Vercel. The container sets it to `/data`; this directory must be mounted to persistent storage if any local runtime data is required.
-- The API uses proxy-derived client IPs for rate limiting. The reverse proxy must be the only public path to the container, and forwarded headers must only be trusted from that proxy.
-- The web app imports Vercel Analytics. It is telemetry rather than core application hosting and must be reviewed for graceful operation outside Vercel.
+Use the smallest Hetzner instance that passes API memory and workload tests. The previously checked CX23 starting price was €5.49/month, with IPv4 optional at €0.50/month; the tunnel design does not require opening an inbound API port or purchasing a public IPv4 solely for the API. Prices exclude applicable taxes and must be confirmed at checkout. Cloudflare Workers may fit the Free plan only while usage and feature quotas remain within its current limits; verify the account's plan and usage before production deployment.
 
-## Initial implementation
+## Repository facts
 
-- `web/Dockerfile.hetzner` builds and runs the existing Next.js app as a non-root user.
-- `web/.dockerignore` excludes local build artifacts and secrets from the web image context.
-- `requirements-hetzner.txt` adds Uvicorn while preserving the Vercel dependency list.
-- `api/hetzner.py` combines the three existing FastAPI route sets into one ASGI app without changing their original route paths.
-- `deploy/hetzner/Dockerfile.api` builds the combined API as a non-root Python 3.13 container with a health check and a configurable persistent data directory.
-- `deploy/hetzner/compose.yaml` runs web, API and Caddy with private service networking and a named data volume.
-- `deploy/hetzner/Caddyfile` routes the two production domains and provisions HTTPS automatically.
-- `.env.*.example` files document the separate build-time, API runtime and web runtime settings. Real secret files are intentionally not committed.
-- Root `.dockerignore` excludes development artifacts and secrets but retains runtime data files, docs and evaluation assets.
+- The web app is Next.js 16 under `web/`.
+- The API entry point is `api/index.py`; the auxiliary market snapshot and visible-page FastAPI routers are included by `api/hetzner.py`.
+- The API is built from `deploy/hetzner/Dockerfile.api`, with Uvicorn added only through `requirements-hetzner.txt`; Vercel's existing dependency/runtime setup is preserved.
+- The frontend API origin is compiled from `NEXT_PUBLIC_API_URL`; production target is `https://api.deal-intelligence.app`.
+- The frontend Worker needs server-only `DEAL_INTEL_WEB_SECRET` and `AUTH_STATE_SECRET`. These must be stored as Cloudflare Worker secrets, never as public variables or committed files.
+- The API keeps `DEAL_INTEL_API_SECRET`, `CRON_SECRET`, Supabase credentials and optional provider keys in the Hetzner-only environment file.
+- GitHub Actions remain the scheduler for existing ingestion, refresh, enrichment and maintenance workflows. Do not duplicate them with VM cron jobs.
+- The root Vercel config includes a weekday market-snapshot cron. Disable it only after the Hetzner API becomes primary; re-enable it when returning to Vercel to avoid missed or duplicate scheduled work.
 
-## Migration sequence
+## Implementation
 
-1. **Finish runtime audit.** Inventory every environment variable, filesystem write, source-data file and external integration.
-2. **Validate images in CI.** Build both containers from clean checkout. Resolve all build failures before provisioning a server.
-3. **Validate Compose.** Copy the three example environment files to `.env.build`, `.env.api`, and `.env.web`; fill them from existing project settings; run `docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml config` before starting anything.
-4. **Externalize scheduled work deliberately.** Keep GitHub Actions as the scheduler for existing workflows. The root Vercel config also has one weekday market-snapshot cron; disable that Vercel cron while Hetzner is primary to avoid duplicate execution, then re-enable it when returning to Vercel Hobby.
-5. **Add deployment automation.** Use GitHub Actions and protected environment secrets. Never put production secrets in the repository or Docker build arguments.
-6. **Test without touching production.** Exercise sign-in/session refresh, API proxying, CORS, research, deals, markets, portfolios, billing callbacks, cron authentication, uploads/exports, and restart behavior.
-7. **Cut over only after acceptance.** Back up configuration, test both domains, then switch DNS/reverse-proxy routing with a rollback plan.
+- `web/cloudflare.config.ts` and `web/vite.config.ts` configure the Worker build, asset binding and cache adapters.
+- `web/package.json` and its lockfile add the Vinext/Cloudflare toolchain without removing the existing Next.js scripts.
+- `web/proxy.ts` accepts Cloudflare's `cf-connecting-ip` header while preserving the Vercel fallback; the API receives visitor IP only through the authenticated server-side proxy.
+- `deploy/hetzner/compose.yaml` runs only FastAPI and cloudflared. It does not build or run the frontend and exposes no public API port.
+- `deploy/hetzner/.env.api.example` and `.env.tunnel.example` contain placeholders only. Real values stay on the server.
 
-## Vercel Hobby return path
+## Validation and cutover sequence
 
-- Keep `vercel.json`, `web/vercel.json`, the Vercel ignore scripts, and both existing Vercel project definitions.
-- Keep web and API deployables independently buildable.
-- Keep the frontend API origin configurable through `NEXT_PUBLIC_API_URL`.
-- Keep API business logic independent of the host. Vercel continues using its existing function adapters; Hetzner runs the combined app under Uvicorn.
-- Persistent workers and long-running schedules remain optional. On Hobby, use supported GitHub Actions/managed scheduling and serverless-compatible endpoints.
-- Do not merge this branch or change production DNS until the user explicitly approves the completed migration.
+1. Build and test the Cloudflare Worker from a clean checkout, without deploying it.
+2. Build the API image, validate Compose, start it with CI-only credentials and verify `/api/health`.
+3. Confirm the API image fits the smallest proposed VM by measuring peak memory during representative API requests.
+4. Configure a Cloudflare Tunnel in the Cloudflare dashboard and save its token in the server-only `.env.tunnel` file.
+5. Deploy the API and tunnel on Hetzner; confirm health and the API hostname through the tunnel.
+6. Deploy an isolated Cloudflare Worker preview using the Hetzner API URL and real Worker secrets.
+7. Test public pages, login/session refresh, MFA/profile gating, deals, markets, companies, investors, countries, research, write workflows, and authenticated API proxying.
+8. Only after all acceptance checks pass, plan production Worker deployment and DNS/domain attachment. This requires explicit user approval.
 
-## Open checks / decisions
+## Vercel return path
 
-- Verify Vercel Analytics behavior outside Vercel.
-- Review whether the current per-process in-memory rate limiter needs a shared limiter when running multiple API workers. Start with one worker unless this is resolved.
-- Review filesystem writes and confirm whether `/data` needs persistence or can be ephemeral.
-- Select a Hetzner region and instance only after measuring CPU/RAM use and latency to the primary users.
-- Decide whether Cloudflare will proxy both domains and manage TLS at the edge, with origin-only access enforced on the server.
-- No server has been purchased or provisioned; monthly cost begins only after the user approves a server.
+- Keep `vercel.json`, `web/vercel.json`, existing Vercel adapters and deployment configuration untouched.
+- Restore the Vercel frontend/API deployment and `NEXT_PUBLIC_API_URL` value when returning.
+- Re-enable the Vercel market-snapshot cron when Vercel is primary.
+- Keep the same Supabase project and data; no data migration should be needed.
+- Do not merge or change production DNS until the user explicitly approves.
 
 ## Acceptance criteria
 
-- A clean checkout builds both containers from documented commands.
-- The API and web health checks pass after restart.
-- No production secrets are present in image layers or repository files.
-- The existing Supabase project and data remain untouched.
-- A tested Vercel redeployment procedure remains available.
-- Production domains can be switched back without code changes or data migration.
-
-
-## First deployment commands (after a server is approved)
-
-From the repository root on the server:
-
-```bash
-cp deploy/hetzner/.env.build.example deploy/hetzner/.env.build
-cp deploy/hetzner/.env.api.example deploy/hetzner/.env.api
-cp deploy/hetzner/.env.web.example deploy/hetzner/.env.web
-# Edit the three local files; do not commit them.
-docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml config
-docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml up -d --build
-docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml ps
-```
-
-Open only TCP 80 and 443 to the internet. Keep ports 3000 and 8000 private to the Docker network. Point the apex web domain and API subdomain to the server before expecting Caddy to issue certificates. Keep Cloudflare proxy/TLS mode consistent with the Caddy origin certificate.
-
-The deployment has not been executed because no Hetzner server or production environment credentials have been provisioned.
+- Cloudflare Worker build and tests pass on a clean checkout.
+- Hetzner API image builds and passes its health check.
+- The API is reachable only through Cloudflare Tunnel, not a public VM port.
+- Authenticated frontend proxy requests preserve verified user identity and visitor rate-limit identity.
+- No production secrets are committed or baked into image layers.
+- Supabase and Vercel production configuration remain unchanged.
