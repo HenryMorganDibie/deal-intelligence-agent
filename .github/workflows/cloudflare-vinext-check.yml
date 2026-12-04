@@ -328,5 +328,7 @@ jobs:
             echo "Cloudflare source configuration is already persisted."
           else
             git commit -m "Persist tested Cloudflare Worker configuration"
+            git fetch origin cloudflare-migration-check
+            git rebase origin/cloudflare-migration-check
             git push origin HEAD:cloudflare-migration-check
           fi
