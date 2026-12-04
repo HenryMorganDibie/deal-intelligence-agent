@@ -14,9 +14,14 @@ def test_combined_api_health_route() -> None:
 
 
 def test_combined_api_includes_auxiliary_routes() -> None:
-    paths = {route.path for route in app.routes}
-    assert "/api/cron/market-snapshot" in paths
-    assert "/api/cron/market-intraday" in paths
-    assert "/api/cron/market-instruments" in paths
-    assert visible_cdn.PATH in paths
-    assert visible_cdn.SNAPSHOT_PATH in paths
+    # Cron handlers reject unauthenticated requests before doing any work;
+    # visible-page handlers return validation errors when query parameters are absent.
+    for path in (
+        "/api/cron/market-snapshot",
+        "/api/cron/market-intraday",
+        "/api/cron/market-instruments",
+    ):
+        assert client.get(path).status_code in (401, 503)
+
+    assert client.get(visible_cdn.PATH).status_code == 422
+    assert client.get(visible_cdn.SNAPSHOT_PATH).status_code == 422
