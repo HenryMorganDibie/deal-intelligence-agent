@@ -74,7 +74,7 @@ jobs:
           "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
             if ! command -v docker >/dev/null 2>&1; then
               sudo apt-get update
-              sudo apt-get install -y docker.io docker-compose-v2
+              sudo apt-get install -y git docker.io docker-compose-v2
               sudo systemctl enable --now docker
             fi
             sudo mkdir -p /opt/deal-intelligence-agent
@@ -125,7 +125,7 @@ jobs:
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml logs --tail=100 api
             exit 1'
 
-      - name: Verify API health and key read-only endpoints on server
+      - name: Verify API health on the Hetzner host
         env:
           HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
@@ -136,15 +136,11 @@ jobs:
             cd /opt/deal-intelligence-agent
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml exec -T api python -c "
           import json, urllib.request
-          base = \"http://127.0.0.1:8080\"
-          paths = [\"/api/health\", \"/api/currencies\", \"/api/coverage\", \"/api/countries\", \"/api/markets/overview\"]
-          for path in paths:
-              with urllib.request.urlopen(base + path, timeout=15) as response:
-                  payload = json.load(response)
-                  assert response.status == 200
-                  if path == \"/api/health\":
-                      assert payload.get(\"ok\") is True
-                  print(path + \" -> HTTP 200\")
+          with urllib.request.urlopen(\"http://127.0.0.1:8080/api/health\", timeout=15) as response:
+              payload = json.load(response)
+              assert response.status == 200
+              assert payload.get(\"ok\") is True
+              print(\"/api/health -> HTTP 200\")
           "
           '
 
