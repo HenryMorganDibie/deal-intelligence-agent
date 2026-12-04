@@ -14,21 +14,71 @@ const corsHeaders = {
   "access-control-max-age": "86400",
 };
 
-function json(body: unknown, status = 200): Response {
+function json(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...corsHeaders, "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    headers: {
+      ...corsHeaders,
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      ...extraHeaders,
+    },
   });
 }
 
 type EnvGetter = (name: string) => string | undefined;
 type Fetcher = typeof fetch;
+type Clock = () => number;
 
-/** Factory makes the HTTP contract testable without a hosted Supabase project. */
-export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch) {
+interface WindowCount {
+  minute: number;
+  count: number;
+}
+
+function clientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for") ?? "";
+  const firstForwarded = forwarded.split(",")[0].trim();
+  return firstForwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+/** Factory keeps HTTP, RPC, and rate-limit behavior testable without a hosted project. */
+export function createHandler(
+  getEnv: EnvGetter,
+  fetcher: Fetcher = fetch,
+  clock: Clock = Date.now,
+) {
+  const windows = new Map<string, WindowCount>();
+  const configuredLimit = Number(getEnv("DEAL_INTEL_IP_PER_MINUTE") ?? "120");
+  const perMinute = Number.isFinite(configuredLimit) && configuredLimit >= 0
+    ? Math.floor(configuredLimit)
+    : 120;
+
+  function isRateLimited(ip: string, now: number): boolean {
+    if (perMinute === 0) return false;
+    const minute = Math.floor(now / 60_000);
+    const current = windows.get(ip);
+    const count = current?.minute === minute ? current.count + 1 : 1;
+    windows.set(ip, { minute, count });
+
+    if (windows.size > 5000) {
+      for (const [key, value] of windows) {
+        if (value.minute !== minute) windows.delete(key);
+      }
+    }
+    return count > perMinute;
+  }
+
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
     if (request.method !== "POST") return json({ detail: "Method not allowed." }, 405);
+
+    if (isRateLimited(clientIp(request), clock())) {
+      return json(
+        { detail: "Too many requests. Try again in a minute." },
+        429,
+        { "retry-after": "60" },
+      );
+    }
 
     const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
     const supabaseKey = getEnv("SUPABASE_ANON_KEY") ?? getEnv("SUPABASE_PUBLISHABLE_KEY") ?? "";
@@ -36,7 +86,7 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch) {
     if (!supabaseUrl || !supabaseKey || !apiSecret) return json({ ok: false });
 
     const parsed = parseTrackPayload(await request.text());
-    // The existing FastAPI route deliberately acknowledges invalid beacons with {ok:false}, HTTP 200.
+    // The existing FastAPI route acknowledges invalid beacons with {ok:false}, HTTP 200.
     if (!parsed.ok) return json({ ok: false });
     const { visitor, path, action, targetId, eventId, referrer, utmSource, utmMedium, utmCampaign, context } = parsed.value;
 
@@ -88,4 +138,4 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch) {
   };
 }
 
-if (import.meta.main) if (import.meta.main) if (import.meta.main) Deno.serve(createHandler((name) => Deno.env.get(name)));
+if (import.meta.main) Deno.serve(createHandler((name) => Deno.env.get(name)));
