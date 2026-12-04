@@ -14,7 +14,7 @@ Production status: unchanged. No server, tunnel, DNS, Supabase or Vercel product
 
 ## Cost intent
 
-Use the smallest Hetzner instance that passes API memory and workload tests. The previously checked CX23 starting price was €5.49/month, with IPv4 optional at €0.50/month; the tunnel design does not require opening an inbound API port or purchasing a public IPv4 solely for the API. Prices exclude applicable taxes and must be confirmed at checkout. Cloudflare Workers may fit the Free plan only while usage and feature quotas remain within its current limits; verify the account's plan and usage before production deployment.
+Use the smallest Hetzner instance that passes API memory and workload tests. The previously checked CX23 starting price was €5.49/month, plus €0.50/month for IPv4, giving a conservative starting budget of €5.99/month before applicable taxes. Although Cloudflare Tunnel removes the need for inbound public access, retain the IPv4 line item until we verify the VM can reach Supabase and required upstream providers over IPv6 alone. Prices must be confirmed at checkout. Cloudflare Workers may fit the Free plan only while usage and feature quotas remain within its current limits; verify the account's plan and usage before production deployment.
 
 ## Repository facts
 
