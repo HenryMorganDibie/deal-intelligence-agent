@@ -50,16 +50,20 @@ jobs:
       - name: Install existing frontend dependencies
         run: npm ci
 
-      - name: Capture baseline npm audit report
-        run: npm audit --json > npm-audit-before-vinext.json || true
-
-      - name: Test targeted fixes for original application vulnerabilities in CI only
+      - name: Audit committed frontend and Cloudflare dependencies
         run: |
-          npm install --save-dev postcss@8.5.34
-          npm audit fix || true
-          npm audit --json > npm-audit-after-app-fixes.json || true
+          npm audit --json > npm-audit-before-vinext.json || true
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("npm-audit-before-vinext.json", "utf8"));
+          const vulnerabilities = report.metadata?.vulnerabilities || {};
+          console.log("Committed dependency audit:", vulnerabilities);
+          if ((vulnerabilities.total || 0) > 0) {
+            throw new Error("Committed frontend/toolchain dependencies have npm advisories.");
+          }
+          NODE
 
-      - name: Verify application after targeted dependency remediation
+      - name: Verify application tests
         run: |
           npm run typecheck
           npm run test:markets
@@ -70,22 +74,11 @@ jobs:
       - name: Type-check existing Next.js application
         run: npm run typecheck
 
-      - name: Align Node.js type definitions with Vite 8 in CI workspace only
-        run: npm install --save-dev @types/node@^22.12.0
-
-      - name: Re-run type-check with Cloudflare toolchain dependencies
-        run: npm run typecheck
-
-      - name: Initialise vinext in the CI workspace only
-        run: >-
-          npx --yes vinext init
-          --platform=cloudflare
-          --name=deal-intelligence-frontend
-          --cdn-cache=workers-cache
-          --data-cache=kv
-          --image-optimization=none
-          --no-prerender
-          --no-warm-cache
+      - name: Verify committed vinext and Cloudflare configuration
+        run: |
+          test -f vite.config.ts
+          test -f cloudflare.config.ts
+          npm run typecheck
 
       - name: Preserve the Cloudflare cache Worker exports
         run: |
@@ -175,37 +168,6 @@ jobs:
           writeFileSync(ignorePath, ignore);
           NODE
 
-      - name: Pin patched Cloudflare toolchain dependencies in CI only
-        run: |
-          npm install --save-dev --save-exact vite@8.3.3 --no-audit
-          node --input-type=module <<'NODE'
-          import { readFileSync, writeFileSync } from "node:fs";
-          const path = "package.json";
-          const pkg = JSON.parse(readFileSync(path, "utf8"));
-          pkg.overrides = {
-            ...(pkg.overrides || {}),
-            cf: {
-              ...(pkg.overrides?.cf || {}),
-              "@cloudflare/runtime-types": "0.1.38",
-              miniflare: "5.20261201.0-beta"
-            },
-            ws: "8.23.1",
-            fflate: "0.7.5"
-          };
-          writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
-          NODE
-          npm install --no-audit
-          npm audit --json > npm-audit-after-toolchain-fixes.json || true
-          node --input-type=module <<'NODE'
-          import fs from "node:fs";
-          const report = JSON.parse(fs.readFileSync("npm-audit-after-toolchain-fixes.json", "utf8"));
-          const vulnerabilities = report.metadata?.vulnerabilities || {};
-          console.log("Cloudflare toolchain audit summary:", vulnerabilities);
-          if ((vulnerabilities.high || 0) > 0 || (vulnerabilities.critical || 0) > 0) {
-            throw new Error("High or critical npm advisories remain in the Cloudflare build toolchain.");
-          }
-          NODE
-
       - name: Re-check and build Cloudflare Worker
         env:
           NEXT_PUBLIC_API_URL: https://api.deal-intelligence.app
@@ -284,51 +246,7 @@ jobs:
             web/tsconfig.json
             web/.gitignore
             web/npm-audit-before-vinext.json
-            web/npm-audit-after-app-fixes.json
-            web/npm-audit-after-toolchain-fixes.json
             web/npm-audit-after-vinext.json
           if-no-files-found: warn
           retention-days: 7
           include-hidden-files: true
-
-  persist-config:
-    name: Persist tested Cloudflare source configuration to migration branch
-    needs: compatibility
-    if: github.event_name == 'push' && github.ref == 'refs/heads/cloudflare-migration-check'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Check out migration branch
-        uses: actions/checkout@v4
-        with:
-          ref: cloudflare-migration-check
-
-      - name: Download tested Cloudflare configuration
-        uses: actions/download-artifact@v4
-        with:
-          name: cloudflare-vinext-generated-config
-          path: ${{ runner.temp }}/cloudflare-vinext-generated-config
-
-      - name: Commit the tested Worker setup and patched dependency lock
-        env:
-          ARTIFACT_DIR: ${{ runner.temp }}/cloudflare-vinext-generated-config
-        run: |
-          set -euo pipefail
-          cp "$ARTIFACT_DIR/package.json" web/package.json
-          cp "$ARTIFACT_DIR/package-lock.json" web/package-lock.json
-          cp "$ARTIFACT_DIR/vite.config.ts" web/vite.config.ts
-          cp "$ARTIFACT_DIR/cloudflare.config.ts" web/cloudflare.config.ts
-          cp "$ARTIFACT_DIR/tsconfig.json" web/tsconfig.json
-          cp "$ARTIFACT_DIR/.gitignore" web/.gitignore
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/package.json web/package-lock.json web/vite.config.ts web/cloudflare.config.ts web/tsconfig.json web/.gitignore
-          if git diff --cached --quiet; then
-            echo "Cloudflare source configuration is already persisted."
-          else
-            git commit -m "Persist tested Cloudflare Worker configuration"
-            git fetch origin cloudflare-migration-check
-            git rebase origin/cloudflare-migration-check
-            git push origin HEAD:cloudflare-migration-check
-          fi
