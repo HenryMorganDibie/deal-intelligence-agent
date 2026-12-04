@@ -54,6 +54,10 @@ jobs:
           # Vercel-specific requirements.txt is present at the project root.
           # Move it only inside this runner; the cleanup step restores it.
           mv requirements.txt "$RUNNER_TEMP/vercel-requirements.txt"
+          uv run pywrangler sync
+          mkdir -p python_modules/src
+          cp -a src/data python_modules/src/data
+          test -f python_modules/src/data/ng_lgas.json
           uv run pywrangler dev --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/python-worker.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/python-worker.pid"
 
