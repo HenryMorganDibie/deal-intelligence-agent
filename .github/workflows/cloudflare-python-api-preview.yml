@@ -126,6 +126,32 @@ jobs:
           PREVIEW_URL: https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev
         run: |
           set -euo pipefail
+          TAIL_LOG="$RUNNER_TEMP/cloudflare-worker-tail.jsonl"
+          uv run pywrangler tail deal-intelligence-python-api-preview --status error --format json --sampling-rate 1 > "$TAIL_LOG" 2>&1 &
+          TAIL_PID=$!
+          cleanup_tail() {
+            kill "$TAIL_PID" 2>/dev/null || true
+            wait "$TAIL_PID" 2>/dev/null || true
+            echo "Sanitized Cloudflare Worker exception diagnostics:"
+            python - "$TAIL_LOG" <<'PY'
+          import json, sys
+          for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
+              try:
+                  event = json.loads(line)
+              except Exception:
+                  continue
+              request = (event.get("event") or {}).get("request") or {}
+              print(json.dumps({
+                  "outcome": event.get("outcome"),
+                  "exceptions": event.get("exceptions"),
+                  "url": request.get("url"),
+                  "method": request.get("method"),
+                  "timestamp": event.get("eventTimestamp"),
+              }))
+          PY
+          }
+          trap cleanup_tail EXIT
+          sleep 4
           request() {
             local path="$1"
             local output="$RUNNER_TEMP/response.json"
