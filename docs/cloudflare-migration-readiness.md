@@ -9,7 +9,7 @@
 - Frontend TypeScript, market tests, compatibility scan and committed dependency audit pass.
 - The existing FastAPI app works in the local PyWrangler runtime for the health and representative read routes.
 - Supabase Edge Function source tests, Deno type checks, PostgreSQL migration integration tests and local Supabase Edge Runtime smoke tests passed.
-- A portable Python API Docker image is committed. Container validation run `47357965045` built the image and returned HTTP 200 for authenticated health, countries, deals, investors and Nigeria country-detail smoke tests against the existing Supabase project.
+- A portable Python API Docker image is committed. Container validation run `47359452368` built the image, validated the Oracle Compose/Tunnel configuration, built an ARM64 image for Oracle Ampere, and passed authenticated health plus 12 read-route smoke tests against the existing Supabase project. The x86_64 container was constrained to 1 vCPU and 1 GiB RAM, matching the proposed Cloud Run preview profile.
 
 ## Hosting blocker and resolution path
 
