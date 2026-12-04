@@ -54,4 +54,4 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch) {
   };
 }
 
-Deno.serve(createHandler((name) => Deno.env.get(name)));
+if (import.meta.main) Deno.serve(createHandler((name) => Deno.env.get(name)));
