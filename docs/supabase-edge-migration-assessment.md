@@ -21,12 +21,12 @@ The hosted Supabase project is healthy in `us-east-1`. It currently has no deplo
 |---|---|---|---|
 | `POST /api/track` | `src/hosted_market.py` | `track` | Handler authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, accepts the visitor IP only through the proxy's `x-deal-intel-client-ip` header, and mirrors the existing process-local 120/minute throttle. The Cloudflare proxy now prefers `cf-connecting-ip` when forwarding that address. **Still not cutover-ready:** the frontend proxy is not yet routed to this function, and the limiter is process-local just like the existing FastAPI limiter, not globally distributed. |
 | `GET /api/site-settings` | `src/hosted_market.py` | `site-settings` | Public read-only RPC; safe to cache briefly. No schema change. |
+| `POST /api/feedback` | `src/hosted_market.py` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC and reproduces the salted client hash from the authenticated proxy IP. Daily feedback limits remain in the database. |
 
 These are source-only candidates. They are not yet wired into the frontend or deployed. Of the two, `site-settings` is the first cutover candidate. `track` remains blocked on equivalent abuse/rate limiting.
 
 ### Candidates requiring more review before implementation
 
-- `POST /api/feedback`: uses a client hash derived by the Python request identity layer and a secret-protected RPC. Porting requires preserving the exact client-hash algorithm and abuse controls.
 - `POST /api/plan-event`: relies on `src.request_identity` and `src.plans`; requires careful JWT/session verification and plan-event semantics.
 - Shared research retrieval: confirm RPC arguments, visibility rules, and output shape before porting.
 - Watchlists: creation calls `plans.check_alert_slot`, validates webhook destinations against public DNS, and assigns authenticated ownership. Do not port as a simple database proxy. Retrieval also computes matches from market/deal datasets in Python.
