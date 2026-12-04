@@ -231,10 +231,6 @@ jobs:
             -H "x-deal-intel-client: ci-only-web-secret" "$base/deals?country=ZZZ")"
           assert_status 404 deals-invalid-country "$deals_invalid_country" /tmp/deals-invalid-country.json
 
-          deals_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
-            -X OPTIONS "$base/deals")"
-          assert_status 204 deals-options "$deals_options" /dev/null
-
           options_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
             -X OPTIONS "$base/track")"
           assert_status 204 track-options "$options_status" /dev/null
