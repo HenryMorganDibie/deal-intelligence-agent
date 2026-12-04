@@ -19,7 +19,7 @@ The hosted Supabase project is healthy in `us-east-1`. It currently has no deplo
 
 | Existing route | Existing implementation | Proposed Edge Function | Notes |
 |---|---|---|---|
-| `POST /api/track` | `src/hosted_market.py` | `track` | Handler and RPC contract are covered by local mocks. **Not production-cutover ready:** the existing FastAPI per-IP 120/minute throttle is not reproduced, and Supabase's trusted client-IP header contract must be confirmed before implementing an equivalent distributed limiter. |
+| `POST /api/track` | `src/hosted_market.py` | `track` | Handler authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, accepts the visitor IP only through the proxy's `x-deal-intel-client-ip` header, and mirrors the existing process-local 120/minute throttle. The Cloudflare proxy now prefers `cf-connecting-ip` when forwarding that address. **Still not cutover-ready:** the frontend proxy is not yet routed to this function, and the limiter is process-local just like the existing FastAPI limiter, not globally distributed. |
 | `GET /api/site-settings` | `src/hosted_market.py` | `site-settings` | Public read-only RPC; safe to cache briefly. No schema change. |
 
 These are source-only candidates. They are not yet wired into the frontend or deployed. Of the two, `site-settings` is the first cutover candidate. `track` remains blocked on equivalent abuse/rate limiting.
