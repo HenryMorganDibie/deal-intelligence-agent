@@ -83,5 +83,5 @@ jobs:
           NEXT_PUBLIC_API_URL: https://api.deal-intelligence.app
           NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
           NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
         run: npm run build:vinext
