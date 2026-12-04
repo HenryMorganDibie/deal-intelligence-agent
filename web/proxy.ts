@@ -108,6 +108,49 @@ async function proxyToTrackingEdge(request: NextRequest): Promise<NextResponse> 
   }
 }
 
+async function proxyToResultFeedbackEdge(request: NextRequest): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY || !WEB_SECRET) {
+    return NextResponse.json({ detail: "Feedback Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "POST") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  const headers = new Headers({
+    apikey: SUPABASE_KEY,
+    "content-type": request.headers.get("content-type") || "application/json",
+    "x-deal-intel-client": WEB_SECRET,
+  });
+  const ip = (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-real-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0]
+  ).trim();
+  if (ip) headers.set("x-deal-intel-client-ip", ip);
+
+  try {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/result-feedback`, {
+      method: "POST",
+      headers,
+      body: await request.arrayBuffer(),
+      cache: "no-store",
+    });
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": "no-store",
+        ...(upstream.headers.get("retry-after") ? { "retry-after": upstream.headers.get("retry-after")! } : {}),
+      },
+    });
+  } catch {
+    return NextResponse.json({ detail: "Feedback could not be saved." }, {
+      status: 502,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+}
+
 async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   if (!API_ORIGIN) return NextResponse.json({ detail: "The API is not configured." }, { status: 503 });
   const rest = request.nextUrl.pathname.slice("/api/data/".length);
@@ -157,6 +200,9 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const path = request.nextUrl.pathname;
   if (path === "/api/data/track" && process.env.SUPABASE_TRACKING_EDGE_ENABLED === "1") {
     return await proxyToTrackingEdge(request);
+  }
+  if (path === "/api/data/feedback" && process.env.SUPABASE_FEEDBACK_EDGE_ENABLED === "1") {
+    return await proxyToResultFeedbackEdge(request);
   }
   if (path.startsWith("/api/data/")) return await proxyToApi(request);
   if (path === "/app" || path.startsWith("/app/")) {             // old links: the short address, permanently
