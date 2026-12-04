@@ -27,19 +27,7 @@ function json(body: unknown, status = 200, extraHeaders: Record<string, string> 
   });
 }
 
-type EnvGetter = (name: string) => string | undefined;
 type Fetcher = typeof fetch;
-type Clock = () => number;
-
-interface WindowCount {
-  minute: number;
-  count: number;
-}
-
-function clientIp(request: Request): string {
-  // Only trust this header after authenticating the server-side web proxy below.
-  return request.headers.get("x-deal-intel-client-ip")?.trim() || "unknown";
-}
 
 function constantTimeEqual(left: string, right: string): boolean {
   if (!left || left.length !== right.length) return false;
