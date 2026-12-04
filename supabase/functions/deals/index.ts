@@ -1,6 +1,7 @@
 import { createIpRateLimiter } from "../_shared/request_limits.ts";
 import {
   callSupabaseRpc,
+  constantTimeEqual,
   corsHeaders,
   jsonResponse,
   type EnvGetter,
@@ -107,6 +108,13 @@ export function createHandler(
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
     if (request.method !== "GET") return jsonResponse({ detail: "Method not allowed." }, 405);
+
+    const expectedWebSecret = getEnv("DEAL_INTEL_WEB_SECRET")?.trim() ?? "";
+    if (!expectedWebSecret) return jsonResponse({ detail: "Deals Edge Function is not configured." }, 503);
+    const suppliedWebSecret = request.headers.get("x-deal-intel-client")?.trim() ?? "";
+    if (!constantTimeEqual(suppliedWebSecret, expectedWebSecret)) {
+      return jsonResponse({ detail: "Unauthorized." }, 401);
+    }
 
     try {
       if (await isRateLimited(request)) {
