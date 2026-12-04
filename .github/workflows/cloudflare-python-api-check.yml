@@ -13,7 +13,7 @@ on:
       - ".github/workflows/cloudflare-python-api-check.yml"
   pull_request:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "api/**"
       - "src/**"
