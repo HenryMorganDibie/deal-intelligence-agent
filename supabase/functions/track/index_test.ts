@@ -163,3 +163,18 @@ Deno.test("track rate limit is isolated by client IP", async () => {
   assertEquals((await send("203.0.113.10")).status, 429);
   assertEquals((await send("203.0.113.11")).status, 200);
 });
+
+Deno.test("track ignores spoofed X-Forwarded-For after proxy authentication", async () => {
+  const handler = createHandler(env({ ...configured, DEAL_INTEL_IP_PER_MINUTE: "1" }), async () =>
+    new Response("null", { status: 200 }), () => 60_000);
+  const send = (spoofedIp: string) => handler(new Request("https://edge.test/track", {
+    method: "POST",
+    headers: {
+      ...trustedHeaders("203.0.113.10"),
+      "x-forwarded-for": spoofedIp,
+    },
+    body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
+  }));
+  assertEquals((await send("198.51.100.1")).status, 200);
+  assertEquals((await send("198.51.100.2")).status, 429);
+});
