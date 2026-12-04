@@ -63,7 +63,7 @@ export function marketSnapshotSignature(secret: string, kind: string, bucket: st
 export async function callSupabaseRpc(
   getEnv: EnvGetter,
   fetcher: Fetcher,
-  rpcName: "list_visible_page" | "list_market_snapshots" | "list_market_briefs" | "get_market_brief" | "get_brief",
+  rpcName: "list_visible_page" | "list_market_snapshots" | "list_market_briefs" | "get_market_brief" | "get_brief" | "behavioral_signal_stats",
   payload: Record<string, unknown>,
   cacheControl: string,
 ): Promise<Response> {
