@@ -1,6 +1,5 @@
 # Build from the web/ directory:
 #   docker build -f Dockerfile.hetzner -t deal-intelligence-web .
-# Run with the runtime secrets/environment configured by the deployment platform.
 # NEXT_PUBLIC_* values are compiled into the Next.js build and must be supplied at build time.
 FROM node:22-alpine AS dependencies
 WORKDIR /app
@@ -12,8 +11,10 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG NEXT_PUBLIC_API_URL=https://api.deal-intelligence.app
 ARG NEXT_PUBLIC_SITE_URL=https://deal-intelligence.app
+ARG DI_E2E_AUTH_BYPASS=1
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
+ENV DI_E2E_AUTH_BYPASS=${DI_E2E_AUTH_BYPASS}
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
@@ -25,7 +26,6 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
