@@ -36,9 +36,17 @@ interface WindowCount {
 }
 
 function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for") ?? "";
-  const firstForwarded = forwarded.split(",")[0].trim();
-  return firstForwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
+  // Only trust this header after authenticating the server-side web proxy below.
+  return request.headers.get("x-deal-intel-client-ip")?.trim() || "unknown";
+}
+
+function constantTimeEqual(left: string, right: string): boolean {
+  if (!left || left.length !== right.length) return false;
+  let difference = 0;
+  for (let index = 0; index < left.length; index++) {
+    difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+  return difference === 0;
 }
 
 /** Factory keeps HTTP, RPC, and rate-limit behavior testable without a hosted project. */
@@ -71,6 +79,11 @@ export function createHandler(
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
     if (request.method !== "POST") return json({ detail: "Method not allowed." }, 405);
+
+    const webSecret = getEnv("DEAL_INTEL_WEB_SECRET")?.trim() ?? "";
+    const presentedSecret = request.headers.get("x-deal-intel-client")?.trim() ?? "";
+    if (!webSecret) return json({ ok: false }, 503);
+    if (!constantTimeEqual(presentedSecret, webSecret)) return json({ ok: false }, 401);
 
     if (isRateLimited(clientIp(request), clock())) {
       return json(
