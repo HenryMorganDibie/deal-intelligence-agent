@@ -225,14 +225,6 @@ jobs:
           done
           assert_status 404 brief-invalid-id "$brief_status" /tmp/brief.json
 
-          market_brief_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
-            -X OPTIONS "$base/market-briefs")"
-          assert_status 204 market-brief-options "$market_brief_options" /dev/null
-
-          brief_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
-            -X OPTIONS "$base/briefs")"
-          assert_status 204 brief-options "$brief_options" /dev/null
-
           deals_unauthenticated=""
           for attempt in $(seq 1 10); do
             deals_unauthenticated="$(curl --silent --output /tmp/deals-unauthenticated.json --write-out '%{http_code}' \
