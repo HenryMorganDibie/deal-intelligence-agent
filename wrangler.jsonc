@@ -1,4 +1,5 @@
 {
+  // Branch-only compatibility probe; no production route or domain is configured.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "deal-intelligence-python-api-preview",
   "main": "cloudflare_worker.py",
