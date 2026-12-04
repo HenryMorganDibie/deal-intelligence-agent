@@ -41,6 +41,11 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Validate Docker Compose configuration
+        run: |
+          cp deploy/hetzner/.env.api.example deploy/hetzner/.env.api
+          cp deploy/hetzner/.env.web.example deploy/hetzner/.env.web
+          docker compose --env-file deploy/hetzner/.env.build.example --file deploy/hetzner/compose.yaml config --quiet
       - name: Build the combined FastAPI app as a container
         run: docker build --file deploy/hetzner/Dockerfile.api --tag deal-intelligence-api:ci .
 
