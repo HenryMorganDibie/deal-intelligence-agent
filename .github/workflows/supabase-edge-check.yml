@@ -11,7 +11,7 @@ on:
       - ".github/workflows/supabase-edge-check.yml"
   pull_request:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "supabase/functions/**"
       - "supabase/config.toml"
