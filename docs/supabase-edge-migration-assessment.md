@@ -63,7 +63,7 @@ Before any frontend route is enabled:
 - `DEAL_INTEL_API_SECRET` must be configured as a Supabase Edge Function secret for `track`, `result-feedback`, and `plan-event`. It authorizes the existing private RPCs.
 - `DEAL_INTEL_WEB_SECRET` must be configured as a Supabase Edge Function secret for those same three functions. It authenticates requests arriving from the Cloudflare server-side proxy.
 - `site-settings` is public and read-only; it does not need either Deal Intelligence secret.
-- Never put either secret in browser code, committed files, or a public Worker binding. Do not copy the values into this repository.
+- Never put either secret in browser code, committed files, or a non-secret Worker variable. Do not copy the values into this repository.
 
 ## Deployment plan
 
