@@ -53,10 +53,11 @@ Before frontend routing is changed, each migrated handler must pass:
 ## Deployment plan
 
 1. Develop and test functions locally from this branch.
-2. Deploy to an isolated Supabase development branch/project only if its cost is explicitly accepted. Supabase development branches may incur compute charges.
-3. Verify contracts against a non-production database.
-4. Wire preview frontend to the isolated function URLs and run end-to-end tests.
-5. Only after explicit approval, plan production function deployment and route cutover.
+2. No Supabase development branches currently exist for this project. Creating one may incur hourly compute and other usage charges; do not create one until the quoted cost is reviewed and accepted.
+3. Deploy to an isolated Supabase development branch/project only if its cost is explicitly accepted.
+4. Verify contracts against a non-production database.
+5. Wire preview frontend to the isolated function URLs and run end-to-end tests.
+6. Only after explicit approval, plan production function deployment and route cutover.
 
 ## Current implementation status
 
