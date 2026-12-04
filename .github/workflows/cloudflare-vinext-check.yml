@@ -121,6 +121,8 @@ jobs:
           cat cloudflare.config.ts
 
       - name: Declare runtime variables and Worker observability
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app' }}
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from "node:fs";
@@ -129,7 +131,7 @@ jobs:
           const bindings = [
             '      SUPABASE_URL: bindings.text("https://ygvpormskihofvgntldo.supabase.co"),',
             '      SUPABASE_PUBLISHABLE_KEY: bindings.text("sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn"),',
-            '      NEXT_PUBLIC_API_URL: bindings.text("https://api.deal-intelligence.app"),',
+            '      NEXT_PUBLIC_API_URL: bindings.text(process.env.NEXT_PUBLIC_API_URL || "https://api.deal-intelligence.app"),',
             '      NEXT_PUBLIC_SITE_URL: bindings.text("https://deal-intelligence.app"),',
             '      SUPABASE_SITE_SETTINGS_EDGE_ENABLED: bindings.text("0"),',
             '      SUPABASE_TRACKING_EDGE_ENABLED: bindings.text("0"),',
