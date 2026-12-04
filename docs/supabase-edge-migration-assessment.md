@@ -21,9 +21,10 @@ The hosted Supabase project is healthy in `us-east-1`. It currently has no deplo
 |---|---|---|---|
 | `POST /api/track` | `src/hosted_market.py` | `track` | Handler authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, accepts the visitor IP only through the proxy's `x-deal-intel-client-ip` header, and mirrors the existing process-local 120/minute throttle. The Cloudflare proxy now prefers `cf-connecting-ip` when forwarding that address. **Still not cutover-ready:** the frontend proxy is not yet routed to this function, and the limiter is process-local just like the existing FastAPI limiter, not globally distributed. |
 | `GET /api/site-settings` | `src/hosted_market.py` | `site-settings` | Public read-only RPC; safe to cache briefly. No schema change. |
+| `POST /api/feedback` | `src/hosted_market.py` | `result-feedback` | Requires `DEAL_INTEL_WEB_SECRET` from the server-side proxy, derives the same salted IP hash as Python, and calls the existing secret-protected RPC. The existing database RPC retains the 10-per-day limit. No schema change. |
 | `POST /api/feedback` | `src/hosted_market.py` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC and reproduces the salted client hash from the authenticated proxy IP. Daily feedback limits remain in the database. |
 
-These are source-only candidates. They are not yet wired into the frontend or deployed. Of the two, `site-settings` is the first cutover candidate. `track` remains blocked on equivalent abuse/rate limiting.
+These are source-only candidates. They are not yet wired into the frontend or deployed. `site-settings` is the first cutover candidate, followed by `result-feedback`. `track` has parity with the existing process-local throttle but still needs preview routing and gateway-header verification.
 
 ### Candidates requiring more review before implementation
 
@@ -61,7 +62,8 @@ Before frontend routing is changed, each migrated handler must pass:
 
 ## Current implementation status
 
-- `track`: handler and validation logic implemented; 9 handler/logic tests pass. Not ready for cutover until equivalent distributed rate limiting is implemented.
+- `track`: handler, proxy-secret check, trusted visitor-IP handling, and 120/minute per-isolate throttle implemented; 14 handler/logic tests pass. Preview routing and Supabase gateway-header verification remain.
 - `site-settings`: handler and normalization logic implemented; 6 handler/logic tests pass. First candidate for isolated preview integration.
-- CI run `47331020249`: 15 tests passed (6 site-settings, 9 track); both functions and their logic modules type-check.
+- `result-feedback`: handler, proxy-secret check, salted client-IP hash, and database-backed 10/day limit preserved; 5 handler tests pass.
+- CI run `47331689037`: all 25 Deno tests passed; all three handlers type-check.
 - No hosted Edge Function deployment and no production database or configuration changes.
