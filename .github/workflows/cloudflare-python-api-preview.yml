@@ -153,6 +153,8 @@ jobs:
           path = sys.argv[2]
           if path == "/__worker_probe":
               assert payload.get("worker") is True and payload.get("python") is True
+          elif path.startswith("/__module_probe"):
+              assert payload.get("imported") is True, payload
           elif path == "/__import_probe":
               assert payload.get("imported") is True and payload.get("routes", 0) > 0
           elif path == "/api/health":
@@ -170,6 +172,16 @@ jobs:
           PY
           }
           request /__worker_probe
+          request "/__module_probe?name=src.request_identity"
+          request "/__module_probe?name=src.agents.signal_agent"
+          request "/__module_probe?name=src.hosted_market"
+          request "/__module_probe?name=src.election_feed"
+          request "/__module_probe?name=src.election_alerts"
+          request "/__module_probe?name=src.contact"
+          request "/__module_probe?name=src.election_live"
+          request "/__module_probe?name=src.election_polls"
+          request "/__module_probe?name=src.public_api"
+          request "/__module_probe?name=src.billing"
           request /__import_probe
           request /api/health
           request /api/countries
