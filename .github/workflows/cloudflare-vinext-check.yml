@@ -41,6 +41,17 @@ jobs:
       - name: Capture baseline npm audit report
         run: npm audit --json > npm-audit-before-vinext.json || true
 
+      - name: Test targeted fixes for original application vulnerabilities in CI only
+        run: |
+          npm install --save-dev postcss@8.5.34
+          npm audit fix || true
+          npm audit --json > npm-audit-after-app-fixes.json || true
+
+      - name: Verify application after targeted dependency remediation
+        run: |
+          npm run typecheck
+          npm run test:markets
+
       - name: Run vinext compatibility scanner
         run: npx --yes vinext check
 
@@ -85,6 +96,7 @@ jobs:
             web/tsconfig.json
             web/.gitignore
             web/npm-audit-before-vinext.json
+            web/npm-audit-after-app-fixes.json
             web/npm-audit-after-vinext.json
           if-no-files-found: warn
           retention-days: 7
