@@ -132,7 +132,8 @@ jobs:
               miniflare: "5.20261201.0-beta"
             },
             ws: "8.23.1",
-            fflate: "0.7.5"
+            fflate: "0.7.5",
+            vite: "8.3.3"
           };
           writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
           NODE
