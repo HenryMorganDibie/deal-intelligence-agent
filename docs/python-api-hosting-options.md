@@ -32,7 +32,7 @@ If a billing account is not acceptable, use an Oracle Always Free VM and a Cloud
 ## Branch-only status
 
 - `Dockerfile` builds the existing FastAPI app with Uvicorn and includes the Python source, reference datasets and docs it needs.
-- `python-api-container-check.yml` builds the image and smoke-tests the health, countries, deals, investors and Nigeria country routes against Supabase.
+- `python-api-container-check.yml` validates the Oracle Compose/Tunnel config, builds x86_64 and ARM64 images, then runs the x86_64 image with a 1-vCPU/1-GiB limit and smoke-tests health plus 12 read routes against Supabase. Latest successful run: `47359452368`.
 - `cloud-run-api-preview.yml` is intended to be manual-only and preview-only. It must not be run until the project, billing decision, workload identity and Secret Manager permissions are configured.
 - The frontend's API base must be set to the deployed preview URL before authenticated end-to-end testing.
 - No production DNS, Cloud Run service, Oracle VM, Supabase deployment, API secret or `main` branch change is made by these files.
