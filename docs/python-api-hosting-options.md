@@ -36,3 +36,17 @@ If a billing account is not acceptable, use an Oracle Always Free VM and a Cloud
 - `cloud-run-api-preview.yml` is intended to be manual-only and preview-only. It must not be run until the project, billing decision, workload identity and Secret Manager permissions are configured.
 - The frontend's API base must be set to the deployed preview URL before authenticated end-to-end testing.
 - No production DNS, Cloud Run service, Oracle VM, Supabase deployment, API secret or `main` branch change is made by these files.
+
+## Cloud Run preview setup checklist
+
+The manual workflow is intentionally not runnable until the account owner creates and configures the GCP resources. The free-tier allowance is shared across projects on the billing account, so usage by other services reduces what remains for this API.
+
+1. Create a GCP project and link a billing account. Enable Cloud Run, Cloud Build, Artifact Registry, Secret Manager, IAM Credentials, Security Token Service and Service Usage APIs.
+2. Create a deployment service account and a separate runtime service account. Set the runtime account email in the GitHub repository variable `CLOUD_RUN_RUNTIME_SERVICE_ACCOUNT`.
+3. Grant the deployment account the required Cloud Run, Cloud Build, Artifact Registry and Secret Manager administration permissions, plus `roles/iam.serviceAccountUser` on the runtime account.
+4. Create a Workload Identity Pool and OIDC provider for GitHub Actions. Restrict its attribute condition to repository `HenryMorganDibie/deal-intelligence-agent` and ref `refs/heads/cloudflare-migration-check`. Grant that principal `roles/iam.workloadIdentityUser` on the deployment service account.
+5. Set GitHub repository variable `GCP_PROJECT_ID`, optional `GCP_REGION`, and `CLOUD_RUN_RUNTIME_SERVICE_ACCOUNT`. Set GitHub secrets `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT`. Existing `DEAL_INTEL_API_SECRET` and `DEAL_INTEL_WEB_SECRET` secrets are required; LLM provider secrets are optional but required for their corresponding AI features.
+6. Run **Cloud Run Python API preview** manually and explicitly confirm the billing/deployment input. The workflow creates/updates Secret Manager versions, deploys only `deal-intelligence-api-preview`, and smoke-tests it.
+7. Copy the resulting `run.app` URL from the workflow summary into GitHub repository variable `PYTHON_API_BASE_URL`. This makes the Cloudflare frontend preview use the new API origin.
+
+The deployment service account needs permission to create/update Secret Manager secrets and set their IAM policies. The workflow grants the runtime account `roles/secretmanager.secretAccessor` on each secret it uses. Keep the service account scoped to this project and preview workload.
