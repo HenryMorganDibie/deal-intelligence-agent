@@ -1,0 +1,141 @@
+name: Cloudflare Python API preview
+
+on:
+  push:
+    branches:
+      - cloudflare-migration-check
+    paths:
+      - "api/**"
+      - "src/**"
+      - "cloudflare_worker.py"
+      - "pyproject.toml"
+      - "requirements.txt"
+      - "wrangler.jsonc"
+      - ".github/workflows/cloudflare-python-api-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-python-api-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Resolve Python Worker dependencies
+        run: |
+          # requirements.txt is the separate Vercel deployment manifest. PyWrangler
+          # requires the pyproject.toml-based Worker project at the repository root.
+          mv requirements.txt "$RUNNER_TEMP/vercel-requirements.txt"
+          uv sync
+          uv run pywrangler sync
+
+      - name: Stage read-only reference data
+        run: |
+          mkdir -p python_modules/src/data
+          cp -a src/data/. python_modules/src/data/
+          test -s python_modules/src/data/africa_countries.py
+          test -s python_modules/src/data/investor_identities.json
+
+      - name: Validate deployment credentials without printing secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID DEAL_INTEL_API_SECRET DEAL_INTEL_WEB_SECRET; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required GitHub Actions secret $name is not configured."
+              exit 1
+            fi
+          done
+
+      - name: Prepare encrypted-at-rest Worker secret upload
+        env:
+          DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+        run: |
+          python - <<'PY'
+          import json, os
+          path = os.path.join(os.environ["RUNNER_TEMP"], "deal-intelligence-worker-secrets.json")
+          with open(path, "w", encoding="utf-8") as handle:
+              json.dump({
+                  "DEAL_INTEL_API_SECRET": os.environ["DEAL_INTEL_API_SECRET"],
+                  "DEAL_INTEL_WEB_SECRET": os.environ["DEAL_INTEL_WEB_SECRET"],
+              }, handle)
+          os.chmod(path, 0o600)
+          PY
+
+      - name: Deploy isolated Python API Worker preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          uv run pywrangler deploy --secrets-file "$RUNNER_TEMP/deal-intelligence-worker-secrets.json"
+
+      - name: Smoke-test authenticated API routes on Cloudflare Free-compatible preview
+        env:
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+          PREVIEW_URL: https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev
+        run: |
+          set -euo pipefail
+          request() {
+            local path="$1"
+            local output="$RUNNER_TEMP/response.json"
+            local status
+            status="$(curl --silent --show-error --output "$output" --write-out '%{http_code}' \
+              --connect-timeout 5 --max-time 90 \
+              --header "X-Deal-Intel-Client: $DEAL_INTEL_WEB_SECRET" \
+              "$PREVIEW_URL$path" || true)"
+            echo "$path -> HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              echo "Preview route failed; response excerpt:"
+              head -c 1200 "$output" 2>/dev/null || true
+              echo
+              exit 1
+            fi
+            python - "$output" "$path" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          path = sys.argv[2]
+          if path == "/api/health":
+              assert payload.get("ok") is True
+              assert payload.get("configured") is True
+          elif path == "/api/countries":
+              assert isinstance(payload.get("countries"), list) and len(payload["countries"]) == 54
+          elif path.startswith("/api/deals"):
+              assert isinstance(payload.get("deals"), list)
+          elif path.startswith("/api/investors"):
+              assert isinstance(payload.get("investors"), list)
+              assert isinstance(payload.get("registry"), list)
+          elif path == "/api/countries/NG":
+              assert payload.get("country", {}).get("iso2") == "NG"
+          PY
+          }
+          request /api/health
+          request /api/countries
+          request "/api/deals?limit=5&chronological=true"
+          request "/api/investors?limit=5"
+          request /api/countries/NG
+
+      - name: Remove temporary secret material
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/deal-intelligence-worker-secrets.json"
+          if [ -f "$RUNNER_TEMP/vercel-requirements.txt" ]; then
+            mv "$RUNNER_TEMP/vercel-requirements.txt" requirements.txt
+          fi
