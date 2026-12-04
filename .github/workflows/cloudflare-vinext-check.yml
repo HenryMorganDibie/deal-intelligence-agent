@@ -18,9 +18,9 @@ concurrency:
 
 jobs:
   compatibility:
-    name: Inspect Next.js compatibility with vinext
+    name: Initialise and build Cloudflare preview configuration
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: web
@@ -43,3 +43,33 @@ jobs:
 
       - name: Type-check existing Next.js application
         run: npm run typecheck
+
+      - name: Initialise vinext in the CI workspace only
+        run: >-
+          npx --yes vinext init
+          --platform=cloudflare
+          --name=deal-intelligence-frontend
+          --cdn-cache=response-store
+          --response-store-mode=self-contained
+          --data-cache=none
+          --image-optimization=none
+          --no-prerender
+          --no-warm-cache
+
+      - name: Build Cloudflare Worker
+        run: npm run build:vinext
+
+      - name: Upload generated Cloudflare configuration for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-vinext-generated-config
+          path: |
+            web/package.json
+            web/package-lock.json
+            web/vite.config.ts
+            web/cloudflare.config.ts
+            web/tsconfig.json
+            web/.gitignore
+          if-no-files-found: warn
+          retention-days: 7
