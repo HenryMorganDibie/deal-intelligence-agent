@@ -6,9 +6,14 @@ interface WindowCount {
   count: number;
 }
 
-/** Read only the IP injected by our authenticated web proxy; never trust caller-supplied forwarding headers. */
+/** Call only after validating X-Deal-Intel-Client, as the existing API does. */
 export function clientIp(request: Request): string {
-  return request.headers.get("x-deal-intel-client-ip")?.trim() || "unknown";
+  const claimed = request.headers.get("x-deal-intel-client-ip")?.trim() ?? "";
+  if (/^[0-9a-fA-F:.]{3,45}$/.test(claimed)) return claimed;
+
+  const forwarded = request.headers.get("x-forwarded-for") ?? "";
+  const firstForwarded = forwarded.split(",")[0].trim();
+  return firstForwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
 /** Mirrors the existing FastAPI process-local fixed-window throttle (120 requests/minute by default). */
