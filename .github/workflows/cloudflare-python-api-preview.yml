@@ -26,12 +26,12 @@ concurrency:
 
 jobs:
   free-plan-status:
-    if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED != 'true'
+    if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED != 'true' && vars.PYTHON_API_BASE_URL == '' && vars.CLOUD_RUN_API_URL == ''
     runs-on: ubuntu-latest
     steps:
       - name: Explain why Python API deployment is gated
         run: |
-          echo "::error::The full Python API cannot run on Cloudflare Workers Free: deployed imports exceeded the 10 ms CPU limit. Upgrade Workers to Paid, set CLOUDFLARE_WORKERS_PAID_ENABLED=true, then rerun this workflow to deploy and smoke-test the API preview."
+          echo "::error::No working Python API host is configured. Set PYTHON_API_BASE_URL after deploying the container to Cloud Run/Oracle, or enable Cloudflare Workers Paid with CLOUDFLARE_WORKERS_PAID_ENABLED=true."
           exit 1
 
   deploy-and-smoke-test:
