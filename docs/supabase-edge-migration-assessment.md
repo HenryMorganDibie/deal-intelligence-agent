@@ -63,5 +63,5 @@ Before frontend routing is changed, each migrated handler must pass:
 
 - `track`: handler and validation logic implemented; 9 handler/logic tests pass. Not ready for cutover until equivalent distributed rate limiting is implemented.
 - `site-settings`: handler and normalization logic implemented; 6 handler/logic tests pass. First candidate for isolated preview integration.
-- CI run `47330665794`: 15 tests passed (6 site-settings, 9 track); both functions and their logic modules type-check.
+- CI run `47331020249`: 15 tests passed (6 site-settings, 9 track); both functions and their logic modules type-check.
 - No hosted Edge Function deployment and no production database or configuration changes.
