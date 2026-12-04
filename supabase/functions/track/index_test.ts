@@ -89,3 +89,43 @@ Deno.test("track fails closed when RPC rejects the write", async () => {
   assertEquals(response.status, 200);
   assertEquals(await response.json(), { ok: false });
 });
+
+Deno.test("track enforces the existing per-IP requests-per-minute limit", async () => {
+  let rpcCalls = 0;
+  let now = 60_000;
+  const limitedEnv = env({ ...configured, DEAL_INTEL_IP_PER_MINUTE: "2" });
+  const handler = createHandler(limitedEnv, async () => {
+    rpcCalls++;
+    return new Response("null", { status: 200 });
+  }, () => now);
+  const send = () => handler(new Request("https://edge.test/track", {
+    method: "POST",
+    headers: { "x-forwarded-for": "203.0.113.10", "content-type": "text/plain" },
+    body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
+  }));
+
+  assertEquals((await send()).status, 200);
+  assertEquals((await send()).status, 200);
+  const limited = await send();
+  assertEquals(limited.status, 429);
+  assertEquals(limited.headers.get("retry-after"), "60");
+  assertEquals(await limited.json(), { detail: "Too many requests. Try again in a minute." });
+  assertEquals(rpcCalls, 2);
+
+  now += 60_000;
+  assertEquals((await send()).status, 200);
+  assertEquals(rpcCalls, 3);
+});
+
+Deno.test("track rate limit is isolated by client IP", async () => {
+  const handler = createHandler(env({ ...configured, DEAL_INTEL_IP_PER_MINUTE: "1" }), async () =>
+    new Response("null", { status: 200 }), () => 60_000);
+  const send = (ip: string) => handler(new Request("https://edge.test/track", {
+    method: "POST",
+    headers: { "x-forwarded-for": ip },
+    body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
+  }));
+  assertEquals((await send("203.0.113.10")).status, 200);
+  assertEquals((await send("203.0.113.10")).status, 429);
+  assertEquals((await send("203.0.113.11")).status, 200);
+});
