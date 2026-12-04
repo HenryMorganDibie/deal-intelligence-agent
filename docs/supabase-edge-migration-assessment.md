@@ -8,37 +8,45 @@ Status: branch-only implementation and test work. Nothing in this directory has 
 - Do not deploy functions, alter project secrets, apply database migrations, or change production routing as part of this work.
 - The existing FastAPI API remains authoritative until a replacement is deployed and verified.
 - Existing Supabase tables, RPCs, RLS policies, Auth, and production data remain unchanged.
+- The Cloudflare frontend preview is isolated on `workers.dev`; no production DNS, custom domain, or Worker route has been changed.
 
 ## Runtime facts
 
-The hosted Supabase project is healthy in `us-east-1`. It currently has no deployed Edge Functions and no development branches. Supabase Free Edge Functions have limits of 256 MB memory, 150 seconds wall-clock duration, 2 seconds CPU time per request, 150 seconds idle timeout, and 20 MB bundled function size. This is suitable for short I/O-bound handlers, not the existing Python research, valuation, and ingestion workload.
+The hosted Supabase project is healthy in `us-east-1`. It has no deployed Edge Functions and no development branches. Supabase Free Edge Functions have limits of 256 MB memory, 150 seconds wall-clock duration, 2 seconds CPU time per request, 150 seconds idle timeout, and 20 MB bundled function size. This is suitable for short I/O-bound handlers, not the existing Python research, valuation, and ingestion workload.
 
 ## Endpoint classification
 
-### First migration group
+### Implemented Edge Function source
 
-| Existing route | Edge Function | Current assessment |
+| Existing route / capability | Edge Function | Current assessment |
 |---|---|---|
-| `GET /api/site-settings` | `site-settings` | Public read-only RPC with safe defaults and a 60-second cache. Best first candidate for an isolated preview test. |
-| `POST /api/track` | `track` | Validates the existing beacon contract, authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, trusts the visitor IP only from `x-deal-intel-client-ip`, and supports a database-backed atomic 120/minute shared limiter. It remains on the compatibility in-memory limiter until `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is set after applying the migration. |
-| `POST /api/feedback` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC, validates the existing request fields, reproduces the salted client hash from the authenticated proxy IP, and leaves the daily feedback cap in the database. |
+| `GET /api/site-settings` | `site-settings` | Public read-only RPC with safe defaults and a 60-second cache. |
+| `POST /api/track` | `track` | Validates the existing beacon contract, authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, trusts visitor IP only from `x-deal-intel-client-ip`, and supports a database-backed atomic 120/minute shared limiter. It remains on the compatibility in-memory limiter until `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is set after applying the migration. |
+| `POST /api/feedback` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC, validates existing request fields, reproduces the salted client hash from the authenticated proxy IP, and leaves the daily feedback cap in the database. |
 | `POST /api/plan-event` | `plan-event` | Accepts only `see_plans`, receives account ID only from the JWT-verifying web proxy, and calls the existing `record_plan_event` RPC. Analytics failures remain fail-open, matching Python behavior. |
+| Internal signed visible deal/event pages | `visible-page` | Verifies the same truncated HMAC-SHA256 signature as `src/visible_cdn.py`, validates kind/limit, and calls the existing `list_visible_page` RPC. Responses preserve the one-day shared-cache header. |
+| Internal signed market snapshots | `market-snapshot-page` | Verifies the same HMAC signature as `src/visible_cdn.py`, validates snapshot kind, and calls the existing `list_market_snapshots` RPC. Responses preserve the one-hour shared-cache header. |
 
-The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, with Vercel headers as fallback. All four frontend proxy routes are opt-in and disabled unless their respective environment flag is set:
+The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, with Vercel headers as fallback. The four browser-facing proxy routes are opt-in and disabled unless their respective environment flag is set:
 
 - `SUPABASE_SITE_SETTINGS_EDGE_ENABLED=1`
 - `SUPABASE_TRACKING_EDGE_ENABLED=1`
 - `SUPABASE_FEEDBACK_EDGE_ENABLED=1`
 - `SUPABASE_PLAN_EVENT_EDGE_ENABLED=1`
 
-None is enabled by default. `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is an additional server-side function setting for `track`, `result-feedback`, and `plan-event`; enable it only after applying `20261204133000_edge_request_rate_limits.sql`. It activates an atomic Postgres upsert counter shared across Edge Function isolates. The database stores only a keyed SHA-256 digest of the visitor IP, not the raw address. If the shared limiter RPC is unavailable, tracking and feedback fail closed; plan-event analytics remain fail-open to preserve existing behavior. No Edge Function is deployed, so the routes are not yet ready for end-to-end cutover.
+The two signed visible-data functions are server-to-server endpoints; they are not enabled from browser code. `src/visible_cdn.py` now supports an optional `SUPABASE_FUNCTIONS_URL` base. When set, the existing Python API will call `/visible-page` and `/market-snapshot-page` on that Supabase Functions base; when unset, it retains the existing Vercel CDN path. This does not change current production behavior unless that environment variable is configured.
+
+`DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is an additional server-side function setting for `track`, `result-feedback`, and `plan-event`; enable it only after applying `20261204133000_edge_request_rate_limits.sql`. It activates an atomic Postgres upsert counter shared across Edge Function isolates. The database stores only a keyed SHA-256 digest of the visitor IP, not the raw address. If the shared limiter RPC is unavailable, tracking and feedback fail closed; plan-event analytics remain fail-open to preserve existing behavior.
+
+None of these six functions is deployed. No hosted database migration has been applied, no Supabase secrets have been changed, and no frontend proxy flag has been enabled. The new functions are therefore not yet serving production traffic.
 
 ### Requires more review
 
 - Shared research retrieval: currently calls Python `shared_research.public_view` to redact contacts, clean scraped markup, and remove internal audit fields. Do not bypass this sanitization.
 - Watchlists: creation checks plan limits, validates webhook destinations against public DNS, and assigns authenticated ownership. Retrieval also computes matches from market/deal datasets in Python.
+- Main public data routes: deals, countries, investors, companies, and market views still depend on the Python API's filtering, enrichment, and data-loading behavior. The two signed data functions are an internal CDN primitive, not a drop-in replacement for all these routes.
 
-### Keep in Python
+### Keep in Python until separately ported
 
 - Company analysis, financial profile and governance extraction.
 - Valuation models, DCF/LBO, scenarios, simulations and XLSX generation.
@@ -46,6 +54,19 @@ None is enabled by default. `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is an addit
 - Market ingestion, snapshots, intraday refresh and instruments.
 - Deal/investor/company ranking and calculations that depend on local Python engines and datasets.
 - Existing cron handlers until authentication, scheduling and runtime behavior have a tested replacement.
+
+## Cloudflare Python Worker compatibility probe
+
+A branch-only local Python Worker probe now starts the existing FastAPI app and returns HTTP 200 for the health route and six read routes: currencies, countries, coverage, deals, investors, and Nigeria country detail. The test intentionally runs without production API secrets; the health payload reports `configured: false`. These HTTP 200s prove local import/route compatibility only, not live Supabase data access.
+
+This is not a production-ready replacement for the Python API on Cloudflare Free:
+
+- The existing data-loading path uses synchronous `httpx.post` calls. Cloudflare Python Workers support asynchronous HTTP clients; synchronous network clients in the current API need refactoring before live Supabase reads can be relied on.
+- The country-detail smoke route took about 21 seconds wall-clock in the local Worker probe. That is not a direct Cloudflare CPU measurement, but it is a significant performance warning.
+- The local Worker bundler enumerated roughly 62.5 MiB of modules/data, close to the 64 MiB Worker bundle ceiling.
+- Cloudflare Workers Free allows only 10 ms CPU time per request. The full Python API includes CPU-heavy ranking, risk, research and valuation routes, so deploying it wholesale to Free is not a safe plan.
+
+The Python Worker probe is retained as evidence and is not wired to the frontend or deployed to Cloudflare. The practical path is to keep porting small I/O-bound routes to Supabase Edge Functions and leave heavy Python workloads on a suitable Python host.
 
 ## Compatibility and security requirements
 
@@ -60,11 +81,12 @@ Before any frontend route is enabled:
 ## Secret prerequisites before an isolated deployment
 
 - Supabase provides the project URL and publishable/anonymous API key to Edge Functions; the handlers accept either `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY`.
-- `DEAL_INTEL_API_SECRET` must be configured as a Supabase Edge Function secret for `track`, `result-feedback`, and `plan-event`. It authorizes the existing private RPCs.
-- `DEAL_INTEL_WEB_SECRET` must be configured as a Supabase Edge Function secret for those same three functions. It authenticates requests arriving from the Cloudflare server-side proxy.
+- `DEAL_INTEL_API_SECRET` is required by `track`, `result-feedback`, `plan-event`, `visible-page`, and `market-snapshot-page` to authorize their existing private RPCs and signed server-to-server reads.
+- `DEAL_INTEL_WEB_SECRET` is required by `track`, `result-feedback`, and `plan-event` to authenticate requests arriving from the Cloudflare server-side proxy. The two signed visible-data functions use the API HMAC and do not need the web-proxy secret.
 - `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is a non-secret function setting for `track`, `result-feedback`, and `plan-event`; set it only after applying the rate-limit migration. `DEAL_INTEL_IP_PER_MINUTE` is optional and defaults to 120.
 - `site-settings` is public and read-only; it does not need either Deal Intelligence secret.
-- Never put either secret in browser code, committed files, or a non-secret Worker variable. Do not copy the values into this repository.
+- The Python API may use `SUPABASE_FUNCTIONS_URL=https://<project-ref>.supabase.co/functions/v1` to use the two signed data functions after they are deployed.
+- Never put either secret in browser code, committed files, or a non-secret Worker variable. Do not copy secret values into this repository.
 
 ## Deployment plan
 
@@ -74,13 +96,12 @@ Before any frontend route is enabled:
 4. Verify the functions against a non-production database and test the opt-in Cloudflare proxy flags there.
 5. Only after explicit approval, plan production function deployment and route cutover.
 
-## Current implementation status
+## Current implementation and CI status
 
-- `track`: proxy-secret authentication, trusted proxy IP, compatibility process-local throttle, optional database-backed shared atomic limiter, payload validation and mocked RPC contract tests.
-- `site-settings`: safe defaults, public RPC read, cache behavior and mocked handler tests.
-- `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
-- `plan-event`: proxy-secret authentication, verified account attribution from the web proxy, strict event/source validation, fail-open RPC behavior and mocked RPC tests.
-- The plan-event function has `verify_jwt = false` because it performs its own server-proxy authentication; the proxy supplies account identity only after verifying the user's Supabase JWT.
-- CI run `47335125235`: 38 Deno tests passed; all four handlers type-check; the SQL migration passed PostgreSQL 17 integration checks for fixed windows, independent clients, and 12 concurrent requests sharing a one-request limit.
-- Cloudflare preview build and isolated preview deployment passed in run `47332104648`: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev. The Edge Function proxy flags remain off, so the preview still uses its existing API route behavior.
+- Six Edge Function handlers are implemented on the migration branch: `site-settings`, `track`, `result-feedback`, `plan-event`, `visible-page`, and `market-snapshot-page`.
+- The signed visible-data functions have HMAC parity tests against the Python implementation, mocked RPC contract tests, and generic upstream error handling.
+- CI run `47345020126`: 50 Deno tests passed; all six handlers and shared logic type-check; the PostgreSQL 17 rate-limit migration integration test passed; local Supabase Edge Runtime smoke tests passed for site-settings, invalid proxy authentication, signed-page rejection, and CORS preflight.
+- The Cloudflare frontend source configuration is now committed under `web/`: Vite/vinext config, Worker bindings, observability, TypeScript types, dependency lock and patched toolchain versions. Run `47344440644` passed dependency audit, TypeScript checks, market tests, Worker build, isolated preview deployment, and route smoke tests. The committed frontend setup no longer depends on CI-only dependency fixes.
+- The Python Worker compatibility workflow is branch-only. It tests the local FastAPI runtime and representative routes without production secrets; it does not deploy a Python Worker.
 - The atomic rate-limit SQL migration is covered by a PostgreSQL 17 integration test in CI; it has not been applied to the hosted Supabase project.
+- `main` remains unchanged. No production Worker, Supabase function, database migration, secret, DNS record, or API route has been changed.
