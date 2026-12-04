@@ -17,7 +17,7 @@ from __future__ import annotations
 import html
 import logging
 import re
-import threading
+from src.utils.concurrency import make_lock
 import os
 import time
 from datetime import date
@@ -255,7 +255,7 @@ class NewsUnavailable(RuntimeError):
 
 # Google News throttles bursts. Every search goes through one shared pace (all threads), and a 429 or
 # 5xx pauses every thread for a growing cool-down instead of hammering on.
-_NEWS_LOCK = threading.Lock()
+_NEWS_LOCK = make_lock()
 _NEWS_STATE = {"next": 0.0, "cooldown_until": 0.0, "strikes": 0}
 NEWS_MIN_INTERVAL = float(os.environ.get("DEAL_INTEL_NEWS_INTERVAL", "0.3"))
 
