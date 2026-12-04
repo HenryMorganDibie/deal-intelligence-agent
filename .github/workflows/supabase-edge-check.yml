@@ -96,6 +96,8 @@ jobs:
         run: deno check supabase/functions/plan-event/index.ts
       - name: Type-check signed visible-data functions
         run: deno check supabase/functions/_shared/visible_cdn.ts supabase/functions/visible-page/index.ts supabase/functions/market-snapshot-page/index.ts
+      - name: Type-check public brief functions
+        run: deno check supabase/functions/market-briefs/index.ts supabase/functions/briefs/index.ts
       - name: Run Edge Function handler and logic tests
         run: deno test supabase/functions
 
@@ -202,6 +204,22 @@ jobs:
           snapshot_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
             -X OPTIONS "$base/market-snapshot-page")"
           assert_status 204 market-snapshot-page-options "$snapshot_options" /dev/null
+
+          market_brief_status="$(curl --silent --output /tmp/market-brief.json --write-out '%{http_code}' \
+            "$base/market-briefs/not-a-uuid")"
+          assert_status 404 market-brief-invalid-id "$market_brief_status" /tmp/market-brief.json
+
+          brief_status="$(curl --silent --output /tmp/brief.json --write-out '%{http_code}' \
+            "$base/briefs/not-a-uuid")"
+          assert_status 404 brief-invalid-id "$brief_status" /tmp/brief.json
+
+          market_brief_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/market-briefs")"
+          assert_status 204 market-brief-options "$market_brief_options" /dev/null
+
+          brief_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/briefs")"
+          assert_status 204 brief-options "$brief_options" /dev/null
 
           options_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
             -X OPTIONS "$base/track")"
