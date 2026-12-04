@@ -1,0 +1,160 @@
+name: Deploy Hetzner API preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hetzner-api-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/cloudflare-migration-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-migration-check
+
+      - name: Validate deployment secrets
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          for name in HETZNER_HOST HETZNER_USER HETZNER_SSH_PRIVATE_KEY HETZNER_KNOWN_HOSTS SUPABASE_PUBLISHABLE_KEY DEAL_INTEL_API_SECRET DEAL_INTEL_WEB_SECRET CLOUDFLARE_TUNNEL_TOKEN; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required repository secret $name is missing."
+              exit 1
+            fi
+          done
+
+      - name: Configure verified SSH access
+        env:
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$HETZNER_SSH_PRIVATE_KEY" > ~/.ssh/hetzner_deploy
+          chmod 600 ~/.ssh/hetzner_deploy
+          printf '%s\n' "$HETZNER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Prepare server and deploy API
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          DEAL_INTEL_ADMIN_KEY: ${{ secrets.DEAL_INTEL_ADMIN_KEY }}
+        run: |
+          set -euo pipefail
+          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes)
+          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes)
+
+          "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
+            if ! command -v docker >/dev/null 2>&1; then
+              sudo apt-get update
+              sudo apt-get install -y docker.io docker-compose-v2
+              sudo systemctl enable --now docker
+            fi
+            sudo mkdir -p /opt/deal-intelligence-agent
+            sudo chown "$USER":"$USER" /opt/deal-intelligence-agent
+            if [ ! -d /opt/deal-intelligence-agent/.git ]; then
+              git clone --branch cloudflare-migration-check --single-branch https://github.com/HenryMorganDibie/deal-intelligence-agent.git /opt/deal-intelligence-agent
+            else
+              git -C /opt/deal-intelligence-agent fetch origin cloudflare-migration-check
+              git -C /opt/deal-intelligence-agent checkout cloudflare-migration-check
+              git -C /opt/deal-intelligence-agent reset --hard origin/cloudflare-migration-check
+            fi'
+
+          umask 077
+          {
+            printf '%s\n' 'SUPABASE_URL=https://ygvpormskihofvgntldo.supabase.co'
+            printf 'SUPABASE_PUBLISHABLE_KEY=%s\n' "$SUPABASE_PUBLISHABLE_KEY"
+            printf 'DEAL_INTEL_API_SECRET=%s\n' "$DEAL_INTEL_API_SECRET"
+            printf 'DEAL_INTEL_WEB_SECRET=%s\n' "$DEAL_INTEL_WEB_SECRET"
+            printf 'CLOUDFLARE_TUNNEL_TOKEN=%s\n' "$CLOUDFLARE_TUNNEL_TOKEN"
+            printf '%s\n' 'DEAL_INTEL_APP_URL=https://deal-intelligence.app'
+            printf '%s\n' 'NEXT_PUBLIC_SITE_URL=https://deal-intelligence.app'
+            printf '%s\n' 'ALLOWED_ORIGINS=https://deal-intelligence.app'
+            printf 'GROQ_API_KEY=%s\n' "$GROQ_API_KEY"
+            printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY"
+            printf 'OPENROUTER_API_KEY=%s\n' "$OPENROUTER_API_KEY"
+            printf 'TAVILY_API_KEY=%s\n' "$TAVILY_API_KEY"
+            printf 'CRON_SECRET=%s\n' "$CRON_SECRET"
+            printf 'DEAL_INTEL_ADMIN_KEY=%s\n' "$DEAL_INTEL_ADMIN_KEY"
+          } > "$RUNNER_TEMP/hetzner-api.env"
+          "${SCP[@]}" "$RUNNER_TEMP/hetzner-api.env" "$HETZNER_USER@$HETZNER_HOST:/tmp/hetzner-api.env"
+          rm -f "$RUNNER_TEMP/hetzner-api.env"
+
+          "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
+            sudo install -m 600 /tmp/hetzner-api.env /opt/deal-intelligence-agent/deploy/hetzner-api.env
+            rm -f /tmp/hetzner-api.env
+            cd /opt/deal-intelligence-agent
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --build
+            for attempt in $(seq 1 45); do
+              if sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps --format json | grep -q "\\"Health\\":\\"healthy\\""; then
+                echo "API container reports healthy."
+                exit 0
+              fi
+              sleep 4
+            done
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml logs --tail=100 api
+            exit 1'
+
+      - name: Verify API health and key read-only endpoints on server
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes "$HETZNER_USER@$HETZNER_HOST" '
+            set -e
+            cd /opt/deal-intelligence-agent
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml exec -T api python -c "
+          import json, urllib.request
+          base = \"http://127.0.0.1:8080\"
+          paths = [\"/api/health\", \"/api/currencies\", \"/api/coverage\", \"/api/countries\", \"/api/markets/overview\"]
+          for path in paths:
+              with urllib.request.urlopen(base + path, timeout=15) as response:
+                  payload = json.load(response)
+                  assert response.status == 200
+                  if path == \"/api/health\":
+                      assert payload.get(\"ok\") is True
+                  print(path + \" -> HTTP 200\")
+          "
+          '
+
+      - name: Show deployment diagnostics on failure
+        if: failure()
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes "$HETZNER_USER@$HETZNER_HOST" '
+            cd /opt/deal-intelligence-agent &&
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps &&
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml logs --tail=150
+          ' || true
