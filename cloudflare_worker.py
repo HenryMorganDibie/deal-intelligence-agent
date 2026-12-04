@@ -61,13 +61,63 @@ def _load_app():
     if _APP is not None:
         return _APP
 
-    # Python Workers do not provide OS threads. FastAPI/Starlette normally use
-    # AnyIO's thread pool for synchronous helpers, so run those helpers inline
-    # in the request task. This is safe for the Worker event loop because the
-    # adapter is single-threaded; asynchronous network work remains awaitable.
+    # Python Workers do not provide OS threads. Execute synchronous helpers
+    # inline and keep the asynchronous FastAPI request lifecycle intact.
     async def _run_inline(func, *args, **kwargs):
         return func(*args, **kwargs)
 
+    class _InlineFuture:
+        def __init__(self, func, args, kwargs):
+            self._result = None
+            self._exception = None
+            try:
+                self._result = func(*args, **kwargs)
+            except BaseException as exc:
+                self._exception = exc
+
+        def result(self, timeout=None):
+            if self._exception is not None:
+                raise self._exception
+            return self._result
+
+        def exception(self, timeout=None):
+            return self._exception
+
+        def done(self):
+            return True
+
+        def cancelled(self):
+            return False
+
+        def cancel(self):
+            return False
+
+        def add_done_callback(self, callback):
+            callback(self)
+
+    class _InlineExecutor:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def submit(self, func, *args, **kwargs):
+            return _InlineFuture(func, args, kwargs)
+
+        def map(self, func, *iterables, timeout=None, chunksize=1):
+            return map(func, *iterables)
+
+        def shutdown(self, wait=True, *, cancel_futures=False):
+            return None
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            self.shutdown()
+            return False
+
+    import asyncio
+    import concurrent.futures
+    import anyio.to_thread
     import fastapi.concurrency
     import fastapi.routing
     import starlette.concurrency
@@ -77,6 +127,19 @@ def _load_app():
     fastapi.routing.run_in_threadpool = _run_inline
     starlette.concurrency.run_in_threadpool = _run_inline
     starlette.routing.run_in_threadpool = _run_inline
+
+    # Several API engines use ThreadPoolExecutor for parallel source reads.
+    # The inline executor preserves Future/result/map semantics; requests are
+    # sequential in this single-threaded runtime rather than failing at startup.
+    concurrent.futures.ThreadPoolExecutor = _InlineExecutor
+    concurrent.futures.as_completed = lambda futures, timeout=None: iter(futures)
+    concurrent.futures.wait = lambda futures, timeout=None, return_when=None: (set(futures), set())
+    anyio.to_thread.run_sync = _run_inline
+    asyncio.to_thread = _run_inline
+
+    import fastapi.routing
+    import starlette.concurrency
+    import starlette.routing
 
     # Import modules before api.index so their paths can be redirected before
     # any request handler reads the compressed reference snapshots.
