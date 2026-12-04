@@ -156,8 +156,8 @@ jobs:
           if [ -z "$AUTH_STATE_SECRET" ]; then
             AUTH_STATE_SECRET="$(openssl rand -hex 32)"
           fi
-          printf '%s' "$DEAL_INTEL_WEB_SECRET" | npx --yes wrangler@latest preview base-config secret put DEAL_INTEL_WEB_SECRET
-          printf '%s' "$AUTH_STATE_SECRET" | npx --yes wrangler@latest preview base-config secret put AUTH_STATE_SECRET
+          printf '%s' "$DEAL_INTEL_WEB_SECRET" | npx --yes wrangler@latest preview base-config secret put DEAL_INTEL_WEB_SECRET --worker-name deal-intelligence-frontend
+          printf '%s' "$AUTH_STATE_SECRET" | npx --yes wrangler@latest preview base-config secret put AUTH_STATE_SECRET --worker-name deal-intelligence-frontend
           # Workers Cache + KV avoids the R2-backed Response Store.
           npx @vinext/cloudflare previews deploy --preview-name deal-intelligence-preview
 
