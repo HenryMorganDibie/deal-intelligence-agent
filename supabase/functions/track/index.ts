@@ -32,7 +32,7 @@ export function createHandler(
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
     if (request.method !== "POST") return json({ detail: "Method not allowed." }, 405);
 
-    const supabaseUrl = env("SUPABASE_URL")?.replace(/\\/+$/, "") ?? "";
+    const supabaseUrl = env("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
     const supabaseKey = env("SUPABASE_ANON_KEY") ?? env("SUPABASE_PUBLISHABLE_KEY") ?? "";
     const apiSecret = env("DEAL_INTEL_API_SECRET")?.trim() ?? "";
     if (!supabaseUrl || !supabaseKey || !apiSecret) return json({ ok: false }, 503);
