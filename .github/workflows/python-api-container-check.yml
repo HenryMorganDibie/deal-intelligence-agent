@@ -68,6 +68,9 @@ jobs:
             fi
           done
 
+      - name: Validate Oracle Compose and Tunnel configuration
+        run: docker compose --env-file deploy/oracle-api.env.example -f docker-compose.oracle.yml config --quiet
+
       - name: Build production Python API image
         run: docker build --pull --tag deal-intelligence-api:ci .
 
