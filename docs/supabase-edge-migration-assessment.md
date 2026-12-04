@@ -62,5 +62,5 @@ Before frontend routing is changed, each migrated handler must pass:
 
 - `track`: source scaffold in progress.
 - `site-settings`: source scaffold in progress.
-- No hosted Edge Function deployment.
-- No production database or configuration changes.
+- CI run \`47329908053\`: 9 contract tests passed (4 site-settings, 5 track); both functions type-check.
+- No hosted Edge Function deployment and no production database or configuration changes.
