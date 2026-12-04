@@ -122,6 +122,12 @@ jobs:
             echo "::error::Cloudflare GitHub Actions credentials are missing."
             exit 1
           fi
+          # The self-contained Response Store requires this R2 bucket.
+          # Create it if absent; an existing bucket is safe to reuse.
+          npx wrangler r2 bucket create deal-intelligence-frontend-response-store-cache-bodies || {
+            echo "R2 bucket creation did not succeed. Checking whether the bucket already exists..."
+            npx wrangler r2 bucket list
+          }
           npx @vinext/cloudflare previews deploy --preview-name deal-intelligence-preview
 
       - name: Capture npm audit report after vinext tooling
