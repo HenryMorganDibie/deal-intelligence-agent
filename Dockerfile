@@ -13,9 +13,9 @@ RUN pip install --no-cache-dir -r /app/requirements.txt "uvicorn[standard]>=0.30
     && mkdir -p /tmp/deal-intel-data \
     && chown -R app:app /app /tmp/deal-intel-data
 
-COPY api /app/api
-COPY src /app/src
-COPY docs /app/docs
+COPY --chown=app:app api /app/api
+COPY --chown=app:app src /app/src
+COPY --chown=app:app docs /app/docs
 
 USER app
 
