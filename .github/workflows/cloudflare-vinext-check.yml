@@ -10,6 +10,15 @@ on:
       - "supabase/config.toml"
       - "supabase/migrations/*_edge_request_rate_limits.sql"
       - ".github/workflows/cloudflare-vinext-check.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
+      - ".github/workflows/cloudflare-vinext-check.yml"
   workflow_dispatch:
 
 permissions:
