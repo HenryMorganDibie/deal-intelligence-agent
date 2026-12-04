@@ -116,14 +116,10 @@ jobs:
           NEXT_PUBLIC_API_URL: https://api.deal-intelligence.app
           NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
           NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::Cloudflare GitHub Actions credentials are missing."
-            exit 1
-          fi
-          if [ -z "$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then
-            echo "::error::NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY repository variable is missing."
             exit 1
           fi
           npx @vinext/cloudflare previews deploy --preview-name deal-intelligence-preview
