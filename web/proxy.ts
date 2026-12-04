@@ -80,8 +80,13 @@ async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   headers.delete("cookie");
   headers.delete("authorization");
   if (WEB_SECRET) headers.set("x-deal-intel-client", WEB_SECRET);
-  // NextRequest.ip was removed in Next 15; Vercel sets x-real-ip and x-forwarded-for.
-  const ip = (request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "").split(",")[0]).trim();
+  // Cloudflare supplies CF-Connecting-IP at its edge. Keep Vercel's headers as the fallback
+  // for deployments that still run there. The API trusts this only alongside WEB_SECRET.
+  const ip = (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-real-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0]
+  ).trim();
   if (ip) headers.set("x-deal-intel-client-ip", ip);
   else headers.delete("x-deal-intel-client-ip");
   return NextResponse.rewrite(target, { request: { headers } });
