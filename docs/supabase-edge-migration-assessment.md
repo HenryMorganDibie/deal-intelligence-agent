@@ -57,6 +57,14 @@ Before any frontend route is enabled:
 5. Preserve request-size validation, malformed JSON behavior, rate limiting, and timeouts.
 6. Keep the Python route available as rollback until cutover is explicitly approved.
 
+## Secret prerequisites before an isolated deployment
+
+- Supabase provides the project URL and publishable/anonymous API key to Edge Functions; the handlers accept either `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY`.
+- `DEAL_INTEL_API_SECRET` must be configured as a Supabase Edge Function secret for `track`, `result-feedback`, and `plan-event`. It authorizes the existing private RPCs.
+- `DEAL_INTEL_WEB_SECRET` must be configured as a Supabase Edge Function secret for those same three functions. It authenticates requests arriving from the Cloudflare server-side proxy.
+- `site-settings` is public and read-only; it does not need either Deal Intelligence secret.
+- Never put either secret in browser code, committed files, or a public Worker binding. Do not copy the values into this repository.
+
 ## Deployment plan
 
 1. Continue source-level tests on this branch.
