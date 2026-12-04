@@ -227,8 +227,8 @@ async function proxyToPlanEventEdge(request: NextRequest): Promise<NextResponse>
 
 async function proxyToPublicReadEdge(
   request: NextRequest,
-  functionName: "market-briefs" | "briefs",
-  routePrefix: "market-briefs" | "briefs",
+  functionName: "market-briefs" | "briefs" | "deals",
+  routePrefix: "market-briefs" | "briefs" | "deals",
 ): Promise<NextResponse> {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return NextResponse.json({ detail: "Public data Edge Function is not configured." }, { status: 503 });
@@ -329,6 +329,13 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     process.env.SUPABASE_BRIEFS_EDGE_ENABLED === "1"
   ) {
     return await proxyToPublicReadEdge(request, "briefs", "briefs");
+  }
+  if (
+    path === "/api/data/deals" &&
+    !request.nextUrl.searchParams.has("since") &&
+    process.env.SUPABASE_DEALS_EDGE_ENABLED === "1"
+  ) {
+    return await proxyToPublicReadEdge(request, "deals", "deals");
   }
   if (path.startsWith("/api/data/")) return await proxyToApi(request);
   if (path === "/app" || path.startsWith("/app/")) {             // old links: the short address, permanently
