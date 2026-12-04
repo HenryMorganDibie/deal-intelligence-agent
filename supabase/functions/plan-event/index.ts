@@ -1,4 +1,4 @@
-import { createIpRateLimiter, clientIp, type EnvGetter } from "../_shared/request_limits.ts";
+import { createIpRateLimiter, type EnvGetter } from "../_shared/request_limits.ts";
 
 const corsHeaders = {
   "access-control-allow-origin": "*",
