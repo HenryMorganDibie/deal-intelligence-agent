@@ -289,7 +289,8 @@ jobs:
             web/npm-audit-after-vinext.json
           if-no-files-found: warn
           retention-days: 7
-          include-hidden-files: true\n
+          include-hidden-files: true
+
   persist-config:
     name: Persist tested Cloudflare source configuration to migration branch
     needs: compatibility
