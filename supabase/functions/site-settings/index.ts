@@ -29,7 +29,7 @@ export function createHandler(
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
     if (request.method !== "GET") return response({ detail: "Method not allowed." }, 405, "no-store");
 
-    const supabaseUrl = env("SUPABASE_URL")?.replace(/\\/+$/, "") ?? "";
+    const supabaseUrl = env("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
     const supabaseKey = env("SUPABASE_ANON_KEY") ?? env("SUPABASE_PUBLISHABLE_KEY") ?? "";
     if (!supabaseUrl || !supabaseKey) return response(defaultSiteSettings, 200, "public, max-age=60");
 
