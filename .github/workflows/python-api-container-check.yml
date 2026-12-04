@@ -148,6 +148,13 @@ jobs:
           request "/api/deals?limit=5&chronological=true"
           request "/api/investors?limit=5"
           request /api/countries/NG
+          request "/api/events?limit=5"
+          request "/api/funds?limit=5"
+          request "/api/companies/directory?limit=5"
+          request /api/markets/overview
+          request "/api/valuation/cost-of-equity?country=NG"
+          request /api/pulse
+          request "/api/opportunities?limit=5"
 
       - name: Show container logs on failure
         if: failure()
