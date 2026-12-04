@@ -1,0 +1,66 @@
+# Supabase Edge Function migration assessment
+
+Status: branch-only implementation plan. Nothing in this directory has been deployed to the hosted Supabase project.
+
+## Safety boundary
+
+- All source changes are on `cloudflare-migration-check`.
+- Do not deploy functions, alter project secrets, apply database migrations, or change production frontend/API routing as part of this work.
+- The existing FastAPI API remains authoritative until a replacement is deployed and verified.
+- Existing Supabase tables, RPCs, RLS policies, Auth, and production data remain unchanged.
+
+## Runtime facts
+
+The hosted Supabase project is healthy in `us-east-1`. It currently has no deployed Edge Functions. Current documented Edge Function limits on Free are 256 MB memory, 150 seconds wall-clock duration, 2 seconds CPU time per request, 150 seconds idle timeout, and 20 MB bundled function size. These make the runtime suitable for short I/O-bound handlers, not the existing Python research/valuation/ingestion workload.
+
+## Endpoint classification
+
+### Initial low-risk candidates
+
+| Existing route | Existing implementation | Proposed Edge Function | Notes |
+|---|---|---|---|
+| `POST /api/track` | `src/hosted_market.py` | `track` | Small validated payload; invokes existing tracking RPCs. Public endpoint; requires input validation and API-secret-backed RPC calls. |
+| `GET /api/site-settings` | `src/hosted_market.py` | `site-settings` | Public read-only RPC; safe to cache briefly. No schema change. |
+
+These are source-only candidates. They are not yet wired into the frontend or deployed.
+
+### Candidates requiring more review before implementation
+
+- `POST /api/feedback`: uses a client hash derived by the Python request identity layer and a secret-protected RPC. Porting requires preserving the exact client-hash algorithm and abuse controls.
+- `POST /api/plan-event`: relies on `src.request_identity` and `src.plans`; requires careful JWT/session verification and plan-event semantics.
+- Shared research retrieval: confirm RPC arguments, visibility rules, and output shape before porting.
+- Watchlists: creation calls `plans.check_alert_slot`, validates webhook destinations against public DNS, and assigns authenticated ownership. Do not port as a simple database proxy. Retrieval also computes matches from market/deal datasets in Python.
+
+### Keep in Python
+
+- Company analysis, financial profile and governance extraction.
+- Valuation models, DCF/LBO, scenarios, simulation and XLSX generation.
+- AI research and country/sector reports.
+- Market ingestion, snapshots, intraday refresh and instruments.
+- Deal/investor/company ranking and calculations that depend on local Python engines and datasets.
+- Existing cron handlers until their authentication, scheduling, and runtime behavior have a tested replacement.
+
+## Compatibility requirements
+
+Before frontend routing is changed, each migrated handler must pass:
+1. Same method, path, query/body contract, status codes, and response JSON as the current API.
+2. CORS behavior tested from the production domain and the Cloudflare preview.
+3. Secret values are server-side only; never place `DEAL_INTEL_API_SECRET` or service-role credentials in browser code.
+4. Existing RPC permissions and secret checks remain authoritative.
+5. Request-size validation, malformed JSON handling, rate/abuse controls, and timeout behavior are tested.
+6. Existing Python route remains available as rollback until cutover is explicitly approved.
+
+## Deployment plan
+
+1. Develop and test functions locally from this branch.
+2. Deploy to an isolated Supabase development branch/project only if its cost is explicitly accepted. Supabase development branches may incur compute charges.
+3. Verify contracts against a non-production database.
+4. Wire preview frontend to the isolated function URLs and run end-to-end tests.
+5. Only after explicit approval, plan production function deployment and route cutover.
+
+## Current implementation status
+
+- `track`: source scaffold in progress.
+- `site-settings`: source scaffold in progress.
+- No hosted Edge Function deployment.
+- No production database or configuration changes.
