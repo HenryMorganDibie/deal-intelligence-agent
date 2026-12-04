@@ -16,6 +16,15 @@ const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{1
 
 type Fetcher = typeof fetch;
 
+function constantTimeEqual(left: string, right: string): boolean {
+  if (!left || left.length !== right.length) return false;
+  let difference = 0;
+  for (let index = 0; index < left.length; index++) {
+    difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+  return difference === 0;
+}
+
 function json(body: unknown, status: number, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -40,6 +49,11 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch, clock
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
     if (request.method !== "POST") return json({ detail: "Method not allowed." }, 405);
+
+    const webSecret = getEnv("DEAL_INTEL_WEB_SECRET")?.trim() ?? "";
+    const presentedSecret = request.headers.get("x-deal-intel-client")?.trim() ?? "";
+    if (!webSecret) return json({ detail: "Feedback is not configured." }, 503);
+    if (!constantTimeEqual(presentedSecret, webSecret)) return json({ detail: "Not authorized." }, 401);
 
     if (isRateLimited(request)) {
       return json(
