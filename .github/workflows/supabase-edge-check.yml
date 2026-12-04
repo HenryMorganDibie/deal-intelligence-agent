@@ -27,8 +27,8 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Normalize Deno formatting before validation
-        run: deno fmt supabase/functions
+      - name: Verify Deno formatting
+        run: deno fmt --check supabase/functions
       - name: Type-check tracking function and validation logic
         run: deno check supabase/functions/track/index.ts supabase/functions/track/logic.ts
       - name: Type-check public site settings function and normalization logic
