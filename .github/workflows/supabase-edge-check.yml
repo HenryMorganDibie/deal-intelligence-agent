@@ -96,3 +96,73 @@ jobs:
         run: deno check supabase/functions/plan-event/index.ts
       - name: Run Edge Function handler and logic tests
         run: deno test supabase/functions
+
+  edge-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - name: Start isolated local Supabase services
+        run: |
+          supabase --version
+          supabase start -x gotrue,realtime,storage-api,imgproxy,studio,mailpit,logflare,vector,postgres-meta,supavisor
+      - name: Serve functions with disposable test secrets
+        run: |
+          cat > "$RUNNER_TEMP/edge-functions.env" <<'EOF'
+          DEAL_INTEL_WEB_SECRET=ci-only-web-secret
+          DEAL_INTEL_API_SECRET=ci-only-api-secret
+          DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=0
+          EOF
+          supabase functions serve --env-file "$RUNNER_TEMP/edge-functions.env" --no-verify-jwt > "$RUNNER_TEMP/edge-functions.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/edge-functions.pid"
+      - name: Exercise deployed-style HTTP routes against local Edge Runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="http://127.0.0.1:54321/functions/v1"
+          ready=0
+          for attempt in $(seq 1 60); do
+            if curl --silent --output /dev/null "$base/site-settings"; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat "$RUNNER_TEMP/edge-functions.log"
+            exit 1
+          fi
+
+          settings="$(curl --fail --silent "$base/site-settings")"
+          echo "$settings" | jq -e '.announcement and .signups and .ai' >/dev/null
+
+          track_status="$(curl --silent --output /tmp/track.json --write-out '%{http_code}' \
+            -X POST "$base/track" -H 'content-type: application/json' \
+            -H 'x-deal-intel-client: wrong-secret' --data '{"v":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","a":"deals_loaded"}')"
+          test "$track_status" = "401"
+          jq -e '.ok == false' /tmp/track.json >/dev/null
+
+          feedback_status="$(curl --silent --output /tmp/feedback.json --write-out '%{http_code}' \
+            -X POST "$base/result-feedback" -H 'content-type: application/json' \
+            -H 'x-deal-intel-client: wrong-secret' --data '{}')"
+          test "$feedback_status" = "401"
+
+          plan_status="$(curl --silent --output /tmp/plan-event.json --write-out '%{http_code}' \
+            -X POST "$base/plan-event" -H 'content-type: application/json' \
+            -H 'x-deal-intel-client: wrong-secret' --data '{}')"
+          test "$plan_status" = "401"
+
+          options_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/track")"
+          test "$options_status" = "204"
+
+          echo "Local Edge Runtime HTTP smoke tests passed."
+      - name: Show runtime logs on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/edge-functions.log" || true
+      - name: Stop local Supabase stack
+        if: always()
+        run: supabase stop --no-backup || true
