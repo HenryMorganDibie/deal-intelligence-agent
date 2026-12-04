@@ -98,6 +98,8 @@ jobs:
         run: deno check supabase/functions/_shared/visible_cdn.ts supabase/functions/visible-page/index.ts supabase/functions/market-snapshot-page/index.ts
       - name: Type-check public brief functions
         run: deno check supabase/functions/market-briefs/index.ts supabase/functions/briefs/index.ts
+      - name: Type-check deals search function
+        run: deno check supabase/functions/deals/logic.ts supabase/functions/deals/index.ts
       - name: Run Edge Function handler and logic tests
         run: deno test supabase/functions
 
@@ -220,6 +222,14 @@ jobs:
           brief_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
             -X OPTIONS "$base/briefs")"
           assert_status 204 brief-options "$brief_options" /dev/null
+
+          deals_invalid_country="$(curl --silent --output /tmp/deals-invalid-country.json --write-out '%{http_code}' \
+            "$base/deals?country=ZZZ")"
+          assert_status 404 deals-invalid-country "$deals_invalid_country" /tmp/deals-invalid-country.json
+
+          deals_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/deals")"
+          assert_status 204 deals-options "$deals_options" /dev/null
 
           options_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
             -X OPTIONS "$base/track")"
