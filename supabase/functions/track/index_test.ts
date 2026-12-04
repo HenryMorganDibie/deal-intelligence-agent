@@ -6,7 +6,41 @@ const configured = {
   SUPABASE_URL: "https://example.supabase.co/",
   SUPABASE_PUBLISHABLE_KEY: "public-test-key",
   DEAL_INTEL_API_SECRET: "server-only-test-secret",
+  DEAL_INTEL_WEB_SECRET: "web-only-test-secret",
 };
+
+const trustedHeaders = (ip = "203.0.113.10") => ({
+  "x-deal-intel-client": "web-only-test-secret",
+  "x-deal-intel-client-ip": ip,
+});
+
+
+Deno.test("track rejects direct callers without the web proxy secret", async () => {
+  let calls = 0;
+  const handler = createHandler(env(configured), async () => {
+    calls++;
+    return new Response("null", { status: 200 });
+  });
+  const response = await handler(new Request("https://edge.test/track", {
+    method: "POST",
+    headers: { "x-deal-intel-client-ip": "203.0.113.10" },
+    body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
+  }));
+  assertEquals(response.status, 401);
+  assertEquals(await response.json(), { ok: false });
+  assertEquals(calls, 0);
+});
+
+Deno.test("track refuses to start if the proxy secret is not configured", async () => {
+  const handler = createHandler(env({ ...configured, DEAL_INTEL_WEB_SECRET: "" }), async () =>
+    new Response("null", { status: 200 }));
+  const response = await handler(new Request("https://edge.test/track", {
+    method: "POST",
+    headers: trustedHeaders(),
+    body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
+  }));
+  assertEquals(response.status, 503);
+});
 
 Deno.test("track answers preflight without calling Supabase", async () => {
   let calls = 0;
@@ -26,10 +60,10 @@ Deno.test("track rejects malformed and oversized payloads before RPC", async () 
     return new Response("{}");
   });
   const malformed = await handler(new Request("https://edge.test/track", {
-    method: "POST", body: "{",
+    method: "POST", headers: trustedHeaders(), body: "{",
   }));
   const oversized = await handler(new Request("https://edge.test/track", {
-    method: "POST", body: JSON.stringify({ v: "a".repeat(32), p: "/" + "x".repeat(1100) }),
+    method: "POST", headers: trustedHeaders(), body: JSON.stringify({ v: "a".repeat(32), p: "/" + "x".repeat(1100) }),
   }));
   assertEquals(malformed.status, 200);
   assertEquals(await malformed.json(), { ok: false });
@@ -50,7 +84,7 @@ Deno.test("track records visit and behavioral action using protected RPC calls",
   });
   const response = await handler(new Request("https://edge.test/track", {
     method: "POST",
-    headers: { "content-type": "text/plain" },
+    headers: { "content-type": "text/plain", ...trustedHeaders() },
     body: JSON.stringify({
       v: "a".repeat(32), p: "/deals?source=home", a: "deal_opened",
       t: "deal-123", e: "123e4567-e89b-12d3-a456-426614174000", c: { source: "home" },
@@ -74,7 +108,7 @@ Deno.test("track rejects unsupported actions without RPC calls", async () => {
     return new Response("{}");
   });
   const response = await handler(new Request("https://edge.test/track", {
-    method: "POST", body: JSON.stringify({ v: "a".repeat(32), a: "admin_delete_everything" }),
+    method: "POST", headers: trustedHeaders(), body: JSON.stringify({ v: "a".repeat(32), a: "admin_delete_everything" }),
   }));
   assertEquals(response.status, 200);
   assertEquals(await response.json(), { ok: false });
@@ -84,7 +118,7 @@ Deno.test("track rejects unsupported actions without RPC calls", async () => {
 Deno.test("track fails closed when RPC rejects the write", async () => {
   const handler = createHandler(env(configured), async () => new Response("{}", { status: 403 }));
   const response = await handler(new Request("https://edge.test/track", {
-    method: "POST", body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
+    method: "POST", headers: trustedHeaders(), body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
   }));
   assertEquals(response.status, 200);
   assertEquals(await response.json(), { ok: false });
@@ -100,7 +134,7 @@ Deno.test("track enforces the existing per-IP requests-per-minute limit", async 
   }, () => now);
   const send = () => handler(new Request("https://edge.test/track", {
     method: "POST",
-    headers: { "x-forwarded-for": "203.0.113.10", "content-type": "text/plain" },
+    headers: { ...trustedHeaders("203.0.113.10"), "x-forwarded-for": "198.51.100.99", "content-type": "text/plain" },
     body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
   }));
 
@@ -122,7 +156,7 @@ Deno.test("track rate limit is isolated by client IP", async () => {
     new Response("null", { status: 200 }), () => 60_000);
   const send = (ip: string) => handler(new Request("https://edge.test/track", {
     method: "POST",
-    headers: { "x-forwarded-for": ip },
+    headers: trustedHeaders(ip),
     body: JSON.stringify({ v: "a".repeat(32), a: "deals_loaded" }),
   }));
   assertEquals((await send("203.0.113.10")).status, 200);
