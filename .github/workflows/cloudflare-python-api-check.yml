@@ -53,6 +53,9 @@ jobs:
       - name: Verify PyWrangler CLI
         run: uv run pywrangler --version
 
+      - name: Test compressed reference snapshot reader
+        run: uv run python -m unittest discover -s tests -p "test_compressed_reference_data.py"
+
       - name: Start local Python Worker
         run: |
           # PyWrangler requires pyproject.toml and refuses to run when the

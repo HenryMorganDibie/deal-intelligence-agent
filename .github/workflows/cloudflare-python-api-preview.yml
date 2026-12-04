@@ -57,6 +57,9 @@ jobs:
           test -s python_modules/src/data/dfi_disclosures.json.gz
           test -s python_modules/src/data/measured_outcomes.json.gz
 
+      - name: Test compressed reference snapshot reader
+        run: uv run python -m unittest discover -s tests -p "test_compressed_reference_data.py"
+
       - name: Validate deployment credentials without printing secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
