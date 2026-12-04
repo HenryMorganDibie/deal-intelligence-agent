@@ -68,6 +68,35 @@ async function accountFacts(accessToken: string, sub: string): Promise<{ mfa: bo
 const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
 const WEB_SECRET = process.env.DEAL_INTEL_WEB_SECRET || "";
 
+async function proxyToSiteSettingsEdge(request: NextRequest): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return NextResponse.json({ detail: "Site settings Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "GET") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  try {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/site-settings`, {
+      method: "GET",
+      headers: { apikey: SUPABASE_KEY },
+      cache: "no-store",
+    });
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": upstream.headers.get("cache-control") || "public, max-age=60",
+      },
+    });
+  } catch {
+    return NextResponse.json({ detail: "Settings are unavailable." }, {
+      status: 502,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+}
+
 async function proxyToTrackingEdge(request: NextRequest): Promise<NextResponse> {
   if (!SUPABASE_URL || !SUPABASE_KEY || !WEB_SECRET) {
     return NextResponse.json({ detail: "Tracking Edge Function is not configured." }, { status: 503 });
@@ -198,6 +227,9 @@ function appRewrite(request: NextRequest): NextResponse {
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const path = request.nextUrl.pathname;
+  if (path === "/api/data/site-settings" && process.env.SUPABASE_SITE_SETTINGS_EDGE_ENABLED === "1") {
+    return await proxyToSiteSettingsEdge(request);
+  }
   if (path === "/api/data/track" && process.env.SUPABASE_TRACKING_EDGE_ENABLED === "1") {
     return await proxyToTrackingEdge(request);
   }
