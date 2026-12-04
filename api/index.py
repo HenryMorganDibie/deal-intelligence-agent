@@ -229,6 +229,24 @@ def _install_shared_llm_cache() -> None:
 
 _install_shared_llm_cache()
 
+
+def configure_worker_runtime() -> None:
+    """Refresh API configuration from Cloudflare bindings after the Worker request begins."""
+    global SUPABASE_URL, SUPABASE_KEY, API_SECRET, PER_VISITOR_DAILY, GLOBAL_DAILY
+    global CRON_SECRET, ALLOWED_ORIGINS, IP_PER_MINUTE
+    SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    SUPABASE_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "")
+    API_SECRET = os.environ.get("DEAL_INTEL_API_SECRET", "")
+    PER_VISITOR_DAILY = int(os.environ.get("DEAL_INTEL_PER_VISITOR_DAILY", "15"))
+    GLOBAL_DAILY = int(os.environ.get("DEAL_INTEL_GLOBAL_DAILY", "100"))
+    CRON_SECRET = os.environ.get("CRON_SECRET", "")
+    ALLOWED_ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+    IP_PER_MINUTE = int(os.environ.get("DEAL_INTEL_IP_PER_MINUTE", "120"))
+    from src import hosted_market
+    hosted_market.configure_worker_runtime()
+    _install_shared_llm_cache()
+
+
 from src.hosted_market import router as market_router  # noqa: E402
 
 app.include_router(market_router)
