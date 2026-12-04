@@ -47,7 +47,7 @@ Deno.test("client IP rejects malformed proxy-supplied values", () => {
 Deno.test("shared limiter sends only a keyed IP hash to the atomic RPC", async () => {
   let sentUrl = "";
   let sentBody: Record<string, unknown> = {};
-  const limiter = createIpRateLimiter(baseEnv(), async (input, init) => {
+  const limiter = createIpRateLimiter(baseEnv({ DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED: "1" }), async (input, init) => {
     sentUrl = String(input);
     sentBody = JSON.parse(String(init?.body));
     return Response.json(true);
@@ -67,7 +67,7 @@ Deno.test("shared limiter sends only a keyed IP hash to the atomic RPC", async (
 });
 
 Deno.test("shared limiter returns limited when the database says the bucket is full", async () => {
-  const limiter = createIpRateLimiter(baseEnv({ DEAL_INTEL_IP_PER_MINUTE: "2" }), async () =>
+  const limiter = createIpRateLimiter(baseEnv({ DEAL_INTEL_IP_PER_MINUTE: "2", DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED: "1" }), async () =>
     Response.json(false));
   const request = new Request("https://edge.test", {
     headers: { "x-deal-intel-client-ip": "203.0.113.10" },
@@ -77,7 +77,7 @@ Deno.test("shared limiter returns limited when the database says the bucket is f
 
 Deno.test("shared limiter uses a distinct hash for each IP", async () => {
   const hashes: string[] = [];
-  const limiter = createIpRateLimiter(baseEnv(), async (_input, init) => {
+  const limiter = createIpRateLimiter(baseEnv({ DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED: "1" }), async (_input, init) => {
     hashes.push(String(JSON.parse(String(init?.body)).p_key_hash));
     return Response.json(true);
   });
@@ -91,7 +91,7 @@ Deno.test("shared limiter uses a distinct hash for each IP", async () => {
 });
 
 Deno.test("shared limiter fails closed if the database RPC is unavailable", async () => {
-  const limiter = createIpRateLimiter(baseEnv(), async () => new Response("unavailable", { status: 503 }));
+  const limiter = createIpRateLimiter(baseEnv({ DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED: "1" }), async () => new Response("unavailable", { status: 503 }));
   await assertRejects(
     () => limiter(new Request("https://edge.test", { headers: { "x-deal-intel-client-ip": "203.0.113.10" } })),
     Error,
@@ -102,4 +102,21 @@ Deno.test("shared limiter fails closed if the database RPC is unavailable", asyn
 Deno.test("zero disables the shared limiter without requiring database credentials", async () => {
   const limiter = createIpRateLimiter((name) => name === "DEAL_INTEL_IP_PER_MINUTE" ? "0" : undefined);
   assertEquals(await limiter(new Request("https://edge.test")), false);
+});
+
+Deno.test("local compatibility limiter remains available until the SQL migration is deployed", async () => {
+  let now = 60_000;
+  const limiter = createIpRateLimiter(
+    (name) => name === "DEAL_INTEL_IP_PER_MINUTE" ? "2" : undefined,
+    fetch,
+    () => now,
+  );
+  const request = new Request("https://edge.test", {
+    headers: { "x-deal-intel-client-ip": "203.0.113.10" },
+  });
+  assertEquals(await limiter(request), false);
+  assertEquals(await limiter(request), false);
+  assertEquals(await limiter(request), true);
+  now += 60_000;
+  assertEquals(await limiter(request), false);
 });
