@@ -1,0 +1,39 @@
+name: Hetzner portability build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/hetzner-portable-hosting]
+    paths:
+      - "web/**"
+      - ".github/workflows/hetzner-portability.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/hetzner-portability.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hetzner-portability-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build the existing Next.js app as a container
+        working-directory: web
+        run: |
+          docker build \
+            --file Dockerfile.hetzner \
+            --tag deal-intelligence-web:ci \
+            --build-arg NEXT_PUBLIC_API_URL=http://127.0.0.1:3000 \
+            --build-arg NEXT_PUBLIC_SITE_URL=https://test.example \
+            --build-arg DI_E2E_AUTH_BYPASS=1 \
+            .
