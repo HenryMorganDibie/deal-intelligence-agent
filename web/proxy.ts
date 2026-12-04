@@ -225,6 +225,40 @@ async function proxyToPlanEventEdge(request: NextRequest): Promise<NextResponse>
   }
 }
 
+async function proxyToPublicReadEdge(
+  request: NextRequest,
+  functionName: "market-briefs" | "briefs",
+  routePrefix: "market-briefs" | "briefs",
+): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return NextResponse.json({ detail: "Public data Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "GET") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  const rest = request.nextUrl.pathname.slice("/api/data/".length);
+  const suffix = rest.slice(routePrefix.length);
+  try {
+    const upstream = await fetch(
+      `${SUPABASE_URL}/functions/v1/${functionName}${suffix}${request.nextUrl.search}`,
+      { method: "GET", headers: { apikey: SUPABASE_KEY }, cache: "no-store" },
+    );
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": upstream.headers.get("cache-control") || "no-store",
+      },
+    });
+  } catch {
+    return NextResponse.json({ detail: "Public data is unavailable." }, {
+      status: 502,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+}
+
 async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   if (!API_ORIGIN) return NextResponse.json({ detail: "The API is not configured." }, { status: 503 });
   const rest = request.nextUrl.pathname.slice("/api/data/".length);
@@ -283,6 +317,18 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   }
   if (path === "/api/data/plan-event" && process.env.SUPABASE_PLAN_EVENT_EDGE_ENABLED === "1") {
     return await proxyToPlanEventEdge(request);
+  }
+  if (
+    (path === "/api/data/market-briefs" || path.startsWith("/api/data/market-briefs/")) &&
+    process.env.SUPABASE_MARKET_BRIEFS_EDGE_ENABLED === "1"
+  ) {
+    return await proxyToPublicReadEdge(request, "market-briefs", "market-briefs");
+  }
+  if (
+    path.startsWith("/api/data/briefs/") &&
+    process.env.SUPABASE_BRIEFS_EDGE_ENABLED === "1"
+  ) {
+    return await proxyToPublicReadEdge(request, "briefs", "briefs");
   }
   if (path.startsWith("/api/data/")) return await proxyToApi(request);
   if (path === "/app" || path.startsWith("/app/")) {             // old links: the short address, permanently
