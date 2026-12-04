@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 
+os.environ["DEAL_INTEL_CLOUDFLARE_WORKER"] = "1"
+
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "python_modules" / "src" / "data"
 os.environ.setdefault("DEAL_INTEL_STATIC_DATA_DIR", str(DATA_DIR))
@@ -102,42 +104,8 @@ def _load_app():
 
     import asyncio
     import concurrent.futures
-    import threading
     import anyio.to_thread
     import fastapi.concurrency
-
-    # Cloudflare's Pyodide runtime is single-threaded. The threading module
-    # imports, but creating native locks/semaphores is unsupported and can trap
-    # the isolate. The API's lock-protected sections are synchronous and never
-    # yield, so an inline context manager preserves their single-isolate safety.
-    class _InlineLock:
-        def __init__(self, value=1):
-            self.value = value
-
-        def acquire(self, blocking=True, timeout=-1):
-            return True
-
-        def release(self, n=1):
-            return None
-
-        def locked(self):
-            return False
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, exc_type, exc, tb):
-            return False
-
-    class _InlineLocal:
-        pass
-
-    threading.Lock = _InlineLock
-    threading.RLock = _InlineLock
-    threading.Semaphore = _InlineLock
-    threading.BoundedSemaphore = _InlineLock
-    threading.local = _InlineLocal
-    threading.get_ident = lambda: 0
     import fastapi.routing
     import starlette.concurrency
     import starlette.routing
