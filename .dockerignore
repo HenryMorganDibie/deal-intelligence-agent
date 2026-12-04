@@ -12,7 +12,7 @@ htmlcov
 node_modules
 web
 tests
-data
+/data/
 python_modules
 .wrangler
 .vercel
