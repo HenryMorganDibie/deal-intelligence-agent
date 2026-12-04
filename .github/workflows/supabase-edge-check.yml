@@ -125,39 +125,62 @@ jobs:
           base="http://127.0.0.1:54321/functions/v1"
           ready=0
           for attempt in $(seq 1 60); do
-            if curl --silent --output /dev/null "$base/site-settings"; then
+            status="$(curl --silent --output /tmp/site-settings-ready.json --write-out '%{http_code}' "$base/site-settings" || true)"
+            if [ "$status" = "200" ]; then
               ready=1
               break
             fi
             sleep 2
           done
           if [ "$ready" -ne 1 ]; then
-            cat "$RUNNER_TEMP/edge-functions.log"
+            echo "site-settings did not become ready; HTTP status: ${status:-no-response}"
+            cat /tmp/site-settings-ready.json 2>/dev/null || true
+            echo "--- Edge Runtime process ---"
+            ps aux | grep -E '[s]upabase functions serve|[e]dge-runtime'
+            echo "--- Edge Runtime logs ---"
+            cat "$RUNNER_TEMP/edge-functions.log" || true
             exit 1
           fi
 
-          settings="$(curl --fail --silent "$base/site-settings")"
-          echo "$settings" | jq -e '.announcement and .signups and .ai' >/dev/null
+          echo "site-settings HTTP $status"
+          settings="$(cat /tmp/site-settings-ready.json)"
+          echo "$settings" | jq -e '.announcement and .signups and .ai' >/dev/null || {
+            echo "Unexpected site-settings payload:"
+            echo "$settings" | jq .
+            exit 1
+          }
+
+          assert_status() {
+            local expected="$1" label="$2" actual="$3" body="$4"
+            echo "$label returned HTTP $actual (expected $expected)"
+            if [ "$actual" != "$expected" ]; then
+              echo "$label response body:"
+              cat "$body" || true
+              echo "--- Edge Runtime logs ---"
+              cat "$RUNNER_TEMP/edge-functions.log" || true
+              exit 1
+            fi
+          }
 
           track_status="$(curl --silent --output /tmp/track.json --write-out '%{http_code}' \
             -X POST "$base/track" -H 'content-type: application/json' \
             -H 'x-deal-intel-client: wrong-secret' --data '{"v":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","a":"deals_loaded"}')"
-          test "$track_status" = "401"
+          assert_status 401 track "$track_status" /tmp/track.json
           jq -e '.ok == false' /tmp/track.json >/dev/null
 
           feedback_status="$(curl --silent --output /tmp/feedback.json --write-out '%{http_code}' \
             -X POST "$base/result-feedback" -H 'content-type: application/json' \
             -H 'x-deal-intel-client: wrong-secret' --data '{}')"
-          test "$feedback_status" = "401"
+          assert_status 401 result-feedback "$feedback_status" /tmp/feedback.json
 
           plan_status="$(curl --silent --output /tmp/plan-event.json --write-out '%{http_code}' \
             -X POST "$base/plan-event" -H 'content-type: application/json' \
             -H 'x-deal-intel-client: wrong-secret' --data '{}')"
-          test "$plan_status" = "401"
+          assert_status 401 plan-event "$plan_status" /tmp/plan-event.json
 
           options_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
             -X OPTIONS "$base/track")"
-          test "$options_status" = "204"
+          assert_status 204 track-options "$options_status" /dev/null
 
           echo "Local Edge Runtime HTTP smoke tests passed."
       - name: Show runtime logs on failure
