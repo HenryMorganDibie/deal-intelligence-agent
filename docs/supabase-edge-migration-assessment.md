@@ -72,6 +72,6 @@ Before any frontend route is enabled:
 - `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
 - `plan-event`: proxy-secret authentication, verified account attribution from the web proxy, strict event/source validation, fail-open RPC behavior and mocked RPC tests.
 - The plan-event function has `verify_jwt = false` because it performs its own server-proxy authentication; the proxy supplies account identity only after verifying the user's Supabase JWT.
-- CI run `47331689037`: 25 tests passed before adding plan-event. The next run will include plan-event type-checks and tests.
+- CI run `47332219749`: 29 tests passed (4 plan-event, 5 feedback, 6 site-settings, 14 track/logic); all four handlers type-check.
 - The Cloudflare proxy changes are source-only and disabled by default.
 - No hosted Edge Function deployment, database migration, secret mutation, or production route cutover has occurred.
