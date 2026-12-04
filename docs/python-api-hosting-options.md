@@ -50,3 +50,16 @@ The manual workflow is intentionally not runnable until the account owner create
 7. Copy the resulting `run.app` URL from the workflow summary into GitHub repository variable `PYTHON_API_BASE_URL`. This makes the Cloudflare frontend preview use the new API origin.
 
 The deployment service account needs permission to create/update Secret Manager secrets and set their IAM policies. The workflow grants the runtime account `roles/secretmanager.secretAccessor` on each secret it uses. Keep the service account scoped to this project and preview workload.
+
+## Oracle Always Free deployment path
+
+For a strict no-monthly-hosting-bill route, the repository also includes `docker-compose.oracle.yml` and `deploy/oracle-api.env.example`.
+
+1. Provision an Oracle Always Free Ampere A1 VM (up to 2 OCPUs/12 GB RAM) with an Ubuntu ARM64 image in the account's home region. If Oracle reports no host capacity, try another availability domain or wait; do not upgrade to a paid account just to get capacity.
+2. Install Docker Engine and the Docker Compose plugin. Keep inbound firewall access limited to SSH; the API port is not published to the VM's public interface.
+3. In Cloudflare Zero Trust, create a separate preview Tunnel and add a public hostname such as `api-preview.deal-intelligence.app` routing to `http://api:8080`. Copy the Tunnel token.
+4. Clone this branch on the VM. Copy `deploy/oracle-api.env.example` to a protected env file outside the repository (for example `/opt/deal-intelligence-api/.env`), fill in the existing API/web secrets and Tunnel token, and set file permissions to `600`.
+5. Start the stack with `docker compose --env-file /opt/deal-intelligence-api/.env -f docker-compose.oracle.yml up -d --build`. The API is only exposed to the internal Compose network; Cloudflare Tunnel is the only public ingress.
+6. Verify `https://api-preview.deal-intelligence.app/api/health` and the countries/deals/investors routes. Then set the GitHub repository variable `PYTHON_API_BASE_URL` to `https://api-preview.deal-intelligence.app` to route the Cloudflare frontend preview through it.
+
+Do not change the production `api.deal-intelligence.app` hostname or DNS record until the preview has passed the end-to-end tests and the production cutover is explicitly approved. Oracle Always Free is still subject to account eligibility, home-region capacity and Oracle's published Always Free limits; it requires ongoing VM maintenance.
