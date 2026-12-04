@@ -89,6 +89,22 @@ jobs:
           cat "$RUNNER_TEMP/api-health.json"
           python -c 'import json,sys; assert json.load(open(sys.argv[1]))["ok"] is True' "$RUNNER_TEMP/api-health.json"
 
+      - name: Smoke-test core FastAPI read routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in "/api/currencies" "/api/countries" "/api/coverage" "/api/deals?limit=5&chronological=true" "/api/investors?limit=5" "/api/countries/NG"; do
+            status="$(curl --silent --output "$RUNNER_TEMP/api-route.json" --write-out '%{http_code}' --connect-timeout 2 --max-time 30 "http://127.0.0.1:8787$path" || true)"
+            echo "$path returned HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              echo "Core API route failed: $path"
+              head -c 3000 "$RUNNER_TEMP/api-route.json" 2>/dev/null || true
+              cat "$RUNNER_TEMP/python-worker.log" || true
+              exit 1
+            fi
+            python -c 'import json,sys; json.load(open(sys.argv[1]))' "$RUNNER_TEMP/api-route.json"
+          done
+
       - name: Show Python Worker logs on failure
         if: failure()
         run: cat "$RUNNER_TEMP/python-worker.log" || true
