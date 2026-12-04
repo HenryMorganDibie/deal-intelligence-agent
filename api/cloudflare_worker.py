@@ -6,6 +6,7 @@ of route behavior; this wrapper only adapts its ASGI entrypoint.
 """
 from workers import asgi
 
-from api.index import app
+# PyWrangler attaches api/index.py as the top-level `index` module.
+from index import app
 
 Default = asgi.entrypoint(app)
