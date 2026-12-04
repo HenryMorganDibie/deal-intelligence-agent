@@ -23,7 +23,7 @@ export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch) {
     const supplied = params.get("k") ?? "";
     const secret = getEnv("DEAL_INTEL_API_SECRET")?.trim() ?? "";
 
-    if (!/^\\d+$/.test(limitText)) return jsonResponse({ detail: "Bad page request." }, 400);
+    if (!/^\d+$/.test(limitText)) return jsonResponse({ detail: "Bad page request." }, 400);
     const limit = Number(limitText);
     if (!secret || !supplied) return jsonResponse({ detail: "Not found." }, 404);
 
