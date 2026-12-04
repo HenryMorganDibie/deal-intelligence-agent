@@ -117,6 +117,7 @@ jobs:
             --memory 1Gi \
             --min 0 \
             --max 1 \
+            --cpu-throttling \
             --concurrency 20 \
             --timeout 300 \
             --set-env-vars "SUPABASE_URL=https://ygvpormskihofvgntldo.supabase.co,SUPABASE_PUBLISHABLE_KEY=sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn,DEAL_INTEL_APP_URL=https://deal-intelligence.app,NEXT_PUBLIC_SITE_URL=https://deal-intelligence.app,ALLOWED_ORIGINS=https://deal-intelligence.app,DEAL_INTEL_DATA_DIR=/tmp/deal-intel-data" \
