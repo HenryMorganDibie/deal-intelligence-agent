@@ -50,6 +50,10 @@ jobs:
 
       - name: Start local Python Worker
         run: |
+          # PyWrangler requires pyproject.toml and refuses to run when the
+          # Vercel-specific requirements.txt is present at the project root.
+          # Move it only inside this runner; the cleanup step restores it.
+          mv requirements.txt "$RUNNER_TEMP/vercel-requirements.txt"
           uv run pywrangler dev --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/python-worker.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/python-worker.pid"
 
@@ -58,8 +62,8 @@ jobs:
         run: |
           set -euo pipefail
           ready=0
-          for attempt in $(seq 1 60); do
-            status="$(curl --silent --output "$RUNNER_TEMP/api-health.json" --write-out '%{http_code}' --max-time 10 http://127.0.0.1:8787/api/health || true)"
+          for attempt in $(seq 1 40); do
+            status="$(curl --silent --output "$RUNNER_TEMP/api-health.json" --write-out '%{http_code}' --connect-timeout 2 --max-time 5 http://127.0.0.1:8787/api/health || true)"
             if [ "$status" = "200" ]; then
               ready=1
               break
@@ -84,4 +88,7 @@ jobs:
         run: |
           if [ -f "$RUNNER_TEMP/python-worker.pid" ]; then
             kill "$(cat "$RUNNER_TEMP/python-worker.pid")" 2>/dev/null || true
+          fi
+          if [ -f "$RUNNER_TEMP/vercel-requirements.txt" ]; then
+            mv "$RUNNER_TEMP/vercel-requirements.txt" requirements.txt
           fi
