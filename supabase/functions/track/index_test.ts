@@ -31,8 +31,10 @@ Deno.test("track rejects malformed and oversized payloads before RPC", async () 
   const oversized = await handler(new Request("https://edge.test/track", {
     method: "POST", body: JSON.stringify({ v: "a".repeat(32), p: "/" + "x".repeat(1100) }),
   }));
-  assertEquals(malformed.status, 400);
-  assertEquals(oversized.status, 413);
+  assertEquals(malformed.status, 200);
+  assertEquals(await malformed.json(), { ok: false });
+  assertEquals(oversized.status, 200);
+  assertEquals(await oversized.json(), { ok: false });
   assertEquals(calls, 0);
 });
 
