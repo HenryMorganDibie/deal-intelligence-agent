@@ -237,12 +237,26 @@ async function proxyToPublicReadEdge(
     return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
   }
 
+  if (functionName === "deals" && !WEB_SECRET) {
+    return NextResponse.json({ detail: "Deals Edge Function is not configured." }, { status: 503 });
+  }
+
   const rest = request.nextUrl.pathname.slice("/api/data/".length);
   const suffix = rest.slice(routePrefix.length);
+  const headers = new Headers({ apikey: SUPABASE_KEY });
+  if (functionName === "deals") {
+    headers.set("x-deal-intel-client", WEB_SECRET);
+    const ip = (
+      request.headers.get("cf-connecting-ip") ||
+      request.headers.get("x-real-ip") ||
+      (request.headers.get("x-forwarded-for") || "").split(",")[0]
+    ).trim();
+    if (ip) headers.set("x-deal-intel-client-ip", ip);
+  }
   try {
     const upstream = await fetch(
       `${SUPABASE_URL}/functions/v1/${functionName}${suffix}${request.nextUrl.search}`,
-      { method: "GET", headers: { apikey: SUPABASE_KEY }, cache: "no-store" },
+      { method: "GET", headers, cache: "no-store" },
     );
     return new NextResponse(upstream.body, {
       status: upstream.status,
@@ -330,9 +344,12 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   ) {
     return await proxyToPublicReadEdge(request, "briefs", "briefs");
   }
+  const dealsCountry = request.nextUrl.searchParams.get("country")?.trim() || "";
+  const dealsCountrySupported = !dealsCountry || /^[A-Za-z]{2}$/.test(dealsCountry);
   if (
     path === "/api/data/deals" &&
     !request.nextUrl.searchParams.has("since") &&
+    dealsCountrySupported &&
     process.env.SUPABASE_DEALS_EDGE_ENABLED === "1"
   ) {
     return await proxyToPublicReadEdge(request, "deals", "deals");
