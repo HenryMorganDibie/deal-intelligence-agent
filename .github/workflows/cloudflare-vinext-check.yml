@@ -44,6 +44,12 @@ jobs:
       - name: Type-check existing Next.js application
         run: npm run typecheck
 
+      - name: Align Node.js type definitions with Vite 8 in CI workspace only
+        run: npm install --save-dev @types/node@^22.12.0
+
+      - name: Re-run type-check with Cloudflare toolchain dependencies
+        run: npm run typecheck
+
       - name: Initialise vinext in the CI workspace only
         run: >-
           npx --yes vinext init
