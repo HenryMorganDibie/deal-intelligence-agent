@@ -30,6 +30,8 @@ export default defineConfig({
       SUPABASE_TRACKING_EDGE_ENABLED: bindings.text("0"),
       SUPABASE_FEEDBACK_EDGE_ENABLED: bindings.text("0"),
       SUPABASE_PLAN_EVENT_EDGE_ENABLED: bindings.text("0"),
+    SUPABASE_MARKET_BRIEFS_EDGE_ENABLED: bindings.text("0"),
+    SUPABASE_BRIEFS_EDGE_ENABLED: bindings.text("0"),
     },
   }),
 });
