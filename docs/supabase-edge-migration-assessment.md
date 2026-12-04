@@ -62,6 +62,7 @@ Before any frontend route is enabled:
 - Supabase provides the project URL and publishable/anonymous API key to Edge Functions; the handlers accept either `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY`.
 - `DEAL_INTEL_API_SECRET` must be configured as a Supabase Edge Function secret for `track`, `result-feedback`, and `plan-event`. It authorizes the existing private RPCs.
 - `DEAL_INTEL_WEB_SECRET` must be configured as a Supabase Edge Function secret for those same three functions. It authenticates requests arriving from the Cloudflare server-side proxy.
+- `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is a non-secret function setting for `track`, `result-feedback`, and `plan-event`; set it only after applying the rate-limit migration. `DEAL_INTEL_IP_PER_MINUTE` is optional and defaults to 120.
 - `site-settings` is public and read-only; it does not need either Deal Intelligence secret.
 - Never put either secret in browser code, committed files, or a non-secret Worker variable. Do not copy the values into this repository.
 
@@ -80,6 +81,6 @@ Before any frontend route is enabled:
 - `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
 - `plan-event`: proxy-secret authentication, verified account attribution from the web proxy, strict event/source validation, fail-open RPC behavior and mocked RPC tests.
 - The plan-event function has `verify_jwt = false` because it performs its own server-proxy authentication; the proxy supplies account identity only after verifying the user's Supabase JWT.
-- CI run `47333901041`: 35 tests passed (6 shared request-limit, 4 plan-event, 5 feedback, 6 site-settings, 14 track/logic); all four handlers type-check.
+- CI run `47334817592`: 38 Deno tests passed; all four handlers type-check; the new SQL migration was applied to an isolated PostgreSQL 17 service and its fixed-window/independent-client behavior passed.
 - Cloudflare preview build and isolated preview deployment passed in run `47332104648`: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev. The Edge Function proxy flags remain off, so the preview still uses its existing API route behavior.
 - The atomic rate-limit SQL migration is covered by a PostgreSQL 17 integration test in CI; it has not been applied to the hosted Supabase project.
