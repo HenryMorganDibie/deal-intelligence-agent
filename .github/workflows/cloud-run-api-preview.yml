@@ -1,0 +1,162 @@
+name: Cloud Run Python API preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Confirm that a GCP billing account is configured and deploy the isolated preview (usage beyond the free tier can be billed)."
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: cloud-run-api-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    if: inputs.confirm_deploy == true && github.ref == 'refs/heads/cloudflare-migration-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      GCP_REGION: ${{ vars.GCP_REGION }}
+      GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+      DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+      DEAL_INTEL_ADMIN_KEY: ${{ secrets.DEAL_INTEL_ADMIN_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate deployment configuration
+        run: |
+          set -euo pipefail
+          for name in GCP_PROJECT_ID GCP_SERVICE_ACCOUNT DEAL_INTEL_API_SECRET DEAL_INTEL_WEB_SECRET; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required repository variable/secret $name is missing."
+              exit 1
+            fi
+          done
+          GCP_REGION="${GCP_REGION:-us-central1}"
+          echo "GCP_REGION=$GCP_REGION" >> "$GITHUB_ENV"
+
+      - name: Authenticate to Google Cloud using GitHub OIDC
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Store API secrets in Secret Manager
+        run: |
+          set -euo pipefail
+          put_secret() {
+            local name="$1"
+            local value="$2"
+            if [ -z "$value" ]; then return 0; fi
+            if ! gcloud secrets describe "$name" --project "$GCP_PROJECT_ID" >/dev/null 2>&1; then
+              gcloud secrets create "$name" --replication-policy=automatic --project "$GCP_PROJECT_ID" >/dev/null
+            fi
+            printf '%s' "$value" | gcloud secrets versions add "$name" --data-file=- --project "$GCP_PROJECT_ID" >/dev/null
+            gcloud secrets add-iam-policy-binding "$name" \
+              --member="serviceAccount:$GCP_SERVICE_ACCOUNT" \
+              --role="roles/secretmanager.secretAccessor" \
+              --project "$GCP_PROJECT_ID" >/dev/null
+          }
+          put_secret deal-intel-api-secret "$DEAL_INTEL_API_SECRET"
+          put_secret deal-intel-web-secret "$DEAL_INTEL_WEB_SECRET"
+          secret_refs="DEAL_INTEL_API_SECRET=deal-intel-api-secret:latest,DEAL_INTEL_WEB_SECRET=deal-intel-web-secret:latest"
+          for pair in \
+            "GROQ_API_KEY:groq-api-key" \
+            "ANTHROPIC_API_KEY:anthropic-api-key" \
+            "OPENCODE_API_KEY:opencode-api-key" \
+            "OLLAMA_API_KEY:ollama-api-key" \
+            "OPENROUTER_API_KEY:openrouter-api-key" \
+            "GEMINI_API_KEY:gemini-api-key" \
+            "TAVILY_API_KEY:tavily-api-key" \
+            "SENDBYTE_API_KEY:sendbyte-api-key" \
+            "CRON_SECRET:deal-intel-cron-secret" \
+            "DEAL_INTEL_ADMIN_KEY:deal-intel-admin-key"; do
+            key="${pair%%:*}"
+            secret="${pair#*:}"
+            value="${!key:-}"
+            if [ -n "$value" ]; then
+              put_secret "$secret" "$value"
+              secret_refs+=",${key}=${secret}:latest"
+            fi
+          done
+          echo "CLOUD_RUN_SECRET_REFS=$secret_refs" >> "$GITHUB_ENV"
+
+      - name: Deploy isolated Cloud Run API preview
+        run: |
+          set -euo pipefail
+          gcloud run deploy deal-intelligence-api-preview \
+            --source . \
+            --project "$GCP_PROJECT_ID" \
+            --region "$GCP_REGION" \
+            --allow-unauthenticated \
+            --service-account "$GCP_SERVICE_ACCOUNT" \
+            --cpu 1 \
+            --memory 1Gi \
+            --min 0 \
+            --max 1 \
+            --concurrency 20 \
+            --timeout 300 \
+            --set-env-vars "SUPABASE_URL=https://ygvpormskihofvgntldo.supabase.co,SUPABASE_PUBLISHABLE_KEY=sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn,DEAL_INTEL_APP_URL=https://deal-intelligence.app,NEXT_PUBLIC_SITE_URL=https://deal-intelligence.app,ALLOWED_ORIGINS=https://deal-intelligence.app,DEAL_INTEL_DATA_DIR=/tmp/deal-intel-data" \
+            --set-secrets "$CLOUD_RUN_SECRET_REFS"
+
+      - name: Smoke-test deployed API preview
+        env:
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+        run: |
+          set -euo pipefail
+          SERVICE_URL="$(gcloud run services describe deal-intelligence-api-preview \
+            --project "$GCP_PROJECT_ID" --region "$GCP_REGION" --format='value(status.url)')"
+          echo "Cloud Run preview URL: $SERVICE_URL"
+          ready=0
+          for attempt in $(seq 1 40); do
+            status="$(curl --silent --output "$RUNNER_TEMP/health.json" --write-out '%{http_code}' \
+              --connect-timeout 3 --max-time 10 "$SERVICE_URL/api/health" || true)"
+            if [ "$status" = "200" ]; then ready=1; break; fi
+            sleep 3
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Cloud Run API did not become healthy; HTTP status: ${status:-no-response}"
+            head -c 1000 "$RUNNER_TEMP/health.json" 2>/dev/null || true
+            exit 1
+          fi
+          python - "$RUNNER_TEMP/health.json" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert payload.get("ok") is True
+          assert payload.get("configured") is True
+          PY
+          for path in "/api/countries" "/api/deals?limit=5&chronological=true" "/api/investors?limit=5" "/api/countries/NG"; do
+            output="$RUNNER_TEMP/api-response.json"
+            status="$(curl --silent --output "$output" --write-out '%{http_code}' \
+              --connect-timeout 3 --max-time 60 \
+              --header "X-Deal-Intel-Client: $DEAL_INTEL_WEB_SECRET" \
+              "$SERVICE_URL$path" || true)"
+            echo "$path -> HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              head -c 1200 "$output" 2>/dev/null || true
+              echo
+              exit 1
+            fi
+          done
+          echo "CLOUD_RUN_API_URL=$SERVICE_URL" >> "$GITHUB_STEP_SUMMARY"
