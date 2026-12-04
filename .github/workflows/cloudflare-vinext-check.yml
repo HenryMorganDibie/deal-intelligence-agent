@@ -127,6 +127,54 @@ jobs:
           NODE
           cat cloudflare.config.ts
 
+      - name: Declare runtime variables and Worker observability
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "cloudflare.config.ts";
+          let source = readFileSync(path, "utf8");
+          const bindings = [
+            '      SUPABASE_URL: bindings.text("https://ygvpormskihofvgntldo.supabase.co"),',
+            '      SUPABASE_PUBLISHABLE_KEY: bindings.text("sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn"),',
+            '      NEXT_PUBLIC_API_URL: bindings.text("https://api.deal-intelligence.app"),',
+            '      NEXT_PUBLIC_SITE_URL: bindings.text("https://deal-intelligence.app"),',
+            '      SUPABASE_SITE_SETTINGS_EDGE_ENABLED: bindings.text("0"),',
+            '      SUPABASE_TRACKING_EDGE_ENABLED: bindings.text("0"),',
+            '      SUPABASE_FEEDBACK_EDGE_ENABLED: bindings.text("0"),',
+            '      SUPABASE_PLAN_EVENT_EDGE_ENABLED: bindings.text("0"),'
+          ].join("\\n");
+          const marker = "      DEAL_INTEL_WEB_SECRET: bindings.secret(),";
+          if (!source.includes("SUPABASE_URL: bindings.text(")) {
+            if (!source.includes(marker)) throw new Error("Could not locate Worker secret bindings.");
+            source = source.replace(marker, marker + "\\n" + bindings);
+          }
+          if (!source.includes("observability: { enabled: true }")) {
+            source = source.replace(
+              '    name: "deal-intelligence-frontend",',
+              '    name: "deal-intelligence-frontend",\\n    observability: { enabled: true },'
+            );
+          }
+          writeFileSync(path, source);
+          NODE
+          cat cloudflare.config.ts
+
+      - name: Include generated Cloudflare types and ignore build output
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const tsconfigPath = "tsconfig.json";
+          const tsconfig = JSON.parse(readFileSync(tsconfigPath, "utf8"));
+          tsconfig.include = [...new Set([...(tsconfig.include || []), ".cloudflare/types/**/*.ts"])];
+          writeFileSync(tsconfigPath, JSON.stringify(tsconfig, null, 2) + "\\n");
+
+          const ignorePath = ".gitignore";
+          let ignore = readFileSync(ignorePath, "utf8");
+          for (const entry of [".cloudflare/", ".wrangler/", ".vinext/", "dist/"]) {
+            if (!ignore.split(/\\r?\\n/).includes(entry)) ignore += (ignore.endsWith("\\n") ? "" : "\\n") + entry + "\\n";
+          }
+          writeFileSync(ignorePath, ignore);
+          NODE
+
       - name: Pin patched Cloudflare toolchain dependencies in CI only
         run: |
           npm install --save-dev --save-exact vite@8.3.3 --no-audit
@@ -159,6 +207,11 @@ jobs:
           NODE
 
       - name: Re-check and build Cloudflare Worker
+        env:
+          NEXT_PUBLIC_API_URL: https://api.deal-intelligence.app
+          NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
+          NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
         run: |
           npm run typecheck
           npm run build:vinext
@@ -236,3 +289,43 @@ jobs:
             web/npm-audit-after-vinext.json
           if-no-files-found: warn
           retention-days: 7
+          include-hidden-files: true\n
+  persist-config:
+    name: Persist tested Cloudflare source configuration to migration branch
+    needs: compatibility
+    if: github.event_name == 'push' && github.ref == 'refs/heads/cloudflare-migration-check'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: cloudflare-migration-check
+
+      - name: Download tested Cloudflare configuration
+        uses: actions/download-artifact@v4
+        with:
+          name: cloudflare-vinext-generated-config
+          path: ${{ runner.temp }}/cloudflare-vinext-generated-config
+
+      - name: Commit the tested Worker setup and patched dependency lock
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/cloudflare-vinext-generated-config
+        run: |
+          set -euo pipefail
+          cp "$ARTIFACT_DIR/package.json" web/package.json
+          cp "$ARTIFACT_DIR/package-lock.json" web/package-lock.json
+          cp "$ARTIFACT_DIR/vite.config.ts" web/vite.config.ts
+          cp "$ARTIFACT_DIR/cloudflare.config.ts" web/cloudflare.config.ts
+          cp "$ARTIFACT_DIR/tsconfig.json" web/tsconfig.json
+          cp "$ARTIFACT_DIR/.gitignore" web/.gitignore
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/package.json web/package-lock.json web/vite.config.ts web/cloudflare.config.ts web/tsconfig.json web/.gitignore
+          if git diff --cached --quiet; then
+            echo "Cloudflare source configuration is already persisted."
+          else
+            git commit -m "Persist tested Cloudflare Worker configuration"
+            git push origin HEAD:cloudflare-migration-check
+          fi
