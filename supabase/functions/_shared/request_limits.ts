@@ -6,11 +6,9 @@ interface WindowCount {
   count: number;
 }
 
-/** Resolve the visitor address supplied by the hosting gateway. Verify gateway header behavior before cutover. */
+/** Read only the IP injected by our authenticated web proxy; never trust caller-supplied forwarding headers. */
 export function clientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for") ?? "";
-  const firstForwarded = forwarded.split(",")[0].trim();
-  return firstForwarded || request.headers.get("x-real-ip")?.trim() || "unknown";
+  return request.headers.get("x-deal-intel-client-ip")?.trim() || "unknown";
 }
 
 /** Mirrors the existing FastAPI process-local fixed-window throttle (120 requests/minute by default). */
