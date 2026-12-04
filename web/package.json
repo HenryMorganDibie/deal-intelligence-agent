@@ -9,28 +9,49 @@
     "start": "next start -p 3000",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test:markets": "tsc --target ES2020 --module commonjs --moduleResolution node --strict --skipLibCheck --outDir .test-build lib/markets-valuation.ts lib/markets-portfolio.ts lib/markets-monitoring.ts lib/markets-csv.ts lib/markets-excel.ts lib/markets-instruments.ts lib/portfolio-alerts.ts tests/portfolio-alerts.test.ts lib/compare.ts tests/compare.test.ts tests/markets-valuation.test.ts tests/markets-portfolio.test.ts tests/markets-monitoring.test.ts tests/markets-csv.test.ts tests/markets-excel.test.ts tests/markets-instruments.test.ts lib/password-policy.ts lib/safe-next.ts tests/auth-policy.test.ts lib/deal-line.ts tests/deal-line.test.ts lib/pricing.ts tests/pricing-features.test.ts lib/shared-research.ts tests/shared-research.test.ts && node --test .test-build/tests/portfolio-alerts.test.js .test-build/tests/compare.test.js .test-build/tests/markets-valuation.test.js .test-build/tests/markets-portfolio.test.js .test-build/tests/markets-monitoring.test.js .test-build/tests/markets-csv.test.js .test-build/tests/markets-excel.test.js .test-build/tests/markets-instruments.test.js .test-build/tests/auth-policy.test.js .test-build/tests/deal-line.test.js .test-build/tests/pricing-features.test.js .test-build/tests/shared-research.test.js"
+    "test:markets": "tsc --target ES2020 --module commonjs --moduleResolution node --strict --skipLibCheck --outDir .test-build lib/markets-valuation.ts lib/markets-portfolio.ts lib/markets-monitoring.ts lib/markets-csv.ts lib/markets-excel.ts lib/markets-instruments.ts lib/portfolio-alerts.ts tests/portfolio-alerts.test.ts lib/compare.ts tests/compare.test.ts tests/markets-valuation.test.ts tests/markets-portfolio.test.ts tests/markets-monitoring.test.ts tests/markets-csv.test.ts tests/markets-excel.test.ts tests/markets-instruments.test.ts lib/password-policy.ts lib/safe-next.ts tests/auth-policy.test.ts lib/deal-line.ts tests/deal-line.test.ts lib/pricing.ts tests/pricing-features.test.ts lib/shared-research.ts tests/shared-research.test.ts && node --test .test-build/tests/portfolio-alerts.test.js .test-build/tests/compare.test.js .test-build/tests/markets-valuation.test.js .test-build/tests/markets-portfolio.test.js .test-build/tests/markets-monitoring.test.js .test-build/tests/markets-csv.test.js .test-build/tests/markets-excel.test.js .test-build/tests/markets-instruments.test.js .test-build/tests/auth-policy.test.js .test-build/tests/deal-line.test.js .test-build/tests/pricing-features.test.js .test-build/tests/shared-research.test.js",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
     "@stackline/xlsx": "^1.0.9",
     "@vercel/analytics": "^1.5.0",
+    "@vinext/cloudflare": "^1.5.0",
     "jose": "^5.9.6",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.7"
   },
   "devDependencies": {
-    "@types/node": "20.16.11",
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
+    "@types/node": "^22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
     "autoprefixer": "10.4.20",
+    "cf": "^1.0.0-rc.7",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
-    "postcss": "8.4.47",
+    "postcss": "^8.5.34",
     "tailwindcss": "3.4.13",
-    "typescript": "5.6.3"
+    "typescript": "5.6.3",
+    "vite": "8.3.3"
   },
   "engines": {
     "node": ">=20.9"
+  },
+  "type": "module",
+  "overrides": {
+    "cf": {
+      "@cloudflare/runtime-types": "0.1.38",
+      "miniflare": "5.20261201.0-beta"
+    },
+    "ws": "8.23.1",
+    "fflate": "0.7.5"
   }
 }
