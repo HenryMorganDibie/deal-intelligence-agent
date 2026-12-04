@@ -1,69 +1,74 @@
 # Supabase Edge Function migration assessment
 
-Status: branch-only implementation plan. Nothing in this directory has been deployed to the hosted Supabase project.
+Status: branch-only implementation and test work. Nothing in this directory has been deployed to the hosted Supabase project.
 
 ## Safety boundary
 
 - All source changes are on `cloudflare-migration-check`.
-- Do not deploy functions, alter project secrets, apply database migrations, or change production frontend/API routing as part of this work.
+- Do not deploy functions, alter project secrets, apply database migrations, or change production routing as part of this work.
 - The existing FastAPI API remains authoritative until a replacement is deployed and verified.
 - Existing Supabase tables, RPCs, RLS policies, Auth, and production data remain unchanged.
 
 ## Runtime facts
 
-The hosted Supabase project is healthy in `us-east-1`. It currently has no deployed Edge Functions. Current documented Edge Function limits on Free are 256 MB memory, 150 seconds wall-clock duration, 2 seconds CPU time per request, 150 seconds idle timeout, and 20 MB bundled function size. These make the runtime suitable for short I/O-bound handlers, not the existing Python research/valuation/ingestion workload.
+The hosted Supabase project is healthy in `us-east-1`. It currently has no deployed Edge Functions and no development branches. Supabase Free Edge Functions have limits of 256 MB memory, 150 seconds wall-clock duration, 2 seconds CPU time per request, 150 seconds idle timeout, and 20 MB bundled function size. This is suitable for short I/O-bound handlers, not the existing Python research, valuation, and ingestion workload.
 
 ## Endpoint classification
 
-### Initial low-risk candidates
+### First migration group
 
-| Existing route | Existing implementation | Proposed Edge Function | Notes |
-|---|---|---|---|
-| `POST /api/track` | `src/hosted_market.py` | `track` | Handler authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, accepts the visitor IP only through the proxy's `x-deal-intel-client-ip` header, and mirrors the existing process-local 120/minute throttle. The Cloudflare proxy now prefers `cf-connecting-ip` when forwarding that address. **Still not cutover-ready:** the frontend proxy is not yet routed to this function, and the limiter is process-local just like the existing FastAPI limiter, not globally distributed. |
-| `GET /api/site-settings` | `src/hosted_market.py` | `site-settings` | Public read-only RPC; safe to cache briefly. No schema change. |
-| `POST /api/feedback` | `src/hosted_market.py` | `result-feedback` | Requires `DEAL_INTEL_WEB_SECRET` from the server-side proxy, derives the same salted IP hash as Python, and calls the existing secret-protected RPC. The existing database RPC retains the 10-per-day limit. No schema change. |
-| `POST /api/feedback` | `src/hosted_market.py` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC and reproduces the salted client hash from the authenticated proxy IP. Daily feedback limits remain in the database. |
+| Existing route | Edge Function | Current assessment |
+|---|---|---|
+| `GET /api/site-settings` | `site-settings` | Public read-only RPC with safe defaults and a 60-second cache. Best first candidate for an isolated preview test. |
+| `POST /api/track` | `track` | Validates the existing beacon contract, authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, trusts the visitor IP only from `x-deal-intel-client-ip`, and mirrors the FastAPI process-local 120/minute fixed-window throttle. The limiter is process-local, not globally distributed, matching the existing FastAPI limitation. |
+| `POST /api/feedback` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC, validates the existing request fields, reproduces the salted client hash from the authenticated proxy IP, and leaves the daily feedback cap in the database. |
 
-These are source-only candidates. They are not yet wired into the frontend or deployed. `site-settings` is the first cutover candidate, followed by `result-feedback`. `track` has parity with the existing process-local throttle but still needs preview routing and gateway-header verification.
+The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, with Vercel headers as fallback. All three frontend proxy routes are opt-in and disabled unless their respective environment flag is set:
 
-### Candidates requiring more review before implementation
+- `SUPABASE_SITE_SETTINGS_EDGE_ENABLED=1`
+- `SUPABASE_TRACKING_EDGE_ENABLED=1`
+- `SUPABASE_FEEDBACK_EDGE_ENABLED=1`
 
-- `POST /api/plan-event`: relies on `src.request_identity` and `src.plans`; requires careful JWT/session verification and plan-event semantics.
-- Shared research retrieval: confirm RPC arguments, visibility rules, and output shape before porting.
-- Watchlists: creation calls `plans.check_alert_slot`, validates webhook destinations against public DNS, and assigns authenticated ownership. Do not port as a simple database proxy. Retrieval also computes matches from market/deal datasets in Python.
+None is enabled by default. No Edge Function is deployed, so the routes are not yet ready for end-to-end cutover.
+
+### Requires more review
+
+- `POST /api/plan-event`: relies on signed-in account identity and `src.plans`; porting requires preserving JWT/session verification and account attribution.
+- Shared research retrieval: currently calls Python `shared_research.public_view` to redact contacts, clean scraped markup, and remove internal audit fields. Do not bypass this sanitization.
+- Watchlists: creation checks plan limits, validates webhook destinations against public DNS, and assigns authenticated ownership. Retrieval also computes matches from market/deal datasets in Python.
 
 ### Keep in Python
 
 - Company analysis, financial profile and governance extraction.
-- Valuation models, DCF/LBO, scenarios, simulation and XLSX generation.
+- Valuation models, DCF/LBO, scenarios, simulations and XLSX generation.
 - AI research and country/sector reports.
 - Market ingestion, snapshots, intraday refresh and instruments.
 - Deal/investor/company ranking and calculations that depend on local Python engines and datasets.
-- Existing cron handlers until their authentication, scheduling, and runtime behavior have a tested replacement.
+- Existing cron handlers until authentication, scheduling and runtime behavior have a tested replacement.
 
-## Compatibility requirements
+## Compatibility and security requirements
 
-Before frontend routing is changed, each migrated handler must pass:
-1. Same method, path, query/body contract, status codes, and response JSON as the current API.
-2. CORS behavior tested from the production domain and the Cloudflare preview.
-3. Secret values are server-side only; never place `DEAL_INTEL_API_SECRET` or service-role credentials in browser code.
-4. Existing RPC permissions and secret checks remain authoritative.
-5. Request-size validation, malformed JSON handling, rate/abuse controls, and timeout behavior are tested.
-6. Existing Python route remains available as rollback until cutover is explicitly approved.
+Before any frontend route is enabled:
+1. Preserve the same method, path, request/response contract and status behavior.
+2. Test same-origin proxy behavior, CORS, cache headers, and error handling from Cloudflare preview.
+3. Keep `DEAL_INTEL_API_SECRET` and `DEAL_INTEL_WEB_SECRET` server-side only.
+4. Keep RPC secret checks and database-side daily limits authoritative.
+5. Preserve request-size validation, malformed JSON behavior, rate limiting, and timeouts.
+6. Keep the Python route available as rollback until cutover is explicitly approved.
 
 ## Deployment plan
 
-1. Develop and test functions locally from this branch.
-2. No Supabase development branches currently exist for this project. Creating one may incur hourly compute and other usage charges; do not create one until the quoted cost is reviewed and accepted.
+1. Continue source-level tests on this branch.
+2. A Supabase development branch does not currently exist. Creating one may incur hourly compute and other usage charges; do not create one until the quoted cost is reviewed and accepted.
 3. Deploy to an isolated Supabase development branch/project only if its cost is explicitly accepted.
-4. Verify contracts against a non-production database.
-5. Wire preview frontend to the isolated function URLs and run end-to-end tests.
-6. Only after explicit approval, plan production function deployment and route cutover.
+4. Verify the functions against a non-production database and test the opt-in Cloudflare proxy flags there.
+5. Only after explicit approval, plan production function deployment and route cutover.
 
 ## Current implementation status
 
-- `track`: handler, proxy-secret check, trusted visitor-IP handling, and 120/minute per-isolate throttle implemented; 14 handler/logic tests pass. Preview routing and Supabase gateway-header verification remain.
-- `site-settings`: handler and normalization logic implemented; 6 handler/logic tests pass. First candidate for isolated preview integration.
-- `result-feedback`: handler, proxy-secret check, salted client-IP hash, and database-backed 10/day limit preserved; 5 handler tests pass.
-- CI run `47331689037`: all 25 Deno tests passed; all three handlers type-check.
-- No hosted Edge Function deployment and no production database or configuration changes.
+- `track`: proxy-secret authentication, trusted proxy IP, process-local throttle, payload validation and mocked RPC contract tests.
+- `site-settings`: safe defaults, public RPC read, cache behavior and mocked handler tests.
+- `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
+- CI run `47331689037`: 25 tests passed (5 feedback, 6 site-settings, 14 track/logic); all three handlers type-check.
+- The Cloudflare proxy changes are source-only and disabled by default.
+- No hosted Edge Function deployment, database migration, secret mutation, or production route cutover has occurred.
