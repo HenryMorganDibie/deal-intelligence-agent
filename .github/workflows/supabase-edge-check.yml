@@ -106,10 +106,6 @@ jobs:
         with:
           version: 3.5.0
       - name: Start isolated local Supabase services
-        run: |
-          supabase --version
-          supabase start -x gotrue,realtime,storage-api,imgproxy,studio,mailpit,logflare,vector,postgres-meta,supavisor
-      - name: Serve functions with disposable test secrets
         env:
           DEAL_INTEL_WEB_SECRET: ci-only-web-secret
           DEAL_INTEL_API_SECRET: ci-only-api-secret
@@ -117,12 +113,17 @@ jobs:
         run: |
           test -n "$DEAL_INTEL_WEB_SECRET"
           test -n "$DEAL_INTEL_API_SECRET"
-          cat > "$RUNNER_TEMP/edge-functions.env" <<EOF
+          mkdir -p supabase/functions
+          cat > supabase/functions/.env <<EOF
           DEAL_INTEL_WEB_SECRET=$DEAL_INTEL_WEB_SECRET
           DEAL_INTEL_API_SECRET=$DEAL_INTEL_API_SECRET
           DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=$DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED
           EOF
-          supabase functions serve --env-file "$RUNNER_TEMP/edge-functions.env" --no-verify-jwt > "$RUNNER_TEMP/edge-functions.log" 2>&1 &
+          supabase --version
+          supabase start -x gotrue,realtime,storage-api,imgproxy,studio,mailpit,logflare,vector,postgres-meta,supavisor
+      - name: Serve functions with disposable test secrets
+        run: |
+          supabase functions serve --no-verify-jwt > "$RUNNER_TEMP/edge-functions.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/edge-functions.pid"
       - name: Exercise deployed-style HTTP routes against local Edge Runtime
         shell: bash
@@ -194,4 +195,6 @@ jobs:
         run: cat "$RUNNER_TEMP/edge-functions.log" || true
       - name: Stop local Supabase stack
         if: always()
-        run: supabase stop --no-backup || true
+        run: |
+          supabase stop --no-backup || true
+          rm -f supabase/functions/.env
