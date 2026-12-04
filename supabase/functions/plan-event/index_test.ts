@@ -55,11 +55,11 @@ Deno.test("plan event validates the one permitted event and source shape", async
 Deno.test("plan event forwards verified account and source to the existing RPC", async () => {
   let target = "";
   let sent: Record<string, unknown> | null = null;
-  let sentHeaders: Headers | null = null;
+  const sentHeaders: Headers[] = [];
   const handler = createHandler(env(configured), async (input, init) => {
     target = String(input);
     sent = JSON.parse(String(init?.body));
-    sentHeaders = new Headers(init?.headers);
+    sentHeaders.push(new Headers(init?.headers));
     return new Response("null", { status: 200 });
   });
   const response = await handler(new Request("https://edge.test/plan-event", {
@@ -76,7 +76,7 @@ Deno.test("plan event forwards verified account and source to the existing RPC",
     p_event: "see_plans",
     p_detail: "screener",
   });
-  assertEquals(sentHeaders?.get("authorization"), "Bearer public-test-key");
+  assertEquals(sentHeaders[0]?.get("authorization"), "Bearer public-test-key");
 });
 
 Deno.test("plan event is a no-op without a verified account and fails open on RPC errors", async () => {
