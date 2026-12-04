@@ -1,9 +1,0 @@
-deal-intelligence.app {
-  encode zstd gzip
-  reverse_proxy web:3000
-}
-
-api.deal-intelligence.app {
-  encode zstd gzip
-  reverse_proxy api:8000
-}
