@@ -68,6 +68,19 @@ jobs:
             fi
           done
 
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Lint migration and hosting workflows
+        run: |
+          actionlint \
+            .github/workflows/cloudflare-vinext-check.yml \
+            .github/workflows/cloudflare-python-api-preview.yml \
+            .github/workflows/cloud-run-api-preview.yml \
+            .github/workflows/python-api-container-check.yml
+
       - name: Validate Oracle Compose and Tunnel configuration
         run: docker compose --env-file deploy/oracle-api.env.example -f docker-compose.oracle.yml config --quiet
 
