@@ -1,6 +1,6 @@
 # Hetzner portability migration
 
-Status: initial web and API container scaffolds committed; CI build validation running  
+Status: web/API containers, Compose and Caddy scaffolds committed; CI validation in progress  
 Working branch: `feat/hetzner-portable-hosting`  
 Production status: unchanged. This branch does not switch DNS, deploy to a server, or modify Vercel projects.
 
@@ -35,14 +35,17 @@ Production status: unchanged. This branch does not switch DNS, deploy to a serve
 - `requirements-hetzner.txt` adds Uvicorn while preserving the Vercel dependency list.
 - `api/hetzner.py` combines the three existing FastAPI route sets into one ASGI app without changing their original route paths.
 - `deploy/hetzner/Dockerfile.api` builds the combined API as a non-root Python 3.13 container with a health check and a configurable persistent data directory.
+- `deploy/hetzner/compose.yaml` runs web, API and Caddy with private service networking and a named data volume.
+- `deploy/hetzner/Caddyfile` routes the two production domains and provisions HTTPS automatically.
+- `.env.*.example` files document the separate build-time, API runtime and web runtime settings. Real secret files are intentionally not committed.
 - Root `.dockerignore` excludes development artifacts and secrets but retains runtime data files, docs and evaluation assets.
 
 ## Migration sequence
 
 1. **Finish runtime audit.** Inventory every environment variable, filesystem write, source-data file and external integration.
 2. **Validate images in CI.** Build both containers from clean checkout. Resolve all build failures before provisioning a server.
-3. **Add local orchestration.** Create Docker Compose and a reverse proxy with TLS, health checks, restart policies and private service networking. Keep Supabase external.
-4. **Externalize scheduled work deliberately.** Inventory each Vercel Cron and GitHub Actions workflow. Move only workloads that truly need a persistent host; retain GitHub Actions where it is already the better scheduler.
+3. **Validate Compose.** Copy the three example environment files to `.env.build`, `.env.api`, and `.env.web`; fill them from existing project settings; run `docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml config` before starting anything.
+4. **Externalize scheduled work deliberately.** Keep GitHub Actions as the scheduler for existing workflows. The root Vercel config also has one weekday market-snapshot cron; disable that Vercel cron while Hetzner is primary to avoid duplicate execution, then re-enable it when returning to Vercel Hobby.
 5. **Add deployment automation.** Use GitHub Actions and protected environment secrets. Never put production secrets in the repository or Docker build arguments.
 6. **Test without touching production.** Exercise sign-in/session refresh, API proxying, CORS, research, deals, markets, portfolios, billing callbacks, cron authentication, uploads/exports, and restart behavior.
 7. **Cut over only after acceptance.** Back up configuration, test both domains, then switch DNS/reverse-proxy routing with a rollback plan.
@@ -73,3 +76,22 @@ Production status: unchanged. This branch does not switch DNS, deploy to a serve
 - The existing Supabase project and data remain untouched.
 - A tested Vercel redeployment procedure remains available.
 - Production domains can be switched back without code changes or data migration.
+
+
+## First deployment commands (after a server is approved)
+
+From the repository root on the server:
+
+```bash
+cp deploy/hetzner/.env.build.example deploy/hetzner/.env.build
+cp deploy/hetzner/.env.api.example deploy/hetzner/.env.api
+cp deploy/hetzner/.env.web.example deploy/hetzner/.env.web
+# Edit the three local files; do not commit them.
+docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml config
+docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml up -d --build
+docker compose --env-file deploy/hetzner/.env.build -f deploy/hetzner/compose.yaml ps
+```
+
+Open only TCP 80 and 443 to the internet. Keep ports 3000 and 8000 private to the Docker network. Point the apex web domain and API subdomain to the server before expecting Caddy to issue certificates. Keep Cloudflare proxy/TLS mode consistent with the Caddy origin certificate.
+
+The deployment has not been executed because no Hetzner server or production environment credentials have been provisioned.
