@@ -233,6 +233,19 @@ jobs:
         if: always()
         run: npm audit --json > npm-audit-after-vinext.json || true
 
+      - name: Enforce clean npm audit after Cloudflare build
+        if: success()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("npm-audit-after-vinext.json", "utf8"));
+          const vulnerabilities = report.metadata?.vulnerabilities || {};
+          console.log("Post-build dependency audit:", vulnerabilities);
+          if ((vulnerabilities.total || 0) > 0) {
+            throw new Error("Cloudflare build dependencies have npm advisories.");
+          }
+          NODE
+
       - name: Upload generated Cloudflare configuration for review
         if: always()
         uses: actions/upload-artifact@v4
