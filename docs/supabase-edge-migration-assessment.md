@@ -113,3 +113,15 @@ Before any frontend route is enabled:
 - The Python Worker compatibility workflow is branch-only. It tests the local FastAPI runtime and representative routes without production secrets; it does not deploy a Python Worker.
 - The atomic rate-limit SQL migration is covered by a PostgreSQL 17 integration test in CI; it has not been applied to the hosted Supabase project.
 - `main` remains unchanged. No production Worker, Supabase function, database migration, secret, DNS record, or API route has been changed.
+
+## Merge readiness decision
+
+This branch is **not yet a Vercel-independent production replacement**.
+
+- The Cloudflare frontend preview is healthy, but its API base still points to `https://api.deal-intelligence.app` for routes not explicitly switched to Edge Functions.
+- Nine Edge Function handlers have source-level and local-runtime validation, but none is deployed to hosted Supabase. The Cloudflare route flags all default to `0`.
+- The deals, brief and site/telemetry routes are only a first tranche. Countries, investors, events, market overview and the research/analysis/valuation/report workloads still need a tested replacement.
+- The Python Worker probe is not a safe full-API deployment on Cloudflare Free in its current synchronous-I/O and CPU-heavy form.
+- The branch compare currently reports 226 commits ahead of `main`, zero behind, and 47 changed files. This shows no main-branch divergence, but is not GitHub's final PR mergeability result. No PR has been opened and nothing has been merged.
+
+Recommendation: do not merge this as the production cutover if the goal is to stop depending on the paused Vercel API. Continue porting the remaining user-facing read routes, then deploy and verify the Edge Functions in an isolated Supabase environment before enabling Cloudflare proxy flags. Production deployment, secrets, migration, DNS, and merge remain for explicit approval.
