@@ -7,9 +7,6 @@ const corsHeaders = {
   "access-control-max-age": "86400",
 };
 
-type EnvReader = (name: string) => string | undefined;
-type Fetcher = typeof fetch;
-
 function response(body: unknown, status: number, cacheControl: string): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -21,16 +18,19 @@ function response(body: unknown, status: number, cacheControl: string): Response
   });
 }
 
-export function createHandler(
-  env: EnvReader = (name) => Deno.env.get(name),
-  fetcher: Fetcher = fetch,
-): (request: Request) => Promise<Response> {
+type EnvGetter = (name: string) => string | undefined;
+type Fetcher = typeof fetch;
+
+/** Factory makes the HTTP contract testable without a hosted Supabase project. */
+export function createHandler(getEnv: EnvGetter, fetcher: Fetcher = fetch) {
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
-    if (request.method !== "GET") return response({ detail: "Method not allowed." }, 405, "no-store");
+    if (request.method !== "GET") {
+      return response({ detail: "Method not allowed." }, 405, "no-store");
+    }
 
-    const supabaseUrl = env("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
-    const supabaseKey = env("SUPABASE_ANON_KEY") ?? env("SUPABASE_PUBLISHABLE_KEY") ?? "";
+    const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
+    const supabaseKey = getEnv("SUPABASE_ANON_KEY") ?? getEnv("SUPABASE_PUBLISHABLE_KEY") ?? "";
     if (!supabaseUrl || !supabaseKey) return response(defaultSiteSettings, 200, "public, max-age=60");
 
     try {
@@ -54,4 +54,4 @@ export function createHandler(
   };
 }
 
-if (import.meta.main) Deno.serve(createHandler());
+Deno.serve(createHandler((name) => Deno.env.get(name)));
