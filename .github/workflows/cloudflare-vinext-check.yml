@@ -38,6 +38,9 @@ jobs:
       - name: Install existing frontend dependencies
         run: npm ci
 
+      - name: Capture baseline npm audit report
+        run: npm audit --json > npm-audit-before-vinext.json || true
+
       - name: Run vinext compatibility scanner
         run: npx --yes vinext check
 
@@ -65,6 +68,10 @@ jobs:
       - name: Build Cloudflare Worker
         run: npm run build:vinext
 
+      - name: Capture npm audit report after vinext tooling
+        if: always()
+        run: npm audit --json > npm-audit-after-vinext.json || true
+
       - name: Upload generated Cloudflare configuration for review
         if: always()
         uses: actions/upload-artifact@v4
@@ -77,5 +84,7 @@ jobs:
             web/cloudflare.config.ts
             web/tsconfig.json
             web/.gitignore
+            web/npm-audit-before-vinext.json
+            web/npm-audit-after-vinext.json
           if-no-files-found: warn
           retention-days: 7
