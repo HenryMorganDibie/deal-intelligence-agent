@@ -5,6 +5,7 @@ const secret = "ci-only-api-secret";
 const env = (overrides: Record<string, string> = {}) => {
   const values: Record<string, string> = {
     DEAL_INTEL_API_SECRET: secret,
+    DEAL_INTEL_WEB_SECRET: "ci-only-web-secret",
     SUPABASE_URL: "https://project.supabase.co",
     SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test",
     DEAL_INTEL_IP_PER_MINUTE: "120",
@@ -53,6 +54,12 @@ const deals = [
   },
 ];
 
+function makeRequest(url: string, init: RequestInit = {}) {
+  const headers = new Headers(init.headers);
+  if (!headers.has("x-deal-intel-client")) headers.set("x-deal-intel-client", "ci-only-web-secret");
+  return new Request(url, { ...init, headers });
+}
+
 function fetcherFor(rows = deals, fail = false) {
   return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = String(input);
@@ -86,7 +93,7 @@ Deno.test("deals returns the existing API response shape and uses the visible-pa
     return new Response(JSON.stringify({ top_deals: [] }), { status: 200 });
   };
   const handler = createHandler(env(), fetcher, async () => false);
-  const response = await handler(new Request(
+  const response = await handler(makeRequest(
     "https://edge.test/functions/v1/deals?country=NG&type=equity_funding&sector=Fintech&q=acme&investor=Investor%20B&min_usd=5000000&chronological=true",
   ));
   assertEquals(response.status, 200);
@@ -103,7 +110,7 @@ Deno.test("deals returns the existing API response shape and uses the visible-pa
 
 Deno.test("deals fails closed when the API secret is missing", async () => {
   const handler = createHandler(env({ DEAL_INTEL_API_SECRET: "" }), fetcherFor(), async () => false);
-  assertEquals((await handler(new Request("https://edge.test/functions/v1/deals"))).status, 503);
+  assertEquals((await handler(makeRequest("https://edge.test/functions/v1/deals"))).status, 503);
 });
 
 Deno.test("deals rejects invalid country codes before reading data", async () => {
@@ -112,7 +119,7 @@ Deno.test("deals rejects invalid country codes before reading data", async () =>
     called = true;
     return new Response("{}", { status: 200 });
   }, async () => false);
-  assertEquals((await handler(new Request("https://edge.test/functions/v1/deals?country=ZZZ"))).status, 404);
+  assertEquals((await handler(makeRequest("https://edge.test/functions/v1/deals?country=ZZZ"))).status, 404);
   assertEquals(called, false);
 });
 
@@ -122,24 +129,35 @@ Deno.test("deals rejects invalid pagination before reading data", async () => {
     called = true;
     return new Response("{}", { status: 200 });
   }, async () => false);
-  assertEquals((await handler(new Request("https://edge.test/functions/v1/deals?limit=101"))).status, 400);
+  assertEquals((await handler(makeRequest("https://edge.test/functions/v1/deals?limit=101"))).status, 400);
+  assertEquals(called, false);
+});
+
+Deno.test("deals rejects direct calls without the trusted web-proxy secret", async () => {
+  let called = false;
+  const handler = createHandler(env(), async () => {
+    called = true;
+    return new Response("{}", { status: 200 });
+  }, async () => false);
+  const response = await handler(new Request("https://edge.test/functions/v1/deals"));
+  assertEquals(response.status, 401);
   assertEquals(called, false);
 });
 
 Deno.test("deals applies IP rate limiting", async () => {
   const handler = createHandler(env(), fetcherFor(), async () => true);
-  assertEquals((await handler(new Request("https://edge.test/functions/v1/deals"))).status, 429);
+  assertEquals((await handler(makeRequest("https://edge.test/functions/v1/deals"))).status, 429);
 });
 
 Deno.test("deals maps RPC failures to a generic 502", async () => {
   const handler = createHandler(env(), fetcherFor(deals, true), async () => false);
-  const response = await handler(new Request("https://edge.test/functions/v1/deals?chronological=true"));
+  const response = await handler(makeRequest("https://edge.test/functions/v1/deals?chronological=true"));
   assertEquals(response.status, 502);
   assertEquals(await response.json(), { detail: "Data store unavailable." });
 });
 
 Deno.test("deals supports CORS preflight and rejects writes", async () => {
   const handler = createHandler(env(), fetcherFor(), async () => false);
-  assertEquals((await handler(new Request("https://edge.test/functions/v1/deals", { method: "OPTIONS" }))).status, 204);
-  assertEquals((await handler(new Request("https://edge.test/functions/v1/deals", { method: "POST" }))).status, 405);
+  assertEquals((await handler(makeRequest("https://edge.test/functions/v1/deals", { method: "OPTIONS" }))).status, 204);
+  assertEquals((await handler(makeRequest("https://edge.test/functions/v1/deals", { method: "POST" }))).status, 405);
 });
