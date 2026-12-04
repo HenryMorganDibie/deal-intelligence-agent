@@ -82,6 +82,19 @@ APP_URL = os.environ.get("DEAL_INTEL_APP_URL", "").rstrip("/")
 from src.engines.historical_backtest import SUMMARY_PATH as _BACKTEST_SUMMARY  # noqa: E402
 
 
+def configure_worker_runtime() -> None:
+    """Refresh import-time configuration from Cloudflare Worker bindings per request."""
+    global SUPABASE_URL, SUPABASE_KEY, API_SECRET, CRON_SECRET
+    global PER_VISITOR_DAILY, GLOBAL_DAILY, APP_URL
+    SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    SUPABASE_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+    API_SECRET = os.environ.get("DEAL_INTEL_API_SECRET", "").strip()
+    CRON_SECRET = os.environ.get("CRON_SECRET", "")
+    PER_VISITOR_DAILY = int(os.environ.get("DEAL_INTEL_PER_VISITOR_DAILY", "15"))
+    GLOBAL_DAILY = int(os.environ.get("DEAL_INTEL_GLOBAL_DAILY", "100"))
+    APP_URL = os.environ.get("DEAL_INTEL_APP_URL", "").rstrip("/")
+
+
 def _configured() -> bool:
     return bool(SUPABASE_URL and SUPABASE_KEY and API_SECRET)
 
