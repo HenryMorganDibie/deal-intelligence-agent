@@ -30,7 +30,7 @@ To deploy the preview, the repository owner must configure:
 - Existing GitHub secrets `DEAL_INTEL_API_SECRET` and `DEAL_INTEL_WEB_SECRET`
 - GCP IAM permissions for Cloud Run deployment, Cloud Build, Artifact Registry, Secret Manager, and service-account use
 
-Then run **Cloud Run Python API preview** manually on `cloudflare-migration-check` and tick its explicit billing/deployment confirmation input. The workflow does not run on pushes and does not bind a production domain.
+Then run **Cloud Run Python API preview** manually on `cloudflare-migration-check` and tick its explicit billing/deployment confirmation input. The workflow does not run on pushes and does not bind a production domain. The deploy identity needs Cloud Run Admin, Cloud Build/Artifact Registry permissions, Secret Manager Admin, and Service Account User; the workflow grants the runtime identity access to each secret it creates.
 
 ### Strict $0 alternative: Oracle Cloud Always Free
 
@@ -44,9 +44,10 @@ See [Python API hosting options](python-api-hosting-options.md) for source links
 
 The Cloudflare frontend build chooses its API origin in this order:
 
-1. Repository variable `CLOUD_RUN_API_URL`, when set after a successful Cloud Run preview deployment
-2. The isolated Cloudflare Python Worker preview, only when `CLOUDFLARE_WORKERS_PAID_ENABLED=true`
-3. Existing `https://api.deal-intelligence.app` as the fallback
+1. Repository variable `PYTHON_API_BASE_URL`, when set to a validated Cloud Run or Oracle API URL
+2. Repository variable `CLOUD_RUN_API_URL` as a Cloud Run-specific fallback
+3. The isolated Cloudflare Python Worker preview, only when `CLOUDFLARE_WORKERS_PAID_ENABLED=true`
+4. Existing `https://api.deal-intelligence.app` as the fallback
 
 The fallback is still associated with the paused Vercel API and is **not** a working replacement. Do not point production traffic at the preview URL.
 
