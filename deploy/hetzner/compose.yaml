@@ -23,46 +23,18 @@ services:
       start_period: 45s
       retries: 3
 
-  web:
-    build:
-      context: ../../web
-      dockerfile: Dockerfile.hetzner
-      args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Set NEXT_PUBLIC_API_URL in .env.build}
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in .env.build}
-        DI_E2E_AUTH_BYPASS: "0"
+  cloudflared:
+    image: cloudflare/cloudflared:latest
     restart: unless-stopped
-    env_file:
-      - ./.env.web
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env.tunnel}
     depends_on:
       api:
         condition: service_healthy
-    expose:
-      - "3000"
-    networks:
-      - app
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    depends_on:
-      - web
-      - api
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
     networks:
       - app
 
 volumes:
   api_data:
-  caddy_data:
-  caddy_config:
 
 networks:
   app:
