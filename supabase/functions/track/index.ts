@@ -1,3 +1,4 @@
+import { createIpRateLimiter, type Clock, type EnvGetter } from "../_shared/request_limits.ts";
 import {
   behavioralActions,
   eventIdPattern,
@@ -55,26 +56,7 @@ export function createHandler(
   fetcher: Fetcher = fetch,
   clock: Clock = Date.now,
 ) {
-  const windows = new Map<string, WindowCount>();
-  const configuredLimit = Number(getEnv("DEAL_INTEL_IP_PER_MINUTE") ?? "120");
-  const perMinute = Number.isFinite(configuredLimit) && configuredLimit >= 0
-    ? Math.floor(configuredLimit)
-    : 120;
-
-  function isRateLimited(ip: string, now: number): boolean {
-    if (perMinute === 0) return false;
-    const minute = Math.floor(now / 60_000);
-    const current = windows.get(ip);
-    const count = current?.minute === minute ? current.count + 1 : 1;
-    windows.set(ip, { minute, count });
-
-    if (windows.size > 5000) {
-      for (const [key, value] of windows) {
-        if (value.minute !== minute) windows.delete(key);
-      }
-    }
-    return count > perMinute;
-  }
+  const isRateLimited = createIpRateLimiter(getEnv, clock);
 
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -85,7 +67,7 @@ export function createHandler(
     if (!webSecret) return json({ ok: false }, 503);
     if (!constantTimeEqual(presentedSecret, webSecret)) return json({ ok: false }, 401);
 
-    if (isRateLimited(clientIp(request), clock())) {
+    if (isRateLimited(request)) {
       return json(
         { detail: "Too many requests. Try again in a minute." },
         429,
