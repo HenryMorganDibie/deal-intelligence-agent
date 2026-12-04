@@ -28,6 +28,7 @@ The hosted Supabase project is healthy in `us-east-1`. It has no deployed Edge F
 | Internal signed market snapshots | `market-snapshot-page` | Verifies the same HMAC signature as `src/visible_cdn.py`, validates snapshot kind, and calls the existing `list_market_snapshots` RPC. Responses preserve the one-hour shared-cache header. |
 | `GET /api/market-briefs` and `GET /api/market-briefs/{id}` | `market-briefs` | Uses existing public `list_market_briefs` and `get_market_brief` RPCs, preserving the list/detail response shapes. |
 | `GET /api/briefs/{id}` | `briefs` | Uses the existing public `get_brief` RPC for shareable brief records, preserving the row response shape. |
+| `GET /api/deals` | `deals` | Loads visible deals through the existing signed `list_visible_page` RPC, preserves search/filter/pagination response fields, applies the Python behavioural tie-breaker and independent-story verification logic, and caches the dataset per isolate for five minutes. Dated review windows (`since`) intentionally remain on Python until `deal_sanity.flags` is ported. |
 
 The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, with Vercel headers as fallback. The four browser-facing proxy routes are opt-in and disabled unless their respective environment flag is set:
 
@@ -37,12 +38,13 @@ The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, wit
 - `SUPABASE_PLAN_EVENT_EDGE_ENABLED=1`
 - `SUPABASE_MARKET_BRIEFS_EDGE_ENABLED=1`
 - `SUPABASE_BRIEFS_EDGE_ENABLED=1`
+- `SUPABASE_DEALS_EDGE_ENABLED=1`
 
 The two signed visible-data functions are server-to-server endpoints; they are not enabled from browser code. `src/visible_cdn.py` now supports an optional `SUPABASE_FUNCTIONS_URL` base. When set, the existing Python API will call `/visible-page` and `/market-snapshot-page` on that Supabase Functions base; when unset, it retains the existing Vercel CDN path. This does not change current production behavior unless that environment variable is configured.
 
 `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is an additional server-side function setting for `track`, `result-feedback`, and `plan-event`; enable it only after applying `20261204133000_edge_request_rate_limits.sql`. It activates an atomic Postgres upsert counter shared across Edge Function isolates. The database stores only a keyed SHA-256 digest of the visitor IP, not the raw address. If the shared limiter RPC is unavailable, tracking and feedback fail closed; plan-event analytics remain fail-open to preserve existing behavior.
 
-None of these eight functions is deployed. No hosted database migration has been applied, no Supabase secrets have been changed, and no frontend proxy flag has been enabled. The new functions are therefore not yet serving production traffic.
+None of these nine functions is deployed. No hosted database migration has been applied, no Supabase secrets have been changed, and no frontend proxy flag has been enabled. The new functions are therefore not yet serving production traffic.
 
 ### Requires more review
 
@@ -85,7 +87,7 @@ Before any frontend route is enabled:
 ## Secret prerequisites before an isolated deployment
 
 - Supabase provides the project URL and publishable/anonymous API key to Edge Functions; the handlers accept either `SUPABASE_ANON_KEY` or `SUPABASE_PUBLISHABLE_KEY`.
-- `DEAL_INTEL_API_SECRET` is required by `track`, `result-feedback`, `plan-event`, `visible-page`, and `market-snapshot-page` to authorize their existing private RPCs and signed server-to-server reads.
+- `DEAL_INTEL_API_SECRET` is required by `track`, `result-feedback`, `plan-event`, `visible-page`, `market-snapshot-page`, and `deals` to authorize their existing private RPCs and server-side data reads.
 - `DEAL_INTEL_WEB_SECRET` is required by `track`, `result-feedback`, and `plan-event` to authenticate requests arriving from the Cloudflare server-side proxy. The two signed visible-data functions use the API HMAC and do not need the web-proxy secret.
 - `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is a non-secret function setting for `track`, `result-feedback`, and `plan-event`; set it only after applying the rate-limit migration. `DEAL_INTEL_IP_PER_MINUTE` is optional and defaults to 120.
 - `site-settings`, `market-briefs`, and `briefs` are public read-only functions using existing public RPCs; they do not need either Deal Intelligence secret.
@@ -102,9 +104,10 @@ Before any frontend route is enabled:
 
 ## Current implementation and CI status
 
-- Eight Edge Function handlers are implemented on the migration branch: `site-settings`, `track`, `result-feedback`, `plan-event`, `visible-page`, `market-snapshot-page`, `market-briefs`, and `briefs`.
+- Nine Edge Function handlers are implemented on the migration branch: `site-settings`, `track`, `result-feedback`, `plan-event`, `visible-page`, `market-snapshot-page`, `market-briefs`, `briefs`, and `deals`.
 - The signed visible-data functions have HMAC parity tests against the Python implementation, mocked RPC contract tests, and generic upstream error handling.
 - The public brief functions have mocked RPC contract tests, UUID validation, CORS preflight handling, and opt-in Cloudflare proxy routes. Their flags default to `0`, so the Python API remains the fallback until functions are deployed and the flags are deliberately enabled.
+- The `deals` function ports the existing Python search filters, behavioural tie-breaker and independent-source grouping. The Cloudflare proxy only routes undated deals requests when its flag is enabled; requests with a `since` window remain on Python so `review_flags` are not silently dropped.
 - CI run `47345867186`: 63 Deno tests passed; all six handlers and shared logic type-check; the PostgreSQL 17 rate-limit migration integration test passed; local Supabase Edge Runtime smoke tests passed for site-settings, invalid proxy authentication, signed-page rejection, and CORS preflight.
 - The Cloudflare frontend source configuration is now committed under `web/`: Vite/vinext config, Worker bindings, observability, TypeScript types, dependency lock and patched toolchain versions. Run `47344440644` passed dependency audit, TypeScript checks, market tests, Worker build, isolated preview deployment, and route smoke tests. The committed frontend setup no longer depends on CI-only dependency fixes.
 - The Python Worker compatibility workflow is branch-only. It tests the local FastAPI runtime and representative routes without production secrets; it does not deploy a Python Worker.
