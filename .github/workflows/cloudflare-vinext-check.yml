@@ -6,6 +6,9 @@ on:
       - cloudflare-migration-check
     paths:
       - "web/**"
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
       - ".github/workflows/cloudflare-vinext-check.yml"
   workflow_dispatch:
 
@@ -115,14 +118,34 @@ jobs:
           NODE
           cat cloudflare.config.ts
 
-      - name: Remediate semver-compatible Cloudflare toolchain advisories in CI only
+      - name: Pin patched transitive Cloudflare toolchain dependencies in CI only
         run: |
-          npm audit fix || true
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "package.json";
+          const pkg = JSON.parse(readFileSync(path, "utf8"));
+          pkg.overrides = {
+            ...(pkg.overrides || {}),
+            cf: {
+              ...(pkg.overrides?.cf || {}),
+              "@cloudflare/runtime-types": "0.1.38",
+              miniflare: "5.20261201.0-beta"
+            },
+            ws: "8.23.1",
+            fflate: "0.7.5"
+          };
+          writeFileSync(path, JSON.stringify(pkg, null, 2) + "\n");
+          NODE
+          npm install --no-audit
           npm audit --json > npm-audit-after-toolchain-fixes.json || true
           node --input-type=module <<'NODE'
           import fs from "node:fs";
           const report = JSON.parse(fs.readFileSync("npm-audit-after-toolchain-fixes.json", "utf8"));
-          console.log("Toolchain audit summary:", report.metadata?.vulnerabilities ?? "unavailable");
+          const vulnerabilities = report.metadata?.vulnerabilities || {};
+          console.log("Cloudflare toolchain audit summary:", vulnerabilities);
+          if ((vulnerabilities.high || 0) > 0 || (vulnerabilities.critical || 0) > 0) {
+            throw new Error("High or critical npm advisories remain in the Cloudflare build toolchain.");
+          }
           NODE
 
       - name: Re-check and build Cloudflare Worker
@@ -160,6 +183,26 @@ jobs:
           printf '%s' "$AUTH_STATE_SECRET" | npx --yes wrangler@latest preview base-config secret put AUTH_STATE_SECRET --worker-name deal-intelligence-frontend
           # Workers Cache + KV avoids the R2-backed Response Store.
           npx @vinext/cloudflare previews deploy --preview-name deal-intelligence-preview
+
+      - name: Smoke-test public and sign-in routes on Cloudflare preview
+        env:
+          PREVIEW_URL: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev
+        run: |
+          set -euo pipefail
+          for path in / /account /deals /markets; do
+            status=""
+            for attempt in $(seq 1 12); do
+              status="$(curl --silent --output /tmp/cloudflare-preview.html --write-out '%{http_code}' --max-time 30 "$PREVIEW_URL$path" || true)"
+              if [ "$status" = "200" ]; then break; fi
+              sleep 5
+            done
+            echo "$path returned HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              echo "Preview route failed: $path"
+              head -c 2000 /tmp/cloudflare-preview.html 2>/dev/null || true
+              exit 1
+            fi
+          done
 
       - name: Capture npm audit report after vinext tooling
         if: always()
