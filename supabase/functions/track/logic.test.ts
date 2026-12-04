@@ -29,7 +29,8 @@ Deno.test("rejects malformed JSON, arrays, invalid visitors and unknown actions"
 });
 
 Deno.test("enforces payload, path and context limits", () => {
-  assertEquals(parseTrackPayload("x".repeat(1001)).status, 413);
+  const oversized = parseTrackPayload("x".repeat(1001));
+  assertEquals(oversized.ok ? null : oversized.status, 413);
   assertEquals(parseTrackPayload(JSON.stringify({ v: "a".repeat(32), p: "x" })).ok, false);
   assertEquals(parseTrackPayload(JSON.stringify({ v: "a".repeat(32), p: "/" + "x".repeat(200) })).ok, false);
   assertEquals(parseTrackPayload(JSON.stringify({ v: "a".repeat(32), p: "/", c: "{" })).ok, false);
