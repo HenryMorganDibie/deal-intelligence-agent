@@ -20,7 +20,7 @@ The hosted Supabase project is healthy in `us-east-1`. It currently has no deplo
 | Existing route | Edge Function | Current assessment |
 |---|---|---|
 | `GET /api/site-settings` | `site-settings` | Public read-only RPC with safe defaults and a 60-second cache. Best first candidate for an isolated preview test. |
-| `POST /api/track` | `track` | Validates the existing beacon contract, authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, trusts the visitor IP only from `x-deal-intel-client-ip`, and mirrors the FastAPI process-local 120/minute fixed-window throttle. The limiter is process-local, not globally distributed, matching the existing FastAPI limitation. |
+| `POST /api/track` | `track` | Validates the existing beacon contract, authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, trusts the visitor IP only from `x-deal-intel-client-ip`, and supports a database-backed atomic 120/minute shared limiter. It remains on the compatibility in-memory limiter until `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is set after applying the migration. |
 | `POST /api/feedback` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC, validates the existing request fields, reproduces the salted client hash from the authenticated proxy IP, and leaves the daily feedback cap in the database. |
 | `POST /api/plan-event` | `plan-event` | Accepts only `see_plans`, receives account ID only from the JWT-verifying web proxy, and calls the existing `record_plan_event` RPC. Analytics failures remain fail-open, matching Python behavior. |
 
@@ -31,7 +31,7 @@ The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, wit
 - `SUPABASE_FEEDBACK_EDGE_ENABLED=1`
 - `SUPABASE_PLAN_EVENT_EDGE_ENABLED=1`
 
-None is enabled by default. No Edge Function is deployed, so the routes are not yet ready for end-to-end cutover.
+None is enabled by default. `DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1` is an additional server-side function setting for `track`, `result-feedback`, and `plan-event`; enable it only after applying `20261204133000_edge_request_rate_limits.sql`. It activates an atomic Postgres upsert counter shared across Edge Function isolates. The database stores only a keyed SHA-256 digest of the visitor IP, not the raw address. If the shared limiter RPC is unavailable, tracking and feedback fail closed; plan-event analytics remain fail-open to preserve existing behavior. No Edge Function is deployed, so the routes are not yet ready for end-to-end cutover.
 
 ### Requires more review
 
@@ -75,11 +75,11 @@ Before any frontend route is enabled:
 
 ## Current implementation status
 
-- `track`: proxy-secret authentication, trusted proxy IP, process-local throttle, payload validation and mocked RPC contract tests.
+- `track`: proxy-secret authentication, trusted proxy IP, compatibility process-local throttle, optional database-backed shared atomic limiter, payload validation and mocked RPC contract tests.
 - `site-settings`: safe defaults, public RPC read, cache behavior and mocked handler tests.
 - `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
 - `plan-event`: proxy-secret authentication, verified account attribution from the web proxy, strict event/source validation, fail-open RPC behavior and mocked RPC tests.
 - The plan-event function has `verify_jwt = false` because it performs its own server-proxy authentication; the proxy supplies account identity only after verifying the user's Supabase JWT.
 - CI run `47333901041`: 35 tests passed (6 shared request-limit, 4 plan-event, 5 feedback, 6 site-settings, 14 track/logic); all four handlers type-check.
 - Cloudflare preview build and isolated preview deployment passed in run `47332104648`: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev. The Edge Function proxy flags remain off, so the preview still uses its existing API route behavior.
-- No hosted Edge Function deployment, database migration, secret mutation, or production route cutover has occurred.
+- The atomic rate-limit SQL migration is covered by a PostgreSQL 17 integration test in CI; it has not been applied to the hosted Supabase project.
