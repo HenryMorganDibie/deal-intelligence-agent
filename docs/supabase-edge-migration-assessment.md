@@ -121,10 +121,11 @@ Before any frontend route is enabled:
 
 This branch is **not yet a Vercel-independent production replacement**.
 
-- The Cloudflare frontend preview is healthy, but its API base still points to `https://api.deal-intelligence.app` for routes not explicitly switched to Edge Functions.
+- The Cloudflare frontend preview is healthy. Its API base is conditional: it points to the paused `https://api.deal-intelligence.app` by default, and switches to the isolated Python Worker preview only when `CLOUDFLARE_WORKERS_PAID_ENABLED=true`.
 - Nine Edge Function handlers have source-level and local-runtime validation, but none is deployed to hosted Supabase. The Cloudflare route flags all default to `0`.
-- The deals, brief and site/telemetry routes are only a first tranche. Countries, investors, events, market overview and the research/analysis/valuation/report workloads still need a tested replacement.
+- The deals, brief and site/telemetry Edge Functions are the first tranche. Countries, investors, events, market overview and research/analysis/valuation/report routes remain on the Python API; they can stay there if the paid Worker or Cloud Run path passes end-to-end validation, otherwise they need further Edge Function ports.
 - The full Python API is not viable on Cloudflare Workers Free: deployed imports hit the 10 ms CPU limit. A Workers Paid preview is prepared but not yet tested; Cloud Run's free tier is an alternative requiring GCP billing and credentials.
-- The branch compare reports the migration branch ahead of `main`, zero commits behind, and 47 changed files. The ahead count includes iterative CI-fix commits; this shows no main-branch divergence but is not GitHub's final PR mergeability result. No PR has been opened and nothing has been merged.
+- The latest branch comparison reports 273 commits ahead of `main`, zero behind, and 62 changed files. The ahead count includes iterative CI-fix commits; this shows no main-branch divergence but is not GitHub's final PR mergeability result. No PR has been opened and nothing has been merged.
+- Temporary Worker diagnostic endpoints (`/__worker_probe`, `/__import_probe`, and `/__module_probe`) exist only for isolated preview diagnosis and must be removed before production deployment or merge.
 
 Recommendation: do not merge this as the production cutover yet. First select and validate the Python hosting path (Cloudflare Workers Paid at $5/month minimum, or Cloud Run within its free tier if GCP billing is available), then route the Cloudflare frontend preview to that API and run authenticated end-to-end user-flow tests. Continue deploying the nine Edge Functions only to an isolated environment before enabling proxy flags. Production deployment, secrets, database migration, DNS, and merge remain for explicit approval.
