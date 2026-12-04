@@ -111,10 +111,13 @@ def _load_app():
     # the isolate. The API's lock-protected sections are synchronous and never
     # yield, so an inline context manager preserves their single-isolate safety.
     class _InlineLock:
+        def __init__(self, value=1):
+            self.value = value
+
         def acquire(self, blocking=True, timeout=-1):
             return True
 
-        def release(self):
+        def release(self, n=1):
             return None
 
         def locked(self):
