@@ -136,10 +136,10 @@ def _load_app():
 
 from workers import WorkerEntrypoint, Response, asgi
 
-# Preload FastAPI and its route modules during Worker startup. Cloudflare Free
-# has a 10 ms per-request CPU budget; doing this lazy import on the first HTTP
-# request exceeds that budget. Startup has its own initialization allowance.
-_APP = _load_app()
+# Load FastAPI lazily on the first request, after Worker bindings are copied
+# into os.environ. The preview is gated to Workers Paid, whose 30-second
+# request CPU budget covers module initialization without consuming the Worker's
+# separate 1-second startup allowance.
 
 
 class Default(WorkerEntrypoint):
