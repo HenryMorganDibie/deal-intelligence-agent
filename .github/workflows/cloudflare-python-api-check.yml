@@ -47,6 +47,9 @@ jobs:
       - name: Resolve Python Worker dependencies
         run: uv sync
 
+      - name: Test single-thread Worker concurrency compatibility
+        run: uv run python -m unittest tests.test_worker_concurrency
+
       - name: Test Supabase Edge CDN URL selection
         run: uv run python -m unittest tests.test_visible_cdn
 
