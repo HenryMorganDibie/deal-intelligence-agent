@@ -26,11 +26,12 @@ Cloud Run's published free tier in `us-central1` includes 2 million requests, 18
 To deploy the preview, the repository owner must configure:
 - Repository variable `GCP_PROJECT_ID`
 - Optional repository variable `GCP_REGION` (defaults to `us-central1`)
-- Secrets `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT`
+- Secrets `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT` (the GitHub OIDC deploy identity)
+- Repository variable `CLOUD_RUN_RUNTIME_SERVICE_ACCOUNT` (a separate, least-privilege runtime service account with Secret Manager access only)
 - Existing GitHub secrets `DEAL_INTEL_API_SECRET` and `DEAL_INTEL_WEB_SECRET`
 - GCP IAM permissions for Cloud Run deployment, Cloud Build, Artifact Registry, Secret Manager, and service-account use
 
-Then run **Cloud Run Python API preview** manually on `cloudflare-migration-check` and tick its explicit billing/deployment confirmation input. The workflow does not run on pushes and does not bind a production domain. The deploy identity needs Cloud Run Admin, Cloud Build/Artifact Registry permissions, Secret Manager Admin, and Service Account User; the workflow grants the runtime identity access to each secret it creates.
+Then run **Cloud Run Python API preview** manually on `cloudflare-migration-check` and tick its explicit billing/deployment confirmation input. The workflow does not run on pushes and does not bind a production domain. The deploy identity needs Cloud Run Admin, Cloud Build/Artifact Registry permissions, Secret Manager Admin, and Service Account User on the runtime identity. The runtime identity is separate from the deployer and receives only Secret Manager access to the secrets mounted into the service.
 
 ### Strict $0 alternative: Oracle Cloud Always Free
 

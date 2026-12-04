@@ -26,6 +26,7 @@ jobs:
       GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
       GCP_REGION: ${{ vars.GCP_REGION }}
       GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
       CLOUD_RUN_RUNTIME_SERVICE_ACCOUNT: ${{ vars.CLOUD_RUN_RUNTIME_SERVICE_ACCOUNT }}
       DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
       DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
@@ -45,7 +46,7 @@ jobs:
       - name: Validate deployment configuration
         run: |
           set -euo pipefail
-          for name in GCP_PROJECT_ID GCP_SERVICE_ACCOUNT CLOUD_RUN_RUNTIME_SERVICE_ACCOUNT DEAL_INTEL_API_SECRET DEAL_INTEL_WEB_SECRET; do
+          for name in GCP_PROJECT_ID GCP_SERVICE_ACCOUNT GCP_WORKLOAD_IDENTITY_PROVIDER CLOUD_RUN_RUNTIME_SERVICE_ACCOUNT DEAL_INTEL_API_SECRET DEAL_INTEL_WEB_SECRET; do
             if [ -z "${!name:-}" ]; then
               echo "::error::Required repository variable/secret $name is missing."
               exit 1
