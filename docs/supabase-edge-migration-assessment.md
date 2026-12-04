@@ -80,6 +80,6 @@ Before any frontend route is enabled:
 - `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
 - `plan-event`: proxy-secret authentication, verified account attribution from the web proxy, strict event/source validation, fail-open RPC behavior and mocked RPC tests.
 - The plan-event function has `verify_jwt = false` because it performs its own server-proxy authentication; the proxy supplies account identity only after verifying the user's Supabase JWT.
-- CI run `47332219749`: 29 tests passed (4 plan-event, 5 feedback, 6 site-settings, 14 track/logic); all four handlers type-check.
+- CI run `47333901041`: 35 tests passed (6 shared request-limit, 4 plan-event, 5 feedback, 6 site-settings, 14 track/logic); all four handlers type-check.
 - Cloudflare preview build and isolated preview deployment passed in run `47332104648`: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev. The Edge Function proxy flags remain off, so the preview still uses its existing API route behavior.
 - No hosted Edge Function deployment, database migration, secret mutation, or production route cutover has occurred.
