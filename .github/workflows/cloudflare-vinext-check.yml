@@ -93,6 +93,28 @@ jobs:
           NODE
           cat cloudflare.config.ts
 
+      - name: Declare server-only Worker secrets
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "cloudflare.config.ts";
+          let source = readFileSync(path, "utf8");
+          const marker = "      VINEXT_KV_CACHE: bindings.kv(),";
+          const additions = [
+            "      AUTH_STATE_SECRET: bindings.secret(),",
+            "      DEAL_INTEL_WEB_SECRET: bindings.secret(),",
+          ].join("\\n");
+          if (source.includes("DEAL_INTEL_WEB_SECRET: bindings.secret()")) {
+            console.log("Server-only secret bindings are already configured.");
+          } else if (source.includes(marker)) {
+            source = source.replace(marker, marker + "\\n" + additions);
+            writeFileSync(path, source);
+          } else {
+            throw new Error("Could not safely locate the Worker env bindings; refusing to build.");
+          }
+          NODE
+          cat cloudflare.config.ts
+
       - name: Remediate semver-compatible Cloudflare toolchain advisories in CI only
         run: |
           npm audit fix || true
@@ -116,13 +138,27 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
           NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+          AUTH_STATE_SECRET: ${{ secrets.AUTH_STATE_SECRET }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "::error::Cloudflare GitHub Actions credentials are missing."
             exit 1
           fi
+          if [ -z "$DEAL_INTEL_WEB_SECRET" ]; then
+            echo "::error::The repository Actions secret DEAL_INTEL_WEB_SECRET is required. It must exactly match the existing API project's secret; it is never printed."
+            exit 1
+          fi
+          # Preview-only secrets. This does not deploy or alter the production Worker.
+          # AUTH_STATE_SECRET is only a short-lived account-facts cache signer; if no repository
+          # secret exists, generate a preview-only value. The API gate secret must be the exact
+          # existing value shared with the Vercel API.
+          if [ -z "$AUTH_STATE_SECRET" ]; then
+            AUTH_STATE_SECRET="$(openssl rand -hex 32)"
+          fi
+          printf '%s' "$DEAL_INTEL_WEB_SECRET" | npx --yes wrangler@latest preview base-config secret put DEAL_INTEL_WEB_SECRET
+          printf '%s' "$AUTH_STATE_SECRET" | npx --yes wrangler@latest preview base-config secret put AUTH_STATE_SECRET
           # Workers Cache + KV avoids the R2-backed Response Store.
-          # The vinext config declares the KV namespace binding for deployment.
           npx @vinext/cloudflare previews deploy --preview-name deal-intelligence-preview
 
       - name: Capture npm audit report after vinext tooling
