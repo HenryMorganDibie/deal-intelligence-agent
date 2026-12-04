@@ -11,6 +11,9 @@ on:
       - "pyproject.toml"
       - "requirements.txt"
       - "wrangler.jsonc"
+      - "web/cloudflare.config.ts"
+      - "web/proxy.ts"
+      - ".github/workflows/cloudflare-vinext-check.yml"
       - ".github/workflows/cloudflare-python-api-preview.yml"
   workflow_dispatch:
 
