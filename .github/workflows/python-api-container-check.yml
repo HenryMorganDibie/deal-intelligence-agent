@@ -126,6 +126,8 @@ jobs:
               assert payload.get("country", {}).get("iso2") == "NG"
           PY
           }
+          request /api/currencies
+          request /api/coverage
           request /api/countries
           request "/api/deals?limit=5&chronological=true"
           request "/api/investors?limit=5"
