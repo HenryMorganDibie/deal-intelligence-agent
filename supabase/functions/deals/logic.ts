@@ -176,7 +176,7 @@ export function searchDeals(rows: Deal[], options: DealSearchOptions) {
     ? matching
     : rerankWithBehaviouralInterest(matching, options.interest ?? {});
   const page = ranked.slice(options.offset, options.offset + options.limit);
-  const output = page.map((deal) => {
+  const output: Deal[] = page.map((deal): Deal => {
     const independentStories = countIndependentStories(deal.sources);
     return {
       ...deal,
