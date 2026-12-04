@@ -103,11 +103,11 @@ jobs:
           const additions = [
             "      AUTH_STATE_SECRET: bindings.secret(),",
             "      DEAL_INTEL_WEB_SECRET: bindings.secret(),",
-          ].join("\\n");
+          ].join("\n");
           if (source.includes("DEAL_INTEL_WEB_SECRET: bindings.secret()")) {
             console.log("Server-only secret bindings are already configured.");
           } else if (source.includes(marker)) {
-            source = source.replace(marker, marker + "\\n" + additions);
+            source = source.replace(marker, marker + "\n" + additions);
             writeFileSync(path, source);
           } else {
             throw new Error("Could not safely locate the Worker env bindings; refusing to build.");
@@ -130,7 +130,7 @@ jobs:
           npm run typecheck
           npm run build:vinext
 
-      - name: Deploy isolated Cloudflare Worker preview (public routes only)
+      - name: Deploy authenticated Cloudflare Worker preview (isolated)
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
