@@ -98,6 +98,28 @@ jobs:
         run: |
           uv run pywrangler deploy --secrets-file "$RUNNER_TEMP/deal-intelligence-worker-secrets.json"
 
+      - name: Capture Cloudflare Worker runtime diagnostics
+        env:
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+          PREVIEW_URL: https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev
+        run: |
+          set +e
+          uv run pywrangler tail deal-intelligence-python-api-preview --format json > "$RUNNER_TEMP/worker-tail.log" 2>&1 &
+          TAIL_PID=$!
+          sleep 8
+          curl --silent --show-error --max-time 30 \
+            --header "X-Deal-Intel-Client: $DEAL_INTEL_WEB_SECRET" \
+            "$PREVIEW_URL/api/health" > "$RUNNER_TEMP/worker-probe-response.txt"
+          sleep 5
+          kill "$TAIL_PID" 2>/dev/null
+          wait "$TAIL_PID" 2>/dev/null
+          echo "Worker response:"
+          head -c 1200 "$RUNNER_TEMP/worker-probe-response.txt"
+          echo
+          echo "Cloudflare tail diagnostics:"
+          cat "$RUNNER_TEMP/worker-tail.log"
+          exit 0
+
       - name: Smoke-test authenticated API routes on Cloudflare Free-compatible preview
         env:
           DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
