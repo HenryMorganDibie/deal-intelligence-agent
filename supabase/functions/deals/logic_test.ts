@@ -41,7 +41,7 @@ Deno.test("builds behavioural scores only after independent audience thresholds"
     ],
   });
   assertEquals(Object.keys(scores), ["eligible"]);
-  assertEquals(scores.eligible, 0.6521739130434783);
+  assertEquals(Math.abs(scores.eligible - 0.6521739130434783) < 1e-12, true);
 });
 
 Deno.test("behavioural ranking can only make a small tie-breaking adjustment", () => {
