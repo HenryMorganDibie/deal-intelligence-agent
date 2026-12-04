@@ -102,8 +102,39 @@ def _load_app():
 
     import asyncio
     import concurrent.futures
+    import threading
     import anyio.to_thread
     import fastapi.concurrency
+
+    # Cloudflare's Pyodide runtime is single-threaded. The threading module
+    # imports, but creating native locks/semaphores is unsupported and can trap
+    # the isolate. The API's lock-protected sections are synchronous and never
+    # yield, so an inline context manager preserves their single-isolate safety.
+    class _InlineLock:
+        def acquire(self, blocking=True, timeout=-1):
+            return True
+
+        def release(self):
+            return None
+
+        def locked(self):
+            return False
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+    class _InlineLocal:
+        pass
+
+    threading.Lock = _InlineLock
+    threading.RLock = _InlineLock
+    threading.Semaphore = _InlineLock
+    threading.BoundedSemaphore = _InlineLock
+    threading.local = _InlineLocal
+    threading.get_ident = lambda: 0
     import fastapi.routing
     import starlette.concurrency
     import starlette.routing
