@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deal-intelligence-python-api-preview",
+  "main": "api/cloudflare_worker.py",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["python_workers"]
+}
