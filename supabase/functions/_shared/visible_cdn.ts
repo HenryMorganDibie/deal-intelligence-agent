@@ -57,7 +57,7 @@ export function visiblePageSignature(
 
 /** Matches src/visible_cdn.py snapshot_signature exactly. */
 export function marketSnapshotSignature(secret: string, kind: string, bucket: string): Promise<string> {
-  return hmacHex(secret, `snapshot|${kind}|${bucket}`);
+  return hmacHex(secret, "snapshot|" + kind + "|" + bucket);
 }
 
 export async function callSupabaseRpc(
@@ -67,18 +67,18 @@ export async function callSupabaseRpc(
   payload: Record<string, unknown>,
   cacheControl: string,
 ): Promise<Response> {
-  const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\\/+$/, "") ?? "";
+  const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
   const supabaseKey = getEnv("SUPABASE_ANON_KEY") ?? getEnv("SUPABASE_PUBLISHABLE_KEY") ?? "";
   if (!supabaseUrl || !supabaseKey) {
     return jsonResponse({ detail: "Data store unavailable." }, 503);
   }
 
   try {
-    const result = await fetcher(`${supabaseUrl}/rest/v1/rpc/${rpcName}`, {
+    const result = await fetcher(supabaseUrl + "/rest/v1/rpc/" + rpcName, {
       method: "POST",
       headers: {
         apikey: supabaseKey,
-        authorization: `Bearer ${supabaseKey}`,
+        authorization: "Bearer " + supabaseKey,
         "content-type": "application/json",
       },
       body: JSON.stringify(payload),
