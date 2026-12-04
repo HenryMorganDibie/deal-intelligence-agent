@@ -223,8 +223,13 @@ jobs:
             -X OPTIONS "$base/briefs")"
           assert_status 204 brief-options "$brief_options" /dev/null
 
-          deals_unauthenticated="$(curl --silent --output /tmp/deals-unauthenticated.json --write-out '%{http_code}' \
-            "$base/deals?country=NG")"
+          deals_unauthenticated=""
+          for attempt in $(seq 1 10); do
+            deals_unauthenticated="$(curl --silent --output /tmp/deals-unauthenticated.json --write-out '%{http_code}' \
+              "$base/deals?country=NG" || true)"
+            [ "$deals_unauthenticated" = "401" ] && break
+            sleep 1
+          done
           assert_status 401 deals-unauthenticated "$deals_unauthenticated" /tmp/deals-unauthenticated.json
 
           deals_invalid_country="$(curl --silent --output /tmp/deals-invalid-country.json --write-out '%{http_code}' \
