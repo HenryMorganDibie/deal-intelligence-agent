@@ -78,6 +78,7 @@ jobs:
         run: |
           docker run --detach --name deal-intelligence-api-check \
             --publish 8080:8080 \
+            --memory=1g --cpus=1 \
             --env PORT=8080 \
             --env DEAL_INTEL_DATA_DIR=/tmp/deal-intel-data \
             --env SUPABASE_URL=https://ygvpormskihofvgntldo.supabase.co \
