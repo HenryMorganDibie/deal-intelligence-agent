@@ -5,11 +5,25 @@ on:
   push:
     branches: [feat/hetzner-portable-hosting]
     paths:
+      - "api/**"
+      - "src/**"
+      - "docs/**"
+      - "evaluation/**"
+      - "requirements*.txt"
+      - ".dockerignore"
+      - "deploy/hetzner/**"
       - "web/**"
       - ".github/workflows/hetzner-portability.yml"
   pull_request:
     branches: [main]
     paths:
+      - "api/**"
+      - "src/**"
+      - "docs/**"
+      - "evaluation/**"
+      - "requirements*.txt"
+      - ".dockerignore"
+      - "deploy/hetzner/**"
       - "web/**"
       - ".github/workflows/hetzner-portability.yml"
 
@@ -21,6 +35,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  api-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Build the combined FastAPI app as a container
+        run: docker build --file deploy/hetzner/Dockerfile.api --tag deal-intelligence-api:ci .
+
   web-container:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
