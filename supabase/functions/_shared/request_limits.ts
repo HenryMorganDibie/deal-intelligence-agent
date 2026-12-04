@@ -1,4 +1,10 @@
 export type EnvGetter = (name: string) => string | undefined;
+export type Clock = () => number;
+
+interface WindowCount {
+  minute: number;
+  count: number;
+}
 
 export function clientIp(request: Request): string {
   const claimed = request.headers.get("x-deal-intel-client-ip")?.trim() ?? "";
@@ -20,20 +26,39 @@ async function hashClient(secret: string, ip: string): Promise<string> {
 }
 
 /**
- * Uses a Postgres upsert RPC so concurrent Edge Function isolates share one
- * fixed-window counter. Only a keyed SHA-256 digest of the IP reaches Postgres.
+ * Defaults to the same per-isolate fixed-window behavior as the current FastAPI
+ * middleware. Set DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=1 only after applying
+ * the accompanying SQL migration to enable the atomic Postgres-backed limiter.
  */
 export function createIpRateLimiter(
   getEnv: EnvGetter,
   fetcher: typeof fetch = fetch,
+  clock: Clock = Date.now,
 ): (request: Request) => Promise<boolean> {
   const configuredLimit = Number(getEnv("DEAL_INTEL_IP_PER_MINUTE") ?? "120");
   const perMinute = Number.isFinite(configuredLimit) && configuredLimit >= 0
     ? Math.floor(configuredLimit)
     : 120;
+  const windows = new Map<string, WindowCount>();
+  const shared = getEnv("DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED") === "1";
 
   return async (request: Request): Promise<boolean> => {
     if (perMinute === 0) return false;
+
+    if (!shared) {
+      const minute = Math.floor(clock() / 60_000);
+      const ip = clientIp(request);
+      const current = windows.get(ip);
+      const count = current?.minute === minute ? current.count + 1 : 1;
+      windows.set(ip, { minute, count });
+
+      if (windows.size > 5000) {
+        for (const [key, value] of windows) {
+          if (value.minute !== minute) windows.delete(key);
+        }
+      }
+      return count > perMinute;
+    }
 
     const supabaseUrl = getEnv("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
     const supabaseKey = getEnv("SUPABASE_ANON_KEY") ?? getEnv("SUPABASE_PUBLISHABLE_KEY") ?? "";
