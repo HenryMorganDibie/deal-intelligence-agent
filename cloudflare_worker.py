@@ -139,6 +139,13 @@ class Default(WorkerEntrypoint):
     async def fetch(self, request):
         try:
             _apply_worker_environment(self.env)
+            from urllib.parse import urlparse
+            path = urlparse(request.url).path
+            if path == "/__worker_probe":
+                return Response.json({"worker": True, "python": True})
+            if path == "/__import_probe":
+                app = _load_app()
+                return Response.json({"imported": True, "routes": len(app.routes)})
             app = _load_app()
             return await asgi.fetch(app, request.js_object, self.env)
         except Exception as exc:
