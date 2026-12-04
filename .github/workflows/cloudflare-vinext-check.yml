@@ -122,7 +122,7 @@ jobs:
 
       - name: Declare runtime variables and Worker observability
         env:
-          NEXT_PUBLIC_API_URL: ${{ vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app') }}
+          NEXT_PUBLIC_API_URL: ${{ vars.PYTHON_API_BASE_URL != '' && vars.PYTHON_API_BASE_URL || (vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app')) }}
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from "node:fs";
@@ -172,7 +172,7 @@ jobs:
 
       - name: Re-check and build Cloudflare Worker
         env:
-          NEXT_PUBLIC_API_URL: ${{ vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app') }}
+          NEXT_PUBLIC_API_URL: ${{ vars.PYTHON_API_BASE_URL != '' && vars.PYTHON_API_BASE_URL || (vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app')) }}
           NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
           NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
@@ -184,7 +184,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          NEXT_PUBLIC_API_URL: ${{ vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app') }}
+          NEXT_PUBLIC_API_URL: ${{ vars.PYTHON_API_BASE_URL != '' && vars.PYTHON_API_BASE_URL || (vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app')) }}
           NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
           NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
           NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
@@ -232,7 +232,7 @@ jobs:
           done
 
       - name: Smoke-test API through the Cloudflare frontend proxy
-        if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true'
+        if: vars.PYTHON_API_BASE_URL != '' || vars.CLOUD_RUN_API_URL != '' || vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true'
         env:
           PREVIEW_URL: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev
         run: |
