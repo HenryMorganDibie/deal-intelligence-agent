@@ -62,7 +62,13 @@ jobs:
           uv run pywrangler sync
           mkdir -p python_modules/src
           cp -a src/data python_modules/src/data
+          for file in dfi_disclosures.json measured_outcomes.json ng_candidates_2027.json merger_filings.json; do
+            gzip -9 -c "python_modules/src/data/$file" > "python_modules/src/data/$file.gz"
+            rm "python_modules/src/data/$file"
+          done
           test -f python_modules/src/data/ng_lgas.json
+          test -s python_modules/src/data/dfi_disclosures.json.gz
+          test -s python_modules/src/data/measured_outcomes.json.gz
           uv run pywrangler dev --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/python-worker.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/python-worker.pid"
 
