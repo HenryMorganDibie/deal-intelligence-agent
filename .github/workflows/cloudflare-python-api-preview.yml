@@ -107,23 +107,7 @@ jobs:
         run: |
           uv run pywrangler deploy --secrets-file "$RUNNER_TEMP/deal-intelligence-worker-secrets.json"
 
-      - name: Probe API imports individually on deployed Worker
-        env:
-          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
-          PREVIEW_URL: https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev
-        run: |
-          set +e
-          for module in src.request_identity src.agents.signal_agent src.hosted_market src.election_feed src.election_alerts src.contact src.election_live src.election_polls src.public_api src.billing api.index; do
-            output="$RUNNER_TEMP/import-probe.json"
-            status="$(curl --silent --show-error --output "$output" --write-out '%{http_code}' --max-time 45 \
-              "$PREVIEW_URL/__module_probe?name=$module" || true)"
-            echo "$module -> HTTP ${status:-no-response}"
-            head -c 500 "$output" 2>/dev/null || true
-            echo
-          done
-          exit 0
-
-      - name: Smoke-test authenticated API routes on Cloudflare Free-compatible preview
+      - name: Smoke-test authenticated API routes on Cloudflare Paid preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -176,13 +160,7 @@ jobs:
           import json, sys
           payload = json.load(open(sys.argv[1], encoding="utf-8"))
           path = sys.argv[2]
-          if path == "/__worker_probe":
-              assert payload.get("worker") is True and payload.get("python") is True
-          elif path.startswith("/__module_probe"):
-              assert payload.get("imported") is True, payload
-          elif path == "/__import_probe":
-              assert payload.get("imported") is True and payload.get("routes", 0) > 0
-          elif path == "/api/health":
+          if path == "/api/health":
               assert payload.get("ok") is True
               assert payload.get("configured") is True
           elif path == "/api/countries":
@@ -196,18 +174,6 @@ jobs:
               assert payload.get("country", {}).get("iso2") == "NG"
           PY
           }
-          request /__worker_probe
-          request "/__module_probe?name=src.request_identity"
-          request "/__module_probe?name=src.agents.signal_agent"
-          request "/__module_probe?name=src.hosted_market"
-          request "/__module_probe?name=src.election_feed"
-          request "/__module_probe?name=src.election_alerts"
-          request "/__module_probe?name=src.contact"
-          request "/__module_probe?name=src.election_live"
-          request "/__module_probe?name=src.election_polls"
-          request "/__module_probe?name=src.public_api"
-          request "/__module_probe?name=src.billing"
-          request /__import_probe
           request /api/health
           request /api/countries
           request "/api/deals?limit=5&chronological=true"
