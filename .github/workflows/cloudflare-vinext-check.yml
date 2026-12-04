@@ -239,7 +239,12 @@ jobs:
             local path="$1"
             local output="/tmp/cloudflare-api-preview.json"
             local status
-            status="$(curl --silent --show-error --output "$output" --write-out '%{http_code}' --max-time 90 "$PREVIEW_URL$path" || true)"
+            status=""
+            for attempt in $(seq 1 12); do
+              status="$(curl --silent --show-error --output "$output" --write-out '%{http_code}' --connect-timeout 5 --max-time 30 "$PREVIEW_URL$path" || true)"
+              if [ "$status" = "200" ]; then break; fi
+              sleep 5
+            done
             echo "$path returned HTTP ${status:-no-response}"
             if [ "$status" != "200" ]; then
               head -c 1200 "$output" 2>/dev/null || true
