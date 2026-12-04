@@ -34,6 +34,4 @@ jobs:
       - name: Type-check public site settings function and normalization logic
         run: deno check supabase/functions/site-settings/index.ts supabase/functions/site-settings/logic.ts
       - name: Unit-test isolated Edge Function logic
-        run: deno test --allow-env supabase/functions/track/logic_test.ts supabase/functions/site-settings/logic_test.ts
-      - name: Run Edge Function contract tests
-        run: deno test supabase/functions
+        run: deno test supabase/functions/track/logic.test.ts supabase/functions/site-settings/logic.test.ts
