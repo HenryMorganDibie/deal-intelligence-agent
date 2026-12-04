@@ -141,37 +141,9 @@ class Default(WorkerEntrypoint):
     async def fetch(self, request):
         try:
             _apply_worker_environment(self.env)
-            from urllib.parse import urlparse
-            path = urlparse(request.url).path
-            if path == "/__worker_probe":
-                return Response.json({"worker": True, "python": True})
-            if path == "/__import_probe":
-                app = _load_app()
-                return Response.json({"imported": True, "routes": len(app.routes)})
-            if path == "/__module_probe":
-                from importlib import import_module
-                from urllib.parse import parse_qs
-                module = (parse_qs(urlparse(request.url).query).get("name") or [""])[0]
-                allowed = {
-                    "src.request_identity", "src.agents.signal_agent", "src.hosted_market",
-                    "src.election_feed", "src.election_alerts", "src.contact",
-                    "src.election_live", "src.election_polls", "src.public_api", "src.billing",
-                    "api.index",
-                }
-                if module not in allowed:
-                    return Response.json({"error": "module_not_allowed"}, status=400)
-                try:
-                    import_module(module)
-                    return Response.json({"module": module, "imported": True})
-                except BaseException as exc:
-                    return Response.json({"module": module, "imported": False,
-                                          "error": type(exc).__name__, "detail": str(exc)[:400]})
             app = _load_app()
             return await asgi.fetch(app, request.js_object, self.env)
         except Exception as exc:
-            # Keep preview diagnostics actionable without returning environment
-            # values, headers, or credentials to the caller.
-            return Response.json(
-                {"error": type(exc).__name__, "detail": str(exc)[:500]},
-                status=500,
-            )
+            # Never return exception details or environment-derived values to callers.
+            print(f"Deal Intelligence API Worker request failed: {type(exc).__name__}")
+            return Response.json({"detail": "Internal server error."}, status=500)
