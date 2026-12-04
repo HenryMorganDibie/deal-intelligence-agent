@@ -44,7 +44,7 @@ export function createHandler(
   fetcher: Fetcher = fetch,
   clock: Clock = Date.now,
 ) {
-  const isRateLimited = createIpRateLimiter(getEnv, clock);
+  const isRateLimited = createIpRateLimiter(getEnv, fetcher, clock);
 
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
@@ -55,7 +55,7 @@ export function createHandler(
     if (!webSecret) return json({ ok: false }, 503);
     if (!constantTimeEqual(presentedSecret, webSecret)) return json({ ok: false }, 401);
 
-    if (isRateLimited(request)) {
+    try {\n      if (await isRateLimited(request)) {
       return json(
         { detail: "Too many requests. Try again in a minute." },
         429,
