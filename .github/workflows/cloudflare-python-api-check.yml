@@ -1,0 +1,87 @@
+name: Cloudflare Python API compatibility check
+
+on:
+  push:
+    branches:
+      - cloudflare-migration-check
+    paths:
+      - "api/**"
+      - "src/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - "wrangler.jsonc"
+      - ".github/workflows/cloudflare-python-api-check.yml"
+  pull_request:
+    branches:
+      - cloudflare-migration-check
+    paths:
+      - "api/**"
+      - "src/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - "wrangler.jsonc"
+      - ".github/workflows/cloudflare-python-api-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-python-api-check
+  cancel-in-progress: true
+
+jobs:
+  fastapi-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Resolve Python Worker dependencies
+        run: uv sync
+
+      - name: Verify PyWrangler CLI
+        run: uv run pywrangler --version
+
+      - name: Start local Python Worker
+        run: |
+          uv run pywrangler dev --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/python-worker.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/python-worker.pid"
+
+      - name: Smoke-test the existing FastAPI health route
+        shell: bash
+        run: |
+          set -euo pipefail
+          ready=0
+          for attempt in $(seq 1 60); do
+            status="$(curl --silent --output "$RUNNER_TEMP/api-health.json" --write-out '%{http_code}' --max-time 10 http://127.0.0.1:8787/api/health || true)"
+            if [ "$status" = "200" ]; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Python Worker health route did not become ready; HTTP status: ${status:-no-response}"
+            cat "$RUNNER_TEMP/api-health.json" 2>/dev/null || true
+            cat "$RUNNER_TEMP/python-worker.log" || true
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/api-health.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["ok"] is True' "$RUNNER_TEMP/api-health.json"
+
+      - name: Show Python Worker logs on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/python-worker.log" || true
+
+      - name: Stop local Python Worker
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/python-worker.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/python-worker.pid")" 2>/dev/null || true
+          fi
