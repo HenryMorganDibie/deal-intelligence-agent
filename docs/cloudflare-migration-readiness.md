@@ -40,9 +40,9 @@ The deploy identity needs Cloud Run Admin, Cloud Build/Artifact Registry access,
 
 Then run **Cloud Run Python API preview** manually on `cloudflare-migration-check` and tick its explicit billing/deployment confirmation input. The workflow does not run on pushes and does not bind a production domain. After deployment, copy the preview URL from the GitHub Actions summary into the repository variable `CLOUD_RUN_API_URL`; the Cloudflare frontend preview will then use that API origin.
 
-### Strict $0 alternative: Oracle Cloud Always Free
+### No-monthly-compute-charge alternative: Oracle Cloud Always Free
 
-Oracle documents up to 2 OCPUs and 12 GB RAM on an Ampere A1 VM under Always Free, subject to regional capacity. It avoids Cloud Run's usage-overage billing model, but requires the account owner to provision and maintain the VM, security updates, Docker and a Cloudflare Tunnel. No Oracle VM has been provisioned.
+Oracle documents up to 2 OCPUs and 12 GB RAM on an Ampere A1 VM under Always Free, subject to home-region capacity. It avoids Cloud Run's usage-overage billing model, but Oracle may reclaim an A1 instance when CPU p95, network and memory utilization all remain below 20% over a 7-day period; a low-traffic API could meet that test. It also requires the account owner to provision and maintain the VM, security updates, Docker and a Cloudflare Tunnel. No Oracle VM has been provisioned.
 
 Render Free is not recommended as the production API: its current free web service is 0.1 CPU/512 MB, spins down after 15 minutes idle and can take about a minute to wake.
 
