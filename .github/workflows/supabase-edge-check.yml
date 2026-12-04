@@ -7,6 +7,7 @@ on:
     paths:
       - "supabase/functions/**"
       - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
       - ".github/workflows/supabase-edge-check.yml"
   pull_request:
     branches:
@@ -14,6 +15,7 @@ on:
     paths:
       - "supabase/functions/**"
       - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
       - ".github/workflows/supabase-edge-check.yml"
 
 permissions:
@@ -22,11 +24,58 @@ permissions:
 jobs:
   edge-functions:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Test atomic rate-limit migration against PostgreSQL
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE SCHEMA private;
+          CREATE FUNCTION private.check_secret(secret text) RETURNS void
+          LANGUAGE plpgsql AS $$
+          BEGIN
+            IF secret <> 'test-secret' THEN RAISE EXCEPTION 'invalid secret'; END IF;
+          END;
+          $$;
+          SQL
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/20261204133000_edge_request_rate_limits.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            allowed boolean;
+            key_one text := repeat('a', 64);
+            key_two text := repeat('b', 64);
+          BEGIN
+            allowed := public.check_edge_request_limit('test-secret', key_one, 2, 60);
+            IF NOT allowed THEN RAISE EXCEPTION 'first request should be allowed'; END IF;
+            allowed := public.check_edge_request_limit('test-secret', key_one, 2, 60);
+            IF NOT allowed THEN RAISE EXCEPTION 'second request should be allowed'; END IF;
+            allowed := public.check_edge_request_limit('test-secret', key_one, 2, 60);
+            IF allowed THEN RAISE EXCEPTION 'third request should be limited'; END IF;
+            allowed := public.check_edge_request_limit('test-secret', key_two, 2, 60);
+            IF NOT allowed THEN RAISE EXCEPTION 'different client should have an independent bucket'; END IF;
+          END;
+          $$;
+          SQL
       - name: Normalize Deno formatting before validation
         run: deno fmt supabase/functions
       - name: Type-check tracking function and validation logic
