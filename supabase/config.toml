@@ -438,3 +438,6 @@ verify_jwt = false
 
 [functions.briefs]
 verify_jwt = false
+
+[functions.deals]
+verify_jwt = false
