@@ -1112,3 +1112,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TLW.GH"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TMA.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TMGH.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TMT.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TON.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOR.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TORA.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOTAL.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOTALNG.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOTL.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOUR.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOURIST.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TPC.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TPF.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TPSE.NR"}

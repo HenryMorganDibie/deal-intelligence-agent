@@ -2583,6 +2583,70 @@
     "ghanaian entrepreneurs through business pitch competition": {
       "name": "Ghanaian Entrepreneurs Through Business Pitch Competition",
       "kind": "organization"
+    },
+    "commercial bank": {
+      "name": "Commercial Bank",
+      "kind": "organization"
+    },
+    "midroc": {
+      "name": "MIDROC",
+      "kind": "organization"
+    },
+    "realty": {
+      "name": "Realty",
+      "kind": "organization"
+    },
+    "teraco": {
+      "name": "Teraco",
+      "kind": "organization"
+    },
+    "invenfin": {
+      "name": "Invenfin",
+      "kind": "organization"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "kind": "organization"
+    },
+    "lifezone": {
+      "name": "Lifezone",
+      "kind": "organization"
+    },
+    "kobold": {
+      "name": "KoBold",
+      "kind": "organization"
+    },
+    "saipem": {
+      "name": "Saipem",
+      "kind": "organization"
+    },
+    "global bioenergies technologies": {
+      "name": "Global Bioenergies Technologies",
+      "kind": "organization"
+    },
+    "hub": {
+      "name": "Hub",
+      "kind": "organization"
+    },
+    "oman": {
+      "name": "Oman",
+      "kind": "organization"
+    },
+    "kavango resources": {
+      "name": "Kavango Resources",
+      "kind": "organization"
+    },
+    "kavango resources completes nara gold project": {
+      "name": "Kavango Resources Completes Nara Gold Project",
+      "kind": "organization"
+    },
+    "new africa developments": {
+      "name": "New Africa Developments",
+      "kind": "organization"
+    },
+    "kalahari mall": {
+      "name": "Kalahari Mall",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -9243,7 +9307,119 @@
           "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSHVoN3dnOVZXRy01LUZHQXNlcVVxN0tqYTFzRk1pTTRIdzhSX1FGZ01UTEM5YmRPUnZIeU9neUZlWE1LaUhKUDFpM0lJclFoUGlHY3hMZ2ZxNWIwY2VVaFd4dV9tUEdWamRhRDJpTlBjelZjaHNPbVRMSEhGMXI3WnpSRUtlMHRKcnhiTEo3Tk1CREpJUnpoODFfZl90dlE2NVExNjR4NkFLUXpIUlBkOFg5V2k0enJvV3kwN2Rn?oc=5"
         }
       ]
+    },
+    "67123641c3680e72b11e": {
+      "id": "67123641c3680e72b11e",
+      "from": "commercial bank",
+      "to": "midroc",
+      "type": "equity_funding",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Al Amoudi’s MIDROC Secures 6.4 Billion Birr From State-Owned Commercial Bank",
+          "publisher": "Frontier Africa Reports",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObUNiek9SRjc0aTZvWDY0TU5zc05JU3BKMk5vTW5lMG12bmxlaWJ0SWF4bG5LVFAwOER5d2VLOGxaTUhCdmtxeHkyUERtQW1FeEx2dG0tTEZ5MTFsanRpa19DTW9SWTZ1WmpxYWdrbndudGFDdW5ZZjh6OEVKX3RSY0hBckN5TzQ?oc=5"
+        }
+      ]
+    },
+    "62aaa66804761903107b": {
+      "id": "62aaa66804761903107b",
+      "from": "realty",
+      "to": "teraco",
+      "type": "exit",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Berkshire Partners sells its stake in South African operator Teraco to Digital Realty",
+          "publisher": "Data Center Dynamics",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOblhLSGhueW9HUFZwdVJWdlh3WVBUUlYtWllEc1ZsMjJBMHBrQ1J6MDlCajVEbmsxc2pwZ2ZSLW83N19YaU95MjZmZ0l0UTgySFB3VHUxQ2w1eTViX2s5dm96MTlfb2JWWkVEYzFHdFVSQlJwNDhmT2ViT2didXYydEs4dHdpc3NmV19EZGM1WUE0ejFtUGcwNjdvRVNmc1BkcFhrWVNaUF9EN3lyTlBnTWtIdTdrZGNHU2VPR1lkLXlXb0sxS0xWNQ?oc=5"
+        }
+      ]
+    },
+    "e55420b9a35b3c2b57b1": {
+      "id": "e55420b9a35b3c2b57b1",
+      "from": "invenfin",
+      "to": "stitch",
+      "type": "equity_funding",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Remgro's Invenfin makes strategic investment in Stitch",
+          "publisher": "The Paypers",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOczh3WVZ6NlhqVEJmblRidWlDdWR1SEhfUlVrZWZYODZjZ3RrWktDelI5ZUNyLWJDeko1T2NmbTI4TTVnQW5zV1R2Mi1zUmlkM1lkZXlybENUaU9RWnEwSUhRVFJyUHhCZERIR0dWVnhQSnNmWGgwUVp5OHVpcUVCbEdaRkFWbXlmdHp5aE9CMDJOR0c0?oc=5"
+        }
+      ]
+    },
+    "bc15c9f28054511f50bd": {
+      "id": "bc15c9f28054511f50bd",
+      "from": "lifezone",
+      "to": "kobold",
+      "type": "joint_venture",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Lifezone and KoBold Form Joint Venture for Burundi Nickel Project",
+          "publisher": "IndexBox",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQkVVdTcyNVFnb3ZKQV9hTlZHbjgzLW5XcFA4LTZwVEhsRVhlWC0yR2lwZWJBeGJubXJBNHpqS0V4anc5N1ZoSkRTMnNhdWhWVUkzMGN0ajJHYVpDT0ttX0J4XzJITnp1VzNwWE1MTnRaaDVSSC1ScWVrX1kxMDFSNGJ6V1MxZlNUOXVQZkVGYWEwZW9XTUtxem1wMA?oc=5"
+        }
+      ]
+    },
+    "c35dd50b03e8cfc64efc": {
+      "id": "c35dd50b03e8cfc64efc",
+      "from": "saipem",
+      "to": "global bioenergies technologies",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Saipem Acquires Global Bioenergies Technologies to Expand SAF Production Solutions",
+          "publisher": "Egypt Oil & Gas",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNXZ3am9OckVkQkkwNzFkZE1Gc0hjUnQ0dUZyZGNyc3BGeVdlT0VfbF9ZX1Qzd2htRDRvc3oydjIxa2hJVzZJTEdCU1F5bHc3RDZfbkI0Z09CWHk3a3kyUFJqQTFnSlR1aEFIYS0ybFVjM1NCT2cwUjMwWVhyVkJWRElhM1M1Nzdqd1B4TjQtUTNGMDBDQlZHcjM1eTJnNENJSnVoWnRoX1hIWmFYeGp4anpyTQ?oc=5"
+        }
+      ]
+    },
+    "0f931ad6e446bc41407f": {
+      "id": "0f931ad6e446bc41407f",
+      "from": "hub",
+      "to": "oman",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Egypt's PropTech Hub buys 10% of Oman crowdfunding startup Tamluk",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTWtST3g5aUI2cERxMzZUb2swaHNjQnVaMl9uVE5yQVpPRVVialRLN0xWcmlmLTRqa0pBOGg3ajd2MmlLN21MVTFXOHF4TmxlSVNGUjRpV1B4UVlPdGlrT2liMWFlb0ZVUFR4NnZUUGxWNkFnNzAwSERQTzdRRHlUWGxpaE1wR1JyZHJoVDJsa0ROMUI4ZnRfRkM0UGpTa2s?oc=5"
+        }
+      ]
+    },
+    "64c89a186fbdbb81929e": {
+      "id": "64c89a186fbdbb81929e",
+      "from": "kavango resources",
+      "to": "kavango resources completes nara gold project",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Kavango Resources Completes Nara Gold Project Acquisition in Zimbabwe",
+          "publisher": "Share Talk",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUGhXZGJ0dUVIMk9FbUt0UjZTazJfT3hUSHlQUGxtZ0I1M0hWUS1DTlhDY1BiN1c2WThOVnF2X0FMTklIT2EtUlNTbVBhOUt1VmJGaUd4eVFGMFdxTzJTbldfRVUzTENjeXA3ODdGb2V4Ymk5Z2VLZjA0M0pyV05QTVBwRnRvZUtJSURtakh1OE5HZVBFeHNnempaR3ZIZw?oc=5"
+        }
+      ]
+    },
+    "2495b33fda532f5efae5": {
+      "id": "2495b33fda532f5efae5",
+      "from": "new africa developments",
+      "to": "kalahari mall",
+      "type": "acquisition",
+      "first_seen": "2026-09-15",
+      "sources": [
+        {
+          "title": "New Africa Developments acquires Kalahari Mall - Catchwords",
+          "publisher": "Bizcommunity",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWDVsUG9fQkMzcmp2NTJwRXlxaVpVLU9Db19kZXR1dDFzX2JORXM3OFgwN21PeWlyZGRKX0dwOHpXeE8tXzZLNGZVeHBCdmlBT05rOV9wMmJPVnlmbnVLQUhHYl90MnhvQ3dPX2dmVmc1bUg5WVdvVVhXZXlHSFJIX1p3UkhsVnBUWHQtU18zV1d0VmpSS3c?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-04T05:44:31.495892+00:00"
+  "updated_at": "2026-12-04T22:10:47.311995+00:00"
 }
