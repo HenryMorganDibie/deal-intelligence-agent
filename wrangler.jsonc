@@ -1,8 +1,16 @@
 {
-  // Branch-only compatibility probe; no production route or domain is configured.
+  // Isolated preview only. No custom domain, production route, or main-branch deployment.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "deal-intelligence-python-api-preview",
   "main": "cloudflare_worker.py",
   "compatibility_date": "2026-12-04",
-  "compatibility_flags": ["python_workers"]
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "SUPABASE_URL": "https://ygvpormskihofvgntldo.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn",
+    "DEAL_INTEL_APP_URL": "https://deal-intelligence.app",
+    "NEXT_PUBLIC_SITE_URL": "https://deal-intelligence.app"
+  }
 }
