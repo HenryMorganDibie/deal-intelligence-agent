@@ -76,8 +76,38 @@ jobs:
           --no-prerender
           --no-warm-cache
 
-      - name: Build Cloudflare Worker
-        run: npm run build:vinext
+      - name: Preserve the Response Store Durable Object exports
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "cloudflare.config.ts";
+          const source = readFileSync(path, "utf8");
+          const marker = "    env: {\n      ...cache.env,";
+          if (source.includes("exports: { ...cache.exports }")) {
+            console.log("Response Store exports are already configured.");
+          } else if (source.includes(marker)) {
+            writeFileSync(path, source.replace(marker, "    exports: { ...cache.exports },\n" + marker));
+            console.log("Added Response Store Durable Object exports.");
+          } else {
+            throw new Error("Could not safely locate the generated Worker env block; refusing to build.");
+          }
+          NODE
+          cat cloudflare.config.ts
+
+      - name: Remediate semver-compatible Cloudflare toolchain advisories in CI only
+        run: |
+          npm audit fix || true
+          npm audit --json > npm-audit-after-toolchain-fixes.json || true
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("npm-audit-after-toolchain-fixes.json", "utf8"));
+          console.log("Toolchain audit summary:", report.metadata?.vulnerabilities ?? "unavailable");
+          NODE
+
+      - name: Re-check and build Cloudflare Worker
+        run: |
+          npm run typecheck
+          npm run build:vinext
 
       - name: Capture npm audit report after vinext tooling
         if: always()
@@ -97,6 +127,7 @@ jobs:
             web/.gitignore
             web/npm-audit-before-vinext.json
             web/npm-audit-after-app-fixes.json
+            web/npm-audit-after-toolchain-fixes.json
             web/npm-audit-after-vinext.json
           if-no-files-found: warn
           retention-days: 7
