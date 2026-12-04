@@ -69,14 +69,13 @@ jobs:
           npx --yes vinext init
           --platform=cloudflare
           --name=deal-intelligence-frontend
-          --cdn-cache=response-store
-          --response-store-mode=self-contained
-          --data-cache=none
+          --cdn-cache=workers-cache
+          --data-cache=kv
           --image-optimization=none
           --no-prerender
           --no-warm-cache
 
-      - name: Preserve the Response Store Durable Object exports
+      - name: Preserve the Cloudflare cache Worker exports
         run: |
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from "node:fs";
@@ -84,10 +83,10 @@ jobs:
           const source = readFileSync(path, "utf8");
           const marker = "    env: {\n      ...cache.env,";
           if (source.includes("exports: { ...cache.exports }")) {
-            console.log("Response Store exports are already configured.");
+            console.log("Cloudflare cache exports are already configured.");
           } else if (source.includes(marker)) {
             writeFileSync(path, source.replace(marker, "    exports: { ...cache.exports },\n" + marker));
-            console.log("Added Response Store Durable Object exports.");
+            console.log("Added Cloudflare cache Durable Object exports.");
           } else {
             throw new Error("Could not safely locate the generated Worker env block; refusing to build.");
           }
@@ -122,12 +121,8 @@ jobs:
             echo "::error::Cloudflare GitHub Actions credentials are missing."
             exit 1
           fi
-          # The self-contained Response Store requires this R2 bucket.
-          # Create it if absent; an existing bucket is safe to reuse.
-          npx wrangler r2 bucket create deal-intelligence-frontend-response-store-cache-bodies || {
-            echo "R2 bucket creation did not succeed. Checking whether the bucket already exists..."
-            npx wrangler r2 bucket list
-          }
+          # Workers Cache + KV avoids the R2-backed Response Store.
+          # The vinext config declares the KV namespace binding for deployment.
           npx @vinext/cloudflare previews deploy --preview-name deal-intelligence-preview
 
       - name: Capture npm audit report after vinext tooling
