@@ -1,5 +1,16 @@
-import { assertEquals } from "jsr:@std/assert";
+import { assertEquals, assertRejects } from "jsr:@std/assert";
 import { clientIp, createIpRateLimiter } from "./request_limits.ts";
+
+const baseEnv = (overrides: Record<string, string> = {}) => {
+  const values = {
+    SUPABASE_URL: "https://example.supabase.co/",
+    SUPABASE_PUBLISHABLE_KEY: "public-test-key",
+    DEAL_INTEL_API_SECRET: "server-only-test-secret",
+    DEAL_INTEL_IP_PER_MINUTE: "120",
+    ...overrides,
+  };
+  return (name: string) => values[name];
+};
 
 Deno.test("client IP prefers the authenticated proxy-supplied address", () => {
   const request = new Request("https://edge.test/track", {
@@ -33,34 +44,62 @@ Deno.test("client IP rejects malformed proxy-supplied values", () => {
   assertEquals(clientIp(request), "198.51.100.10");
 });
 
-Deno.test("fixed-window limiter enforces the configured limit and resets next minute", () => {
-  let now = 60_000;
-  const limit = createIpRateLimiter((name) => name === "DEAL_INTEL_IP_PER_MINUTE" ? "2" : undefined, () => now);
-  const request = new Request("https://edge.test", { headers: { "x-deal-intel-client-ip": "203.0.113.10" } });
+Deno.test("shared limiter sends only a keyed IP hash to the atomic RPC", async () => {
+  let sentUrl = "";
+  let sentBody: Record<string, unknown> = {};
+  const limiter = createIpRateLimiter(baseEnv(), async (input, init) => {
+    sentUrl = String(input);
+    sentBody = JSON.parse(String(init?.body));
+    return Response.json(true);
+  });
+  const request = new Request("https://edge.test/track", {
+    headers: { "x-deal-intel-client-ip": "203.0.113.10" },
+  });
 
-  assertEquals(limit(request), false);
-  assertEquals(limit(request), false);
-  assertEquals(limit(request), true);
-  now += 60_000;
-  assertEquals(limit(request), false);
+  assertEquals(await limiter(request), false);
+  assertEquals(sentUrl, "https://example.supabase.co/rest/v1/rpc/check_edge_request_limit");
+  assertEquals(sentBody.secret, "server-only-test-secret");
+  assertEquals(sentBody.p_limit, 120);
+  assertEquals(sentBody.p_window_seconds, 60);
+  assertEquals(typeof sentBody.p_key_hash, "string");
+  assertEquals((sentBody.p_key_hash as string).length, 64);
+  assertEquals(JSON.stringify(sentBody).includes("203.0.113.10"), false);
 });
 
-Deno.test("fixed-window limiter keeps separate counters per client IP", () => {
-  const limit = createIpRateLimiter((name) => name === "DEAL_INTEL_IP_PER_MINUTE" ? "1" : undefined, () => 60_000);
-  const first = new Request("https://edge.test", { headers: { "x-deal-intel-client-ip": "203.0.113.10" } });
-  const second = new Request("https://edge.test", { headers: { "x-deal-intel-client-ip": "203.0.113.11" } });
-
-  assertEquals(limit(first), false);
-  assertEquals(limit(first), true);
-  assertEquals(limit(second), false);
+Deno.test("shared limiter returns limited when the database says the bucket is full", async () => {
+  const limiter = createIpRateLimiter(baseEnv({ DEAL_INTEL_IP_PER_MINUTE: "2" }), async () =>
+    Response.json(false));
+  const request = new Request("https://edge.test", {
+    headers: { "x-deal-intel-client-ip": "203.0.113.10" },
+  });
+  assertEquals(await limiter(request), true);
 });
 
-Deno.test("zero disables the fixed-window limiter and invalid settings use the safe default", () => {
-  const disabled = createIpRateLimiter((name) => name === "DEAL_INTEL_IP_PER_MINUTE" ? "0" : undefined, () => 60_000);
-  const fallback = createIpRateLimiter((name) => name === "DEAL_INTEL_IP_PER_MINUTE" ? "-5" : undefined, () => 60_000);
-  const request = new Request("https://edge.test", { headers: { "x-deal-intel-client-ip": "203.0.113.10" } });
+Deno.test("shared limiter uses a distinct hash for each IP", async () => {
+  const hashes: string[] = [];
+  const limiter = createIpRateLimiter(baseEnv(), async (_input, init) => {
+    hashes.push(String(JSON.parse(String(init?.body)).p_key_hash));
+    return Response.json(true);
+  });
+  for (const ip of ["203.0.113.10", "203.0.113.11"]) {
+    await limiter(new Request("https://edge.test", {
+      headers: { "x-deal-intel-client-ip": ip },
+    }));
+  }
+  assertEquals(hashes.length, 2);
+  assertEquals(hashes[0] === hashes[1], false);
+});
 
-  for (let index = 0; index < 130; index++) assertEquals(disabled(request), false);
-  for (let index = 0; index < 120; index++) assertEquals(fallback(request), false);
-  assertEquals(fallback(request), true);
+Deno.test("shared limiter fails closed if the database RPC is unavailable", async () => {
+  const limiter = createIpRateLimiter(baseEnv(), async () => new Response("unavailable", { status: 503 }));
+  await assertRejects(
+    () => limiter(new Request("https://edge.test", { headers: { "x-deal-intel-client-ip": "203.0.113.10" } })),
+    Error,
+    "RPC failed",
+  );
+});
+
+Deno.test("zero disables the shared limiter without requiring database credentials", async () => {
+  const limiter = createIpRateLimiter((name) => name === "DEAL_INTEL_IP_PER_MINUTE" ? "0" : undefined);
+  assertEquals(await limiter(new Request("https://edge.test")), false);
 });
