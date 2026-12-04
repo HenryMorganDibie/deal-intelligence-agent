@@ -5,26 +5,33 @@ const corsHeaders = {
   "access-control-max-age": "86400",
 };
 
+const defaults = {
+  announcement: { on: false },
+  signups: { open: true },
+  ai: { on: true },
+};
+
+function response(body: unknown, status: number, cacheControl: string): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      ...corsHeaders,
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": cacheControl,
+    },
+  });
+}
+
 Deno.serve(async (request: Request) => {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
-  if (request.method !== "GET") {
-    return new Response(JSON.stringify({ detail: "Method not allowed." }), {
-      status: 405,
-      headers: { ...corsHeaders, "content-type": "application/json" },
-    });
-  }
+  if (request.method !== "GET") return response({ detail: "Method not allowed." }, 405, "no-store");
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")?.replace(/\/+$/, "") ?? "";
   const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? "";
-  if (!supabaseUrl || !supabaseKey) {
-    return new Response(JSON.stringify({ detail: "Settings are unavailable." }), {
-      status: 503,
-      headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" },
-    });
-  }
+  if (!supabaseUrl || !supabaseKey) return response(defaults, 200, "public, max-age=60");
 
   try {
-    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/site_settings_public`, {
+    const result = await fetch(`${supabaseUrl}/rest/v1/rpc/site_settings_public`, {
       method: "POST",
       headers: {
         apikey: supabaseKey,
@@ -34,27 +41,15 @@ Deno.serve(async (request: Request) => {
       body: "{}",
       signal: AbortSignal.timeout(4000),
     });
-    if (!response.ok) {
-      return new Response(JSON.stringify({ detail: "Settings are unavailable." }), {
-        status: 502,
-        headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" },
-      });
-    }
-    const data: unknown = await response.json();
+    if (!result.ok) return response(defaults, 200, "public, max-age=60");
+
+    const data: unknown = await result.json();
     if (!data || typeof data !== "object" || Array.isArray(data)) {
-      return new Response(JSON.stringify({ detail: "Settings are unavailable." }), {
-        status: 502,
-        headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" },
-      });
+      return response(defaults, 200, "public, max-age=60");
     }
-    return new Response(JSON.stringify(data), {
-      status: 200,
-      headers: { ...corsHeaders, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60" },
-    });
+    return response({ ...defaults, ...data }, 200, "public, max-age=60");
   } catch {
-    return new Response(JSON.stringify({ detail: "Settings are unavailable." }), {
-      status: 502,
-      headers: { ...corsHeaders, "content-type": "application/json", "cache-control": "no-store" },
-    });
+    // Match the current Python endpoint: return safe defaults if the database is unavailable.
+    return response(defaults, 200, "public, max-age=60");
   }
 });
