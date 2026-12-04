@@ -420,3 +420,6 @@ verify_jwt = false
 
 [functions.site-settings]
 verify_jwt = false
+
+[functions.result-feedback]
+verify_jwt = false
