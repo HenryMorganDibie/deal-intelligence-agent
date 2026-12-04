@@ -81,6 +81,6 @@ Before any frontend route is enabled:
 - `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
 - `plan-event`: proxy-secret authentication, verified account attribution from the web proxy, strict event/source validation, fail-open RPC behavior and mocked RPC tests.
 - The plan-event function has `verify_jwt = false` because it performs its own server-proxy authentication; the proxy supplies account identity only after verifying the user's Supabase JWT.
-- CI run `47334817592`: 38 Deno tests passed; all four handlers type-check; the new SQL migration was applied to an isolated PostgreSQL 17 service and its fixed-window/independent-client behavior passed.
+- CI run `47335125235`: 38 Deno tests passed; all four handlers type-check; the SQL migration passed PostgreSQL 17 integration checks for fixed windows, independent clients, and 12 concurrent requests sharing a one-request limit.
 - Cloudflare preview build and isolated preview deployment passed in run `47332104648`: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev. The Edge Function proxy flags remain off, so the preview still uses its existing API route behavior.
 - The atomic rate-limit SQL migration is covered by a PostgreSQL 17 integration test in CI; it has not been applied to the hosted Supabase project.
