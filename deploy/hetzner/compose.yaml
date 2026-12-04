@@ -1,0 +1,69 @@
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/hetzner/Dockerfile.api
+    restart: unless-stopped
+    env_file:
+      - ./.env.api
+    volumes:
+      - api_data:/data
+    expose:
+      - "8000"
+    networks:
+      - app
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"
+      interval: 30s
+      timeout: 5s
+      start_period: 45s
+      retries: 3
+
+  web:
+    build:
+      context: ../../web
+      dockerfile: Dockerfile.hetzner
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Set NEXT_PUBLIC_API_URL in .env.build}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in .env.build}
+        DI_E2E_AUTH_BYPASS: "0"
+    restart: unless-stopped
+    env_file:
+      - ./.env.web
+    depends_on:
+      api:
+        condition: service_healthy
+    expose:
+      - "3000"
+    networks:
+      - app
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - app
+
+volumes:
+  api_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  app:
+    driver: bridge
