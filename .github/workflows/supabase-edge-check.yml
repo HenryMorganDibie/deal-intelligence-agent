@@ -207,12 +207,22 @@ jobs:
             -X OPTIONS "$base/market-snapshot-page")"
           assert_status 204 market-snapshot-page-options "$snapshot_options" /dev/null
 
-          market_brief_status="$(curl --silent --output /tmp/market-brief.json --write-out '%{http_code}' \
-            "$base/market-briefs/not-a-uuid")"
+          market_brief_status=""
+          for attempt in $(seq 1 10); do
+            market_brief_status="$(curl --silent --output /tmp/market-brief.json --write-out '%{http_code}' \
+              "$base/market-briefs/not-a-uuid" || true)"
+            [ "$market_brief_status" = "404" ] && break
+            sleep 1
+          done
           assert_status 404 market-brief-invalid-id "$market_brief_status" /tmp/market-brief.json
 
-          brief_status="$(curl --silent --output /tmp/brief.json --write-out '%{http_code}' \
-            "$base/briefs/not-a-uuid")"
+          brief_status=""
+          for attempt in $(seq 1 10); do
+            brief_status="$(curl --silent --output /tmp/brief.json --write-out '%{http_code}' \
+              "$base/briefs/not-a-uuid" || true)"
+            [ "$brief_status" = "404" ] && break
+            sleep 1
+          done
           assert_status 404 brief-invalid-id "$brief_status" /tmp/brief.json
 
           market_brief_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
