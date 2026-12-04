@@ -2,7 +2,7 @@ import { assertEquals, assertRejects } from "jsr:@std/assert";
 import { clientIp, createIpRateLimiter } from "./request_limits.ts";
 
 const baseEnv = (overrides: Record<string, string> = {}) => {
-  const values = {
+  const values: Record<string, string> = {
     SUPABASE_URL: "https://example.supabase.co/",
     SUPABASE_PUBLISHABLE_KEY: "public-test-key",
     DEAL_INTEL_API_SECRET: "server-only-test-secret",
