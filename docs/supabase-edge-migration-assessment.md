@@ -22,18 +22,19 @@ The hosted Supabase project is healthy in `us-east-1`. It currently has no deplo
 | `GET /api/site-settings` | `site-settings` | Public read-only RPC with safe defaults and a 60-second cache. Best first candidate for an isolated preview test. |
 | `POST /api/track` | `track` | Validates the existing beacon contract, authenticates the server-side web proxy with `DEAL_INTEL_WEB_SECRET`, trusts the visitor IP only from `x-deal-intel-client-ip`, and mirrors the FastAPI process-local 120/minute fixed-window throttle. The limiter is process-local, not globally distributed, matching the existing FastAPI limitation. |
 | `POST /api/feedback` | `result-feedback` | Reuses the existing secret-protected `submit_result_feedback` RPC, validates the existing request fields, reproduces the salted client hash from the authenticated proxy IP, and leaves the daily feedback cap in the database. |
+| `POST /api/plan-event` | `plan-event` | Accepts only `see_plans`, receives account ID only from the JWT-verifying web proxy, and calls the existing `record_plan_event` RPC. Analytics failures remain fail-open, matching Python behavior. |
 
-The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, with Vercel headers as fallback. All three frontend proxy routes are opt-in and disabled unless their respective environment flag is set:
+The Cloudflare proxy prefers `cf-connecting-ip` when forwarding visitor IPs, with Vercel headers as fallback. All four frontend proxy routes are opt-in and disabled unless their respective environment flag is set:
 
 - `SUPABASE_SITE_SETTINGS_EDGE_ENABLED=1`
 - `SUPABASE_TRACKING_EDGE_ENABLED=1`
 - `SUPABASE_FEEDBACK_EDGE_ENABLED=1`
+- `SUPABASE_PLAN_EVENT_EDGE_ENABLED=1`
 
 None is enabled by default. No Edge Function is deployed, so the routes are not yet ready for end-to-end cutover.
 
 ### Requires more review
 
-- `POST /api/plan-event`: relies on signed-in account identity and `src.plans`; porting requires preserving JWT/session verification and account attribution.
 - Shared research retrieval: currently calls Python `shared_research.public_view` to redact contacts, clean scraped markup, and remove internal audit fields. Do not bypass this sanitization.
 - Watchlists: creation checks plan limits, validates webhook destinations against public DNS, and assigns authenticated ownership. Retrieval also computes matches from market/deal datasets in Python.
 
@@ -69,6 +70,8 @@ Before any frontend route is enabled:
 - `track`: proxy-secret authentication, trusted proxy IP, process-local throttle, payload validation and mocked RPC contract tests.
 - `site-settings`: safe defaults, public RPC read, cache behavior and mocked handler tests.
 - `result-feedback`: proxy-secret authentication, client hash parity, validation, database daily-cap handling and mocked RPC tests.
-- CI run `47331689037`: 25 tests passed (5 feedback, 6 site-settings, 14 track/logic); all three handlers type-check.
+- `plan-event`: proxy-secret authentication, verified account attribution from the web proxy, strict event/source validation, fail-open RPC behavior and mocked RPC tests.
+- The plan-event function has `verify_jwt = false` because it performs its own server-proxy authentication; the proxy supplies account identity only after verifying the user's Supabase JWT.
+- CI run `47331689037`: 25 tests passed before adding plan-event. The next run will include plan-event type-checks and tests.
 - The Cloudflare proxy changes are source-only and disabled by default.
 - No hosted Edge Function deployment, database migration, secret mutation, or production route cutover has occurred.
