@@ -43,12 +43,7 @@ services:
       - ALL
 
   web:
-    build:
-      context: ./web
-      dockerfile: Dockerfile
-      args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.deal-intelligence.app}
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://deal-intelligence.app}
+    image: deal-intelligence-web:latest
     restart: unless-stopped
     init: true
     expose:
