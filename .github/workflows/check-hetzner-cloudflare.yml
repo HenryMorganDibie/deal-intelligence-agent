@@ -1,0 +1,37 @@
+name: Check Hetzner and Cloudflare cutover access
+on:
+  push:
+    branches:
+      - cloudflare-migration-check
+    paths:
+      - .github/workflows/check-hetzner-cloudflare.yml
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/hetzner_deploy
+          chmod 600 ~/.ssh/hetzner_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+      - name: Verify frontend and available Cloudflare credentials
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes "$HETZNER_USER@$HETZNER_HOST" 'set -e
+            cd /opt/deal-intelligence-agent
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps
+            sudo docker exec deal-intelligence-agent-web-1 node -e "fetch(\"http://127.0.0.1:3000/\").then(async r=>{console.log(\"FRONTEND_HTTP_STATUS=\"+r.status);process.exit(r.status<500?0:1)}).catch(e=>{console.error(e);process.exit(1)})"
+            for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_ZONE_ID; do
+              if sudo grep -q "^\$key=." deploy/hetzner-api.env; then echo "$key=SET"; else echo "$key=MISSING"; fi
+            done
+            echo "TUNNEL_ID=5fb10f97-1ec4-4802-b50b-c0038307f869"
+          '
