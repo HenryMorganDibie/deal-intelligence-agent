@@ -73,9 +73,9 @@ jobs:
             git pull --ff-only origin cloudflare-migration-check
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --no-build web
-            for attempt in \\$(seq 1 45); do
-              web_id=\\$(sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps -q web)
-              if [ -n \\"\\$web_id\\" ] && [ \\"\\$(sudo docker inspect --format '{{.State.Health.Status}}' \\"\\$web_id\\")\\" = healthy ]; then
+            for attempt in \$(seq 1 45); do
+              web_id=\$(sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps -q web)
+              if [ -n \"\$web_id\" ] && [ \"\$(sudo docker inspect --format '{{.State.Health.Status}}' \"\$web_id\")\" = healthy ]; then
                 echo 'Frontend container reports healthy.'
                 exit 0
               fi
