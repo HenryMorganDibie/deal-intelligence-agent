@@ -93,7 +93,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS or ["http://localhost:3000"],
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "apikey"],
     max_age=600,
 )
 
@@ -196,7 +196,6 @@ async def _rpc(client: httpx.AsyncClient, fn: str, args: dict) -> httpx.Response
                 raise
             await asyncio.sleep(0.5 * 2 ** attempt)
     raise AssertionError("unreachable")
-
 
 @app.get("/api/health")
 async def health() -> dict:
@@ -397,8 +396,7 @@ async def analyse(body: AnalyseBody, request: Request) -> dict:
     brief_json = json.loads(brief.model_dump_json())
     # Enrich the signal brief with the same company-profile data used by Companies.
     # Governance extraction and website crawling remain in their existing asynchronous workflow.
-    try:
-        from src.hosted_market import company as get_company_profile
+    try:        from src.hosted_market import company as get_company_profile
         # Use the same cached profile route as the Companies workspace, including its
         # existing website-enrichment and governance hand-off.
         # Every parameter is passed: called directly, FastAPI's Query(...) defaults are not replaced by None.
@@ -597,8 +595,7 @@ def _market_brief_markdown(report: dict) -> str:
     for d in report["key_transactions"]:
         parties = " — ".join(x for x in [d.get("buyer"), d.get("target"), d.get("seller")] if x)
         lines += [
-            f"### {d.get('headline') or d.get('target') or 'Transaction'}",
-            f"- **Date:** {d.get('announced') or 'Not dated'}",
+            f"### {d.get('headline') or d.get('target') or 'Transaction'}",            f"- **Date:** {d.get('announced') or 'Not dated'}",
             f"- **Type / stage:** {d.get('deal_type') or 'Unclassified'} / {d.get('stage') or 'Not stated'}",
             f"- **Parties:** {parties or 'Not fully identified'}",
             f"- **Country / sector:** {', '.join(d.get('countries') or ([d.get('country')] if d.get('country') else [])) or 'Not identified'} / {d.get('sector') or 'Not classified'}",
@@ -797,8 +794,7 @@ async def create_market_brief(body: MarketBriefBody, request: Request) -> dict:
     for kinds, title, rationale in signal_specs:
         evidence_rows = [d for d in selected if d.get("deal_type") in kinds]
         if len(evidence_rows) >= 2:
-            advisory_signals.append({
-                "title": title,
+            advisory_signals.append({                "title": title,
                 "rationale": rationale,
                 "evidence_count": len(evidence_rows),
                 "evidence": [
@@ -997,8 +993,7 @@ async def create_market_newsletter(body: NewsletterBody, request: Request) -> di
     for key in body.selected_items:
         try:
             kind, raw_index = key.split(":", 1)
-            idx = int(raw_index)
-        except (ValueError, AttributeError):
+            idx = int(raw_index)        except (ValueError, AttributeError):
             continue
         if kind == "deal" and 0 <= idx < len(source_deals):
             selected_deals.append(source_deals[idx])
@@ -1196,7 +1191,6 @@ def _label_brief(row: dict, today: date) -> tuple[int, list[dict], list[dict]]:
             outcomes.append(o)
     truth = ground_truth(row["company"], events, created, today) if events else []
     return stage, _one_outcome_per_signal(outcomes), truth
-
 
 _SEVERITY_RANK = {"critical": 3, "high": 2, "medium": 1, "low": 0}
 
