@@ -596,7 +596,8 @@ def _market_brief_markdown(report: dict) -> str:
     for investor in report.get("investor_activity", []):
         lines.append(f"- **{investor['name']}** — appears in {investor['transaction_count']} selected record(s)")
     if not report.get("investor_activity"):
-        lines.append("- No investor, lender or acquirer parties were resolved in the selected records.")    lines += ["", "## Monthly transaction activity", ""]
+        lines.append("- No investor, lender or acquirer parties were resolved in the selected records.")
+    lines += ["", "## Monthly transaction activity", ""]
     for month in report.get("monthly_activity", []):
         lines.append(f"- **{month['month']}** — {month['transaction_count']} record(s)")
     if not report.get("monthly_activity"):
