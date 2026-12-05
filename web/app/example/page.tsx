@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { apiHeaders, apiUrl } from "../../lib/api-base";
 import { Example } from "../../components/Example";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ExamplePage() {
+  await connection();
   // Regenerated at most hourly (the showcase refreshes once a day), so visits are served as static HTML.
   let showcase: Showcase | null = null;
   try {
