@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
  * has a short timeout so a crawler always gets an image quickly, with fallbacks if data is slow. */
 
 export const runtime = "edge";
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export const alt = "Deal Intelligence: deal signals you can audit, with the latest corroborated African deals";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
