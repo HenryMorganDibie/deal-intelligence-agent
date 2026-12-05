@@ -1,0 +1,17 @@
+name: Deploy Hetzner API preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  default-branch-placeholder:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain branch selection
+        run: |
+          echo "This workflow is a dispatch entry point only."
+          echo "Select cloudflare-migration-check in the Run workflow branch selector to run the guarded preview deployment."
