@@ -42,6 +42,41 @@ services:
     cap_drop:
       - ALL
 
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.deal-intelligence.app}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://deal-intelligence.app}
+    restart: unless-stopped
+    init: true
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.deal-intelligence.app}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://deal-intelligence.app}
+      SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in the protected env file}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in the protected env file}
+      AUTH_STATE_SECRET: ${AUTH_STATE_SECRET:?Set AUTH_STATE_SECRET in the protected env file}
+      DEAL_INTEL_WEB_SECRET: ${DEAL_INTEL_WEB_SECRET:?Set DEAL_INTEL_WEB_SECRET in the protected env file}
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
@@ -50,4 +85,6 @@ services:
       TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in the protected env file}
     depends_on:
       api:
+        condition: service_healthy
+      web:
         condition: service_healthy
