@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { Pipeline } from "../../components/Pipeline";
 import { Scoring } from "../../components/Scoring";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HowItWorksPage() {
+  await connection();
   const pulse = await getPulse();
   return <PublicPage><Pipeline /><Scoring pulse={pulse} /><Trust /></PublicPage>;
 }
