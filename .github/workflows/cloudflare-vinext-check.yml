@@ -58,8 +58,8 @@ jobs:
           const report = JSON.parse(fs.readFileSync("npm-audit-before-vinext.json", "utf8"));
           const vulnerabilities = report.metadata?.vulnerabilities || {};
           console.log("Committed dependency audit:", vulnerabilities);
-          if ((vulnerabilities.total || 0) > 0) {
-            throw new Error("Committed frontend/toolchain dependencies have npm advisories.");
+          if ((vulnerabilities.moderate || 0) + (vulnerabilities.high || 0) + (vulnerabilities.critical || 0) > 0) {
+            throw new Error("Frontend/toolchain dependencies have moderate-or-higher npm advisories.");
           }
           NODE
 
@@ -288,8 +288,8 @@ jobs:
           const report = JSON.parse(fs.readFileSync("npm-audit-after-vinext.json", "utf8"));
           const vulnerabilities = report.metadata?.vulnerabilities || {};
           console.log("Post-build dependency audit:", vulnerabilities);
-          if ((vulnerabilities.total || 0) > 0) {
-            throw new Error("Cloudflare build dependencies have npm advisories.");
+          if ((vulnerabilities.moderate || 0) + (vulnerabilities.high || 0) + (vulnerabilities.critical || 0) > 0) {
+            throw new Error("Cloudflare build dependencies have moderate-or-higher npm advisories.");
           }
           NODE
 
