@@ -1124,3 +1124,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TPC.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TPF.JO"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TPSE.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TQM.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/43188_TRANSCORP_HOTELS_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_FEBRUARY_2025.pdf", "status": "collected", "ticker": "TRANSCOHOT.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/Transnational_Corporation_Plc_-_2025_AFS.pdf", "status": "collected", "ticker": "TRANSCORP.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRANSEXPR.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRANSOL.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/42925_TRANSCORP_POWER_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_JANUARY_2025.pdf", "status": "collected", "ticker": "TRANSPOWER.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRE.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRFC.NR"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47300_TRIPPLE_GEE_AND_COMPANY_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_JUNE_2026.pdf", "status": "collected", "ticker": "TRIPPLEG.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TRL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRTO.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TRU.JO"}

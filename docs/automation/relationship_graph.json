@@ -2647,6 +2647,26 @@
     "kalahari mall": {
       "name": "Kalahari Mall",
       "kind": "organization"
+    },
+    "mandatory bank": {
+      "name": "Mandatory Bank",
+      "kind": "organization"
+    },
+    "end": {
+      "name": "End",
+      "kind": "organization"
+    },
+    "nara gold": {
+      "name": "Nara Gold",
+      "kind": "organization"
+    },
+    "asokore mampong community bank": {
+      "name": "Asokore Mampong Community Bank",
+      "kind": "organization"
+    },
+    "csr initiatives": {
+      "name": "CSR Initiatives",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8195,6 +8215,11 @@
           "title": "MTN Nigeria Invests In Network Expansion To Meet Growing Demand",
           "publisher": "Independent Newspaper Nigeria",
           "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUFppY0M4d3Q0aGJFdU1DSWIyMHRzaTB5MlpLQkpJNy1tUVZ0elZrdjJwQktDM2p6Ty1LZmtZekJFWTR3cGc3R2FKMExwLVQ1dDlIWlVGeC0tZXZObVFpM1hFYlJ0QWlqb0RMZ0g3QTFkcjc3a3ZQa2RTRFl4SGI1bVpMbnN1ZWk1RGcyVG1aZzY?oc=5"
+        },
+        {
+          "title": "MTN Nigeria Invests in Network Expansion to Meet Growing Demand",
+          "publisher": "Brand Communicator",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb1NwY1RfQjlpMDFCenFDcnlJZFI0REhLVS1yX25Bb0ZrYlJ5SU5OWFJlM1ZfczVCN2dFM2pZQURiODlqaUtwQjhUSGpPTUQ3OGhoMjI4S3BJU3dQTjM1N21qSzY1R3ZZM2wwWTVZRzZja3luc2lPb2Z5cFNUbDBoUEQ3X1JmZ2cxajM1NGk4Qi15Tk9aZXAwblE1Zw?oc=5"
         }
       ]
     },
@@ -9419,7 +9444,49 @@
           "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWDVsUG9fQkMzcmp2NTJwRXlxaVpVLU9Db19kZXR1dDFzX2JORXM3OFgwN21PeWlyZGRKX0dwOHpXeE8tXzZLNGZVeHBCdmlBT05rOV9wMmJPVnlmbnVLQUhHYl90MnhvQ3dPX2dmVmc1bUg5WVdvVVhXZXlHSFJIX1p3UkhsVnBUWHQtU18zV1d0VmpSS3c?oc=5"
         }
       ]
+    },
+    "55d7515f517e56011721": {
+      "id": "55d7515f517e56011721",
+      "from": "mandatory bank",
+      "to": "end",
+      "type": "acquisition",
+      "first_seen": "2026-12-05",
+      "sources": [
+        {
+          "title": "State Policy Bank Prepares Trio Of Market-Based Bonds As Mandatory Bank Purchases End",
+          "publisher": "The Reporter Ethiopia",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5WdWozZUxldDhjUWdlUEI5TVgyeG1kc0hlNHRrV2theXh4NTdtQzVxMy1paW5TUGt2QUxFVXpEUlZrYmhMNzdFUEQ5LXRZOGQtYjVScw?oc=5"
+        }
+      ]
+    },
+    "e6bf89865591c3a918e8": {
+      "id": "e6bf89865591c3a918e8",
+      "from": "kavango resources",
+      "to": "nara gold",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Kavango Resources Completes Nara Gold Acquisition in Zimbabwe - News and Statistics",
+          "publisher": "IndexBox",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTXVPS3BWU3cyN19JYlpmeE1ndk0tdEhKVG04bk9VejgwSWU0TEU3NVRtMUZWcEYzay1BTExWbDg3T3RaVEhPUTV6QW1TamQ0ZzN5Mllqa1FMODloMDZ3Q3pGZ1VwVmwtRVQyekFsZ0Z0bXVyaGtyVWtRa0k1LTZSSy1NamFpUlpL?oc=5"
+        }
+      ]
+    },
+    "bb2457154a897e738440": {
+      "id": "bb2457154a897e738440",
+      "from": "asokore mampong community bank",
+      "to": "csr initiatives",
+      "type": "equity_funding",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Asokore Mampong Community Bank Invests Over GH¢66,000 in CSR Initiatives Over Six Years",
+          "publisher": "Modern Ghana",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQYnN3V1R0djZWeEZGdDhVVFRsUkpGUS1uaEtERTRxZ3JicUdQYnFjTThlbldRcDF2b0tiYjNGOEEwZ3l1d0VZZ29zR2NCMDRWZmFSck8tTXNCaFY3ZzRCYTh2TTdYc1J2VDdDRUkzTG1PMzZzdDBnMUhYRHZTYVk1Rmx1b0V0MTN6c3FYQjhoTm1NSnJxMUZYNmVn0gGYAUFVX3lxTE9NcGJjYTgwYmlLeXlJU2RaU1RsUVJycDlJWlFNN2tQaFhyT05tNlJkQ1VtcXBkaHhmZmpCTVg3VW9idU9BR1dzeVBxbVI1RHhsc3ZtU1VwQ3EwaE9VRFJ4dmhsd2dlN3NKQ0dkZXNVNVZXLVprM015aS05NnM0MVFTMC11X1BHU2p0VE5ZcFRJR3piNWZGaWVk?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-04T22:10:47.311995+00:00"
+  "updated_at": "2026-12-05T13:55:07.241122+00:00"
 }
