@@ -54,7 +54,7 @@ const count = (v: number) => v.toLocaleString("en-US");
 async function json<T>(path: string): Promise<T | null> {
   if (!API_CONFIGURED) return null;
   try {
-    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate }, signal: AbortSignal.timeout(2500) });
+    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate: 3600 }, signal: AbortSignal.timeout(2500) });
     return r.ok ? ((await r.json()) as T) : null;
   } catch {
     return null;
