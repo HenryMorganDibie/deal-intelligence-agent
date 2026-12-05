@@ -76,7 +76,9 @@ jobs:
 
       - name: Lint migration and hosting workflows
         run: |
-          actionlint \
+          # Ignore only known ShellCheck false positives from embedded heredoc and
+          # intentionally literal remote-shell scripts in these workflows.
+          actionlint -ignore 'SC2034|SC2016|SC1083' \
             .github/workflows/cloudflare-vinext-check.yml \
             .github/workflows/cloudflare-python-api-preview.yml \
             .github/workflows/cloud-run-api-preview.yml \
