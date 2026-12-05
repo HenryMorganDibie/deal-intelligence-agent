@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicPage } from "../../components/PublicPage";
@@ -36,6 +37,7 @@ const th = "py-2 pr-4 text-left text-xs font-normal uppercase tracking-wide text
 const td = "py-2 pr-4 text-sm";
 
 export default async function MarketsToday() {
+  await connection();
   const { overview, instruments } = await loadMarkets();
   const exchanges = (overview?.exchanges ?? []).filter((e) => !e.stale && e.as_of).sort((a, z) => (z.mcap_usd ?? 0) - (a.mcap_usd ?? 0));
   const sectors = (overview?.sectors ?? []).filter((s) => s.shares >= 10 && s.ytd_usd != null).sort((a, z) => (z.ytd_usd ?? 0) - (a.ytd_usd ?? 0));
