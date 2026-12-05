@@ -2667,6 +2667,10 @@
     "csr initiatives": {
       "name": "CSR Initiatives",
       "kind": "organization"
+    },
+    "enosis": {
+      "name": "Enosis",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -9486,7 +9490,21 @@
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQYnN3V1R0djZWeEZGdDhVVFRsUkpGUS1uaEtERTRxZ3JicUdQYnFjTThlbldRcDF2b0tiYjNGOEEwZ3l1d0VZZ29zR2NCMDRWZmFSck8tTXNCaFY3ZzRCYTh2TTdYc1J2VDdDRUkzTG1PMzZzdDBnMUhYRHZTYVk1Rmx1b0V0MTN6c3FYQjhoTm1NSnJxMUZYNmVn0gGYAUFVX3lxTE9NcGJjYTgwYmlLeXlJU2RaU1RsUVJycDlJWlFNN2tQaFhyT05tNlJkQ1VtcXBkaHhmZmpCTVg3VW9idU9BR1dzeVBxbVI1RHhsc3ZtU1VwQ3EwaE9VRFJ4dmhsd2dlN3NKQ0dkZXNVNVZXLVprM015aS05NnM0MVFTMC11X1BHU2p0VE5ZcFRJR3piNWZGaWVk?oc=5"
         }
       ]
+    },
+    "e94bacbf531b61d6da5f": {
+      "id": "e94bacbf531b61d6da5f",
+      "from": "million deal",
+      "to": "enosis",
+      "type": "acquisition",
+      "first_seen": "2026-12-05",
+      "sources": [
+        {
+          "title": "Morocco’s Mutandis Signs $152.8 Million Deal to Acquire Enosis",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNY002cTVHdXFvZm1RUERsR0V3T0xJM1MwYWN5UWFCLVFxWk9tSTBRZ1RtQ05qR2JmSXFKbWQ2dzJQUlNKMUZsS0YzOVVqMGhhZ0hDNHotU0k1UjRpNExfdS1SdVE0SVloQ3V0QWJueWFISng5TE8tMDd2cGh4SVpMV3ZMVmRPNmEwZURHVnJCa2tKYUo1clZMbUpNRERjX2U0ZV8zcjRpTGJVMHQyNEE?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-05T13:55:07.241122+00:00"
+  "updated_at": "2026-12-05T22:00:05.809434+00:00"
 }
