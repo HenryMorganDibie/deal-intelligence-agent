@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { FinalCta, SiteFooter } from "../components/Closing";
 import { Example } from "../components/Example";
 import { Hero } from "../components/Hero";
@@ -60,6 +61,7 @@ const CAPABILITIES = [
 ];
 
 export default async function LandingPage() {
+  await connection();
   const [pulse, latestDeals, showcase, markets] = await Promise.all([
     getPulse(), getLatestDeals(4), getShowcase(), getMarkets(),
   ]);
