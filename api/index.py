@@ -396,7 +396,8 @@ async def analyse(body: AnalyseBody, request: Request) -> dict:
                 if read.get("governance"):
                     profile = {**profile, "governance": read["governance"]}
                 if read.get("web"):
-                    profile = {**profile, "web": read["web"]}            except Exception as exc:                 # the brief goes ahead without it; the profile reads it later
+                    profile = {**profile, "web": read["web"]}
+            except Exception as exc:  # the brief goes ahead without it; the profile reads it later
                 log.info("company read during brief skipped for %s: %s", body.company, exc)
         brief_json["company_intelligence"] = {
             "web": profile.get("web"),
