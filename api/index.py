@@ -93,7 +93,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS or ["http://localhost:3000"],
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "apikey"],
     max_age=600,
 )
 
@@ -196,7 +196,6 @@ async def _rpc(client: httpx.AsyncClient, fn: str, args: dict) -> httpx.Response
                 raise
             await asyncio.sleep(0.5 * 2 ** attempt)
     raise AssertionError("unreachable")
-
 
 @app.get("/api/health")
 async def health() -> dict:
@@ -397,8 +396,7 @@ async def analyse(body: AnalyseBody, request: Request) -> dict:
                 if read.get("governance"):
                     profile = {**profile, "governance": read["governance"]}
                 if read.get("web"):
-                    profile = {**profile, "web": read["web"]}
-            except Exception as exc:                 # the brief goes ahead without it; the profile reads it later
+                    profile = {**profile, "web": read["web"]}            except Exception as exc:                 # the brief goes ahead without it; the profile reads it later
                 log.info("company read during brief skipped for %s: %s", body.company, exc)
         brief_json["company_intelligence"] = {
             "web": profile.get("web"),
@@ -597,8 +595,7 @@ def _market_brief_markdown(report: dict) -> str:
     for investor in report.get("investor_activity", []):
         lines.append(f"- **{investor['name']}** — appears in {investor['transaction_count']} selected record(s)")
     if not report.get("investor_activity"):
-        lines.append("- No investor, lender or acquirer parties were resolved in the selected records.")
-    lines += ["", "## Monthly transaction activity", ""]
+        lines.append("- No investor, lender or acquirer parties were resolved in the selected records.")    lines += ["", "## Monthly transaction activity", ""]
     for month in report.get("monthly_activity", []):
         lines.append(f"- **{month['month']}** — {month['transaction_count']} record(s)")
     if not report.get("monthly_activity"):
@@ -797,8 +794,7 @@ async def create_market_brief(body: MarketBriefBody, request: Request) -> dict:
         body.sector.replace("_", " ") if body.sector else "all sectors",
         body.deal_type.replace("_", " ") if body.deal_type else "all transaction types",
     ]
-    if investor_name:
-        scope_parts.append(f"investors, lenders or buyers based in {investor_name}")
+    if investor_name:        scope_parts.append(f"investors, lenders or buyers based in {investor_name}")
     focus = body.research_question or (
         "Summarize the latest material transactions, capital flows, notable market shifts, "
         "and implications for the selected audience."
@@ -997,8 +993,7 @@ async def create_market_newsletter(body: NewsletterBody, request: Request) -> di
     seen_web = set()
     selected_web = [e for e in selected_web if not (
         str(e.get("url") or e.get("title")) in seen_web
-        or seen_web.add(str(e.get("url") or e.get("title")))
-    )]
+        or seen_web.add(str(e.get("url") or e.get("title")))    )]
     if not selected_deals and not selected_web:
         raise HTTPException(422, "Select at least one valid deal or web evidence item.")
 
@@ -1196,7 +1191,6 @@ def _one_outcome_per_signal(outcomes: list[dict]) -> list[dict]:
         if held is None or strength(o) > strength(held):
             best[o.get("signal_type")] = o
     return list(best.values())
-
 
 @app.get("/api/cron/label")
 async def cron_label(request: Request) -> dict:
