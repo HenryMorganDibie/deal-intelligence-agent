@@ -1148,3 +1148,15 @@
 {"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46413_UAC__OF_NIGERIA_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "UACN.LG"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "UASG.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "UAT.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46757_UNITED_BANK_FOR_AFRICA_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "UBA.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UBEE.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UBN.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/United_Capital_Plc_-_2025_AFS.pdf", "status": "collected", "ticker": "UCAP.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UCHM.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UEFM.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "UEGC.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UHOMREIT.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Umeme-Limited-Audited-Financial-Statements-for-the-Year-Ended-31-Dec-2025.pdf", "status": "collected", "ticker": "UMME.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UMR.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNBE.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNFO.CA"}

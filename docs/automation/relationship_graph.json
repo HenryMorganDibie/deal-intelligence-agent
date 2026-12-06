@@ -2671,6 +2671,26 @@
     "enosis": {
       "name": "Enosis",
       "kind": "organization"
+    },
+    "amsa": {
+      "name": "Amsa",
+      "kind": "organization"
+    },
+    "as ojulari drives refinery revival tinubu": {
+      "name": "As Ojulari Drives Refinery Revival: Tinubu",
+      "kind": "organization"
+    },
+    "sanjiang new future consortium investment in warri port harcourt plants": {
+      "name": "Sanjiang-New Future Consortium investment in Warri, Port Harcourt plants",
+      "kind": "organization"
+    },
+    "japanese brewing giant asahi": {
+      "name": "Japanese Brewing Giant Asahi",
+      "kind": "organization"
+    },
+    "two major kenyan alcohol companies": {
+      "name": "Two Major Kenyan Alcohol Companies",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -9504,7 +9524,49 @@
           "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNY002cTVHdXFvZm1RUERsR0V3T0xJM1MwYWN5UWFCLVFxWk9tSTBRZ1RtQ05qR2JmSXFKbWQ2dzJQUlNKMUZsS0YzOVVqMGhhZ0hDNHotU0k1UjRpNExfdS1SdVE0SVloQ3V0QWJueWFISng5TE8tMDd2cGh4SVpMV3ZMVmRPNmEwZURHVnJCa2tKYUo1clZMbUpNRERjX2U0ZV8zcjRpTGJVMHQyNEE?oc=5"
         }
       ]
+    },
+    "f1211a3be6a5b153efdf": {
+      "id": "f1211a3be6a5b153efdf",
+      "from": "idc",
+      "to": "amsa",
+      "type": "equity_funding",
+      "first_seen": "2026-12-05",
+      "sources": [
+        {
+          "title": "LUCRETIA KHUMALO | IDC investment in Amsa is a bet on SA’s industrial future",
+          "publisher": "BusinessDay SA",
+          "url": "https://www.businessday.co.za/business-times/opinion/2026-12-05-lucretia-khumalo-idc-investment-in-amsa-is-a-bet-on-sas-industrial-future/"
+        }
+      ]
+    },
+    "f89e89721ae835a4441b": {
+      "id": "f89e89721ae835a4441b",
+      "from": "as ojulari drives refinery revival tinubu",
+      "to": "sanjiang new future consortium investment in warri port harcourt plants",
+      "type": "equity_funding",
+      "first_seen": "2026-12-06",
+      "sources": [
+        {
+          "title": "As Ojulari Drives Refinery Revival: Tinubu backs Sanjiang-New Future Consortium investment in Warri, Port Harcourt plants",
+          "publisher": "Vanguard News",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNMjJQM0VKVzcxZUN6RWFNMVA4b0lWZWN4VEZmZlgtcWZ4QWZ3M01ScUctRnN0M1JDMGYzNkp2M3dCcVRHa2NyWVREcC1GcjIxUVpLQjc5WTBKNjNDNTRDcEtHVWptdWViQmFQWTRrWFdnY1BNck1LYUpaSFBPUC1ieTJTbHdHY0t0OFhkMVJsTzVmbUhtMzl1bmZ2aGJhWWhYbjV3MXFyZUNYZ2xXaTdqOXdNeDFMXzFwMm5Qa05VdnloQWxaa2t1enJ6dEtNLS1iYkFObW5COEVXVWU4dG5kMXZoX3BtNldNQUJiStIB8gFBVV95cUxNM0NnX0pHbkFmNjdKa284X3VacGZLM1pjc29yLWNldDNSNHBuTnF6bFBLa1J1cGZ5YzdNT3p6MlZwV0VfbldhMUgxVXBEclRURWlaME5lNDdIVXdaN2hNMTZOSkU0WU1pUkc4X2tRa25uVFpSeEQyRDlmemRCOVBtUjFiZmlQOEs3c0tRaW00SFR3SFFfbU45ckIyWTJUZEVBZFdLd0tRdW1CWXFFZGZ5c0duZm1qWUtBQjBwU3NYRnBCVkRpQVNEQ2p4dFdHY0RfakFQMEdFV1JwUURpRFdzN2otSW5SNXd4SjFiTUo4eHZDZw?oc=5"
+        }
+      ]
+    },
+    "b1f8ab016060bfb516c1": {
+      "id": "b1f8ab016060bfb516c1",
+      "from": "japanese brewing giant asahi",
+      "to": "two major kenyan alcohol companies",
+      "type": "acquisition",
+      "first_seen": "2026-12-06",
+      "sources": [
+        {
+          "title": "Japanese Brewing Giant Asahi Takes Over Two Major Kenyan Alcohol Companies",
+          "publisher": "The Kenya Times",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5DMTZ0bm5Mamh0dGFoZUFXek9neWVQVHBNVG1qYk81d0xMQm5kZlItN2Rkd0twb3ZCTFlvNHAxS1gxQXFjSmpZZXdRV3JmZlhmem9vY1FLNWE2NlhSNVFERVc0Zm9pdmZla2c?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-05T22:00:05.809434+00:00"
+  "updated_at": "2026-12-06T14:06:23.665804+00:00"
 }

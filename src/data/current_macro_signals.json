@@ -2465,7 +2465,7 @@
   "countries_kept_from_this_week": 24,
   "countries_refreshed": 0,
   "countries_requested": 54,
-  "generated_at": "2026-12-05T13:53:38Z",
+  "generated_at": "2026-12-06T14:04:49Z",
   "source": "Africa API country signals endpoint",
   "source_url": "https://africa-api.com/docs/signals"
 }
