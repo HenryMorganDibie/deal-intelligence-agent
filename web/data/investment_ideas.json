@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T14:06:26.517600+00:00",
+  "updated_at": "2026-12-06T22:08:57.289373+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 64,
+      "new_review_items_today": 52,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,7 +48,7 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 414,
+      "observations_collected": 418,
       "new_observations_today": 4,
       "unreviewed_flagged_observations": 56,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
@@ -177,24 +177,24 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 414,
+    "collected_tickers": 418,
     "new_rows": 4,
     "failures": [
-      "UBEE.CA",
-      "UBN.LG",
-      "UCHM.NR",
-      "UEFM.CA",
-      "UHOMREIT.LG",
-      "UMR.CS",
-      "UNBE.CA",
-      "UNFO.CA"
+      "UNHOMES.LG",
+      "UNIC.LG",
+      "UNIL.GH",
+      "UNIONDAC.LG",
+      "UNIONDICON.LG",
+      "UNIONVENT.LG",
+      "UNIP.CA",
+      "UNIT.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
     "nodes": 673,
     "relationships": 432,
-    "source_links": 597,
+    "source_links": 598,
     "most_connected": [
       {
         "name": "Afreximbank",

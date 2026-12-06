@@ -1160,3 +1160,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UMR.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNBE.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNFO.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Unga-Group-Plc-Audited-Financial-Results-for-the-Year-Ended-30-Jun-2022.pdf", "status": "collected", "ticker": "UNGA.NR"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNHOMES.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIC.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIL.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46306_UNILEVER_NIGERIA_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "UNILEVER.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIONDAC.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIONDICON.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIONVENT.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIP.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIT.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/43170_UNITY_BANK_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2023_FINANCIAL_STATEMENTS_FEBRUARY_2025.pdf", "status": "collected", "ticker": "UNITYBNK.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/44933_UNIVERSAL_INSURANCE_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_SEPTEMBER_2025.pdf", "status": "collected", "ticker": "UNIVINSURE.LG"}
