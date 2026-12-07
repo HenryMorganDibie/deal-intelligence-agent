@@ -1,5 +1,6 @@
 services:
   api:
+    image: deal-intelligence-agent-api:latest
     build:
       context: .
       dockerfile: Dockerfile
