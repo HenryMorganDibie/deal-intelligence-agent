@@ -49,8 +49,8 @@ const CITE = /\[\d{1,3}\]/;
  * heading ("Grants and Awards"); markdown headings and bullet lists are honoured. */
 export function answerBlocks(answer: string): Block[] {
   const out: Block[] = [];
-  const lines = (answer || "").replace(/\\r\\n/g, "\\n").split("\\n");
-  const cells = (line: string) => line.trim().replace(/^\\|/, "").replace(/\\|$/, "").split("|").map((cell) => cell.trim());
+  const lines = (answer || "").replace(/\r\n/g, "\n").split("\n");
+  const cells = (line: string) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
   const isPipeRow = (line: string) => line.includes("|") && cells(line).length > 1;
   const isSeparator = (line: string) => isPipeRow(line) && cells(line).every((cell) => /^:?-{3,}:?$/.test(cell));
 
@@ -83,7 +83,7 @@ export function answerBlocks(answer: string): Block[] {
     }
     if (!paragraphLines.length) continue;
 
-    const para = paragraphLines.join("\\n");
+    const para = paragraphLines.join("\n");
     if (paragraphLines.every((line) => /^[-*•]\\s+/.test(line))) {
       out.push({ kind: "list", items: paragraphLines.map((line) => line.replace(/^[-*•]\\s+/, "")) });
       continue;
