@@ -4,10 +4,15 @@
     "since": "2026-11-23",
     "reason": "preferred feed: stale since 2026-10-08"
   },
-  "Business Daily Africa": {
-    "url": "https://news.google.com/rss/search?q=site%3Abusinessdailyafrica.com%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
-    "since": "2026-12-06",
-    "reason": "preferred feed: HTTPStatusError 404"
+  "Launch Base Africa": {
+    "url": "https://news.google.com/rss/search?q=site%3Alaunchbaseafrica.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
+    "since": "2026-12-07",
+    "reason": "preferred feed: ConnectError"
+  },
+  "Nation Africa": {
+    "url": "https://news.google.com/rss/search?q=site%3Anation.africa%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
+    "since": "2026-12-07",
+    "reason": "preferred feed returned HTTP 404; verified site-restricted Google News fallback"
   },
   "The Big Deal": {
     "url": "https://news.google.com/rss/search?q=site%3Athebigdeal.substack.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -23,10 +28,5 @@
     "url": "https://news.google.com/rss/search?q=site%3Adaily-mail.co.zm%20when%3A2d&hl=en-ZM&gl=ZM&ceid=ZM:en",
     "since": "2026-11-10",
     "reason": "preferred feed: ConnectError"
-  },
-  "Nation Africa": {
-    "url": "https://news.google.com/rss/search?q=site%3Anation.africa%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
-    "since": "2026-12-07",
-    "reason": "preferred feed returned HTTP 404; verified site-restricted Google News fallback"
   }
 }
