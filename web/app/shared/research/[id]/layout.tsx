@@ -9,7 +9,6 @@ type Props = { params: Promise<{ id: string }>; children: React.ReactNode };
 const GENERIC: Metadata = {
   title: "Shared research | Deal Intelligence",
   description: "A source-linked research brief on African markets, shared from Deal Intelligence.",
-  robots: { index: false, follow: false },
 };
 
 /** Link previews (WhatsApp, X, LinkedIn, Slack) show what the brief is about, not a generic title. */
@@ -29,7 +28,7 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
   const base = SITE.url?.replace(/\/$/, "") ?? "";
   const url = `${base}/shared/research/${encodeURIComponent(id)}`;
   return {
-    title, description, robots: { index: false, follow: false },
+    title, description,
     openGraph: { title, description, url, type: "article", siteName: "Deal Intelligence" },
     twitter: { card: "summary", title, description },
   };
