@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `${title} | Deal Intelligence`,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "text/plain": `${url}/readable.txt` } },
     robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     openGraph: { type: "article", title, description, url, siteName: "Deal Intelligence" },
     twitter: { card: "summary", title, description },
@@ -98,7 +98,7 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
         <p className="text-sm text-[color:var(--muted)]">
           Shared from Deal Intelligence. Written from {sources} source{sources === 1 ? "" : "s"}, each numbered and linked below.
         </p>
-        <div className="flex items-center gap-3"><a href="#sources" className="text-sm text-verified underline-offset-4 hover:underline">View sources</a><CopyLink /></div>
+        <div className="flex items-center gap-3"><a href="#sources" className="text-sm text-verified underline-offset-4 hover:underline">View sources</a><a href={`/shared/research/${id}/readable.txt`} className="text-sm text-verified underline-offset-4 hover:underline">Plain text</a><CopyLink /></div>
       </div>
 
       <article className="mt-6"><Answer text={brief.answer} /></article>
