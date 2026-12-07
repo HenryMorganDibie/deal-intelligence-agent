@@ -37,6 +37,10 @@ jobs:
         run: python scripts/check_feeds.py --heal
         continue-on-error: true
       - name: Commit replacements
+        env:
+          REGENERATE_CMD: python scripts/check_feeds.py --heal
+          REGENERATE_PATHS: src/data/feed_overrides.json
+          COMMIT_MSG: Update news feed replacements
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
