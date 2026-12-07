@@ -114,6 +114,38 @@ def test_collection_job_writes_only_changed_stories_and_the_api_serves_them(monk
     assert "elections/news" in " ".join(client.get("/v1").json()["endpoints"])
 
 
+def test_write_deduplicates_story_ids_before_postgres_upsert(monkeypatch):
+    from src import election_feed, hosted_market as hm
+
+    sent = []
+
+    class R:
+        status_code = 200
+
+        def __init__(self, count):
+            self.count = count
+
+        def json(self):
+            return self.count
+
+    def fake_rpc(fn, args, timeout=30):
+        assert fn == "upsert_election_news"
+        sent.extend(args["p_rows"])
+        return R(len(args["p_rows"]))
+
+    monkeypatch.setattr(hm, "_rpc_sync", fake_rpc)
+    rows = [
+        {"id": "story-1", "title": "earlier copy"},
+        {"id": "story-1", "title": "latest merged copy"},
+        {"id": "story-2", "title": "another story"},
+    ]
+    assert election_feed._write(rows) == 2
+    assert sent == [
+        {"id": "story-1", "title": "latest merged copy"},
+        {"id": "story-2", "title": "another story"},
+    ]
+
+
 @pytest.mark.parametrize("acr", ["APC", "ADC", "NDC", "PDP", "SDP", "PRP", "YPP", "ZLP", "AAC", "APM", "ADP", "NDP"])
 def test_every_distinct_party_acronym_is_recognised(acr):
     assert acr in en.tag(f"{acr} unveils campaign council")["parties"]
