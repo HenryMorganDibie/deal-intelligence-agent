@@ -25,8 +25,8 @@
     "reason": "preferred feed: ConnectError"
   },
   "Nation Africa": {
-    "url": "https://nation.africa/kenya/rss.xml/",
+    "url": "https://news.google.com/rss/search?q=site%3Anation.africa%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
     "since": "2026-12-07",
-    "reason": "preferred RSS endpoint returned HTTP 404; trailing-slash official feed endpoint"
+    "reason": "preferred feed returned HTTP 404; verified site-restricted Google News fallback"
   }
 }
