@@ -90,6 +90,17 @@ def collect_once(today: Optional[date] = None) -> dict:
 
 
 def _write(rows: list[dict]) -> int:
+    # A story can be selected more than once when country feeds overlap. Postgres rejects
+    # an INSERT ... ON CONFLICT batch that contains the same primary key twice, so collapse
+    # duplicate IDs before chunking. Later merged copies carry the newest reports and tags.
+    unique: dict[str, dict] = {}
+    for row in rows:
+        story_id = str(row.get("id") or "").strip()
+        if not story_id:
+            raise ValueError("Election news row is missing its story ID")
+        unique[story_id] = row
+    rows = list(unique.values())
+
     written = 0
     for i in range(0, len(rows), 200):
         r = hm._rpc_sync("upsert_election_news", {"p_rows": rows[i:i + 200]})
