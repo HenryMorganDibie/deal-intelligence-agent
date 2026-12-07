@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -50,7 +50,7 @@ jobs:
             echo "No feed changes."
           else
             git commit -m "Update news feed replacements"
-            bash scripts/push_with_retry.sh main
+            bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
           fi
       - name: Check exchange price sources
         id: prices
