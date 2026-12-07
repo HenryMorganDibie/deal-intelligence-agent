@@ -13,6 +13,7 @@ on:
       - "src/engines/feed_healing.py"
       - "scripts/check_feeds.py"
       - "scripts/check_price_sources.py"
+      - ".github/workflows/feed-health.yml"
   schedule:
     - cron: "29 3 * * *"            # before the 04:11 ingestion
   workflow_dispatch:
