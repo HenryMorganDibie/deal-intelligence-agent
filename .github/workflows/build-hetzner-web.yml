@@ -7,6 +7,7 @@ on:
     paths:
       - "web/**"
       - "docker-compose.oracle.yml"
+      - ".github/workflows/build-hetzner-web.yml"
   workflow_dispatch:
 
 permissions:
@@ -69,7 +70,7 @@ jobs:
             sudo rm -f /tmp/deal-intelligence-api.tar.gz /tmp/deal-intelligence-web.tar.gz
             sudo docker image prune -f >/dev/null 2>&1 || true
             sudo docker builder prune -af >/dev/null 2>&1 || true
-            available_kb="$(df -Pk /tmp | awk "NR==2 {print \\$4}")"
+            available_kb="$(df -Pk /tmp | awk "NR==2 {print \$4}")"
             echo "Available /tmp space after safe cleanup: ${available_kb} KB"
             if [ -z "$available_kb" ] || [ "$available_kb" -lt 500000 ]; then
               echo "Insufficient disk space for the deployment image; refusing to interrupt running services."
