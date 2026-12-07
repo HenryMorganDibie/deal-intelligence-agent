@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
   if (!brief?.question) return GENERIC;
   const title = `${briefTitle(brief.question)}: ${briefKind(brief.question).toLowerCase()} | Deal Intelligence`;
   const description = briefSummary(brief.answer) || (GENERIC.description as string);
-  const base = SITE.url?.replace(/\\/$/, "") ?? "";
+  const base = SITE.url?.replace(/\/$/, "") ?? "";
   const url = `${base}/shared/research/${encodeURIComponent(id)}`;
   return {
     title, description,
