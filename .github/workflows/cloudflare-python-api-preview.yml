@@ -29,10 +29,9 @@ jobs:
     if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED != 'true' && vars.PYTHON_API_BASE_URL == '' && vars.CLOUD_RUN_API_URL == ''
     runs-on: ubuntu-latest
     steps:
-      - name: Explain why Python API deployment is gated
+      - name: Confirm the optional Cloudflare Python Worker preview is skipped
         run: |
-          echo "::error::No working Python API host is configured. Set PYTHON_API_BASE_URL after deploying the container to Cloud Run/Oracle, or enable Cloudflare Workers Paid with CLOUDFLARE_WORKERS_PAID_ENABLED=true."
-          exit 1
+          echo "::notice::Skipping the optional Python Worker preview. The active Python API is hosted on Hetzner; this workflow must not fail merely because Cloudflare Workers Paid is not enabled."
 
   deploy-and-smoke-test:
     if: vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true'
