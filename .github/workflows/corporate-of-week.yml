@@ -2,7 +2,7 @@ name: Corporate of the Week
 
 on:
   push:
-    branches: [main]
+    branches: [main, cloudflare-migration-check]
     paths:
       - ".github/workflows/corporate-of-week.yml"
       - "scripts/corporate_of_week.py"
