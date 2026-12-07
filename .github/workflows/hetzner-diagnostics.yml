@@ -41,7 +41,11 @@ jobs:
             echo "=== MEMORY ==="
             free -h
             echo "=== DISK ==="
-            df -h /
+            df -h / /tmp /var/lib/docker
+            echo "=== DOCKER SPACE ==="
+            timeout 10s sudo docker system df -v || true
+            echo "=== DOCKER STORAGE DIRECTORIES ==="
+            sudo du -xhd1 /var/lib/docker 2>/dev/null | sort -h | tail -n 12 || true
             echo "=== TOP PROCESSES ==="
             ps -eo pid,comm,%mem,%cpu,rss --sort=-rss | head -n 15
             echo "=== DOCKER CONTAINERS ==="
