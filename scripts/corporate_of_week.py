@@ -8,7 +8,6 @@ import math
 import os
 import re
 import sys
-import subprocess
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
