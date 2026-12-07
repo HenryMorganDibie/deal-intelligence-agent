@@ -2,7 +2,7 @@ name: Refresh full historical country indicators
 
 on:
   push:
-    branches: [main]
+    branches: [main, cloudflare-migration-check]
     paths:
       - ".github/workflows/refresh-country-history.yml"
       - "src/engines/country_risk.py"
