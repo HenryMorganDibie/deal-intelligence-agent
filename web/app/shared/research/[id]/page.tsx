@@ -1,14 +1,32 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { CopyLink } from "../../../../components/CopyLink";
 import { Container } from "../../../../components/primitives";
 import { apiHeaders, apiUrl } from "../../../../lib/api-base";
 import {
-  answerBlocks, briefKind, briefTitle, inlineParts, researchedOn, type SharedResearch,
+  answerBlocks, briefKind, briefTitle, briefSummary, inlineParts, researchedOn, type SharedResearch,
 } from "../../../../lib/shared-research";
 
 // Shared briefs must be present in the initial HTML. Client-only loading left crawlers,
 // link unfurlers and no-JS readers with an empty "Loading..." shell.
 export const revalidate = 300;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const brief = await loadBrief(id);
+  if (!brief) return { title: "Shared research unavailable | Deal Intelligence", robots: { index: false, follow: false } };
+  const title = briefTitle(brief.question);
+  const description = briefSummary(brief.answer, 240) || "Source-linked African market and investment research.";
+  const url = `https://deal-intelligence.app/shared/research/${encodeURIComponent(id)}`;
+  return {
+    title: `${title} | Deal Intelligence`,
+    description,
+    alternates: { canonical: url },
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    openGraph: { type: "article", title, description, url, siteName: "Deal Intelligence" },
+    twitter: { card: "summary", title, description },
+  };
+}
 
 async function loadBrief(id: string): Promise<SharedResearch | null> {
   try {
