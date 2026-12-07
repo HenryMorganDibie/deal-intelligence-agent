@@ -41,6 +41,9 @@ jobs:
       - name: Test ranking and evidence rationale
         run: python -m pytest scripts/test_corporate_of_week.py -q
 
+      - name: Install API dependencies for the local data read
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+
       - name: Select companies from distinct, source-linked corporate events
         env:
           SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
