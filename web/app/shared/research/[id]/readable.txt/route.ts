@@ -15,7 +15,7 @@ function plainText(brief: SharedResearch): string {
     if (block.kind === "heading") {
       lines.push("", block.text, "");
     } else if (block.kind === "paragraph") {
-      lines.push(block.text.replace(/\\*\\*/g, ""));
+      lines.push(block.text.replace(/\*\*/g, ""));
     } else if (block.kind === "list") {
       for (const item of block.items) lines.push(`- ${item}`);
     } else {
@@ -48,7 +48,7 @@ function plainText(brief: SharedResearch): string {
   }
 
   lines.push("", "Prepared by Deal Intelligence.", "This is a public, source-linked research brief. Verify material claims against the cited original sources.");
-  return lines.join("\\n");
+  return lines.join("\n");
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
