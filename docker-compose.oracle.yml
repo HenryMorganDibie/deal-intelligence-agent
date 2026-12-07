@@ -1,3 +1,5 @@
+# Production services for the temporary Hetzner + Cloudflare deployment.
+# API calls from the web container use the private Docker network, not the public Cloudflare edge.
 services:
   api:
     image: deal-intelligence-agent-api:latest
