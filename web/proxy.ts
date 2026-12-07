@@ -65,7 +65,9 @@ async function accountFacts(accessToken: string, sub: string): Promise<{ mfa: bo
 // cannot be used as a free substitute for the key-authenticated /v1. Cookies stay on this site: the API never
 // sees sign-in tokens. The visitor's address travels in a header the API trusts only alongside the secret, so
 // per-visitor limits keep working.
-const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
+// Prefer the Docker-network address for server-side proxying. This avoids sending internal traffic
+// through the public Cloudflare hostname, where bot challenges can block the request.
+const API_ORIGIN = (process.env.API_INTERNAL_ORIGIN || process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
 const WEB_SECRET = process.env.DEAL_INTEL_WEB_SECRET || "";
 
 async function proxyToSiteSettingsEdge(request: NextRequest): Promise<NextResponse> {
