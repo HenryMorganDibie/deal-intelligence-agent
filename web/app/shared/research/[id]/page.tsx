@@ -65,6 +65,18 @@ function Answer({ text }: { text: string }) {
       {answerBlocks(text).map((block, i) => {
         if (block.kind === "heading") return <h2 key={i} className="pt-3 font-display text-lg font-semibold">{block.text}</h2>;
         if (block.kind === "list") return <ul key={i} className="list-disc space-y-1.5 pl-5">{block.items.map((item, j) => <li key={j}><Rich text={item} /></li>)}</ul>;
+        if (block.kind === "table") return (
+          <div key={i} className="my-5 overflow-x-auto rounded-xl border hairline">
+            <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+              <thead className="bg-[color:var(--panel)]">
+                <tr>{block.headers.map((cell, j) => <th key={j} scope="col" className="border-b hairline px-4 py-3 font-semibold">{cell}</th>)}</tr>
+              </thead>
+              <tbody>{block.rows.map((row, ri) => <tr key={ri} className="align-top odd:bg-[color:var(--panel)]/40">
+                {block.headers.map((_, ci) => <td key={ci} className="border-b hairline px-4 py-3 leading-relaxed">{row[ci] ? <Rich text={row[ci]} /> : "—"}</td>)}
+              </tr>)}</tbody>
+            </table>
+          </div>
+        );
         return <p key={i}><Rich text={block.text} /></p>;
       })}
     </div>
