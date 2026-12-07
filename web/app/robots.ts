@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "../lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = (SITE.url ?? "https://deal-intelligence.app").replace(/\\/$/, "");
+  const base = (SITE.url ?? "https://deal-intelligence.app").replace(/\/$/, "");
 
   // Disallow crawlers whose published purpose includes model training or dataset collection.
   // Search and user-requested retrieval agents are handled separately below.
