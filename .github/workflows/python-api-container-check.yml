@@ -15,6 +15,7 @@ on:
       - ".github/workflows/python-api-container-check.yml"
       - ".github/workflows/deploy-hetzner-api-preview.yml"
       - ".github/workflows/build-hetzner-api.yml"
+      - ".github/workflows/hetzner-diagnostics.yml"
       - "scripts/hetzner_api_call.py"
       - "scripts/run_cron.py"
       - ".github/workflows/content-drafts.yml"
@@ -97,6 +98,7 @@ jobs:
             .github/workflows/python-api-container-check.yml \
             .github/workflows/deploy-hetzner-api-preview.yml \
             .github/workflows/build-hetzner-api.yml \
+            .github/workflows/hetzner-diagnostics.yml \
             .github/workflows/content-drafts.yml \
             .github/workflows/review-labels-import.yml \
             .github/workflows/billing-status.yml \
