@@ -22,7 +22,7 @@ env:
   DEAL_INTEL_API_PUBLIC_URL: https://api.deal-intelligence.app
   DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
   SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
-  CONTENT_DRAFTS_TO: ${{ secrets.CONTENT_DRAFTS_TO }}
+  DEAL_INTEL_OWNER_USER_ID: 32e28d9b-9a39-4e32-9c1a-1eff29ffc7cb
 
 jobs:
   send:
@@ -42,10 +42,6 @@ jobs:
       - name: Email today's drafts
         run: |
           set -euo pipefail
-          if [ -z "${CONTENT_DRAFTS_TO:-}" ]; then
-            echo "::error::Set the CONTENT_DRAFTS_TO repository secret to the intended recipient email address."
-            exit 1
-          fi
           if [ -z "${SENDBYTE_API_KEY:-}" ]; then
             echo "::error::The SENDBYTE_API_KEY repository secret is missing."
             exit 1
