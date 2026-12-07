@@ -3121,10 +3121,10 @@ async def evaluation() -> dict:
 
 @router.get("/api/cron/content-drafts")
 async def cron_content_drafts(request: Request, dry_run: bool = False) -> dict:
-    """Email the owner today's social post drafts, built from the deal database (engines/content_drafts).
+    """Email today's social post drafts to the platform owner's confirmed Deal Intelligence account email.
 
-    The recipient is CONTENT_DRAFTS_TO, kept in the API's environment and never in the code; unset, nothing is
-    sent. One email per day: a repeated run reuses the day's idempotency key, so it is never delivered twice."""
+    Resolve the address from Supabase Auth at send time. The workflow carries only the owner's stable user ID,
+    never a manually copied email address. One email per day: repeated runs reuse the day's idempotency key."""
     if not _authorized_cron(request):
         raise HTTPException(status_code=401, detail="Scheduled workflow authorization required.")
     from src.engines import content_drafts, markets
@@ -3144,9 +3144,24 @@ async def cron_content_drafts(request: Request, dry_run: bool = False) -> dict:
         instruments_now = None
     briefing = market_briefing.build(market, instruments_now, events(), today)
     result = content_drafts.build(deals(), today, market, briefing)
-    to = os.environ.get("CONTENT_DRAFTS_TO", "").strip()
-    if dry_run or not to:
-        return {**result, "sent": False, "reason": "dry run" if dry_run else "CONTENT_DRAFTS_TO is not set"}
+    if dry_run:
+        return {**result, "sent": False, "reason": "dry run"}
+    owner_id = os.environ.get("DEAL_INTEL_OWNER_USER_ID", "").strip()
+    if not owner_id:
+        log.error("content drafts: DEAL_INTEL_OWNER_USER_ID is not configured")
+        return {**result, "sent": False, "reason": "owner account is not configured"}
+    try:
+        recipient = _rpc_sync("election_alert_recipient", {"p_owner": owner_id}, timeout=10)
+        if not recipient.is_success:
+            log.error("content drafts: owner email lookup failed (HTTP %s)", recipient.status_code)
+            return {**result, "sent": False, "reason": "owner email lookup failed"}
+        to = recipient.json()
+    except (httpx.HTTPError, ValueError, TypeError) as exc:
+        log.error("content drafts: owner email lookup failed: %s", type(exc).__name__)
+        return {**result, "sent": False, "reason": "owner email lookup failed"}
+    if not isinstance(to, str) or not to.strip():
+        return {**result, "sent": False, "reason": "owner account email is not confirmed"}
+    to = to.strip()
     subject, body, text = content_drafts.render_email(result)
     async with httpx.AsyncClient() as client:
         sent = await email_alerts.send(client, to, subject, body, text, None,
