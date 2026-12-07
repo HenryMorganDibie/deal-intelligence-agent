@@ -65,6 +65,18 @@ jobs:
           SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
           SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
 
+          # Free only disposable Docker cache and stale deployment archives. Never prune running containers or volumes.
+          timeout 60s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
+            sudo rm -f /tmp/deal-intelligence-api.tar.gz /tmp/deal-intelligence-web.tar.gz
+            sudo docker image prune -f >/dev/null 2>&1 || true
+            sudo docker builder prune -af >/dev/null 2>&1 || true
+            available_kb="$(df -Pk /tmp | awk "NR==2 {print \\$4}")"
+            echo "Available /tmp space after safe cleanup: ${available_kb} KB"
+            if [ -z "$available_kb" ] || [ "$available_kb" -lt 500000 ]; then
+              echo "Insufficient disk space for the deployment image; refusing to interrupt running services."
+              exit 1
+            fi'
+
           timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-api.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-api.tar.gz"
 
           timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
