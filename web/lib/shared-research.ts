@@ -84,20 +84,21 @@ export function answerBlocks(answer: string): Block[] {
     if (!paragraphLines.length) continue;
 
     const para = paragraphLines.join("\n");
-    if (paragraphLines.every((line) => /^[-*•]\\s+/.test(line))) {
-      out.push({ kind: "list", items: paragraphLines.map((line) => line.replace(/^[-*•]\\s+/, "")) });
+    if (paragraphLines.every((line) => /^[-*•]\s+/.test(line))) {
+      out.push({ kind: "list", items: paragraphLines.map((line) => line.replace(/^[-*•]\s+/, "")) });
       continue;
     }
-    const md = /^#{1,4}\\s+(.+)$/.exec(para);
-    if (md) { out.push({ kind: "heading", text: md[1].replace(/\\*\\*/g, "").trim() }); continue; }
-    const words = para.split(/\\s+/).length;
-    const bold = /^\\*\\*([^*]+)\\*\\*:?$/.exec(para);
-    if (bold) { out.push({ kind: "heading", text: bold[1].trim() }); continue; }
+    const md = /^#{1,4}\s+(.+)$/.exec(para);
+    if (md) { out.push({ kind: "heading", text: md[1].replace(/\*\*/g, "").trim() }); continue; }
+    const words = para.split(/\s+/).length;
+    const bold = /^\*\*([\s\S]+)\*\*:?$/.exec(para);
+    if (bold && words <= 12 && para.length <= 120) { out.push({ kind: "heading", text: bold[1].trim() }); continue; }
+    const displayPara = bold ? bold[1].trim() : para;
     if (paragraphLines.length === 1 && words <= 8 && para.length <= 70 && !CITE.test(para) && !/[.:;!?,]$/.test(para)) {
       out.push({ kind: "heading", text: para });
       continue;
     }
-    out.push({ kind: "paragraph", text: para });
+    out.push({ kind: "paragraph", text: displayPara });
   }
   return out;
 }
