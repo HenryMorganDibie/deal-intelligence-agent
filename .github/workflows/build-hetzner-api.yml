@@ -12,14 +12,13 @@ on:
       - "Dockerfile"
       - ".dockerignore"
       - "docker-compose.oracle.yml"
-      - ".github/workflows/build-hetzner-api.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: hetzner-api-deploy
+  group: hetzner-services-deploy
   cancel-in-progress: false
 
 jobs:
@@ -63,10 +62,10 @@ jobs:
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
         run: |
           set -euo pipefail
-          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
-          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes)
+          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
+          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
 
-          "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-api.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-api.tar.gz"
+          timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-api.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-api.tar.gz"
 
           timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
             cd /opt/deal-intelligence-agent
@@ -95,7 +94,7 @@ jobs:
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
         run: |
           set -euo pipefail
-          timeout 45s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$HETZNER_USER@$HETZNER_HOST" '
+          timeout 45s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 "$HETZNER_USER@$HETZNER_HOST" '
             cd /opt/deal-intelligence-agent
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml exec -T api python -c "
           import json, urllib.request
@@ -112,7 +111,7 @@ jobs:
           HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
         run: |
-          ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$HETZNER_USER@$HETZNER_HOST" '
+          timeout 45s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 "$HETZNER_USER@$HETZNER_HOST" '
             cd /opt/deal-intelligence-agent &&
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps api &&
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml logs --tail=150 api
