@@ -6,6 +6,10 @@ from src import visible_cdn
 
 
 class VisibleCdnUrlTests(unittest.TestCase):
+    def setUp(self):
+        # Other tests may mark the shared module as failed; each URL test needs a fresh backoff state.
+        visible_cdn._failed_at = 0.0
+
     def test_uses_supabase_edge_functions_when_configured(self):
         with patch.dict(
             os.environ,
