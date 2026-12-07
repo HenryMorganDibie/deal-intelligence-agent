@@ -85,7 +85,7 @@ export function answerBlocks(answer: string): Block[] {
 
     const para = paragraphLines.join("\n");
     if (paragraphLines.every((line) => /^[-*•]\s+/.test(line))) {
-      out.push({ kind: "list", items: paragraphLines.map((line) => line.replace(/^[-*•]\\s+/, "")) });
+      out.push({ kind: "list", items: paragraphLines.map((line) => line.replace(/^[-*•]\s+/, "")) });
       continue;
     }
     const md = /^#{1,4}\s+(.+)$/.exec(para);
