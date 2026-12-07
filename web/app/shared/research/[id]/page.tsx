@@ -153,12 +153,12 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
 
   const blocks = reportBlocks(brief.answer);
   const headings = blocks.filter((block): block is Extract<ReportBlock, { kind: "heading" }> => block.kind === "heading");
-  const registerIndex = blocks.findIndex((block, index) =>
-    block.kind === "table"
-    && index > 0
-    && blocks[index - 1].kind === "heading"
-    && blocks[index - 1].text.toLowerCase().includes("transaction and development status register")
-  );
+  const registerIndex = blocks.findIndex((block, index) => {
+    const previous = blocks[index - 1];
+    return block.kind === "table"
+      && previous?.kind === "heading"
+      && previous.text.toLowerCase().includes("transaction and development status register");
+  });
   const register = registerIndex >= 0 ? blocks[registerIndex] as Extract<ReportBlock, { kind: "table" }> : null;
   const transactionRows: TransactionRow[] = register?.rows.slice(1).map((row) => ({ market: row[0] || "Unspecified", transaction: row[1] || "Unnamed transaction", value: row[2] || "Not disclosed", status: row[3] || "Status not stated", qualification: row[4] || "No additional qualification supplied" })) || [];
   const sources = brief.evidence || [];
