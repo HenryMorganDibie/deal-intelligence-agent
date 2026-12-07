@@ -1,9 +1,8 @@
 name: Market instruments
 
 # ETFs, Treasury bills, bonds, central bank policy rates and deposit rates, every weekday after the African closes
-# (the quote snapshot runs separately at 17:23 UTC). The refresh runs on Vercel's Paris function, not on GitHub's
-# runner: Bank Al-Maghrib, like the Tunis board, refuses requests from the US addresses GitHub's runners use, which
-# left Morocco's policy rate, Treasury bills and deposit rates out.
+# (the quote snapshot runs separately at 17:23 UTC). The refresh executes inside the Hetzner API container,
+# avoiding Cloudflare's browser challenge on requests from GitHub-hosted runners.
 on:
   schedule:
     - cron: "47 17 * * 1-5"
@@ -22,13 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Refresh instruments (on Vercel, from Paris)
+      - uses: actions/checkout@v4
+      - name: Refresh instruments through the private Hetzner API
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           oidc="$(curl --fail-with-body --silent --show-error --max-time 15 \
             -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=deal-intelligence-api" | jq -er '.value')"
           echo "::add-mask::${oidc}"
-          curl --fail-with-body --silent --show-error --max-time 295 \
-            -H "Authorization: Bearer ${oidc}" -H "Accept: application/json" \
-            "https://api.deal-intelligence.app/api/cron/market-instruments"
+          ACTIONS_OIDC_TOKEN="$oidc" python scripts/hetzner_api_call.py --timeout 320 /api/cron/market-instruments
