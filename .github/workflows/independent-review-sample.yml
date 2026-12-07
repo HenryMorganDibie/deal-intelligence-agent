@@ -46,6 +46,11 @@ jobs:
         env:
           YEAR: ${{ inputs.year }}
           DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_USE_HETZNER_SSH: "1"
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
         run: |
           YEAR="${YEAR:-$(date -u +%Y)}"
           echo "YEAR=$YEAR" >> "$GITHUB_ENV"
