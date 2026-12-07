@@ -23,5 +23,10 @@
     "url": "https://news.google.com/rss/search?q=site%3Adaily-mail.co.zm%20when%3A2d&hl=en-ZM&gl=ZM&ceid=ZM:en",
     "since": "2026-11-10",
     "reason": "preferred feed: ConnectError"
+  },
+  "Nation Africa": {
+    "url": "https://nation.africa/kenya/rss.xml/",
+    "since": "2026-12-07",
+    "reason": "preferred RSS endpoint returned HTTP 404; trailing-slash official feed endpoint"
   }
 }
