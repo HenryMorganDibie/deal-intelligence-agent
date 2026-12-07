@@ -41,6 +41,8 @@ def main() -> int:
     parser.add_argument("paths", nargs="+", help="cron routes to call, in order")
     parser.add_argument("--until-empty", type=int, default=0, metavar="N",
                         help="repeat each route up to N times while it reports remaining work")
+    parser.add_argument("--require-sent", action="store_true",
+                        help="fail when content-drafts has items but the email was not sent")
     args = parser.parse_args()
 
     for name in ("SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "DEAL_INTEL_API_SECRET"):
@@ -67,6 +69,13 @@ def main() -> int:
                 label = f"{path} (round {i})" if rounds > 1 else path
                 print(f"{label}: HTTP {response.status_code} in {took:.1f}s")
                 print(_summary(body))
+                if args.require_sent and path.split("?", 1)[0] == "/api/cron/content-drafts":
+                    drafts = int(body.get("drafts") or 0) if isinstance(body, dict) else 0
+                    if drafts > 0 and (not isinstance(body, dict) or body.get("sent") is not True):
+                        reason = body.get("reason") or body.get("error") or "email provider did not confirm delivery"
+                        print(f"::error::Content drafts email was not sent: {reason}")
+                        failed = True
+                        break
                 if response.status_code >= 400:
                     print(f"::error::{path} failed with HTTP {response.status_code}")
                     failed = True
