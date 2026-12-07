@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T11:41:28.318458+00:00",
+  "updated_at": "2026-12-07T19:07:32.238698+00:00",
   "current": {
     "company": "Union Bank",
     "company_url": "/companies?name=Union%20Bank",
@@ -39,7 +39,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-11-30",
     "period_end": "2026-12-06",
-    "selected_at": "2026-12-07T11:41:28.315257+00:00",
+    "selected_at": "2026-12-07T19:07:32.235593+00:00",
     "selection_version": 5,
     "companies": [
       {
@@ -80,7 +80,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-30",
         "period_end": "2026-12-06",
-        "selected_at": "2026-12-07T11:41:28.315257+00:00",
+        "selected_at": "2026-12-07T19:07:32.235593+00:00",
         "selection_version": 5
       },
       {
@@ -114,7 +114,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-30",
         "period_end": "2026-12-06",
-        "selected_at": "2026-12-07T11:41:28.315257+00:00",
+        "selected_at": "2026-12-07T19:07:32.235593+00:00",
         "selection_version": 5
       },
       {
@@ -148,7 +148,41 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-30",
         "period_end": "2026-12-06",
-        "selected_at": "2026-12-07T11:41:28.315257+00:00",
+        "selected_at": "2026-12-07T19:07:32.235593+00:00",
+        "selection_version": 5
+      },
+      {
+        "company": "Centenary Bank",
+        "company_url": "/companies?name=Centenary%20Bank",
+        "headline": "Centenary Bank Malawi Appoints Annet Nakawunde as MD",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "MW",
+        "sector": "banking",
+        "announced": "2026-12-02",
+        "score": 42.79,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Malawi Freedom Network",
+            "title": "Centenary Bank Malawi Appoints Annet Nakawunde as MD",
+            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMDhZMFNjWHNtR0VubFJwNjJOMDNCdUtvclRiUGZLczZrQ2RNcUlHQnc5UDVTMjVQMXRjWEU0RG1YZ1NUTFpXTWVldHJtMmNDQlNuYWg4b3NyQkdjUE56bk0tc3pzODRVNlZURXUxS21GNXVEVFdkSEVGZl92eThNS2FmU2M0NGVWUXlxS3hEWQ?oc=5",
+            "date": "2026-12-02",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-06",
+        "selected_at": "2026-12-07T19:07:32.235593+00:00",
         "selection_version": 5
       },
       {
@@ -182,45 +216,20 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-11-30",
         "period_end": "2026-12-06",
-        "selected_at": "2026-12-07T11:41:28.315257+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Dangote",
-        "company_url": "/companies?name=Dangote",
-        "headline": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": "oil_gas",
-        "announced": "2026-12-01",
-        "score": 52.76,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "BusinessDay Nigeria",
-            "title": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
-            "url": "https://businessday.ng/markets/article/ngx-suspends-10-price-limit-on-ipo-shares-ahead-of-dangote-refinery-listing/",
-            "date": "2026-12-01",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-30",
-        "period_end": "2026-12-06",
-        "selected_at": "2026-12-07T11:41:28.315257+00:00",
+        "selected_at": "2026-12-07T19:07:32.235593+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
+      {
+        "company": "Dangote",
+        "score": 52.76,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
       {
         "company": "Sanlam",
         "score": 51.71,
@@ -236,15 +245,6 @@
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "COCOBOD",
-        "score": 44.43,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -9194,7 +9194,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-11-30",
       "period_end": "2026-12-06",
-      "selected_at": "2026-12-07T11:41:28.315257+00:00",
+      "selected_at": "2026-12-07T19:07:32.235593+00:00",
       "selection_version": 5,
       "companies": [
         {
@@ -9235,7 +9235,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-30",
           "period_end": "2026-12-06",
-          "selected_at": "2026-12-07T11:41:28.315257+00:00",
+          "selected_at": "2026-12-07T19:07:32.235593+00:00",
           "selection_version": 5
         },
         {
@@ -9269,7 +9269,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-30",
           "period_end": "2026-12-06",
-          "selected_at": "2026-12-07T11:41:28.315257+00:00",
+          "selected_at": "2026-12-07T19:07:32.235593+00:00",
           "selection_version": 5
         },
         {
@@ -9303,7 +9303,41 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-30",
           "period_end": "2026-12-06",
-          "selected_at": "2026-12-07T11:41:28.315257+00:00",
+          "selected_at": "2026-12-07T19:07:32.235593+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Centenary Bank",
+          "company_url": "/companies?name=Centenary%20Bank",
+          "headline": "Centenary Bank Malawi Appoints Annet Nakawunde as MD",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "MW",
+          "sector": "banking",
+          "announced": "2026-12-02",
+          "score": 42.79,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Malawi Freedom Network",
+              "title": "Centenary Bank Malawi Appoints Annet Nakawunde as MD",
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMDhZMFNjWHNtR0VubFJwNjJOMDNCdUtvclRiUGZLczZrQ2RNcUlHQnc5UDVTMjVQMXRjWEU0RG1YZ1NUTFpXTWVldHJtMmNDQlNuYWg4b3NyQkdjUE56bk0tc3pzODRVNlZURXUxS21GNXVEVFdkSEVGZl92eThNS2FmU2M0NGVWUXlxS3hEWQ?oc=5",
+              "date": "2026-12-02",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-30",
+          "period_end": "2026-12-06",
+          "selected_at": "2026-12-07T19:07:32.235593+00:00",
           "selection_version": 5
         },
         {
@@ -9337,45 +9371,20 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-11-30",
           "period_end": "2026-12-06",
-          "selected_at": "2026-12-07T11:41:28.315257+00:00",
-          "selection_version": 5
-        },
-        {
-          "company": "Dangote",
-          "company_url": "/companies?name=Dangote",
-          "headline": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
-          "deal_type": "regulatory_action",
-          "amount_usd": null,
-          "country": "NG",
-          "sector": "oil_gas",
-          "announced": "2026-12-01",
-          "score": 52.76,
-          "independent_stories": 1,
-          "transaction_records": 0,
-          "related_events": 1,
-          "reasons": [
-            "Corporate signal: regulatory action",
-            "Event rule confidence: 0.93",
-            "1 distinct source-linked corporate event(s) found in the period",
-            "Selected from corporate-event monitoring, not the transaction headline feed"
-          ],
-          "sources": [
-            {
-              "publisher": "BusinessDay Nigeria",
-              "title": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
-              "url": "https://businessday.ng/markets/article/ngx-suspends-10-price-limit-on-ipo-shares-ahead-of-dangote-refinery-listing/",
-              "date": "2026-12-01",
-              "kind": "corporate_event"
-            }
-          ],
-          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-          "period_start": "2026-11-30",
-          "period_end": "2026-12-06",
-          "selected_at": "2026-12-07T11:41:28.315257+00:00",
+          "selected_at": "2026-12-07T19:07:32.235593+00:00",
           "selection_version": 5
         }
       ],
       "runner_ups": [
+        {
+          "company": "Dangote",
+          "score": 52.76,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
         {
           "company": "Sanlam",
           "score": 51.71,
@@ -9391,15 +9400,6 @@
           "reasons": [
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.93",
-            "1 distinct source-linked corporate event(s) found in the period"
-          ]
-        },
-        {
-          "company": "COCOBOD",
-          "score": 44.43,
-          "reasons": [
-            "Corporate signal: leadership change",
-            "Event rule confidence: 0.90",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
