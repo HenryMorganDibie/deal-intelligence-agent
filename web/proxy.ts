@@ -66,6 +66,7 @@ async function accountFacts(accessToken: string, sub: string): Promise<{ mfa: bo
 // sees sign-in tokens. The visitor's address travels in a header the API trusts only alongside the secret, so
 // per-visitor limits keep working.
 // Prefer the Docker-network address for server-side proxying. This avoids sending internal traffic
+// through Cloudflare's public edge, which may challenge server-to-server requests from the app itself.
 // through the public Cloudflare hostname, where bot challenges can block the request.
 const API_ORIGIN = (process.env.API_INTERNAL_ORIGIN || process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
 const WEB_SECRET = process.env.DEAL_INTEL_WEB_SECRET || "";
