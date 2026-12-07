@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/corporate-of-week.yml"
       - "scripts/corporate_of_week.py"
+      - "scripts/local_api.py"
       - "scripts/test_corporate_of_week.py"
   schedule:
     # Refresh daily; each run considers the latest seven complete UTC days.
