@@ -68,12 +68,12 @@ jobs:
 
           "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-api.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-api.tar.gz"
 
-          "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
+          timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
             cd /opt/deal-intelligence-agent
             git fetch origin cloudflare-migration-check
             git checkout cloudflare-migration-check
             git reset --hard origin/cloudflare-migration-check
-            sudo docker load < /tmp/deal-intelligence-api.tar.gz
+            gzip -dc /tmp/deal-intelligence-api.tar.gz | sudo docker load
             rm -f /tmp/deal-intelligence-api.tar.gz
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --no-build --no-deps api
@@ -95,7 +95,7 @@ jobs:
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
         run: |
           set -euo pipefail
-          ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$HETZNER_USER@$HETZNER_HOST" '
+          timeout 45s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$HETZNER_USER@$HETZNER_HOST" '
             cd /opt/deal-intelligence-agent
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml exec -T api python -c "
           import json, urllib.request
