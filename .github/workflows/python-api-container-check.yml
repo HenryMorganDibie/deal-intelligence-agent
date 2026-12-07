@@ -14,6 +14,12 @@ on:
       - "requirements.txt"
       - ".github/workflows/python-api-container-check.yml"
       - ".github/workflows/deploy-hetzner-api-preview.yml"
+      - "scripts/hetzner_api_call.py"
+      - ".github/workflows/content-drafts.yml"
+      - ".github/workflows/review-labels-import.yml"
+      - ".github/workflows/billing-status.yml"
+      - ".github/workflows/market-instruments.yml"
+      - ".github/workflows/market-snapshot.yml"
   pull_request:
     branches:
       - main
@@ -75,6 +81,9 @@ jobs:
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
+      - name: Compile the private API helper
+        run: python -m py_compile scripts/hetzner_api_call.py
+
       - name: Lint migration and hosting workflows
         run: |
           # Ignore only known ShellCheck false positives from embedded heredoc and
@@ -84,7 +93,12 @@ jobs:
             .github/workflows/cloudflare-python-api-preview.yml \
             .github/workflows/cloud-run-api-preview.yml \
             .github/workflows/python-api-container-check.yml \
-            .github/workflows/deploy-hetzner-api-preview.yml
+            .github/workflows/deploy-hetzner-api-preview.yml \\
+            .github/workflows/content-drafts.yml \\
+            .github/workflows/review-labels-import.yml \\
+            .github/workflows/billing-status.yml \\
+            .github/workflows/market-instruments.yml \\
+            .github/workflows/market-snapshot.yml
 
       - name: Validate Oracle Compose and Tunnel configuration
         run: docker compose --env-file deploy/oracle-api.env.example -f docker-compose.oracle.yml config --quiet
