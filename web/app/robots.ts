@@ -3,16 +3,45 @@ import { SITE } from "../lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   const base = (SITE.url ?? "https://deal-intelligence.app").replace(/\/$/, "");
-  // Keep expensive SEO and bulk scrapers off the transaction database.
-  const scrapers = ["AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "BLEXBot", "PetalBot", "Bytespider", "DataForSeoBot",
-    "serpstatbot", "Barkrowler", "MegaIndex", "SeekportBot"];
-  // Public shared research is intentionally crawlable. The API path is a read-only,
-  // public-safe representation of a brief; it redacts contact details and audit fields.
-  const researchReaders = ["GPTBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot",
-    "GoogleOther", "Applebot-Extended"];
+
+  // Disallow crawlers whose published purpose includes model training or dataset collection.
+  // Search and user-requested retrieval agents are handled separately below.
+  const trainingCrawlers = [
+    "GPTBot",
+    "ClaudeBot",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Meta-ExternalAgent",
+    "CCBot",
+    "cohere-ai",
+    "Bytespider",
+  ];
+
+  // Costly SEO/data scrapers are not needed to discover public research.
+  const bulkScrapers = [
+    "AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "BLEXBot", "PetalBot",
+    "DataForSeoBot", "serpstatbot", "Barkrowler", "MegaIndex", "SeekportBot",
+  ];
+
+  // Permit AI search/indexing and user-initiated retrieval for public shared research,
+  // without granting access to private app areas or model-training crawlers.
+  const researchReaders = [
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Googlebot",
+    "GoogleOther",
+    "bingbot",
+    "Applebot",
+  ];
+
   return {
     rules: [
-      { userAgent: scrapers, disallow: "/" },
+      { userAgent: trainingCrawlers, disallow: "/" },
+      { userAgent: bulkScrapers, disallow: "/" },
       {
         userAgent: researchReaders,
         allow: ["/shared/research/", "/api/shared-research/"],
@@ -21,9 +50,11 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: ["/", "/shared/research/", "/api/shared-research/"],
-        disallow: ["/admin", "/account", "/api", "/api-keys", "/companies", "/countries", "/investors",
+        disallow: [
+          "/admin", "/account", "/api", "/api-keys", "/companies", "/countries", "/investors",
           "/research", "/watchlists", "/elections", "/evaluation", "/briefs", "/market-briefs",
-          "/markets/screener", "/markets/investments", "/markets/valuation", "/markets/portfolio"],
+          "/markets/screener", "/markets/investments", "/markets/valuation", "/markets/portfolio",
+        ],
       },
     ],
     sitemap: `${base}/sitemap.xml`,
