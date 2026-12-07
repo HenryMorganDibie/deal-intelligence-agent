@@ -38,7 +38,7 @@ try:
         sys.stdout.write(response.read().decode("utf-8"))
 except urllib.error.HTTPError as error:
     body = error.read().decode("utf-8", "replace")
-    sys.stderr.write(f"API returned HTTP {error.code}: {body[:1200]}\\n")
+    sys.stderr.write(f"API returned HTTP {error.code}: {body[:1200]}\n")
     raise SystemExit(22)
 """
 
@@ -49,7 +49,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=int, default=330, help="SSH request timeout in seconds")
     args = parser.parse_args()
 
-    if not args.path.startswith("/api/cron/") or ".." in args.path or "\\n" in args.path:
+    if not args.path.startswith("/api/cron/") or ".." in args.path or "\n" in args.path:
         parser.error("Only safe /api/cron/* paths are accepted")
 
     token = os.environ.get("ACTIONS_OIDC_TOKEN", "").strip()
@@ -81,8 +81,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="deal-intel-ssh-") as directory:
         key_path = Path(directory) / "deploy_key"
         hosts_path = Path(directory) / "known_hosts"
-        key_path.write_text(private_key.rstrip() + "\\n", encoding="utf-8")
-        hosts_path.write_text(known_hosts.rstrip() + "\\n", encoding="utf-8")
+        key_path.write_text(private_key.rstrip() + "\n", encoding="utf-8")
+        hosts_path.write_text(known_hosts.rstrip() + "\n", encoding="utf-8")
         key_path.chmod(0o600)
         hosts_path.chmod(0o600)
 
