@@ -1,5 +1,5 @@
 import { apiHeaders, apiUrl } from "../../../../../lib/api-base";
-import { briefKind, briefTitle, researchedOn, type SharedResearch } from "../../../../../lib/shared-research";
+import { answerBlocks, briefKind, briefTitle, researchedOn, type SharedResearch } from "../../../../../lib/shared-research";
 
 export const revalidate = 300;
 
