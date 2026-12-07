@@ -44,6 +44,11 @@ jobs:
       - name: Select companies from distinct, source-linked corporate events
         env:
           DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_USE_HETZNER_SSH: "1"
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
         run: python scripts/corporate_of_week.py
 
       - name: Commit weekly selection and archive directly to main
