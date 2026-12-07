@@ -161,7 +161,8 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
   const grounded = brief.validation?.grounded_share;
   const date = researchedOn(brief.researched_at);
   const title = briefTitle(brief.question);
-  const summary = blocks.find((block) => block.kind === "paragraph") as Extract<ReportBlock, { kind: "paragraph" }> | undefined;
+  const executiveSummaryIndex = blocks.findIndex((block) => block.kind === "heading" && block.text.toLowerCase().includes("executive summary"));
+  const summary = (executiveSummaryIndex >= 0 ? blocks.slice(executiveSummaryIndex + 1).find((block) => block.kind === "paragraph") : blocks.find((block) => block.kind === "paragraph")) as Extract<ReportBlock, { kind: "paragraph" }> | undefined;
 
   return (
     <div className="pb-20">
