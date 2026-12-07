@@ -44,6 +44,10 @@ jobs:
 
       - name: Fetch the labels from the API
         env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
           YEAR: ${{ inputs.year }}
         run: |
           set -euo pipefail
@@ -53,9 +57,7 @@ jobs:
           echo "::add-mask::${token}"
           query=""
           if [ -n "${YEAR:-}" ]; then query="?year=${YEAR}"; fi
-          curl --fail-with-body --silent --show-error --max-time 60 --retry 2 --retry-delay 10 --retry-all-errors \
-            -H "Authorization: Bearer ${token}" \
-            "https://api.deal-intelligence.app/api/cron/review-export${query}" > export.json
+          ACTIONS_OIDC_TOKEN="$token" python scripts/hetzner_api_call.py "/api/cron/review-export${query}" > export.json
           jq -e '.year and .files' export.json > /dev/null
 
       - name: Write the label files
