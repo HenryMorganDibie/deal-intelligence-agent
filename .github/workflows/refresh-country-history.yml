@@ -26,7 +26,7 @@ jobs:
       - name: Check out main
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
@@ -61,5 +61,5 @@ jobs:
             echo "Historical indicator data unchanged; no commit required."
           else
             git commit -m "Refresh historical country indicator source data"
-            bash scripts/push_with_retry.sh main
+            bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
           fi
