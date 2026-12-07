@@ -1,7 +1,7 @@
 name: Post drafts
 
 # Each morning, after the 04:11 UTC deal ingestion, asks the API to email the owner LinkedIn and X post drafts built
-# from the newest deals. It runs on Vercel (where the email key and the recipient address are kept) and takes about
+# from the newest deals. It runs inside the Hetzner API container (where the email key and recipient address are kept) and takes about
 # a second of function time. Nothing is posted anywhere; the owner publishes by hand. It then tells Bing and the
 # other IndexNow engines about the site's public pages, so new deal pages are indexed quickly.
 on:
@@ -23,18 +23,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Email today's drafts
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           oidc="$(curl --fail-with-body --silent --show-error --max-time 15 \
             -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=deal-intelligence-api" | jq -er '.value')"
           echo "::add-mask::${oidc}"
-          out="$(curl --fail-with-body --silent --show-error --max-time 120 \
-            -H "Authorization: Bearer ${oidc}" -H "Accept: application/json" \
-            "https://api.deal-intelligence.app/api/cron/content-drafts")"
+          out="$(ACTIONS_OIDC_TOKEN="$oidc" python scripts/hetzner_api_call.py /api/cron/content-drafts)"
           echo "$out" | jq .
           echo "$out" | jq -e '.sent == true or .drafts == 0' > /dev/null
-      - uses: actions/checkout@v4
       - name: Submit public pages to IndexNow
         run: python3 scripts/indexnow.py
