@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CopyLink } from "../../../../components/CopyLink";
+import { TransactionRegister, type TransactionRow } from "../../../../components/TransactionRegister";
 import { Container } from "../../../../components/primitives";
 import { apiHeaders, apiUrl } from "../../../../lib/api-base";
 import {
@@ -83,11 +84,11 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-function Answer({ blocks }: { blocks: ReportBlock[] }) {
+function Answer({ blocks, transactionRows }: { blocks: ReportBlock[]; transactionRows: TransactionRow[] }) {
   return (
     <div className="report-prose">
       {blocks.map((block, i) => {
-        if (block.kind === "heading") return <h2 key={i} id={block.id} className="scroll-mt-28 pt-8 font-display text-[1.35rem] font-semibold tracking-tight sm:text-2xl">{block.text}</h2>;
+        if (block.kind === "heading") return (<div key={i}><h2 id={block.id} className="scroll-mt-28 pt-8 font-display text-[1.35rem] font-semibold tracking-tight sm:text-2xl">{block.text}</h2>{block.text.toLowerCase().includes("transaction and development status register") && transactionRows.length > 0 ? <TransactionRegister rows={transactionRows} /> : null}</div>);
         if (block.kind === "list") return <ul key={i} className="my-5 space-y-3 pl-5 text-[0.98rem] leading-7 marker:text-verified">{block.items.map((item, j) => <li key={j} className="pl-1"><Rich text={item} /></li>)}</ul>;
         if (block.kind === "table") return (
           <div key={i} className="my-7 overflow-x-auto rounded-xl border hairline">
@@ -151,6 +152,8 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
 
   const blocks = reportBlocks(brief.answer);
   const headings = blocks.filter((block): block is Extract<ReportBlock, { kind: "heading" }> => block.kind === "heading");
+  const register = blocks.find((block): block is Extract<ReportBlock, { kind: "table" }> => block.kind === "table");
+  const transactionRows: TransactionRow[] = register?.rows.slice(1).map((row) => ({ market: row[0] || "Unspecified", transaction: row[1] || "Unnamed transaction", value: row[2] || "Not disclosed", status: row[3] || "Status not stated", qualification: row[4] || "No additional qualification supplied" })) || [];
   const sources = brief.evidence || [];
   const publishers = new Set(sources.map((item) => item.source).filter(Boolean));
   const directText = sources.filter((item) => item.content_status === "article_text_retrieved").length;
@@ -217,7 +220,7 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
               <div><p className="eyebrow">The analysis</p><p className="mt-1 text-xs text-[color:var(--dim)]">Citations link directly to the evidence register</p></div>
               <span className="tag">{brief.mode === "llm" ? "AI-assisted synthesis" : "Rules-based synthesis"}</span>
             </div>
-            <article><Answer blocks={blocks} /></article>
+            <article><Answer blocks={blocks.filter((block) => block.kind !== "table")} transactionRows={transactionRows} /></article>
 
             <section id="sources" className="mt-20 scroll-mt-28 border-t hairline pt-10">
               <div className="flex flex-wrap items-end justify-between gap-4">
