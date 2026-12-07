@@ -7,13 +7,12 @@ on:
     paths:
       - "web/**"
       - "docker-compose.oracle.yml"
-      - ".github/workflows/build-hetzner-web.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: hetzner-web-deploy
+  group: hetzner-services-deploy
   cancel-in-progress: false
 
 jobs:
@@ -62,10 +61,10 @@ jobs:
           set -euo pipefail
           test -n "$HETZNER_HOST"
           test -n "$HETZNER_USER"
-          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes)
-          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes)
-          "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-web.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-web.tar.gz"
-          "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "set -e
+          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
+          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+          timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-web.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-web.tar.gz"
+          timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "set -e
             gzip -dc /tmp/deal-intelligence-web.tar.gz | sudo docker load
             sudo docker tag '$IMAGE_TAG' deal-intelligence-web:latest
             rm -f /tmp/deal-intelligence-web.tar.gz
