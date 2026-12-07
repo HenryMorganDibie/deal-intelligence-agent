@@ -488,7 +488,6 @@ details[open] .faq-icon {
   #report h2 { break-after: avoid; }
   #report p, #report li { orphans: 3; widows: 3; }
   .hairline { border-color: #d9dde3 !important; }
-  .bg-\\[color\\:var\\(--panel\\)\\] { background: #f4f6f8 !important; }
   .text-verified { color: #27785f !important; }
   .rounded-xl { border-radius: 4px !important; }
   .tag { color: #444b55 !important; border-color: #cbd0d8 !important; }
