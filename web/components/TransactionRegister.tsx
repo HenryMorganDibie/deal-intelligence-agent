@@ -59,7 +59,7 @@ export function TransactionRegister({ rows }: { rows: TransactionRow[] }) {
         {filtered.map((row) => <article key={row.transaction} className="space-y-2 p-4"><div className="flex flex-wrap items-center justify-between gap-2"><span className="eyebrow">{row.market}</span><span className={`inline-flex rounded-full border px-2.5 py-1 text-[0.65rem] ${statusTone(row.status)}`}>{row.status}</span></div><h3 className="font-medium leading-6">{row.transaction}</h3><p className="font-mono text-xs text-[color:var(--muted)]">{row.value}</p><p className="text-xs leading-5 text-[color:var(--muted)]">{row.qualification}</p></article>)}
       </div>
       {filtered.length === 0 && <p className="p-8 text-center text-sm text-[color:var(--muted)]">No records match those filters. Clear the search or choose another status.</p>}
-      <div className="border-t hairline px-4 py-3 text-xs leading-5 text-[color:var(--dim)]">Reported value is not a single comparable measure: consideration, asset value, financing, project cost and prospective investment remain distinct. Status reflects the report's cited evidence at publication.</div>
+      <div className="border-t hairline px-4 py-3 text-xs leading-5 text-[color:var(--dim)]">Reported value is not a single comparable measure: consideration, asset value, financing, project cost and prospective investment remain distinct. Status reflects the report&apos;s cited evidence at publication.</div>
     </section>
   );
 }
