@@ -49,30 +49,51 @@ const CITE = /\[\d{1,3}\]/;
  * heading ("Grants and Awards"); markdown headings and bullet lists are honoured. */
 export function answerBlocks(answer: string): Block[] {
   const out: Block[] = [];
-  for (const raw of (answer || "").split(/\n\s*\n/)) {
-    const para = raw.trim();
-    if (!para) continue;
-    const lines = para.split("\n").map((l) => l.trim()).filter(Boolean);
-    // Convert Markdown pipe tables into semantic table blocks for accessible HTML rendering.
-    if (lines.length >= 2 && lines[0].includes("|") && /^\|?\s*:?-{3,}/.test(lines[1])) {
-      const cells = (line: string) => line.replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
-      const headers = cells(lines[0]);
-      const rows = lines.slice(2).filter((line) => line.includes("|")).map(cells);
+  const lines = (answer || "").replace(/\\r\\n/g, "\\n").split("\\n");
+  const cells = (line: string) => line.trim().replace(/^\\|/, "").replace(/\\|$/, "").split("|").map((cell) => cell.trim());
+  const isPipeRow = (line: string) => line.includes("|") && cells(line).length > 1;
+  const isSeparator = (line: string) => isPipeRow(line) && cells(line).every((cell) => /^:?-{3,}:?$/.test(cell));
+
+  let i = 0;
+  while (i < lines.length) {
+    while (i < lines.length && !lines[i].trim()) i++;
+    if (i >= lines.length) break;
+
+    // Detect tables line-by-line, even if the source has inconsistent blank lines.
+    if (i + 1 < lines.length && isPipeRow(lines[i]) && isSeparator(lines[i + 1])) {
+      const headers = cells(lines[i]);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && isPipeRow(lines[i]) && !isSeparator(lines[i])) {
+        rows.push(cells(lines[i]));
+        i++;
+      }
       if (headers.length > 1 && rows.length) {
         out.push({ kind: "table", headers, rows });
         continue;
       }
     }
-    if (lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l))) {
-      out.push({ kind: "list", items: lines.map((l) => l.replace(/^[-*•]\s+/, "")) });
+
+    const paragraphLines: string[] = [];
+    while (i < lines.length && lines[i].trim()) {
+      // Stop before a table so it is parsed as its own block on the next pass.
+      if (paragraphLines.length > 0 && i + 1 < lines.length && isPipeRow(lines[i]) && isSeparator(lines[i + 1])) break;
+      paragraphLines.push(lines[i].trim());
+      i++;
+    }
+    if (!paragraphLines.length) continue;
+
+    const para = paragraphLines.join("\\n");
+    if (paragraphLines.every((line) => /^[-*•]\\s+/.test(line))) {
+      out.push({ kind: "list", items: paragraphLines.map((line) => line.replace(/^[-*•]\\s+/, "")) });
       continue;
     }
-    const md = /^#{1,4}\s+(.+)$/.exec(para);
-    if (md) { out.push({ kind: "heading", text: md[1].replace(/\*\*/g, "").trim() }); continue; }
-    const words = para.split(/\s+/).length;
-    const bold = /^\*\*([^*]+)\*\*:?$/.exec(para);
+    const md = /^#{1,4}\\s+(.+)$/.exec(para);
+    if (md) { out.push({ kind: "heading", text: md[1].replace(/\\*\\*/g, "").trim() }); continue; }
+    const words = para.split(/\\s+/).length;
+    const bold = /^\\*\\*([^*]+)\\*\\*:?$/.exec(para);
     if (bold) { out.push({ kind: "heading", text: bold[1].trim() }); continue; }
-    if (lines.length === 1 && words <= 8 && para.length <= 70 && !CITE.test(para) && !/[.:;!?,]$/.test(para)) {
+    if (paragraphLines.length === 1 && words <= 8 && para.length <= 70 && !CITE.test(para) && !/[.:;!?,]$/.test(para)) {
       out.push({ kind: "heading", text: para });
       continue;
     }
