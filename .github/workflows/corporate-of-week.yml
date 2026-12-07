@@ -54,6 +54,11 @@ jobs:
       - name: Commit weekly selection and archive directly to main
         env:
           DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_USE_HETZNER_SSH: "1"
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
           # If another job rebuilt the archive meanwhile, rebuild on top of its version instead of merging.
           REGENERATE_CMD: python scripts/corporate_of_week.py
           REGENERATE_PATHS: web/data/corporate-of-week.json
