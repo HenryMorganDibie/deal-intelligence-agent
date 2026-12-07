@@ -120,8 +120,6 @@ def _authorized_cron(request: Request) -> bool:
             ".github/workflows/market-snapshot.yml",
             ".github/workflows/market-intraday.yml",
             ".github/workflows/market-instruments.yml",
-            ".github/workflows/content-drafts.yml",
-            ".github/workflows/billing-status.yml",
         }
         main_workflows = {
             f"HenryMorganDibie/deal-intelligence-agent/{path}@refs/heads/main"
