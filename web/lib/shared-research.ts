@@ -40,7 +40,8 @@ export function researchedOn(iso?: string): string | null {
 export type Block =
   | { kind: "heading"; text: string }
   | { kind: "paragraph"; text: string }
-  | { kind: "list"; items: string[] };
+  | { kind: "list"; items: string[] }
+  | { kind: "table"; headers: string[]; rows: string[][] };
 
 const CITE = /\[\d{1,3}\]/;
 
@@ -52,6 +53,16 @@ export function answerBlocks(answer: string): Block[] {
     const para = raw.trim();
     if (!para) continue;
     const lines = para.split("\n").map((l) => l.trim()).filter(Boolean);
+    // Convert Markdown pipe tables into semantic table blocks for accessible HTML rendering.
+    if (lines.length >= 2 && lines[0].includes("|") && /^\|?\s*:?-{3,}/.test(lines[1])) {
+      const cells = (line: string) => line.replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
+      const headers = cells(lines[0]);
+      const rows = lines.slice(2).filter((line) => line.includes("|")).map(cells);
+      if (headers.length > 1 && rows.length) {
+        out.push({ kind: "table", headers, rows });
+        continue;
+      }
+    }
     if (lines.length > 0 && lines.every((l) => /^[-*•]\s+/.test(l))) {
       out.push({ kind: "list", items: lines.map((l) => l.replace(/^[-*•]\s+/, "")) });
       continue;
