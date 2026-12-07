@@ -14,12 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
       - name: Ask the API
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           oidc="$(curl --fail-with-body --silent --show-error --max-time 15 \
             -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=deal-intelligence-api" | jq -er '.value')"
           echo "::add-mask::${oidc}"
-          curl --fail-with-body --silent --show-error --max-time 60 -H "Authorization: Bearer ${oidc}" \
-            "https://api.deal-intelligence.app/api/cron/billing-status" | jq .
+          ACTIONS_OIDC_TOKEN="$oidc" python scripts/hetzner_api_call.py /api/cron/billing-status | jq .
