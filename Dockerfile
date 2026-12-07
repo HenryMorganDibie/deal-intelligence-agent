@@ -1,3 +1,4 @@
+# API image is built on GitHub Actions and transferred to Hetzner; never build it on the 1 GB host.
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
