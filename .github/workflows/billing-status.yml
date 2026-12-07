@@ -1,30 +1,32 @@
 name: Billing status
 
-# Run by hand: asks the API whether the Paystack key works and which currencies the Paystack account holds, so
-# dollar billing is switched on only once the account accepts USD. Prints no secret and no amounts.
+# Run by hand: checks whether the Paystack key works and which currencies the account holds.
+# The key stays in GitHub Actions secrets and is never printed.
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+      DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+      PAYSTACK_SECRET_KEY: ${{ secrets.PAYSTACK_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - name: Ask the API
-        env:
-          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
-          HETZNER_USER: ${{ secrets.HETZNER_USER }}
-          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
-          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
-        run: |
-          set -euo pipefail
-          oidc="$(curl --fail-with-body --silent --show-error --max-time 15 \
-            -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
-            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=deal-intelligence-api" | jq -er '.value')"
-          echo "::add-mask::${oidc}"
-          ACTIONS_OIDC_TOKEN="$oidc" python scripts/hetzner_api_call.py /api/cron/billing-status | jq .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install the API's dependencies
+        run: pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Check Paystack configuration
+        run: python scripts/run_cron.py /api/cron/billing-status
