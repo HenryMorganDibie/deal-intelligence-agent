@@ -91,7 +91,7 @@ export function answerBlocks(answer: string): Block[] {
     const md = /^#{1,4}\s+(.+)$/.exec(para);
     if (md) { out.push({ kind: "heading", text: md[1].replace(/\*\*/g, "").trim() }); continue; }
     const words = para.split(/\s+/).length;
-    const bold = /^\*\*([\\s\\S]+)\*\*:?$/.exec(para);
+    const bold = /^\*\*([\s\S]+)\*\*:?$/.exec(para);
     if (bold && words <= 12 && para.length <= 120) { out.push({ kind: "heading", text: bold[1].trim() }); continue; }
     const displayPara = bold ? bold[1].trim() : para;
     if (paragraphLines.length === 1 && words <= 8 && para.length <= 70 && !CITE.test(para) && !/[.:;!?,]$/.test(para)) {
