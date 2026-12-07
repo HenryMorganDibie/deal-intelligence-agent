@@ -31,7 +31,7 @@ try:
         sys.stdout.write(response.read().decode("utf-8"))
 except urllib.error.HTTPError as error:
     body = error.read().decode("utf-8", "replace")
-    sys.stderr.write(f"API returned HTTP {error.code}: {body[:1200]}\\n")
+    sys.stderr.write(f"API returned HTTP {error.code}: {body[:1200]}\n")
     raise SystemExit(22)
 """
 
@@ -45,7 +45,7 @@ def main() -> int:
     path = args.path
     cron_route = path.startswith("/api/cron/")
     data_route = path.startswith("/api/deals") or path.startswith("/api/events")
-    if not (cron_route or data_route) or ".." in path or "\\n" in path:
+    if not (cron_route or data_route) or ".." in path or "\n" in path:
         parser.error("Only /api/cron/*, /api/deals*, and /api/events* GET routes are accepted")
 
     token = os.environ.get("ACTIONS_OIDC_TOKEN", "").strip() if cron_route else ""
@@ -73,8 +73,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="deal-intel-ssh-") as directory:
         key_path = Path(directory) / "deploy_key"
         hosts_path = Path(directory) / "known_hosts"
-        key_path.write_text(private_key.rstrip() + "\\n", encoding="utf-8")
-        hosts_path.write_text(known_hosts.rstrip() + "\\n", encoding="utf-8")
+        key_path.write_text(private_key.rstrip() + "\n", encoding="utf-8")
+        hosts_path.write_text(known_hosts.rstrip() + "\n", encoding="utf-8")
         key_path.chmod(0o600)
         hosts_path.chmod(0o600)
         command = [
