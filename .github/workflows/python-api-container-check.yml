@@ -14,6 +14,7 @@ on:
       - "requirements.txt"
       - ".github/workflows/python-api-container-check.yml"
       - ".github/workflows/deploy-hetzner-api-preview.yml"
+      - ".github/workflows/build-hetzner-api.yml"
       - "scripts/hetzner_api_call.py"
       - ".github/workflows/content-drafts.yml"
       - ".github/workflows/review-labels-import.yml"
@@ -94,6 +95,7 @@ jobs:
             .github/workflows/cloud-run-api-preview.yml \
             .github/workflows/python-api-container-check.yml \
             .github/workflows/deploy-hetzner-api-preview.yml \
+            .github/workflows/build-hetzner-api.yml \
             .github/workflows/content-drafts.yml \
             .github/workflows/review-labels-import.yml \
             .github/workflows/billing-status.yml \
