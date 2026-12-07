@@ -1,9 +1,8 @@
 name: Market snapshot
 
-# Records the day's quotes for every exchange, the benchmark indices and dollar rates. The Vercel cron runs it
-# every weekday after the African closes, from Paris, because some exchange sites (Tunis) answer only European
-# addresses; this workflow runs it on demand (a first snapshot, or a missed day). The instruments refresh runs
-# here on GitHub's runner.
+# Records the day's quotes for every exchange, the benchmark indices and dollar rates. This workflow runs it
+# on demand through the private Hetzner API container; the container is in Europe, which is important for
+# exchange sources that reject requests from US-hosted GitHub runners.
 on:
   workflow_dispatch:
 
@@ -32,17 +31,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Record the snapshot (on Vercel, from Paris)
+      - uses: actions/checkout@v4
+      - name: Record the snapshot through the private Hetzner API
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           oidc="$(curl --fail-with-body --silent --show-error --max-time 15 \
             -H "Authorization: Bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=deal-intelligence-api" | jq -er '.value')"
           echo "::add-mask::${oidc}"
-          curl --fail-with-body --silent --show-error --max-time 290 \
-            -H "Authorization: Bearer ${oidc}" -H "Accept: application/json" \
-            "https://api.deal-intelligence.app/api/cron/market-snapshot"
-      - uses: actions/checkout@v4
+          ACTIONS_OIDC_TOKEN="$oidc" python scripts/hetzner_api_call.py --timeout 320 /api/cron/market-snapshot
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
