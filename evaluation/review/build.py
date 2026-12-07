@@ -22,6 +22,7 @@ import json
 import os
 import random
 import re
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -102,6 +103,14 @@ def _get(url: str) -> dict:
     secret = os.environ.get("DEAL_INTEL_API_SECRET", "").strip()
     if secret:
         headers["X-Deal-Intel-Client"] = secret
+    if os.environ.get("DEAL_INTEL_USE_HETZNER_SSH") == "1":
+        parsed = urllib.parse.urlsplit(url)
+        path = parsed.path + (("?" + parsed.query) if parsed.query else "")
+        result = subprocess.run(
+            [sys.executable, "scripts/hetzner_api_call.py", path],
+            check=True, capture_output=True, text=True, timeout=330,
+        )
+        return json.loads(result.stdout)
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
         return json.loads(r.read())
 
