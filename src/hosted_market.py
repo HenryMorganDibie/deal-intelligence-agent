@@ -112,20 +112,26 @@ def _authorized_cron(request: Request) -> bool:
         client = PyJWKClient("https://token.actions.githubusercontent.com/.well-known/jwks")
         key = client.get_signing_key_from_jwt(token).key
         claims = jwt.decode(token, key, algorithms=["RS256"], audience="deal-intelligence-api", issuer="https://token.actions.githubusercontent.com")
+        workflow_paths = {
+            ".github/workflows/live-deal-ingestion.yml",
+            ".github/workflows/historical-backfill.yml",
+            ".github/workflows/review-labels-import.yml",
+            ".github/workflows/enrich-round-investors.yml",
+            ".github/workflows/market-snapshot.yml",
+            ".github/workflows/market-intraday.yml",
+            ".github/workflows/market-instruments.yml",
+            ".github/workflows/content-drafts.yml",
+            ".github/workflows/billing-status.yml",
+        }
+        allowed_refs = {"refs/heads/main", "refs/heads/cloudflare-migration-check"}
         allowed_workflows = {
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/live-deal-ingestion.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/historical-backfill.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/review-labels-import.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/enrich-round-investors.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/market-snapshot.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/market-intraday.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/market-instruments.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/content-drafts.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/billing-status.yml@refs/heads/main",
+            f"HenryMorganDibie/deal-intelligence-agent/{path}@{ref}"
+            for path in workflow_paths
+            for ref in allowed_refs
         }
         return (
             claims.get("repository") == "HenryMorganDibie/deal-intelligence-agent"
-            and claims.get("ref") == "refs/heads/main"
+            and claims.get("ref") in allowed_refs
             and claims.get("workflow_ref") in allowed_workflows
         )
     except Exception as exc:
