@@ -1,40 +1,156 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T19:32:15.124437+00:00",
+  "updated_at": "2026-12-07T01:12:02.825050+00:00",
   "current": {
-    "company": "Airtel Money",
-    "company_url": "/companies?name=Airtel%20Money",
-    "headline": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
-    "deal_type": "leadership_change",
+    "company": "Union Bank",
+    "company_url": "/companies?name=Union%20Bank",
+    "headline": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+    "deal_type": "regulatory_action",
     "amount_usd": null,
-    "country": "KE",
-    "sector": "telecom",
-    "announced": "2026-12-02",
-    "score": 48.5,
-    "independent_stories": 1,
+    "country": "NG",
+    "sector": "banking",
+    "announced": "2026-12-04",
+    "score": 60.24,
+    "independent_stories": 2,
     "transaction_records": 0,
-    "related_events": 1,
+    "related_events": 2,
     "reasons": [
-      "Corporate signal: leadership change",
-      "Event rule confidence: 0.75",
-      "1 distinct source-linked corporate event(s) found in the period",
+      "Corporate signal: regulatory action",
+      "Event rule confidence: 0.93",
+      "2 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "https://newstrends.co.ke/",
-        "title": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQlpfUlgxVTRSQWFLSDRmWnJkUXF5NmdtQm9WRlpUWHVSdXFvWmdBY0VwRDVSTllaTm1NSVJ4N1NfOGZLclhWeWMwdFVUQ3F1VExFQXJ4dXptTjVnQWU3dXY5NVVXNFFXOXVVMFNNZ21TOE5YSGxVU1pEa0VqNGE2ZFNZUm9oX1BpaEZ0dHJ3eU5vLXpyanBnenpvSmVjR1dUblRLLTMtVmNlUEI3TVdSS2lHUi1zQQ?oc=5",
-        "date": "2026-12-02",
+        "publisher": "Punch Nigeria",
+        "title": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+        "url": "https://punchng.com/arik-loan-efcc-investigator-faults-union-banks-debt-claim/?utm_source=rss.punchng.com&utm_medium=web",
+        "date": "2026-12-04",
+        "kind": "corporate_event"
+      },
+      {
+        "publisher": "ThisDay Nigeria",
+        "title": "N76bn Fraud Trial: EFCC Investigator Says No Direct Union Bank Loan to Arik Air, N71bn Debt Unsubstantiated",
+        "url": "https://www.thisdaylive.com/2026/12/03/n76bn-fraud-trial-efcc-investigator-says-no-direct-union-bank-loan-to-arik-air-n71bn-debt-unsubstantiated/",
+        "date": "2026-12-03",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-11-26",
-    "period_end": "2026-12-02",
-    "selected_at": "2026-12-03T19:32:15.121095+00:00",
+    "period_start": "2026-11-30",
+    "period_end": "2026-12-06",
+    "selected_at": "2026-12-07T01:12:02.822492+00:00",
     "selection_version": 5,
     "companies": [
+      {
+        "company": "Union Bank",
+        "company_url": "/companies?name=Union%20Bank",
+        "headline": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": "banking",
+        "announced": "2026-12-04",
+        "score": 60.24,
+        "independent_stories": 2,
+        "transaction_records": 0,
+        "related_events": 2,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "2 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Punch Nigeria",
+            "title": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+            "url": "https://punchng.com/arik-loan-efcc-investigator-faults-union-banks-debt-claim/?utm_source=rss.punchng.com&utm_medium=web",
+            "date": "2026-12-04",
+            "kind": "corporate_event"
+          },
+          {
+            "publisher": "ThisDay Nigeria",
+            "title": "N76bn Fraud Trial: EFCC Investigator Says No Direct Union Bank Loan to Arik Air, N71bn Debt Unsubstantiated",
+            "url": "https://www.thisdaylive.com/2026/12/03/n76bn-fraud-trial-efcc-investigator-says-no-direct-union-bank-loan-to-arik-air-n71bn-debt-unsubstantiated/",
+            "date": "2026-12-03",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-06",
+        "selected_at": "2026-12-07T01:12:02.822492+00:00",
+        "selection_version": 5
+      },
+      {
+        "company": "Beta Glass",
+        "company_url": "/companies?name=Beta%20Glass",
+        "headline": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "TZ",
+        "sector": null,
+        "announced": "2026-12-04",
+        "score": 55.09,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Nairametrics",
+            "title": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
+            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNXzB5Zmk2SW85dk1MWHFKM2tINUhabkJyeTVGQnRpakpkQ3BVekhEMDl2SmZxa1NCWHNONmZiVkdySGs0TzVoMlNvcHBXZzVBaG94Z2ZyMUpQRWNEVVJsNFZCTUhTaFBOLVdKaDlXOHBJMjNYZlVqeEVWTjBqTWRwQ1kyaE4xVXUwT1hLdDZaQ180TWR1M0FlZktn?oc=5",
+            "date": "2026-12-04",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-06",
+        "selected_at": "2026-12-07T01:12:02.822492+00:00",
+        "selection_version": 5
+      },
+      {
+        "company": "Wema Bank",
+        "company_url": "/companies?name=Wema%20Bank",
+        "headline": "Wema Bank profit beats forecasts as loan growth eyes N5.5 trillion",
+        "deal_type": "earnings_surprise",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": "banking",
+        "announced": "2026-12-03",
+        "score": 52.31,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.82",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "BusinessDay Nigeria",
+            "title": "Wema Bank profit beats forecasts as loan growth eyes N5.5 trillion",
+            "url": "https://businessday.ng/companies/article/wema-bank-profit-beats-forecasts-as-loan-growth-eyes-n5-5-trillion/",
+            "date": "2026-12-03",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-06",
+        "selected_at": "2026-12-07T01:12:02.822492+00:00",
+        "selection_version": 5
+      },
       {
         "company": "Airtel Money",
         "company_url": "/companies?name=Airtel%20Money",
@@ -44,7 +160,7 @@
         "country": "KE",
         "sector": "telecom",
         "announced": "2026-12-02",
-        "score": 48.5,
+        "score": 42.79,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +180,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-26",
-        "period_end": "2026-12-02",
-        "selected_at": "2026-12-03T19:32:15.121095+00:00",
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-06",
+        "selected_at": "2026-12-07T01:12:02.822492+00:00",
         "selection_version": 5
       },
       {
@@ -78,14 +194,14 @@
         "country": "NG",
         "sector": "oil_gas",
         "announced": "2026-12-01",
-        "score": 63.47,
-        "independent_stories": 2,
+        "score": 52.76,
+        "independent_stories": 1,
         "transaction_records": 0,
-        "related_events": 2,
+        "related_events": 1,
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
-          "2 distinct source-linked corporate event(s) found in the period",
+          "1 distinct source-linked corporate event(s) found in the period",
           "Selected from corporate-event monitoring, not the transaction headline feed"
         ],
         "sources": [
@@ -95,149 +211,40 @@
             "url": "https://businessday.ng/markets/article/ngx-suspends-10-price-limit-on-ipo-shares-ahead-of-dangote-refinery-listing/",
             "date": "2026-12-01",
             "kind": "corporate_event"
-          },
-          {
-            "publisher": "Nairametrics",
-            "title": "Nigerian stocks lost N7 Trillion as investors liquidate ahead of Dangote Refinery debut",
-            "url": "https://nairametrics.com/2026/11/26/nigerian-stocks-lost-n7-trillion-as-investors-liquidate-ahead-of-dangote-refinery-debut/",
-            "date": "2026-11-26",
-            "kind": "corporate_event"
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-26",
-        "period_end": "2026-12-02",
-        "selected_at": "2026-12-03T19:32:15.121095+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Sanlam",
-        "company_url": "/companies?name=Sanlam",
-        "headline": "Mike Brown joins Sanlam board amid retail banking push",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "ZA",
-        "sector": "banking",
-        "announced": "2026-12-01",
-        "score": 57.42,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "BusinessDay SA",
-            "title": "Mike Brown joins Sanlam board amid retail banking push",
-            "url": "https://www.businessday.co.za/companies/2026-12-02-mike-brown-joins-sanlam-board-amid-retail-banking-push/",
-            "date": "2026-12-01",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-26",
-        "period_end": "2026-12-02",
-        "selected_at": "2026-12-03T19:32:15.121095+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Nigeria Airways",
-        "company_url": "/companies?name=Nigeria%20Airways",
-        "headline": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": null,
-        "announced": "2026-11-30",
-        "score": 51.04,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Vanguard News",
-            "title": "Nigeria Airways pensioners: PenCom to probe unpaid entitlements",
-            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNeTVPWXo4TndNWW1wN2EzYmdFWjUzLVlMMTBmM0s0a1dqWnJaUGwtMzM0WHdleXJYS0YzVElhRnBoampEQl9xZ1AwdmZhekt6cjhmMW15aTFDYmJ2d2pEUGI1dkRWcTNMaGJ3VWVuSFJXeGJ3NFo2SjhxWl9NRnBqU2ZRRTAyNkZwMExhSGI5TVNleFZyMjhySVdkd2t4Tmgz0gGmAUFVX3lxTE1iQmRBSGRiUjU5OEZ1Sm0tdFpHNW91ODdkV3VUWFVhdWdoZGl5eU1Kbkl0MERhbGpvM2NJWVJMZTNNbGE4N09sV3JxVW1nSm5wVldiQV9jRFgwaUFSOXI1VjNiRUxqUVA4ZktYRmNBV0o2eTgwX1pkaWUzRjNKZVg5RE8ybXdPN0U1MWVabVNJd2RMNUV0allFVWExNURDd3hFQVBZcVE?oc=5",
-            "date": "2026-11-30",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-26",
-        "period_end": "2026-12-02",
-        "selected_at": "2026-12-03T19:32:15.121095+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "COCOBOD",
-        "company_url": "/companies?name=COCOBOD",
-        "headline": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "GH",
-        "sector": "agriculture",
-        "announced": "2026-11-30",
-        "score": 50.14,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "MyJoyOnline",
-            "title": "Expired Cocoa Inputs: Annoh-Dompreh demands criminal probe, says COCOBOD CEO should resign",
-            "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOHFCTW5idC1PTm0wWmF3MDR0LWNOOS05RWxJaWQtR3lIMWYzNGhBWjlRcDVsZ2p2aWdMckNucW9paERNMDVuX1g0NUQ3UWFTTm52Z2l4RUd6Q1hHMjk4aHhodk9jS2o1aWZFVFo2TTBOZUlJMVVCcHREelVQNXRmRU5sWlYwSzJIZEZyRHM0X2JXUU8xZlFzQUVVaUpkUUM3a3VSNXBITktXRG00bDVia0VqWTNSWVQ2?oc=5",
-            "date": "2026-11-30",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-11-26",
-        "period_end": "2026-12-02",
-        "selected_at": "2026-12-03T19:32:15.121095+00:00",
+        "period_start": "2026-11-30",
+        "period_end": "2026-12-06",
+        "selected_at": "2026-12-07T01:12:02.822492+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
-        "company": "Sasini",
-        "score": 49.54,
+        "company": "Sanlam",
+        "score": 51.71,
         "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.88",
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Société Générale",
-        "score": 44.74,
+        "company": "Nigeria Airways",
+        "score": 45.33,
         "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.72",
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "General Bank",
-        "score": 44.74,
+        "company": "COCOBOD",
+        "score": 44.43,
         "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.72",
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -8895,6 +8902,255 @@
           "reasons": [
             "Corporate signal: debt restructuring",
             "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Union Bank",
+      "company_url": "/companies?name=Union%20Bank",
+      "headline": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+      "deal_type": "regulatory_action",
+      "amount_usd": null,
+      "country": "NG",
+      "sector": "banking",
+      "announced": "2026-12-04",
+      "score": 60.24,
+      "independent_stories": 2,
+      "transaction_records": 0,
+      "related_events": 2,
+      "reasons": [
+        "Corporate signal: regulatory action",
+        "Event rule confidence: 0.93",
+        "2 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Punch Nigeria",
+          "title": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+          "url": "https://punchng.com/arik-loan-efcc-investigator-faults-union-banks-debt-claim/?utm_source=rss.punchng.com&utm_medium=web",
+          "date": "2026-12-04",
+          "kind": "corporate_event"
+        },
+        {
+          "publisher": "ThisDay Nigeria",
+          "title": "N76bn Fraud Trial: EFCC Investigator Says No Direct Union Bank Loan to Arik Air, N71bn Debt Unsubstantiated",
+          "url": "https://www.thisdaylive.com/2026/12/03/n76bn-fraud-trial-efcc-investigator-says-no-direct-union-bank-loan-to-arik-air-n71bn-debt-unsubstantiated/",
+          "date": "2026-12-03",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-11-30",
+      "period_end": "2026-12-06",
+      "selected_at": "2026-12-07T01:12:02.822492+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "Union Bank",
+          "company_url": "/companies?name=Union%20Bank",
+          "headline": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "banking",
+          "announced": "2026-12-04",
+          "score": 60.24,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Punch Nigeria",
+              "title": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+              "url": "https://punchng.com/arik-loan-efcc-investigator-faults-union-banks-debt-claim/?utm_source=rss.punchng.com&utm_medium=web",
+              "date": "2026-12-04",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "ThisDay Nigeria",
+              "title": "N76bn Fraud Trial: EFCC Investigator Says No Direct Union Bank Loan to Arik Air, N71bn Debt Unsubstantiated",
+              "url": "https://www.thisdaylive.com/2026/12/03/n76bn-fraud-trial-efcc-investigator-says-no-direct-union-bank-loan-to-arik-air-n71bn-debt-unsubstantiated/",
+              "date": "2026-12-03",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-30",
+          "period_end": "2026-12-06",
+          "selected_at": "2026-12-07T01:12:02.822492+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Beta Glass",
+          "company_url": "/companies?name=Beta%20Glass",
+          "headline": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "TZ",
+          "sector": null,
+          "announced": "2026-12-04",
+          "score": 55.09,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNXzB5Zmk2SW85dk1MWHFKM2tINUhabkJyeTVGQnRpakpkQ3BVekhEMDl2SmZxa1NCWHNONmZiVkdySGs0TzVoMlNvcHBXZzVBaG94Z2ZyMUpQRWNEVVJsNFZCTUhTaFBOLVdKaDlXOHBJMjNYZlVqeEVWTjBqTWRwQ1kyaE4xVXUwT1hLdDZaQ180TWR1M0FlZktn?oc=5",
+              "date": "2026-12-04",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-30",
+          "period_end": "2026-12-06",
+          "selected_at": "2026-12-07T01:12:02.822492+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Wema Bank",
+          "company_url": "/companies?name=Wema%20Bank",
+          "headline": "Wema Bank profit beats forecasts as loan growth eyes N5.5 trillion",
+          "deal_type": "earnings_surprise",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "banking",
+          "announced": "2026-12-03",
+          "score": 52.31,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.82",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay Nigeria",
+              "title": "Wema Bank profit beats forecasts as loan growth eyes N5.5 trillion",
+              "url": "https://businessday.ng/companies/article/wema-bank-profit-beats-forecasts-as-loan-growth-eyes-n5-5-trillion/",
+              "date": "2026-12-03",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-30",
+          "period_end": "2026-12-06",
+          "selected_at": "2026-12-07T01:12:02.822492+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Airtel Money",
+          "company_url": "/companies?name=Airtel%20Money",
+          "headline": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "telecom",
+          "announced": "2026-12-02",
+          "score": 42.79,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "https://newstrends.co.ke/",
+              "title": "Airtel Money Kenya Appoints Kenneth Gitonga as Managing Director Amid Market Share Growth",
+              "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOQlpfUlgxVTRSQWFLSDRmWnJkUXF5NmdtQm9WRlpUWHVSdXFvWmdBY0VwRDVSTllaTm1NSVJ4N1NfOGZLclhWeWMwdFVUQ3F1VExFQXJ4dXptTjVnQWU3dXY5NVVXNFFXOXVVMFNNZ21TOE5YSGxVU1pEa0VqNGE2ZFNZUm9oX1BpaEZ0dHJ3eU5vLXpyanBnenpvSmVjR1dUblRLLTMtVmNlUEI3TVdSS2lHUi1zQQ?oc=5",
+              "date": "2026-12-02",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-30",
+          "period_end": "2026-12-06",
+          "selected_at": "2026-12-07T01:12:02.822492+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Dangote",
+          "company_url": "/companies?name=Dangote",
+          "headline": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "oil_gas",
+          "announced": "2026-12-01",
+          "score": 52.76,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay Nigeria",
+              "title": "NGX suspends 10% price limit on IPO shares ahead of Dangote Refinery listing",
+              "url": "https://businessday.ng/markets/article/ngx-suspends-10-price-limit-on-ipo-shares-ahead-of-dangote-refinery-listing/",
+              "date": "2026-12-01",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-11-30",
+          "period_end": "2026-12-06",
+          "selected_at": "2026-12-07T01:12:02.822492+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Sanlam",
+          "score": 51.71,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Nigeria Airways",
+          "score": 45.33,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "COCOBOD",
+          "score": 44.43,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
