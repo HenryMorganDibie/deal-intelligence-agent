@@ -27,6 +27,6 @@
   "Nation Africa": {
     "url": "https://nation.africa/kenya/rss.xml/",
     "since": "2026-12-07",
-    "reason": "preferred RSS endpoint returned HTTP 404; trailing-slash official feed endpoint"
+    "reason": "preferred RSS endpoint returned HTTP 404; testing the trailing-slash official RSS endpoint"
   }
 }
