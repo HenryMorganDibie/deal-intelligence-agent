@@ -52,6 +52,7 @@ services:
       NODE_ENV: production
       PORT: "3000"
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.deal-intelligence.app}
+      API_INTERNAL_ORIGIN: http://api:8080
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://deal-intelligence.app}
       SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in the protected env file}
       SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in the protected env file}
