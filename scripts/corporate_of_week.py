@@ -82,14 +82,11 @@ def request_json(url: str) -> dict:
     secret = os.environ.get("DEAL_INTEL_API_SECRET", "").strip()
     if secret:
         headers["X-Deal-Intel-Client"] = secret
-    if os.environ.get("DEAL_INTEL_USE_HETZNER_SSH") == "1":
+    if os.environ.get("DEAL_INTEL_USE_LOCAL_API") == "1":
         parsed = urlsplit(url)
         path = parsed.path + (("?" + parsed.query) if parsed.query else "")
-        result = subprocess.run(
-            [sys.executable, "scripts/hetzner_api_call.py", path],
-            check=True, capture_output=True, text=True, timeout=330,
-        )
-        payload = json.loads(result.stdout)
+        from scripts.local_api import get_json
+        payload = get_json(path)
     else:
         req = Request(url, headers=headers)
         with urlopen(req, timeout=30) as response:
