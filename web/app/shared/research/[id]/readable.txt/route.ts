@@ -9,11 +9,29 @@ function plainText(brief: SharedResearch): string {
     briefKind(brief.question),
     `Published: ${researchedOn(brief.researched_at) ?? "Date not supplied"}`,
     "",
-    brief.answer.replace(/\*\*/g, "").replace(/^#{1,6}\s+/gm, "").trim(),
-    "",
-    `Sources (${brief.evidence.length})`,
   ];
 
+  for (const block of answerBlocks(brief.answer)) {
+    if (block.kind === "heading") {
+      lines.push("", block.text, "");
+    } else if (block.kind === "paragraph") {
+      lines.push(block.text.replace(/\\*\\*/g, ""));
+    } else if (block.kind === "list") {
+      for (const item of block.items) lines.push(`- ${item}`);
+    } else {
+      lines.push("", block.headers.join(" | "));
+      lines.push("-".repeat(Math.min(120, block.headers.join(" | ").length)));
+      block.rows.forEach((row, index) => {
+        lines.push(`Record ${index + 1}`);
+        block.headers.forEach((header, column) => {
+          lines.push(`  ${header}: ${row[column] ?? "Not stated"}`);
+        });
+      });
+      lines.push("");
+    }
+  }
+
+  lines.push("", `Sources (${brief.evidence.length})`);
   for (const item of brief.evidence) {
     lines.push(
       "",
@@ -30,7 +48,7 @@ function plainText(brief: SharedResearch): string {
   }
 
   lines.push("", "Prepared by Deal Intelligence.", "This is a public, source-linked research brief. Verify material claims against the cited original sources.");
-  return lines.join("\n");
+  return lines.join("\\n");
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
