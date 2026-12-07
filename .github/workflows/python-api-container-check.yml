@@ -16,6 +16,7 @@ on:
       - ".github/workflows/deploy-hetzner-api-preview.yml"
       - ".github/workflows/build-hetzner-api.yml"
       - "scripts/hetzner_api_call.py"
+      - "scripts/run_cron.py"
       - ".github/workflows/content-drafts.yml"
       - ".github/workflows/review-labels-import.yml"
       - ".github/workflows/billing-status.yml"
@@ -83,7 +84,7 @@ jobs:
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: Compile the private API helper
-        run: python -m py_compile scripts/hetzner_api_call.py
+        run: python -m py_compile scripts/hetzner_api_call.py scripts/run_cron.py
 
       - name: Lint migration and hosting workflows
         run: |
