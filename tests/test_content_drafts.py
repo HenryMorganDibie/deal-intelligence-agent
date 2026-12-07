@@ -1,5 +1,7 @@
 from datetime import date
 
+import httpx
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -92,18 +94,30 @@ def client():
     return TestClient(app)
 
 
-def test_nothing_is_sent_without_a_recipient(cron, monkeypatch):
-    monkeypatch.delenv("CONTENT_DRAFTS_TO", raising=False)
+def test_nothing_is_sent_without_an_owner_account(cron, monkeypatch):
+    monkeypatch.delenv("DEAL_INTEL_OWNER_USER_ID", raising=False)
     r = client().get("/api/cron/content-drafts")
     assert r.status_code == 200 and r.json()["sent"] is False and cron == []
 
 
-def test_sends_once_per_day_to_the_configured_owner(cron, monkeypatch):
-    monkeypatch.setenv("CONTENT_DRAFTS_TO", "owner@example.com")
+def test_sends_once_to_the_owner_account_email_from_supabase(cron, monkeypatch):
+    monkeypatch.setenv("DEAL_INTEL_OWNER_USER_ID", "owner-user-id")
+    monkeypatch.setattr(hm, "_rpc_sync", lambda fn, args, timeout=30:
+                        httpx.Response(200, json="owner@example.com",
+                                       request=httpx.Request("POST", "https://supabase.test")))
     r = client().get("/api/cron/content-drafts")
     assert r.json()["sent"] is True and cron[0][0] == "owner@example.com"
     client().get("/api/cron/content-drafts")
     assert cron[0][2] == cron[1][2]          # same idempotency key: the provider delivers it once
+
+
+def test_does_not_send_if_owner_email_is_unconfirmed(cron, monkeypatch):
+    monkeypatch.setenv("DEAL_INTEL_OWNER_USER_ID", "owner-user-id")
+    monkeypatch.setattr(hm, "_rpc_sync", lambda fn, args, timeout=30:
+                        httpx.Response(200, json=None,
+                                       request=httpx.Request("POST", "https://supabase.test")))
+    r = client().get("/api/cron/content-drafts")
+    assert r.status_code == 200 and r.json()["sent"] is False and cron == []
 
 
 def test_requires_a_scheduled_caller(monkeypatch):
