@@ -93,11 +93,11 @@ jobs:
             .github/workflows/cloudflare-python-api-preview.yml \
             .github/workflows/cloud-run-api-preview.yml \
             .github/workflows/python-api-container-check.yml \
-            .github/workflows/deploy-hetzner-api-preview.yml \\
-            .github/workflows/content-drafts.yml \\
-            .github/workflows/review-labels-import.yml \\
-            .github/workflows/billing-status.yml \\
-            .github/workflows/market-instruments.yml \\
+            .github/workflows/deploy-hetzner-api-preview.yml \
+            .github/workflows/content-drafts.yml \
+            .github/workflows/review-labels-import.yml \
+            .github/workflows/billing-status.yml \
+            .github/workflows/market-instruments.yml \
             .github/workflows/market-snapshot.yml
 
       - name: Validate Oracle Compose and Tunnel configuration
