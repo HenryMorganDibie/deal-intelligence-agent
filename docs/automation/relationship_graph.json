@@ -2759,6 +2759,54 @@
     "sonatel group": {
       "name": "Sonatel Group",
       "kind": "organization"
+    },
+    "afc capital partners": {
+      "name": "AFC Capital Partners",
+      "kind": "organization"
+    },
+    "gridworks": {
+      "name": "Gridworks",
+      "kind": "organization"
+    },
+    "africa finance corporation": {
+      "name": "Africa Finance Corporation",
+      "kind": "organization"
+    },
+    "afc": {
+      "name": "AFC",
+      "kind": "organization"
+    },
+    "african power developer gridworks": {
+      "name": "African Power Developer Gridworks",
+      "kind": "organization"
+    },
+    "acp": {
+      "name": "ACP",
+      "kind": "organization"
+    },
+    "egypt investment plans": {
+      "name": "Egypt investment plans",
+      "kind": "organization"
+    },
+    "psg achraf hakimi": {
+      "name": "PSG. Achraf Hakimi",
+      "kind": "organization"
+    },
+    "franprix et monoprix": {
+      "name": "Franprix et Monoprix",
+      "kind": "organization"
+    },
+    "comium": {
+      "name": "Comium",
+      "kind": "organization"
+    },
+    "sonatel of senegal": {
+      "name": "Sonatel of Senegal",
+      "kind": "organization"
+    },
+    "groupe sonatel": {
+      "name": "Groupe Sonatel",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8449,6 +8497,16 @@
           "title": "Kenya’s Premier League legend Victor Wanyama buys Nairobi City Stars",
           "publisher": "Inside World Football",
           "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRlVaRm1pTVpxU3EzcmpKV0Z0cXJNMGRoalI5OG5rMmNCMWgwejJNUW1BQUdLaHVtQnJHY0l3YVVkelI4c3Budk42WGctYVU5ZXZMaTIwV0JmWGlzR04tWlF4Qmd2YnlGTE1OQnBYTFMtcF9QZDV5MDZVRFhCdms0U3duLV9TOFV3emVuRmI3ZVl1c0FmNDdCSUl1akphZ0pUMXRFMlZ4NlVMZDhodVFvcFZ6QXNCZw?oc=5"
+        },
+        {
+          "title": "Victor Wanyama Takes Over Nairobi City Stars",
+          "publisher": "cwibc.co.id",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAtblJ0c2FLMklHdWk4TU5jYkVJXzV0NjRqN0FhNE1vR1JYdDl2UDg5ME9LNWpwUUVBTkhxZHJWLWdfOGtHYXc3TEpPWU42SkFBbTJEV1dCeWt3VUdELU5Vb3RB?oc=5"
+        },
+        {
+          "title": "Victor Wanyama Takes Over Nairobi City Stars in Kenya",
+          "publisher": "SuaraGarut.ID",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB1SmNmZ3dEanR3UGZjQzBBbGdpbmwxWkhZYkNuTWdYcnJNc04yTjdpVnVnZzRCdXpoY2FHbC1PZjBDTFNJSzREM2hrNzFYZ1VaSFpCcFVlWGUydHJOd3BKMEs2cG8?oc=5"
         }
       ]
     },
@@ -9728,6 +9786,11 @@
           "title": "Toyota Tsusho invests in HyIron, a producer of hydrogen-based DRI in Namibia",
           "publisher": "SteelRadar",
           "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNGRLYnBDaVgxS0ZSa0N0WVJmNHZVOHAwT2RfbHlPSW5mMzZxN2xjQnF5WG9CZTFKT0lDLTdFU19NQ19ldV9acXNfXzJtV2c4d21MX3hzZ2lVbFB3Z2l4NnRFMVl4ai1ZOGs0aW41dWFFTVFzQ1d5MS1sNTVfSjY1ZzhBOWR2cGpfRlpQTWNiUkVlQ1Z4cGs4Y2V4djhWV05UVWNNVmJOaV93Y2pXWThQQlNB?oc=5"
+        },
+        {
+          "title": "Toyota Tsusho invests in HyIron to support green hydrogen-based DRI production in Namibia",
+          "publisher": "SteelOrbis",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOY04ydXJuaHlMQVliSmZRRnB2VjZ0b0VzNGM0LXNQRFdudm9ERy04WHRweVhpSkdrZ1FtWTVOSmdaZHJIVXpacUVubWhueVVZMHU1R3FUNGpyemh4VnRONG54dkZCZnIxeUxZd3dsdElEbU02N0lNakttbVBGd1RlREhCUDVqNHdFanZCQjZQYTFZQU5LWmdzNDk4ZG00aW5qTmVsQjdudWpuSHJGUE1rSmpOc0lMRHUwRk9vbFFLZHRwd3FuOVBYdzd6Sk5hVkY1OUdnMWFmZEd2NVVOZUVqVktIdjR0QQ?oc=5"
         }
       ]
     },
@@ -9784,6 +9847,11 @@
           "title": "El-Sisi Backs Dangote’s Investment Plans In Egypt",
           "publisher": "New Telegraph",
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPb0ZxTDhtYU84YW94ZUFGbHJEZjl3R1JKSXZobGU0QzlvcHdGbGlUOEp2WktFelVvdmo5Y3ZVU05qWTR0LUFEUVVoUUMxdHBGcEE0QXRfaEVRVTVLT2dhUVJGWllPa1VtbkVfZ2hyNUtHc3NUYlZGQmFjN0xTcW16MHhR?oc=5"
+        },
+        {
+          "title": "El-Sisi Backs Dangote’s Investment Plans In Egypt",
+          "publisher": "Arise News",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE12R0hIVzhfMWhwWkp2RFhrNXZaOWkyZ2RWUXRYWmlBT2JUVzRCR3J2TjJVRU1lRE1meTdQYklWU25iRGFJTk5nUndCb3R5ZC1VTlVFck5JYmZzOENaRGRzbjlLTWdJYTV1NUZMY3BDdTNxaHc1RU1nRVVB?oc=5"
         }
       ]
     },
@@ -9798,6 +9866,21 @@
           "title": "Sonatel acquires 35% stake in Comium Gambia",
           "publisher": "Socialnetlink",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQ2xMdlZwLWpNZHBvNnYwMUNCQms3bEp4QzZfaUZiZHVDbXZ1SmZIaHhweGM5RHk5THpVS0UtRXhDZDBWXzFtNVpaM21mV29MNXM2cUFoSzRERXpsRURCc1g2VFZERFRHdjRIQm9qVm9pNlhNeFBkNzZKancyZW9tUWZjYWJDb1U?oc=5"
+        },
+        {
+          "title": "Télécoms : Sonatel acquiert 35 % de Comium Gambia et vise une prise de contrôle intégrale",
+          "publisher": "Financial Afrik",
+          "url": "https://www.financialafrik.com/2026/12/08/telecoms-sonatel-acquiert-35-de-comium-gambia-et-vise-une-prise-de-controle-integrale/"
+        },
+        {
+          "title": "Télécoms : Sonatel acquiert 35 % de Comium Gambia et vise le contrôle total de l'opérateur",
+          "publisher": "Sika Finance",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMnkwdVpnSkJwb1kzUXpFbHpLX0hLb3FWMnlTN2lqcWVQaWFrRUh4OW9kWTgxQmsyRXZMMzhldFBERE5xZ1BleW5sQ1JGWWxVbGdKZWRpaWtDa0FUcXhvT2Iya3FDYmttSGRRTDZsRGFON3piVHdlZ1c5Z2lDR1hhbFBuWTFoanhXZl9NY2pTVUtYZ3NNcFBqdC1WRWpmbXkwb29mNHBCZjlSQldpQUxxMUhyclpzV280NG9OZzZFc0dLODFoekxZ?oc=5"
+        },
+        {
+          "title": "Télécommunications : Sonatel acquiert 35 % de Comium Gambia et prépare son expansion sur le marché gambien",
+          "publisher": "DAKARACTU.COM",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNM3Vmb2tOUF80SGQ2VHhJcXhvSk1XdG83MlVtd3R4U3l4Vnl4OUJEd1JSd05ZY2NzZlFLZEtQb1VnbS1NY1pjdVN1ZVUzdkZRR01QaGhkWWlpTGU3OVZEbk50Q1VxUEFGcEI1TnhIUFZMdE1lRy1GS1g1S0RTVXZoLW5xekRSTWpaellnUnA3SGx5dTYtU2hVLWM0RTVYVDZpcFZpRDRDZzBrTWM0cEtfVUtHZ3RPY09tSVhiMU5OTVBSNC00Tzc3VFd2RUg0ai1iZEZvRjNJNlk?oc=5"
         }
       ]
     },
@@ -9812,6 +9895,16 @@
           "title": "Telecoms: The Sonatel Group acquires a 35% stake in Comium Gambia and aims for full control",
           "publisher": "Seneweb",
           "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQYkczQjV1WjY1TFI3bzV1Y3dQdDAxTi15S29LUWtJdHdPanFsazdHdDBCZGlQWTYxUEtBSVlReFhFcUZhMUxCMzlqYTJ2QVFjNy1QcEtTUlduQTk2VktmY3d5SEhmanE5dGxpemtYM0xYWWU3Zi1KWVFCdHQ3cFh6Z1BhZ1JqRmlRalBJWXlSQU5WcEZMelNZOXFJbGtHMjZGMzlUYVh2X3BLbHp2SDJOM1B6MzVuRGFoNV8wak00bTJNRHJsLUNXNXcwdy1zQmVwYlBPTC1FM19RQVY3d19PdVVFTm4xbXNZMC13T0FSbUlPbzJfUXRaYmcyb2xlS3lKWWc?oc=5"
+        },
+        {
+          "title": "Sonatel Group to acquire 35% stake in Comium Gambia",
+          "publisher": "Developing Telecoms",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLVNXaEVYaVZFZVp4R3N1RVZXcDBuWEplSHYyMndydDNWcFJPU0ZZRC1ZUUJtS1AxNmNiY3ZwODBXQ0lRMHNocWNDVERaalNmYm5BeTdzRVRMWkFaMmVKakpicDk1VjItWlNKS1ZLQ3VrR2puNVdjYnJZbVQtOEswN09SR3ZMeFQ0YlhlYjlmM1VtLTZ6aEhjNEotOHFEWE01ZHMyVExrQndhRkZsQ3U2VWJLQmY4TE9tbDdaa1NYTXY?oc=5"
+        },
+        {
+          "title": "Sonatel Group to acquire 35% of Comium Gambia",
+          "publisher": "Connecting Africa",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMWVDdkZ6eG83b0JvQW9GeF9IeXl4bERJTDlhQUdpN2FwSUhmb2hjdlRhT1dqTXhPeDFiNi1VN1RYYXZxVFpHSVNSMzFiNXNWQ2huLWxCdnl3bXdvQlc1ZEFFSjNGZDV2YTBCMXRBYWE3eEs5ZzczSmlIQzIyRmJxZkxiRUhaT3dKUFZicGlwb3lVZw?oc=5"
         }
       ]
     },
@@ -9828,7 +9921,210 @@
           "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONHV5WjIybThWcDhraHJxRVB1VnNTZUlzTWNMNk5sMHFfWnFYOHFDVHIxZHAycUQ5dEtKcVhNUG9pc0I5WGVMS0xGNHc2LW5hc282TFItek95M2dtOHB3MXpOTm8yTWd6c0pWcWdHNlFuNHhaRWlnSnZVNmFKZExEeHBkMFVEVGxEVW05UWUwaXFydW5u?oc=5"
         }
       ]
+    },
+    "87b6511672d7c6cc1b21": {
+      "id": "87b6511672d7c6cc1b21",
+      "from": "afc capital partners",
+      "to": "gridworks",
+      "type": "equity_funding",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "Africa Finance Corporation (AFC) and AFC Capital Partners to invest US$306 million in Gridworks to accelerate electrification across Africa",
+          "publisher": "Africa Finance Corporation (AFC)",
+          "url": "https://africafinancecorporation.africa-newsroom.com/press/africa-finance-corporation-afc-and-afc-capital-partners-to-invest-us306-million-in-gridworks-to-accelerate-electrification-across-africa?lang=en"
+        },
+        {
+          "title": "AFC, AFC Capital Partners to Invest US$306m in Gridworks to Accelerate Electrification Across Africa",
+          "publisher": "Arbiterz",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQNExHeXZsanhGdWFZVC1oNXphVU96cVh4c0tTRVFlbnpUWFJTdG1zR3kzdWxiNFdORFk5WGx1X2pNZ0pjMjBQM3JWaUhUcTNydU9iYVBza0dTck14VHpfTFpBRGtaT09wT2g3OVItWDA2d2xId2Z2c1A5V1dBZGdleThvRXZTSDVpaWtEN0xiZlVpczh3UG0tNDd6T0htVXBlQmFYMjN0MmJXUmtUdlhMQ2paa0NqNlhmWjEtRA?oc=5"
+        }
+      ]
+    },
+    "38a0720f4eff1759e563": {
+      "id": "38a0720f4eff1759e563",
+      "from": "africa finance corporation",
+      "to": "gridworks",
+      "type": "acquisition",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "Africa Finance Corporation buys majority stake in Gridworks",
+          "publisher": "African Energy",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQNHQxdm9LaW1UWE5iRGNOTV9NdzBPd2NOc0R3WVY1SFk2XzloYUpjR2piTGFvbGtMTDl2Q0FXaUVEeEI1M3lSWXZ1TUxZaUtMUktpNmZFdUV4UTRyY04xUks4aXJzQnJEYU8wTnVXeWlDLXF1WDFsNDRrZ3RpNzl2UGVscnZqbzlQYTdmbDhqRzJkSVMteUxVT09pZVVEYlJzQ0FodGdYS0VKZw?oc=5"
+        }
+      ]
+    },
+    "572cfd1af8b651247aae": {
+      "id": "572cfd1af8b651247aae",
+      "from": "afc",
+      "to": "gridworks",
+      "type": "equity_funding",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "AFC invests $306m in African grid developer Gridworks",
+          "publisher": "IPE Real Assets",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPOFlOaXg5WHFxUzJqTFZaSzhKQTZCT09iUk53VGFUTmpEUE40OS1VWl9oWjlFN0VpWDM3ekxNUGRNU254NzQ3MjZXVmVLZUpfSlJwV3gtemJ3UHIzbVQxbVdpSGFaQTUwOWRiYzJNYmNkQXlOSE12WEdZX3FESWx6REloRjlqN3pfbFNnWko3ZGh3N2EyQ1dNeWtwMkNSeWNWLWhF?oc=5"
+        },
+        {
+          "title": "AFC announces $306 million investment in Gridworks for electrification across Africa",
+          "publisher": "Peoples Gazette Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNek9LVkxxOTVxTFhhdkQybHA5LWtMbzlEblN2X1ZCSXJialRWZkFPV0JpMGgyX0R0bS1lZWpkQWw3NndUeFhJZG5ROGRGZTBGNTM5MnR2WTdXZGlRZlFGN3FJYU5XbjNoYWhaVm9xU2ZyRmsyN0tOWW5UR0xrN1Y0SmhOWHR4ekJnQW9lMFlZakVDdXJHOWpsS2FnVDJWWTg1Z19wUVhkREJIQWs?oc=5"
+        },
+        {
+          "title": "AFC to Invest $306 Million in Gridworks to Expand Africa’s Electricity Networks",
+          "publisher": "Ethiopian Business Review",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNdklpbUg1NGJNeEx1b3ZzYnlQeW8tX3NxTHhmbHNzS1BvM04zcWtCM2M4RktSdmJjNkVNVkJfTGhRVnBocm9vUVprdlJPRkVaUVR0WVpyM1VLa0lKWnc3SjFKdGtwTUE1aWhSQ2RndlAzNXlkLVFzYllzeFE2X0VkTUM4MlNBU0x5MUZDOTZZQjdmSmNfUWZwSnNheDNxdkdwNXpKSWJ2eFlxMWtvdmY0dEpGd3I?oc=5"
+        }
+      ]
+    },
+    "a4f15de8631e3cec9b52": {
+      "id": "a4f15de8631e3cec9b52",
+      "from": "afc",
+      "to": "gridworks",
+      "type": "acquisition",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "AFC takes majority stake in Africa grid developer Gridworks in $306M deal",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObm13cVdYaUdvdTJOekY4RWVmYmxtNlc2QXhQNEVEMlk1WVE2WlJjUGFuQUZfRGxxVUdCaUtZWUJHWGVSSnQ2UEE1anJKN2Y4ZTVmT0stVGhXdkZzZ0hlN25CRC1odm1MVC1GcnZ2YWRib0dPNWlIRjJvOTQ4ZE1sbnpyenBNXzVIMlU4Z1NETjFUaTZPSjNmR1ZKU19qOGFMaHEzSXhqNW9UQQ?oc=5"
+        },
+        {
+          "title": "AFC takes majority stake in Gridworks for US$306m",
+          "publisher": "Africa Business Communities",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdGJPRG1QZUVBTHR1QXRxMkp5alZDei1hRl9GWEN5UWd1WUE5MXdudFNtZFVoX2RLdWo0RFRUMURXOGZOemU4YXp4R0pMOGNqeHBXYTc3dklBNzNaTmxWZGFBcmFodDlVOEtfeVlpanlxX3ZCcXAxUXM5empZOUg3M3dTUVJLaUZ6WDZyOHdGNmY2UFhrMjU3M0s3Zw?oc=5"
+        }
+      ]
+    },
+    "56992abbb9148e7b14aa": {
+      "id": "56992abbb9148e7b14aa",
+      "from": "afc",
+      "to": "african power developer gridworks",
+      "type": "equity_funding",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "AFC Invests $306 Million in African Power Developer Gridworks",
+          "publisher": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPa1AzMGIxQjdoX0JOUEVHNF92YTRoa3d5U3FjZXpTNk40SV8tMWNaYjVrWTg0Q0NMd3N4SHVHbDM4TjdhRGY4NXdfWXgyMFhGc3RyZWVpSHFvdVVnWE1KcjNqZU1qeW1nLThtWW9ISkYyZ1JVbXlNeE1qMzU0SlZxemEtbVJ3ZFZOQTVBNG45ZzVjUzA4emZrR0wwaFFYYTBMbWZSMVFlaE1SbFZPc3I3YQ?oc=5"
+        }
+      ]
+    },
+    "6258cf11c6b4ee5895d8": {
+      "id": "6258cf11c6b4ee5895d8",
+      "from": "acp",
+      "to": "gridworks",
+      "type": "equity_funding",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "AFC, ACP to invest $306m in Gridworks for electrification across Africa",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONk85UUg5alNzdzU0SmJiYm9USnE0cGNMUFVVbk13djNXUXFKWmhvZGtvenRSTFRyVTJlR1ZGVFZjVEdVY0F6TGJxc0lfeFhxT3g3R0VnYjQyTUNZdVRzM29vbzFMa2hSRmZTR1lpRVVsLWNtTkt1ODBVY0I4ejdTUXF1eEtmc2d6ZnlqTVFTSHFkeTZBMU1jSW5LWnp0MHp3S041THgxUjQ5TDBfaVNPY3Nxd2dZZw?oc=5"
+        }
+      ]
+    },
+    "3effd69e6185ec0a795e": {
+      "id": "3effd69e6185ec0a795e",
+      "from": "el sisi",
+      "to": "egypt investment plans",
+      "type": "equity_funding",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "El-Sisi backs Dangote’s Egypt investment plans",
+          "publisher": "Daily Trust",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE84SDhuTy1IS2FoSEJIaG1BaTk1RDJuR1RvdkJod1dpc0Q3MER2dWJjN3NQdEM3RmthRVVxdGowWjJrQlZ4MllSTmh6WHBLcGpPNUJNNUx0WF9pcnh4anp4ejVDMGZEZVJuYTJuR0xlTU9BUEs2aVQ3UA?oc=5"
+        }
+      ]
+    },
+    "5a87d37ebc4ed3d99789": {
+      "id": "5a87d37ebc4ed3d99789",
+      "from": "psg achraf hakimi",
+      "to": "franprix et monoprix",
+      "type": "equity_funding",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "PSG. Achraf Hakimi investit dans Franprix et Monoprix au Maroc",
+          "publisher": "Sportune",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaGVYdm9NaFdsQ3ZseUtpSXZ5Wk85WDQ4RzM0YVRqYTZTZ05BZUF5cmExdkQzYjhTQl9LSWtyT21ybVZybjlXWkFqelBaejdKdEN1U29zXzU4UkktTTc3MUJLUmhWVDgzX2tZRjYzR2tMbVozcTFTdGVhcDE0OUdiUVZrMkNTQ2VHWDlrbVRvTmRMUGlac05wMmJONjQzM2Y1QjV6RWFmSWN4WW15bzZiXzFpUHhCOFpLMVBuSzRJdw?oc=5"
+        }
+      ]
+    },
+    "217cb269d2a43332826d": {
+      "id": "217cb269d2a43332826d",
+      "from": "sonatel",
+      "to": "comium",
+      "type": "acquisition",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "Gambie : Sonatel acquiert 35 % de Comium et vise le contrôle total",
+          "publisher": "Bénin Web TV",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPcjZYekw1a2xLUHk4UUpKY0wwalphcjJKcTV5RTk1ZEx2MFZSc3M0T3Q5bFhBQWV4RnNEaWpVMlJoVl9MVjd4TXpnZ2lCY0VHamNiTDUxT2JxNEZncFRCVzhod0lHdXlEZ0ZMRVYzQnNpcXNUeTlaWXY3YUFHR0JRNWpMM2g?oc=5"
+        },
+        {
+          "title": "Gambia: Sonatel acquires 35% of Comium and aims for full control",
+          "publisher": "Bénin Web TV",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMmtERGtvb1NCX2l5UnoxOC1xR2NVeTdPMFhualdSNkZseEhNWURFTGo0LUQwNHhRQUtkUjh0WlROZ3hUS2hZMC1FQU4tbWlYYzY2TzV2M3R6WEZ2NUwyd3ExVEJVMUlFNW9VWTZRYWhFOTdfaDkzeUVxYS0yaUl6MzN5b2NpS2cxd1VJb1RZWHlBZw?oc=5"
+        },
+        {
+          "title": "Sonatel Acquires 35% Stake in Gambia’s Comium in Regional Expansion Move",
+          "publisher": "TechAfrica News",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZVFkbzBEaWZzcVppY1VXSFp3UjREdjZaTmx2cDlQdzFYUW9qUWNLR2N6RnA1WV96MUozZTdWZV9kTVljeWlqRjhCLXNlNGstcl9aZkZXRDR6VmlwWUNNeS1zSGZpYmxPN0pfOWdqbHlMaVc2YlJGWDFleldHMHg3ZzRwRTBvSld4Vm5PQ2Zldw?oc=5"
+        },
+        {
+          "title": "Sonatel buys 35% of Gambia's Comium, eyes full control",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTkFMYk5JeGRhRmVDbFZYNDI5eGd3Y1RPOFp1Vl82dXhHNDlBaEFhS3diN21IcjZhZWN4Q0h2M2dWdm1JckNoeHc0Y0E2LW5vbEZBbUlvMjBpTWU1ajBUdU9ISWZ3dUFFempxOVpBOXNZZ1BFcHh4QXdPQTNTSlRJSXlBOUNxb3BTRVhOckg2Zw?oc=5"
+        }
+      ]
+    },
+    "246c5b3f9e7dfe22e365": {
+      "id": "246c5b3f9e7dfe22e365",
+      "from": "sonatel of senegal",
+      "to": "comium",
+      "type": "acquisition",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "Sonatel of Senegal Takes 35% Stake in Gambian Operator Comium",
+          "publisher": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPY0JtYWczWnQzcVlUYW5ha0NRSjU2NmFhT1FscUxHUDBnRExoVFdrZHhXNXc1QkM5X1dLNHdFYnZQOF9HQWxONTlhbzRYMjh2T0k4VzJzMl94eUhHOGhMRkFycmR3X0xBN2RyTTlTVDA0YjY4LTBVVlVSWkotTjZyYnpZcmdrLWgxWEJzZ1NKdTE3MjQwb3ZXWVRTVnA4QUpZOVBSTWNCTkNiN2lPNlUyXw?oc=5"
+        }
+      ]
+    },
+    "20a07597958fa6b9bf80": {
+      "id": "20a07597958fa6b9bf80",
+      "from": "sonatel group",
+      "to": "comium",
+      "type": "acquisition",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "Sonatel Group snaps up 35% stake in Gambian telco Comium",
+          "publisher": "Data Center Dynamics",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQUtOX0NOUW1mQXZPZnJiNnhQTFVod0xtYThGcldITXQxMmZYWVdqbmExUHp0UnlvTDRpMEpSaUJuUjJzeFlGYlVQZ0J6Q0UxdXlVZ3VLeDFvLUpnVHE1ZkRNZ2dhbHp3Q19ablo3Ql9hNTJfbmhiT2prTEpiQVkzUWExdjQ1SVRfWm9KVFhDeFlEdDBycE15VndhaUlVOW82?oc=5"
+        }
+      ]
+    },
+    "f2e80858d6dea4a266ab": {
+      "id": "f2e80858d6dea4a266ab",
+      "from": "groupe sonatel",
+      "to": "comium gambia",
+      "type": "acquisition",
+      "first_seen": "2026-12-08",
+      "sources": [
+        {
+          "title": "Groupe Sonatel Acquires 35% Stake in Comium Gambia",
+          "publisher": "THISDAYLIVE",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbVpJY3k2eDc0dm15MDFMSjgzeldmSEN3YWV1elJyOWlvbG5ZanFPTjhBbDBVNmZEVVAyOHplb2s2Z0RCMVYzOGdqT21iSlNlM21QenhuWjNNSklIRmF2VjhRSjNyVk8xTTRrcGlKTGxZSUZDUXpOd05UbmM0ZGFERFZfOWIwUnNDNnZsWGRzeEVVMU0?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-08T03:46:23.846710+00:00"
+  "updated_at": "2026-12-08T16:09:10.887193+00:00"
 }

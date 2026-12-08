@@ -658,6 +658,8 @@
           "value": 15.075
         }
       ],
+      "retained": true,
+      "retained_since": "2026-11-30T16:17:12Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -1776,6 +1778,8 @@
           "value": 14.353
         }
       ],
+      "retained": true,
+      "retained_since": "2026-11-30T16:20:41Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -2038,6 +2042,8 @@
           "value": 16.427
         }
       ],
+      "retained": true,
+      "retained_since": "2026-11-30T16:24:49Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -2465,11 +2471,11 @@
       "status": "available"
     }
   },
-  "countries_failed": 32,
-  "countries_kept_from_this_week": 22,
+  "countries_failed": 35,
+  "countries_kept_from_this_week": 19,
   "countries_refreshed": 0,
   "countries_requested": 54,
-  "generated_at": "2026-12-07T16:19:28Z",
+  "generated_at": "2026-12-08T16:08:25Z",
   "source": "Africa API country signals endpoint",
   "source_url": "https://africa-api.com/docs/signals"
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T03:46:27.515444+00:00",
+  "updated_at": "2026-12-08T16:09:14.651892+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 51,
+      "new_review_items_today": 77,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 0,
+      "new_review_items_today": 6,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,8 +48,8 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 428,
-      "new_observations_today": 6,
+      "observations_collected": 430,
+      "new_observations_today": 2,
       "unreviewed_flagged_observations": 57,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 443,
-      "entities": 690,
+      "relationships": 455,
+      "entities": 702,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,22 +177,26 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 428,
-    "new_rows": 6,
+    "collected_tickers": 430,
+    "new_rows": 2,
     "failures": [
-      "VCN.CS",
-      "VERT.CA",
-      "VETINDETF.LG",
-      "VLE.JO",
-      "VMK.JO",
-      "VODE.CA"
+      "VONO.LG",
+      "VSPBONDETF.LG",
+      "VVO.JO",
+      "WAA.CS",
+      "WAGLASS.LG",
+      "WAPCO.LG",
+      "WAPIC.LG",
+      "WATP.CA",
+      "WCC.JO",
+      "WCDF.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 690,
-    "relationships": 443,
-    "source_links": 616,
+    "nodes": 702,
+    "relationships": 455,
+    "source_links": 644,
     "most_connected": [
       {
         "name": "Afreximbank",

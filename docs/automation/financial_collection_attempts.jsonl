@@ -1196,3 +1196,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VMK.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VOD.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VODE.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VONO.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VSPBONDETF.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VUN.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VVO.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WAA.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WAGLASS.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WAPCO.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WAPIC.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WATP.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "WBO.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WCC.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WCDF.CA"}
