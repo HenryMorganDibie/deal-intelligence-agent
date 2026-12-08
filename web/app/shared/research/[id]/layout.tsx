@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PublicPage } from "../../../../components/PublicPage";
 import { apiHeaders, apiUrl } from "../../../../lib/api-base";
-import { briefKind, briefSummary, briefTitle, type SharedResearch } from "../../../../lib/shared-research";
+import { briefEdition, briefKind, briefSummary, briefTitle, socialSummary, type SharedResearch } from "../../../../lib/shared-research";
 import { SITE } from "../../../../lib/site";
 
 type Props = { params: Promise<{ id: string }>; children: React.ReactNode };
@@ -23,14 +23,21 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
     brief = null;
   }
   if (!brief?.question) return GENERIC;
-  const title = `${briefTitle(brief.question)}: ${briefKind(brief.question).toLowerCase()} | Deal Intelligence`;
-  const description = briefSummary(brief.answer) || (GENERIC.description as string);
+  const edition = briefEdition(brief.answer);
+  const name = briefTitle(brief.question);
+  const title = edition
+    ? `${name}, ${edition.edition.toLowerCase()} | Deal Intelligence`
+    : `${name}: ${briefKind(brief.question).toLowerCase()} | Deal Intelligence`;
+  const description = socialSummary(brief.answer) || briefSummary(brief.answer) || (GENERIC.description as string);
   const base = SITE.url?.replace(/\/$/, "") ?? "";
   const url = `${base}/shared/research/${encodeURIComponent(id)}`;
+  // An explicit absolute image: every crawler (X, LinkedIn, WhatsApp, Telegram, Slack, TikTok, iMessage) reads these tags.
+  const image = { url: `${url}/opengraph-image`, width: 1200, height: 630, type: "image/png", alt: name };
   return {
     title, description,
-    openGraph: { title, description, url, type: "article", siteName: "Deal Intelligence" },
-    twitter: { card: "summary", title, description },
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "article", siteName: "Deal Intelligence", locale: "en_GB", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 

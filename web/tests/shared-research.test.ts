@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import * as assert from "node:assert/strict";
-import { answerBlocks, briefKind, briefSummary, briefTitle, inlineParts } from "../lib/shared-research";
+import { answerBlocks, briefEdition, briefKind, briefSummary, briefTitle, inlineParts, socialSummary } from "../lib/shared-research";
 
 test("titles: a company query reads as the company, a market-event prompt as the event", () => {
   assert.equal(briefTitle("niteon"), "Niteon");
@@ -25,4 +25,18 @@ test("runs of citation markers are grouped", () => {
 
 test("link-preview summary is the first sentence without markers", () => {
   assert.equal(briefSummary("Niteon is a B2B marketplace [12] [13]. It raised money [9]."), "Niteon is a B2B marketplace.");
+});
+
+const EDITION = "Deal Intelligence | African Deal Activity & Property Monitor\nSecond edition | 23 November–6 December 2026\nPrepared by Deal Intelligence | Published 7 December 2026\n\n## Executive summary\n\nThis edition tracks 12 material developments across Kenya, South Africa, Nigeria, Egypt and Tanzania [1]. It covers property ownership and disposals and a completed REIT issuance. A third sentence that would push the preview well past the character limit for a social card description on any network.\n\nThe 12 developments are not 12 completed transactions.";
+
+test("link-preview text skips the title block and headings and stops at a sentence end", () => {
+  const text = socialSummary(EDITION);
+  assert.ok(text.startsWith("This edition tracks 12 material developments"), text);
+  assert.ok(!text.includes("[1]") && !text.includes("|"));
+  assert.ok(text.length <= 230 && /[.]$/.test(text));
+});
+
+test("the edition label and period come from the title block", () => {
+  assert.deepEqual(briefEdition(EDITION), { edition: "Second edition", period: "23 November–6 December 2026" });
+  assert.equal(briefEdition("Niteon is a marketplace."), null);
 });

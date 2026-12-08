@@ -31,6 +31,39 @@ export function briefSummary(answer: string, max = 200): string {
   return first.length > max ? `${first.slice(0, max - 1).replace(/\s+\S*$/, "")}…` : first;
 }
 
+const HEADER_LINE = /\s\|\s/;
+
+/** Link-preview text: the first real paragraph, skipping the report's title block ("Deal Intelligence | Monitor",
+ * "Second edition | dates") and headings, without citation markers, cut at a sentence end within `max` characters. */
+export function socialSummary(answer: string, max = 230): string {
+  const paragraphs = (answer || "").replace(/\r\n/g, "\n").split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+  const body = paragraphs.find((part) => {
+    const lines = part.split("\n");
+    if (lines.every((line) => line.startsWith("#") || (HEADER_LINE.test(line) && line.length < 140))) return false;
+    if (/^[-*•|]/.test(part)) return false;
+    return part.replace(/\[\d{1,3}\]/g, "").trim().length >= 60;
+  });
+  const text = (body ?? "").replace(/\s*\[\d{1,3}\]/g, "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+  if (!text) return "";
+  let out = "";
+  for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+    const next = out ? `${out} ${sentence}` : sentence;
+    if (next.length > max) break;
+    out = next;
+  }
+  if (out) return out;
+  return `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…`;
+}
+
+/** "Second edition" and its period from the report's title block, when it has one. */
+export function briefEdition(answer: string): { edition: string; period: string } | null {
+  for (const line of (answer || "").split("\n").slice(0, 6)) {
+    const m = /^(.{3,40}?\bedition)\s*\|\s*(.{3,60})$/i.exec(line.trim());
+    if (m) return { edition: m[1].trim(), period: m[2].trim() };
+  }
+  return null;
+}
+
 export function researchedOn(iso?: string): string | null {
   if (!iso) return null;
   const d = new Date(iso);

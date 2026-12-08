@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CopyLink } from "../../../../components/CopyLink";
 import { DownloadReport } from "../../../../components/DownloadReport";
+import { ShareEdition } from "../../../../components/ShareEdition";
 import { TransactionRegister, type TransactionRow } from "../../../../components/TransactionRegister";
 import { Container } from "../../../../components/primitives";
 import { apiHeaders, apiUrl } from "../../../../lib/api-base";
@@ -192,6 +193,7 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
                 <DownloadReport />
                 <a href="#report" className="btn btn-ghost print-hide">Read the analysis <span aria-hidden>↓</span></a>
               </div>
+              <div className="mt-4"><ShareEdition title={title} /></div>
             </div>
             <aside className="border-l hairline pl-5">
               <p className="eyebrow">Research record</p>
