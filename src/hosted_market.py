@@ -3205,6 +3205,142 @@ async def cron_content_drafts(request: Request, dry_run: bool = False) -> dict:
             "sent": sent["sent"], "error": sent["error"], "already_sent": bool(sent.get("already_sent"))}
 
 
+def _approval_sig(result_id: str) -> str:
+    import hashlib, hmac
+    return hmac.new((API_SECRET or "").encode(), f"approve-monitor:{result_id}".encode(), hashlib.sha256).hexdigest()
+
+
+def _approval_url(result_id: str) -> str:
+    base = os.environ.get("DEAL_INTEL_API_PUBLIC_URL", "https://api.deal-intelligence.app").rstrip("/")
+    return f"{base}/api/monitor-editions/{result_id}/approve?sig={_approval_sig(result_id)}"
+
+
+def _sig_ok(result_id: str, sig: str) -> bool:
+    import hmac
+    return bool(API_SECRET) and hmac.compare_digest(_approval_sig(result_id), sig or "")
+
+
+def _page(title: str, body: str, status: int = 200):
+    from html import escape
+    from fastapi.responses import HTMLResponse
+    return HTMLResponse(f"<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+                        f"<meta name=robots content=noindex><title>{escape(title)}</title>"
+                        f"<body style='font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 16px'>"
+                        f"<h1 style='font-size:1.3rem'>{escape(title)}</h1>{body}</body>", status_code=status)
+
+
+@router.get("/api/cron/monitor-editions")
+async def cron_monitor_editions(request: Request, dry_run: bool = False, force: bool = False) -> dict:
+    """Build the fortnightly Deal Flow and Climate editions as hidden drafts and email the owner a preview with an
+    approval link. A series is built only when its latest edition is 13 or more days old; nothing goes public until
+    the owner approves it."""
+    if not _authorized_cron(request):
+        raise HTTPException(status_code=401, detail="Scheduled workflow authorization required.")
+    from src.engines import edition_builder as eb
+    today = datetime.now(timezone.utc).date()
+    state_r = await run_in_threadpool(_rpc_sync, "monitor_edition_state", {}, 15)
+    if not state_r.is_success or not isinstance(state_r.json(), dict):
+        raise HTTPException(502, "Could not read the monitor edition state.")
+    state = state_r.json()
+    all_deals = await run_in_threadpool(deals)
+    built, skipped = [], {}
+    for key, spec in eb.SERIES.items():
+        st = state.get(spec["question"])
+        if not force and not eb.due(st, today):
+            skipped[key] = "latest edition built less than 13 days ago"
+            continue
+        result = eb.build(key, all_deals, today, int((st or {}).get("editions") or 0) + 1)
+        if result is None:
+            skipped[key] = f"fewer than {eb.MIN_ITEMS} qualifying deals in the last {eb.WINDOW_DAYS} days"
+            continue
+        problems = eb.check(result)
+        if problems:
+            skipped[key] = "failed checks: " + "; ".join(problems[:3])
+            continue
+        built.append(result)
+    if dry_run:
+        return {"dry_run": True, "skipped": skipped,
+                "built": [{"question": r["question"], "items": len(r["deal_ids"]), "answer": r["answer"]} for r in built]}
+    for r in built:
+        saved = await run_in_threadpool(_rpc_sync, "save_monitor_draft", {"p_id": r["result_id"], "p_result": r}, 30)
+        if not saved.is_success:
+            log.error("monitor draft save failed: %s %s", saved.status_code, saved.text[:300])
+            raise HTTPException(502, "Could not store a monitor draft.")
+    out = {"built": [{"id": r["result_id"], "question": r["question"], "items": len(r["deal_ids"])} for r in built],
+           "skipped": skipped, "sent": False}
+    if not built:
+        return out
+    owner_id = os.environ.get("DEAL_INTEL_OWNER_USER_ID", "").strip()
+    to = None
+    if owner_id:
+        try:
+            rec = await run_in_threadpool(_rpc_sync, "election_alert_recipient", {"p_owner": owner_id}, 10)
+            to = rec.json() if rec.is_success else None
+        except (httpx.HTTPError, ValueError):
+            to = None
+    if not isinstance(to, str) or not to.strip():
+        return {**out, "reason": "owner email unavailable; the drafts are stored but not announced"}
+    from html import escape
+    parts, texts = [], []
+    for r in built:
+        link = _approval_url(r["result_id"])
+        parts.append(f"<h2 style='font-size:1.1rem'>{escape(r['question'])}</h2>"
+                     f"<pre style='white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif'>{escape(r['answer'][:7000])}</pre>"
+                     f"<p><a href='{link}' style='background:#0b5;color:#fff;padding:10px 16px;border-radius:6px;"
+                     f"text-decoration:none'>Review and publish</a></p><hr>")
+        texts.append(f"{r['question']}\n\n{r['answer'][:7000]}\n\nReview and publish: {link}\n")
+    subject = "Monitor edition drafts ready for approval: " + ", ".join(r["question"] for r in built)
+    intro = ("<p>These editions were built automatically from the deal records and are hidden until you publish them. "
+             "Check the items and sources, then use the button. Ignoring this email leaves them unpublished.</p>")
+    async with httpx.AsyncClient() as client:
+        sent = await email_alerts.send(client, to.strip(), subject, intro + "".join(parts),
+                                       "Built automatically; hidden until you publish.\n\n" + "\n".join(texts), None,
+                                       email_alerts.idempotency_key("monitor-editions-" + "-".join(r["result_id"][:8] for r in built), "owner"),
+                                       tags=["monitor-editions"])
+    return {**out, "sent": sent["sent"], "error": sent.get("error")}
+
+
+@router.get("/api/monitor-editions/{result_id}/approve")
+async def monitor_edition_approve_page(result_id: str, sig: str = ""):
+    """A confirmation page, not an action: link scanners that open the email's link must not publish anything."""
+    from html import escape
+    try:
+        rid = str(uuid.UUID(result_id))
+    except ValueError:
+        return _page("Not found", "<p>This link is not valid.</p>", 404)
+    if not _sig_ok(rid, sig):
+        return _page("Not found", "<p>This link is not valid.</p>", 404)
+    r = await run_in_threadpool(_rpc_sync, "get_monitor_draft", {"p_id": rid}, 15)
+    draft = r.json() if r.is_success else None
+    if not draft:
+        return _page("Not found", "<p>This edition no longer exists.</p>", 404)
+    app = os.environ.get("DEAL_INTEL_APP_URL", "https://deal-intelligence.app").rstrip("/")
+    if draft.get("draft_state") == "published":
+        return _page("Already published", f"<p><a href='{app}/shared/research/{rid}'>Open the published edition</a></p>")
+    return _page("Publish this edition?", f"<p><b>{escape(str(draft.get('question')))}</b>, "
+                 f"{escape(str(draft.get('publication_version')))}. {len(draft.get('evidence') or [])} sources.</p>"
+                 f"<p>It becomes public at once, with no expiry.</p>"
+                 f"<form method=post action='?sig={escape(sig)}'><button style='font-size:1rem;padding:10px 18px'>Publish</button></form>")
+
+
+@router.post("/api/monitor-editions/{result_id}/approve")
+async def monitor_edition_approve(result_id: str, sig: str = ""):
+    try:
+        rid = str(uuid.UUID(result_id))
+    except ValueError:
+        return _page("Not found", "<p>This link is not valid.</p>", 404)
+    if not _sig_ok(rid, sig):
+        return _page("Not found", "<p>This link is not valid.</p>", 404)
+    r = await run_in_threadpool(_rpc_sync, "approve_monitor_draft", {"p_id": rid}, 15)
+    app = os.environ.get("DEAL_INTEL_APP_URL", "https://deal-intelligence.app").rstrip("/")
+    if not r.is_success:
+        log.error("monitor approve failed: %s %s", r.status_code, r.text[:300])
+        return _page("Could not publish", "<p>Try again in a minute.</p>", 502)
+    if not r.json():
+        return _page("Nothing to publish", f"<p>It was already published or no longer exists. <a href='{app}/shared/research/{rid}'>Open it</a></p>")
+    return _page("Published", f"<p><a href='{app}/shared/research/{rid}'>Open the public edition</a></p>")
+
+
 @router.get("/api/cron/country-snapshot")
 async def cron_country_snapshot(request: Request) -> dict:
     """Capture an auditable risk-score snapshot for each of the 54 countries."""

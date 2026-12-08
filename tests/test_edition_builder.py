@@ -1,0 +1,105 @@
+from datetime import date, datetime, timezone
+
+from src.engines import edition_builder as eb
+from src.engines import monitor_editions as me
+
+TODAY = date(2026, 12, 22)
+
+
+def deal(i, **kw):
+    base = {"id": f"d{i}", "announced": "2026-12-15", "country": ["NG", "KE", "ZA", "EG", "GH", "MA"][i % 6],
+            "sector": ["fintech", "energy", "mining", "agriculture", "logistics", "banking"][i % 6],
+            "deal_type": "equity_funding", "target": f"Company{i} Holdings{i}", "amount_usd": 1e6 * (i + 1), "round": "Series A",
+            "investors": ["Partech", "TLcom"], "stage": "announced", "headline": f"Company{i} raises funding",
+            "sources": [{"url": f"https://news.example/{i}", "publisher": f"Outlet{i}", "date": "2026-12-15"},
+                        {"url": f"https://other.example/{i}", "publisher": "TechCabal", "date": "2026-12-16"}]}
+    return {**base, **kw}
+
+
+def many(n=8, **kw):
+    return [deal(i, **kw) for i in range(n)]
+
+
+def test_builds_a_parseable_draft_edition_with_matching_citations():
+    r = eb.build("deal_flow", many(), TODAY, 2, now=datetime(2026, 12, 22, tzinfo=timezone.utc))
+    assert r["publication_status"] == "draft" and r["mode"] == "deterministic" and r["question"] == "African Deal Flow Monitor"
+    assert eb.check(r) == []
+    parsed = me.parse(r["answer"])                      # the daily post drafts read it the same way as the manual editions
+    assert parsed["title"] == "African Deal Flow Monitor" and parsed["edition"] == "Second edition"
+    assert parsed["period"] == "9–22 December 2026" and parsed["count"] == 8 and len(parsed["bullets"]) == 5
+    assert "—" not in r["answer"] and "headline level" in r["answer"]
+    assert me.draft({"id": r["result_id"], "question": r["question"], "answer": r["answer"]})["x"]
+
+
+def test_period_across_months_and_edition_labels():
+    assert eb._period(date(2026, 12, 28), date(2027, 1, 10)) == "28 December 2026–10 January 2027"
+    assert eb._edition_label(1) == "First edition" and eb._edition_label(11) == "Edition 11"
+
+
+def test_rumours_undisclosed_parties_and_unsourced_records_are_held_out_and_counted():
+    deals = many(6) + [deal(20, stage="rumoured"), deal(21, target="Undisclosed fintech"), deal(22, sources=[])]
+    pool, skipped = eb.eligible(deals, date(2026, 12, 9), TODAY, "deal_flow")
+    assert len(pool) == 6 and skipped == {"rumoured, not announced": 1, "undisclosed party": 1, "no source link": 1}
+    assert "3 records" in " ".join(eb.build("deal_flow", deals, TODAY, 2)["limitations"])
+
+
+def test_too_few_qualifying_deals_builds_nothing():
+    assert eb.build("deal_flow", many(3), TODAY, 2) is None
+
+
+def test_selection_caps_countries_and_one_entry_per_company():
+    deals = [deal(i, country="NG", sector=f"s{i}") for i in range(8)] + [deal(30, country="KE", target="Company1 Holdings1")]
+    picked = eb.select(deals)
+    assert sum(d["country"] == "NG" for d in picked) == 3
+    assert [d["target"] for d in picked].count("Company1 Holdings1") <= 1
+
+
+def test_climate_edition_keeps_only_climate_deals():
+    deals = many(5, sector="energy", headline="Solar developer raises funding") + [deal(40, sector="mining", headline="Gold miner raises")]
+    r = eb.build("climate", deals, TODAY, 2)
+    assert r["question"] == "African Climate & Green Finance Monitor" and "d40" not in r["deal_ids"]
+    assert not eb.climate_related({"sector": "energy", "headline": "Oil refinery stake sold"})
+    assert eb.climate_related({"headline": "Green hydrogen plant in Namibia"})
+
+
+def test_check_flags_a_missing_record_and_an_uncited_one():
+    r = eb.build("deal_flow", many(), TODAY, 2)
+    r["answer"] += " [99]"
+    assert any("[99]" in p for p in eb.check(r))
+    r["evidence"].append({"n": len(r["evidence"]) + 1})
+    assert any("never cited" in p for p in eb.check(r))
+
+
+def test_cadence_waits_thirteen_days_after_the_last_build():
+    assert eb.due(None, TODAY) and eb.due({"last_built": "2026-12-08T11:00:00+00:00"}, date(2026, 12, 21))
+    assert not eb.due({"last_built": "2026-12-08T11:00:00+00:00"}, date(2026, 12, 20))
+
+
+def test_approval_link_needs_a_valid_signature_and_the_page_never_publishes(monkeypatch):
+    import uuid
+    from fastapi.testclient import TestClient
+    from src import hosted_market as hm
+    from api.index import app
+    monkeypatch.setattr(hm, "API_SECRET", "test-secret")
+    rid = str(uuid.uuid4())
+    calls = []
+
+    def rpc(fn, args, timeout=30):
+        calls.append(fn)
+
+        class R:
+            is_success = True
+            status_code = 200
+            text = ""
+            def json(self):
+                return {"question": "African Deal Flow Monitor", "publication_version": "dfm-x", "evidence": [1, 2],
+                        "draft_state": "draft"} if fn == "get_monitor_draft" else {"id": rid}
+        return R()
+    monkeypatch.setattr(hm, "_rpc_sync", rpc)
+    c = TestClient(app)
+    path = f"/api/monitor-editions/{rid}/approve"
+    assert c.get(path + "?sig=wrong").status_code == 404 and c.post(path + "?sig=wrong").status_code == 404
+    ok = c.get(path + f"?sig={hm._approval_sig(rid)}")
+    assert ok.status_code == 200 and "Publish this edition?" in ok.text and calls == ["get_monitor_draft"]   # GET changes nothing
+    done = c.post(path + f"?sig={hm._approval_sig(rid)}")
+    assert "Published" in done.text and calls[-1] == "approve_monitor_draft"
