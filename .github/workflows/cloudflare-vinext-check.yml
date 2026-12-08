@@ -3,7 +3,7 @@ name: Cloudflare migration compatibility check
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "web/**"
       - "supabase/functions/**"

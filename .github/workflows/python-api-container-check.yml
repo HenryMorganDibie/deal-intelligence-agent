@@ -3,7 +3,7 @@ name: Python API container validation
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "Dockerfile"
       - ".dockerignore"

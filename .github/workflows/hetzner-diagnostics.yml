@@ -3,7 +3,7 @@ name: Hetzner host diagnostics
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - ".github/workflows/hetzner-diagnostics.yml"
 

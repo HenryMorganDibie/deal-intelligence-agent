@@ -120,3 +120,6 @@ export function inlineParts(text: string): Inline[] {
   }
   return out;
 }
+
+// Shared-research consumers may also need the evidence record type.
+export type { EvidenceItem } from "./market";

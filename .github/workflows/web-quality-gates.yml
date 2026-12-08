@@ -4,13 +4,13 @@ on:
   # Lets a run be started by hand when GitHub loses a queued run.
   workflow_dispatch:
   push:
-    branches: [main, cloudflare-migration-check]
+    branches: [main]
     paths:
       - "web/**"
       - "supabase/**"
       - ".github/workflows/web-quality-gates.yml"
   pull_request:
-    branches: [main, cloudflare-migration-check, feature/markets-investment-intelligence]
+    branches: [main, feature/markets-investment-intelligence]
     paths:
       - "web/**"
       - "supabase/**"

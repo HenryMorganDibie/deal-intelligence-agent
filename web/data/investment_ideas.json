@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T05:44:34.393030+00:00",
+  "updated_at": "2026-12-08T03:46:27.515444+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 1,
+      "new_review_items_today": 0,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,17 +48,17 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 399,
-      "new_observations_today": 7,
-      "unreviewed_flagged_observations": 54,
+      "observations_collected": 428,
+      "new_observations_today": 6,
+      "unreviewed_flagged_observations": 57,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
     {
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 417,
-      "entities": 646,
+      "relationships": 443,
+      "entities": 690,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,21 +177,22 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 399,
-    "new_rows": 7,
+    "collected_tickers": 428,
+    "new_rows": 6,
     "failures": [
-      "TGC.CS",
-      "TGO.JO",
-      "TIM.CS",
-      "TLW.GH",
-      "TMA.CS"
+      "VCN.CS",
+      "VERT.CA",
+      "VETINDETF.LG",
+      "VLE.JO",
+      "VMK.JO",
+      "VODE.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 646,
-    "relationships": 417,
-    "source_links": 581,
+    "nodes": 690,
+    "relationships": 443,
+    "source_links": 616,
     "most_connected": [
       {
         "name": "Afreximbank",
@@ -218,6 +219,10 @@
         "degree": 6
       },
       {
+        "name": "IDC",
+        "degree": 6
+      },
+      {
         "name": "Dangote",
         "degree": 5
       },
@@ -227,10 +232,6 @@
       },
       {
         "name": "Network Expansion",
-        "degree": 5
-      },
-      {
-        "name": "IDC",
         "degree": 5
       }
     ]

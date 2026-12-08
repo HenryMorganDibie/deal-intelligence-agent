@@ -8,6 +8,10 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     init: true
+    # The host has 1 GB of RAM. Cap each container so one runaway job is restarted on its own
+    # instead of the kernel killing sshd or the Docker daemon. Idle API memory is about 110 MB.
+    mem_limit: 420m
+    mem_reservation: 200m
     expose:
       - "8080"
     environment:
@@ -49,6 +53,8 @@ services:
     image: deal-intelligence-web:latest
     restart: unless-stopped
     init: true
+    mem_limit: 280m
+    mem_reservation: 120m
     expose:
       - "3000"
     environment:
@@ -79,6 +85,7 @@ services:
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
+    mem_limit: 48m
     command: tunnel --no-autoupdate run
     environment:
       TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in the protected env file}

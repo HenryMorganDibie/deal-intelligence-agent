@@ -3,7 +3,7 @@ name: Cloudflare Python API preview
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "api/**"
       - "src/**"

@@ -2583,6 +2583,182 @@
     "ghanaian entrepreneurs through business pitch competition": {
       "name": "Ghanaian Entrepreneurs Through Business Pitch Competition",
       "kind": "organization"
+    },
+    "commercial bank": {
+      "name": "Commercial Bank",
+      "kind": "organization"
+    },
+    "midroc": {
+      "name": "MIDROC",
+      "kind": "organization"
+    },
+    "realty": {
+      "name": "Realty",
+      "kind": "organization"
+    },
+    "teraco": {
+      "name": "Teraco",
+      "kind": "organization"
+    },
+    "invenfin": {
+      "name": "Invenfin",
+      "kind": "organization"
+    },
+    "stitch": {
+      "name": "Stitch",
+      "kind": "organization"
+    },
+    "lifezone": {
+      "name": "Lifezone",
+      "kind": "organization"
+    },
+    "kobold": {
+      "name": "KoBold",
+      "kind": "organization"
+    },
+    "saipem": {
+      "name": "Saipem",
+      "kind": "organization"
+    },
+    "global bioenergies technologies": {
+      "name": "Global Bioenergies Technologies",
+      "kind": "organization"
+    },
+    "hub": {
+      "name": "Hub",
+      "kind": "organization"
+    },
+    "oman": {
+      "name": "Oman",
+      "kind": "organization"
+    },
+    "kavango resources": {
+      "name": "Kavango Resources",
+      "kind": "organization"
+    },
+    "kavango resources completes nara gold project": {
+      "name": "Kavango Resources Completes Nara Gold Project",
+      "kind": "organization"
+    },
+    "new africa developments": {
+      "name": "New Africa Developments",
+      "kind": "organization"
+    },
+    "kalahari mall": {
+      "name": "Kalahari Mall",
+      "kind": "organization"
+    },
+    "mandatory bank": {
+      "name": "Mandatory Bank",
+      "kind": "organization"
+    },
+    "end": {
+      "name": "End",
+      "kind": "organization"
+    },
+    "nara gold": {
+      "name": "Nara Gold",
+      "kind": "organization"
+    },
+    "asokore mampong community bank": {
+      "name": "Asokore Mampong Community Bank",
+      "kind": "organization"
+    },
+    "csr initiatives": {
+      "name": "CSR Initiatives",
+      "kind": "organization"
+    },
+    "enosis": {
+      "name": "Enosis",
+      "kind": "organization"
+    },
+    "amsa": {
+      "name": "Amsa",
+      "kind": "organization"
+    },
+    "as ojulari drives refinery revival tinubu": {
+      "name": "As Ojulari Drives Refinery Revival: Tinubu",
+      "kind": "organization"
+    },
+    "sanjiang new future consortium investment in warri port harcourt plants": {
+      "name": "Sanjiang-New Future Consortium investment in Warri, Port Harcourt plants",
+      "kind": "organization"
+    },
+    "japanese brewing giant asahi": {
+      "name": "Japanese Brewing Giant Asahi",
+      "kind": "organization"
+    },
+    "two major kenyan alcohol companies": {
+      "name": "Two Major Kenyan Alcohol Companies",
+      "kind": "organization"
+    },
+    "achraf hakimi": {
+      "name": "Achraf Hakimi",
+      "kind": "organization"
+    },
+    "one retail": {
+      "name": "One Retail",
+      "kind": "organization"
+    },
+    "nitin and chetan sandesara": {
+      "name": "Nitin and Chetan Sandesara",
+      "kind": "organization"
+    },
+    "seplat": {
+      "name": "Seplat",
+      "kind": "organization"
+    },
+    "toyota tsusho": {
+      "name": "Toyota Tsusho",
+      "kind": "organization"
+    },
+    "green hydrogen dri push with hyiron investment": {
+      "name": "Green Hydrogen DRI Push with HyIron Investment",
+      "kind": "organization"
+    },
+    "hyiron": {
+      "name": "HyIron",
+      "kind": "organization"
+    },
+    "namibia green iron producer": {
+      "name": "Namibia Green Iron Producer",
+      "kind": "organization"
+    },
+    "remgro": {
+      "name": "Remgro",
+      "kind": "organization"
+    },
+    "sa": {
+      "name": "SA",
+      "kind": "organization"
+    },
+    "dsquares": {
+      "name": "Dsquares",
+      "kind": "organization"
+    },
+    "khana": {
+      "name": "Khana",
+      "kind": "organization"
+    },
+    "el sisi": {
+      "name": "El-Sisi",
+      "kind": "organization"
+    },
+    "investment plans in egypt": {
+      "name": "Investment Plans In Egypt",
+      "kind": "organization"
+    },
+    "sonatel": {
+      "name": "Sonatel",
+      "kind": "organization"
+    },
+    "comium gambia": {
+      "name": "Comium Gambia",
+      "kind": "organization"
+    },
+    "sonatel group": {
+      "name": "Sonatel Group",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8131,6 +8307,11 @@
           "title": "MTN Nigeria Invests In Network Expansion To Meet Growing Demand",
           "publisher": "Independent Newspaper Nigeria",
           "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUFppY0M4d3Q0aGJFdU1DSWIyMHRzaTB5MlpLQkpJNy1tUVZ0elZrdjJwQktDM2p6Ty1LZmtZekJFWTR3cGc3R2FKMExwLVQ1dDlIWlVGeC0tZXZObVFpM1hFYlJ0QWlqb0RMZ0g3QTFkcjc3a3ZQa2RTRFl4SGI1bVpMbnN1ZWk1RGcyVG1aZzY?oc=5"
+        },
+        {
+          "title": "MTN Nigeria Invests in Network Expansion to Meet Growing Demand",
+          "publisher": "Brand Communicator",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOb1NwY1RfQjlpMDFCenFDcnlJZFI0REhLVS1yX25Bb0ZrYlJ5SU5OWFJlM1ZfczVCN2dFM2pZQURiODlqaUtwQjhUSGpPTUQ3OGhoMjI4S3BJU3dQTjM1N21qSzY1R3ZZM2wwWTVZRzZja3luc2lPb2Z5cFNUbDBoUEQ3X1JmZ2cxajM1NGk4Qi15Tk9aZXAwblE1Zw?oc=5"
         }
       ]
     },
@@ -8263,6 +8444,11 @@
           "title": "Victor Wanyama Acquires Nairobi City Stars, Vows to Revive the Struggling Kenyan Second-Tier Club",
           "publisher": "Uzalendo News",
           "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPakEtbTBZRkRzbjdsdU10UnZfdzZ3SnpoWHlXLW5qQ3l1aWo1X1NNNGZZdlNudUxWZEhud1BkeERJMENvQnpnRlpPZmFOTGF3cW5fOGlXQ3p2NXd2NENmSlJ6ZkdmZXoxc2h2c2NITW1IQnBvbUc4ZzNyMXVrMkk4Ykp1OThfbVdORHlUOFNIOUNfa2NMU0Fmc29URHdIdXZTMXpNckFCelU4N1YxY1hHb09tX0dndnM2TnV1TDVqRXc?oc=5"
+        },
+        {
+          "title": "Kenya’s Premier League legend Victor Wanyama buys Nairobi City Stars",
+          "publisher": "Inside World Football",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRlVaRm1pTVpxU3EzcmpKV0Z0cXJNMGRoalI5OG5rMmNCMWgwejJNUW1BQUdLaHVtQnJHY0l3YVVkelI4c3Budk42WGctYVU5ZXZMaTIwV0JmWGlzR04tWlF4Qmd2YnlGTE1OQnBYTFMtcF9QZDV5MDZVRFhCdms0U3duLV9TOFV3emVuRmI3ZVl1c0FmNDdCSUl1akphZ0pUMXRFMlZ4NlVMZDhodVFvcFZ6QXNCZw?oc=5"
         }
       ]
     },
@@ -9227,6 +9413,11 @@
           "title": "Marsa Maroc Acquires SNTL and Takes 88.7% of Grain Silo Operator SOSIPO",
           "publisher": "Morocco World News",
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQU2l1REJ5dVdHSGMxVGo1Rm5UZjVJYWs5UktVR0JPaGVaSTd1dENFYm8wQVFMRldtY0ttb2hDWTJzcGVLdXdqanFrcG0tOVhzeXk0bnp5VGJ1dkNPUk1XaldZdUtIZjJHNm5RNmNtZjBWbkpMN2lLSXU5UnU3U1RET01kTnVuT3dLZG02X3ZxaTlXME4weEc2ZHZMbzFnQ2VlakdIbXhxcHRPMldyOHZ4MW5xTnJyT2RHUEJv?oc=5"
+        },
+        {
+          "title": "Marsa Maroc to acquire SNTL, SOSIPO in logistics expansion",
+          "publisher": "Food Business Middle East & Africa",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPdnI4VlBxd0x2UU5qVW5VNEZvLWpnRDhaaVRfWTNZU05WQWRiY1o3Q0Q2Q01QV1QxMlB3bjcybHk3Q2JhMkJPZHRWa3Q1Wlp6Sk1FV2ZNWVlBOGRBQk1ROWF0Z1Nxd0JMN25GNHJNcXhHeG0yY1dTTk5aNktzZDQxRWxiaWtQR1otSHhnZ1BOTnlMZnF2?oc=5"
         }
       ]
     },
@@ -9243,7 +9434,401 @@
           "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSHVoN3dnOVZXRy01LUZHQXNlcVVxN0tqYTFzRk1pTTRIdzhSX1FGZ01UTEM5YmRPUnZIeU9neUZlWE1LaUhKUDFpM0lJclFoUGlHY3hMZ2ZxNWIwY2VVaFd4dV9tUEdWamRhRDJpTlBjelZjaHNPbVRMSEhGMXI3WnpSRUtlMHRKcnhiTEo3Tk1CREpJUnpoODFfZl90dlE2NVExNjR4NkFLUXpIUlBkOFg5V2k0enJvV3kwN2Rn?oc=5"
         }
       ]
+    },
+    "67123641c3680e72b11e": {
+      "id": "67123641c3680e72b11e",
+      "from": "commercial bank",
+      "to": "midroc",
+      "type": "equity_funding",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Al Amoudi’s MIDROC Secures 6.4 Billion Birr From State-Owned Commercial Bank",
+          "publisher": "Frontier Africa Reports",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxObUNiek9SRjc0aTZvWDY0TU5zc05JU3BKMk5vTW5lMG12bmxlaWJ0SWF4bG5LVFAwOER5d2VLOGxaTUhCdmtxeHkyUERtQW1FeEx2dG0tTEZ5MTFsanRpa19DTW9SWTZ1WmpxYWdrbndudGFDdW5ZZjh6OEVKX3RSY0hBckN5TzQ?oc=5"
+        }
+      ]
+    },
+    "62aaa66804761903107b": {
+      "id": "62aaa66804761903107b",
+      "from": "realty",
+      "to": "teraco",
+      "type": "exit",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Berkshire Partners sells its stake in South African operator Teraco to Digital Realty",
+          "publisher": "Data Center Dynamics",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOblhLSGhueW9HUFZwdVJWdlh3WVBUUlYtWllEc1ZsMjJBMHBrQ1J6MDlCajVEbmsxc2pwZ2ZSLW83N19YaU95MjZmZ0l0UTgySFB3VHUxQ2w1eTViX2s5dm96MTlfb2JWWkVEYzFHdFVSQlJwNDhmT2ViT2didXYydEs4dHdpc3NmV19EZGM1WUE0ejFtUGcwNjdvRVNmc1BkcFhrWVNaUF9EN3lyTlBnTWtIdTdrZGNHU2VPR1lkLXlXb0sxS0xWNQ?oc=5"
+        }
+      ]
+    },
+    "e55420b9a35b3c2b57b1": {
+      "id": "e55420b9a35b3c2b57b1",
+      "from": "invenfin",
+      "to": "stitch",
+      "type": "equity_funding",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Remgro's Invenfin makes strategic investment in Stitch",
+          "publisher": "The Paypers",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOczh3WVZ6NlhqVEJmblRidWlDdWR1SEhfUlVrZWZYODZjZ3RrWktDelI5ZUNyLWJDeko1T2NmbTI4TTVnQW5zV1R2Mi1zUmlkM1lkZXlybENUaU9RWnEwSUhRVFJyUHhCZERIR0dWVnhQSnNmWGgwUVp5OHVpcUVCbEdaRkFWbXlmdHp5aE9CMDJOR0c0?oc=5"
+        },
+        {
+          "title": "Remgro’s Invenfin invests in South African payments company Stitch",
+          "publisher": "Africa Private Equity News",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWmF1UDRXT3BJWFVXN2pId3NXMGdncUdNdTZ3STQ4cW1ySjQteWFRQjdkRV9XcmQxN0VELTJzWTBsZG5NVzlMeGtvZzY3dlVWQ1Qyc1c5U1FjQlZ1cTYtVmJFV1psNnRHb0I5YzNYSU5qN3c2VDVCOHZtMEJVMWFTMg?oc=5"
+        },
+        {
+          "title": "Remgro’s Invenfin invests in Stitch to accelerate growth and expansion",
+          "publisher": "Innovation Village",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQm1BQjJVVzRtYng5NEN5Si1mZ2xoTGtoRnluZy0wOThTLVVQQlBpbTBGLWxGVDNTZEJHTlNHWUpubS1lTWpQQzY0V09HZV9wa01fM3hWbjR5Q1ViOUpvQ183akJBVDIzeHNkQk1VaU9OdXBYVzRRU0Q1U1l4bmVOa29jMHl4b0FYenF4Wk91Q1JsdUdUU2hVQktJeF83VjNrYm9R?oc=5"
+        }
+      ]
+    },
+    "bc15c9f28054511f50bd": {
+      "id": "bc15c9f28054511f50bd",
+      "from": "lifezone",
+      "to": "kobold",
+      "type": "joint_venture",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Lifezone and KoBold Form Joint Venture for Burundi Nickel Project",
+          "publisher": "IndexBox",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQkVVdTcyNVFnb3ZKQV9hTlZHbjgzLW5XcFA4LTZwVEhsRVhlWC0yR2lwZWJBeGJubXJBNHpqS0V4anc5N1ZoSkRTMnNhdWhWVUkzMGN0ajJHYVpDT0ttX0J4XzJITnp1VzNwWE1MTnRaaDVSSC1ScWVrX1kxMDFSNGJ6V1MxZlNUOXVQZkVGYWEwZW9XTUtxem1wMA?oc=5"
+        },
+        {
+          "title": "Lifezone and KoBold form joint venture for Musongati nickel",
+          "publisher": "Africa Business Communities",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcVQ4X2hOSWZocUd6OW9Nc2JsbmhydnBZLWdpTVRlRFpCZTdpR04xVzRrQzBIb2JNdWREMEVVMUdzYlpkN3BaSEpfdHdQalZNaldTaXFXSEdlMW9ENXYwcXJ3TUlvQ1YtNXloMUJ3WHoxWHkyYjBLWTRvQnpYVUk2U3FBR0p2TVpKWThXU2YzRkZFdm1xUTNJQzNCZmI1YTdOMTZPWTNR?oc=5"
+        }
+      ]
+    },
+    "c35dd50b03e8cfc64efc": {
+      "id": "c35dd50b03e8cfc64efc",
+      "from": "saipem",
+      "to": "global bioenergies technologies",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Saipem Acquires Global Bioenergies Technologies to Expand SAF Production Solutions",
+          "publisher": "Egypt Oil & Gas",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNXZ3am9OckVkQkkwNzFkZE1Gc0hjUnQ0dUZyZGNyc3BGeVdlT0VfbF9ZX1Qzd2htRDRvc3oydjIxa2hJVzZJTEdCU1F5bHc3RDZfbkI0Z09CWHk3a3kyUFJqQTFnSlR1aEFIYS0ybFVjM1NCT2cwUjMwWVhyVkJWRElhM1M1Nzdqd1B4TjQtUTNGMDBDQlZHcjM1eTJnNENJSnVoWnRoX1hIWmFYeGp4anpyTQ?oc=5"
+        }
+      ]
+    },
+    "0f931ad6e446bc41407f": {
+      "id": "0f931ad6e446bc41407f",
+      "from": "hub",
+      "to": "oman",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Egypt's PropTech Hub buys 10% of Oman crowdfunding startup Tamluk",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTWtST3g5aUI2cERxMzZUb2swaHNjQnVaMl9uVE5yQVpPRVVialRLN0xWcmlmLTRqa0pBOGg3ajd2MmlLN21MVTFXOHF4TmxlSVNGUjRpV1B4UVlPdGlrT2liMWFlb0ZVUFR4NnZUUGxWNkFnNzAwSERQTzdRRHlUWGxpaE1wR1JyZHJoVDJsa0ROMUI4ZnRfRkM0UGpTa2s?oc=5"
+        }
+      ]
+    },
+    "64c89a186fbdbb81929e": {
+      "id": "64c89a186fbdbb81929e",
+      "from": "kavango resources",
+      "to": "kavango resources completes nara gold project",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Kavango Resources Completes Nara Gold Project Acquisition in Zimbabwe",
+          "publisher": "Share Talk",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUGhXZGJ0dUVIMk9FbUt0UjZTazJfT3hUSHlQUGxtZ0I1M0hWUS1DTlhDY1BiN1c2WThOVnF2X0FMTklIT2EtUlNTbVBhOUt1VmJGaUd4eVFGMFdxTzJTbldfRVUzTENjeXA3ODdGb2V4Ymk5Z2VLZjA0M0pyV05QTVBwRnRvZUtJSURtakh1OE5HZVBFeHNnempaR3ZIZw?oc=5"
+        }
+      ]
+    },
+    "2495b33fda532f5efae5": {
+      "id": "2495b33fda532f5efae5",
+      "from": "new africa developments",
+      "to": "kalahari mall",
+      "type": "acquisition",
+      "first_seen": "2026-09-15",
+      "sources": [
+        {
+          "title": "New Africa Developments acquires Kalahari Mall - Catchwords",
+          "publisher": "Bizcommunity",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWDVsUG9fQkMzcmp2NTJwRXlxaVpVLU9Db19kZXR1dDFzX2JORXM3OFgwN21PeWlyZGRKX0dwOHpXeE8tXzZLNGZVeHBCdmlBT05rOV9wMmJPVnlmbnVLQUhHYl90MnhvQ3dPX2dmVmc1bUg5WVdvVVhXZXlHSFJIX1p3UkhsVnBUWHQtU18zV1d0VmpSS3c?oc=5"
+        }
+      ]
+    },
+    "55d7515f517e56011721": {
+      "id": "55d7515f517e56011721",
+      "from": "mandatory bank",
+      "to": "end",
+      "type": "acquisition",
+      "first_seen": "2026-12-05",
+      "sources": [
+        {
+          "title": "State Policy Bank Prepares Trio Of Market-Based Bonds As Mandatory Bank Purchases End",
+          "publisher": "The Reporter Ethiopia",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5WdWozZUxldDhjUWdlUEI5TVgyeG1kc0hlNHRrV2theXh4NTdtQzVxMy1paW5TUGt2QUxFVXpEUlZrYmhMNzdFUEQ5LXRZOGQtYjVScw?oc=5"
+        },
+        {
+          "title": "State policy Bank Prepares Trio of Market-Based Bonds as Mandatory Bank Purchases End",
+          "publisher": "The Reporter Ethiopia",
+          "url": "https://www.thereporterethiopia.com/53882/"
+        }
+      ]
+    },
+    "e6bf89865591c3a918e8": {
+      "id": "e6bf89865591c3a918e8",
+      "from": "kavango resources",
+      "to": "nara gold",
+      "type": "acquisition",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Kavango Resources Completes Nara Gold Acquisition in Zimbabwe - News and Statistics",
+          "publisher": "IndexBox",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTXVPS3BWU3cyN19JYlpmeE1ndk0tdEhKVG04bk9VejgwSWU0TEU3NVRtMUZWcEYzay1BTExWbDg3T3RaVEhPUTV6QW1TamQ0ZzN5Mllqa1FMODloMDZ3Q3pGZ1VwVmwtRVQyekFsZ0Z0bXVyaGtyVWtRa0k1LTZSSy1NamFpUlpL?oc=5"
+        }
+      ]
+    },
+    "bb2457154a897e738440": {
+      "id": "bb2457154a897e738440",
+      "from": "asokore mampong community bank",
+      "to": "csr initiatives",
+      "type": "equity_funding",
+      "first_seen": "2026-12-04",
+      "sources": [
+        {
+          "title": "Asokore Mampong Community Bank Invests Over GH¢66,000 in CSR Initiatives Over Six Years",
+          "publisher": "Modern Ghana",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQYnN3V1R0djZWeEZGdDhVVFRsUkpGUS1uaEtERTRxZ3JicUdQYnFjTThlbldRcDF2b0tiYjNGOEEwZ3l1d0VZZ29zR2NCMDRWZmFSck8tTXNCaFY3ZzRCYTh2TTdYc1J2VDdDRUkzTG1PMzZzdDBnMUhYRHZTYVk1Rmx1b0V0MTN6c3FYQjhoTm1NSnJxMUZYNmVn0gGYAUFVX3lxTE9NcGJjYTgwYmlLeXlJU2RaU1RsUVJycDlJWlFNN2tQaFhyT05tNlJkQ1VtcXBkaHhmZmpCTVg3VW9idU9BR1dzeVBxbVI1RHhsc3ZtU1VwQ3EwaE9VRFJ4dmhsd2dlN3NKQ0dkZXNVNVZXLVprM015aS05NnM0MVFTMC11X1BHU2p0VE5ZcFRJR3piNWZGaWVk?oc=5"
+        }
+      ]
+    },
+    "e94bacbf531b61d6da5f": {
+      "id": "e94bacbf531b61d6da5f",
+      "from": "million deal",
+      "to": "enosis",
+      "type": "acquisition",
+      "first_seen": "2026-12-05",
+      "sources": [
+        {
+          "title": "Morocco’s Mutandis Signs $152.8 Million Deal to Acquire Enosis",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNY002cTVHdXFvZm1RUERsR0V3T0xJM1MwYWN5UWFCLVFxWk9tSTBRZ1RtQ05qR2JmSXFKbWQ2dzJQUlNKMUZsS0YzOVVqMGhhZ0hDNHotU0k1UjRpNExfdS1SdVE0SVloQ3V0QWJueWFISng5TE8tMDd2cGh4SVpMV3ZMVmRPNmEwZURHVnJCa2tKYUo1clZMbUpNRERjX2U0ZV8zcjRpTGJVMHQyNEE?oc=5"
+        }
+      ]
+    },
+    "f1211a3be6a5b153efdf": {
+      "id": "f1211a3be6a5b153efdf",
+      "from": "idc",
+      "to": "amsa",
+      "type": "equity_funding",
+      "first_seen": "2026-12-05",
+      "sources": [
+        {
+          "title": "LUCRETIA KHUMALO | IDC investment in Amsa is a bet on SA’s industrial future",
+          "publisher": "BusinessDay SA",
+          "url": "https://www.businessday.co.za/business-times/opinion/2026-12-05-lucretia-khumalo-idc-investment-in-amsa-is-a-bet-on-sas-industrial-future/"
+        }
+      ]
+    },
+    "f89e89721ae835a4441b": {
+      "id": "f89e89721ae835a4441b",
+      "from": "as ojulari drives refinery revival tinubu",
+      "to": "sanjiang new future consortium investment in warri port harcourt plants",
+      "type": "equity_funding",
+      "first_seen": "2026-12-06",
+      "sources": [
+        {
+          "title": "As Ojulari Drives Refinery Revival: Tinubu backs Sanjiang-New Future Consortium investment in Warri, Port Harcourt plants",
+          "publisher": "Vanguard News",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNMjJQM0VKVzcxZUN6RWFNMVA4b0lWZWN4VEZmZlgtcWZ4QWZ3M01ScUctRnN0M1JDMGYzNkp2M3dCcVRHa2NyWVREcC1GcjIxUVpLQjc5WTBKNjNDNTRDcEtHVWptdWViQmFQWTRrWFdnY1BNck1LYUpaSFBPUC1ieTJTbHdHY0t0OFhkMVJsTzVmbUhtMzl1bmZ2aGJhWWhYbjV3MXFyZUNYZ2xXaTdqOXdNeDFMXzFwMm5Qa05VdnloQWxaa2t1enJ6dEtNLS1iYkFObW5COEVXVWU4dG5kMXZoX3BtNldNQUJiStIB8gFBVV95cUxNM0NnX0pHbkFmNjdKa284X3VacGZLM1pjc29yLWNldDNSNHBuTnF6bFBLa1J1cGZ5YzdNT3p6MlZwV0VfbldhMUgxVXBEclRURWlaME5lNDdIVXdaN2hNMTZOSkU0WU1pUkc4X2tRa25uVFpSeEQyRDlmemRCOVBtUjFiZmlQOEs3c0tRaW00SFR3SFFfbU45ckIyWTJUZEVBZFdLd0tRdW1CWXFFZGZ5c0duZm1qWUtBQjBwU3NYRnBCVkRpQVNEQ2p4dFdHY0RfakFQMEdFV1JwUURpRFdzN2otSW5SNXd4SjFiTUo4eHZDZw?oc=5"
+        }
+      ]
+    },
+    "b1f8ab016060bfb516c1": {
+      "id": "b1f8ab016060bfb516c1",
+      "from": "japanese brewing giant asahi",
+      "to": "two major kenyan alcohol companies",
+      "type": "acquisition",
+      "first_seen": "2026-12-06",
+      "sources": [
+        {
+          "title": "Japanese Brewing Giant Asahi Takes Over Two Major Kenyan Alcohol Companies",
+          "publisher": "The Kenya Times",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5DMTZ0bm5Mamh0dGFoZUFXek9neWVQVHBNVG1qYk81d0xMQm5kZlItN2Rkd0twb3ZCTFlvNHAxS1gxQXFjSmpZZXdRV3JmZlhmem9vY1FLNWE2NlhSNVFERVc0Zm9pdmZla2c?oc=5"
+        }
+      ]
+    },
+    "10bc05a14f789dd2953a": {
+      "id": "10bc05a14f789dd2953a",
+      "from": "achraf hakimi",
+      "to": "one retail",
+      "type": "equity_funding",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Achraf Hakimi Invests in Morocco’s One Retail, Expanding His Business Portfolio",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPWjVkV0J6SjVNNy1vdFlkM1NLanJZSXQzMmU0M24xNUtFUjZRMTFQbDVLY0laX1RFdTFOQnRHandmcDU4RERpeFE2QldqYXNVc3lwLUVtN0RxQ2JIaHRkS1N4TUZ1ZHV6WVVqbzVLay1XV2IxZ2gwQ0VPUVdacmxhcVF6ZmxKTzJFdUJNaDRZRGM4WlVhdDFOTUNqV05FUDE4UVVZcWVTSFRHZGFIcElXdHhYb0pGNERqRExqRDI0U1U0c1Mx?oc=5"
+        },
+        {
+          "title": "Achraf Hakimi investit dans One Retail au Maroc",
+          "publisher": "Lebrief",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQd3lsQjhFazdZY0hiZk5BZ1BXNWRiMGlmdHdRNmFTcW1XQkdGYU45cjRwdkFFVHlRVTN3d2RNdXRtUF91V3hsZFFVS2w5V0NweEFkaGdVaFdEUThGV1phQ04zbENCRFoyZFdQUEo1aHV6RnU3aW1nSlFuc0NhVVpXeENJN2cxWF9JT3U4X1VZV1A0Rm56UkdDV0dlNjZWSlpoVk1JMldyM1E4S0E1ajBKUGtvN3BnT3Jq?oc=5"
+        }
+      ]
+    },
+    "29e8492b7cc017318961": {
+      "id": "29e8492b7cc017318961",
+      "from": "nitin and chetan sandesara",
+      "to": "seplat",
+      "type": "acquisition",
+      "first_seen": "2026-12-06",
+      "sources": [
+        {
+          "title": "Indian billionaire brothers Nitin and Chetan Sandesara acquire 14.16% stake in Nigeria's Seplat",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMHUtUTFzUDJOYXktSUc3RkVIVUU3eXUxc2tva0ctTVRiVlktWXpIb0dUY25rSHRGQjVRaU4xYkJzd1BiVDRQSWphU2pablItX0gxZmZSckdYMTcyQTBxV0FSbE1iYmVhMlF6RjVsdmtiTnFuRjFRajdRV1VkOWVvRm1hUWlwR1IyMlFRRGQ2YVAzbVVsNDhBSHlzdTU1ME1BeDFVZUJvTl9wVUhhZlZDNXlCR2ZzY3pJLUVzVmxrTDU1a0FVdGRuV3FiR0R0RTNYM2hJ?oc=5"
+        }
+      ]
+    },
+    "5dd088368c3b0a45a82f": {
+      "id": "5dd088368c3b0a45a82f",
+      "from": "toyota tsusho",
+      "to": "green hydrogen dri push with hyiron investment",
+      "type": "equity_funding",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Toyota Tsusho Backs Namibia’s Green Hydrogen DRI Push with HyIron Investment",
+          "publisher": "ChemAnalyst",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPejI4NTVNSkxkMWhDdllxc1FJUXUyQVNXdEVzZFdpNE9ZbEhiTUhHdU1SMWV2b3pNcjBoNjBkMDdiZUFLbGExejhVTlB6SW5QbGswR0lIeVdTWGgwLXZHQURjNUh0YjI1VEh1em5OaERLYUx3eWFMQ2UxQW42cHJKaFFWVUZ3NENtUFo5ZUoyTkN4Zy1BTkdGaENDeDA1aVJxV190SFh0bFcyWXFfX0FiRg?oc=5"
+        }
+      ]
+    },
+    "4a9114acf288b4f7cec3": {
+      "id": "4a9114acf288b4f7cec3",
+      "from": "toyota tsusho",
+      "to": "hyiron",
+      "type": "equity_funding",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Toyota Tsusho Invests in Germany's HyIron to Accelerate Green Iron Supply Chain from Namibia",
+          "publisher": "BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE82TjV5NGpfaWpCa1R6YnlPcWQwOVgwQmo1bnFHamhYWm42cUZfV3Uza3k5Rm12UU5tWVRveEhSNWZOb09MTmtVUW5JdHA0V0liRjh4cUtfdEwxYkU2V21Xb3lCazNHMU9KV2twZ1JSY0JaOF8zVkE?oc=5"
+        },
+        {
+          "title": "Toyota Tsusho invests in HyIron, a producer of hydrogen-based DRI in Namibia",
+          "publisher": "SteelRadar",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNGRLYnBDaVgxS0ZSa0N0WVJmNHZVOHAwT2RfbHlPSW5mMzZxN2xjQnF5WG9CZTFKT0lDLTdFU19NQ19ldV9acXNfXzJtV2c4d21MX3hzZ2lVbFB3Z2l4NnRFMVl4ai1ZOGs0aW41dWFFTVFzQ1d5MS1sNTVfSjY1ZzhBOWR2cGpfRlpQTWNiUkVlQ1Z4cGs4Y2V4djhWV05UVWNNVmJOaV93Y2pXWThQQlNB?oc=5"
+        }
+      ]
+    },
+    "a818b62c82cc4261deea": {
+      "id": "a818b62c82cc4261deea",
+      "from": "toyota tsusho",
+      "to": "namibia green iron producer",
+      "type": "equity_funding",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Toyota Tsusho Invests in Namibia Green Iron Producer",
+          "publisher": "Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxORXhXS3FTZkVzR1Y5TGhCaThISF9QbzdPQjlMd0NFWVB5LW8tUDUwTXJOODdEM0hFSU8tTGVzR1QwTk02QmJmUnFsdDlZeV9sYTJ5TGNaakxnbnNvWXcyaDJDWDRCZGhtWllRazlXTjJ5RzNtZkJnSE1kaTIxVTQyNnowU0M?oc=5"
+        }
+      ]
+    },
+    "5b80e8e5014fe8fb4dce": {
+      "id": "5b80e8e5014fe8fb4dce",
+      "from": "remgro",
+      "to": "sa",
+      "type": "equity_funding",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Remgro invests in SA fintech Stitch through Invenfin",
+          "publisher": "Bizcommunity",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0NzS0ItSEM4a2x0bzZwbHRnc3M1R3JWaXdWMnJDV2twNy1hUklaeHdDcUFnSUlyQzVlMmhnRDlnR21veWZha3c0N2J1OFZlUk5JdlUtaU5JeVctN19QQWhfUy1YajB3WXN3NVE3ekJHVzNwbURKR1NPcGp6UnB5R2RLREwwSElvd3cwcmxmV3NYWG8tUmFHVXdzdjQxdw?oc=5"
+        }
+      ]
+    },
+    "d227cdaffd868434a74b": {
+      "id": "d227cdaffd868434a74b",
+      "from": "dsquares",
+      "to": "khana",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Dsquares acquires Tech Khana to strengthen AI-powered loyalty platforms",
+          "publisher": "Daily News Egypt",
+          "url": "https://dailynewsegypt.com/2026/12/07/dsquares-acquires-tech-khana-to-strengthen-ai-powered-loyalty-platforms/"
+        }
+      ]
+    },
+    "79e3c4d02cd534e41dd0": {
+      "id": "79e3c4d02cd534e41dd0",
+      "from": "el sisi",
+      "to": "investment plans in egypt",
+      "type": "equity_funding",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "El-Sisi Backs Dangote’s Investment Plans In Egypt",
+          "publisher": "New Telegraph",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPb0ZxTDhtYU84YW94ZUFGbHJEZjl3R1JKSXZobGU0QzlvcHdGbGlUOEp2WktFelVvdmo5Y3ZVU05qWTR0LUFEUVVoUUMxdHBGcEE0QXRfaEVRVTVLT2dhUVJGWllPa1VtbkVfZ2hyNUtHc3NUYlZGQmFjN0xTcW16MHhR?oc=5"
+        }
+      ]
+    },
+    "4d37d5dde9c0d672de32": {
+      "id": "4d37d5dde9c0d672de32",
+      "from": "sonatel",
+      "to": "comium gambia",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Sonatel acquires 35% stake in Comium Gambia",
+          "publisher": "Socialnetlink",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQ2xMdlZwLWpNZHBvNnYwMUNCQms3bEp4QzZfaUZiZHVDbXZ1SmZIaHhweGM5RHk5THpVS0UtRXhDZDBWXzFtNVpaM21mV29MNXM2cUFoSzRERXpsRURCc1g2VFZERFRHdjRIQm9qVm9pNlhNeFBkNzZKancyZW9tUWZjYWJDb1U?oc=5"
+        }
+      ]
+    },
+    "d3672c82303d22e69d5f": {
+      "id": "d3672c82303d22e69d5f",
+      "from": "sonatel group",
+      "to": "comium gambia",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Telecoms: The Sonatel Group acquires a 35% stake in Comium Gambia and aims for full control",
+          "publisher": "Seneweb",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQYkczQjV1WjY1TFI3bzV1Y3dQdDAxTi15S29LUWtJdHdPanFsazdHdDBCZGlQWTYxUEtBSVlReFhFcUZhMUxCMzlqYTJ2QVFjNy1QcEtTUlduQTk2VktmY3d5SEhmanE5dGxpemtYM0xYWWU3Zi1KWVFCdHQ3cFh6Z1BhZ1JqRmlRalBJWXlSQU5WcEZMelNZOXFJbGtHMjZGMzlUYVh2X3BLbHp2SDJOM1B6MzVuRGFoNV8wak00bTJNRHJsLUNXNXcwdy1zQmVwYlBPTC1FM19RQVY3d19PdVVFTm4xbXNZMC13T0FSbUlPbzJfUXRaYmcyb2xlS3lKWWc?oc=5"
+        }
+      ]
+    },
+    "70aff595d0a131926295": {
+      "id": "70aff595d0a131926295",
+      "from": "toyota tsusho",
+      "to": "hyiron",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Toyota Tsusho takes stake in Namibian green iron producer HyIron",
+          "publisher": "energynews.pro",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONHV5WjIybThWcDhraHJxRVB1VnNTZUlzTWNMNk5sMHFfWnFYOHFDVHIxZHAycUQ5dEtKcVhNUG9pc0I5WGVMS0xGNHc2LW5hc282TFItek95M2dtOHB3MXpOTm8yTWd6c0pWcWdHNlFuNHhaRWlnSnZVNmFKZExEeHBkMFVEVGxEVW05UWUwaXFydW5u?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-04T05:44:31.495892+00:00"
+  "updated_at": "2026-12-08T03:46:23.846710+00:00"
 }

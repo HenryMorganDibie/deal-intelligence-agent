@@ -5,6 +5,15 @@ name: News feed and price source health
 # Ingestion also switches on the spot, so a dead feed never costs headlines; this makes the switch lasting, and
 # drops it when the original feed works again. A failed run means an outlet has no working feed at all.
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/data/feed_overrides.json"
+      - "src/engines/feed_healing.py"
+      - "scripts/check_feeds.py"
+      - "scripts/check_price_sources.py"
+      - ".github/workflows/feed-health.yml"
   schedule:
     - cron: "29 3 * * *"            # before the 04:11 ingestion
   workflow_dispatch:

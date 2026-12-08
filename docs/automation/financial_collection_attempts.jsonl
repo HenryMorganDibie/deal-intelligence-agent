@@ -1112,3 +1112,87 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TLW.GH"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TMA.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TMGH.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TMT.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TON.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOR.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TORA.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOTAL.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOTALNG.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOTL.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOUR.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TOURIST.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TPC.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TPF.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-04", "market": "africa", "status": "no_annual_data_returned", "ticker": "TPSE.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TQM.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/43188_TRANSCORP_HOTELS_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_FEBRUARY_2025.pdf", "status": "collected", "ticker": "TRANSCOHOT.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/Transnational_Corporation_Plc_-_2025_AFS.pdf", "status": "collected", "ticker": "TRANSCORP.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRANSEXPR.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRANSOL.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/42925_TRANSCORP_POWER_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_JANUARY_2025.pdf", "status": "collected", "ticker": "TRANSPOWER.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRE.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRFC.NR"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47300_TRIPPLE_GEE_AND_COMPANY_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_JUNE_2026.pdf", "status": "collected", "ticker": "TRIPPLEG.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TRL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TRTO.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TRU.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TSF.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TSG.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TSH.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TSX.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TTLC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TTLS.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "TTO.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TWR.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "TXT.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-05", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46413_UAC__OF_NIGERIA_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "UACN.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "UASG.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-05", "market": "africa", "status": "no_annual_data_returned", "ticker": "UAT.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46757_UNITED_BANK_FOR_AFRICA_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "UBA.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UBEE.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UBN.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/United_Capital_Plc_-_2025_AFS.pdf", "status": "collected", "ticker": "UCAP.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UCHM.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UEFM.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "UEGC.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UHOMREIT.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Umeme-Limited-Audited-Financial-Statements-for-the-Year-Ended-31-Dec-2025.pdf", "status": "collected", "ticker": "UMME.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UMR.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNBE.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNFO.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Unga-Group-Plc-Audited-Financial-Results-for-the-Year-Ended-30-Jun-2022.pdf", "status": "collected", "ticker": "UNGA.NR"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNHOMES.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIC.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIL.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46306_UNILEVER_NIGERIA_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "UNILEVER.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIONDAC.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIONDICON.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIONVENT.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIP.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-06", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNIT.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/43170_UNITY_BANK_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2023_FINANCIAL_STATEMENTS_FEBRUARY_2025.pdf", "status": "collected", "ticker": "UNITYBNK.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-06", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/44933_UNIVERSAL_INSURANCE_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_SEPTEMBER_2025.pdf", "status": "collected", "ticker": "UNIVINSURE.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNLC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "UNXC.BV"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46523_UPDC_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "UPDC.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46397__UPDC_REAL_ESTATE_INVESTMENT_TRUST-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "UPDCREIT.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-07", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "UPL.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47299_UNIVERSITY_PRESS_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2026_FINANCIAL_STATEMENTS_JUNE_2026.pdf", "status": "collected", "ticker": "UPL.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "UTB.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "UTC.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "UTOP.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "VALU.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "VALUEFUND.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "VANLEER.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VCN.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46491_VERITAS_KAPITAL_ASSURANCE_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "VERITASKAP.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VERT.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VETINDETF.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46530_VFD_GROUP_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "VFDGROUP.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VIS.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/45601_VITAFOAM_NIG_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_DECEMBER_2025.pdf", "status": "collected", "ticker": "VITAFOAM.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VKE.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VLE.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VMK.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VOD.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VODE.CA"}

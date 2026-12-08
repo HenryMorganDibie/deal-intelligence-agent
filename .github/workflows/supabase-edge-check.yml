@@ -3,7 +3,7 @@ name: Supabase Edge Function checks
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "supabase/functions/**"
       - "supabase/config.toml"

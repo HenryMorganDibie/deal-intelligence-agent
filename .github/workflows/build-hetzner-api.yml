@@ -3,7 +3,7 @@ name: Build and deploy Hetzner API
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "api/**"
       - "src/**"
@@ -30,7 +30,7 @@ jobs:
       - name: Check out migration branch
         uses: actions/checkout@v4
         with:
-          ref: cloudflare-migration-check
+          ref: main
 
       - name: Build API image on GitHub runner
         run: |
@@ -82,9 +82,9 @@ jobs:
 
           timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
             cd /opt/deal-intelligence-agent
-            git fetch origin cloudflare-migration-check
-            git checkout cloudflare-migration-check
-            git reset --hard origin/cloudflare-migration-check
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
             gzip -dc /tmp/deal-intelligence-api.tar.gz | sudo docker load
             rm -f /tmp/deal-intelligence-api.tar.gz
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet

@@ -3,7 +3,7 @@ name: Build and deploy Hetzner web frontend
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "web/**"
       - "docker-compose.oracle.yml"
@@ -25,7 +25,7 @@ jobs:
       - name: Check out migration branch
         uses: actions/checkout@v4
         with:
-          ref: cloudflare-migration-check
+          ref: main
 
       - name: Build frontend image on GitHub runner
         env:
@@ -82,7 +82,7 @@ jobs:
             sudo docker tag '$IMAGE_TAG' deal-intelligence-web:latest
             rm -f /tmp/deal-intelligence-web.tar.gz
             cd /opt/deal-intelligence-agent
-            git pull --ff-only origin cloudflare-migration-check
+            git pull --ff-only origin main
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --no-build web
             for attempt in \$(seq 1 45); do
@@ -111,8 +111,8 @@ jobs:
           required = (
               "African Deal Activity &amp; Property Monitor",
               "Sources &amp; supporting material",
-              "Grit agrees sale of GREA and APDM development-platform interests to GEPF/PIC",
               "Apis Partners",
+              "Waterfront Karen",
           )
           last_error = None
           for attempt in range(1, 9):
@@ -126,7 +126,7 @@ jobs:
                   missing = [marker for marker in required if marker not in body]
                   if not missing:
                       print("Public shared research page: HTTP 200")
-                      print("Report title, evidence register, Grit record and Apis evidence are present in server-rendered HTML.")
+                      print("Report title, evidence register, Apis Partners and Waterfront Karen records are present in server-rendered HTML.")
                       sys.exit(0)
                   last_error = "HTTP 200 but report markers are missing: {}".format(", ".join(missing))
               except Exception as exc:

@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - cloudflare-migration-check
     paths:
       - "scripts/daily_pipeline.py"
       - "scripts/refresh_current_macro_signals.py"

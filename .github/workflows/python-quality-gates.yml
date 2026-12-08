@@ -4,7 +4,7 @@ on:
   # Lets a run be started by hand when GitHub loses a queued run.
   workflow_dispatch:
   pull_request:
-    branches: [main, cloudflare-migration-check]
+    branches: [main]
     paths:
       - "main.py"
       - "api/**/*.py"
@@ -20,7 +20,7 @@ on:
       - ".github/workflows/company-web-enrichment.yml"
       - ".github/workflows/validate-company-enrichment-workflow.yml"
   push:
-    branches: [main, cloudflare-migration-check]
+    branches: [main]
     paths:
       - "main.py"
       - "api/**/*.py"

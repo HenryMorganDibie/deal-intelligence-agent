@@ -51,20 +51,6 @@ jobs:
       - name: Collect recent deals, deliver watchlist alerts, and record country risk for all 54 markets
         run: python scripts/run_cron.py /api/cron/ingest /api/cron/country-snapshot
 
-      # A manual run also backfills each month of 2026, one month per call so a failure costs one month.
-      - name: Backfill 2026 deal and corporate-event history
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          set -euo pipefail
-          month="2026-01-01"
-          current_month="$(date -u +%Y-%m-01)"
-          paths=()
-          while [[ "$month" < "$current_month" || "$month" == "$current_month" ]]; do
-            paths+=("/api/cron/ingest?month=$(date -u -d "$month" +%Y-%m)")
-            month="$(date -u -d "$month + 1 month" +%Y-%m-01)"
-          done
-          python scripts/run_cron.py "${paths[@]}"
-
       - name: Refresh Corporate of the Week from the updated database
         run: |
           set -euo pipefail

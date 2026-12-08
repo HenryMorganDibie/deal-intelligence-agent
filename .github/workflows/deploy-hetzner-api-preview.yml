@@ -12,14 +12,14 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/cloudflare-migration-check'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Check out migration branch
         uses: actions/checkout@v4
         with:
-          ref: cloudflare-migration-check
+          ref: main
 
       - name: Validate deployment secrets
         env:
@@ -80,11 +80,11 @@ jobs:
             sudo mkdir -p /opt/deal-intelligence-agent
             sudo chown "$USER":"$USER" /opt/deal-intelligence-agent
             if [ ! -d /opt/deal-intelligence-agent/.git ]; then
-              git clone --branch cloudflare-migration-check --single-branch https://github.com/HenryMorganDibie/deal-intelligence-agent.git /opt/deal-intelligence-agent
+              git clone --branch main --single-branch https://github.com/HenryMorganDibie/deal-intelligence-agent.git /opt/deal-intelligence-agent
             else
-              git -C /opt/deal-intelligence-agent fetch origin cloudflare-migration-check
-              git -C /opt/deal-intelligence-agent checkout cloudflare-migration-check
-              git -C /opt/deal-intelligence-agent reset --hard origin/cloudflare-migration-check
+              git -C /opt/deal-intelligence-agent fetch origin main
+              git -C /opt/deal-intelligence-agent checkout main
+              git -C /opt/deal-intelligence-agent reset --hard origin/main
             fi'
 
           umask 077

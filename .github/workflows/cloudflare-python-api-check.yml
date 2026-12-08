@@ -3,7 +3,7 @@ name: Cloudflare Python API compatibility check
 on:
   push:
     branches:
-      - cloudflare-migration-check
+      - main
     paths:
       - "api/**"
       - "cloudflare_worker.py"
