@@ -51,12 +51,21 @@ _ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", 
 _CITATION = re.compile(r"\[(\d+)\]")
 
 
+_FOSSIL = re.compile(r"\b(oil|gas|petrol\w*|crude|refiner\w*|lng|hydrocarbon\w*|upstream|offshore block|exploration block)\b", re.I)
+_POWER = re.compile(r"\b(power|electri\w+|grid|utility|utilities|transmission|generation|ipp)\b", re.I)
+# A "round" this small with no round named is usually a donation or sponsorship read as funding (a R1m fuel donation
+# to a food charity was stored as US$56K equity funding).
+SMALL_UNLABELLED_USD = 100_000
+
+
 def climate_related(d: dict) -> bool:
     text = " ".join(str(x or "") for x in (d.get("headline"), d.get("target"), d.get("buyer"), d.get("project_asset"),
                                            d.get("purpose")))
-    if d.get("sector") == "energy" and not re.search(r"\b(oil|gas|petrol\w*|crude|refiner\w*|lng)\b", text, re.I):
+    if _CLIMATE.search(text):
         return True
-    return bool(_CLIMATE.search(text))
+    # An energy-sector record counts only when it is about power, not an oil or gas interest whose headline names
+    # neither (an Angolan exploration block read as climate finance).
+    return d.get("sector") == "energy" and bool(_POWER.search(text)) and not _FOSSIL.search(text)
 
 
 def stage_label(d: dict) -> str:
@@ -135,6 +144,9 @@ def eligible(deals: list[dict], start: date, end: date, series: str) -> tuple[li
             skipped["rumoured, not announced"] += 1
         elif series == "climate" and not climate_related(d):
             continue
+        elif d.get("deal_type") == "equity_funding" and 0 < (d.get("amount_usd") or 0) < SMALL_UNLABELLED_USD \
+                and str(d.get("round") or "undisclosed").lower() in ("", "undisclosed", "none"):
+            skipped["too small and unlabelled to read as a funding round"] += 1
         elif country_mismatch(d):
             skipped["country disagrees with the reports"] += 1
         elif not [s for s in d.get("sources") or [] if s.get("url")]:

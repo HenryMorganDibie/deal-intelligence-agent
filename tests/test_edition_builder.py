@@ -217,3 +217,25 @@ def test_one_transaction_under_several_names_is_kept_once_with_every_source():
     twins = [d for d in pool if d["country"] == "NA"]
     assert len(twins) == 1 and twins[0]["target"] == "HyIron" and len(twins[0]["sources"]) == 6
     assert skipped == {"duplicate of another record": 2}
+
+
+def test_an_ipo_sentence_matches_its_stage_and_keeps_the_billions_digits():
+    from src.engines import content_drafts as cd
+    done = deal(70, deal_type="ipo", target="Dangote Petroleum", amount_usd=2.04e9, stage="completed")
+    plan = deal(71, deal_type="ipo", target="Acme", amount_usd=1.4e9, stage="announced")
+    assert cd.summary(done) == "Dangote Petroleum completed its IPO, raising $2.04B"
+    assert cd.summary(plan) == "Acme is going public, seeking $1.4B"
+    assert cd.money(2e9) == "$2B" and cd.money(470.7e6) == "$470.7M"
+
+
+def test_an_oil_interest_and_a_tiny_unlabelled_round_are_not_climate_finance():
+    oil = deal(80, sector="energy", target="KON-16", buyer="Sintana Energy", deal_type="acquisition",
+               headline="Sintana Energy Completes Acquisition of Angola KON-16 Interest")
+    grid = deal(81, sector="energy", headline="Solar developer secures grid connection financing")
+    power = deal(82, sector="energy", headline="Utility signs power purchase agreement")
+    assert not eb.climate_related(oil) and eb.climate_related(grid) and eb.climate_related(power)
+    donation = deal(83, amount_usd=55_901, round="undisclosed", headline="Puma Energy invests R1m in FoodForward SA")
+    pool, skipped = eb.eligible(many(6) + [donation], date(2026, 12, 9), TODAY, "deal_flow")
+    assert "d83" not in [d["id"] for d in pool] and skipped == {"too small and unlabelled to read as a funding round": 1}
+    seed = deal(84, amount_usd=80_000, round="Pre-seed")
+    assert "d84" in [d["id"] for d in eb.eligible(many(6) + [seed], date(2026, 12, 9), TODAY, "deal_flow")[0]]

@@ -36,7 +36,7 @@ def money(usd: Optional[float]) -> Optional[str]:
     if not usd or usd <= 0:
         return None
     if usd >= 1e9:
-        return f"${usd / 1e9:.1f}B".replace(".0B", "B")
+        return f"${usd / 1e9:.2f}".rstrip("0").rstrip(".") + "B"       # $2.04B, not $2B; $1.4B, not $1.40B
     if usd >= 1e6:
         return f"${usd / 1e6:.1f}M".replace(".0M", "M")
     return f"${usd / 1e3:.0f}K"
@@ -94,7 +94,10 @@ def summary(d: dict) -> Optional[str]:
     if kind == "merger" and target and buyer:
         return f"{buyer} and {target} agreed to merge" + (f" in a {amount} deal" if amount else "")
     if kind == "ipo" and target:
-        return f"{target} is going public" + (f", raising {amount}" if amount else "")
+        # The stage comes from the headline: "raises $2.04B" is a completed listing, anything else is still coming.
+        if str(d.get("stage") or "").lower() in ("completed", "closed"):
+            return f"{target} completed its IPO" + (f", raising {amount}" if amount else "")
+        return f"{target} is going public" + (f", seeking {amount}" if amount else "")
     if kind == "fund_raise" and target:
         return f"{target} closed {amount + ' ' if amount else ''}in commitments"
     if kind == "joint_venture" and target and buyer:
