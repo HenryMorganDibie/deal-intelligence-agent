@@ -3163,7 +3163,16 @@ async def cron_content_drafts(request: Request, dry_run: bool = False) -> dict:
         log.warning("content drafts: instruments unavailable: %s", e)
         instruments_now = None
     briefing = market_briefing.build(market, instruments_now, events(), today)
-    result = content_drafts.build(deals(), today, market, briefing)
+    monitors: list = []
+    try:                                         # editions published in the last 3 days; their absence never stops the email
+        found = await run_in_threadpool(_rpc_sync, "latest_monitor_editions", {"p_days": 3}, 10)
+        if found.is_success and isinstance(found.json(), list):
+            monitors = found.json()
+        elif not found.is_success:
+            log.warning("content drafts: monitor editions unavailable (HTTP %s)", found.status_code)
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("content drafts: monitor editions unavailable: %s", type(exc).__name__)
+    result = content_drafts.build(deals(), today, market, briefing, monitors)
     if dry_run:
         return {**result, "sent": False, "reason": "dry run"}
     owner_id = os.environ.get("DEAL_INTEL_OWNER_USER_ID", "").strip()

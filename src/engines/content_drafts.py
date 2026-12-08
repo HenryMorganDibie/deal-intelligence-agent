@@ -305,7 +305,8 @@ def question_post(today: date) -> dict:
     return {"kind": "Question for replies", "deal_ids": [], "x": q, "linkedin": q}
 
 
-def build(deals: list[dict], today: date, market: Optional[dict] = None, briefing: Optional[dict] = None) -> dict:
+def build(deals: list[dict], today: date, market: Optional[dict] = None, briefing: Optional[dict] = None,
+          monitors: Optional[list[dict]] = None) -> dict:
     """All of today's drafts. The daily window is yesterday and today (UTC), widened to three days when quiet.
     Deals the sanity checks flag are held out of every draft and listed for review instead."""
     window = in_window(deals, today - timedelta(days=1), today)
@@ -333,6 +334,8 @@ def build(deals: list[dict], today: date, market: Optional[dict] = None, briefin
             drafts.append(r)
     if (m := market_post(market, today)):
         drafts.append(m)
+    from src.engines import monitor_editions      # a monitor edition published in the last few days is offered as a post
+    drafts += monitor_editions.drafts(monitors or [])
     drafts += (briefing or {}).get("drafts") or []
     if today.weekday() == 4:
         drafts.append(question_post(today))

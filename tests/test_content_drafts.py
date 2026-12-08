@@ -193,3 +193,45 @@ def test_ipo_bids_are_demand_not_the_offer_size():
     from src.engines import deals as dm
     r = dm.extract_deal("Dangote Refinery Gets $4.1 Billion Share Bids in Top Africa IPO", published="2026-11-10")
     assert r is None or not r.get("amount_usd")
+
+
+MONITOR_ANSWER = """Deal Intelligence | African Deal Flow Monitor
+First edition | 24 November–8 December 2026
+Prepared by Deal Intelligence | Published 8 December 2026
+
+## Executive summary
+
+This edition tracks 12 material developments across Nigeria, Ghana and Kenya. It covers listed equity and lending.
+
+The 12 developments are not 12 completed transactions.
+
+The period's main points are:
+- Nigeria's Dangote refinery raised about US$2.05bn in an upsized IPO [1][2].
+- Development lenders are the named capital provider in five of the 12 developments [5][6].
+- Asahi's planned acquisition has reported approval with conditions; completion has not been announced [11].
+
+## Capital markets
+
+Text.
+"""
+
+
+def test_a_published_monitor_edition_becomes_a_post_draft_from_its_own_text():
+    from src.engines import monitor_editions as me
+    out = me.drafts([{"id": "97db5858-1ce8-403e-b991-5f93ce817d47", "question": "African Deal Flow Monitor",
+                      "answer": MONITOR_ANSWER}])
+    assert len(out) == 1 and out[0]["kind"] == "Monitor edition: African Deal Flow Monitor"
+    link = "https://deal-intelligence.app/shared/research/97db5858-1ce8-403e-b991-5f93ce817d47"
+    assert link in out[0]["linkedin"] and link in out[0]["x"]
+    assert "12 developments tracked" in out[0]["x"] and cd.x_length(out[0]["x"]) <= cd.X_LIMIT
+    assert "completion has not been announced" in out[0]["linkedin"]          # the edition's own hedging is kept
+    assert "[1]" not in out[0]["linkedin"] and "—" not in out[0]["linkedin"] and "—" not in out[0]["x"]
+
+
+def test_non_edition_rows_are_ignored_and_the_daily_email_carries_the_edition():
+    from src.engines import monitor_editions as me
+    assert me.drafts([{"id": "x", "question": "q", "answer": "just text"}, {"question": "q"}, None]) == []
+    out = cd.build([deal(1), deal(2)], TODAY, monitors=[{"id": "abc", "question": "African Deal Flow Monitor",
+                                                           "answer": MONITOR_ANSWER}])
+    assert any(d["kind"].startswith("Monitor edition") for d in out["drafts"])
+    assert cd.build([deal(1), deal(2)], TODAY)["drafts"] == cd.build([deal(1), deal(2)], TODAY, monitors=[])["drafts"]
