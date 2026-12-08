@@ -1199,3 +1199,54 @@ def save_local(rows: list[dict]) -> None:
 
 def load_local() -> dict[str, dict]:
     return load_json(LOCAL_PATH, dict) or {}
+
+
+# ---- fallback for sources that refuse the Hetzner address (run from a GitHub-hosted runner) ----------------------------
+
+RUNNER_POLICY, RUNNER_DEPOSITS = "policy_rates_runner", "deposits_runner"
+
+
+def build_runner_fallback(client: httpx.Client, now: Optional[datetime] = None) -> list[dict]:
+    """Snapshot rows for Kenya and Morocco read from where the central banks answer. Written under their own scopes
+    so the daily Hetzner write cannot overwrite them; the API merges them in when the primary lacks the country."""
+    from src.engines import markets
+    now = now or datetime.now(timezone.utc)
+    day, at = now.date().isoformat(), now.isoformat()
+    get = lambda url: markets._get(client, url, headers=_UA)                      # noqa: E731
+    policy = [r for r in (_safe("cbk-cbr", lambda: parse_cbk_cbr((get(CBK_CBR) or get(CBK_HOME)).text)),
+                          _safe("bam-policy", lambda: parse_bam_policy(get(BAM_HOME).text))) if r]
+    deposits = (_safe("cbk-deposits", lambda: parse_cbk_deposits((get(CBK_DEPOSITS) or get(CBK_HOME)).text)) or []) + \
+               (_safe("bam-deposits", lambda: parse_bam_deposits(get(BAM_DEPOSITS).text)) or [])
+    bills = _safe("bam", lambda: parse_bam_tbills(get(BAM_TBILLS).text))
+    rows = []
+    if policy:
+        rows.append({"snapshot_date": day, "kind": "instruments", "scope": RUNNER_POLICY, "captured_at": at,
+                     "payload": {"captured_at": at, "rows": policy}})
+    if deposits:
+        rows.append({"snapshot_date": day, "kind": "instruments", "scope": RUNNER_DEPOSITS, "captured_at": at,
+                     "payload": {"captured_at": at, "deposits": deposits}})
+    if bills and bills.get("rows"):
+        rows.append({"snapshot_date": day, "kind": "instruments", "scope": "tbill_ma", "captured_at": at,
+                     "payload": {"country_name": "Morocco", **bills, "captured_at": at}})
+    return rows
+
+
+def merge_runner_blocks(blocks: dict[str, dict]) -> dict[str, dict]:
+    """Add the runner's Kenya and Morocco policy and deposit rates to the primary blocks where the primary has no
+    row for that country (or an older one). A primary row wins a tie."""
+    out = dict(blocks)
+    runner = blocks.get(RUNNER_POLICY) or {}
+    if runner.get("rows"):
+        primary = dict(blocks.get("policy_rates") or {})
+        have = {r["country"]: r for r in primary.get("rows") or []}
+        for r in runner["rows"]:
+            cur = have.get(r["country"])
+            if cur is None or str(r.get("date") or "") > str(cur.get("date") or ""):
+                have[r["country"]] = {**r, "via": "runner"}
+        out["policy_rates"] = {**primary, "rows": list(have.values())}
+    extra = (blocks.get(RUNNER_DEPOSITS) or {}).get("deposits") or []
+    if extra:
+        primary = dict(blocks.get("funds_deposits") or {})
+        have = {d["country"] for d in primary.get("deposits") or []}
+        out["funds_deposits"] = {**primary, "deposits": (primary.get("deposits") or []) + [d for d in extra if d["country"] not in have]}
+    return out

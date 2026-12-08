@@ -527,3 +527,24 @@ def test_kenya_weighted_average_rates_are_read_from_the_key_rates_strip():
     assert {x["measure"]: x["rate"] for x in rows} == {"Deposit rate": 6.94, "Savings rate": 3.25, "Lending rate": 14.37}
     assert {x["period"] for x in rows} == {"2026-10"}
     assert I.parse_cbk_deposits("<html><body>nothing here</body></html>") == []
+
+
+def test_runner_rows_fill_countries_the_primary_lacks_and_primary_wins_ties():
+    ke = {"country": "KE", "rate": 8.75, "date": "2026-10-07", "source": "Central Bank of Kenya"}
+    ng_old = {"country": "NG", "rate": 20.0, "date": "2026-01-01"}
+    blocks = {"policy_rates": {"rows": [{"country": "NG", "rate": 23.0, "date": "2026-12-08"}]},
+              instruments.RUNNER_POLICY: {"rows": [ke, ng_old]},
+              "funds_deposits": {"deposits": [{"country": "NG", "rate": 1}]},
+              instruments.RUNNER_DEPOSITS: {"deposits": [{"country": "MA", "rate": 2.7}, {"country": "NG", "rate": 9}]}}
+    out = instruments.merge_runner_blocks(blocks)
+    rates = {r["country"]: r for r in out["policy_rates"]["rows"]}
+    assert rates["KE"]["rate"] == 8.75 and rates["KE"]["via"] == "runner"
+    assert rates["NG"]["rate"] == 23.0 and "via" not in rates["NG"]
+    assert sorted((d["country"], d["rate"]) for d in out["funds_deposits"]["deposits"]) == [("MA", 2.7), ("NG", 1)]
+    assert instruments.merge_runner_blocks({"policy_rates": {"rows": []}}) == {"policy_rates": {"rows": []}}
+
+
+def test_a_newer_runner_row_replaces_a_stale_primary_row():
+    blocks = {"policy_rates": {"rows": [{"country": "MA", "rate": 2.5, "date": "2026-06-01"}]},
+              instruments.RUNNER_POLICY: {"rows": [{"country": "MA", "rate": 2.25, "date": "2026-12-08"}]}}
+    assert instruments.merge_runner_blocks(blocks)["policy_rates"]["rows"][0]["rate"] == 2.25

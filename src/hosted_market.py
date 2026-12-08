@@ -3876,6 +3876,7 @@ def _instruments() -> dict[str, dict]:
             log.warning("instruments read failed: %s %s", r.status_code, r.text[:300])
             return hit[1] if hit else {}
         blocks = {row["scope"]: row.get("payload") or {} for row in r.json() or []}
+    blocks = instruments.merge_runner_blocks(blocks)
     _markets_cache["instruments"] = (time.monotonic(), blocks)
     return blocks
 
