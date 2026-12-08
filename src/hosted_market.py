@@ -3284,11 +3284,18 @@ async def cron_monitor_editions(request: Request, dry_run: bool = False, force: 
     parts, texts = [], []
     for r in built:
         link = _approval_url(r["result_id"])
+        ev = r.get("evidence") or []
+        src_html = "".join(f"<li value='{e['n']}' style='margin:0 0 4px 0'>{escape(str(e.get('source') or ''))}: "
+                           f"<a href='{escape(str(e['url']), quote=True)}'>{escape(str(e.get('title') or e['url'])[:140])}</a> "
+                           f"({escape(str(e.get('date') or ''))})</li>" for e in ev)
+        src_text = "\n".join(f"[{e['n']}] {e.get('source') or ''}: {e.get('title') or ''} {e['url']} ({e.get('date') or ''})" for e in ev)
         parts.append(f"<h2 style='font-size:1.1rem'>{escape(r['question'])}</h2>"
-                     f"<pre style='white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif'>{escape(r['answer'][:7000])}</pre>"
+                     f"<pre style='white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif'>{escape(r['answer'])}</pre>"
+                     f"<h3 style='font-size:1rem'>Sources behind the numbered markers</h3>"
+                     f"<ol style='font-size:13px;line-height:1.45;padding-left:1.4em'>{src_html}</ol>"
                      f"<p><a href='{link}' style='background:#0b5;color:#fff;padding:10px 16px;border-radius:6px;"
                      f"text-decoration:none'>Review and publish</a></p><hr>")
-        texts.append(f"{r['question']}\n\n{r['answer'][:7000]}\n\nReview and publish: {link}\n")
+        texts.append(f"{r['question']}\n\n{r['answer']}\n\nSources:\n{src_text}\n\nReview and publish: {link}\n")
     subject = "Monitor edition drafts ready for approval: " + ", ".join(r["question"] for r in built)
     intro = ("<p>These editions were built automatically from the deal records and are hidden until you publish them. "
              "Check the items and sources, then use the button. Ignoring this email leaves them unpublished.</p>")

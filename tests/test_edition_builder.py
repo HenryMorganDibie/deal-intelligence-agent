@@ -136,5 +136,6 @@ def test_cron_stores_drafts_then_emails_a_preview_with_one_link_each(monkeypatch
     assert calls.count("save_monitor_draft") == 2 and len(out["built"]) == 2 and out["sent"] is True
     html = mails[0][2]
     assert html.count("Review and publish") == 2 and "/approve?sig=" in html and mails[0][0] == "owner@example.com"
+    assert "https://news.example/" in html and "Sources behind the numbered markers" in html     # every [n] has its link
     dry = TestClient(app).get("/api/cron/monitor-editions?dry_run=true").json()
     assert dry["dry_run"] is True and calls.count("save_monitor_draft") == 2        # a dry run stores nothing
