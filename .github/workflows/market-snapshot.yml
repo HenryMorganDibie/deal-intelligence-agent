@@ -1,9 +1,12 @@
 name: Market snapshot
 
-# Records the day's quotes for every exchange, the benchmark indices and dollar rates. This workflow runs it
-# on demand through the private Hetzner API container; the container is in Europe, which is important for
-# exchange sources that reject requests from US-hosted GitHub runners.
+# Records the day's quotes for every exchange, the benchmark indices and dollar rates. It ran from a Vercel
+# cron until that project was paused, so the schedule lives here now. It calls the private Hetzner API
+# container; the container is in Europe, which is important for exchange sources that reject requests from
+# US-hosted GitHub runners.
 on:
+  schedule:
+    - cron: "23 17 * * 1-5"
   workflow_dispatch:
 
 permissions:
