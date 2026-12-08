@@ -867,7 +867,7 @@ def _safe(label: str, fn):
         log.warning("Treasury bill source %s failed: %s", label, exc)
         if isinstance(exc, AttributeError) and "NoneType" in str(exc) and markets.LAST_MISS:
             # The page never arrived; say why instead of naming the attribute the parser then reached for.
-            _ERRORS.append(f"{label}: no answer ({markets.LAST_MISS[0]})")
+            _ERRORS.append(f"{label}: no answer ({'; '.join(markets.LAST_MISS[:3])})")
         else:
             _ERRORS.append(f"{label}: {type(exc).__name__}: {str(exc)[:120]}")
         return None

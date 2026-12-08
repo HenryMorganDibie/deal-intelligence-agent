@@ -491,7 +491,7 @@ def test_a_source_that_refuses_is_reported_with_its_status_not_a_parser_error():
     I.take_errors()
     out = I._safe("umoa", lambda: I.parse_umoa_list(markets._get(client, "https://www.umoatitres.org/fr/emissions/").text))
     assert out is None
-    assert I.take_errors() == ["umoa: no answer (www.umoatitres.org: HTTP 403)"]
+    assert I.take_errors() == ["umoa: no answer (www.umoatitres.org/fr/emissions/: HTTP 403)"]
 
 
 def test_a_real_parser_error_keeps_its_own_message():
