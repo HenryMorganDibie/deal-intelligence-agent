@@ -82,7 +82,8 @@ jobs:
             sudo docker tag '$IMAGE_TAG' deal-intelligence-web:latest
             rm -f /tmp/deal-intelligence-web.tar.gz
             cd /opt/deal-intelligence-agent
-            git pull --ff-only origin main
+            git fetch origin +refs/heads/main:refs/remotes/origin/main
+            git checkout -f -B main origin/main
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --no-build web
             for attempt in \$(seq 1 45); do

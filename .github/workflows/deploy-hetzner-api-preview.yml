@@ -82,9 +82,8 @@ jobs:
             if [ ! -d /opt/deal-intelligence-agent/.git ]; then
               git clone --branch main --single-branch https://github.com/HenryMorganDibie/deal-intelligence-agent.git /opt/deal-intelligence-agent
             else
-              git -C /opt/deal-intelligence-agent fetch origin main
-              git -C /opt/deal-intelligence-agent checkout main
-              git -C /opt/deal-intelligence-agent reset --hard origin/main
+              git -C /opt/deal-intelligence-agent fetch origin +refs/heads/main:refs/remotes/origin/main
+              git -C /opt/deal-intelligence-agent checkout -B main origin/main
             fi'
 
           umask 077

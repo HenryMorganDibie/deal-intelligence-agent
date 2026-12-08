@@ -82,9 +82,9 @@ jobs:
 
           timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
             cd /opt/deal-intelligence-agent
-            git fetch origin main
-            git checkout main
-            git reset --hard origin/main
+            # The first deploy clone tracked only the old migration branch, so name the refspec explicitly.
+            git fetch origin +refs/heads/main:refs/remotes/origin/main
+            git checkout -f -B main origin/main
             gzip -dc /tmp/deal-intelligence-api.tar.gz | sudo docker load
             rm -f /tmp/deal-intelligence-api.tar.gz
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
