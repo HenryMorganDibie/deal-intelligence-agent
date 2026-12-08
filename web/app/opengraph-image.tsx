@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 /* The link-preview card (X, LinkedIn, WhatsApp, Slack): the headline beside everything the platform
- * covers, with live counts and the latest sizeable deal. Rebuilt hourly from the hosted API. Every fetch
+ * covers, with live counts and the latest sizeable deal. Re-read from the hosted API on the same schedule as the site's own counts. Every fetch
  * has a short timeout so a crawler always gets an image quickly, with fallbacks if data is slow. */
 
 export const runtime = "edge";
@@ -11,6 +11,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 import { API_CONFIGURED, apiHeaders, apiUrl } from "../lib/api-base";
+import { REVALIDATE } from "../lib/pulse";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/^https?:\/\//, "").replace(/\/$/, "")
   || "deal-intelligence.app";
 
@@ -54,7 +55,7 @@ const count = (v: number) => v.toLocaleString("en-US");
 async function json<T>(path: string): Promise<T | null> {
   if (!API_CONFIGURED) return null;
   try {
-    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate: 3600 }, signal: AbortSignal.timeout(4000) });
+    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate: REVALIDATE }, signal: AbortSignal.timeout(4000) });
     return r.ok ? ((await r.json()) as T) : null;
   } catch {
     return null;

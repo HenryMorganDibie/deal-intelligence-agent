@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { connection } from "next/server";
+import { SITE } from "../lib/site";
 import { FinalCta, SiteFooter } from "../components/Closing";
 import { Example } from "../components/Example";
 import { Hero } from "../components/Hero";
@@ -12,6 +14,22 @@ import corporateOfWeekArchive from "../data/corporate-of-week.json";
 import { ArrowRight, Container, Reveal } from "../components/primitives";
 
 export const revalidate = 1800;
+
+/** The shared card follows the live counts. Social networks keep one image per URL, so the image URL carries
+ * the current figures: when the counts change the URL changes, and the next time a network reads the page it
+ * fetches the new card instead of reusing its saved picture. Without live figures the default URLs apply. */
+export async function generateMetadata(): Promise<Metadata> {
+  const pulse = await getPulse();
+  if (!pulse) return {};
+  const v = `${pulse.deals.total}-${pulse.measured.backtest_observations + pulse.measured.live_observations}`;
+  const alt = "Deal Intelligence: African deals, companies, investors, markets and country risk, every number sourced";
+  const image = (path: string) => [{ url: `/${path}?v=${v}`, width: 1200, height: 630, alt }];
+  return {
+    openGraph: { type: "website", siteName: "Deal Intelligence Agent", title: SITE.title, description: SITE.description,
+      ...(SITE.url ? { url: SITE.url } : {}), images: image("opengraph-image") },
+    twitter: { card: "summary_large_image", title: SITE.title, description: SITE.description, images: image("twitter-image") },
+  };
+}
 
 type CorporateSource = { publisher: string; title: string; url: string; date: string | null; kind: string };
 type CorporateSelection = {
