@@ -108,12 +108,14 @@ jobs:
           import urllib.error
           import urllib.request
 
-          url = "https://deal-intelligence.app/shared/research/b7f2c4a1-6d83-4e29-9a51-2c8e7f4d6103"
+          url = "https://deal-intelligence.app/shared/research/e5d1a8c3-2f47-4b96-8c0d-7a3b9e6f1d52"
           required = (
               "African Deal Activity &amp; Property Monitor",
               "Sources &amp; supporting material",
               "Apis Partners",
               "Waterfront Karen",
+              'property="og:image"',
+              'content="summary_large_image"',
           )
           last_error = None
           for attempt in range(1, 9):
