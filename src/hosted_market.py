@@ -3205,9 +3205,19 @@ async def cron_content_drafts(request: Request, dry_run: bool = False) -> dict:
             "sent": sent["sent"], "error": sent["error"], "already_sent": bool(sent.get("already_sent"))}
 
 
-def _approval_sig(result_id: str) -> str:
+def _monitor_sig(purpose: str, result_id: str) -> str:
     import hashlib, hmac
-    return hmac.new((API_SECRET or "").encode(), f"approve-monitor:{result_id}".encode(), hashlib.sha256).hexdigest()
+    return hmac.new((API_SECRET or "").encode(), f"{purpose}-monitor:{result_id}".encode(), hashlib.sha256).hexdigest()
+
+
+def _approval_sig(result_id: str) -> str:
+    return _monitor_sig("approve", result_id)
+
+
+def _preview_url(result_id: str) -> str:
+    """The draft as Deal Intelligence's own edition page shows it; the signature lets the owner read it, not publish it."""
+    app = os.environ.get("DEAL_INTEL_APP_URL", "https://deal-intelligence.app").rstrip("/")
+    return f"{app}/shared/research/{result_id}?preview={_monitor_sig('preview', result_id)}"
 
 
 def _approval_url(result_id: str) -> str:
@@ -3289,13 +3299,17 @@ async def cron_monitor_editions(request: Request, dry_run: bool = False, force: 
                            f"<a href='{escape(str(e['url']), quote=True)}'>{escape(str(e.get('title') or e['url'])[:140])}</a> "
                            f"({escape(str(e.get('date') or ''))})</li>" for e in ev)
         src_text = "\n".join(f"[{e['n']}] {e.get('source') or ''}: {e.get('title') or ''} {e['url']} ({e.get('date') or ''})" for e in ev)
+        preview = _preview_url(r["result_id"])
         parts.append(f"<h2 style='font-size:1.1rem'>{escape(r['question'])}</h2>"
+                     f"<p><a href='{escape(preview, quote=True)}' style='background:#0b3d6b;color:#fff;padding:10px 16px;border-radius:6px;"
+                     f"text-decoration:none'>Preview on Deal Intelligence</a> "
+                     f"<span style='font-size:13px;color:#6b7280'>The edition as it will look, with every source linked.</span></p>"
                      f"<pre style='white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif'>{escape(r['answer'])}</pre>"
                      f"<h3 style='font-size:1rem'>Sources behind the numbered markers</h3>"
                      f"<ol style='font-size:13px;line-height:1.45;padding-left:1.4em'>{src_html}</ol>"
                      f"<p><a href='{link}' style='background:#0b5;color:#fff;padding:10px 16px;border-radius:6px;"
                      f"text-decoration:none'>Review and publish</a></p><hr>")
-        texts.append(f"{r['question']}\n\n{r['answer']}\n\nSources:\n{src_text}\n\nReview and publish: {link}\n")
+        texts.append(f"{r['question']}\n\nPreview on Deal Intelligence: {preview}\n\n{r['answer']}\n\nSources:\n{src_text}\n\nReview and publish: {link}\n")
     subject = "Monitor edition drafts ready for approval: " + ", ".join(r["question"] for r in built)
     intro = ("<p>These editions were built automatically from the deal records and are hidden until you publish them. "
              "Check the items and sources, then use the button. Ignoring this email leaves them unpublished.</p>")
@@ -3305,6 +3319,23 @@ async def cron_monitor_editions(request: Request, dry_run: bool = False, force: 
                                        email_alerts.idempotency_key("monitor-editions-" + "-".join(r["result_id"][:8] for r in built), "owner"),
                                        tags=["monitor-editions"])
     return {**out, "sent": sent["sent"], "error": sent.get("error")}
+
+
+@router.get("/api/monitor-editions/{result_id}/preview")
+async def monitor_edition_preview(result_id: str, sig: str = "") -> dict:
+    import hmac
+    try:
+        rid = str(uuid.UUID(result_id))
+    except ValueError:
+        raise HTTPException(404, "Not found")
+    if not API_SECRET or not hmac.compare_digest(_monitor_sig("preview", rid), sig or ""):
+        raise HTTPException(404, "Not found")
+    r = await run_in_threadpool(_rpc_sync, "get_monitor_draft", {"p_id": rid}, 15)
+    draft = r.json() if r.is_success else None
+    if not draft:
+        raise HTTPException(404, "Not found")
+    from src.engines import shared_research
+    return shared_research.public_view(draft)
 
 
 @router.get("/api/monitor-editions/{result_id}/approve")

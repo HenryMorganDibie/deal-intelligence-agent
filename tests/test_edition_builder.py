@@ -137,5 +137,30 @@ def test_cron_stores_drafts_then_emails_a_preview_with_one_link_each(monkeypatch
     html = mails[0][2]
     assert html.count("Review and publish") == 2 and "/approve?sig=" in html and mails[0][0] == "owner@example.com"
     assert "https://news.example/" in html and "Sources behind the numbered markers" in html     # every [n] has its link
+    assert html.count("Preview on Deal Intelligence") == 2 and "https://deal-intelligence.app/shared/research/" in html \
+        and "?preview=" in html                                                              # the edition itself, on our own page
     dry = TestClient(app).get("/api/cron/monitor-editions?dry_run=true").json()
     assert dry["dry_run"] is True and calls.count("save_monitor_draft") == 2        # a dry run stores nothing
+
+
+def test_preview_serves_the_draft_only_with_its_own_signature(monkeypatch):
+    import uuid
+    from fastapi.testclient import TestClient
+    from src import hosted_market as hm
+    from api.index import app
+    monkeypatch.setattr(hm, "API_SECRET", "test-secret")
+    rid = str(uuid.uuid4())
+    draft = {"question": "African Deal Flow Monitor", "answer": "Deal Intelligence | African Deal Flow Monitor", "draft_state": "draft",
+             "evidence": [{"n": 1, "url": "https://news.example/1", "source": "Outlet", "title": "T", "text": "t"}],
+             "internal": "x", "limitations": []}
+
+    class R:
+        is_success, status_code, text = True, 200, ""
+        def json(self): return draft
+    monkeypatch.setattr(hm, "_rpc_sync", lambda fn, args, timeout=30: R())
+    c = TestClient(app)
+    path = f"/api/monitor-editions/{rid}/preview"
+    assert c.get(path + "?sig=nope").status_code == 404
+    assert c.get(path + f"?sig={hm._approval_sig(rid)}").status_code == 404      # the publish signature is not a preview signature
+    ok = c.get(path + f"?sig={hm._monitor_sig('preview', rid)}")
+    assert ok.status_code == 200 and ok.json()["evidence"][0]["url"] == "https://news.example/1"

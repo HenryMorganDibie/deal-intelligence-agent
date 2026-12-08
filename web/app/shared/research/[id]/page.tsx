@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyLink } from "../../../../components/CopyLink";
 import { DownloadReport } from "../../../../components/DownloadReport";
@@ -12,9 +13,13 @@ import type { EvidenceItem } from "../../../../lib/market";
 
 export const revalidate = 300;
 
-async function loadBrief(id: string): Promise<SharedResearch | null> {
+/** A draft edition is read through a signed preview link and never cached; a published one is cached for five minutes. */
+async function loadBrief(id: string, preview?: string): Promise<SharedResearch | null> {
   try {
-    const response = await fetch(apiUrl(`/api/shared-research/${encodeURIComponent(id)}`), {
+    const url = preview
+      ? apiUrl(`/api/monitor-editions/${encodeURIComponent(id)}/preview?sig=${encodeURIComponent(preview)}`)
+      : apiUrl(`/api/shared-research/${encodeURIComponent(id)}`);
+    const response = await fetch(url, preview ? { headers: apiHeaders(), cache: "no-store" } : {
       headers: apiHeaders(),
       next: { revalidate: 300 },
     });
@@ -138,9 +143,19 @@ function SourceCard({ item }: { item: EvidenceItem }) {
   );
 }
 
-export default async function SharedResearchPage({ params }: { params: Promise<{ id: string }> }) {
+type PageProps = { params: Promise<{ id: string }>; searchParams: Promise<{ preview?: string | string[] }> };
+
+const previewOf = (value: string | string[] | undefined) => (typeof value === "string" && /^[a-f0-9]{64}$/.test(value) ? value : undefined);
+
+/** A draft preview is for the owner only: search engines are told to leave it alone. */
+export async function generateMetadata({ searchParams }: Pick<PageProps, "searchParams">): Promise<Metadata> {
+  return previewOf((await searchParams).preview) ? { robots: { index: false, follow: false } } : {};
+}
+
+export default async function SharedResearchPage({ params, searchParams }: PageProps) {
   const { id } = await params;
-  const brief = await loadBrief(id);
+  const preview = previewOf((await searchParams).preview);
+  const brief = await loadBrief(id, preview);
 
   if (!brief) {
     return (
@@ -175,12 +190,17 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
 
   return (
     <div className="pb-20">
+      {preview && (
+        <div role="note" className="border-b hairline bg-[color:var(--panel)] pt-20 text-center text-sm text-[color:var(--muted)]">
+          <p className="mx-auto max-w-3xl px-4 py-3"><strong className="text-[color:var(--text)]">Draft preview, not published.</strong> This edition was built automatically and is visible only through this link until it is approved.</p>
+        </div>
+      )}
       <div className="border-b hairline bg-[color:var(--panel)]">
         <Container className="max-w-7xl pb-10 pt-24 sm:pb-14 lg:pt-28">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="eyebrow">Deal Intelligence <span className="mx-2 text-[color:var(--dim)]">/</span> Research publication</p>
             <div className="flex items-center gap-3 text-xs text-[color:var(--muted)]">
-              <span>{date || "Research note"}</span><span className="h-1 w-1 rounded-full bg-verified" /><span>Public edition</span>
+              <span>{date || "Research note"}</span><span className="h-1 w-1 rounded-full bg-verified" /><span>{preview ? "Draft preview" : "Public edition"}</span>
             </div>
           </div>
           <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-end">
