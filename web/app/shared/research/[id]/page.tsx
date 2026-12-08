@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CopyLink } from "../../../../components/CopyLink";
+import { DownloadReport } from "../../../../components/DownloadReport";
 import { TransactionRegister, type TransactionRow } from "../../../../components/TransactionRegister";
 import { Container } from "../../../../components/primitives";
 import { apiHeaders, apiUrl } from "../../../../lib/api-base";
@@ -188,7 +189,8 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
               {summary && <p className="mt-7 max-w-3xl text-lg leading-8 text-[color:var(--muted)]">{summary.text.replace(/\s*\[\d{1,3}\]/g, "")}</p>}
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <CopyLink />
-                <a href="#report" className="btn btn-ghost">Read the analysis <span aria-hidden>↓</span></a>
+                <DownloadReport />
+                <a href="#report" className="btn btn-ghost print-hide">Read the analysis <span aria-hidden>↓</span></a>
               </div>
             </div>
             <aside className="border-l hairline pl-5">
@@ -212,7 +214,7 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
 
       <Container className="max-w-7xl pt-10 lg:pt-14">
         <div className="grid gap-12 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,780px)_220px] xl:gap-14">
-          <aside className="hidden lg:block">
+          <aside className="hidden lg:block print-hide">
             <div className="sticky top-28">
               <p className="eyebrow">In this report</p>
               <nav aria-label="Report contents" className="mt-5 border-l hairline">
@@ -251,7 +253,7 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
             </section>
           </main>
 
-          <aside className="hidden xl:block">
+          <aside className="hidden xl:block print-hide">
             <div className="sticky top-28 space-y-5">
               <div className="rounded-xl border hairline p-4">
                 <p className="eyebrow">Evidence quality</p>
@@ -268,7 +270,7 @@ export default async function SharedResearchPage({ params }: { params: Promise<{
         </div>
       </Container>
 
-      <Container className="max-w-7xl mt-20">
+      <Container className="max-w-7xl mt-20 print-hide">
         <div className="flex flex-col gap-6 border-t hairline pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div><p className="eyebrow">Continue the research</p><h2 className="mt-2 font-display text-2xl font-semibold">Go beyond this publication.</h2><p className="mt-2 max-w-xl text-sm leading-6 text-[color:var(--muted)]">Investigate companies, compare transactions, monitor investors and explore African markets with source-linked research tools.</p></div>
           <div className="flex flex-wrap gap-3"><Link href="/account?mode=sign-up&next=%2Fresearch" className="btn btn-primary">Create a free account</Link><Link href="/research" className="btn btn-ghost">Explore research</Link></div>

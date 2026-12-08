@@ -7,12 +7,22 @@ treated as empty and then overwritten by the next save.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import os
 import sys
 from pathlib import Path
 from typing import Any, Callable
 from src.utils.clock import utcnow
+
+
+def read_text_or_gzip(path: Path, encoding: str = "utf-8") -> str:
+    """Read a plain text file, or its sibling '<name>.gz' when bundled compressed."""
+    if path.exists():
+        return path.read_text(encoding=encoding)
+    compressed = path.with_name(path.name + ".gz")
+    with gzip.open(compressed, "rt", encoding=encoding) as handle:
+        return handle.read()
 
 
 def load_json(path: Path, default: Callable[[], Any]) -> Any:

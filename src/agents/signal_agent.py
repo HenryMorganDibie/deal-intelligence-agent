@@ -53,6 +53,7 @@ from src.engines.confidence import decompose
 from src.engines.semantic import extract_from_filing, extract_from_news, evidence_to_strings
 from src.engines.audit_log import log_state
 from src.utils.clock import utcnow
+from src.utils.concurrency import make_lock, make_semaphore
 from src.utils.paths import DATA_DIR
 from src.utils.storage import load_json, save_json
 
@@ -150,7 +151,7 @@ def _gemini_client():
 
 GEMINI_SECOND = os.getenv("DEAL_INTEL_GEMINI_SECOND", "gemini-3.1-flash-lite")
 # The free tier rejects bursts (429): calls in flight at once are capped, and a rejected call waits and retries.
-_GEMINI_SLOTS = __import__("threading").BoundedSemaphore(int(os.getenv("DEAL_INTEL_GEMINI_CONCURRENCY", "4")))
+_GEMINI_SLOTS = make_semaphore(int(os.getenv("DEAL_INTEL_GEMINI_CONCURRENCY", "4")))
 
 
 def _gemini_post(client, body: dict):
@@ -360,7 +361,7 @@ def set_shared_llm_cache(get, put) -> None:
     _SHARED_LLM_CACHE = (get, put) if get and put else None
 
 
-_CACHE_LOCK = __import__("threading").Lock()   # calls run in parallel (governance passes); the file is shared
+_CACHE_LOCK = make_lock()   # calls run in parallel (governance passes); the file is shared
 
 
 def _call_llm(client, provider: str, system: str, user: str, max_tokens: int = 3000) -> str:

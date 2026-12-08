@@ -82,6 +82,19 @@ APP_URL = os.environ.get("DEAL_INTEL_APP_URL", "").rstrip("/")
 from src.engines.historical_backtest import SUMMARY_PATH as _BACKTEST_SUMMARY  # noqa: E402
 
 
+def configure_worker_runtime() -> None:
+    """Refresh import-time configuration from Cloudflare Worker bindings per request."""
+    global SUPABASE_URL, SUPABASE_KEY, API_SECRET, CRON_SECRET
+    global PER_VISITOR_DAILY, GLOBAL_DAILY, APP_URL
+    SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    SUPABASE_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+    API_SECRET = os.environ.get("DEAL_INTEL_API_SECRET", "").strip()
+    CRON_SECRET = os.environ.get("CRON_SECRET", "")
+    PER_VISITOR_DAILY = int(os.environ.get("DEAL_INTEL_PER_VISITOR_DAILY", "15"))
+    GLOBAL_DAILY = int(os.environ.get("DEAL_INTEL_GLOBAL_DAILY", "100"))
+    APP_URL = os.environ.get("DEAL_INTEL_APP_URL", "").rstrip("/")
+
+
 def _configured() -> bool:
     return bool(SUPABASE_URL and SUPABASE_KEY and API_SECRET)
 
@@ -99,19 +112,35 @@ def _authorized_cron(request: Request) -> bool:
         client = PyJWKClient("https://token.actions.githubusercontent.com/.well-known/jwks")
         key = client.get_signing_key_from_jwt(token).key
         claims = jwt.decode(token, key, algorithms=["RS256"], audience="deal-intelligence-api", issuer="https://token.actions.githubusercontent.com")
-        allowed_workflows = {
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/live-deal-ingestion.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/historical-backfill.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/review-labels-import.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/enrich-round-investors.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/market-snapshot.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/market-intraday.yml@refs/heads/main",
-            "HenryMorganDibie/deal-intelligence-agent/.github/workflows/market-instruments.yml@refs/heads/main",
+        workflow_paths = {
+            ".github/workflows/live-deal-ingestion.yml",
+            ".github/workflows/historical-backfill.yml",
+            ".github/workflows/review-labels-import.yml",
+            ".github/workflows/enrich-round-investors.yml",
+            ".github/workflows/market-snapshot.yml",
+            ".github/workflows/market-intraday.yml",
+            ".github/workflows/market-instruments.yml",
         }
+        main_workflows = {
+            f"HenryMorganDibie/deal-intelligence-agent/{path}@refs/heads/main"
+            for path in workflow_paths
+        }
+        migration_workflows = {
+            f"HenryMorganDibie/deal-intelligence-agent/{path}@refs/heads/cloudflare-migration-check"
+            for path in workflow_paths
+        }
+        is_main_schedule_or_dispatch = (
+            claims.get("ref") == "refs/heads/main"
+            and claims.get("workflow_ref") in main_workflows
+        )
+        is_migration_manual_dispatch = (
+            claims.get("ref") == "refs/heads/cloudflare-migration-check"
+            and claims.get("event_name") == "workflow_dispatch"
+            and claims.get("workflow_ref") in migration_workflows
+        )
         return (
             claims.get("repository") == "HenryMorganDibie/deal-intelligence-agent"
-            and claims.get("ref") == "refs/heads/main"
-            and claims.get("workflow_ref") in allowed_workflows
+            and (is_main_schedule_or_dispatch or is_migration_manual_dispatch)
         )
     except Exception as exc:
         log.info("Cron OIDC token rejected: %s", type(exc).__name__)

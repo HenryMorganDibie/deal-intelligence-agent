@@ -461,3 +461,34 @@ details[open] .faq-icon {
   .eyebrow { color: #59616d !important; }
   .kbd { border-color: #cbd0d8 !important; color: #444b55 !important; }
 }
+
+
+/* Shared research PDF export ------------------------------------------------ */
+@media print {
+  @page { size: A4; margin: 15mm 14mm 17mm; }
+  html, body { background: #fff !important; color: #17191d !important; overflow: visible !important; }
+  body { font-size: 10pt !important; }
+  body > * { background: #fff !important; }
+  .print-hide { display: none !important; }
+  #report { width: 100% !important; max-width: none !important; }
+  #report, #sources, #methodology { scroll-margin: 0 !important; }
+  #report .report-prose { color: #303640 !important; }
+  #report p, #report li, #report td, #report th, #report h2,
+  #sources p, #sources h2, #sources h3, #methodology p, #methodology li {
+    color: #303640 !important;
+  }
+  #report h2, #sources h2, #methodology h2 { color: #17191d !important; }
+  #report a, #sources a { color: #174d80 !important; }
+  #report .overflow-x-auto { overflow: visible !important; }
+  #report table { min-width: 0 !important; width: 100% !important; font-size: 8pt !important; }
+  #report th, #report td { padding: 5px 6px !important; }
+  #sources li { break-inside: avoid-page; }
+  #sources { break-before: page; }
+  #methodology { break-before: page; }
+  #report h2 { break-after: avoid; }
+  #report p, #report li { orphans: 3; widows: 3; }
+  .hairline { border-color: #d9dde3 !important; }
+  .text-verified { color: #27785f !important; }
+  .rounded-xl { border-radius: 4px !important; }
+  .tag { color: #444b55 !important; border-color: #cbd0d8 !important; }
+}

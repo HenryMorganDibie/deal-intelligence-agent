@@ -22,7 +22,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -46,7 +46,7 @@ jobs:
             if (!fs.existsSync(path)) { core.info('No capture log written.'); return; }
             const content = fs.readFileSync(path, 'utf8');
             for (let attempt = 1; attempt <= 5; attempt++) {
-              const ref = await github.rest.git.getRef({ owner, repo, ref: 'heads/main' });
+              const ref = await github.rest.git.getRef({ owner, repo, ref: `heads/${process.env.GITHUB_REF_NAME}` });
               const baseSha = ref.data.object.sha;
               const baseCommit = await github.rest.git.getCommit({ owner, repo, commit_sha: baseSha });
               const blob = await github.rest.git.createBlob({ owner, repo, content, encoding: 'utf-8' });
@@ -65,11 +65,11 @@ jobs:
                 owner, repo, message: 'Capture daily JSE SENS announcements', tree: tree.data.sha, parents: [baseSha],
               });
               try {
-                await github.rest.git.updateRef({ owner, repo, ref: 'heads/main', sha: commit.data.sha, force: false });
+                await github.rest.git.updateRef({ owner, repo, ref: `heads/${process.env.GITHUB_REF_NAME}`, sha: commit.data.sha, force: false });
                 core.info(`Published the SENS log at ${commit.data.sha}.`);
                 return;
               } catch (error) {
-                if (error.status === 422 && attempt < 5) { core.warning(`main moved (attempt ${attempt}); retrying.`); continue; }
+                if (error.status === 422 && attempt < 5) { core.warning(`${process.env.GITHUB_REF_NAME} moved (attempt ${attempt}); retrying.`); continue; }
                 throw error;
               }
             }

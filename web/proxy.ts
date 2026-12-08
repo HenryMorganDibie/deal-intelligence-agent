@@ -65,8 +65,216 @@ async function accountFacts(accessToken: string, sub: string): Promise<{ mfa: bo
 // cannot be used as a free substitute for the key-authenticated /v1. Cookies stay on this site: the API never
 // sees sign-in tokens. The visitor's address travels in a header the API trusts only alongside the secret, so
 // per-visitor limits keep working.
-const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
+// Prefer the Docker-network address for server-side proxying. This avoids sending internal traffic
+// through Cloudflare's public edge, which may challenge server-to-server requests from the app itself.
+// through the public Cloudflare hostname, where bot challenges can block the request.
+const API_ORIGIN = (process.env.API_INTERNAL_ORIGIN || process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/$/, "");
 const WEB_SECRET = process.env.DEAL_INTEL_WEB_SECRET || "";
+
+async function proxyToSiteSettingsEdge(request: NextRequest): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return NextResponse.json({ detail: "Site settings Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "GET") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  try {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/site-settings`, {
+      method: "GET",
+      headers: { apikey: SUPABASE_KEY },
+      cache: "no-store",
+    });
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": upstream.headers.get("cache-control") || "public, max-age=60",
+      },
+    });
+  } catch {
+    return NextResponse.json({ detail: "Settings are unavailable." }, {
+      status: 502,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+}
+
+async function proxyToTrackingEdge(request: NextRequest): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY || !WEB_SECRET) {
+    return NextResponse.json({ detail: "Tracking Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "POST") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  const headers = new Headers({
+    apikey: SUPABASE_KEY,
+    "content-type": request.headers.get("content-type") || "text/plain",
+    "x-deal-intel-client": WEB_SECRET,
+  });
+  const ip = (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-real-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0]
+  ).trim();
+  if (ip) headers.set("x-deal-intel-client-ip", ip);
+
+  try {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/track`, {
+      method: "POST",
+      headers,
+      body: await request.arrayBuffer(),
+      cache: "no-store",
+    });
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": "no-store",
+        ...(upstream.headers.get("retry-after") ? { "retry-after": upstream.headers.get("retry-after")! } : {}),
+      },
+    });
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 502, headers: { "cache-control": "no-store" } });
+  }
+}
+
+async function proxyToResultFeedbackEdge(request: NextRequest): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY || !WEB_SECRET) {
+    return NextResponse.json({ detail: "Feedback Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "POST") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  const headers = new Headers({
+    apikey: SUPABASE_KEY,
+    "content-type": request.headers.get("content-type") || "application/json",
+    "x-deal-intel-client": WEB_SECRET,
+  });
+  const ip = (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-real-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0]
+  ).trim();
+  if (ip) headers.set("x-deal-intel-client-ip", ip);
+
+  try {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/result-feedback`, {
+      method: "POST",
+      headers,
+      body: await request.arrayBuffer(),
+      cache: "no-store",
+    });
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": "no-store",
+        ...(upstream.headers.get("retry-after") ? { "retry-after": upstream.headers.get("retry-after")! } : {}),
+      },
+    });
+  } catch {
+    return NextResponse.json({ detail: "Feedback could not be saved." }, {
+      status: 502,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+}
+
+async function proxyToPlanEventEdge(request: NextRequest): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY || !WEB_SECRET) {
+    return NextResponse.json({ detail: "Plan event Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "POST") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  const headers = new Headers({
+    apikey: SUPABASE_KEY,
+    "content-type": request.headers.get("content-type") || "application/json",
+    "x-deal-intel-client": WEB_SECRET,
+  });
+  // Only a JWT verified against Supabase's published signing keys can supply the account ID.
+  const claims = await verify(request.cookies.get(ACCESS)?.value);
+  if (claims?.sub) headers.set("x-deal-intel-user", claims.sub);
+
+  const ip = (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-real-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0]
+  ).trim();
+  if (ip) headers.set("x-deal-intel-client-ip", ip);
+
+  try {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/plan-event`, {
+      method: "POST",
+      headers,
+      body: await request.arrayBuffer(),
+      cache: "no-store",
+    });
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": "no-store",
+        ...(upstream.headers.get("retry-after") ? { "retry-after": upstream.headers.get("retry-after")! } : {}),
+      },
+    });
+  } catch {
+    // Plan-funnel analytics must not break the plans page.
+    return NextResponse.json({ ok: true }, { status: 200, headers: { "cache-control": "no-store" } });
+  }
+}
+
+async function proxyToPublicReadEdge(
+  request: NextRequest,
+  functionName: "market-briefs" | "briefs" | "deals",
+  routePrefix: "market-briefs" | "briefs" | "deals",
+): Promise<NextResponse> {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return NextResponse.json({ detail: "Public data Edge Function is not configured." }, { status: 503 });
+  }
+  if (request.method !== "GET") {
+    return NextResponse.json({ detail: "Method not allowed." }, { status: 405 });
+  }
+
+  if (functionName === "deals" && !WEB_SECRET) {
+    return NextResponse.json({ detail: "Deals Edge Function is not configured." }, { status: 503 });
+  }
+
+  const rest = request.nextUrl.pathname.slice("/api/data/".length);
+  const suffix = rest.slice(routePrefix.length);
+  const headers = new Headers({ apikey: SUPABASE_KEY });
+  if (functionName === "deals") {
+    headers.set("x-deal-intel-client", WEB_SECRET);
+    const ip = (
+      request.headers.get("cf-connecting-ip") ||
+      request.headers.get("x-real-ip") ||
+      (request.headers.get("x-forwarded-for") || "").split(",")[0]
+    ).trim();
+    if (ip) headers.set("x-deal-intel-client-ip", ip);
+  }
+  try {
+    const upstream = await fetch(
+      `${SUPABASE_URL}/functions/v1/${functionName}${suffix}${request.nextUrl.search}`,
+      { method: "GET", headers, cache: "no-store" },
+    );
+    return new NextResponse(upstream.body, {
+      status: upstream.status,
+      headers: {
+        "content-type": upstream.headers.get("content-type") || "application/json",
+        "cache-control": upstream.headers.get("cache-control") || "no-store",
+      },
+    });
+  } catch {
+    return NextResponse.json({ detail: "Public data is unavailable." }, {
+      status: 502,
+      headers: { "cache-control": "no-store" },
+    });
+  }
+}
 
 async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   if (!API_ORIGIN) return NextResponse.json({ detail: "The API is not configured." }, { status: 503 });
@@ -80,8 +288,13 @@ async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   headers.delete("cookie");
   headers.delete("authorization");
   if (WEB_SECRET) headers.set("x-deal-intel-client", WEB_SECRET);
-  // NextRequest.ip was removed in Next 15; Vercel sets x-real-ip and x-forwarded-for.
-  const ip = (request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "").split(",")[0]).trim();
+  // Cloudflare supplies CF-Connecting-IP at its edge. Keep Vercel's headers as the fallback
+  // for deployments that still run there. The API trusts this only alongside WEB_SECRET.
+  const ip = (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-real-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0]
+  ).trim();
   if (ip) headers.set("x-deal-intel-client-ip", ip);
   else headers.delete("x-deal-intel-client-ip");
   return NextResponse.rewrite(target, { request: { headers } });
@@ -110,6 +323,40 @@ function appRewrite(request: NextRequest): NextResponse {
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const path = request.nextUrl.pathname;
+  if (path === "/api/data/site-settings" && process.env.SUPABASE_SITE_SETTINGS_EDGE_ENABLED === "1") {
+    return await proxyToSiteSettingsEdge(request);
+  }
+  if (path === "/api/data/track" && process.env.SUPABASE_TRACKING_EDGE_ENABLED === "1") {
+    return await proxyToTrackingEdge(request);
+  }
+  if (path === "/api/data/feedback" && process.env.SUPABASE_FEEDBACK_EDGE_ENABLED === "1") {
+    return await proxyToResultFeedbackEdge(request);
+  }
+  if (path === "/api/data/plan-event" && process.env.SUPABASE_PLAN_EVENT_EDGE_ENABLED === "1") {
+    return await proxyToPlanEventEdge(request);
+  }
+  if (
+    (path === "/api/data/market-briefs" || path.startsWith("/api/data/market-briefs/")) &&
+    process.env.SUPABASE_MARKET_BRIEFS_EDGE_ENABLED === "1"
+  ) {
+    return await proxyToPublicReadEdge(request, "market-briefs", "market-briefs");
+  }
+  if (
+    path.startsWith("/api/data/briefs/") &&
+    process.env.SUPABASE_BRIEFS_EDGE_ENABLED === "1"
+  ) {
+    return await proxyToPublicReadEdge(request, "briefs", "briefs");
+  }
+  const dealsCountry = request.nextUrl.searchParams.get("country")?.trim() || "";
+  const dealsCountrySupported = !dealsCountry || /^[A-Za-z]{2}$/.test(dealsCountry);
+  if (
+    path === "/api/data/deals" &&
+    !request.nextUrl.searchParams.has("since") &&
+    dealsCountrySupported &&
+    process.env.SUPABASE_DEALS_EDGE_ENABLED === "1"
+  ) {
+    return await proxyToPublicReadEdge(request, "deals", "deals");
+  }
   if (path.startsWith("/api/data/")) return await proxyToApi(request);
   if (path === "/app" || path.startsWith("/app/")) {             // old links: the short address, permanently
     const url = request.nextUrl.clone();

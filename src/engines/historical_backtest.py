@@ -33,7 +33,7 @@ import hashlib
 import json
 import logging
 import statistics
-import threading
+from src.utils.concurrency import make_lock, make_local, get_ident
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -51,7 +51,7 @@ log = logging.getLogger(__name__)
 CACHE_DIR = DATA_DIR / "hist_cache"
 RESULTS_PATH = DATA_DIR / "historical_backtest.json"
 RUNS_DIR = DATA_DIR / "backtest_runs"          # one checkpoint file per company, so a run resumes
-_SEC_LOCK = threading.Lock()
+_SEC_LOCK = make_lock()
 _SEC_LAST = [0.0]
 REPORT_PATH = Path(__file__).resolve().parents[2] / "docs" / "BACKTEST.md"
 SUMMARY_PATH = Path(__file__).resolve().parents[2] / "docs" / "backtest_summary.json"
@@ -101,7 +101,7 @@ def _cached(key: str, fetch: Callable[[], Any]) -> Any:
             pass
     value = fetch()
     if value is not None:
-        tmp = path.with_suffix(f".{threading.get_ident()}.tmp")   # atomic: parallel workers share the cache
+        tmp = path.with_suffix(f".{get_ident()}.tmp")   # atomic: parallel workers share the cache
         tmp.write_text(json.dumps(value, default=sorted))
         tmp.replace(path)
     return value
@@ -586,7 +586,7 @@ def run(
     run_dir.mkdir(parents=True, exist_ok=True)
     todo = [e for e in universe if _checkpoint_needs_run(_checkpoint(run_dir, e[1]))]
     progress(f"{len(universe) - len(todo)} of {len(universe)} companies already done; {len(todo)} to run")
-    local = threading.local()
+    local = make_local()
     stop_at = time.monotonic() + deadline_minutes * 60 if deadline_minutes else None
 
     def work(entry: tuple) -> str:

@@ -1,0 +1,55 @@
+name: Hetzner host diagnostics
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/hetzner-diagnostics.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Configure verified SSH access
+        env:
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$HETZNER_SSH_PRIVATE_KEY"
+          test -n "$HETZNER_KNOWN_HOSTS"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$HETZNER_SSH_PRIVATE_KEY" > ~/.ssh/hetzner_deploy
+          chmod 600 ~/.ssh/hetzner_deploy
+          printf '%s\n' "$HETZNER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Read host and Docker health without changing services
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          timeout 45s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 "$HETZNER_USER@$HETZNER_HOST" '
+            echo "=== UPTIME ==="
+            uptime
+            echo "=== MEMORY ==="
+            free -h
+            echo "=== DISK ==="
+            df -h / /tmp /var/lib/docker
+            echo "=== DOCKER SPACE ==="
+            timeout 10s sudo docker system df -v || true
+            echo "=== DOCKER STORAGE DIRECTORIES ==="
+            sudo du -xhd1 /var/lib/docker 2>/dev/null | sort -h | tail -n 12 || true
+            echo "=== TOP PROCESSES ==="
+            ps -eo pid,comm,%mem,%cpu,rss --sort=-rss | head -n 15
+            echo "=== DOCKER CONTAINERS ==="
+            timeout 8s sudo docker ps --format "table {{.Names}}\t{{.Status}}" || echo "Docker daemon did not answer within 8 seconds."
+            echo "=== RECENT OOM EVENTS ==="
+            sudo journalctl -k -n 80 --no-pager | grep -Ei "oom|killed process|out of memory" | tail -n 20 || true
+          '

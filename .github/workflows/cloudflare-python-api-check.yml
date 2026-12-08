@@ -1,0 +1,136 @@
+name: Cloudflare Python API compatibility check
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "api/**"
+      - "cloudflare_worker.py"
+      - "src/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - "wrangler.jsonc"
+      - ".github/workflows/cloudflare-python-api-check.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "api/**"
+      - "src/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - "wrangler.jsonc"
+      - ".github/workflows/cloudflare-python-api-check.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-python-api-check
+  cancel-in-progress: true
+
+jobs:
+  fastapi-worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+          enable-cache: true
+
+      - name: Resolve Python Worker dependencies
+        run: uv sync
+
+      - name: Test single-thread Worker concurrency compatibility
+        run: uv run python -m unittest tests.test_worker_concurrency
+
+      - name: Test Supabase Edge CDN URL selection
+        run: uv run python -m unittest tests.test_visible_cdn
+
+      - name: Verify PyWrangler CLI
+        run: uv run pywrangler --version
+
+      - name: Test compressed reference snapshot reader
+        run: uv run python -m unittest discover -s tests -p "test_compressed_reference_data.py"
+
+      - name: Start local Python Worker
+        run: |
+          # PyWrangler requires pyproject.toml and refuses to run when the
+          # Vercel-specific requirements.txt is present at the project root.
+          # Move it only inside this runner; the cleanup step restores it.
+          mv requirements.txt "$RUNNER_TEMP/vercel-requirements.txt"
+          uv run pywrangler sync
+          mkdir -p python_modules/src
+          cp -a src/data python_modules/src/data
+          for file in dfi_disclosures.json measured_outcomes.json ng_candidates_2027.json merger_filings.json; do
+            gzip -9 -c "python_modules/src/data/$file" > "python_modules/src/data/$file.gz"
+            rm "python_modules/src/data/$file"
+          done
+          test -f python_modules/src/data/ng_lgas.json
+          test -s python_modules/src/data/dfi_disclosures.json.gz
+          test -s python_modules/src/data/measured_outcomes.json.gz
+          uv run pywrangler dev --ip 127.0.0.1 --port 8787 > "$RUNNER_TEMP/python-worker.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/python-worker.pid"
+
+      - name: Smoke-test the existing FastAPI health route
+        shell: bash
+        run: |
+          set -euo pipefail
+          ready=0
+          for attempt in $(seq 1 40); do
+            if ! kill -0 "$(cat "$RUNNER_TEMP/python-worker.pid")" 2>/dev/null; then
+              echo "Python Worker process exited before serving HTTP."
+              cat "$RUNNER_TEMP/python-worker.log" || true
+              exit 1
+            fi
+            status="$(curl --silent --output "$RUNNER_TEMP/api-health.json" --write-out '%{http_code}' --connect-timeout 2 --max-time 5 http://127.0.0.1:8787/api/health || true)"
+            if [ "$status" = "200" ]; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Python Worker health route did not become ready; HTTP status: ${status:-no-response}"
+            cat "$RUNNER_TEMP/api-health.json" 2>/dev/null || true
+            cat "$RUNNER_TEMP/python-worker.log" || true
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/api-health.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["ok"] is True' "$RUNNER_TEMP/api-health.json"
+
+      - name: Smoke-test core FastAPI read routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in "/api/currencies" "/api/countries" "/api/coverage" "/api/deals?limit=5&chronological=true" "/api/investors?limit=5" "/api/countries/NG"; do
+            status="$(curl --silent --output "$RUNNER_TEMP/api-route.json" --write-out '%{http_code}' --connect-timeout 2 --max-time 30 "http://127.0.0.1:8787$path" || true)"
+            echo "$path returned HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              echo "Core API route failed: $path"
+              head -c 3000 "$RUNNER_TEMP/api-route.json" 2>/dev/null || true
+              cat "$RUNNER_TEMP/python-worker.log" || true
+              exit 1
+            fi
+            python -c 'import json,sys; json.load(open(sys.argv[1]))' "$RUNNER_TEMP/api-route.json"
+          done
+
+      - name: Show Python Worker logs on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/python-worker.log" || true
+
+      - name: Stop local Python Worker
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/python-worker.pid" ]; then
+            kill "$(cat "$RUNNER_TEMP/python-worker.pid")" 2>/dev/null || true
+          fi
+          if [ -f "$RUNNER_TEMP/vercel-requirements.txt" ]; then
+            mv "$RUNNER_TEMP/vercel-requirements.txt" requirements.txt
+          fi

@@ -5,7 +5,7 @@ import { billYield, latestBills, loadMarkets, pct } from "../../lib/market-publi
  * slow API still yields the brand card in time for a crawler. */
 
 export const runtime = "edge";
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export const alt = "African markets today on Deal Intelligence: exchanges, sectors, currencies and Treasury bills";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

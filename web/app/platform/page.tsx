@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { Platform } from "../../components/Platform";
 import { PublicPage } from "../../components/PublicPage";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PlatformPage() {
+  await connection();
   const pulse = await getPulse();
   return <PublicPage><Platform pulse={pulse} /></PublicPage>;
 }

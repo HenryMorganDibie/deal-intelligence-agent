@@ -32,7 +32,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -88,7 +88,7 @@ jobs:
       - name: Collect review data, gather financials, build graph and evaluate models
         run: python scripts/daily_pipeline.py
 
-      - name: Commit generated outputs directly to main
+      - name: Commit generated outputs to the selected branch
         uses: actions/github-script@v7
         with:
           script: |
@@ -118,7 +118,7 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
             for (let attempt = 1; attempt <= 5; attempt++) {
-              const ref = await github.rest.git.getRef({ owner, repo, ref: 'heads/main' });
+              const ref = await github.rest.git.getRef({ owner, repo, ref: `heads/${process.env.GITHUB_REF_NAME}` });
               const baseSha = ref.data.object.sha;
               const baseCommit = await github.rest.git.getCommit({ owner, repo, commit_sha: baseSha });
               const baseTree = await github.rest.git.getTree({
@@ -149,9 +149,9 @@ jobs:
               });
               try {
                 await github.rest.git.updateRef({
-                  owner, repo, ref: 'heads/main', sha: commit.data.sha, force: false,
+                  owner, repo, ref: `heads/${process.env.GITHUB_REF_NAME}`, sha: commit.data.sha, force: false,
                 });
-                core.info(`Published ${tree.length} generated files directly to main at ${commit.data.sha}.`);
+                core.info(`Published ${tree.length} generated files to the selected branch at ${commit.data.sha}.`);
                 return;
               } catch (error) {
                 if (error.status === 422 && attempt < 5) {

@@ -21,6 +21,7 @@ env:
   SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
   DEAL_INTEL_APP_URL: https://deal-intelligence.app
   DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+  DEAL_INTEL_USE_LOCAL_API: "1"
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
   OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
   OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -36,7 +37,7 @@ jobs:
       - name: Check out main for the corporate-week archive
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -63,5 +64,5 @@ jobs:
             git commit -m "Refresh Corporate of the Week archive"
             # If another job rebuilt the archive meanwhile, rebuild on top of its version instead of merging.
             REGENERATE_CMD="python scripts/corporate_of_week.py" REGENERATE_PATHS=web/data/corporate-of-week.json \
-              COMMIT_MSG="Refresh Corporate of the Week archive" bash scripts/push_with_retry.sh main
+              COMMIT_MSG="Refresh Corporate of the Week archive" bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
           fi

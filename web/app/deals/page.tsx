@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicPage } from "../../components/PublicPage";
@@ -44,6 +45,7 @@ function country(code: string | null): string | null {
 }
 
 export default async function LatestDeals() {
+  await connection();
   const deals = (await latest()).filter((d) => d.target);
   return (
     <PublicPage>

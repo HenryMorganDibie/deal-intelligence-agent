@@ -12,7 +12,7 @@ import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, quote
+from urllib.parse import urlencode, quote, urlsplit
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -81,11 +81,17 @@ def request_json(url: str) -> dict:
     secret = os.environ.get("DEAL_INTEL_API_SECRET", "").strip()
     if secret:
         headers["X-Deal-Intel-Client"] = secret
-    req = Request(url, headers=headers)
-    with urlopen(req, timeout=30) as response:
-        if response.status != 200:
-            raise RuntimeError(f"API returned HTTP {response.status} for {url}")
-        payload = json.loads(response.read().decode("utf-8"))
+    if os.environ.get("DEAL_INTEL_USE_LOCAL_API") == "1":
+        parsed = urlsplit(url)
+        path = parsed.path + (("?" + parsed.query) if parsed.query else "")
+        from scripts.local_api import get_json
+        payload = get_json(path)
+    else:
+        req = Request(url, headers=headers)
+        with urlopen(req, timeout=30) as response:
+            if response.status != 200:
+                raise RuntimeError(f"API returned HTTP {response.status} for {url}")
+            payload = json.loads(response.read().decode("utf-8"))
     if not isinstance(payload, dict):
         raise RuntimeError(f"API returned an unexpected payload for {url}")
     return payload

@@ -1,0 +1,253 @@
+name: Supabase Edge Function checks
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
+      - ".github/workflows/supabase-edge-check.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
+      - ".github/workflows/supabase-edge-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  edge-functions:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Test atomic rate-limit migration against PostgreSQL
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE SCHEMA private;
+          CREATE FUNCTION private.check_secret(secret text) RETURNS void
+          LANGUAGE plpgsql AS $$
+          BEGIN
+            IF secret <> 'test-secret' THEN RAISE EXCEPTION 'invalid secret'; END IF;
+          END;
+          $$;
+          SQL
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/migrations/20261204133000_edge_request_rate_limits.sql
+          psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            allowed boolean;
+            key_one text := repeat('a', 64);
+            key_two text := repeat('b', 64);
+          BEGIN
+            allowed := public.check_edge_request_limit('test-secret', key_one, 2, 60);
+            IF NOT allowed THEN RAISE EXCEPTION 'first request should be allowed'; END IF;
+            allowed := public.check_edge_request_limit('test-secret', key_one, 2, 60);
+            IF NOT allowed THEN RAISE EXCEPTION 'second request should be allowed'; END IF;
+            allowed := public.check_edge_request_limit('test-secret', key_one, 2, 60);
+            IF allowed THEN RAISE EXCEPTION 'third request should be limited'; END IF;
+            allowed := public.check_edge_request_limit('test-secret', key_two, 2, 60);
+            IF NOT allowed THEN RAISE EXCEPTION 'different client should have an independent bucket'; END IF;
+          END;
+          $$;
+          SQL
+          rm -f /tmp/edge-rate-results
+          for request in $(seq 1 12); do
+            psql -h localhost -U postgres -d postgres -Atqc "SELECT public.check_edge_request_limit('test-secret', repeat('c', 64), 1, 60)" >> /tmp/edge-rate-results &
+          done
+          wait
+          test "$(grep -c '^t$' /tmp/edge-rate-results)" -eq 1
+      - name: Normalize Deno formatting before validation
+        run: deno fmt supabase/functions
+      - name: Type-check tracking function and validation logic
+        run: deno check supabase/functions/track/index.ts supabase/functions/track/logic.ts
+      - name: Type-check public site settings function and normalization logic
+        run: deno check supabase/functions/site-settings/index.ts supabase/functions/site-settings/logic.ts
+      - name: Type-check result feedback function
+        run: deno check supabase/functions/result-feedback/index.ts
+      - name: Type-check plan event function
+        run: deno check supabase/functions/plan-event/index.ts
+      - name: Type-check signed visible-data functions
+        run: deno check supabase/functions/_shared/visible_cdn.ts supabase/functions/visible-page/index.ts supabase/functions/market-snapshot-page/index.ts
+      - name: Type-check public brief functions
+        run: deno check supabase/functions/market-briefs/index.ts supabase/functions/briefs/index.ts
+      - name: Type-check deals search function
+        run: deno check supabase/functions/deals/logic.ts supabase/functions/deals/index.ts
+      - name: Run Edge Function handler and logic tests
+        run: deno test supabase/functions
+
+  edge-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - name: Start isolated local Supabase services
+        env:
+          DEAL_INTEL_WEB_SECRET: ci-only-web-secret
+          DEAL_INTEL_API_SECRET: ci-only-api-secret
+          DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED: "0"
+        run: |
+          test -n "$DEAL_INTEL_WEB_SECRET"
+          test -n "$DEAL_INTEL_API_SECRET"
+          mkdir -p supabase/functions
+          cat > supabase/functions/.env <<EOF
+          DEAL_INTEL_WEB_SECRET=$DEAL_INTEL_WEB_SECRET
+          DEAL_INTEL_API_SECRET=$DEAL_INTEL_API_SECRET
+          DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED=$DEAL_INTEL_SHARED_RATE_LIMIT_ENABLED
+          EOF
+          supabase --version
+          supabase start -x gotrue,realtime,storage-api,imgproxy,studio,mailpit,logflare,vector,postgres-meta,supavisor
+      - name: Serve functions with disposable test secrets
+        run: |
+          supabase functions serve --no-verify-jwt > "$RUNNER_TEMP/edge-functions.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/edge-functions.pid"
+      - name: Exercise deployed-style HTTP routes against local Edge Runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="http://127.0.0.1:54321/functions/v1"
+          ready=0
+          for attempt in $(seq 1 60); do
+            status="$(curl --silent --output /tmp/site-settings-ready.json --write-out '%{http_code}' "$base/site-settings" || true)"
+            if [ "$status" = "200" ]; then
+              ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "site-settings did not become ready; HTTP status: ${status:-no-response}"
+            cat /tmp/site-settings-ready.json 2>/dev/null || true
+            echo "--- Edge Runtime process ---"
+            ps aux | grep -E '[s]upabase functions serve|[e]dge-runtime'
+            echo "--- Edge Runtime logs ---"
+            cat "$RUNNER_TEMP/edge-functions.log" || true
+            exit 1
+          fi
+
+          echo "site-settings HTTP $status"
+          settings="$(cat /tmp/site-settings-ready.json)"
+          echo "$settings" | jq -e '.announcement and .signups and .ai' >/dev/null || {
+            echo "Unexpected site-settings payload:"
+            echo "$settings" | jq .
+            exit 1
+          }
+
+          assert_status() {
+            local expected="$1" label="$2" actual="$3" body="$4"
+            echo "$label returned HTTP $actual (expected $expected)"
+            if [ "$actual" != "$expected" ]; then
+              echo "$label response body:"
+              cat "$body" || true
+              echo "--- Edge Runtime logs ---"
+              cat "$RUNNER_TEMP/edge-functions.log" || true
+              exit 1
+            fi
+          }
+
+          track_status="$(curl --silent --output /tmp/track.json --write-out '%{http_code}' \
+            -X POST "$base/track" -H 'content-type: application/json' \
+            -H 'x-deal-intel-client: wrong-secret' --data '{"v":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","a":"deals_loaded"}')"
+          assert_status 401 track "$track_status" /tmp/track.json
+          jq -e '.ok == false' /tmp/track.json >/dev/null
+
+          feedback_status="$(curl --silent --output /tmp/feedback.json --write-out '%{http_code}' \
+            -X POST "$base/result-feedback" -H 'content-type: application/json' \
+            -H 'x-deal-intel-client: wrong-secret' --data '{}')"
+          assert_status 401 result-feedback "$feedback_status" /tmp/feedback.json
+
+          plan_status="$(curl --silent --output /tmp/plan-event.json --write-out '%{http_code}' \
+            -X POST "$base/plan-event" -H 'content-type: application/json' \
+            -H 'x-deal-intel-client: wrong-secret' --data '{}')"
+          assert_status 401 plan-event "$plan_status" /tmp/plan-event.json
+
+          visible_status="$(curl --silent --output /tmp/visible-page.json --write-out '%{http_code}' \
+            "$base/visible-page?kind=deals&v=ci&since=2026-12-01&limit=10&k=invalid")"
+          assert_status 404 visible-page-unsigned "$visible_status" /tmp/visible-page.json
+
+          snapshot_status="$(curl --silent --output /tmp/market-snapshot-page.json --write-out '%{http_code}' \
+            "$base/market-snapshot-page?kind=quotes&b=2026-12-04T13&k=invalid")"
+          assert_status 404 market-snapshot-page-unsigned "$snapshot_status" /tmp/market-snapshot-page.json
+
+          visible_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/visible-page")"
+          assert_status 204 visible-page-options "$visible_options" /dev/null
+
+          snapshot_options="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/market-snapshot-page")"
+          assert_status 204 market-snapshot-page-options "$snapshot_options" /dev/null
+
+          market_brief_status=""
+          for attempt in $(seq 1 10); do
+            market_brief_status="$(curl --silent --output /tmp/market-brief.json --write-out '%{http_code}' \
+              "$base/market-briefs/not-a-uuid" || true)"
+            [ "$market_brief_status" = "404" ] && break
+            sleep 1
+          done
+          assert_status 404 market-brief-invalid-id "$market_brief_status" /tmp/market-brief.json
+
+          brief_status=""
+          for attempt in $(seq 1 10); do
+            brief_status="$(curl --silent --output /tmp/brief.json --write-out '%{http_code}' \
+              "$base/briefs/not-a-uuid" || true)"
+            [ "$brief_status" = "404" ] && break
+            sleep 1
+          done
+          assert_status 404 brief-invalid-id "$brief_status" /tmp/brief.json
+
+          deals_unauthenticated=""
+          for attempt in $(seq 1 10); do
+            deals_unauthenticated="$(curl --silent --output /tmp/deals-unauthenticated.json --write-out '%{http_code}' \
+              "$base/deals?country=NG" || true)"
+            [ "$deals_unauthenticated" = "401" ] && break
+            sleep 1
+          done
+          assert_status 401 deals-unauthenticated "$deals_unauthenticated" /tmp/deals-unauthenticated.json
+
+          deals_invalid_country="$(curl --silent --output /tmp/deals-invalid-country.json --write-out '%{http_code}' \
+            -H "x-deal-intel-client: ci-only-web-secret" "$base/deals?country=ZZZ")"
+          assert_status 404 deals-invalid-country "$deals_invalid_country" /tmp/deals-invalid-country.json
+
+          options_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X OPTIONS "$base/track")"
+          assert_status 204 track-options "$options_status" /dev/null
+
+          echo "Local Edge Runtime HTTP smoke tests passed."
+      - name: Show runtime logs on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/edge-functions.log" || true
+      - name: Stop local Supabase stack
+        if: always()
+        run: |
+          supabase stop --no-backup || true
+          rm -f supabase/functions/.env

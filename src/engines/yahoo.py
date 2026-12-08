@@ -16,7 +16,7 @@ Endpoints used:
 from __future__ import annotations
 
 import logging
-import threading
+from src.utils.concurrency import make_lock
 import time
 from datetime import date, datetime, timezone
 from typing import Iterable, Optional
@@ -29,7 +29,7 @@ BASE = "https://query1.finance.yahoo.com"
 # No Accept header: the crumb endpoint answers text/plain and refuses "application/json" with a 406.
 _HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DealIntelligence/1.0; +https://deal-intelligence.app)"}
 
-_LOCK = threading.Lock()
+_LOCK = make_lock()
 _CLIENT: Optional[httpx.Client] = None
 _CRUMB: Optional[str] = None
 _CRUMB_AT = 0.0

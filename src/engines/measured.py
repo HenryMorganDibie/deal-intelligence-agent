@@ -29,6 +29,7 @@ import statistics
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
+from src.utils.storage import read_text_or_gzip
 
 _REFERENCE = Path(__file__).resolve().parent.parent / "data"
 TABLES_PATH = _REFERENCE / "measured_outcomes.json"
@@ -132,7 +133,7 @@ def _base() -> dict:
     global _BASE
     if _BASE is None:
         try:
-            _BASE = json.loads(TABLES_PATH.read_text())
+            _BASE = json.loads(read_text_or_gzip(TABLES_PATH))
         except (OSError, ValueError):
             _BASE = {"signals": {}, "overall_confirmation": {"labelled": 0, "confirmed": 0, "rate": None}}
     return _BASE
@@ -291,7 +292,7 @@ def _base_rates() -> dict:
     global _BASE_RATES
     if _BASE_RATES is None:
         try:
-            metrics = json.loads(_PUBLISHED_SUMMARY.read_text()).get("metrics", {})
+            metrics = json.loads(read_text_or_gzip(_PUBLISHED_SUMMARY)).get("metrics", {})
         except (OSError, ValueError):
             metrics = {}
         _BASE_RATES = {st: (by.get("all") or {}) for st, by in metrics.items() if isinstance(by, dict)}

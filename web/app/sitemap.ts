@@ -3,7 +3,7 @@ import { apiHeaders, apiUrl } from "../lib/api-base";
 import { SITE } from "../lib/site";
 
 // The public pages plus the public page of each recent deal, rebuilt at most daily.
-export const revalidate = 86400;
+export const dynamic = "force-dynamic";
 
 const PAGES = ["", "/deals", "/markets", "/platform", "/pricing", "/how-it-works", "/attribution", "/coverage", "/example", "/limits", "/methodology",
   "/contact", "/developers", "/terms", "/privacy", "/copyright"];

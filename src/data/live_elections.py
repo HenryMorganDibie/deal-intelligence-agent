@@ -77,8 +77,10 @@ SPECS: dict[str, dict] = {
 
 def _lga_names() -> dict[str, list[str]]:
     import json
+    import os
     from pathlib import Path
-    raw = json.loads((Path(__file__).resolve().parent / "ng_lgas.json").read_text())
+    data_dir = Path(os.environ.get("DEAL_INTEL_STATIC_DATA_DIR", Path(__file__).resolve().parent))
+    raw = json.loads((data_dir / "ng_lgas.json").read_text())
     return {st: [_title_lga(x) for x in lgas] for st, lgas in raw.items()}
 
 

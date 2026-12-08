@@ -413,3 +413,31 @@ enabled = true
 # formatted with uppercase keywords, indent 2, max width 180, trailing commas,
 # and column/key alignment. Set to "null" to emit raw, unformatted SQL.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}"
+
+# Public, read-only or self-validating endpoints. These handlers implement their own input/auth controls.
+[functions.track]
+verify_jwt = false
+
+[functions.site-settings]
+verify_jwt = false
+
+[functions.result-feedback]
+verify_jwt = false
+
+[functions.plan-event]
+verify_jwt = false
+
+[functions.visible-page]
+verify_jwt = false
+
+[functions.market-snapshot-page]
+verify_jwt = false
+
+[functions.market-briefs]
+verify_jwt = false
+
+[functions.briefs]
+verify_jwt = false
+
+[functions.deals]
+verify_jwt = false

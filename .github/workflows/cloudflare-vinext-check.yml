@@ -1,0 +1,312 @@
+name: Cloudflare migration compatibility check
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
+      - ".github/workflows/cloudflare-vinext-check.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "web/**"
+      - "supabase/functions/**"
+      - "supabase/config.toml"
+      - "supabase/migrations/*_edge_request_rate_limits.sql"
+      - ".github/workflows/cloudflare-vinext-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-vinext-check
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    name: Initialise and build Cloudflare preview configuration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install existing frontend dependencies
+        run: npm ci
+
+      - name: Audit committed frontend and Cloudflare dependencies
+        run: |
+          npm audit --json > npm-audit-before-vinext.json || true
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("npm-audit-before-vinext.json", "utf8"));
+          const vulnerabilities = report.metadata?.vulnerabilities || {};
+          console.log("Committed dependency audit:", vulnerabilities);
+          if ((vulnerabilities.moderate || 0) + (vulnerabilities.high || 0) + (vulnerabilities.critical || 0) > 0) {
+            throw new Error("Frontend/toolchain dependencies have moderate-or-higher npm advisories.");
+          }
+          NODE
+
+      - name: Verify application tests
+        run: |
+          npm run typecheck
+          npm run test:markets
+
+      - name: Run vinext compatibility scanner
+        run: npx --yes vinext check
+
+      - name: Type-check existing Next.js application
+        run: npm run typecheck
+
+      - name: Verify committed vinext and Cloudflare configuration
+        run: |
+          test -f vite.config.ts
+          test -f cloudflare.config.ts
+          npm run typecheck
+
+      - name: Preserve the Cloudflare cache Worker exports
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "cloudflare.config.ts";
+          const source = readFileSync(path, "utf8");
+          const marker = "    env: {\n      ...cache.env,";
+          if (source.includes("exports: { ...cache.exports }")) {
+            console.log("Cloudflare cache exports are already configured.");
+          } else if (source.includes(marker)) {
+            writeFileSync(path, source.replace(marker, "    exports: { ...cache.exports },\n" + marker));
+            console.log("Added Cloudflare cache Durable Object exports.");
+          } else {
+            throw new Error("Could not safely locate the generated Worker env block; refusing to build.");
+          }
+          NODE
+          cat cloudflare.config.ts
+
+      - name: Declare server-only Worker secrets
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "cloudflare.config.ts";
+          let source = readFileSync(path, "utf8");
+          const marker = "      VINEXT_KV_CACHE: bindings.kv(),";
+          const additions = [
+            "      AUTH_STATE_SECRET: bindings.secret(),",
+            "      DEAL_INTEL_WEB_SECRET: bindings.secret(),",
+          ].join("\n");
+          if (source.includes("DEAL_INTEL_WEB_SECRET: bindings.secret()")) {
+            console.log("Server-only secret bindings are already configured.");
+          } else if (source.includes(marker)) {
+            source = source.replace(marker, marker + "\n" + additions);
+            writeFileSync(path, source);
+          } else {
+            throw new Error("Could not safely locate the Worker env bindings; refusing to build.");
+          }
+          NODE
+          cat cloudflare.config.ts
+
+      - name: Declare runtime variables and Worker observability
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.PYTHON_API_BASE_URL != '' && vars.PYTHON_API_BASE_URL || (vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app')) }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "cloudflare.config.ts";
+          let source = readFileSync(path, "utf8");
+          const bindings = [
+            '      SUPABASE_URL: bindings.text("https://ygvpormskihofvgntldo.supabase.co"),',
+            '      SUPABASE_PUBLISHABLE_KEY: bindings.text("sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn"),',
+            '      NEXT_PUBLIC_API_URL: bindings.text(process.env.NEXT_PUBLIC_API_URL || "https://api.deal-intelligence.app"),',
+            '      NEXT_PUBLIC_SITE_URL: bindings.text("https://deal-intelligence.app"),',
+            '      SUPABASE_SITE_SETTINGS_EDGE_ENABLED: bindings.text("0"),',
+            '      SUPABASE_TRACKING_EDGE_ENABLED: bindings.text("0"),',
+            '      SUPABASE_FEEDBACK_EDGE_ENABLED: bindings.text("0"),',
+            '      SUPABASE_PLAN_EVENT_EDGE_ENABLED: bindings.text("0"),'
+          ].join("\n");
+          const marker = "      DEAL_INTEL_WEB_SECRET: bindings.secret(),";
+          if (!source.includes("SUPABASE_URL: bindings.text(")) {
+            if (!source.includes(marker)) throw new Error("Could not locate Worker secret bindings.");
+            source = source.replace(marker, marker + "\n" + bindings);
+          }
+          if (!source.includes("observability: { enabled: true }")) {
+            source = source.replace(
+              '    name: "deal-intelligence-frontend",',
+              '    name: "deal-intelligence-frontend",\n    observability: { enabled: true },'
+            );
+          }
+          writeFileSync(path, source);
+          NODE
+          cat cloudflare.config.ts
+
+      - name: Include generated Cloudflare types and ignore build output
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const tsconfigPath = "tsconfig.json";
+          const tsconfig = JSON.parse(readFileSync(tsconfigPath, "utf8"));
+          tsconfig.include = [...new Set([...(tsconfig.include || []), ".cloudflare/types/**/*.ts"])];
+          writeFileSync(tsconfigPath, JSON.stringify(tsconfig, null, 2) + "\n");
+
+          const ignorePath = ".gitignore";
+          let ignore = readFileSync(ignorePath, "utf8");
+          for (const entry of [".cloudflare/", ".wrangler/", ".vinext/", "dist/"]) {
+            if (!ignore.split(/\r?\n/).includes(entry)) ignore += (ignore.endsWith("\n") ? "" : "\n") + entry + "\n";
+          }
+          writeFileSync(ignorePath, ignore);
+          NODE
+
+      - name: Re-check and build Cloudflare Worker
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.PYTHON_API_BASE_URL != '' && vars.PYTHON_API_BASE_URL || (vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app')) }}
+          NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
+          NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+        run: |
+          npm run typecheck
+          npm run build:vinext
+
+      - name: Deploy authenticated Cloudflare Worker preview (isolated)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NEXT_PUBLIC_API_URL: ${{ vars.PYTHON_API_BASE_URL != '' && vars.PYTHON_API_BASE_URL || (vars.CLOUD_RUN_API_URL != '' && vars.CLOUD_RUN_API_URL || (vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true' && 'https://deal-intelligence-python-api-preview.henrymorgandibie.workers.dev' || 'https://api.deal-intelligence.app')) }}
+          NEXT_PUBLIC_SITE_URL: https://deal-intelligence.app
+          NEXT_PUBLIC_SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+          AUTH_STATE_SECRET: ${{ secrets.AUTH_STATE_SECRET }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Cloudflare GitHub Actions credentials are missing."
+            exit 1
+          fi
+          if [ -z "$DEAL_INTEL_WEB_SECRET" ]; then
+            echo "::error::The repository Actions secret DEAL_INTEL_WEB_SECRET is required. It must exactly match the existing API project's secret; it is never printed."
+            exit 1
+          fi
+          # Preview-only secrets. This does not deploy or alter the production Worker.
+          # AUTH_STATE_SECRET is only a short-lived account-facts cache signer; if no repository
+          # secret exists, generate a preview-only value. The API gate secret must be the exact
+          # existing value shared with the Vercel API.
+          if [ -z "$AUTH_STATE_SECRET" ]; then
+            AUTH_STATE_SECRET="$(openssl rand -hex 32)"
+          fi
+          printf '%s' "$DEAL_INTEL_WEB_SECRET" | npx --yes wrangler@latest preview base-config secret put DEAL_INTEL_WEB_SECRET --worker-name deal-intelligence-frontend
+          printf '%s' "$AUTH_STATE_SECRET" | npx --yes wrangler@latest preview base-config secret put AUTH_STATE_SECRET --worker-name deal-intelligence-frontend
+          # Workers Cache + KV avoids the R2-backed Response Store.
+          npx @vinext/cloudflare previews deploy --preview-name deal-intelligence-preview
+
+      - name: Smoke-test public and sign-in routes on Cloudflare preview
+        env:
+          PREVIEW_URL: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev
+        run: |
+          set -euo pipefail
+          for path in / /account /deals /markets; do
+            status=""
+            for attempt in $(seq 1 12); do
+              status="$(curl --silent --output /tmp/cloudflare-preview.html --write-out '%{http_code}' --max-time 30 "$PREVIEW_URL$path" || true)"
+              if [ "$status" = "200" ]; then break; fi
+              sleep 5
+            done
+            echo "$path returned HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              echo "Preview route failed: $path"
+              head -c 2000 /tmp/cloudflare-preview.html 2>/dev/null || true
+              exit 1
+            fi
+          done
+
+      - name: Smoke-test API through the Cloudflare frontend proxy
+        if: vars.PYTHON_API_BASE_URL != '' || vars.CLOUD_RUN_API_URL != '' || vars.CLOUDFLARE_WORKERS_PAID_ENABLED == 'true'
+        env:
+          PREVIEW_URL: https://deal-intelligence-preview-deal-intelligence-frontend.henrymorgandibie.workers.dev
+        run: |
+          set -euo pipefail
+          request() {
+            local path="$1"
+            local output="/tmp/cloudflare-api-preview.json"
+            local status
+            status=""
+            for attempt in $(seq 1 12); do
+              status="$(curl --silent --show-error --output "$output" --write-out '%{http_code}' --connect-timeout 5 --max-time 30 "$PREVIEW_URL$path" || true)"
+              if [ "$status" = "200" ]; then break; fi
+              sleep 5
+            done
+            echo "$path returned HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              head -c 1200 "$output" 2>/dev/null || true
+              echo
+              exit 1
+            fi
+            python - "$output" "$path" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          path = sys.argv[2]
+          if path == "/api/data/health":
+              assert payload.get("ok") is True and payload.get("configured") is True
+          elif path == "/api/data/countries":
+              assert isinstance(payload.get("countries"), list) and len(payload["countries"]) == 54
+          elif path.startswith("/api/data/deals"):
+              assert isinstance(payload.get("deals"), list)
+          elif path.startswith("/api/data/investors"):
+              assert isinstance(payload.get("investors"), list)
+              assert isinstance(payload.get("registry"), list)
+          elif path == "/api/data/countries/NG":
+              assert payload.get("country", {}).get("iso2") == "NG"
+          PY
+          }
+          request /api/data/health
+          request /api/data/countries
+          request "/api/data/deals?limit=5&chronological=true"
+          request "/api/data/investors?limit=5"
+          request /api/data/countries/NG
+
+      - name: Capture npm audit report after vinext tooling
+        if: always()
+        run: npm audit --json > npm-audit-after-vinext.json || true
+
+      - name: Enforce clean npm audit after Cloudflare build
+        if: success()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("npm-audit-after-vinext.json", "utf8"));
+          const vulnerabilities = report.metadata?.vulnerabilities || {};
+          console.log("Post-build dependency audit:", vulnerabilities);
+          if ((vulnerabilities.moderate || 0) + (vulnerabilities.high || 0) + (vulnerabilities.critical || 0) > 0) {
+            throw new Error("Cloudflare build dependencies have moderate-or-higher npm advisories.");
+          }
+          NODE
+
+      - name: Upload generated Cloudflare configuration for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloudflare-vinext-generated-config
+          path: |
+            web/package.json
+            web/package-lock.json
+            web/vite.config.ts
+            web/cloudflare.config.ts
+            web/tsconfig.json
+            web/.gitignore
+            web/npm-audit-before-vinext.json
+            web/npm-audit-after-vinext.json
+          if-no-files-found: warn
+          retention-days: 7
+          include-hidden-files: true

@@ -146,7 +146,10 @@ def test_stored_records_drop_history_figures_and_existing_backers():
 
 
 def test_a_repeat_run_on_the_same_day_is_not_a_failure(cron, monkeypatch):
-    monkeypatch.setenv("CONTENT_DRAFTS_TO", "owner@example.com")
+    monkeypatch.setenv("DEAL_INTEL_OWNER_USER_ID", "owner-user-id")
+    monkeypatch.setattr(hm, "_rpc_sync", lambda fn, args, timeout=30:
+                        httpx.Response(200, json="owner@example.com",
+                                       request=httpx.Request("POST", "https://supabase.test")))
 
     async def duplicate(*a, **kw):
         return {"sent": False, "status": 409, "error": "http_409"}

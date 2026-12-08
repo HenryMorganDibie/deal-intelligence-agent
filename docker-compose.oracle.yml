@@ -1,0 +1,96 @@
+# Production services for the temporary Hetzner + Cloudflare deployment.
+# API calls from the web container use the private Docker network, not the public Cloudflare edge.
+services:
+  api:
+    image: deal-intelligence-agent-api:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    # The host has 1 GB of RAM. Cap each container so one runaway job is restarted on its own
+    # instead of the kernel killing sshd or the Docker daemon. Idle API memory is about 110 MB.
+    mem_limit: 420m
+    mem_reservation: 200m
+    expose:
+      - "8080"
+    environment:
+      PORT: "8080"
+      DEAL_INTEL_DATA_DIR: /tmp/deal-intel-data
+      SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in the protected env file}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in the protected env file}
+      DEAL_INTEL_API_SECRET: ${DEAL_INTEL_API_SECRET:?Set DEAL_INTEL_API_SECRET in the protected env file}
+      DEAL_INTEL_WEB_SECRET: ${DEAL_INTEL_WEB_SECRET:?Set DEAL_INTEL_WEB_SECRET in the protected env file}
+      DEAL_INTEL_APP_URL: ${DEAL_INTEL_APP_URL:-https://deal-intelligence.app}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://deal-intelligence.app}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://deal-intelligence.app}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY:-}
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      SENDBYTE_API_KEY: ${SENDBYTE_API_KEY:-}
+      CRON_SECRET: ${CRON_SECRET:-}
+      DEAL_INTEL_ADMIN_KEY: ${DEAL_INTEL_ADMIN_KEY:-}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=5)"
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  web:
+    image: deal-intelligence-web:latest
+    restart: unless-stopped
+    init: true
+    mem_limit: 280m
+    mem_reservation: 120m
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.deal-intelligence.app}
+      API_INTERNAL_ORIGIN: http://api:8080
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://deal-intelligence.app}
+      SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in the protected env file}
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in the protected env file}
+      AUTH_STATE_SECRET: ${AUTH_STATE_SECRET:?Set AUTH_STATE_SECRET in the protected env file}
+      DEAL_INTEL_WEB_SECRET: ${DEAL_INTEL_WEB_SECRET:?Set DEAL_INTEL_WEB_SECRET in the protected env file}
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.status < 500 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    mem_limit: 48m
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in the protected env file}
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy

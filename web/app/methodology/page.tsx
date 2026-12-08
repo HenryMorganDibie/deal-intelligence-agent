@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter } from "../../components/Closing";
@@ -89,6 +90,7 @@ function CurrentState({ pulse }: { pulse: Pulse }) {
 }
 
 export default async function MethodologyPage() {
+  await connection();
   const [pulse, quality] = await Promise.all([getPulse(), getQuality()]);
   return (
     <>

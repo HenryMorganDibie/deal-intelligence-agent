@@ -26,13 +26,8 @@ _BACKOFF = 3600            # after a failure this instance reads the database di
 _failed_at = 0.0
 
 
-def available() -> bool:
-    return bool(base()) and time.monotonic() - _failed_at > _BACKOFF if _failed_at else bool(base())
-
-
-def failed() -> None:
-    global _failed_at
-    _failed_at = time.monotonic()
+def functions_base() -> str:
+    return os.environ.get("SUPABASE_FUNCTIONS_URL", "").strip().rstrip("/")
 
 
 def base() -> str:
@@ -41,6 +36,21 @@ def base() -> str:
         return explicit
     host = os.environ.get("VERCEL_PROJECT_PRODUCTION_URL", "").strip()
     return f"https://{host}" if host and os.environ.get("VERCEL_ENV") == "production" else ""
+
+
+def url_for(function_name: str, legacy_path: str) -> str:
+    edge_base = functions_base()
+    return f"{edge_base}/{function_name}" if edge_base else f"{base()}{legacy_path}"
+
+
+def available() -> bool:
+    origin_available = bool(functions_base() or base())
+    return origin_available and (time.monotonic() - _failed_at > _BACKOFF if _failed_at else True)
+
+
+def failed() -> None:
+    global _failed_at
+    _failed_at = time.monotonic()
 
 
 def version_key(version: Optional[dict]) -> Optional[str]:
@@ -76,7 +86,7 @@ def snapshot_signature(secret: str, kind: str, bucket: str) -> str:
 def fetch_snapshot(secret: str, kind: str) -> httpx.Response:
     """The latest market snapshot rows of a kind, through the CDN: one database read per kind per hour."""
     bucket = hour_key()
-    return httpx.get(f"{base()}{SNAPSHOT_PATH}", timeout=httpx.Timeout(15, connect=3),
+    return httpx.get(url_for("market-snapshot-page", SNAPSHOT_PATH), timeout=httpx.Timeout(15, connect=3),
                      params={"kind": kind, "b": bucket, "k": snapshot_signature(secret, kind, bucket)})
 
 
@@ -97,5 +107,5 @@ def page_params(secret: str, kind: str, v: str, args: dict) -> dict:
 
 
 def fetch(secret: str, kind: str, v: str, args: dict) -> httpx.Response:
-    return httpx.get(f"{base()}{PATH}", params=page_params(secret, kind, v, args),
+    return httpx.get(url_for("visible-page", PATH), params=page_params(secret, kind, v, args),
                      timeout=httpx.Timeout(15, connect=3))

@@ -1,0 +1,208 @@
+name: Python API container validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "deploy/oracle-api.env.example"
+      - "api/**"
+      - "src/**"
+      - "docs/**"
+      - "requirements.txt"
+      - ".github/workflows/python-api-container-check.yml"
+      - ".github/workflows/deploy-hetzner-api-preview.yml"
+      - ".github/workflows/build-hetzner-api.yml"
+      - ".github/workflows/build-hetzner-web.yml"
+      - ".github/workflows/hetzner-diagnostics.yml"
+      - "scripts/hetzner_api_call.py"
+      - "scripts/run_cron.py"
+      - ".github/workflows/content-drafts.yml"
+      - ".github/workflows/review-labels-import.yml"
+      - ".github/workflows/billing-status.yml"
+      - ".github/workflows/market-instruments.yml"
+      - ".github/workflows/market-snapshot.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "api/**"
+      - "src/**"
+      - "docs/**"
+      - "requirements.txt"
+      - ".github/workflows/python-api-container-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-api-container-check
+  cancel-in-progress: true
+
+jobs:
+
+  arm64-image-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable ARM64 emulation
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Oracle Ampere-compatible API image
+        run: docker buildx build --platform linux/arm64 --tag deal-intelligence-api:arm64-check --load .
+
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate required API secrets without printing them
+        env:
+          DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+        run: |
+          set -euo pipefail
+          for name in DEAL_INTEL_API_SECRET DEAL_INTEL_WEB_SECRET; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required GitHub Actions secret $name is not configured."
+              exit 1
+            fi
+          done
+
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Compile the private API helper
+        run: python -m py_compile scripts/hetzner_api_call.py scripts/run_cron.py
+
+      - name: Lint migration and hosting workflows
+        run: |
+          # Ignore only known ShellCheck false positives from embedded heredoc and
+          # intentionally literal remote-shell scripts in these workflows.
+          actionlint -ignore 'SC2034|SC2016|SC1083' \
+            .github/workflows/cloudflare-vinext-check.yml \
+            .github/workflows/cloudflare-python-api-preview.yml \
+            .github/workflows/cloud-run-api-preview.yml \
+            .github/workflows/python-api-container-check.yml \
+            .github/workflows/deploy-hetzner-api-preview.yml \
+            .github/workflows/build-hetzner-api.yml \
+            .github/workflows/build-hetzner-web.yml \
+            .github/workflows/hetzner-diagnostics.yml \
+            .github/workflows/content-drafts.yml \
+            .github/workflows/review-labels-import.yml \
+            .github/workflows/billing-status.yml \
+            .github/workflows/market-instruments.yml \
+            .github/workflows/market-snapshot.yml
+
+      - name: Validate Oracle Compose and Tunnel configuration
+        run: docker compose --env-file deploy/oracle-api.env.example -f docker-compose.oracle.yml config --quiet
+
+      - name: Build production Python API image
+        run: docker build --pull --tag deal-intelligence-api:ci .
+
+      - name: Start API container
+        env:
+          DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+        run: |
+          docker run --detach --name deal-intelligence-api-check \
+            --publish 8080:8080 \
+            --memory=1g --cpus=1 \
+            --env PORT=8080 \
+            --env DEAL_INTEL_DATA_DIR=/tmp/deal-intel-data \
+            --env SUPABASE_URL=https://ygvpormskihofvgntldo.supabase.co \
+            --env SUPABASE_PUBLISHABLE_KEY=sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn \
+            --env DEAL_INTEL_API_SECRET="$DEAL_INTEL_API_SECRET" \
+            --env DEAL_INTEL_WEB_SECRET="$DEAL_INTEL_WEB_SECRET" \
+            --env DEAL_INTEL_APP_URL=https://deal-intelligence.app \
+            --env NEXT_PUBLIC_SITE_URL=https://deal-intelligence.app \
+            --env ALLOWED_ORIGINS=https://deal-intelligence.app \
+            deal-intelligence-api:ci
+
+      - name: Smoke-test production API routes against Supabase
+        env:
+          DEAL_INTEL_WEB_SECRET: ${{ secrets.DEAL_INTEL_WEB_SECRET }}
+        run: |
+          set -euo pipefail
+          ready=0
+          for attempt in $(seq 1 40); do
+            status="$(curl --silent --output "$RUNNER_TEMP/health.json" --write-out '%{http_code}' \
+              --connect-timeout 2 --max-time 5 http://127.0.0.1:8080/api/health || true)"
+            if [ "$status" = "200" ]; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "Container did not become healthy; HTTP status: ${status:-no-response}"
+            docker logs deal-intelligence-api-check || true
+            exit 1
+          fi
+          python - "$RUNNER_TEMP/health.json" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert payload.get("ok") is True
+          assert payload.get("configured") is True
+          PY
+          request() {
+            local path="$1"
+            local output="$RUNNER_TEMP/api-response.json"
+            local status
+            status="$(curl --silent --output "$output" --write-out '%{http_code}' \
+              --connect-timeout 3 --max-time 60 \
+              --header "X-Deal-Intel-Client: $DEAL_INTEL_WEB_SECRET" \
+              "http://127.0.0.1:8080$path" || true)"
+            echo "$path -> HTTP ${status:-no-response}"
+            if [ "$status" != "200" ]; then
+              head -c 1500 "$output" 2>/dev/null || true
+              echo
+              docker logs deal-intelligence-api-check || true
+              exit 1
+            fi
+            python - "$output" "$path" <<'PY'
+          import json, sys
+          payload = json.load(open(sys.argv[1], encoding="utf-8"))
+          path = sys.argv[2]
+          if path == "/api/countries":
+              assert isinstance(payload.get("countries"), list) and len(payload["countries"]) == 54
+          elif path.startswith("/api/deals"):
+              assert isinstance(payload.get("deals"), list)
+          elif path.startswith("/api/investors"):
+              assert isinstance(payload.get("investors"), list)
+              assert isinstance(payload.get("registry"), list)
+          elif path == "/api/countries/NG":
+              assert payload.get("country", {}).get("iso2") == "NG"
+          PY
+          }
+          request /api/currencies
+          request /api/coverage
+          request /api/countries
+          request "/api/deals?limit=5&chronological=true"
+          request "/api/investors?limit=5"
+          request /api/countries/NG
+          request "/api/events?limit=5"
+          request "/api/funds?limit=5"
+          request "/api/companies/directory?limit=5"
+          request /api/markets/overview
+          request "/api/valuation/cost-of-equity?country=NG"
+          request /api/pulse
+          request "/api/opportunities?limit=5"
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs deal-intelligence-api-check || true
+
+      - name: Remove API container
+        if: always()
+        run: docker rm --force deal-intelligence-api-check || true

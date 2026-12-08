@@ -1,0 +1,131 @@
+name: Build and deploy Hetzner API
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "api/**"
+      - "src/**"
+      - "docs/**"
+      - "requirements.txt"
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.oracle.yml"
+      - ".github/workflows/build-hetzner-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hetzner-services-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out migration branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Build API image on GitHub runner
+        run: |
+          set -euo pipefail
+          docker build --pull --tag deal-intelligence-agent-api:latest .
+          docker save deal-intelligence-agent-api:latest | gzip -1 > "$RUNNER_TEMP/deal-intelligence-api.tar.gz"
+          ls -lh "$RUNNER_TEMP/deal-intelligence-api.tar.gz"
+
+      - name: Configure verified SSH access
+        env:
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for name in HETZNER_SSH_PRIVATE_KEY HETZNER_KNOWN_HOSTS; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required repository secret $name is missing."
+              exit 1
+            fi
+          done
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$HETZNER_SSH_PRIVATE_KEY" > ~/.ssh/hetzner_deploy
+          chmod 600 ~/.ssh/hetzner_deploy
+          printf '%s\n' "$HETZNER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Transfer image and deploy API service only
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
+          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+
+          # Free only disposable Docker cache and stale deployment archives. Never prune running containers or volumes.
+          timeout 60s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
+            sudo rm -f /tmp/deal-intelligence-api.tar.gz /tmp/deal-intelligence-web.tar.gz
+            sudo docker image prune -af >/dev/null 2>&1 || true
+            sudo docker builder prune -af >/dev/null 2>&1 || true
+            available_kb="$(df -Pk /tmp | awk "NR==2 {print \$4}")"
+            echo "Available /tmp space after safe cleanup: ${available_kb} KB"
+            if [ -z "$available_kb" ] || [ "$available_kb" -lt 350000 ]; then
+              echo "Insufficient disk space for the deployment image; refusing to interrupt running services."
+              exit 1
+            fi'
+
+          timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-api.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-api.tar.gz"
+
+          timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
+            cd /opt/deal-intelligence-agent
+            git fetch origin main
+            git checkout main
+            git reset --hard origin/main
+            gzip -dc /tmp/deal-intelligence-api.tar.gz | sudo docker load
+            rm -f /tmp/deal-intelligence-api.tar.gz
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --no-build --no-deps api
+            for attempt in $(seq 1 45); do
+              api_id="$(sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps -q api)"
+              if [ -n "$api_id" ] && [ "$(sudo docker inspect --format "{{.State.Health.Status}}" "$api_id")" = "healthy" ]; then
+                echo "API container reports healthy."
+                exit 0
+              fi
+              sleep 4
+            done
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps api
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml logs --tail=120 api
+            exit 1'
+
+      - name: Verify API routes inside the container
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          timeout 45s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 "$HETZNER_USER@$HETZNER_HOST" '
+            cd /opt/deal-intelligence-agent
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml exec -T api python -c "
+          import json, urllib.request
+          with urllib.request.urlopen(\"http://127.0.0.1:8080/api/health\", timeout=15) as response:
+              payload = json.load(response)
+              assert response.status == 200 and payload.get(\"ok\") is True and payload.get(\"configured\") is True
+              print(\"/api/health -> HTTP 200, configured\")
+          "
+          '
+
+      - name: Show API diagnostics on failure
+        if: failure()
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          timeout 45s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 "$HETZNER_USER@$HETZNER_HOST" '
+            cd /opt/deal-intelligence-agent &&
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps api &&
+            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml logs --tail=150 api
+          ' || true

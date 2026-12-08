@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
  * has a short timeout so a crawler always gets an image quickly, with fallbacks if data is slow. */
 
 export const runtime = "edge";
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 export const alt = "Deal Intelligence: deal signals you can audit, with the latest corroborated African deals";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -54,7 +54,7 @@ const count = (v: number) => v.toLocaleString("en-US");
 async function json<T>(path: string): Promise<T | null> {
   if (!API_CONFIGURED) return null;
   try {
-    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate }, signal: AbortSignal.timeout(2500) });
+    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate: 3600 }, signal: AbortSignal.timeout(2500) });
     return r.ok ? ((await r.json()) as T) : null;
   } catch {
     return null;

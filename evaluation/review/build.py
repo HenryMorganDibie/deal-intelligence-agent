@@ -102,6 +102,11 @@ def _get(url: str) -> dict:
     secret = os.environ.get("DEAL_INTEL_API_SECRET", "").strip()
     if secret:
         headers["X-Deal-Intel-Client"] = secret
+    if os.environ.get("DEAL_INTEL_USE_LOCAL_API") == "1":
+        parsed = urllib.parse.urlsplit(url)
+        path = parsed.path + (("?" + parsed.query) if parsed.query else "")
+        from scripts.local_api import get_json
+        return get_json(path)
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
         return json.loads(r.read())
 

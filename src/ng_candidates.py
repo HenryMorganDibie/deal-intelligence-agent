@@ -13,6 +13,7 @@ import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Optional
+from src.utils.storage import read_text_or_gzip
 
 PATH = Path(__file__).resolve().parent / "data" / "ng_candidates_2027.json"
 OFFICES = ("governorship", "senate", "house_of_representatives")
@@ -21,7 +22,7 @@ TAGGED = ("governorship", "senate")            # House candidates are searchable
 
 @lru_cache(maxsize=1)
 def _all() -> list[dict]:
-    return json.loads(PATH.read_text())["candidates"]
+    return json.loads(read_text_or_gzip(PATH))["candidates"]
 
 
 def source() -> str:
