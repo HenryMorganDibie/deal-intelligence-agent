@@ -399,6 +399,8 @@ def parse_bam_tbills(page: str) -> dict:
         rate = _fr_num(c[7])
         if rate is None or "%" not in c[7]:
             continue
+        if rate > 50:                       # a fixed-coupon line quoted as a price (99.93 % of par), not a yield
+            continue
         rows.append({"tenor_days": int(w.group(1)) * 7, "tenor_label": f"{w.group(1)} weeks", "rate_type": "yield",
                      "rate": rate, "basis": 360, "auction_date": None, "settlement_date": settle,
                      "allotted_mn": _fr_num(c[5])})

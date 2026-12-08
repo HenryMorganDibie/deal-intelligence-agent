@@ -145,6 +145,14 @@ def test_morocco_bills_only_with_settlement_date():
     assert [(r["tenor_label"], r["rate"], r["settlement_date"]) for r in ma["rows"]] == [("26 weeks", 2.26, "2026-11-02")]
 
 
+def test_morocco_price_quoted_line_is_not_read_as_a_yield():
+    page = BAM_PAGE.replace("</table>", "<tr><td>52 semaines</td><td>22/11/2027,2.30%</td><td>1 930,00</td><td>99,80 %</td>"
+                            "<td>99,94 %</td><td>1 100,00</td><td>99,93 %</td><td>99,93 %</td></tr></table>", 1)
+    ma = instruments.parse_bam_tbills(page)
+    assert all(r["rate"] < 50 for r in ma["rows"])
+    assert "52 weeks" not in [r["tenor_label"] for r in ma["rows"]]
+
+
 def test_gambia_treasury_bills_not_sukuk():
     gm = instruments.parse_cbg_tbills(CBG_PAGE)
     assert [(r["tenor_days"], r["rate"], r["price"], r["auction_date"]) for r in gm["rows"]] == [(91, 3.64, 99.1, "2026-10-28")]
