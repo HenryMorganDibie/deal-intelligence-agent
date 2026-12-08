@@ -1,11 +1,11 @@
 name: Market instruments (runner fallback)
 
 # Kenya's and Morocco's central bank sites refuse the Hetzner address, so their policy rates, deposit rates and
-# Morocco's Treasury bills are read here, from a GitHub-hosted runner, after the Hetzner refresh. They are stored
-# under their own scopes and merged in by the API only where the primary has no newer row for the country.
+# Morocco's Treasury bills have a second route: read here and stored under their own scopes, which the API merges
+# in only where the primary has no newer row for the country. Checked on 8 Dec 2026: GitHub-hosted runners are
+# refused as well (Kenya answers with a 307 challenge, Morocco with 403), so this has no schedule. Run it by hand
+# from a network the banks answer, or when the sites change their blocking; it fails loudly when nothing is read.
 on:
-  schedule:
-    - cron: "17 18 * * 1-5"
   workflow_dispatch:
 
 permissions:
