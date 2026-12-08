@@ -843,11 +843,17 @@ def build_funds_and_deposits(client: httpx.Client, now: Optional[datetime] = Non
 
 
 def _safe(label: str, fn):
+    from src.engines import markets
+    markets.LAST_MISS.clear()
     try:
         return fn()
     except Exception as exc:                                  # one source failing never stops the others
         log.warning("Treasury bill source %s failed: %s", label, exc)
-        _ERRORS.append(f"{label}: {type(exc).__name__}: {str(exc)[:120]}")
+        if isinstance(exc, AttributeError) and "NoneType" in str(exc) and markets.LAST_MISS:
+            # The page never arrived; say why instead of naming the attribute the parser then reached for.
+            _ERRORS.append(f"{label}: no answer ({markets.LAST_MISS[0]})")
+        else:
+            _ERRORS.append(f"{label}: {type(exc).__name__}: {str(exc)[:120]}")
         return None
 
 

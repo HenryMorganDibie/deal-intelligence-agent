@@ -349,13 +349,24 @@ def parse_spark(payload: object) -> dict[str, dict]:
 
 # ── Fetching ──────────────────────────────────────────────────────────────────
 
+# The most recent source that did not answer, as "host: reason", so a caller that gets None can say why
+# (a refusal is a different problem from a timeout). Sources are fetched one after another.
+LAST_MISS: list[str] = []
+
+
 def _get(client: httpx.Client, url: str, **kw) -> Optional[httpx.Response]:
+    host = str(httpx.URL(url).host)
     try:
         r = client.get(url, **kw)
-        return r if r.status_code == 200 else None
     except httpx.HTTPError as e:
         log.warning("market source unavailable %s: %s", url, e)
+        LAST_MISS[:] = [f"{host}: {type(e).__name__}"]
         return None
+    if r.status_code != 200:
+        log.warning("market source %s answered HTTP %s", url, r.status_code)
+        LAST_MISS[:] = [f"{host}: HTTP {r.status_code}"]
+        return None
+    return r
 
 
 def fetch_exchange(ex: Exchange, client: httpx.Client, today: Optional[date] = None,

@@ -482,3 +482,20 @@ def test_zambia_tenor_comes_from_the_field_name_not_the_typed_value():
                             {"attributes": {"field_273_days_tenor": "273_days", "field_273_days_yield_rate": "9.5000"}}]}
     zm = instruments.parse_boz_tbills(payload)
     assert [(r["tenor_days"], r["rate"]) for r in zm["rows"]] == [(182, 9.1), (273, 9.5)]
+
+
+def test_a_source_that_refuses_is_reported_with_its_status_not_a_parser_error():
+    import httpx
+    from src.engines import instruments as I, markets
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(403, text="Forbidden")))
+    I.take_errors()
+    out = I._safe("umoa", lambda: I.parse_umoa_list(markets._get(client, "https://www.umoatitres.org/fr/emissions/").text))
+    assert out is None
+    assert I.take_errors() == ["umoa: no answer (www.umoatitres.org: HTTP 403)"]
+
+
+def test_a_real_parser_error_keeps_its_own_message():
+    from src.engines import instruments as I
+    I.take_errors()
+    I._safe("x", lambda: (_ for _ in ()).throw(ValueError("bad row")))
+    assert I.take_errors() == ["x: ValueError: bad row"]
