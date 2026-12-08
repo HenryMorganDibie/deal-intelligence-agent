@@ -4,7 +4,7 @@ Status: branch-only implementation and test work. Nothing in this directory has 
 
 ## Safety boundary
 
-- All source changes are on `cloudflare-migration-check`.
+- All source changes are on `main`.
 - Do not deploy functions, alter project secrets, apply database migrations, or change production routing as part of this work.
 - The existing FastAPI API remains authoritative until a replacement is deployed and verified.
 - Existing Supabase tables, RPCs, RLS policies, Auth, and production data remain unchanged.

@@ -38,7 +38,7 @@ The required GitHub configuration is:
 
 The deploy identity needs Cloud Run Admin, Cloud Build/Artifact Registry access, Secret Manager Admin, Service Usage Admin, and Service Account User on the runtime identity. The runtime identity receives only Secret Manager Secret Accessor on the secrets mounted into the service.
 
-Then run **Cloud Run Python API preview** manually on `cloudflare-migration-check` and tick its explicit billing/deployment confirmation input. The workflow does not run on pushes and does not bind a production domain. After deployment, copy the preview URL from the GitHub Actions summary into the repository variable `CLOUD_RUN_API_URL`; the Cloudflare frontend preview will then use that API origin.
+Then run **Cloud Run Python API preview** manually on `main` and tick its explicit billing/deployment confirmation input. The workflow does not run on pushes and does not bind a production domain. After deployment, copy the preview URL from the GitHub Actions summary into the repository variable `CLOUD_RUN_API_URL`; the Cloudflare frontend preview will then use that API origin.
 
 ### No-monthly-compute-charge alternative: Oracle Cloud Always Free
 

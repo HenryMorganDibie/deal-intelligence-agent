@@ -77,7 +77,7 @@ if ! gcloud iam workload-identity-pools providers describe "$PROVIDER_ID" \
     --display-name="Deal Intelligence migration branch" \
     --issuer-uri="https://token.actions.githubusercontent.com" \
     --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.ref=assertion.ref" \
-    --attribute-condition="assertion.repository=='$REPO' && assertion.ref=='refs/heads/cloudflare-migration-check'" \
+    --attribute-condition="assertion.repository=='$REPO' && assertion.ref=='refs/heads/main'" \
     --project "$PROJECT_ID"
 else
   gcloud iam workload-identity-pools providers update-oidc "$PROVIDER_ID" \
@@ -85,7 +85,7 @@ else
     --display-name="Deal Intelligence migration branch" \
     --issuer-uri="https://token.actions.githubusercontent.com" \
     --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.ref=assertion.ref" \
-    --attribute-condition="assertion.repository=='$REPO' && assertion.ref=='refs/heads/cloudflare-migration-check'" \
+    --attribute-condition="assertion.repository=='$REPO' && assertion.ref=='refs/heads/main'" \
     --project "$PROJECT_ID"
 fi
 

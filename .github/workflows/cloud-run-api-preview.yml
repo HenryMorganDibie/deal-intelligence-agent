@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deploy-preview:
-    if: inputs.confirm_deploy == true && github.ref == 'refs/heads/cloudflare-migration-check'
+    if: inputs.confirm_deploy == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

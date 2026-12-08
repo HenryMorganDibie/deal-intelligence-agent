@@ -125,22 +125,13 @@ def _authorized_cron(request: Request) -> bool:
             f"HenryMorganDibie/deal-intelligence-agent/{path}@refs/heads/main"
             for path in workflow_paths
         }
-        migration_workflows = {
-            f"HenryMorganDibie/deal-intelligence-agent/{path}@refs/heads/cloudflare-migration-check"
-            for path in workflow_paths
-        }
         is_main_schedule_or_dispatch = (
             claims.get("ref") == "refs/heads/main"
             and claims.get("workflow_ref") in main_workflows
         )
-        is_migration_manual_dispatch = (
-            claims.get("ref") == "refs/heads/cloudflare-migration-check"
-            and claims.get("event_name") == "workflow_dispatch"
-            and claims.get("workflow_ref") in migration_workflows
-        )
         return (
             claims.get("repository") == "HenryMorganDibie/deal-intelligence-agent"
-            and (is_main_schedule_or_dispatch or is_migration_manual_dispatch)
+            and is_main_schedule_or_dispatch
         )
     except Exception as exc:
         log.info("Cron OIDC token rejected: %s", type(exc).__name__)
