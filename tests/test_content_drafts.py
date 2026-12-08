@@ -235,3 +235,12 @@ def test_non_edition_rows_are_ignored_and_the_daily_email_carries_the_edition():
                                                            "answer": MONITOR_ANSWER}])
     assert any(d["kind"].startswith("Monitor edition") for d in out["drafts"])
     assert cd.build([deal(1), deal(2)], TODAY)["drafts"] == cd.build([deal(1), deal(2)], TODAY, monitors=[])["drafts"]
+
+
+def test_the_election_monitor_edition_is_drafted_with_its_own_hashtags():
+    from src.engines import monitor_editions as me
+    answer = ("Deal Intelligence | Nigeria Election Monitor\nFirst edition | 24 November–8 December 2026\nPrepared by x\n\n"
+              "## Executive summary\n\nThis edition tracks 10 material developments in the run-up to 2027. Statuses are shown.\n\n"
+              "The main points are:\n- Police confirmed six dead after the attack; blame is disputed [5][6].\n")
+    d = me.draft({"id": "024f6f1c", "question": "Nigeria Election Monitor", "answer": answer})
+    assert "#Nigeria2027" in d["linkedin"] and "blame is disputed" in d["linkedin"] and cd.x_length(d["x"]) <= cd.X_LIMIT

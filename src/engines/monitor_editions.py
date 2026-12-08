@@ -1,5 +1,5 @@
 """
-Post drafts for the published monitor editions (African Deal Flow Monitor, African Climate & Green Finance Monitor).
+Post drafts for the published monitor editions (African Deal Flow Monitor, African Climate & Green Finance Monitor, Nigeria Election Monitor).
 
 Like the deal drafts, every sentence is taken from the stored edition text: the title block, the opening
 paragraph of its executive summary and its main-point bullets, with citation markers removed. Nothing is written by
@@ -18,6 +18,7 @@ X_LINK_LENGTH = 23
 HASHTAGS = {
     "African Deal Flow Monitor": "#Africa #DealFlow #PrivateEquity #DevelopmentFinance",
     "African Climate & Green Finance Monitor": "#Africa #ClimateFinance #GreenFinance #EnergyAccess",
+    "Nigeria Election Monitor": "#Nigeria #Nigeria2027 #Elections",
 }
 _CITATIONS = re.compile(r"\s*(?:\[\d+\])+")
 
