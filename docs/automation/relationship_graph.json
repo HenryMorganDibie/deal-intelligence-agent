@@ -2731,6 +2731,34 @@
     "sa": {
       "name": "SA",
       "kind": "organization"
+    },
+    "dsquares": {
+      "name": "Dsquares",
+      "kind": "organization"
+    },
+    "khana": {
+      "name": "Khana",
+      "kind": "organization"
+    },
+    "el sisi": {
+      "name": "El-Sisi",
+      "kind": "organization"
+    },
+    "investment plans in egypt": {
+      "name": "Investment Plans In Egypt",
+      "kind": "organization"
+    },
+    "sonatel": {
+      "name": "Sonatel",
+      "kind": "organization"
+    },
+    "comium gambia": {
+      "name": "Comium Gambia",
+      "kind": "organization"
+    },
+    "sonatel group": {
+      "name": "Sonatel Group",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -9695,6 +9723,11 @@
           "title": "Toyota Tsusho Invests in Germany's HyIron to Accelerate Green Iron Supply Chain from Namibia",
           "publisher": "BigGo Finance",
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE82TjV5NGpfaWpCa1R6YnlPcWQwOVgwQmo1bnFHamhYWm42cUZfV3Uza3k5Rm12UU5tWVRveEhSNWZOb09MTmtVUW5JdHA0V0liRjh4cUtfdEwxYkU2V21Xb3lCazNHMU9KV2twZ1JSY0JaOF8zVkE?oc=5"
+        },
+        {
+          "title": "Toyota Tsusho invests in HyIron, a producer of hydrogen-based DRI in Namibia",
+          "publisher": "SteelRadar",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNGRLYnBDaVgxS0ZSa0N0WVJmNHZVOHAwT2RfbHlPSW5mMzZxN2xjQnF5WG9CZTFKT0lDLTdFU19NQ19ldV9acXNfXzJtV2c4d21MX3hzZ2lVbFB3Z2l4NnRFMVl4ai1ZOGs0aW41dWFFTVFzQ1d5MS1sNTVfSjY1ZzhBOWR2cGpfRlpQTWNiUkVlQ1Z4cGs4Y2V4djhWV05UVWNNVmJOaV93Y2pXWThQQlNB?oc=5"
         }
       ]
     },
@@ -9725,7 +9758,77 @@
           "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb0NzS0ItSEM4a2x0bzZwbHRnc3M1R3JWaXdWMnJDV2twNy1hUklaeHdDcUFnSUlyQzVlMmhnRDlnR21veWZha3c0N2J1OFZlUk5JdlUtaU5JeVctN19QQWhfUy1YajB3WXN3NVE3ekJHVzNwbURKR1NPcGp6UnB5R2RLREwwSElvd3cwcmxmV3NYWG8tUmFHVXdzdjQxdw?oc=5"
         }
       ]
+    },
+    "d227cdaffd868434a74b": {
+      "id": "d227cdaffd868434a74b",
+      "from": "dsquares",
+      "to": "khana",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Dsquares acquires Tech Khana to strengthen AI-powered loyalty platforms",
+          "publisher": "Daily News Egypt",
+          "url": "https://dailynewsegypt.com/2026/12/07/dsquares-acquires-tech-khana-to-strengthen-ai-powered-loyalty-platforms/"
+        }
+      ]
+    },
+    "79e3c4d02cd534e41dd0": {
+      "id": "79e3c4d02cd534e41dd0",
+      "from": "el sisi",
+      "to": "investment plans in egypt",
+      "type": "equity_funding",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "El-Sisi Backs Dangote’s Investment Plans In Egypt",
+          "publisher": "New Telegraph",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPb0ZxTDhtYU84YW94ZUFGbHJEZjl3R1JKSXZobGU0QzlvcHdGbGlUOEp2WktFelVvdmo5Y3ZVU05qWTR0LUFEUVVoUUMxdHBGcEE0QXRfaEVRVTVLT2dhUVJGWllPa1VtbkVfZ2hyNUtHc3NUYlZGQmFjN0xTcW16MHhR?oc=5"
+        }
+      ]
+    },
+    "4d37d5dde9c0d672de32": {
+      "id": "4d37d5dde9c0d672de32",
+      "from": "sonatel",
+      "to": "comium gambia",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Sonatel acquires 35% stake in Comium Gambia",
+          "publisher": "Socialnetlink",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQ2xMdlZwLWpNZHBvNnYwMUNCQms3bEp4QzZfaUZiZHVDbXZ1SmZIaHhweGM5RHk5THpVS0UtRXhDZDBWXzFtNVpaM21mV29MNXM2cUFoSzRERXpsRURCc1g2VFZERFRHdjRIQm9qVm9pNlhNeFBkNzZKancyZW9tUWZjYWJDb1U?oc=5"
+        }
+      ]
+    },
+    "d3672c82303d22e69d5f": {
+      "id": "d3672c82303d22e69d5f",
+      "from": "sonatel group",
+      "to": "comium gambia",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Telecoms: The Sonatel Group acquires a 35% stake in Comium Gambia and aims for full control",
+          "publisher": "Seneweb",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQYkczQjV1WjY1TFI3bzV1Y3dQdDAxTi15S29LUWtJdHdPanFsazdHdDBCZGlQWTYxUEtBSVlReFhFcUZhMUxCMzlqYTJ2QVFjNy1QcEtTUlduQTk2VktmY3d5SEhmanE5dGxpemtYM0xYWWU3Zi1KWVFCdHQ3cFh6Z1BhZ1JqRmlRalBJWXlSQU5WcEZMelNZOXFJbGtHMjZGMzlUYVh2X3BLbHp2SDJOM1B6MzVuRGFoNV8wak00bTJNRHJsLUNXNXcwdy1zQmVwYlBPTC1FM19RQVY3d19PdVVFTm4xbXNZMC13T0FSbUlPbzJfUXRaYmcyb2xlS3lKWWc?oc=5"
+        }
+      ]
+    },
+    "70aff595d0a131926295": {
+      "id": "70aff595d0a131926295",
+      "from": "toyota tsusho",
+      "to": "hyiron",
+      "type": "acquisition",
+      "first_seen": "2026-12-07",
+      "sources": [
+        {
+          "title": "Toyota Tsusho takes stake in Namibian green iron producer HyIron",
+          "publisher": "energynews.pro",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONHV5WjIybThWcDhraHJxRVB1VnNTZUlzTWNMNk5sMHFfWnFYOHFDVHIxZHAycUQ5dEtKcVhNUG9pc0I5WGVMS0xGNHc2LW5hc282TFItek95M2dtOHB3MXpOTm8yTWd6c0pWcWdHNlFuNHhaRWlnSnZVNmFKZExEeHBkMFVEVGxEVW05UWUwaXFydW5u?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-07T16:23:43.817070+00:00"
+  "updated_at": "2026-12-08T03:46:23.846710+00:00"
 }

@@ -1184,3 +1184,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "VALU.CA"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "VALUEFUND.LG"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-12-07", "market": "africa", "status": "no_annual_data_returned", "ticker": "VANLEER.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VCN.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46491_VERITAS_KAPITAL_ASSURANCE_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "VERITASKAP.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VERT.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VETINDETF.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46530_VFD_GROUP_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "VFDGROUP.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VIS.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-08", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/45601_VITAFOAM_NIG_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_DECEMBER_2025.pdf", "status": "collected", "ticker": "VITAFOAM.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VKE.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VLE.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VMK.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "VOD.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "VODE.CA"}
