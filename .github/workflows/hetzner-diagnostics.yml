@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - ".github/workflows/hetzner-diagnostics.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -40,6 +41,12 @@ jobs:
             uptime
             echo "=== MEMORY ==="
             free -h
+            echo "=== SWAP ==="
+            swapon --show || true
+            echo "=== PER-CONTAINER MEMORY (limit vs use) ==="
+            timeout 20s sudo docker stats --no-stream --format "table {{.Name}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.CPUPerc}}" || true
+            echo "=== CONTAINER LIMITS AND RESTARTS ==="
+            for c in $(sudo docker ps -q); do sudo docker inspect -f "{{.Name}} limit={{.HostConfig.Memory}} reservation={{.HostConfig.MemoryReservation}} restarts={{.RestartCount}} oomkilled={{.State.OOMKilled}}" "$c"; done || true
             echo "=== DISK ==="
             df -h / /tmp /var/lib/docker
             echo "=== DOCKER SPACE ==="
