@@ -11,7 +11,7 @@ const modules = (pulse: Pulse | null) => [
     title: "PE, VC, debt and M&A transactions",
     body: pulse?.deals.total
       ? `${count(pulse.deals.total)} deals in ${pulse.deals.countries} countries, ${pulse.deals.recent} of them in the last ${pulse.deals.window_days} days, extracted daily in English, French and Portuguese, every source linked.`
-      : "1,700+ deals over two years in 48 countries, extracted daily in English, French and Portuguese, every source linked.",
+      : "Private-market deals across Africa, extracted daily in English, French and Portuguese, every source linked.",
     href: "/deals",
   },
   {

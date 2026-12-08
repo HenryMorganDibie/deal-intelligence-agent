@@ -54,7 +54,7 @@ const count = (v: number) => v.toLocaleString("en-US");
 async function json<T>(path: string): Promise<T | null> {
   if (!API_CONFIGURED) return null;
   try {
-    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate: 3600 }, signal: AbortSignal.timeout(2500) });
+    const r = await fetch(apiUrl(path), { headers: apiHeaders(), next: { revalidate: 3600 }, signal: AbortSignal.timeout(4000) });
     return r.ok ? ((await r.json()) as T) : null;
   } catch {
     return null;
@@ -99,9 +99,10 @@ export default async function Image() {
   const latest = pick(list?.deals ?? [])[0];
   const total = pulse?.deals?.total;
   const signals = (pulse?.measured?.backtest_observations ?? 0) + (pulse?.measured?.live_observations ?? 0);
+  // Only figures read from the live API appear: a stale hard-coded number is worse than none.
   const stats: [string, string][] = [
-    [total ? count(total) : "1,700+", "deals tracked"],
-    [signals ? count(signals) : "6,900+", "backtested signals"],
+    ...(total ? ([[count(total), "deals tracked"]] as [string, string][]) : []),
+    ...(signals ? ([[count(signals), "backtested signals"]] as [string, string][]) : []),
     ["54", "African countries"],
   ];
 

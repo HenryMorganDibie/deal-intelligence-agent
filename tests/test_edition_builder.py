@@ -196,3 +196,24 @@ def test_announce_emails_stored_drafts_without_building_new_ones(monkeypatch):
     out = TestClient(app).get(f"/api/cron/monitor-editions?announce={rid}").json()
     assert out["announced"] == [rid] and out["sent"] is True and "save_monitor_draft" not in calls
     assert f"/shared/research/{rid}?preview=" in mails[0]
+
+
+def test_a_country_the_reports_contradict_is_held_out():
+    titles = ["Renewvia Raises USD 3M to Power 32,000+ in Niger Delta"] + ["Renewvia raises $3M to power rural Nigeria"] * 3
+    bad = deal(50, country="NE", target="Renewvia", sources=[{"url": f"https://n.example/{i}", "publisher": f"P{i}", "title": t} for i, t in enumerate(titles)])
+    ok = deal(51, country="NG", target="Okra", sources=bad["sources"])
+    pool, skipped = eb.eligible(many(6) + [bad, ok], date(2026, 12, 9), TODAY, "deal_flow")
+    assert skipped == {"country disagrees with the reports": 1}
+    assert "d51" in [d["id"] for d in pool] and "d50" not in [d["id"] for d in pool]
+    assert not eb.country_mismatch(deal(52, country="KE", sources=[{"url": "u", "title": "Funding round announced"}]))   # no country named: no verdict
+
+
+def test_one_transaction_under_several_names_is_kept_once_with_every_source():
+    mk = lambda i, name, n: deal(i, target=name, country="NA", amount_usd=None, investors=["Toyota Tsusho"], sector="energy",
+                                 headline="Hydrogen iron producer raises funding",
+                                 sources=[{"url": f"https://x.example/{i}-{k}", "publisher": f"Pub{i}{k}"} for k in range(n)])
+    pool, skipped = eb.eligible(many(6) + [mk(60, "HyIron", 3), mk(61, "Namibia Green Iron Producer", 1), mk(62, "Green Hydrogen DRI Push with HyIron Investment", 2)],
+                                date(2026, 12, 9), TODAY, "deal_flow")
+    twins = [d for d in pool if d["country"] == "NA"]
+    assert len(twins) == 1 and twins[0]["target"] == "HyIron" and len(twins[0]["sources"]) == 6
+    assert skipped == {"duplicate of another record": 2}

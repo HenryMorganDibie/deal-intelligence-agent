@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 from urllib.parse import urlparse
 
+from src.data import africa_countries as ac
 from src.engines import content_drafts as cd
 from src.engines import deal_sanity
 
@@ -62,11 +63,69 @@ def stage_label(d: dict) -> str:
     return _STAGE_WORDS.get(str(d.get("stage") or "").lower(), "Reported, stage unclear")
 
 
+def country_mismatch(d: dict) -> bool:
+    """True when the reports place the deal in a different country from the one stored.
+
+    Counts, per country, how many of the deal's report titles name it. The stored country is wrong when another
+    country is named in at least two titles and the stored one in fewer than half as many ("Niger Delta" read as
+    Niger, for a deal every other title places in Nigeria). Titles that name no country decide nothing."""
+    code = d.get("country")
+    if not code:
+        return False
+    titles = [s.get("title") for s in d.get("sources") or [] if s.get("title")] or [d.get("headline") or ""]
+    counts: Counter = Counter()
+    for t in titles:
+        counts.update({c.iso2 for c in ac.countries_in_text(t)})
+    if not counts:
+        return False
+    top, n = counts.most_common(1)[0]
+    return top != code and n >= 2 and counts[code] * 2 < n
+
+
+def _investor_set(d: dict) -> frozenset:
+    return frozenset(str(n).strip().lower() for n in (d.get("lead_investors") or []) + (d.get("investors") or []) if n)
+
+
+def _same_event(a: dict, b: dict) -> bool:
+    """Two records of one transaction under different names ("HyIron" and "Namibia Green Iron Producer"): same
+    country, type and named investors, the same amount (or none for both), announced within three days."""
+    inv = _investor_set(a)
+    if not inv or inv != _investor_set(b) or a.get("country") != b.get("country") or a.get("deal_type") != b.get("deal_type"):
+        return False
+    if (a.get("amount_usd") or 0) != (b.get("amount_usd") or 0):
+        return False
+    try:
+        gap = abs((date.fromisoformat(str(a.get("announced"))[:10]) - date.fromisoformat(str(b.get("announced"))[:10])).days)
+    except ValueError:
+        return False
+    return gap <= 3
+
+
+def collapse_events(items: list[dict]) -> tuple[list[dict], int]:
+    """One record per transaction: the one with the most sources is kept and takes the others' source links."""
+    kept: list[dict] = []
+    dropped = 0
+    for d in sorted(items, key=lambda x: len(x.get("sources") or []), reverse=True):
+        twin = next((k for k in kept if _same_event(d, k) or (d.get("deal_type") == k.get("deal_type")
+                                                         and cd._same_company(d.get("target"), k.get("target")))), None)
+        if twin is None:
+            kept.append(d)
+            continue
+        dropped += 1
+        have = {s.get("url") for s in twin.get("sources") or []}
+        twin["sources"] = list(twin.get("sources") or []) + [s for s in d.get("sources") or [] if s.get("url") not in have]
+    return kept, dropped
+
+
 def eligible(deals: list[dict], start: date, end: date, series: str) -> tuple[list[dict], dict]:
     """Deals the edition may describe, and the counts of what was held out and why."""
-    window = cd.in_window(deals, start, end)
+    # One record per transaction first: the sanity checks flag a pair of twins against each other, which would
+    # drop both and leave a third spelling of the same deal behind.
+    window, dropped = collapse_events([dict(d) for d in cd.in_window(deals, start, end)])
     flagged = deal_sanity.review(window)
     out, skipped = [], Counter()
+    if dropped:
+        skipped["duplicate of another record"] = dropped
     for d in window:
         if d["id"] in flagged:
             skipped["flagged by the data-quality checks"] += 1
@@ -76,6 +135,8 @@ def eligible(deals: list[dict], start: date, end: date, series: str) -> tuple[li
             skipped["rumoured, not announced"] += 1
         elif series == "climate" and not climate_related(d):
             continue
+        elif country_mismatch(d):
+            skipped["country disagrees with the reports"] += 1
         elif not [s for s in d.get("sources") or [] if s.get("url")]:
             skipped["no source link"] += 1
         else:
@@ -234,7 +295,7 @@ def build(series: str, deals: list[dict], today: date, edition_no: int, now: Opt
     limitations = [
         "Assembled automatically from stored deal records; not a census of African deal activity.",
         "Evidence is headline-level news reporting; no issuer page was read for this edition.",
-        f"{held} records were held out by the data-quality checks, for an undisclosed party, as rumours or for lack of a source link.",
+        f"{held} records were held out by the data-quality checks, for an undisclosed party, a country the reports contradict, a duplicate entry, as rumours or for lack of a source link.",
         "Amounts and statuses are as stated by the cited reports and are not independently confirmed.",
         "The report is a public-source scan, not investment, legal or tax advice.",
     ]

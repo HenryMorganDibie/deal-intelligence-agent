@@ -8,7 +8,7 @@ function facts(pulse: Pulse | null) {
     { k: "54", v: "African countries, in their own languages" },
     pulse?.deals.total
       ? { k: count(pulse.deals.total), v: `deals: PE, VC, debt and M&A, ${pulse.deals.recent} in the last ${pulse.deals.window_days} days` }
-      : { k: "1,700+", v: "deals: PE, VC, debt and M&A" },
+      : { k: "Daily", v: "deal extraction: PE, VC, debt and M&A" },
     { k: "8", v: "signal types, 17 compound-event rules" },
     pulse?.measured.backtest_observations
       ? {
