@@ -499,3 +499,23 @@ def test_a_real_parser_error_keeps_its_own_message():
     I.take_errors()
     I._safe("x", lambda: (_ for _ in ()).throw(ValueError("bad row")))
     assert I.take_errors() == ["x: ValueError: bad row"]
+
+
+_CBK_STRIP = ("<html><body><h2>Key Rates</h2><table><tr><td>CBR</td><td>8.75 %</td><td>07 Oct 2026</td></tr>"
+              "<tr><td>Deposit Rate</td><td>6.94 %</td><td>Oct 2026</td></tr>"
+              "<tr><td>Savings Rate</td><td>3.25 %</td><td>Oct 2026</td></tr>"
+              "<tr><td>Lending Rate</td><td>14.37 %</td><td>Oct 2026</td></tr></table></body></html>")
+
+
+def test_kenya_policy_rate_is_read_from_the_rebuilt_sites_key_rates_strip():
+    from src.engines import instruments as I
+    r = I.parse_cbk_cbr(_CBK_STRIP)
+    assert r and r["rate"] == 8.75 and r["date"] == "2026-10-07" and r["date_kind"] == "decision"
+
+
+def test_kenya_weighted_average_rates_are_read_from_the_key_rates_strip():
+    from src.engines import instruments as I
+    rows = I.parse_cbk_deposits(_CBK_STRIP)
+    assert {x["measure"]: x["rate"] for x in rows} == {"Deposit rate": 6.94, "Savings rate": 3.25, "Lending rate": 14.37}
+    assert {x["period"] for x in rows} == {"2026-10"}
+    assert I.parse_cbk_deposits("<html><body>nothing here</body></html>") == []

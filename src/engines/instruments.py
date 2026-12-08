@@ -50,7 +50,7 @@ COUNTRY_NAMES = {"TN": "Tunisia", "UG": "Uganda", "CM": "Cameroon", "CG": "Repub
                  "SC": "Seychelles", "TZ": "Tanzania", "ZM": "Zambia", "BJ": "Benin", "BF": "Burkina Faso",
                  "CI": "Côte d'Ivoire", "GW": "Guinea-Bissau", "ML": "Mali", "NE": "Niger", "SN": "Senegal", "TG": "Togo"}
 _UA = {"User-Agent": "Mozilla/5.0"}
-CBK_CBR = "https://www.centralbank.go.ke/rates/central-bank-rate/"
+CBK_CBR = "https://centralbank.go.ke/statistics/central-bank-rate-cbr/"
 CBN_MPR = "https://www.cbn.gov.ng/api/GetMPR_TOP"
 BOG_HOME = "https://www.bog.gov.gh/"
 BOB_HOME = "https://www.bankofbotswana.bw/"
@@ -63,7 +63,7 @@ BCT_HOME = "https://www.bct.gov.tn/bct/siteprod/index.jsp"
 WAEMU = ("BJ", "BF", "CI", "GW", "ML", "NE", "SN", "TG")      # one policy rate, set by the BCEAO
 CEMAC = ("CM", "CF", "CG", "GA", "GQ", "TD")                  # one policy rate, set by the BEAC
 CBK_BONDS = "https://www.centralbank.go.ke/bills-bonds/treasury-bonds/"
-CBK_DEPOSITS = "https://www.centralbank.go.ke/rates/commercial-banks-weighted-average-rates/"
+CBK_DEPOSITS = "https://centralbank.go.ke/statistics/commercial-banks-weighted-average-rates/"
 BAM_DEPOSITS = "https://www.bkam.ma/Marches/Taux-d-interet/Taux-des-depots-a-terme"
 CMA_PUBLICATIONS = "https://www.cma.or.ke/publications/"
 _FR_MONTH_NAMES = {"janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7,
@@ -782,7 +782,20 @@ def parse_cbk_deposits(page: str) -> list[dict]:
             return [{"country": "KE", "country_name": "Kenya", "measure": name, "rate": _num(c[i]), "period": month,
                      "source": "Central Bank of Kenya, commercial banks' weighted average rates", "source_url": CBK_DEPOSITS}
                     for i, name in ((2, "Deposit rate"), (3, "Savings rate"), (4, "Lending rate")) if _num(c[i]) is not None]
-    return []
+    out = []                               # the rebuilt site's static key-rates strip: "Deposit Rate 6.94 % Oct 2026"
+    text = _page_text(page)
+    for name in ("Deposit", "Savings", "Lending"):
+        m = re.search(rf"\b{name} Rate\s+([\d.]+)\s*%\s+([A-Z][a-z]{{2}}) (20\d\d)", text)
+        if not m or _num(m.group(1)) is None:
+            continue
+        try:
+            month = datetime.strptime(f"1 {m.group(2)} {m.group(3)}", "%d %b %Y").date().isoformat()[:7]
+        except ValueError:
+            continue
+        out.append({"country": "KE", "country_name": "Kenya", "measure": f"{name} rate", "rate": _num(m.group(1)),
+                    "period": month, "source": "Central Bank of Kenya, commercial banks' weighted average rates",
+                    "source_url": CBK_DEPOSITS})
+    return out
 
 
 def parse_bam_deposits(page: str) -> list[dict]:
@@ -1021,6 +1034,13 @@ def parse_cbk_cbr(page: str) -> Optional[dict]:
         rate = _num(c[1]) if len(c) > 1 else None
         if rate is not None and (best is None or when > best[0]):
             best = (when, rate)
+    if best is None:                       # the rebuilt site loads its tables by script; its key-rates strip is static
+        m = re.search(r"\bCBR\s+([\d.]+)\s*%\s+(\d{1,2} [A-Z][a-z]{2} 20\d\d)", _page_text(page))
+        if m:
+            try:
+                best = (datetime.strptime(m.group(2), "%d %b %Y").date(), _num(m.group(1)))
+            except ValueError:
+                pass
     return _rate("KE", best[1], best[0].isoformat(), "decision", "Central Bank of Kenya", CBK_CBR) if best else None
 
 
