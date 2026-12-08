@@ -159,4 +159,5 @@ async def send(client: httpx.AsyncClient, to: str, subject: str, html_body: str,
         return {"sent": False, "status": None, "error": type(exc).__name__}
     if response.status_code in (200, 201):
         return {"sent": True, "status": response.status_code, "error": None}
-    return {"sent": False, "status": response.status_code, "error": f"http_{response.status_code}"}
+    return {"sent": False, "status": response.status_code, "error": f"http_{response.status_code}",
+            "detail": (response.text or "")[:300]}

@@ -136,7 +136,7 @@ def test_cron_stores_drafts_then_emails_a_preview_with_one_link_each(monkeypatch
     assert calls.count("save_monitor_draft") == 2 and len(out["built"]) == 2 and out["sent"] is True
     html = mails[0][2]
     assert html.count("Review and publish") == 2 and "/approve?sig=" in html and mails[0][0] == "owner@example.com"
-    assert "https://news.example/" in html and "Sources behind the numbered markers" in html     # every [n] has its link
+    assert "news.google.com" not in html and "news.example" not in html      # the sources live on the preview page, not the email
     assert html.count("Preview on Deal Intelligence") == 2 and "https://deal-intelligence.app/shared/research/" in html \
         and "?preview=" in html                                                              # the edition itself, on our own page
     dry = TestClient(app).get("/api/cron/monitor-editions?dry_run=true").json()
@@ -164,3 +164,35 @@ def test_preview_serves_the_draft_only_with_its_own_signature(monkeypatch):
     assert c.get(path + f"?sig={hm._approval_sig(rid)}").status_code == 404      # the publish signature is not a preview signature
     ok = c.get(path + f"?sig={hm._monitor_sig('preview', rid)}")
     assert ok.status_code == 200 and ok.json()["evidence"][0]["url"] == "https://news.example/1"
+
+
+def test_announce_emails_stored_drafts_without_building_new_ones(monkeypatch):
+    import uuid
+    from fastapi.testclient import TestClient
+    from src import hosted_market as hm
+    from src.engines import email_alerts
+    from api.index import app
+    monkeypatch.setattr(hm, "API_SECRET", "test-secret")
+    monkeypatch.setenv("DEAL_INTEL_OWNER_USER_ID", "owner-1")
+    monkeypatch.setattr(hm, "_authorized_cron", lambda request: True)
+    rid, calls, mails = str(uuid.uuid4()), [], []
+
+    class R:
+        is_success, status_code, text = True, 200, ""
+        def __init__(self, body): self.body = body
+        def json(self): return self.body
+
+    def rpc(fn, args, timeout=30):
+        calls.append(fn)
+        if fn == "get_monitor_draft":
+            return R({"result_id": rid, "question": "African Deal Flow Monitor", "answer": "Deal Intelligence | x", "draft_state": "draft"})
+        return R("owner@example.com")
+
+    async def send(client, to, subject, html, text, unsub, key, **kw):
+        mails.append(html)
+        return {"sent": True, "status": 200, "error": None}
+    monkeypatch.setattr(hm, "_rpc_sync", rpc)
+    monkeypatch.setattr(email_alerts, "send", send)
+    out = TestClient(app).get(f"/api/cron/monitor-editions?announce={rid}").json()
+    assert out["announced"] == [rid] and out["sent"] is True and "save_monitor_draft" not in calls
+    assert f"/shared/research/{rid}?preview=" in mails[0]

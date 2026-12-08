@@ -3239,14 +3239,64 @@ def _page(title: str, body: str, status: int = 200):
                         f"<h1 style='font-size:1.3rem'>{escape(title)}</h1>{body}</body>", status_code=status)
 
 
+async def _announce_monitor_drafts(built: list[dict]) -> dict:
+    """Email the owner stored draft editions: each on our own preview page (sources included), with a publish button."""
+    owner_id = os.environ.get("DEAL_INTEL_OWNER_USER_ID", "").strip()
+    to = None
+    if owner_id:
+        try:
+            rec = await run_in_threadpool(_rpc_sync, "election_alert_recipient", {"p_owner": owner_id}, 10)
+            to = rec.json() if rec.is_success else None
+        except (httpx.HTTPError, ValueError):
+            to = None
+    if not isinstance(to, str) or not to.strip():
+        return {"sent": False, "reason": "owner email unavailable; the drafts are stored but not announced"}
+    from html import escape
+    parts, texts = [], []
+    for r in built:
+        link, preview = _approval_url(r["result_id"]), _preview_url(r["result_id"])
+        parts.append(f"<h2 style='font-size:1.1rem'>{escape(r['question'])}</h2>"
+                     f"<p><a href='{escape(preview, quote=True)}' style='background:#0b3d6b;color:#fff;padding:10px 16px;border-radius:6px;"
+                     f"text-decoration:none'>Preview on Deal Intelligence</a> "
+                     f"<span style='font-size:13px;color:#6b7280'>The edition as it will look, every source linked.</span></p>"
+                     f"<pre style='white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif'>{escape(r['answer'])}</pre>"
+                     f"<p><a href='{link}' style='background:#0b5;color:#fff;padding:10px 16px;border-radius:6px;"
+                     f"text-decoration:none'>Review and publish</a></p><hr>")
+        texts.append(f"{r['question']}\n\nPreview on Deal Intelligence: {preview}\n\n{r['answer']}\n\nReview and publish: {link}\n")
+    subject = "Monitor edition drafts ready for approval: " + ", ".join(r["question"] for r in built)
+    intro = ("<p>These editions were built automatically from the deal records and are hidden until you publish them. "
+             "Open the preview to read each one on Deal Intelligence with its sources, then publish. "
+             "Ignoring this email leaves them unpublished.</p>")
+    async with httpx.AsyncClient() as client:
+        sent = await email_alerts.send(client, to.strip(), subject, intro + "".join(parts),
+                                       "Built automatically; hidden until you publish.\n\n" + "\n".join(texts), None,
+                                       email_alerts.idempotency_key("monitor-editions-" + "-".join(r["result_id"][:8] for r in built), "owner"),
+                                       tags=["monitor-editions"])
+    if not sent["sent"]:
+        log.error("monitor editions email failed: %s %s", sent.get("error"), sent.get("detail"))
+    return {"sent": sent["sent"], "error": sent.get("error"), "detail": sent.get("detail")}
+
+
 @router.get("/api/cron/monitor-editions")
-async def cron_monitor_editions(request: Request, dry_run: bool = False, force: bool = False) -> dict:
+async def cron_monitor_editions(request: Request, dry_run: bool = False, force: bool = False, announce: str = "") -> dict:
     """Build the fortnightly Deal Flow and Climate editions as hidden drafts and email the owner a preview with an
     approval link. A series is built only when its latest edition is 13 or more days old; nothing goes public until
     the owner approves it."""
     if not _authorized_cron(request):
         raise HTTPException(status_code=401, detail="Scheduled workflow authorization required.")
     from src.engines import edition_builder as eb
+    if announce:                                  # email stored drafts again (by id) instead of building new ones
+        stored = []
+        for rid in [x.strip() for x in announce.split(",") if x.strip()][:4]:
+            try:
+                rid = str(uuid.UUID(rid))
+            except ValueError:
+                raise HTTPException(400, "announce takes draft ids")
+            r = await run_in_threadpool(_rpc_sync, "get_monitor_draft", {"p_id": rid}, 15)
+            draft = r.json() if r.is_success else None
+            if draft and draft.get("draft_state") == "draft":
+                stored.append(draft)
+        return {"announced": [d["result_id"] for d in stored], **(await _announce_monitor_drafts(stored) if stored else {"sent": False})}
     today = datetime.now(timezone.utc).date()
     state_r = await run_in_threadpool(_rpc_sync, "monitor_edition_state", {}, 15)
     if not state_r.is_success or not isinstance(state_r.json(), dict):
@@ -3280,45 +3330,7 @@ async def cron_monitor_editions(request: Request, dry_run: bool = False, force: 
            "skipped": skipped, "sent": False}
     if not built:
         return out
-    owner_id = os.environ.get("DEAL_INTEL_OWNER_USER_ID", "").strip()
-    to = None
-    if owner_id:
-        try:
-            rec = await run_in_threadpool(_rpc_sync, "election_alert_recipient", {"p_owner": owner_id}, 10)
-            to = rec.json() if rec.is_success else None
-        except (httpx.HTTPError, ValueError):
-            to = None
-    if not isinstance(to, str) or not to.strip():
-        return {**out, "reason": "owner email unavailable; the drafts are stored but not announced"}
-    from html import escape
-    parts, texts = [], []
-    for r in built:
-        link = _approval_url(r["result_id"])
-        ev = r.get("evidence") or []
-        src_html = "".join(f"<li value='{e['n']}' style='margin:0 0 4px 0'>{escape(str(e.get('source') or ''))}: "
-                           f"<a href='{escape(str(e['url']), quote=True)}'>{escape(str(e.get('title') or e['url'])[:140])}</a> "
-                           f"({escape(str(e.get('date') or ''))})</li>" for e in ev)
-        src_text = "\n".join(f"[{e['n']}] {e.get('source') or ''}: {e.get('title') or ''} {e['url']} ({e.get('date') or ''})" for e in ev)
-        preview = _preview_url(r["result_id"])
-        parts.append(f"<h2 style='font-size:1.1rem'>{escape(r['question'])}</h2>"
-                     f"<p><a href='{escape(preview, quote=True)}' style='background:#0b3d6b;color:#fff;padding:10px 16px;border-radius:6px;"
-                     f"text-decoration:none'>Preview on Deal Intelligence</a> "
-                     f"<span style='font-size:13px;color:#6b7280'>The edition as it will look, with every source linked.</span></p>"
-                     f"<pre style='white-space:pre-wrap;font:14px/1.5 system-ui,sans-serif'>{escape(r['answer'])}</pre>"
-                     f"<h3 style='font-size:1rem'>Sources behind the numbered markers</h3>"
-                     f"<ol style='font-size:13px;line-height:1.45;padding-left:1.4em'>{src_html}</ol>"
-                     f"<p><a href='{link}' style='background:#0b5;color:#fff;padding:10px 16px;border-radius:6px;"
-                     f"text-decoration:none'>Review and publish</a></p><hr>")
-        texts.append(f"{r['question']}\n\nPreview on Deal Intelligence: {preview}\n\n{r['answer']}\n\nSources:\n{src_text}\n\nReview and publish: {link}\n")
-    subject = "Monitor edition drafts ready for approval: " + ", ".join(r["question"] for r in built)
-    intro = ("<p>These editions were built automatically from the deal records and are hidden until you publish them. "
-             "Check the items and sources, then use the button. Ignoring this email leaves them unpublished.</p>")
-    async with httpx.AsyncClient() as client:
-        sent = await email_alerts.send(client, to.strip(), subject, intro + "".join(parts),
-                                       "Built automatically; hidden until you publish.\n\n" + "\n".join(texts), None,
-                                       email_alerts.idempotency_key("monitor-editions-" + "-".join(r["result_id"][:8] for r in built), "owner"),
-                                       tags=["monitor-editions"])
-    return {**out, "sent": sent["sent"], "error": sent.get("error")}
+    return {**out, **(await _announce_monitor_drafts(built))}
 
 
 @router.get("/api/monitor-editions/{result_id}/preview")

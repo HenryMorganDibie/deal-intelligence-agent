@@ -17,6 +17,10 @@ on:
         description: "Build even if the latest edition is under 13 days old"
         type: boolean
         default: false
+      announce:
+        description: "Email these stored draft ids again (comma separated) instead of building"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -52,4 +56,5 @@ jobs:
         env:
           DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force || 'false' }}
-        run: python scripts/run_cron.py "/api/cron/monitor-editions?dry_run=${DRY}&force=${FORCE}"
+          ANNOUNCE: ${{ github.event_name == 'workflow_dispatch' && inputs.announce || '' }}
+        run: python scripts/run_cron.py "/api/cron/monitor-editions?dry_run=${DRY}&force=${FORCE}&announce=${ANNOUNCE}"
