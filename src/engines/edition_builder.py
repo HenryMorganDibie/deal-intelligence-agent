@@ -37,8 +37,9 @@ _CLIMATE = re.compile(
     r"energy access|energy transition|waste-to-energy|hydrogen|net[- ]zero|clean cooking|"
     r"green (?:energy|finance|bond|hydrogen|ammonia|steel|iron|power))\b", re.I)
 _EXCLUDED_STAGES = {"rumoured", "rumored", "rumour", "rumor"}
-_STAGE_WORDS = {"completed": "Completed", "announced": "Announced", "agreed": "Agreed", "signed": "Agreed",
-                "pending": "Announced, pending", "closed": "Completed"}
+# The records' stage comes from headlines, so every status is worded as reported, never as confirmed.
+_STAGE_WORDS = {"completed": "Reported as completed", "announced": "Reported as announced", "agreed": "Reported as agreed",
+                "signed": "Reported as agreed", "pending": "Reported as announced, pending", "closed": "Reported as completed"}
 _GROUPS = (
     ("Equity funding and venture rounds", {"equity_funding"}),
     ("Debt financing", {"debt_financing"}),
@@ -58,7 +59,7 @@ def climate_related(d: dict) -> bool:
 
 
 def stage_label(d: dict) -> str:
-    return _STAGE_WORDS.get(str(d.get("stage") or "").lower(), "Reported")
+    return _STAGE_WORDS.get(str(d.get("stage") or "").lower(), "Reported, stage unclear")
 
 
 def eligible(deals: list[dict], start: date, end: date, series: str) -> tuple[list[dict], dict]:
@@ -89,7 +90,7 @@ def score(d: dict) -> float:
     outlets = len({s.get("publisher") for s in d.get("sources") or [] if s.get("publisher")})
     named = len([n for n in (d.get("lead_investors") or []) + (d.get("investors") or []) if n])
     return (math.log10(amount + 1) if amount else 0) + 0.8 * min(outlets, 4) + 0.2 * min(named, 4) \
-        + (0.5 if stage_label(d) == "Completed" else 0)
+        + (0.5 if stage_label(d) == "Reported as completed" else 0)
 
 
 def select(items: list[dict], limit: int = MAX_ITEMS) -> list[dict]:
@@ -211,11 +212,11 @@ def build(series: str, deals: list[dict], today: date, edition_no: int, now: Opt
             lines.append("")
         lines.pop()
     lines += ["", "## Transaction status register", "",
-              "| Development | Country | Type | Amount | Status | Sources |", "|---|---|---|---|---|---|"]
+              "| Development | Country | Type | Amount | Status | Outlets | Sources |", "|---|---|---|---|---|---|---|"]
     for d in picked:
         lines.append(f"| {(d.get('target') or d.get('buyer') or 'Company')} | {_where(d)} | "
                      f"{str(d.get('deal_type') or '').replace('_', ' ')} | {('US' + cd.money(d['amount_usd'])) if d.get('amount_usd') else 'Not disclosed'} | "
-                     f"{stage_label(d)} | {_cites(refs[d['id']])} |")
+                     f"{stage_label(d)} | {len({e['source'] for e in evidence if e['n'] in refs[d['id']]})} | {_cites(refs[d['id']])} |")
     held = sum(skipped.values())
     domains = len({_domain(e["url"]) for e in evidence})
     lines += ["", "## Evidence controls", "",

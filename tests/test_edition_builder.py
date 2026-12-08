@@ -103,3 +103,38 @@ def test_approval_link_needs_a_valid_signature_and_the_page_never_publishes(monk
     assert ok.status_code == 200 and "Publish this edition?" in ok.text and calls == ["get_monitor_draft"]   # GET changes nothing
     done = c.post(path + f"?sig={hm._approval_sig(rid)}")
     assert "Published" in done.text and calls[-1] == "approve_monitor_draft"
+
+
+def test_cron_stores_drafts_then_emails_a_preview_with_one_link_each(monkeypatch):
+    from fastapi.testclient import TestClient
+    from src import hosted_market as hm
+    from src.engines import email_alerts
+    from api.index import app
+    monkeypatch.setattr(hm, "API_SECRET", "test-secret")
+    monkeypatch.setenv("DEAL_INTEL_OWNER_USER_ID", "owner-1")
+    monkeypatch.setattr(hm, "deals", lambda: many(8, announced="2026-12-20", sector="energy", headline="Solar developer raises funding"))
+    monkeypatch.setattr(hm, "_authorized_cron", lambda request: True)
+    calls, mails = [], []
+
+    class R:
+        is_success, status_code, text = True, 200, ""
+        def __init__(self, body): self.body = body
+        def json(self): return self.body
+
+    def rpc(fn, args, timeout=30):
+        calls.append(fn)
+        return R({"African Deal Flow Monitor": {"editions": 1, "last_built": "2026-12-08T11:00:00+00:00"}} if fn == "monitor_edition_state"
+                 else "owner@example.com" if fn == "election_alert_recipient" else args.get("p_id"))
+
+    async def send(client, to, subject, html, text, unsub, key, **kw):
+        mails.append((to, subject, html, key))
+        return {"sent": True, "status": 200, "error": None}
+    monkeypatch.setattr(hm, "_rpc_sync", rpc)
+    monkeypatch.setattr(email_alerts, "send", send)
+    monkeypatch.setattr(hm, "datetime", type("D", (), {"now": staticmethod(lambda tz=None: datetime(2026, 12, 22, 18, tzinfo=timezone.utc))}))
+    out = TestClient(app).get("/api/cron/monitor-editions").json()
+    assert calls.count("save_monitor_draft") == 2 and len(out["built"]) == 2 and out["sent"] is True
+    html = mails[0][2]
+    assert html.count("Review and publish") == 2 and "/approve?sig=" in html and mails[0][0] == "owner@example.com"
+    dry = TestClient(app).get("/api/cron/monitor-editions?dry_run=true").json()
+    assert dry["dry_run"] is True and calls.count("save_monitor_draft") == 2        # a dry run stores nothing
