@@ -1,12 +1,12 @@
 import { ImageResponse } from "next/og";
 
-/* The link-preview card (X, LinkedIn, WhatsApp, Slack): the headline beside the latest deals that
- * several independent sources report, with live counts. Rebuilt hourly from the hosted API. Every fetch
+/* The link-preview card (X, LinkedIn, WhatsApp, Slack): the headline beside everything the platform
+ * covers, with live counts and the latest sizeable deal. Rebuilt hourly from the hosted API. Every fetch
  * has a short timeout so a crawler always gets an image quickly, with fallbacks if data is slow. */
 
 export const runtime = "edge";
 export const dynamic = "force-dynamic";
-export const alt = "Deal Intelligence: deal signals you can audit, with the latest corroborated African deals";
+export const alt = "Deal Intelligence: African deals, companies, investors, markets and country risk, every number sourced";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -78,6 +78,17 @@ function pick(deals: Deal[]): Deal[] {
   return [...corroborated, ...usable.filter((d) => !corroborated.includes(d))].slice(0, 4);
 }
 
+const CAPABILITIES: [string, string][] = [
+  ["Deals", "PE, VC, debt and M&A"],
+  ["Companies", "Financial statements"],
+  ["Investors", "Funds, LPs and GPs"],
+  ["Valuations", "Comparable deals"],
+  ["Markets", "Rates, FX and yields"],
+  ["Country risk", "Currency and sector"],
+  ["Elections", "Monitoring and alerts"],
+  ["AI research", "Every claim sourced"],
+];
+
 export default async function Image() {
   const [pulse, list, display, body] = await Promise.all([
     json<{ deals?: { total?: number }; measured?: { backtest_observations?: number; live_observations?: number } }>("/api/pulse"),
@@ -85,7 +96,7 @@ export default async function Image() {
     font("Inter+Tight", 600),
     font("Inter", 400),
   ]);
-  const deals = pick(list?.deals ?? []);
+  const latest = pick(list?.deals ?? [])[0];
   const total = pulse?.deals?.total;
   const signals = (pulse?.measured?.backtest_observations ?? 0) + (pulse?.measured?.live_observations ?? 0);
   const stats: [string, string][] = [
@@ -126,11 +137,11 @@ export default async function Image() {
 
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", flexDirection: "column", fontFamily: "Display", fontSize: 70, fontWeight: 600, lineHeight: 1.02, letterSpacing: -2.5 }}>
-              <span>Deal signals</span>
-              <span>you can audit.</span>
+              <span>African markets,</span>
+              <span>fully sourced.</span>
             </div>
             <div style={{ display: "flex", marginTop: 22, fontSize: 24, lineHeight: 1.4, color: C.muted, width: 520 }}>
-              Private-market deals, company signals and country risk across all 54 African countries. Every number traces to a source.
+              Deals, companies, investors, markets and country risk across all 54 African countries. Every number traces to a source.
             </div>
           </div>
 
@@ -144,7 +155,7 @@ export default async function Image() {
           </div>
         </div>
 
-        {/* Right: the product, with real records */}
+        {/* Right: everything the product covers, with the latest corroborated deal as live proof */}
         <div
           style={{
             display: "flex", flexDirection: "column", marginLeft: "auto", width: 500, borderRadius: 18,
@@ -159,57 +170,42 @@ export default async function Image() {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: "auto", fontSize: 14, letterSpacing: 2, color: C.muted }}>
               <div style={{ width: 7, height: 7, borderRadius: 4, background: C.accent }} />
-              LATEST DEALS
+              ONE PLATFORM
             </div>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", padding: "6px 22px 0" }}>
-            {deals.length ? (
-              deals.map((d, i) => {
-                const sources = d.independent_stories ?? 1;
-                return (
-                  <div
-                    key={i}
-                    style={{
-                      display: "flex", alignItems: "center", padding: "17px 0",
-                      borderBottom: i < deals.length - 1 ? `1px solid ${C.line}` : "none",
-                    }}
-                  >
-                    <div style={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
-                      <div style={{ display: "flex", fontFamily: "Display", fontSize: 24, fontWeight: 600 }}>{d.target}</div>
-                      <div style={{ display: "flex", fontSize: 17, color: C.muted, marginTop: 4 }}>
-                        {`${TYPE[d.deal_type ?? ""] ?? "Deal"} · ${d.country}`}
-                      </div>
-                    </div>
-                    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-                      <div style={{ display: "flex", fontFamily: "Display", fontSize: 24, fontWeight: 600 }}>{usd(d.amount_usd!)}</div>
-                      <div
-                        style={{
-                          display: "flex", marginTop: 6, fontSize: 14, padding: "3px 10px", borderRadius: 999,
-                          border: `1px solid ${sources >= 2 ? "rgba(110,231,200,0.45)" : C.line}`,
-                          color: sources >= 2 ? C.accent : C.faint,
-                        }}
-                      >
-                        {sources >= 2 ? `${sources} independent sources` : "single source"}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              <div style={{ display: "flex", padding: "40px 0", fontSize: 22, color: C.muted }}>
-                PE, VC, debt and M&A across all 54 African countries, every source linked.
+          <div style={{ display: "flex", flexWrap: "wrap", padding: "8px 22px 0" }}>
+            {CAPABILITIES.map(([name, detail], i) => (
+              <div
+                key={name}
+                style={{
+                  display: "flex", flexDirection: "column", width: "50%", padding: "19px 0",
+                  paddingRight: i % 2 === 0 ? 14 : 0,
+                  borderBottom: i < CAPABILITIES.length - 2 ? `1px solid ${C.line}` : "none",
+                }}
+              >
+                <div style={{ display: "flex", fontFamily: "Display", fontSize: 21, fontWeight: 600 }}>{name}</div>
+                <div style={{ display: "flex", fontSize: 15, color: C.muted, marginTop: 3 }}>{detail}</div>
               </div>
-            )}
+            ))}
           </div>
 
           <div
             style={{
-              display: "flex", marginTop: "auto", padding: "16px 22px", borderTop: `1px solid ${C.line}`,
-              fontSize: 16, color: C.faint,
+              display: "flex", alignItems: "center", marginTop: "auto", padding: "14px 22px",
+              borderTop: `1px solid ${C.line}`, fontSize: 15, color: C.muted,
             }}
           >
-            {SITE_URL}
+            {latest ? (
+              <div style={{ display: "flex", flexGrow: 1, alignItems: "center", gap: 8 }}>
+                <div style={{ display: "flex", width: 7, height: 7, borderRadius: 4, background: C.accent }} />
+                <div style={{ display: "flex", color: C.text }}>{latest.target}</div>
+                <div style={{ display: "flex" }}>{`${usd(latest.amount_usd!)} · ${latest.country}`}</div>
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexGrow: 1 }}>Every source linked</div>
+            )}
+            <div style={{ display: "flex", color: C.faint }}>{SITE_URL}</div>
           </div>
         </div>
       </div>
