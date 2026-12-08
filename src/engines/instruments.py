@@ -64,6 +64,9 @@ WAEMU = ("BJ", "BF", "CI", "GW", "ML", "NE", "SN", "TG")      # one policy rate,
 CEMAC = ("CM", "CF", "CG", "GA", "GQ", "TD")                  # one policy rate, set by the BEAC
 CBK_BONDS = "https://www.centralbank.go.ke/bills-bonds/treasury-bonds/"
 CBK_DEPOSITS = "https://centralbank.go.ke/statistics/commercial-banks-weighted-average-rates/"
+# The home page carries the same key-rates strip and answers from the Hetzner host, where the rate pages get a
+# redirect that never resolves; read the strip there first and the rate page second.
+CBK_HOME = "https://www.centralbank.go.ke/"
 BAM_DEPOSITS = "https://www.bkam.ma/Marches/Taux-d-interet/Taux-des-depots-a-terme"
 CMA_PUBLICATIONS = "https://www.cma.or.ke/publications/"
 _FR_MONTH_NAMES = {"janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7,
@@ -843,7 +846,7 @@ def build_funds_and_deposits(client: httpx.Client, now: Optional[datetime] = Non
     from src.engines import markets
     now = now or datetime.now(timezone.utc)
     get = lambda url: markets._get(client, url, headers=_UA)                      # noqa: E731
-    deposits = (_safe("cbk-deposits", lambda: parse_cbk_deposits(get(CBK_DEPOSITS).text)) or []) + \
+    deposits = (_safe("cbk-deposits", lambda: parse_cbk_deposits((get(CBK_HOME) or get(CBK_DEPOSITS)).text)) or []) + \
                (_safe("bam-deposits", lambda: parse_bam_deposits(get(BAM_DEPOSITS).text)) or [])
 
     def kenya_funds() -> Optional[dict]:
@@ -1147,7 +1150,7 @@ def build_policy_rates(client: httpx.Client, now: Optional[datetime] = None) -> 
     get = lambda url: markets._get(client, url, headers=_UA)                      # noqa: E731
     found = [
         _safe("sarb-policy", lambda: parse_sarb_policy(get(SARB_RATES).json())),
-        _safe("cbk-cbr", lambda: parse_cbk_cbr(get(CBK_CBR).text)),
+        _safe("cbk-cbr", lambda: parse_cbk_cbr((get(CBK_HOME) or get(CBK_CBR)).text)),
         _safe("cbn-mpr", lambda: parse_cbn_mpr(get(CBN_MPR).json(), today)),
         _safe("bog-mpr", lambda: parse_bog_mpr(get(BOG_HOME).text, today)),
         _safe("bob-mopr", lambda: parse_bob_mopr(get(BOB_HOME).text)),
