@@ -36,7 +36,8 @@ def test_the_app_and_the_scheduled_jobs_get_through(locked, secret):
 
 @pytest.mark.parametrize("path", ["/v1", "/api/health", "/robots.txt", "/api/watchlists/email/unsubscribe",
                                   "/api/watchlists/00000000-0000-0000-0000-000000000000/feed.xml",
-                                  "/api/cron/ingest", "/api/auth/send-email"])
+                                  "/api/cron/ingest", "/api/auth/send-email",
+                                  "/api/monitor-editions/00000000-0000-0000-0000-000000000000/approve"])
 def test_routes_other_services_reach_directly_stay_open(locked, path):
     assert locked.get(path).status_code != 403
 
@@ -59,3 +60,8 @@ def test_visitor_address_is_believed_only_with_the_secret(monkeypatch):
     assert rid.caller_ip(_request({**spoof, rid.CLIENT_HEADER: WEB})) == "203.0.113.9"
     assert rid.caller_ip(_request({rid.CLIENT_HEADER: WEB, rid.CLIENT_IP_HEADER: "not-an-ip",
                                    "x-forwarded-for": "198.51.100.4"})) == "198.51.100.4"
+
+
+def test_a_draft_preview_stays_behind_the_web_app(locked):
+    # Only the signed approve link is opened to the owner's browser; the preview is read through the web app.
+    assert locked.get("/api/monitor-editions/00000000-0000-0000-0000-000000000000/preview?sig=x").status_code == 403
