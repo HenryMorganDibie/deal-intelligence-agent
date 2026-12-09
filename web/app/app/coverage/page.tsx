@@ -113,7 +113,7 @@ export default function CoveragePage() {
                   </Td>
                   <Td className="kbd">{Math.round(c.country_risk.coverage * 100)}%</Td>
                   <Td>
-                    {c.deals}
+                    {c.deals ? <Link href={`/deals?country=${c.iso2}${year ? `&since=${year}-01-01&until=${year}-12-31` : ""}`} className="hover:underline">{c.deals}</Link> : c.deals}
                     {c.deals_with_amount != null && c.deals ? <span className="ml-1 text-[0.75rem] text-[color:var(--dim)]">({c.deals_with_amount} with amount)</span> : null}
                     {c.deal_value_usd ? <span className="block text-[0.75rem] text-[color:var(--dim)]">{usd(c.deal_value_usd)}</span> : null}
                   </Td>
@@ -140,7 +140,9 @@ export default function CoveragePage() {
                       <Td className="kbd">
                         <button type="button" onClick={() => setYear(y.year === year ? null : y.year)} className="underline-offset-2 hover:underline">{y.year}</button>
                       </Td>
-                      <Td>{y.deals.toLocaleString("en-US")}</Td>
+                      <Td>
+                        <Link href={`/deals?since=${y.year}-01-01&until=${y.year}-12-31`} className="hover:underline" title={`Show the ${y.deals.toLocaleString("en-US")} deal records announced in ${y.year}`}>{y.deals.toLocaleString("en-US")}</Link>
+                      </Td>
                       <Td>
                         {y.with_amount.toLocaleString("en-US")}
                         <span className="ml-1 text-[0.75rem] text-[color:var(--dim)]">({Math.round((y.with_amount / Math.max(y.deals, 1)) * 100)}%)</span>

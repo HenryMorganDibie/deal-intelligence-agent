@@ -443,7 +443,9 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
         <div className="panel mt-4 overflow-x-auto p-4 sm:p-5">
           <Table head={["Year", "Deal records", "Corporate events", "Disclosed deal value", "Official-host deals", "Official-host events", "Official links / checked"]} minWidth="60rem">
             {[...marketHistory].sort((a, b) => b.year - a.year).slice(0, showAllHistory ? undefined : HISTORY_ROWS_SHOWN).map((point) => <tr key={point.year}>
-              <Td className="kbd">{point.year}</Td>
+              <Td className="kbd">
+                {point.deal_records ? <Link href={`/deals?country=${c.iso2}&since=${point.year}-01-01&until=${point.year}-12-31`} className="underline-offset-2 hover:underline" title={`Show the ${point.deal_records.toLocaleString()} deal records for ${c.name} in ${point.year}`}>{point.year}</Link> : point.year}
+              </Td>
               <Td className="kbd">{point.deal_records.toLocaleString()}</Td>
               <Td className="kbd">{point.event_records.toLocaleString()}</Td>
               <Td className="kbd">{point.disclosed_deal_value_usd ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, notation: "compact" }).format(point.disclosed_deal_value_usd) : "Not disclosed"}</Td>
