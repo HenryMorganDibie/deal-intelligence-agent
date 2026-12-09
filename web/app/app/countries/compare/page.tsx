@@ -115,8 +115,7 @@ export default function CompareCountriesPage() {
             </tbody>
           </table>
           <p className="mt-3 text-[0.75rem] leading-relaxed text-[color:var(--dim)]">
-            Deal figures cover the last 12 months of records found in published news and filings. Investor origin counts deals whose
-            investors&apos; home countries are known. IMF figures for this year are projections.
+            Deal figures cover the last 12 months of records found in published news and filings. Investor-origin appearances count each distinct home country once per deal record. IMF figures for this year are projections.
           </p>
         </div>
       )}
