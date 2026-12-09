@@ -123,7 +123,7 @@ export function VerificationPanel({ v, accuracy }: { v: V; accuracy: FieldAccura
                     s.title || s.publisher
                   )}{" "}
                   <span className="text-[color:var(--dim)]">
-                    {s.publisher} · {s.date}
+                    {s.publisher_url ? <a href={s.publisher_url} target="_blank" rel="noreferrer" className="hover:underline">{s.publisher}</a> : s.publisher} · {s.date}
                   </span>
                 </li>
               ))}
