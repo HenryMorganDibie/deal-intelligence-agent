@@ -87,7 +87,7 @@ def capital_flows(iso2: str, deals: list[dict], today: date) -> dict:
     """Descriptive deal and investor-home-country analytics without summing duplicated capital."""
     from src.engines import investor_origin
 
-    start = today - timedelta(days=365)
+    start = today - timedelta(days=364)  # inclusive: exactly 365 calendar days
     previous_start = start - timedelta(days=365)
     relevant = []
     prior = []
@@ -119,7 +119,7 @@ def capital_flows(iso2: str, deals: list[dict], today: date) -> dict:
     origin_rows = []
     for country, count in homes.most_common(15):
         name = investor_origin.country_name(country) or country
-        origin_rows.append({"country": country, "name": name, "investor_appearances": count,
+        origin_rows.append({"country": country, "name": name, "deal_origin_country_appearances": count,
                             "share_of_known_appearances": round(count / appearances, 4) if appearances else None,
                             "domestic": country == iso2})
     sectors = Counter((d.get("sector") or "unclassified") for d in relevant)
@@ -138,8 +138,8 @@ def capital_flows(iso2: str, deals: list[dict], today: date) -> dict:
         "deal_count_change_pct": delta,
         "investor_origin": {"deals_with_known_investor_origin": known_deals,
                             "deals_with_unknown_origin": len(relevant) - known_deals,
-                            "known_investor_appearances": appearances, "origins": origin_rows,
-                            "counting_note": "Investor appearances, not unique investors or capital amounts. A transaction can have multiple investor home countries."},
+                            "known_deal_origin_country_appearances": appearances, "origins": origin_rows,
+                            "counting_note": "Counts one appearance per home country per deal record. Multiple investors from the same country in one deal are counted once; this is not a count of unique investors or capital amounts."},
         "sector_mix": [{"sector": k, "deal_records": v} for k, v in sectors.most_common()],
         "deal_type_mix": [{"deal_type": k, "deal_records": v} for k, v in types.most_common()],
         "cross_border": {"deal_records": len(cross_border),
@@ -175,9 +175,9 @@ def stress_scenarios(risk: dict | None) -> dict:
     if not isinstance(score, (int, float)):
         return {"available": False, "reason": "A baseline country risk score is unavailable."}
     shocks = [
-        {"name": "Moderate deterioration", "assumed_score_change": 5},
-        {"name": "Severe deterioration", "assumed_score_change": 10},
-        {"name": "Moderate improvement", "assumed_score_change": -5},
+        {"name": "Illustrative score increase (+5 points)", "assumed_score_change": 5},
+        {"name": "Illustrative score increase (+10 points)", "assumed_score_change": 10},
+        {"name": "Illustrative score decrease (-5 points)", "assumed_score_change": -5},
     ]
     return {"available": True, "baseline_score": score,
             "scenarios": [{"name": s["name"], "assumed_score_change": s["assumed_score_change"],
