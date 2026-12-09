@@ -12,7 +12,7 @@ const EMPTY: Filters = { q: "", country: "", type: "", sector: "", investor: "",
 
 function csvCell(value: unknown): string {
   let text = value === null || value === undefined ? "" : String(value);
-  if (/^[=+\\-@\\t\\r]/.test(text)) text = "'" + text;
+  if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
   return `"${text.replace(/"/g, '""')}"`;
 }
 
@@ -31,8 +31,8 @@ function exportDealsCsv(deals: Deal[]) {
     })))],
   ];
   const csv = [columns.map(([label]) => csvCell(label)).join(","),
-    ...deals.map((deal) => columns.map(([, value]) => csvCell(value(deal))).join(","))].join("\\r\\n");
-  const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+    ...deals.map((deal) => columns.map(([, value]) => csvCell(value(deal))).join(","))].join("\r\n");
+  const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
