@@ -77,6 +77,24 @@ def test_settings_say_when_the_migration_has_not_run(monkeypatch):
     assert r.status_code == 503 and "migration" in r.json()["detail"]
 
 
+def test_review_queue_includes_duplicate_only_deals(monkeypatch):
+    import src.hosted_market as hm
+    first = {**DEAL, "id": "first", "announced": "2026-10-10", "sector": "Financial Services",
+             "headline": "Swoop announces transaction"}
+    second = {**DEAL, "id": "second", "announced": "2026-10-15", "sector": "Financial Services",
+              "headline": "Swoop reports transaction"}
+    monkeypatch.setattr(hm, "deals", lambda: [first, second])
+    client, _ = _client(monkeypatch)
+    response = _post(client, "/api/admin/deals/find", q="review")
+    assert response.status_code == 200
+    rows = response.json()
+    duplicate_rows = {row["id"]: row for row in rows if row["id"] in {"first", "second"}}
+    assert set(duplicate_rows) == {"first", "second"}
+    for row in duplicate_rows.values():
+        assert len(row["quality_signals"]) == 1
+        assert "possible duplicate" in row["quality_signals"][0]
+
+
 def test_a_deal_correction_is_saved_as_reviewed(monkeypatch):
     client, calls = _client(monkeypatch)
     r = _post(client, "/api/admin/deals/update", id=DEAL["id"],

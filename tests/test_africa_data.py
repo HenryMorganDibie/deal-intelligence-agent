@@ -336,6 +336,40 @@ def test_search_and_comparables():
     assert comps["size_usd"]["median"] == 25e6 and comps["implied_valuation_usd"]["n"] == 1
 
 
+def test_deal_search_supports_stage_and_bounded_amounts():
+    deals = [
+        {"id": "completed", "deal_type": "equity_funding", "stage": "completed", "amount_usd": 20e6,
+         "announced": "2026-01-01", "target": "A", "investors": []},
+        {"id": "announced", "deal_type": "equity_funding", "stage": "announced", "amount_usd": 40e6,
+         "announced": "2026-02-01", "target": "B", "investors": []},
+        {"id": "undisclosed", "deal_type": "acquisition", "stage": "completed", "amount_usd": None,
+         "announced": "2026-03-01", "target": "C", "investors": []},
+    ]
+    assert [d["id"] for d in dl.search(deals, stage="completed")] == ["undisclosed", "completed"]
+    assert [d["id"] for d in dl.search(deals, min_usd=25e6)] == ["announced"]
+    assert [d["id"] for d in dl.search(deals, min_usd=10e6, max_usd=30e6)] == ["completed"]
+    assert [d["id"] for d in dl.search(deals, max_usd=30e6)] == ["completed"]
+
+
+def test_deal_sanity_flags_missing_context_and_possible_debt_misclassification():
+    from src.engines import deal_sanity
+
+    deal = {
+        "id": "quality-1", "deal_type": "equity_funding", "headline": "Company secures $80m project finance loan",
+        "target": "Company", "buyer": None, "seller": None, "investors": [], "amount_usd": 80e6,
+        "country": None, "countries": [], "sector": None, "sources": [{"publisher": "One publisher"}],
+    }
+    flags = deal_sanity.display_flags(deal)
+    editorial_flags = deal_sanity.flags(deal)
+    assert "country is not identified" not in editorial_flags
+    assert "sector is not classified" not in editorial_flags
+    assert "headline contains debt or project-finance language; check the deal type" not in editorial_flags
+    assert "country is not identified" in flags
+    assert "sector is not classified" in flags
+    assert "headline contains debt or project-finance language; check the deal type" in flags
+    assert "a 80M figure from a single source" in flags
+
+
 # ── Market feed ───────────────────────────────────────────────────────────────
 
 RSS = """<rss><channel>
@@ -2457,3 +2491,12 @@ def test_niger_delta_and_niger_state_are_nigeria_not_niger():
     assert [c.iso2 for c in ac.countries_in_text("Renewvia raises USD 3M to power 32,000 in Niger Delta")] == ["NG"]
     assert [c.iso2 for c in ac.countries_in_text("Flood relief reaches Niger State communities")] == ["NG"]
     assert [c.iso2 for c in ac.countries_in_text("Niamey-based startup in Niger raises $2M")] == ["NE"]
+
+
+def test_a_minimum_of_zero_does_not_filter_out_undisclosed_amounts():
+    from src.engines import deals as deals_mod
+    rows = [{"id": "a", "announced": "2026-01-01", "target": "A", "amount_usd": None},
+            {"id": "b", "announced": "2026-01-02", "target": "B", "amount_usd": 5e6}]
+    assert len(deals_mod.search(rows, min_usd=0)) == 2
+    assert [d["id"] for d in deals_mod.search(rows, min_usd=1e6)] == ["b"]
+    assert [d["id"] for d in deals_mod.search(rows, max_usd=1e7)] == ["b"]

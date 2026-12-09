@@ -117,7 +117,7 @@ export function Td({ children, className = "" }: { children: ReactNode; classNam
 
 export function DealRows({ deals, showWhy = false }: { deals: Deal[]; showWhy?: boolean }) {
   return (
-    <Table head={["First reported", "Type", "Target", "Buyer / lead / lender", "Amount", "Country", showWhy ? "Similarity" : "Stage", "Sources"]}>
+    <Table head={["First reported", "Type", "Target", "Buyer / lead / lender", "Amount", "Country", showWhy ? "Similarity" : "Stage", "Evidence"]}>
       {deals.map((d) => (
         <tr key={d.id}>
           <Td className="whitespace-nowrap kbd text-[0.75rem] text-[color:var(--muted)]">{d.announced ?? ""}</Td>
@@ -142,7 +142,9 @@ export function DealRows({ deals, showWhy = false }: { deals: Deal[]; showWhy?: 
                   d.independent_stories >= 2 ? "border-verified/50 text-verified" : "border-white/20 text-[color:var(--muted)]"
                 }`}
               >
-                {d.independent_stories >= 2 ? `${d.independent_stories} independent` : "single source"}
+                <Link href={`/deals/${d.id}#sources`} className="hover:underline">
+                  {d.independent_stories >= 2 ? `${d.independent_stories} independent` : "single source"}
+                </Link>
               </span>
             )}
           </Td>

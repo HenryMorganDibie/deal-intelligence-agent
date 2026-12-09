@@ -859,19 +859,31 @@ async def coverage_matrix(year: Optional[int] = Query(None, ge=1990, le=2100)) -
 @router.get("/api/deals")
 async def deal_search(q: str = "", country: Optional[str] = None, type: Optional[str] = None,
                       sector: Optional[str] = None, investor: Optional[str] = None, since: Optional[str] = None,
-                      until: Optional[str] = None, min_usd: Optional[float] = None,
+                      until: Optional[str] = None, min_usd: Optional[float] = Query(None, ge=0),
+                      max_usd: Optional[float] = Query(None, ge=0), stage: Optional[str] = Query(None, pattern="^(rumoured|announced|completed)$"),
+                      sort_by: str = Query("relevance", pattern="^(relevance|newest|largest|recently_completed)$"),
                       limit: int = Query(50, ge=1, le=100),
                       offset: int = Query(0, ge=0, le=100000),
                       chronological: bool = False) -> dict:
+    if min_usd is not None and max_usd is not None and min_usd > max_usd:
+        raise HTTPException(status_code=422, detail="Minimum amount cannot exceed maximum amount.")
     country = _country_or_404(country).iso2 if country else None
     ds = deals()
     # The store is already cached in memory. Filter before slicing so pagination
     # covers the complete matching result set rather than only the first page.
     matching = deals_mod.search(ds, q=q, country=country, deal_type=type, sector=sector, since=since, until=until,
-                                investor=investor, min_usd=min_usd, limit=max(len(ds), 1))
-    # Latest-deals consumers can request strict announcement-date order without
-    # behavioural reranking. Other discovery surfaces retain their existing ranking.
-    if not chronological:
+                                investor=investor, min_usd=min_usd, max_usd=max_usd, stage=stage,
+                                limit=max(len(ds), 1))
+    # Explicit sort choices are deterministic and must not be changed by behavioural reranking.
+    if sort_by == "largest":
+        matching.sort(key=lambda deal: (deal.get("amount_usd") is not None, deal.get("amount_usd") or 0,
+                                        deal.get("announced") or ""), reverse=True)
+    elif sort_by == "recently_completed":
+        matching = [deal for deal in matching if deal.get("stage") == "completed"]
+        matching.sort(key=lambda deal: deal.get("announced") or "", reverse=True)
+    elif sort_by == "newest" or chronological:
+        matching.sort(key=lambda deal: deal.get("announced") or "", reverse=True)
+    else:
         interest = await run_in_threadpool(_behavioral_interest_scores)
         matching = _rerank_with_behavioral_interest(matching, interest)
     total_matching = len(matching)
@@ -883,8 +895,10 @@ async def deal_search(q: str = "", country: Optional[str] = None, type: Optional
         row = {**d, "independent_stories": n, "verification": "corroborated" if n >= 2 else "single source"}
         if since:
             # A dated window (the daily roundup, the week in review): the checks the morning email applies, so a
-            # shared card never shows a figure the email held back.
+            # shared card never shows a figure the email held back. Posts read this field to hold deals back.
             row["review_flags"] = deal_sanity.flags(d, matching)
+        # Research-facing signals for every search, in their own field so they never change which deals a post shows.
+        row["quality_signals"] = deal_sanity.display_flags(row, matching)
         out.append(row)
     return {"total_in_database": len(ds), "total_matching": total_matching, "offset": offset,
             "limit": limit, "count": len(out), "deals": out}
@@ -984,7 +998,9 @@ async def deal(deal_id: str, comparables: bool = True) -> dict:
         d = full.get(deals_mod.canonical_id(deal_id, full))
     if d is None or not deals_mod.is_visible(d) or deals_mod.is_investment_opportunity(d):
         raise HTTPException(404, "Deal not found.")
-    return {"deal": d, "verification": provenance.verify(d), "field_accuracy": _field_accuracy(),
+    from src.engines import deal_sanity
+    return {"deal": {**d, "quality_signals": deal_sanity.display_flags(d, deals())}, "verification": provenance.verify(d),
+            "field_accuracy": _field_accuracy(),
             "parties": [{"name": n, "role": r} for n, r in investors.parties(d)],
             "comparables": deals_mod.comparables(deals(), sector=d.get("sector"), country=d.get("country"),
                                                  deal_type=d.get("deal_type"), amount_usd=d.get("amount_usd"),
@@ -2517,31 +2533,38 @@ async def admin_country_alerts(request: Request) -> Response:
 _DEAL_STAGES = ("rumoured", "announced", "completed")
 
 
-def _deal_summary(d: dict) -> dict:
-    return {k: d.get(k) for k in ("id", "announced", "deal_type", "stage", "target", "buyer", "seller", "amount_usd",
-                                  "country", "headline", "excluded", "reviewed_on")}
+def _deal_summary(d: dict, others: list[dict] = ()) -> dict:
+    from src.engines import deal_sanity
+    return {**{k: d.get(k) for k in ("id", "announced", "deal_type", "stage", "target", "buyer", "seller", "amount_usd",
+                                     "country", "headline", "excluded", "reviewed_on")},
+            "quality_signals": deal_sanity.display_flags(d, others)}
 
 
 @router.post("/api/admin/deals/find")
 async def admin_find_deals(request: Request) -> Response:
-    """Up to 25 visible deals matching words in the headline, target or buyer, or one deal by its id (a hidden one
-    too, so it can be shown again); needs DEAL_INTEL_ADMIN_KEY."""
+    """Find a deal by text or id; type 'review' to inspect the automated quality-review queue."""
     body = await _admin_body(request)
     q = _clean_text(body.get("q"), 120)
     if len(q) < 2:
         raise HTTPException(status_code=422, detail="Type at least two characters, or a deal id.")
+    all_deals = await run_in_threadpool(deals)
     rows: list[dict] = []
     if re.fullmatch(r"[0-9a-f]{16}", q):
         one = await run_in_threadpool(_one_deal, q)
         rows = [one] if one else []
+    elif q.casefold() in {"review", "needs review"}:
+        # Evaluate every rule against the full deal set so duplicate-only records enter the queue.
+        from src.engines import deal_sanity
+        rows = [d for d in all_deals if deal_sanity.display_flags(d, all_deals)]
+        rows.sort(key=lambda d: (len(deal_sanity.display_flags(d, all_deals)), d.get("announced") or ""), reverse=True)
     else:
         words = q.lower().split()
-        for d in await run_in_threadpool(deals):
+        for d in all_deals:
             text = f"{d.get('target') or ''} {d.get('headline') or ''} {d.get('buyer') or ''}".lower()
             if not d.get("merged_into") and all(w in text for w in words):
                 rows.append(d)
         rows.sort(key=lambda d: d.get("announced") or "", reverse=True)
-    return Response(json.dumps([_deal_summary(d) for d in rows[:25]]), media_type="application/json",
+    return Response(json.dumps([_deal_summary(d, all_deals) for d in rows[:25]]), media_type="application/json",
                     headers={"Cache-Control": "no-store, private"})
 
 

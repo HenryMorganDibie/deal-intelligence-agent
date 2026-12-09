@@ -18,6 +18,7 @@ type Deal = {
   id: string; announced: string | null; deal_type: string; stage: string | null; target: string | null; buyer: string | null;
   seller: string | null; amount_usd: number | null; country: string | null; headline: string | null; excluded?: string | null;
   reviewed_on?: string | null;
+  quality_signals?: string[];
 };
 
 const PLAN_COLUMNS: [keyof Plan & string, string][] = [
@@ -209,9 +210,9 @@ function DealFixer({ adminKey }: { adminKey: string }) {
 
   return (
     <Section title="Fix a deal"
-      about="Find a deal by words in its headline, target or buyer, or by its id, then correct it or hide it. Your correction is marked as reviewed, so the daily pipeline never overwrites it. A hidden deal can be found by its id and shown again.">
+      about="Find a deal by words in its headline, target or buyer, or by its id. Type 'review' to see records with automated quality flags. Correct or hide a record; owner corrections are protected from pipeline overwrites.">
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void find(); }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="e.g. Swoop seed, or 921cff0a634d633d" aria-label="Find a deal" className={input} />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Company, deal ID, or review" aria-label="Find a deal" className={input} />
         <button type="submit" className="btn btn-primary">Find</button>
       </form>
       {error && <p className="mt-2 text-sm text-risk">{error}</p>}
@@ -225,6 +226,7 @@ function DealFixer({ adminKey }: { adminKey: string }) {
                   {d.amount_usd ? ` · $${Math.round(d.amount_usd).toLocaleString("en-US")}` : ""}</span>
                   {d.excluded && <span className="ml-2 text-risk">hidden</span>}{d.reviewed_on && <span className="ml-2 text-verified">reviewed</span>}</p>
                 <p className="truncate text-[0.75rem] text-[color:var(--muted)]">{d.headline}</p>
+                {d.quality_signals?.length ? <p className="mt-1 text-[0.75rem] text-caution">Review: {d.quality_signals.join(" · ")}</p> : null}
               </div>
               <button type="button" className={smallBtn} onClick={() => setOpen(d)}>Edit</button>
             </li>

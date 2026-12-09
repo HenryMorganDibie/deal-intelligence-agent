@@ -19,7 +19,7 @@ const PLANS: [string, string, string][] = [
 
 const ENDPOINTS: [string, string, string][] = [
   ["/usage", "This month's allowance and use. Not counted.", ""],
-  ["/deals", "Search deals, newest and most relevant first.", "q, country, type, sector, investor, since, until, min_usd, limit (≤100), offset"],
+  ["/deals", "Search deals with filters and deterministic sorting.", "q, country, type, sector, investor, stage, since, until, min_usd, max_usd, sort_by (relevance/newest/largest/recently_completed), limit (≤100), offset"],
   ["/deals/{id}", "One deal with its sources, verification, parties and comparable deals.", ""],
   ["/events", "Corporate events (M&A, credit, distress, leadership, regulatory and more).", "country, type, since, q, limit (≤200), offset"],
   ["/investors", "Investors ranked on the deals that match the filters.", "role, kind, sector, country, stage, type, since, until, min_usd, max_usd, lead_only, limit, offset"],

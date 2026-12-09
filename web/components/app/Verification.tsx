@@ -27,11 +27,11 @@ function show(f: FieldCheck): string {
   return String(f.value).replace(/_/g, " ");
 }
 
-export function VerificationPanel({ v, accuracy }: { v: V; accuracy: FieldAccuracy }) {
+export function VerificationPanel({ v, accuracy }: { v: V; accuracy: FieldAccuracy | null }) {
   const tierCls =
     v.tier === "single source" ? "border-risk/40 bg-risk/[0.05] text-risk" : "border-verified/40 bg-verified/[0.06] text-verified";
   return (
-    <section aria-labelledby="verification-title" className="mt-10">
+    <section id="sources" aria-labelledby="verification-title" className="mt-10">
       <h2 id="verification-title" className="eyebrow">Verification</h2>
       <div className={`mt-3 rounded-[10px] border px-4 py-3 text-[0.875rem] ${tierCls}`}>
         <span className="font-medium">{v.tier_label}.</span>{" "}
@@ -41,6 +41,9 @@ export function VerificationPanel({ v, accuracy }: { v: V; accuracy: FieldAccura
         </span>
       </div>
 
+      {v.official_source_verification?.status === "official_host_match" && (
+        <p className="mt-2 text-[0.75rem] text-[color:var(--dim)]">{v.official_source_verification.note}</p>
+      )}
       <dl className="mt-4 grid gap-3 text-[0.8125rem] sm:grid-cols-3">
         <div className="panel p-3">
           <dt className="eyebrow">First reported</dt>
@@ -120,7 +123,7 @@ export function VerificationPanel({ v, accuracy }: { v: V; accuracy: FieldAccura
                     s.title || s.publisher
                   )}{" "}
                   <span className="text-[color:var(--dim)]">
-                    {s.publisher} · {s.date}
+                    {s.publisher_url ? <a href={s.publisher_url} target="_blank" rel="noreferrer" className="hover:underline">{s.publisher}</a> : s.publisher} · {s.date}
                   </span>
                 </li>
               ))}

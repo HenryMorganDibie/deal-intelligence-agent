@@ -61,7 +61,7 @@ def test_email_carries_the_briefing():
 
 def test_every_post_links_to_its_own_dated_page():
     b = mb.build(OV, INST, EVENTS, TODAY)
-    links = {d["kind"]: d["x"].rsplit(" ", 1)[-1].split("\n")[-1] for d in b["drafts"]}
+    links = {d["kind"]: d["x"].rsplit(" ", 1)[-1].split("\\n")[-1] for d in b["drafts"]}
     assert links["Stock movers"].endswith("/markets/movers/2026-11-11")
     assert links["Currencies"].endswith("/markets/currencies/2026-11-11")
     assert links["Treasury bills"].endswith("/markets/treasury-bills/2026-11-11")
@@ -72,7 +72,7 @@ def test_every_post_links_to_its_own_dated_page():
     assert len(set(links.values()) | {market["x"].split()[-1]}) == 5
 
 
-def test_dated_deal_windows_carry_the_email_checks(monkeypatch):
+def test_deal_searches_always_carry_research_quality_signals(monkeypatch):
     from fastapi.testclient import TestClient
     import api.index as api
     from src import hosted_market as hm
@@ -85,7 +85,31 @@ def test_dated_deal_windows_carry_the_email_checks(monkeypatch):
     h = {"x-deal-intel-client": "s"}
     windowed = client.get("/api/deals?since=2026-11-09&until=2026-11-11", headers=h).json()["deals"][0]
     plain = client.get("/api/deals", headers=h).json()["deals"][0]
-    assert "review_flags" in windowed and "review_flags" not in plain
+    assert windowed["quality_signals"] == plain["quality_signals"]
+    assert "sector is not classified" in plain["quality_signals"]
+    # Posts hold back any deal with review_flags, so research-only signals must never appear there.
+    assert "review_flags" not in plain
+    assert "sector is not classified" not in windowed.get("review_flags", [])
+
+
+def test_recently_completed_sort_is_explicitly_by_announcement_date(monkeypatch):
+    from fastapi.testclient import TestClient
+    import api.index as api
+    from src import hosted_market as hm
+    rows = [
+        {"id": "announced-later", "target": "Alpha", "deal_type": "acquisition", "stage": "completed",
+         "announced": "2026-12-01", "completion_date": "2026-10-01", "country": "NG",
+         "sources": [{"url": "https://a"}], "headline": "Alpha completes acquisition"},
+        {"id": "completed-later", "target": "Beta", "deal_type": "acquisition", "stage": "completed",
+         "announced": "2026-11-01", "completion_date": "2026-12-01", "country": "KE",
+         "sources": [{"url": "https://b"}], "headline": "Beta completes acquisition"},
+    ]
+    monkeypatch.setattr(hm, "deals", lambda: rows)
+    monkeypatch.setenv("DEAL_INTEL_API_SECRET", "s")
+    client = TestClient(api.app)
+    response = client.get("/api/deals?sort_by=recently_completed", headers={"x-deal-intel-client": "s"})
+    assert response.status_code == 200
+    assert [row["id"] for row in response.json()["deals"]] == ["announced-later", "completed-later"]
 
 
 def _with_ngx():

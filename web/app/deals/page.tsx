@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 async function latest(): Promise<Deal[]> {
   try {
-    const r = await fetch(apiUrl("/api/deals?limit=60"), { headers: apiHeaders(), next: { revalidate } });
+    const r = await fetch(apiUrl("/api/deals?limit=60&sort_by=newest"), { headers: apiHeaders(), next: { revalidate } });
     return r.ok ? (((await r.json()) as { deals?: Deal[] }).deals ?? []) : [];
   } catch {
     return [];

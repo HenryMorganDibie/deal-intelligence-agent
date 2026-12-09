@@ -9,6 +9,7 @@ look, not a verdict: the record stays visible in the app until a person or a lat
 from __future__ import annotations
 
 from datetime import date
+import re
 from typing import Optional
 
 from src.engines import deals as deals_mod
@@ -18,6 +19,7 @@ from src.engines import deals as deals_mod
 _STAGE_CEILING_USD = {"pre-seed": 5e6, "pre seed": 5e6, "seed": 25e6, "pre-series a": 30e6, "series a": 120e6}
 LARGE_SINGLE_SOURCE_USD = 50e6
 DUPLICATE_WINDOW_DAYS = 7
+_DEBT_LANGUAGE = re.compile(r"\b(loan|credit facility|debt facility|bond issuance|project finance|term loan|working capital facility)\b", re.I)
 
 
 def _day(value: Optional[str]) -> Optional[date]:
@@ -67,6 +69,18 @@ def flags(d: dict, others: list[dict] = ()) -> list[str]:
     return out
 
 
+def display_flags(d: dict, others: list[dict] = ()) -> list[str]:
+    """Research-facing quality signals; unlike flags(), these do not hold records back from editorial drafts."""
+    out = flags(d, others)
+    if not d.get("country") and not (d.get("countries") or []):
+        out.append("country is not identified")
+    if not d.get("sector"):
+        out.append("sector is not classified")
+    if d.get("deal_type") == "equity_funding" and _DEBT_LANGUAGE.search(d.get("headline") or ""):
+        out.append("headline contains debt or project-finance language; check the deal type")
+    return out
+
+
 def review(deals: list[dict]) -> dict[str, list[str]]:
-    """{deal id: reasons} for every flagged deal among those given."""
+    """{deal id: reasons} for every editorial hold-back flag among those given."""
     return {d["id"]: r for d in deals if (r := flags(d, deals))}
