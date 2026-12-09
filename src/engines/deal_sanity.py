@@ -19,7 +19,7 @@ from src.engines import deals as deals_mod
 _STAGE_CEILING_USD = {"pre-seed": 5e6, "pre seed": 5e6, "seed": 25e6, "pre-series a": 30e6, "series a": 120e6}
 LARGE_SINGLE_SOURCE_USD = 50e6
 DUPLICATE_WINDOW_DAYS = 7
-_DEBT_LANGUAGE = re.compile(r"\\b(loan|credit facility|debt facility|bond issuance|project finance|term loan|working capital facility)\\b", re.I)
+_DEBT_LANGUAGE = re.compile(r"\b(loan|credit facility|debt facility|bond issuance|project finance|term loan|working capital facility)\b", re.I)
 
 
 def _day(value: Optional[str]) -> Optional[date]:
