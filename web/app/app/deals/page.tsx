@@ -10,6 +10,39 @@ import { DEAL_TYPES, SECTORS, get, type Deal } from "../../../lib/market";
 type Filters = { q: string; country: string; type: string; sector: string; investor: string; since: string; until: string; stage: string; minUsd: string; maxUsd: string; sortBy: string };
 const EMPTY: Filters = { q: "", country: "", type: "", sector: "", investor: "", since: "", until: "", stage: "", minUsd: "", maxUsd: "", sortBy: "newest" };
 
+function csvCell(value: unknown): string {
+  let text = value === null || value === undefined ? "" : String(value);
+  if (/^[=+\\-@\\t\\r]/.test(text)) text = "'" + text;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function exportDealsCsv(deals: Deal[]) {
+  const columns: [string, (deal: Deal) => unknown][] = [
+    ["Deal ID", (d) => d.id], ["Announced", (d) => d.announced], ["Deal type", (d) => d.deal_type],
+    ["Stage", (d) => d.stage], ["Target", (d) => d.target], ["Headline", (d) => d.headline],
+    ["Buyer", (d) => d.buyer], ["Seller", (d) => d.seller], ["Investors", (d) => (d.investors ?? []).join("; ")],
+    ["Amount as reported", (d) => d.amount], ["Currency", (d) => d.currency], ["Amount USD", (d) => d.amount_usd],
+    ["Stake percent", (d) => d.stake_pct], ["Reported valuation USD", (d) => d.reported_valuation_usd],
+    ["Implied valuation USD", (d) => d.implied_valuation_usd], ["Country", (d) => d.country],
+    ["Countries", (d) => (d.countries ?? []).join("; ")], ["Sector", (d) => d.sector],
+    ["Independent stories", (d) => d.independent_stories], ["Review flags", (d) => (d.review_flags ?? []).join("; ")],
+    ["Sources", (d) => JSON.stringify((d.sources ?? []).map((source) => ({
+      publisher: source.publisher, title: source.title, date: source.date, url: source.url, publisher_url: source.publisher_url,
+    })))],
+  ];
+  const csv = [columns.map(([label]) => csvCell(label)).join(","),
+    ...deals.map((deal) => columns.map(([, value]) => csvCell(value(deal))).join(","))].join("\\r\\n");
+  const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `deal-intelligence-current-page-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 export default function DealsPage() {
   const [filters, setFilters] = useState<Filters>(EMPTY);
   const [view, setView] = useState<"deals" | "opportunities">("deals");
@@ -188,6 +221,13 @@ export default function DealsPage() {
             {view === "deals" ? <Stat label="Disclosed value on this page" value={usd(disclosed.reduce((a, d) => a + (d.amount_usd ?? 0), 0))} note={`${disclosed.length} with amounts`} /> : null}
             {view === "deals" && <Stat label="Median size on this page" value={usd(medianSize)} />}
           </div>
+          {view === "deals" && rows.length > 0 && (
+            <div className="mt-6 flex justify-end">
+              <button type="button" className="btn btn-ghost" onClick={() => exportDealsCsv(rows)}>
+                Export current page (CSV)
+              </button>
+            </div>
+          )}
           <div className="mt-6">
             {rows.length ? <>{view === "deals" ? <DealRows deals={rows} /> :
               <OpportunityRows items={rows} />}
