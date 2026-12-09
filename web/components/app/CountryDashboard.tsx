@@ -96,14 +96,9 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </Block>
         )}
 
-        {(rates.policy_rate || rates.tbills || rates.stablecoin) && (
-          <Block title="Rates and currency" note="Each figure carries its date. The stablecoin rate is what USDT trades for locally; its premium over the official rate is a market signal, not an official rate.">
+        {(rates.tbills || rates.stablecoin) && (
+          <Block title="Rates and currency" note="The policy rate is in the macroeconomic table above. Each figure carries its date. The stablecoin rate is what USDT trades for locally; its premium over the official rate is a market signal, not an official rate.">
             <div className="grid grid-cols-2 gap-3 text-sm">
-              {rates.policy_rate && (
-                <div><p className="text-[0.75rem] text-[color:var(--muted)]">Policy rate</p>
-                  <p className="font-semibold">{rates.policy_rate.rate}%</p>
-                  <p className="text-[0.75rem] text-[color:var(--dim)]">{rates.policy_rate.date}{rates.policy_rate.source ? ` · ${rates.policy_rate.source}` : ""}{rates.policy_rate.date_kind === "observation" ? " · unconfirmed" : ""}</p></div>
-              )}
               {rates.stablecoin && (
                 <div><p className="text-[0.75rem] text-[color:var(--muted)]">Dollar on the stablecoin market</p>
                   <p className="font-semibold">{rates.stablecoin.rate.toLocaleString("en-US")}</p>

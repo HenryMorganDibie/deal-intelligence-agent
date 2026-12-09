@@ -203,7 +203,6 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
   if (error && !d) return <Container className="py-14"><ErrorNote message={error} /></Container>;
   if (!d) return <Container className="py-14"><Loading /></Container>;
   const { country: c, risk, currency: cur, coverage: cov } = d;
-  const remainingSignals = d.current_signals.observations.filter((item) => item.inconsistent || !SIGNALS_SHOWN_ELSEWHERE.has(item.metric_key));
   return (
     <Container className="max-w-5xl py-10 lg:py-14">
       <Link href="/countries" className="text-[0.8125rem] text-[color:var(--muted)] hover:text-[color:var(--text)]">
@@ -453,37 +452,6 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           ))}
         </Table>
       </div>
-      {remainingSignals.length ? (
-      <>
-      <h3 className="eyebrow mt-8">More frequent macro signals</h3>
-      <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[color:var(--muted)]">
-        These observations have no annual counterpart in the macroeconomic table above, and are kept apart from the annual World Bank risk inputs. Each value keeps its source, frequency and reporting period; current signals do not silently overwrite the annual score.
-      </p>
-      <div className="panel mt-3 p-4">
-        <>
-            <div className="overflow-x-auto">
-              <Table head={["Signal", "Value", "Frequency", "Period", "Source"]} minWidth="42rem">
-                {remainingSignals.map((item, i) => (
-                  <tr key={`${item.metric_key}-${item.as_of_period ?? "unknown"}-${i}`}>
-                    <Td>{item.label ?? item.name}{item.location_name ? <span className="block text-xs text-[color:var(--dim)]">{item.location_name}</span> : null}
-                      {item.inconsistent ? <span className="block text-xs text-[color:var(--muted)]">Disagrees with the daily rate by more than half; treat with caution</span> : null}</Td>
-                    <Td className="kbd">{num(item.value, 2)}{item.unit === "percent" || /_pct$/.test(item.metric_key) ? "%" : item.unit ? <span className="block text-xs text-[color:var(--dim)]">{item.unit.replace(/_/g, " ")}</span> : null}</Td>
-                    <Td>{item.frequency === "unspecified" ? "Not stated" : item.frequency}</Td>
-                    <Td className="kbd">{item.as_of_period ?? "date unavailable"}{item.out_of_date ? <span className="block text-xs text-[color:var(--muted)]">Out of date</span> : null}</Td>
-                    <Td className="text-xs text-[color:var(--muted)]">{item.source ?? d.current_signals.source}</Td>
-                  </tr>
-                ))}
-              </Table>
-            </div>
-            <p className="mt-3 text-xs text-[color:var(--dim)]">
-              Supplemental source: <a href={d.current_signals.source_url} target="_blank" rel="noreferrer noopener" className="text-verified hover:underline">Africa API</a>
-              {d.current_signals.generated_at ? ` · response generated ${d.current_signals.generated_at}` : ""}. Reporting periods may lag retrieval dates.
-              {d.current_signals.retained ? ` The latest refresh for this country failed, so these figures are kept from ${d.current_signals.retained_since ?? "an earlier refresh"}.` : ""}
-            </p>
-        </>
-      </div>
-      </>
-      ) : null}
       <h3 className="eyebrow mt-8">Governance and currency inputs (World Bank)</h3>
       <p className="mt-2 text-xs text-[color:var(--dim)]">The six governance indicators and the annual change in the official exchange rate that feed the risk score. The seven macro indicators (growth, inflation, exchange rate, reserves, current account, external debt, income per head) are in the macroeconomic conditions table above, with their history. The snapshot retrieval date is not the observation date.</p>
       <div className="mt-3">

@@ -136,3 +136,26 @@ def test_out_of_date_figure_still_later_than_the_annual_one_is_shown_and_marked(
     assert row["more_recent"]["value"] == 6.0 and row["more_recent"]["out_of_date"] is True
     stale = {"observations": [{"metric_key": "inflation_cpi_latest_yoy_pct", "value": 6.0, "as_of_period": "2025-03", "out_of_date": True}]}
     assert {r["indicator"]: r for r in ci.macro_profile("GHA", snapshot, current_signals=stale)["rows"]}["FP.CPI.TOTL.ZG"]["more_recent"] is None
+
+
+def test_imf_estimate_fills_inflation_only_where_the_africa_api_has_none():
+    snapshot = {"series": {"FP.CPI.TOTL.ZG": {"SDN": {"2021": 359.1, "2022": 138.8}}}, "labels": {}}
+    outlook = {"projected_from": "2026", "rows": [{"indicator": "PCPIPCH", "values": {"2025": 99.9, "2026": 41.3, "2027": 20.0}}]}
+    row = {r["indicator"]: r for r in ci.macro_profile("SDN", snapshot, outlook=outlook)["rows"]}["FP.CPI.TOTL.ZG"]
+    assert row["more_recent"]["value"] == 41.3 and row["more_recent"]["estimate_kind"] == "projection"   # 2027 is beyond this year
+    current = {"observations": [{"metric_key": "inflation_cpi_latest_yoy_pct", "value": 30.0, "as_of_period": "2026-08"}]}
+    kept = {r["indicator"]: r for r in ci.macro_profile("SDN", snapshot, current_signals=current, outlook=outlook)["rows"]}["FP.CPI.TOTL.ZG"]
+    assert kept["more_recent"]["value"] == 30.0 and "estimate_kind" not in kept["more_recent"]
+    past = {"projected_from": "2026", "rows": [{"indicator": "PCPIPCH", "values": {"2022": 138.8}}]}
+    assert {r["indicator"]: r for r in ci.macro_profile("SDN", snapshot, outlook=past)["rows"]}["FP.CPI.TOTL.ZG"]["more_recent"] is None
+
+
+def test_signals_without_an_annual_series_become_table_rows():
+    current = {"observations": [
+        {"metric_key": "overnight_interbank_rate_pct", "label": "Overnight interbank rate", "value": 9.2, "unit": "percent", "as_of_period": "2026-11-30", "frequency": "ad_hoc"},
+        {"metric_key": "policy_rate_pct", "value": 11.0, "as_of_period": "2026-03-16"},
+        {"metric_key": "fx_usd_daily", "value": 130.0, "as_of_period": "2026-11-23"},
+        {"metric_key": "inflation_cpi_latest_yoy_pct", "value": 4.0, "as_of_period": "2026-08"}]}
+    rows = ci.current_signal_rows(current, {"rate": 10.5, "date": "2026-10-01", "date_kind": "decision", "source": "Central bank"})
+    assert [r["label"] for r in rows] == ["Policy rate", "Overnight interbank rate"]
+    assert rows[0]["value"] == 10.5 and rows[0]["source"] == "Central bank" and rows[1]["unit"] == "%"

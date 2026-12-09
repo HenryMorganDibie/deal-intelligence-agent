@@ -6,13 +6,15 @@ type Metric = {
   previous: { year: number; value: number } | null;
   change: number | null; trend: string; redenominated_in?: number | null;
   history: { year: number; value: number }[];
-  more_recent?: { value: number | null; period: string | null; frequency: string | null; source: string | null; unit: string | null; out_of_date?: boolean } | null;
+  more_recent?: { value: number | null; period: string | null; frequency: string | null; source: string | null; unit: string | null; out_of_date?: boolean; estimate_kind?: "estimate" | "projection" } | null;
 };
 export type CountryIntelligenceData = {
   generated_at: string;
   macro: { source: string; retrieved: string | null; coverage: { available: number; expected: number; share: number };
     latest_observation_year: number | null; rows: Metric[];
-    current_source?: string; interpretation: string };
+    current_source?: string; interpretation: string;
+    signals?: { label: string; value: number; unit: string | null; period: string | null; frequency: string | null; source: string | null; out_of_date: boolean; unconfirmed: boolean }[];
+    current_retained_since?: string | null };
   capital_flows: {
     current_period: { period_start: string; period_end: string; deal_records: number; deals_with_disclosed_amount: number;
       disclosed_amount_usd: number | null; disclosure_rate: number | null };
@@ -89,11 +91,16 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
             <td className="py-2 kbd">{row.previous ? `${number(row.previous.value)} · ${row.previous.year}` : "n/a"}</td>
             <td className="py-2 kbd">{number(row.change)}</td>
             <td className="py-2 text-xs">{titleCase(row.trend)}</td>
-            <td className="py-2 kbd">{row.more_recent?.value != null ? <>{number(row.more_recent.value)} · {row.more_recent.period}<span className="block text-xs text-[color:var(--dim)]">{row.more_recent.source ?? data.macro.current_source}{row.more_recent.out_of_date ? " · older than its usual update cycle" : ""}</span></> : <span className="text-[color:var(--dim)]">None</span>}</td>
+            <td className="py-2 kbd">{row.more_recent?.value != null ? <>{number(row.more_recent.value)} · {row.more_recent.period}<span className="block text-xs text-[color:var(--dim)]">{row.more_recent.source ?? data.macro.current_source}{row.more_recent.estimate_kind ? ` · ${row.more_recent.estimate_kind}` : ""}{row.more_recent.out_of_date ? " · older than its usual update cycle" : ""}</span></> : <span className="text-[color:var(--dim)]">None</span>}</td>
+          </tr>)}
+          {(data.macro.signals ?? []).map((sig) => <tr key={`${sig.label}-${sig.period}`} className="border-t hairline">
+            <td className="py-2 pr-3">{sig.label}<span className="block text-xs text-[color:var(--dim)]">{sig.unit ?? ""}{sig.frequency ? ` · ${sig.frequency}` : ""}</span></td>
+            <td className="py-2 text-xs text-[color:var(--dim)]" colSpan={4}>No annual series</td>
+            <td className="py-2 kbd">{number(sig.value)} · {sig.period ?? "date unavailable"}<span className="block text-xs text-[color:var(--dim)]">{sig.source ?? "Africa API"}{sig.unconfirmed ? " · unconfirmed" : ""}{sig.out_of_date ? " · older than its usual update cycle" : ""}</span></td>
           </tr>)}</tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation} Policy rates are under Rates and currency, and the daily exchange rate is under Currency.</p>
+      <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation} The daily exchange rate is under Currency below.{data.macro.current_retained_since ? ` The latest Africa API refresh for this country failed, so its figures are kept from ${data.macro.current_retained_since}.` : ""}</p>
     </Panel>
 
     <Panel title="Capital flows" note={`Current 365-day window: ${current.period_start} to ${current.period_end}. Disclosed amounts only.`}>

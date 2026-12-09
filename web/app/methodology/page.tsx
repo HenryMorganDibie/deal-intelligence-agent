@@ -279,8 +279,10 @@ export default async function MethodologyPage() {
               not the retrieval date, and its direction compares the latest two observations: descriptive, not a forecast. Exchange-rate
               history is cut where a currency was redenominated, so a unit reset is never read as an appreciation. A missing observation is
               unknown, not zero, and the page shows how many of the seven are available. Where the Africa API snapshot has a later observation of the same quantity
-              (inflation, the official exchange rate), it is shown beside the annual figure with its own period and source, and is left out when the
-              snapshot itself flags it as out of date or inconsistent; policy rates and daily exchange rates are listed separately as more frequent signals. The annual series is not replaced.
+              (inflation, the official exchange rate), it is shown beside the annual figure with its own period and source; it is marked when the snapshot
+              flags it as out of date, and left out when the snapshot flags it as inconsistent with the daily rate. Where the Africa API has no inflation figure, the IMF World Economic Outlook estimate for the latest
+              year after the annual observation, up to the current year, is shown and labelled an estimate or a projection. Policy rates and interbank rates, which have no annual series, are listed as their own rows with their dates.
+              The daily exchange rate is shown under Currency. The annual series is not replaced.
             </p>
             <p>
               Capital flows compare two adjacent 365-day windows: deal records, disclosed amounts (summed only where disclosed), disclosure

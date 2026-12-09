@@ -31,6 +31,13 @@ CURRENT_TWINS = {
 }
 
 
+# Where the Africa API has no figure for an indicator, the IMF outlook's estimate for the latest year after the annual
+# observation (up to the current year) stands in, labelled as an estimate or a projection.
+IMF_TWINS = {"FP.CPI.TOTL.ZG": "PCPIPCH"}
+# Africa API signals that are listed elsewhere or have an annual twin in the macro table, so are not added as rows.
+_NOT_EXTRA_ROWS = {"policy_rate_pct", "fx_usd_daily", *CURRENT_TWINS.values()}
+
+
 def _usable_current(current_signals: dict | None) -> dict[str, dict]:
     """Observations by metric, leaving out any the snapshot flags as inconsistent. One flagged out of date is kept
     (the caller marks it) because it can still be later than the annual figure it sits beside."""
@@ -63,7 +70,8 @@ def _trend(key: str, latest: float | None, previous: float | None) -> str:
     improved = latest > previous if higher_is_better else latest < previous
     return "improving" if improved else "deteriorating"
 
-def macro_profile(iso3: str, snapshot: dict, years: int = 8, current_signals: dict | None = None) -> dict:
+def macro_profile(iso3: str, snapshot: dict, years: int = 8, current_signals: dict | None = None,
+                  outlook: dict | None = None) -> dict:
     """Latest annual observations, a short history and direction-aware changes."""
     series = snapshot.get("series") or {}
     labels = snapshot.get("labels") or {}
@@ -103,10 +111,23 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8, current_signals: di
                 "value": _number(twin.get("value")), "period": twin.get("as_of_period"), "frequency": twin.get("frequency"),
                 "source": twin.get("source"), "unit": twin.get("unit"), "out_of_date": bool(twin.get("out_of_date")),
             }
+        imf_key = IMF_TWINS.get(key)
+        imf = next((r for r in (outlook or {}).get("rows") or [] if r.get("indicator") == imf_key), None) if imf_key else None
+        if imf and not rows[-1]["more_recent"]:
+            cutoff = _period_year((outlook or {}).get("projected_from"))
+            later = [(int(y), _number(v)) for y, v in (imf.get("values") or {}).items()
+                     if str(y).isdigit() and _number(v) is not None and (cutoff is None or int(y) <= cutoff)
+                     and (latest is None or int(y) > latest["year"])]
+            if later:
+                y, v = max(later)
+                rows[-1]["more_recent"] = {
+                    "value": v, "period": str(y), "frequency": "annual", "source": "IMF World Economic Outlook",
+                    "unit": "%", "out_of_date": False,
+                    "estimate_kind": "projection" if cutoff is not None and y >= cutoff else "estimate"}
     populated = sum(1 for row in rows if row["latest"])
     latest_years = [r["observation_year"] for r in rows if r["observation_year"]]
     return {
-        "source": "World Bank World Development Indicators",
+        "source": "World Bank World Development Indicators, with the Africa API and the IMF World Economic Outlook for more recent figures",
         "source_url": "https://api.worldbank.org/v2/country",
         "retrieved": snapshot.get("retrieved"),
         "coverage": {"available": populated, "expected": len(rows),
@@ -254,6 +275,24 @@ def most_specialised_sector(sectors: list[dict]) -> dict | None:
                key=lambda item: item["relative_specialisation"], default=None)
 
 
+def current_signal_rows(current_signals: dict | None, policy_rate: dict | None) -> list[dict]:
+    """Recent figures with no annual series (policy rate, interbank rates), for the macro table. The policy rate is the
+    dashboard's (the central bank's own figure where read, else the Africa API's); one flagged inconsistent is left out."""
+    rows = []
+    if policy_rate and _number(policy_rate.get("rate")) is not None:
+        rows.append({"label": "Policy rate", "value": _number(policy_rate["rate"]), "unit": "%", "period": policy_rate.get("date"),
+                     "frequency": "per decision", "source": policy_rate.get("source"), "out_of_date": False,
+                     "unconfirmed": policy_rate.get("date_kind") == "observation"})
+    for o in (current_signals or {}).get("observations") or []:
+        if o.get("metric_key") in _NOT_EXTRA_ROWS or o.get("inconsistent") or _number(o.get("value")) is None:
+            continue
+        rows.append({"label": o.get("label") or o.get("name"), "value": _number(o.get("value")),
+                     "unit": "%" if o.get("unit") == "percent" or str(o.get("metric_key", "")).endswith("_pct") else o.get("unit"),
+                     "period": o.get("as_of_period"), "frequency": o.get("frequency"), "source": o.get("source") or "Africa API",
+                     "out_of_date": bool(o.get("out_of_date")), "unconfirmed": False})
+    return rows
+
+
 def build(iso2: str, iso3: str, deals: list[dict], events: list[dict], risk: dict,
           current_signals: dict, dashboard: dict, today: date | None = None,
           snapshot: dict | None = None) -> dict:
@@ -261,7 +300,9 @@ def build(iso2: str, iso3: str, deals: list[dict], events: list[dict], risk: dic
     from src.engines import country_dashboard as cd
     today = today or date.today()
     snapshot = snapshot if snapshot is not None else __import__("src.engines.country_risk", fromlist=["load_snapshot"]).load_snapshot()
-    macro = macro_profile(iso3, snapshot, current_signals=current_signals)
+    macro = macro_profile(iso3, snapshot, current_signals=current_signals, outlook=dashboard.get("outlook"))
+    macro["signals"] = current_signal_rows(current_signals, (dashboard.get("rates") or {}).get("policy_rate"))
+    macro["current_retained_since"] = ((current_signals or {}).get("retained_since") or (current_signals or {}).get("generated_at")) if (current_signals or {}).get("retained") else None
     capital = capital_flows(iso2, deals, today)
     coverage = data_coverage(iso3, macro, risk)
     coverage["dashboard_datasets"] = {
