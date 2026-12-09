@@ -2367,7 +2367,8 @@ def save_deals(store: dict[str, dict]) -> None:
 
 def search(deals: Iterable[dict], q: str = "", country: Optional[str] = None, deal_type: Optional[str] = None,
            sector: Optional[str] = None, since: Optional[str] = None, until: Optional[str] = None,
-           investor: Optional[str] = None, min_usd: Optional[float] = None, limit: int = 100) -> list[dict]:
+           investor: Optional[str] = None, min_usd: Optional[float] = None, max_usd: Optional[float] = None,
+           stage: Optional[str] = None, limit: int = 100) -> list[dict]:
     """Deals matching every given filter, newest first."""
     qn = normalise_name(q)
     inv = normalise_name(investor) if investor else ""
@@ -2378,13 +2379,18 @@ def search(deals: Iterable[dict], q: str = "", country: Optional[str] = None, de
             continue
         if deal_type and d.get("deal_type") != deal_type:
             continue
+        if stage and d.get("stage") != stage:
+            continue
         if sector and d.get("sector") != sector:
             continue
         if since and (d.get("announced") or "") < since:
             continue
         if until and (d.get("announced") or "9999") > until:
             continue
-        if min_usd and (d.get("amount_usd") or 0) < min_usd:
+        amount = d.get("amount_usd")
+        if min_usd is not None and (amount is None or amount < min_usd):
+            continue
+        if max_usd is not None and (amount is None or amount > max_usd):
             continue
         if inv and not any(inv in normalise_name(n) for n in [d.get("buyer"), *(d.get("investors") or [])] if n):
             continue
