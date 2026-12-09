@@ -30,3 +30,12 @@ The endpoint returns macro, capital_flows, opportunities, political, coverage, t
 3. Compare like-for-like windows and expose data coverage.
 4. Retain the existing structural risk model and its weights.
 5. Do not imply recorded deal counts represent a complete census of market activity.
+
+
+## Interpretation notes
+
+- Capital-flow windows are two adjacent, equal 365-calendar-day periods, with inclusive start and end dates.
+- Investor-origin counts represent one distinct home-country appearance per deal record. Multiple investors from the same country in one deal are not counted individually.
+- Country comparison identifies the sector with the highest valid relative-specialisation ratio, not simply the largest raw deal count.
+- Risk-score sensitivity rows are illustrative arithmetic changes in score points, not calibrated economic scenarios.
+- Recent political-monitoring events are displayed with their available source links; event counts are not a measure of instability.
