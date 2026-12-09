@@ -336,6 +336,21 @@ def test_search_and_comparables():
     assert comps["size_usd"]["median"] == 25e6 and comps["implied_valuation_usd"]["n"] == 1
 
 
+def test_deal_search_supports_stage_and_bounded_amounts():
+    deals = [
+        {"id": "completed", "deal_type": "equity_funding", "stage": "completed", "amount_usd": 20e6,
+         "announced": "2026-01-01", "target": "A", "investors": []},
+        {"id": "announced", "deal_type": "equity_funding", "stage": "announced", "amount_usd": 40e6,
+         "announced": "2026-02-01", "target": "B", "investors": []},
+        {"id": "undisclosed", "deal_type": "acquisition", "stage": "completed", "amount_usd": None,
+         "announced": "2026-03-01", "target": "C", "investors": []},
+    ]
+    assert [d["id"] for d in dl.search(deals, stage="completed")] == ["undisclosed", "completed"]
+    assert [d["id"] for d in dl.search(deals, min_usd=25e6)] == ["announced"]
+    assert [d["id"] for d in dl.search(deals, min_usd=10e6, max_usd=30e6)] == ["completed"]
+    assert [d["id"] for d in dl.search(deals, max_usd=30e6)] == ["completed"]
+
+
 # ── Market feed ───────────────────────────────────────────────────────────────
 
 RSS = """<rss><channel>
