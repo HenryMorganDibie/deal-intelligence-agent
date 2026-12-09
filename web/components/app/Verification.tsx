@@ -27,7 +27,7 @@ function show(f: FieldCheck): string {
   return String(f.value).replace(/_/g, " ");
 }
 
-export function VerificationPanel({ v, accuracy }: { v: V; accuracy: FieldAccuracy }) {
+export function VerificationPanel({ v, accuracy }: { v: V; accuracy: FieldAccuracy | null }) {
   const tierCls =
     v.tier === "single source" ? "border-risk/40 bg-risk/[0.05] text-risk" : "border-verified/40 bg-verified/[0.06] text-verified";
   return (
