@@ -2527,31 +2527,38 @@ async def admin_country_alerts(request: Request) -> Response:
 _DEAL_STAGES = ("rumoured", "announced", "completed")
 
 
-def _deal_summary(d: dict) -> dict:
-    return {k: d.get(k) for k in ("id", "announced", "deal_type", "stage", "target", "buyer", "seller", "amount_usd",
-                                  "country", "headline", "excluded", "reviewed_on")}
+def _deal_summary(d: dict, others: list[dict] = ()) -> dict:
+    from src.engines import deal_sanity
+    return {**{k: d.get(k) for k in ("id", "announced", "deal_type", "stage", "target", "buyer", "seller", "amount_usd",
+                                     "country", "headline", "excluded", "reviewed_on")},
+            "review_flags": deal_sanity.flags(d, others)}
 
 
 @router.post("/api/admin/deals/find")
 async def admin_find_deals(request: Request) -> Response:
-    """Up to 25 visible deals matching words in the headline, target or buyer, or one deal by its id (a hidden one
-    too, so it can be shown again); needs DEAL_INTEL_ADMIN_KEY."""
+    """Find a deal by text or id; type 'review' to inspect the automated quality-review queue."""
     body = await _admin_body(request)
     q = _clean_text(body.get("q"), 120)
     if len(q) < 2:
         raise HTTPException(status_code=422, detail="Type at least two characters, or a deal id.")
+    all_deals = await run_in_threadpool(deals)
     rows: list[dict] = []
     if re.fullmatch(r"[0-9a-f]{16}", q):
         one = await run_in_threadpool(_one_deal, q)
         rows = [one] if one else []
+    elif q.casefold() in {"review", "needs review"}:
+        # Queue discovery uses local field-quality checks first; full duplicate checks are added to the returned page.
+        from src.engines import deal_sanity
+        rows = [d for d in all_deals if deal_sanity.flags(d)]
+        rows.sort(key=lambda d: (len(deal_sanity.flags(d)), d.get("announced") or ""), reverse=True)
     else:
         words = q.lower().split()
-        for d in await run_in_threadpool(deals):
+        for d in all_deals:
             text = f"{d.get('target') or ''} {d.get('headline') or ''} {d.get('buyer') or ''}".lower()
             if not d.get("merged_into") and all(w in text for w in words):
                 rows.append(d)
         rows.sort(key=lambda d: d.get("announced") or "", reverse=True)
-    return Response(json.dumps([_deal_summary(d) for d in rows[:25]]), media_type="application/json",
+    return Response(json.dumps([_deal_summary(d, all_deals) for d in rows[:25]]), media_type="application/json",
                     headers={"Cache-Control": "no-store, private"})
 
 
