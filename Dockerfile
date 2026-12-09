@@ -11,8 +11,8 @@ WORKDIR /app
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt "uvicorn[standard]>=0.30.0,<1" \
     && useradd --create-home --uid 10001 app \
-    && mkdir -p /tmp/deal-intel-data \
-    && chown -R app:app /app /tmp/deal-intel-data
+    && mkdir -p /tmp/deal-intel-data /var/cache/deal-intel-store \
+    && chown -R app:app /app /tmp/deal-intel-data /var/cache/deal-intel-store
 
 COPY --chown=app:app api /app/api
 COPY --chown=app:app src /app/src

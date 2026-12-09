@@ -86,3 +86,67 @@ def test_a_daily_full_reload_happens_regardless(monkeypatch):
     _expire()
     hm._load("deals")
     assert "list_deals_page" in store.calls
+
+
+def _fresh_process(monkeypatch):
+    monkeypatch.setattr(hm, "_cache", {})
+    monkeypatch.setattr(hm, "_versions", {})
+    monkeypatch.setattr(hm, "_full_loaded_at", {})
+    monkeypatch.setattr(hm, "_full_loaded_wall", {})
+
+
+def test_a_restart_starts_from_the_disk_copy_and_downloads_only_changes(monkeypatch, tmp_path):
+    monkeypatch.setattr(hm, "_DISK_DIR", str(tmp_path))
+    store = FakeStore(ROWS)
+    _setup(monkeypatch, store)
+    monkeypatch.setattr(hm, "_full_loaded_wall", {})
+    hm._load("deals")
+    assert "list_deals_page" in store.calls and list(tmp_path.glob("*.json.gz"))
+    _fresh_process(monkeypatch)                               # a deploy: new process, same volume
+    store.calls.clear()
+    assert len(hm._load("deals")) == 2 and store.calls == ["store_version"]
+    _fresh_process(monkeypatch)
+    store.rows["d3"] = {"id": "d3", "announced": "2026-11-05", "title": "C"}
+    store.recent, store.changed = ["d3"], "2026-11-06T15:00:00+00:00"
+    store.calls.clear()
+    rows = hm._load("deals")
+    assert store.calls == ["store_version", "list_changed_rows"] and {r["id"] for r in rows} == {"d1", "d2", "d3"}
+
+
+def test_a_stale_or_unreadable_disk_copy_is_ignored(monkeypatch, tmp_path):
+    monkeypatch.setattr(hm, "_DISK_DIR", str(tmp_path))
+    store = FakeStore(ROWS)
+    _setup(monkeypatch, store)
+    monkeypatch.setattr(hm, "_full_loaded_wall", {})
+    hm._load("deals")
+    hm._full_loaded_wall["deals"] = time.time() - hm._FULL_RELOAD_AFTER - 10      # a copy older than a day
+    hm._save_disk("deals")
+    _fresh_process(monkeypatch)
+    store.calls.clear()
+    assert len(hm._load("deals")) == 2 and "list_deals_page" in store.calls
+    for f in tmp_path.glob("*.json.gz"):                                           # a damaged file
+        f.write_bytes(b"not gzip")
+    _fresh_process(monkeypatch)
+    store.calls.clear()
+    assert len(hm._load("deals")) == 2 and "list_deals_page" in store.calls
+
+
+def test_new_visible_rows_are_patched_without_a_full_reload(monkeypatch):
+    store = FakeStore(ROWS + [{"id": "d3", "announced": "2026-11-03"}])
+    _setup(monkeypatch, store)
+    cached = [dict(r) for r in store.rows.values()]
+    hm._versions["deals:visible"] = {"count": 3, "changed": store.changed}
+    hm._full_loaded_at["deals:visible"] = time.monotonic()
+    store.rows["d4"] = {"id": "d4", "announced": "2026-11-06"}
+    store.recent, store.changed = ["d4"], "2026-11-06T15:00:00+00:00"
+    patched = hm._refresh_changed("deals", cached, key="deals:visible", visible=True)
+    assert patched is not None and {r["id"] for r in patched} == {"d1", "d2", "d3", "d4"}
+    # more rows than the feed accounts for, or fewer rows than before (a deletion): a full reload
+    store.rows["d5"] = {"id": "d5", "announced": "2026-11-07"}
+    store.rows["d6"] = {"id": "d6", "announced": "2026-11-07"}
+    store.recent, store.changed = ["d5"], "2026-11-06T16:00:00+00:00"
+    assert hm._refresh_changed("deals", patched, key="deals:visible", visible=True) is None
+    del store.rows["d1"], store.rows["d2"], store.rows["d5"], store.rows["d6"]
+    store.recent, store.changed = [], "2026-11-06T17:00:00+00:00"
+    hm._versions["deals:visible"] = {"count": 4, "changed": "2026-11-06T15:00:00+00:00"}
+    assert hm._refresh_changed("deals", patched, key="deals:visible", visible=True) is None

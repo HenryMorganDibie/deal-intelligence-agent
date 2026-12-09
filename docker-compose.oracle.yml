@@ -12,11 +12,15 @@ services:
     # instead of the kernel killing sshd or the Docker daemon. Idle API memory is about 110 MB.
     mem_limit: 420m
     mem_reservation: 200m
+    volumes:
+      - api_store_cache:/var/cache/deal-intel-store
     expose:
       - "8080"
     environment:
       PORT: "8080"
       DEAL_INTEL_DATA_DIR: /tmp/deal-intel-data
+      # A disk copy of the deal and event store on a named volume: a restart or deploy then downloads only changes.
+      DEAL_INTEL_STORE_CACHE_DIR: /var/cache/deal-intel-store
       SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in the protected env file}
       SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in the protected env file}
       DEAL_INTEL_API_SECRET: ${DEAL_INTEL_API_SECRET:?Set DEAL_INTEL_API_SECRET in the protected env file}
@@ -94,3 +98,6 @@ services:
         condition: service_healthy
       web:
         condition: service_healthy
+
+volumes:
+  api_store_cache:

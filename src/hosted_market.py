@@ -293,6 +293,57 @@ def _load_rpc_pages(kind: str, since: str, visible: bool = False, version: Optio
 _FULL_RELOAD_AFTER = 86400
 _versions: dict[str, dict] = {}         # kind -> {"count", "changed"} as of the loaded copy
 _full_loaded_at: dict[str, float] = {}
+_full_loaded_wall: dict[str, float] = {}   # the same instants as wall-clock time, so a copy kept on disk can be aged
+
+# A copy of each loaded store is kept on disk (a volume that outlives the container) so a restart or a deploy starts
+# from it and downloads only what changed, instead of reading the whole history again. Unset: no disk copy.
+_DISK_DIR = os.environ.get("DEAL_INTEL_STORE_CACHE_DIR", "").strip()
+
+
+def _disk_file(key: str) -> Path:
+    return Path(_DISK_DIR) / (re.sub(r"[^a-z0-9]+", "_", key.lower()) + ".json.gz")
+
+
+def _save_disk(key: str) -> None:
+    """Write the cached rows for `key` with the version they match; a failure never affects serving."""
+    hit = _cache.get(key)
+    if not _DISK_DIR or not hit or key not in _versions:
+        return
+    try:
+        import gzip
+        path = _disk_file(key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=3) as fh:
+            json.dump({"full_loaded_wall": _full_loaded_wall.get(key, time.time()), "version": _versions[key],
+                       "rows": hit[1]}, fh, separators=(",", ":"))
+        tmp.replace(path)
+    except (OSError, TypeError, ValueError) as e:
+        log.warning("could not keep a disk copy of %s: %s", key, e)
+
+
+def _seed_from_disk(key: str) -> Optional[list[dict]]:
+    """Rows kept on disk by an earlier process, when younger than the daily full reload; their version is restored so
+    only the changes since are downloaded. None when there is no usable copy."""
+    if not _DISK_DIR or not _configured():
+        return None
+    try:
+        import gzip
+        with gzip.open(_disk_file(key), "rt", encoding="utf-8") as fh:
+            saved = json.load(fh)
+        rows, version, loaded = saved.get("rows"), saved.get("version"), saved.get("full_loaded_wall")
+        if not isinstance(rows, list) or not isinstance(version, dict) or not isinstance(loaded, (int, float)):
+            return None
+        age = time.time() - loaded
+        if age < 0 or age > _FULL_RELOAD_AFTER:
+            return None
+    except (OSError, ValueError, EOFError):
+        return None
+    _versions[key] = version
+    _full_loaded_wall[key] = loaded
+    _full_loaded_at[key] = time.monotonic() - age
+    log.info("%s restored from the disk copy (%d rows, %.0f minutes old)", key, len(rows), age / 60)
+    return rows
 
 
 def _store_version() -> dict:
@@ -318,9 +369,11 @@ def _refresh_changed(kind: str, rows: list[dict], key: Optional[str] = None, vis
     if not before or time.monotonic() - _full_loaded_at.get(key, 0) > _FULL_RELOAD_AFTER:
         return None
     now = (_store_version().get(kind) or {})
-    # Incremental row feeds cannot represent hard deletions: the deleted ID is no longer returned.
-    # A count change therefore requires a fresh page set rather than patching the cached visible rows.
-    if visible and now.get("count") != before.get("count"):
+    # Incremental row feeds cannot represent hard deletions: the deleted ID is no longer returned. A smaller count
+    # therefore needs a fresh page set. A larger one is new rows, which the change feed carries (checked below); a
+    # deletion that coincides with additions is caught by the daily full reload.
+    added = (now.get("count") or 0) - (before.get("count") or 0)
+    if visible and added < 0:
         return None
     if now.get("count") == before.get("count") and now.get("changed") == before.get("changed"):
         return rows                                     # nothing changed: no download at all
@@ -333,6 +386,8 @@ def _refresh_changed(kind: str, rows: list[dict], key: Optional[str] = None, vis
     changed = payload.get("rows") if isinstance(payload, dict) else None
     if not isinstance(changed, list) or len(changed) >= int(payload.get("limit") or 2000):
         return None                                     # too many changes to patch: reload everything
+    if visible and len(changed) < added:
+        return None                                     # fewer changed rows than new ones: something is missing
     by_id = {row.get("id"): row for row in rows}
     for row in changed:
         if isinstance(row, dict) and row.get("id"):
@@ -352,6 +407,8 @@ def _load(kind: str) -> list[dict]:
     hit = _cache.get(kind)
     if hit and time.monotonic() - hit[0] < _TTL:
         return hit[1]
+    if not hit and (seeded := _seed_from_disk(kind)) is not None:
+        hit = (time.monotonic() - _TTL - 1, seeded)         # due a check against the store version right away
     rows: list[dict] = []
     if _configured() and hit:
         try:
@@ -361,6 +418,7 @@ def _load(kind: str) -> list[dict]:
             refreshed = None
         if refreshed is not None:
             _cache[kind] = (time.monotonic(), refreshed)
+            _save_disk(kind)
             return refreshed
     if _configured():
         since = HISTORY_START.isoformat()
@@ -374,6 +432,7 @@ def _load(kind: str) -> list[dict]:
             if version:
                 _versions[kind] = version
                 _full_loaded_at[kind] = time.monotonic()
+                _full_loaded_wall[kind] = time.time()
         except (httpx.HTTPError, ValueError, RuntimeError) as e:
             log.error("loading %s failed: %s", kind, e)
             if hit:
@@ -387,6 +446,7 @@ def _load(kind: str) -> list[dict]:
             from src.utils.storage import load_json
             rows = load_json(DATA_DIR / "events.json", list)
     _cache[kind] = (time.monotonic(), rows)
+    _save_disk(kind)
     return rows
 
 
@@ -423,6 +483,8 @@ def _load_visible(kind: str) -> list[dict]:
     hit = _cache.get(key)
     if hit and time.monotonic() - hit[0] < _TTL:
         return hit[1]
+    if not hit and (seeded := _seed_from_disk(key)) is not None:
+        hit = (time.monotonic() - _TTL - 1, seeded)
     if hit:
         try:
             refreshed = _refresh_changed(kind, hit[1], key=key, visible=True)
@@ -431,6 +493,7 @@ def _load_visible(kind: str) -> list[dict]:
             refreshed = None
         if refreshed is not None:
             _cache[key] = (time.monotonic(), refreshed)
+            _save_disk(key)
             return refreshed
     try:
         try:
@@ -469,12 +532,14 @@ def _load_visible(kind: str) -> list[dict]:
         if version:
             _versions[key] = version
             _full_loaded_at[key] = time.monotonic()
+            _full_loaded_wall[key] = time.time()
     except (httpx.HTTPError, ValueError, RuntimeError) as e:
         log.error("loading visible %s failed: %s", kind, e)
         if hit:
             return hit[1]
         raise HTTPException(503, f"Market data store is unavailable for {kind}.")
     _cache[key] = (time.monotonic(), rows)
+    _save_disk(key)
     return rows
 
 
