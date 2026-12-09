@@ -115,7 +115,7 @@ export type Verification = {
   syndicated_copies: number;
   dates: { first_reported: string | null; announced_or_rumoured: string | null; completed_reported: string | null; note: string };
   fields: FieldCheck[];
-  story_groups: { publisher: string | null; date: string | null; title: string | null; url: string | null }[][];
+  story_groups: { publisher: string | null; publisher_url?: string | null; date: string | null; title: string | null; url: string | null }[][];
   official_source_verification?: { status: string; official_host_matched_sources: number; note: string };
 };
 
