@@ -61,7 +61,7 @@ def test_email_carries_the_briefing():
 
 def test_every_post_links_to_its_own_dated_page():
     b = mb.build(OV, INST, EVENTS, TODAY)
-    links = {d["kind"]: d["x"].rsplit(" ", 1)[-1].split("\n")[-1] for d in b["drafts"]}
+    links = {d["kind"]: d["x"].rsplit(" ", 1)[-1].split("\\n")[-1] for d in b["drafts"]}
     assert links["Stock movers"].endswith("/markets/movers/2026-11-11")
     assert links["Currencies"].endswith("/markets/currencies/2026-11-11")
     assert links["Treasury bills"].endswith("/markets/treasury-bills/2026-11-11")
@@ -72,7 +72,7 @@ def test_every_post_links_to_its_own_dated_page():
     assert len(set(links.values()) | {market["x"].split()[-1]}) == 5
 
 
-def test_dated_deal_windows_carry_the_email_checks(monkeypatch):
+def test_deal_searches_always_carry_research_quality_signals(monkeypatch):
     from fastapi.testclient import TestClient
     import api.index as api
     from src import hosted_market as hm
@@ -85,7 +85,9 @@ def test_dated_deal_windows_carry_the_email_checks(monkeypatch):
     h = {"x-deal-intel-client": "s"}
     windowed = client.get("/api/deals?since=2026-11-09&until=2026-11-11", headers=h).json()["deals"][0]
     plain = client.get("/api/deals", headers=h).json()["deals"][0]
-    assert "review_flags" in windowed and "review_flags" not in plain
+    assert "review_flags" in windowed and "review_flags" in plain
+    assert windowed["review_flags"] == plain["review_flags"]
+    assert "sector is not classified" in plain["review_flags"]
 
 
 def _with_ngx():
