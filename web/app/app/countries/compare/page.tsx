@@ -14,6 +14,9 @@ type Row = {
   foreign_investor_share: number | null; top_foreign_origin: string | null; market_ytd_usd: number | null;
   market_cap_usd: number | null; policy_rate: number | null; tbill: number | null; stablecoin_premium: number | null;
   currency_depreciation_last_year_pct: number | null; gdp_growth: number | null; inflation: number | null; debt_to_gdp: number | null;
+  macro_coverage: number | null; wdi_gdp_growth: number | null; wdi_gdp_growth_year: number | null;
+  wdi_inflation: number | null; wdi_inflation_year: number | null; wdi_fx_trend: string | null;
+  deal_count_change_pct: number | null; top_specialised_sector: string | null; top_sector_specialisation: number | null;
 };
 
 const pct = (v: number | null, digits = 1) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(digits)}%`);
@@ -37,6 +40,12 @@ const LINES: [string, (r: Row) => string][] = [
   ["GDP growth, this year (IMF)", (r) => plain(r.gdp_growth, "%")],
   ["Inflation, this year (IMF)", (r) => plain(r.inflation, "%")],
   ["Government debt, % of GDP (IMF)", (r) => plain(r.debt_to_gdp, "%")],
+  ["GDP growth, latest World Bank observation", (r) => r.wdi_gdp_growth == null ? "n/a" : `${plain(r.wdi_gdp_growth, "%")} · ${r.wdi_gdp_growth_year ?? "year n/a"}`],
+  ["Inflation, latest World Bank observation", (r) => r.wdi_inflation == null ? "n/a" : `${plain(r.wdi_inflation, "%")} · ${r.wdi_inflation_year ?? "year n/a"}`],
+  ["Annual FX direction (World Bank)", (r) => r.wdi_fx_trend ?? "n/a"],
+  ["Macro data coverage", (r) => pct(r.macro_coverage)],
+  ["Deal-count change vs prior 12 months", (r) => plain(r.deal_count_change_pct, "%")],
+  ["Top sector specialisation", (r) => r.top_specialised_sector ? `${r.top_specialised_sector} · ${plain(r.top_sector_specialisation, "x")}` : "n/a"],
 ];
 
 /** Two to four African countries side by side, on everything a country page shows. */
@@ -66,7 +75,7 @@ export default function CompareCountriesPage() {
       <Link href="/countries" className="text-[0.8125rem] text-[color:var(--muted)] hover:text-[color:var(--text)]">← All countries</Link>
       <div className="mt-4">
         <PageHeader eyebrow="Countries" title="Compare countries">
-          Up to four countries side by side: risk, deal flow, who invests, the stock market, rates, the currency and the IMF outlook.
+          Up to four countries side by side: risk, deal flow, macroeconomic trends, sector specialisation, investor origins, the stock market, rates, the currency and IMF outlook.
         </PageHeader>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -106,8 +115,7 @@ export default function CompareCountriesPage() {
             </tbody>
           </table>
           <p className="mt-3 text-[0.75rem] leading-relaxed text-[color:var(--dim)]">
-            Deal figures cover the last 12 months of records found in published news and filings. Investor origin counts deals whose
-            investors&apos; home countries are known. IMF figures for this year are projections.
+            Deal figures cover the last 12 months of records found in published news and filings. Investor-origin appearances count each distinct home country once per deal record. IMF figures for this year are projections.
           </p>
         </div>
       )}
