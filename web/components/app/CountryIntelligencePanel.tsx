@@ -107,7 +107,7 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
         <p className="mt-3 text-xs text-[color:var(--dim)]">{data.capital_flows.methodology}</p>
       </Panel>
 
-      <Panel title="Investor origins" note="Counts one appearance per home country per deal record, not individual investors or capital invested.">
+      <Panel title="Deal-origin countries" note="Counts one appearance per home country per deal record, not individual investors or capital invested.">
         {origins.origins.length ? <div className="space-y-2">
           {origins.origins.slice(0, 8).map((origin) => <div key={origin.country} className="flex items-center justify-between gap-3 text-sm">
             <span>{origin.name}{origin.domestic ? " · Domestic" : ""}</span>
