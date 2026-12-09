@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
-import { LINKS } from "../../lib/site";
+import { LINKS, SOCIAL } from "../../lib/site";
 import { setInApp } from "../../lib/tracking";
 import { Container, LogoMark } from "../primitives";
 import { AccountMenu } from "./AccountMenu";
@@ -162,7 +162,30 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </Container>
       </header>
-      <main id="main" className="pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">{children}</main>
+      <main id="main">{children}</main>
+      <footer className="border-t hairline pb-[calc(5rem+env(safe-area-inset-bottom))] pt-6 md:pb-8">
+        <Container>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-[color:var(--muted)]">
+            <span>Follow Deal Intelligence</span>
+            <a
+              href={SOCIAL.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 hover:text-[color:var(--text)] hover:underline"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={SOCIAL.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 hover:text-[color:var(--text)] hover:underline"
+            >
+              X
+            </a>
+          </p>
+        </Container>
+      </footer>
       <MobileTabs pathname={pathname} />
     </>
   );
