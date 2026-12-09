@@ -150,7 +150,7 @@ export default function DealsPage() {
           <select value={filters.sortBy} onChange={set("sortBy")} className="field">
             <option value="newest">Newest</option>
             <option value="largest">Largest disclosed amount</option>
-            <option value="recently_completed">Recently completed</option>
+            <option value="recently_completed">Completed, newest reported</option>
             <option value="relevance">Relevance</option>
           </select>
         </Field>}
