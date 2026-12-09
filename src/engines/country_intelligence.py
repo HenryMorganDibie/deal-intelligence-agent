@@ -214,6 +214,12 @@ def opportunity_signals(iso2: str, deals: list[dict], today: date) -> dict:
     }
 
 
+def most_specialised_sector(sectors: list[dict]) -> dict | None:
+    """Return the sector with the highest valid relative-specialisation ratio."""
+    return max((item for item in sectors if item.get("relative_specialisation") is not None),
+               key=lambda item: item["relative_specialisation"], default=None)
+
+
 def build(iso2: str, iso3: str, deals: list[dict], events: list[dict], risk: dict,
           current_signals: dict, dashboard: dict, today: date | None = None,
           snapshot: dict | None = None) -> dict:
