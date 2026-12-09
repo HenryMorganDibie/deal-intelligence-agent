@@ -2549,10 +2549,10 @@ async def admin_find_deals(request: Request) -> Response:
         one = await run_in_threadpool(_one_deal, q)
         rows = [one] if one else []
     elif q.casefold() in {"review", "needs review"}:
-        # Queue discovery uses local field-quality checks first; full duplicate checks are added to the returned page.
+        # Evaluate every rule against the full deal set so duplicate-only records enter the queue.
         from src.engines import deal_sanity
-        rows = [d for d in all_deals if deal_sanity.display_flags(d)]
-        rows.sort(key=lambda d: (len(deal_sanity.display_flags(d)), d.get("announced") or ""), reverse=True)
+        rows = [d for d in all_deals if deal_sanity.display_flags(d, all_deals)]
+        rows.sort(key=lambda d: (len(deal_sanity.display_flags(d, all_deals)), d.get("announced") or ""), reverse=True)
     else:
         words = q.lower().split()
         for d in all_deals:
