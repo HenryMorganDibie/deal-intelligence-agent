@@ -287,8 +287,8 @@ export default async function MethodologyPage() {
               rate, sector and type mix and cross-border records. Investor origin counts one appearance per home country per deal record,
               so it is neither a count of investors nor of capital. A multi-country deal counts in full in each country it names, so
               country figures are not additive. Sector specialisation divides a sector&apos;s share of the country&apos;s recorded deals by its
-              share of recorded African deals: a description of the record, not of market size, returns or suitability. The page also lists
-              monitored political events with their sources; event volume is not treated as instability. Trade flows and sovereign
+              share of recorded African deals: a description of the record, not of market size, returns or suitability. Monitored
+              political events and elections are shown on their own pages with their sources; event volume is not treated as instability. Trade flows and sovereign
               issuance schedules are shown as unavailable until a validated source is ingested; nothing is estimated in their place.
               Risk-score sensitivities are labelled arithmetic on the existing 0 to 100 score, not scenarios or probabilities.
             </p>
