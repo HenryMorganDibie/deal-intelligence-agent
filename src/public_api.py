@@ -213,11 +213,14 @@ async def deals(request: Request, response: Response, q: str = Query("", max_len
                 country: Optional[str] = Query(None, max_length=60), type: Optional[str] = Query(None, max_length=40),
                 sector: Optional[str] = Query(None, max_length=60), investor: Optional[str] = Query(None, max_length=120),
                 since: Optional[str] = Query(None, max_length=10), until: Optional[str] = Query(None, max_length=10),
-                min_usd: Optional[float] = Query(None, ge=0), limit: int = Query(25, ge=1, le=100),
-                offset: int = Query(0, ge=0, le=100_000)) -> dict:
+                min_usd: Optional[float] = Query(None, ge=0), max_usd: Optional[float] = Query(None, ge=0),
+                stage: Optional[str] = Query(None, max_length=20),
+                sort_by: str = Query("relevance", pattern="^(relevance|newest|largest|recently_completed)$"),
+                limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0, le=100_000)) -> dict:
     await authorize(request, response)
     return await _call(lambda: hm.deal_search(q=q, country=_country(country), type=type, sector=sector, investor=investor,
-                                              since=since, until=until, min_usd=min_usd, limit=limit, offset=offset))
+                                              since=since, until=until, min_usd=min_usd, max_usd=max_usd, stage=stage,
+                                              sort_by=sort_by, limit=limit, offset=offset))
 
 
 @router.get("/deals/{deal_id}")
