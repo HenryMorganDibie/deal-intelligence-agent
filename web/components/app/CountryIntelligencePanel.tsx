@@ -17,7 +17,7 @@ export type CountryIntelligenceData = {
     previous_period: { deal_records: number };
     deal_count_change_pct: number | null;
     investor_origin: { deals_with_known_investor_origin: number; deals_with_unknown_origin: number;
-      known_investor_appearances: number; origins: { country: string; name: string; investor_appearances: number;
+      known_deal_origin_country_appearances: number; origins: { country: string; name: string; deal_origin_country_appearances: number;
         share_of_known_appearances: number | null; domestic: boolean }[]; counting_note: string };
     sector_mix: { sector: string; deal_records: number }[];
     deal_type_mix: { deal_type: string; deal_records: number }[];
@@ -107,11 +107,11 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
         <p className="mt-3 text-xs text-[color:var(--dim)]">{data.capital_flows.methodology}</p>
       </Panel>
 
-      <Panel title="Investor origins" note="Counted by investor home-country appearances in deals with known origins, not capital invested.">
+      <Panel title="Investor origins" note="Counts one appearance per home country per deal record, not individual investors or capital invested.">
         {origins.origins.length ? <div className="space-y-2">
           {origins.origins.slice(0, 8).map((origin) => <div key={origin.country} className="flex items-center justify-between gap-3 text-sm">
             <span>{origin.name}{origin.domestic ? " · Domestic" : ""}</span>
-            <span className="kbd text-[color:var(--muted)]">{number(origin.investor_appearances, 0)}</span>
+            <span className="kbd text-[color:var(--muted)]">{number(origin.deal_origin_country_appearances, 0)}</span>
           </div>)}
         </div> : <p className="text-sm text-[color:var(--muted)]">Investor home-country data is not available for the current period.</p>}
         <p className="mt-3 text-xs text-[color:var(--dim)]">{number(origins.deals_with_known_investor_origin, 0)} deals with known origin; {number(origins.deals_with_unknown_origin, 0)} with unknown origin.</p>
@@ -138,6 +138,18 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
         <p className="text-sm"><strong>{number(data.political.monitored_events, 0)}</strong> monitored events in the last 180 days.</p>
         {data.political.event_types.length > 0 && <ul className="mt-2 space-y-1 text-sm">{data.political.event_types.slice(0, 6).map((item) =>
           <li key={item.type} className="flex justify-between gap-3"><span>{titleCase(item.type)}</span><span className="kbd">{item.count}</span></li>)}</ul>}
+        {data.political.recent_events.length > 0 && <div className="mt-3 border-t hairline pt-3">
+          <p className="text-xs font-medium">Recent monitored events</p>
+          <ul className="mt-2 space-y-3">
+            {data.political.recent_events.map((event, index) => <li key={event.id ?? `${event.day ?? "event"}-${index}`} className="text-sm">
+              <p className="font-medium">{event.headline ?? "Monitored event"}</p>
+              <p className="mt-0.5 text-xs text-[color:var(--muted)]">{event.day ?? "Date unavailable"}{event.signal_type ? ` · ${titleCase(event.signal_type)}` : ""}</p>
+              {event.sources?.filter((source) => source.url && /^https?:\/\//i.test(source.url)).map((source, sourceIndex) =>
+                <a key={`${source.url}-${sourceIndex}`} href={source.url} target="_blank" rel="noreferrer noopener"
+                  className="mt-1 inline-block text-xs underline underline-offset-2">{source.title ?? "Open source"}</a>)}
+            </li>)}
+          </ul>
+        </div>}
         {data.political.elections.length > 0 && <div className="mt-3 border-t hairline pt-3">
           <p className="text-xs font-medium">Monitored elections</p>
           {data.political.elections.map((election) => <div key={election.label} className="mt-2 text-sm">
@@ -177,7 +189,7 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
             <strong className="kbd">{number(item.illustrative_score)}/100</strong>
           </div>)}</div>
         </> : <p className="text-sm text-[color:var(--muted)]">{scenario.reason}</p>}
-        <p className="mt-3 text-xs text-[color:var(--dim)]">These are mechanical score sensitivities, not economic forecasts or probabilities.</p>
+        <p className="mt-3 text-xs text-[color:var(--dim)]">Illustrative arithmetic only: assumed point changes are not calibrated economic scenarios, forecasts or probabilities.</p>
       </Panel>
     </div>
 
