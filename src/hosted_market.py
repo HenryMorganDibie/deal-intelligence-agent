@@ -860,11 +860,13 @@ async def coverage_matrix(year: Optional[int] = Query(None, ge=1990, le=2100)) -
 async def deal_search(q: str = "", country: Optional[str] = None, type: Optional[str] = None,
                       sector: Optional[str] = None, investor: Optional[str] = None, since: Optional[str] = None,
                       until: Optional[str] = None, min_usd: Optional[float] = Query(None, ge=0),
-                      max_usd: Optional[float] = Query(None, ge=0), stage: Optional[str] = None,
+                      max_usd: Optional[float] = Query(None, ge=0), stage: Optional[str] = Query(None, pattern="^(rumoured|announced|completed)$"),
                       sort_by: str = Query("relevance", pattern="^(relevance|newest|largest|recently_completed)$"),
                       limit: int = Query(50, ge=1, le=100),
                       offset: int = Query(0, ge=0, le=100000),
                       chronological: bool = False) -> dict:
+    if min_usd is not None and max_usd is not None and min_usd > max_usd:
+        raise HTTPException(status_code=422, detail="Minimum amount cannot exceed maximum amount.")
     country = _country_or_404(country).iso2 if country else None
     ds = deals()
     # The store is already cached in memory. Filter before slicing so pagination
