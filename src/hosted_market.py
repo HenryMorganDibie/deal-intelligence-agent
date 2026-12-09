@@ -645,6 +645,7 @@ async def country_history(code: str, since: int = Query(1960, ge=1960, le=2100),
 async def countries_compare(codes: str = Query(..., max_length=40)) -> dict:
     """Two to four countries side by side: risk, deal flow, investor origin, market, rates, currency and outlook."""
     from src.engines import country_dashboard as cd
+    from src.engines import country_intelligence as ci
     wanted = [x for x in re.split(r"[,\s]+", codes) if x][:4]
     countries = []
     for code in wanted:
@@ -660,8 +661,28 @@ async def countries_compare(codes: str = Query(..., max_length=40)) -> dict:
         dash = await _country_dashboard(c, ds, parts)
         risk = await run_in_threadpool(country_risk.assess, c)
         currency = await run_in_threadpool(market_risk.currency_risk, c.currency)
-        rows.append(cd.compare_row(c, risk, dash["benchmarks"], dash["investor_origin"], dash["market"], dash["rates"],
-                                   dash["outlook"], currency))
+        current_signals = await run_in_threadpool(country_risk.current_macro_signals, c)
+        intelligence = await run_in_threadpool(ci.build, c.iso2, c.iso3, ds, events(), risk, current_signals, dash)
+        row = cd.compare_row(c, risk, dash["benchmarks"], dash["investor_origin"], dash["market"], dash["rates"],
+                             dash["outlook"], currency)
+        macro_rows = {item["indicator"]: item for item in intelligence["macro"]["rows"]}
+        gdp = macro_rows.get("NY.GDP.MKTP.KD.ZG") or {}
+        inflation = macro_rows.get("FP.CPI.TOTL.ZG") or {}
+        fx = macro_rows.get("PA.NUS.FCRF") or {}
+        leading_sector = next((item for item in intelligence["opportunities"]["sectors"]
+                               if item.get("relative_specialisation") is not None), None)
+        row.update({
+            "macro_coverage": intelligence["coverage"]["macro_coverage"],
+            "wdi_gdp_growth": (gdp.get("latest") or {}).get("value"),
+            "wdi_gdp_growth_year": gdp.get("observation_year"),
+            "wdi_inflation": (inflation.get("latest") or {}).get("value"),
+            "wdi_inflation_year": inflation.get("observation_year"),
+            "wdi_fx_trend": fx.get("trend"),
+            "deal_count_change_pct": intelligence["capital_flows"]["deal_count_change_pct"],
+            "top_specialised_sector": leading_sector.get("sector") if leading_sector else None,
+            "top_sector_specialisation": leading_sector.get("relative_specialisation") if leading_sector else None,
+        })
+        rows.append(row)
     return {"countries": rows, "as_of": datetime.now(timezone.utc).date().isoformat()}
 
 
