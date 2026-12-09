@@ -360,6 +360,10 @@ def test_deal_sanity_flags_missing_context_and_possible_debt_misclassification()
         "country": None, "countries": [], "sector": None, "sources": [{"publisher": "One publisher"}],
     }
     flags = deal_sanity.display_flags(deal)
+    editorial_flags = deal_sanity.flags(deal)
+    assert "country is not identified" not in editorial_flags
+    assert "sector is not classified" not in editorial_flags
+    assert "headline contains debt or project-finance language; check the deal type" not in editorial_flags
     assert "country is not identified" in flags
     assert "sector is not classified" in flags
     assert "headline contains debt or project-finance language; check the deal type" in flags
