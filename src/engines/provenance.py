@@ -150,7 +150,7 @@ def verify(deal: dict) -> dict:
     tier = ("official" if official else "corroborated" if n_stories >= 2 else "single source")
     return {
         "tier": tier,
-        "tier_label": {"official": "Official disclosure among the sources",
+        "tier_label": {"official": "Official source host matched (document not verified)",
                        "corroborated": f"Corroborated by {n_stories} independent stories",
                        "single source": "Single source: verify before relying on it"}[tier],
         "sources": len(sources), "independent_stories": n_stories,
@@ -158,7 +158,7 @@ def verify(deal: dict) -> dict:
             "status": "official_host_match" if official else "no_official_host_verified",
             "official_host_matched_sources": len(official),
             "checks": official_checks,
-            "note": "Official status requires an HTTPS URL matching the explicit source-host registry; publisher text alone is insufficient.",
+            "note": "An HTTPS URL matched the explicit official-host registry. This verifies the host only, not that the linked page is a filing or that its contents substantiate this transaction.",
         },
         "syndicated_copies": len(sources) - n_stories,
         "dates": {"first_reported": min((s.get("date") for s in sources if s.get("date")), default=deal.get("announced")),
