@@ -109,8 +109,9 @@ export default async function MethodologyPage() {
           <nav aria-label="Sections" className="mt-8 flex flex-wrap gap-2 text-[0.8125rem]">
             {[
               ["detection", "Detection"], ["calibration", "Confidence"], ["alpha", "Alpha score"], ["moves", "Expected moves"],
-              ["quality", "Evidence quality"], ["deals", "Deals"], ["financials", "Financial statements"], ["risk", "Risk scores"],
-              ["research", "Research"], ["evaluation", "Evaluation"], ["coverage", "Coverage"], ["limits", "Limits"],
+              ["quality", "Evidence quality"], ["deals", "Deals"], ["editions", "Monitor editions"], ["financials", "Financial statements"],
+              ["markets", "Markets and rates"], ["risk", "Risk scores"], ["country", "Country intelligence"],
+              ["elections", "Elections"], ["research", "Research"], ["evaluation", "Evaluation"], ["coverage", "Coverage"], ["limits", "Limits"],
             ].map(([id, label]) => (
               <a key={id} href={`#${id}`} className="rounded-full border hairline px-3 py-1.5 text-[color:var(--muted)] hover:text-[color:var(--text)]">
                 {label}
@@ -218,12 +219,45 @@ export default async function MethodologyPage() {
             </p>
           </Part>
 
+          <Part id="editions" title="Monitor editions">
+            <p>
+              The African Deal Flow Monitor and the African Climate &amp; Green Finance Monitor are fortnightly editions. An edition is
+              either written by an analyst or assembled automatically from the stored deal records; an automated edition says so on
+              its first lines. No language model writes it: every sentence is built from record fields, and the status of each item is
+              worded as reported (&quot;reported as completed&quot;), never as confirmed, because it comes from headlines. Items are
+              ranked by disclosed size, the number of independent outlets, named investors and how far the deal has progressed, with
+              at most three per country and four per sector and one entry per company.
+            </p>
+            <p>
+              Before ranking, records are held out and counted on the edition: those the data-quality checks flag, deals with an
+              undisclosed party, rumours, records with no source link, a country the report titles contradict (a delta region read
+              as another country), a small equity &quot;round&quot; with no round named (usually a donation), and duplicate entries for
+              one transaction, which are merged with all their sources. An automated edition is stored hidden and is published only
+              after a person has reviewed it. The evidence is headline-level news; no issuer document is read unless the edition says so.
+            </p>
+          </Part>
+
           <Part id="financials" title="Financial statements">
             <p>
               NGX and NSE Kenya statements are parsed from the audited annual statements the companies file with the exchanges.
               Each figure is checked against accounting identities (gross profit = revenue − cost of sales; profit after tax =
               profit before tax − tax; assets = liabilities + equity) and marked verified, inconsistent or unchecked. Other
               listings use Yahoo Finance; for SEC filers they are cross-checked against the SEC&apos;s XBRL data.
+            </p>
+          </Part>
+
+          <Part id="markets" title="Markets and rates">
+            <p>
+              Every market figure carries its source and its own date. Share prices are delayed quotes, about 15 minutes for the JSE and
+              the feeds behind it. Treasury bill rates come from each central bank&apos;s or regional market&apos;s latest published auction
+              results, policy rates from the central bank, and deposit rates from the banks that publish them. Each quoting convention is
+              checked against the source&apos;s own figures: where a rate type or day-count basis cannot be confirmed, the figure is shown as
+              published and not converted. Unlisted funds, bond inventories and bank products no free source publishes with dates are not covered.
+            </p>
+            <p>
+              Some central bank sites refuse automated readers from server addresses. For those, the last value obtained is kept and
+              shown with the date it refers to; it is never re-dated, and a newer observation always replaces an older one. The{" "}
+              <a href="/markets" className="text-verified hover:underline">markets page</a> shows the date beside each figure.
             </p>
           </Part>
 
@@ -235,6 +269,37 @@ export default async function MethodologyPage() {
               available is shown. Currency risk combines last-year and five-year depreciation against the dollar and their
               volatility, reduced for pegged regimes. Sector risk is the smoothed share of adverse corporate events (credit,
               distress, restructuring, regulatory) against deal flow and other events over 90 days.
+            </p>
+          </Part>
+
+          <Part id="country" title="Country intelligence">
+            <p>
+              Country pages add seven annual World Bank indicators (real GDP growth, inflation, the official exchange rate, reserves in
+              months of imports, the current account, external debt and GDP per capita). Each keeps its own observation year, which is
+              not the retrieval date, and its direction compares the latest two observations: descriptive, not a forecast. Exchange-rate
+              history is cut where a currency was redenominated, so a unit reset is never read as an appreciation. A missing observation is
+              unknown, not zero, and the page shows how many of the seven are available.
+            </p>
+            <p>
+              Capital flows compare two adjacent 365-day windows: deal records, disclosed amounts (summed only where disclosed), disclosure
+              rate, sector and type mix and cross-border records. Investor origin counts one appearance per home country per deal record,
+              so it is neither a count of investors nor of capital. A multi-country deal counts in full in each country it names, so
+              country figures are not additive. Sector specialisation divides a sector&apos;s share of the country&apos;s recorded deals by its
+              share of recorded African deals: a description of the record, not of market size, returns or suitability. The page also lists
+              monitored political events with their sources; event volume is not treated as instability. Trade flows and sovereign
+              issuance schedules are shown as unavailable until a validated source is ingested; nothing is estimated in their place.
+              Risk-score sensitivities are labelled arithmetic on the existing 0 to 100 score, not scenarios or probabilities.
+            </p>
+          </Part>
+
+          <Part id="elections" title="Election monitoring">
+            <p>
+              Election news is collected from publishers&apos; own feeds, kept to what concerns the election, and tagged by rules only, so every
+              tag traces to the words that produced it. A story several outlets report is one record with every report attached. Outlets that
+              refuse automated readers are left out, not worked around. Alerts reach a subscription only for matching stories dated after it
+              was created, and each story is sent once. For elections declared unit by unit, each result is checked when entered (a known unit
+              and candidates, whole numbers, votes cast equal to the candidates&apos; votes plus rejected ballots, and within the register), and the
+              tallies are built from the results declared so far.
             </p>
           </Part>
 
@@ -304,6 +369,8 @@ export default async function MethodologyPage() {
               </li>
               <li>Statement layouts vary, so a figure is only marked verified when an accounting identity confirms it; interim statements are linked, not parsed.</li>
               <li>World Bank data are annual and often a year old; sovereign ratings and bond spreads are licensed and not included.</li>
+              <li>Where a central bank site blocks automated access, its rate can be older than the others; the date beside it says how much.</li>
+              <li>Monitor editions are built from headlines, so a status reads &quot;as reported&quot; until a primary document confirms it.</li>
               <li>Detection is pattern-based: auditable and reproducible, but phrasings the rules do not cover are missed, and on news headlines most are. Filings and exchange notices are covered by stronger, item-code rules.</li>
             </ul>
           </Part>
