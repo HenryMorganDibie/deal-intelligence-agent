@@ -109,8 +109,8 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
           <Stat label="First reported" value={d.announced ?? "n/a"} />
           <Stat
             label="Verification"
-            value={tier === "official" ? "Official" : tier === "corroborated" ? "Corroborated" : "Single source"}
-            note={tier === "official" ? "From an official filing or announcement"
+            value={tier === "official" ? "Official host match" : tier === "corroborated" ? "Corroborated" : "Single source"}
+            note={tier === "official" ? "The URL host is on the official-source registry; page contents are not independently verified"
               : tier === "corroborated" ? `${stories ?? "Several"} independent reports`
               : "One report so far; treat figures with care"}
           />
