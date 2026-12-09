@@ -891,10 +891,8 @@ async def deal_search(q: str = "", country: Optional[str] = None, type: Optional
     for d in rows:
         n = len(provenance.stories(d.get("sources") or []))
         row = {**d, "independent_stories": n, "verification": "corroborated" if n >= 2 else "single source"}
-        if since:
-            # A dated window (the daily roundup, the week in review): the checks the morning email applies, so a
-            # shared card never shows a figure the email held back.
-            row["review_flags"] = deal_sanity.flags(d, matching)
+        # Surface the same deterministic quality checks to researchers in every search, not only dated roundups.
+        row["review_flags"] = deal_sanity.flags(d, matching)
         out.append(row)
     return {"total_in_database": len(ds), "total_matching": total_matching, "offset": offset,
             "limit": limit, "count": len(out), "deals": out}
@@ -994,7 +992,9 @@ async def deal(deal_id: str, comparables: bool = True) -> dict:
         d = full.get(deals_mod.canonical_id(deal_id, full))
     if d is None or not deals_mod.is_visible(d) or deals_mod.is_investment_opportunity(d):
         raise HTTPException(404, "Deal not found.")
-    return {"deal": d, "verification": provenance.verify(d), "field_accuracy": _field_accuracy(),
+    from src.engines import deal_sanity
+    return {"deal": {**d, "review_flags": deal_sanity.flags(d, deals())}, "verification": provenance.verify(d),
+            "field_accuracy": _field_accuracy(),
             "parties": [{"name": n, "role": r} for n, r in investors.parties(d)],
             "comparables": deals_mod.comparables(deals(), sector=d.get("sector"), country=d.get("country"),
                                                  deal_type=d.get("deal_type"), amount_usd=d.get("amount_usd"),
