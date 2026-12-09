@@ -848,8 +848,8 @@ async def currencies() -> dict:
 
 
 @router.get("/api/coverage")
-async def coverage_matrix() -> dict:
-    return {**coverage.matrix(deals(), events()), "history_start": HISTORY_START.isoformat()}
+async def coverage_matrix(year: Optional[int] = Query(None, ge=1990, le=2100)) -> dict:
+    return {**coverage.matrix(deals(), events(), year), "history_start": HISTORY_START.isoformat()}
 
 
 # ── Deals, comparables, investors, funds, events ──────────────────────────────

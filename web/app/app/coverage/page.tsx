@@ -11,6 +11,7 @@ type Matrix = {
   countries: CoverageRow[];
   summary: { countries: number; by_tier: Record<string, number>; national_news_editions: number; full_country_risk_coverage: number; with_deals: number; with_events: number };
   tiers: Record<string, string>;
+  year?: number | null;
   by_year?: { year: number; deals: number; with_amount: number; value_usd: number; countries: number }[];
   history_start?: string;
 };
@@ -21,9 +22,19 @@ const THIN_YEAR = 50;
 export default function CoveragePage() {
   const [m, setM] = useState<Matrix | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [year, setYear] = useState<number | null>(null);        // null: every year
+  const [usableOnly, setUsableOnly] = useState(false);          // hide thin years from the choices
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
-    get<Matrix>("/api/coverage").then(setM).catch((err) => setError(err instanceof ApiError ? err.message : "Could not load coverage."));
-  }, []);
+    setLoading(true);
+    get<Matrix>(year ? `/api/coverage?year=${year}` : "/api/coverage")
+      .then((d) => { setM(d); setError(null); })
+      .catch((err) => setError(err instanceof ApiError ? err.message : "Could not load coverage."))
+      .finally(() => setLoading(false));
+  }, [year]);
+  const years = m?.by_year ? [...m.by_year].reverse() : [];
+  const visibleYears = usableOnly ? years.filter((y) => y.deals >= THIN_YEAR || y.year === year) : years;
+  const picked = years.find((y) => y.year === year) ?? null;
   return (
     <Container className="py-10 lg:py-14">
       <PageHeader eyebrow="Coverage and verification" title="What the product reads in each country, and how far it can be verified.">
@@ -52,7 +63,36 @@ export default function CoveragePage() {
               </div>
             ))}
           </dl>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by announcement year">
+            <span className="eyebrow mr-1">Year</span>
+            <button type="button" onClick={() => setYear(null)} aria-pressed={year === null}
+              className={`rounded-full border px-3 py-1 text-[0.8125rem] ${year === null ? "border-verified/50 text-verified" : "hairline text-[color:var(--muted)] hover:text-[color:var(--text)]"}`}>
+              All years
+            </button>
+            {visibleYears.map((y) => (
+              <button key={y.year} type="button" onClick={() => setYear(y.year)} aria-pressed={year === y.year}
+                className={`rounded-full border px-3 py-1 text-[0.8125rem] ${year === y.year ? "border-verified/50 text-verified" : "hairline text-[color:var(--muted)] hover:text-[color:var(--text)]"}`}>
+                {y.year}{y.deals < THIN_YEAR ? " · thin" : ""}
+              </button>
+            ))}
+            <label className="ml-2 flex items-center gap-2 text-[0.8125rem] text-[color:var(--muted)]">
+              <input type="checkbox" checked={usableOnly} onChange={(e) => setUsableOnly(e.target.checked)} />
+              Hide thin years
+            </label>
+          </div>
+          {picked ? (
+            <div className="mt-4 grid gap-3 sm:grid-cols-5" aria-live="polite">
+              <Stat label={`${picked.year} deals`} value={picked.deals.toLocaleString("en-US")} />
+              <Stat label="With amount" value={picked.with_amount.toLocaleString("en-US")} note={`${Math.round((picked.with_amount / Math.max(picked.deals, 1)) * 100)}% of deals`} />
+              <Stat label="Disclosed value" value={picked.value_usd ? usd(picked.value_usd) : "None"} />
+              <Stat label="Countries" value={picked.countries} />
+              <Stat label="Depth" value={picked.deals < THIN_YEAR ? "Thin" : "Usable"} note={picked.deals < THIN_YEAR ? `fewer than ${THIN_YEAR} deals` : undefined} />
+            </div>
+          ) : null}
+          <p className="mt-3 text-[0.75rem] text-[color:var(--dim)]" aria-live="polite">
+            {loading ? "Updating…" : year ? `Country deals and events below count ${year} only.` : "Country deals and events below count every year."}
+          </p>
+          <div className="mt-4">
             <Table head={["Country", "Tier", "Exchange", "Prices", "Statements", "Filings", "News", "Risk data", "Deals", "Events"]} minWidth="64rem">
               {m.countries.map((c) => (
                 <tr key={c.iso2}>
@@ -74,6 +114,7 @@ export default function CoveragePage() {
                   <Td className="kbd">{Math.round(c.country_risk.coverage * 100)}%</Td>
                   <Td>
                     {c.deals}
+                    {c.deals_with_amount != null && c.deals ? <span className="ml-1 text-[0.75rem] text-[color:var(--dim)]">({c.deals_with_amount} with amount)</span> : null}
                     {c.deal_value_usd ? <span className="block text-[0.75rem] text-[color:var(--dim)]">{usd(c.deal_value_usd)}</span> : null}
                   </Td>
                   <Td>{c.events}</Td>
@@ -94,9 +135,11 @@ export default function CoveragePage() {
               </p>
               <div className="mt-4">
                 <Table head={["Year", "Deals", "With amount", "Disclosed value", "Countries", "Depth"]} minWidth="36rem">
-                  {[...m.by_year].reverse().map((y) => (
-                    <tr key={y.year}>
-                      <Td className="kbd">{y.year}</Td>
+                  {visibleYears.map((y) => (
+                    <tr key={y.year} className={y.year === year ? "bg-white/[0.04]" : undefined}>
+                      <Td className="kbd">
+                        <button type="button" onClick={() => setYear(y.year === year ? null : y.year)} className="underline-offset-2 hover:underline">{y.year}</button>
+                      </Td>
                       <Td>{y.deals.toLocaleString("en-US")}</Td>
                       <Td>
                         {y.with_amount.toLocaleString("en-US")}

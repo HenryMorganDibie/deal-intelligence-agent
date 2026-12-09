@@ -219,6 +219,7 @@ export type CoverageRow = {
   regulators: string[];
   regulator_acronyms: string[];
   country_risk: { score: number | null; tier: string | null; coverage: number };
+  deals_with_amount?: number;
   deals: number;
   deal_value_usd: number;
   events: number;

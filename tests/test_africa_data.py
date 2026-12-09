@@ -1253,6 +1253,18 @@ def test_coverage_by_year_counts_depth_per_announcement_year():
     ]
 
 
+def test_coverage_matrix_filters_country_rows_to_one_year_but_keeps_every_year_in_depth():
+    ds = [{"announced": "2025-03-02", "amount_usd": 5e6, "country": "NG"},
+          {"announced": "2025-04-02", "country": "NG"},
+          {"announced": "2024-01-15", "amount_usd": 2e6, "country": "NG"}]
+    ev = [{"day": "2025-05-01", "country": "NG"}, {"day": "2024-05-01", "country": "NG"}]
+    m = cov.matrix(ds, ev, year=2025)
+    ng = {r["iso2"]: r for r in m["countries"]}["NG"]
+    assert (m["year"], ng["deals"], ng["deals_with_amount"], ng["deal_value_usd"], ng["events"]) == (2025, 2, 1, 5000000, 1)
+    assert [y["year"] for y in m["by_year"]] == [2024, 2025] and m["summary"]["with_deals"] == 1
+    assert {r["iso2"]: r for r in cov.matrix(ds, ev)["countries"]}["NG"]["deals"] == 3
+
+
 @pytest.mark.parametrize("title", [
     "La Côte d’Ivoire lève 454,205 milliards de FCFA sur le marché financier de l’UMOA",
     "Le Burkina lève 49,500 milliards de FCFA sur le marché financier de l’UMOA",

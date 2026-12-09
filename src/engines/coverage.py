@@ -61,6 +61,7 @@ def country_row(c: Country, deals: Iterable[dict] = (), events: Iterable[dict] =
         "regulator_acronyms": list(c.regulator_acronyms),
         "country_risk": {"score": risk["score"], "tier": risk["tier"], "coverage": risk["coverage"]},
         "deals": len(deal_rows),
+        "deals_with_amount": sum(1 for d in deal_rows if d.get("amount_usd")),
         "deal_value_usd": round(sum(d.get("amount_usd") or 0 for d in deal_rows)),
         "events": len(event_rows),
         "tier": listing["tier"],
@@ -84,12 +85,23 @@ def by_year(deals: Iterable[dict]) -> list:
             for _, y in sorted(years.items())]
 
 
-def matrix(deals: Iterable[dict] = (), events: Iterable[dict] = ()) -> dict:
+def _in_year(value, year: int) -> bool:
+    return str(value or "")[:4] == str(year)
+
+
+def matrix(deals: Iterable[dict] = (), events: Iterable[dict] = (), year: Optional[int] = None) -> dict:
+    """The coverage matrix. With a year, the country rows count only that announcement year's deals and events; the
+    by-year depth table always lists every year so the choice stays visible."""
     deals, events = list(deals), list(events)
+    every_year = by_year(deals)
+    if year is not None:
+        deals = [d for d in deals if _in_year(d.get("announced"), year)]
+        events = [e for e in events if _in_year(e.get("day") or e.get("announced"), year)]
     rows = [country_row(c, deals, events) for c in COUNTRIES]
     return {
+        "year": year,
         "countries": rows,
-        "by_year": by_year(deals),
+        "by_year": every_year,
         "summary": {
             "countries": len(rows),
             "by_tier": dict(Counter(r["tier"] for r in rows)),
