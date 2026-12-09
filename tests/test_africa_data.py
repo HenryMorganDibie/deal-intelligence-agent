@@ -351,6 +351,21 @@ def test_deal_search_supports_stage_and_bounded_amounts():
     assert [d["id"] for d in dl.search(deals, max_usd=30e6)] == ["completed"]
 
 
+def test_deal_sanity_flags_missing_context_and_possible_debt_misclassification():
+    from src.engines import deal_sanity
+
+    deal = {
+        "id": "quality-1", "deal_type": "equity_funding", "headline": "Company secures $80m project finance loan",
+        "target": "Company", "buyer": None, "seller": None, "investors": [], "amount_usd": 80e6,
+        "country": None, "countries": [], "sector": None, "sources": [{"publisher": "One publisher"}],
+    }
+    flags = deal_sanity.flags(deal)
+    assert "country is not identified" in flags
+    assert "sector is not classified" in flags
+    assert "headline contains debt or project-finance language; check the deal type" in flags
+    assert "a 80M figure from a single source" in flags
+
+
 # ── Market feed ───────────────────────────────────────────────────────────────
 
 RSS = """<rss><channel>
