@@ -828,6 +828,20 @@ async def country_intelligence_view(code: str) -> dict:
     }
 
 
+@router.get("/api/countries/{code}/intelligence")
+async def country_intelligence_view(code: str) -> dict:
+    """Source-aware macro, capital-flow, opportunity, political and coverage intelligence."""
+    from src.engines import country_intelligence as ci
+
+    c = _country_or_404(code)
+    ds, es = deals(), events()
+    parts = await _country_parts([c.iso2])
+    dashboard = await _country_dashboard(c, ds, parts)
+    risk = await run_in_threadpool(country_risk.assess, c)
+    current_signals = await run_in_threadpool(country_risk.current_macro_signals, c)
+    return await run_in_threadpool(ci.build, c.iso2, c.iso3, ds, es, risk, current_signals, dashboard)
+
+
 @router.get("/api/currencies")
 async def currencies() -> dict:
     return {"currencies": market_risk.all_currencies()}
