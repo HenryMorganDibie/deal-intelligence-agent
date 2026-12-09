@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T16:09:14.651892+00:00",
+  "updated_at": "2026-12-09T00:57:12.431196+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 77,
+      "new_review_items_today": 43,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 6,
+      "new_review_items_today": 4,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,17 +48,17 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 430,
-      "new_observations_today": 2,
-      "unreviewed_flagged_observations": 57,
+      "observations_collected": 433,
+      "new_observations_today": 3,
+      "unreviewed_flagged_observations": 59,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
     {
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 455,
-      "entities": 702,
+      "relationships": 458,
+      "entities": 706,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,26 +177,25 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 430,
-    "new_rows": 2,
+    "collected_tickers": 433,
+    "new_rows": 3,
     "failures": [
-      "VONO.LG",
-      "VSPBONDETF.LG",
-      "VVO.JO",
-      "WAA.CS",
-      "WAGLASS.LG",
-      "WAPCO.LG",
-      "WAPIC.LG",
-      "WATP.CA",
-      "WCC.JO",
-      "WCDF.CA"
+      "WEA.JO",
+      "WEMABANK.LG",
+      "WIL.JO",
+      "WKF.JO",
+      "WKOL.CA",
+      "WNH.JO",
+      "WSL.JO",
+      "XPIN.CA",
+      "XPRS.NR"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 702,
-    "relationships": 455,
-    "source_links": 644,
+    "nodes": 706,
+    "relationships": 458,
+    "source_links": 654,
     "most_connected": [
       {
         "name": "Afreximbank",
@@ -227,15 +226,15 @@
         "degree": 6
       },
       {
+        "name": "Gridworks",
+        "degree": 6
+      },
+      {
         "name": "Dangote",
         "degree": 5
       },
       {
         "name": "Sapetro",
-        "degree": 5
-      },
-      {
-        "name": "Network Expansion",
         "degree": 5
       }
     ]

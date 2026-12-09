@@ -1208,3 +1208,15 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "WBO.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WCC.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-08", "market": "africa", "status": "no_annual_data_returned", "ticker": "WCDF.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "WEA.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "WEMABANK.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "WEZ.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "WHL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "WIL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "WKF.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "WKOL.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "WNH.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "WSL.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-09", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Williamson-Tea-Kenya-Audited-Full-Year-Results-2025.pdf", "status": "collected", "ticker": "WTK.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "XPIN.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "XPRS.NR"}
