@@ -7,6 +7,7 @@ import { LINKS, SOCIAL } from "../../lib/site";
 import { setInApp } from "../../lib/tracking";
 import { Container, LogoMark } from "../primitives";
 import { AccountMenu } from "./AccountMenu";
+import { InviteLinks } from "./InviteLinks";
 import { ThemeToggle } from "../ThemeToggle";
 
 // Deals first: it is where "Open app" lands and what a first visit should see. Briefs and research, which run
@@ -165,6 +166,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main id="main">{children}</main>
       <footer className="border-t hairline pb-[calc(5rem+env(safe-area-inset-bottom))] pt-6 md:pb-8">
         <Container>
+          <div className="space-y-2">
+          <InviteLinks />
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] text-[color:var(--muted)]">
             <span>Follow Deal Intelligence</span>
             <a
@@ -184,6 +187,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               X
             </a>
           </p>
+          </div>
         </Container>
       </footer>
       <MobileTabs pathname={pathname} />

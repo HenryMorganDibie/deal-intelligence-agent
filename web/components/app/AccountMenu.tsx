@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { inviteNativeOrCopy } from "../../lib/invite";
 
 type Session = {
   authenticated: boolean;
@@ -41,6 +42,7 @@ export function AccountMenu() {
   const [session, setSession] = useState<Session | null>(null);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [inviteNote, setInviteNote] = useState("");
   const ref = useRef<HTMLDivElement>(null);
 
   // Who is signed in, for the header's initial and name: read once per browser session and kept (display name and
@@ -129,6 +131,18 @@ export function AccountMenu() {
                 <Link role="menuitem" href="/account/security" className={itemClass} onClick={() => setOpen(false)}>Password and security</Link>
                 <Link role="menuitem" href="/account/billing" className={itemClass} onClick={() => setOpen(false)}>Plan and billing</Link>
                 <Link role="menuitem" href="/api-keys" className={itemClass} onClick={() => setOpen(false)}>API keys</Link>
+                <button
+                  role="menuitem"
+                  type="button"
+                  className={itemClass}
+                  onClick={async () => {
+                    const r = await inviteNativeOrCopy();
+                    setInviteNote(r === "copied" ? "Invite link copied" : r === "failed" ? "Could not share" : "");
+                    if (r !== "copied" && r !== "failed") setOpen(false);
+                  }}
+                >
+                  {inviteNote || "Invite a colleague"}
+                </button>
                 <button role="menuitem" type="button" onClick={signOut} disabled={busy} className={`${itemClass} disabled:opacity-60`}>
                   {busy ? "Signing out…" : "Sign out"}
                 </button>
