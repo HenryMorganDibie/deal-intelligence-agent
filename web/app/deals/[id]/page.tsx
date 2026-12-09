@@ -129,21 +129,25 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
           </>
         )}
 
-        {v ? <VerificationPanel v={v} accuracy={field_accuracy ?? null} /> : <h2 className="eyebrow mt-10">Sources ({sources.length})</h2>}
-        <ul id="sources" className="mt-3 space-y-2 text-[0.875rem]">
-          {sources.map((s, i) => (
-            <li key={i}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:underline">
-                {s.title || s.publisher || "Source"}
-              </a>
-              <span className="text-[color:var(--dim)]">
-                {" "}
-                · {s.publisher || "Publisher n/a"}
-                {s.date ? ` · ${s.date}` : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {v ? <VerificationPanel v={v} accuracy={field_accuracy ?? null} /> : (
+          <>
+            <h2 className="eyebrow mt-10">Sources ({sources.length})</h2>
+            <ul id="sources" className="mt-3 space-y-2 text-[0.875rem]">
+              {sources.map((s, i) => (
+                <li key={i}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:underline">
+                    {s.title || s.publisher || "Source"}
+                  </a>
+                  <span className="text-[color:var(--dim)]">
+                    {" "}
+                    · {s.publisher || "Publisher n/a"}
+                    {s.date ? ` · ${s.date}` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="panel mt-12 p-6">
           <p className="font-display text-lg font-semibold tracking-tight">See the full picture</p>
