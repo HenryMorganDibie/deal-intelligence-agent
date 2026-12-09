@@ -129,7 +129,7 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
           </>
         )}
 
-        {v ? <VerificationPanel v={v} accuracy={field_accuracy ?? null} /> : <h2 id="sources" className="eyebrow mt-10">Sources ({sources.length})</h2>}
+        {v ? <VerificationPanel v={v} accuracy={field_accuracy ?? null} /> : <h2 className="eyebrow mt-10">Sources ({sources.length})</h2>}
         <ul id="sources" className="mt-3 space-y-2 text-[0.875rem]">
           {sources.map((s, i) => (
             <li key={i}>
