@@ -175,9 +175,9 @@ def stress_scenarios(risk: dict | None) -> dict:
     if not isinstance(score, (int, float)):
         return {"available": False, "reason": "A baseline country risk score is unavailable."}
     shocks = [
-        {"name": "Illustrative score increase (+5 points)", "assumed_score_change": 5},
-        {"name": "Illustrative score increase (+10 points)", "assumed_score_change": 10},
-        {"name": "Illustrative score decrease (-5 points)", "assumed_score_change": -5},
+        {"name": "Illustrative score increase", "assumed_score_change": 5},
+        {"name": "Illustrative score increase", "assumed_score_change": 10},
+        {"name": "Illustrative score decrease", "assumed_score_change": -5},
     ]
     return {"available": True, "baseline_score": score,
             "scenarios": [{"name": s["name"], "assumed_score_change": s["assumed_score_change"],
