@@ -1,8 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { get } from "../../lib/market";
-
 type Metric = {
   indicator: string; label: string; unit: string; note?: string;
   latest: { year: number; value: number } | null;
@@ -10,7 +7,7 @@ type Metric = {
   change: number | null; trend: string; redenominated_in?: number | null;
   history: { year: number; value: number }[];
 };
-type Intelligence = {
+export type CountryIntelligenceData = {
   generated_at: string;
   macro: { source: string; retrieved: string | null; coverage: { available: number; expected: number; share: number };
     latest_observation_year: number | null; rows: Metric[]; interpretation: string };
@@ -62,20 +59,7 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
   </section>;
 }
 
-export function CountryIntelligencePanel({ code }: { code: string }) {
-  const [data, setData] = useState<Intelligence | null>(null);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    let active = true;
-    get<Intelligence>(`/api/countries/${encodeURIComponent(code)}/intelligence`)
-      .then((value) => { if (active) setData(value); })
-      .catch(() => { if (active) setError(true); });
-    return () => { active = false; };
-  }, [code]);
-
-  if (error) return <p className="mt-8 text-sm text-[color:var(--muted)]">Country intelligence could not be loaded. The existing country profile remains available.</p>;
-  if (!data) return <p className="mt-8 text-sm text-[color:var(--muted)]">Loading macro, capital-flow and opportunity intelligence…</p>;
-
+export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceData }) {
   const current = data.capital_flows.current_period;
   const origins = data.capital_flows.investor_origin;
   const scenario = data.scenarios;

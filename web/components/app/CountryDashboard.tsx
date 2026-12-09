@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { get } from "../../lib/market";
+import { CountryIntelligencePanel, type CountryIntelligenceData } from "./CountryIntelligencePanel";
 
 type Exchange = { exchange: string; name: string; currency: string; ytd_usd: number | null; ytd_local: number | null;
   ytd_median_usd: number | null; mcap_usd: number | null; listed: number; priced_today: number; advancers: number; decliners: number;
@@ -10,6 +11,7 @@ type Exchange = { exchange: string; name: string; currency: string; ytd_usd: num
 type Listing = { exchange: string; symbol: string; name: string; sector: string | null; price: number | null; currency: string;
   chg_1d: number | null; ytd_usd: number | null; mcap_usd: number | null };
 type Dashboard = {
+  intelligence: CountryIntelligenceData;
   market: { exchanges: Exchange[]; largest: Listing[]; mcap_usd: number | null } | null;
   rates: {
     policy_rate: { rate: number; date: string | null; date_kind?: string; source: string | null; source_url: string | null } | null;
@@ -171,6 +173,7 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </Block>
         )}
       </div>
+      <CountryIntelligencePanel data={d.intelligence} />
     </div>
   );
 }

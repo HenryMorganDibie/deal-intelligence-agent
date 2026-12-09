@@ -801,23 +801,25 @@ async def _country_dashboard(c: ac.Country, ds: list[dict], parts: tuple) -> dic
 
 @router.get("/api/countries/{code}/dashboard")
 async def country_dashboard_view(code: str) -> dict:
-    """The country page's live blocks: market, rates and currency, investor origin, benchmarks, elections, outlook."""
-    c = _country_or_404(code)
-    return await _country_dashboard(c, deals(), await _country_parts([c.iso2]))
-
-
-@router.get("/api/countries/{code}/intelligence")
-async def country_intelligence_view(code: str) -> dict:
-    """Source-aware macro, capital-flow, opportunity, political and coverage intelligence."""
+    """The country page's live dashboard and expanded source-aware intelligence in one response."""
     from src.engines import country_intelligence as ci
 
     c = _country_or_404(code)
     ds, es = deals(), events()
-    parts = await _country_parts([c.iso2])
-    dashboard = await _country_dashboard(c, ds, parts)
+    dashboard = await _country_dashboard(c, ds, await _country_parts([c.iso2]))
     risk = await run_in_threadpool(country_risk.assess, c)
     current_signals = await run_in_threadpool(country_risk.current_macro_signals, c)
-    return await run_in_threadpool(ci.build, c.iso2, c.iso3, ds, es, risk, current_signals, dashboard)
+    dashboard["intelligence"] = await run_in_threadpool(
+        ci.build, c.iso2, c.iso3, ds, es, risk, current_signals, dashboard
+    )
+    return dashboard
+
+
+@router.get("/api/countries/{code}/intelligence")
+async def country_intelligence_view(code: str) -> dict:
+    """Source-aware intelligence block; reuses the dashboard aggregation and its data contract."""
+    dashboard = await country_dashboard_view(code)
+    return dashboard["intelligence"]
 
 
 @router.get("/api/currencies")
