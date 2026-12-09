@@ -6,11 +6,14 @@ type Metric = {
   previous: { year: number; value: number } | null;
   change: number | null; trend: string; redenominated_in?: number | null;
   history: { year: number; value: number }[];
+  more_recent?: { value: number | null; period: string | null; frequency: string | null; source: string | null; unit: string | null } | null;
 };
 export type CountryIntelligenceData = {
   generated_at: string;
   macro: { source: string; retrieved: string | null; coverage: { available: number; expected: number; share: number };
-    latest_observation_year: number | null; rows: Metric[]; interpretation: string };
+    latest_observation_year: number | null; rows: Metric[];
+    current?: { metric_key: string; label: string | null; value: number | null; unit: string | null; period: string | null; frequency: string | null; source: string | null }[];
+    current_source?: string; interpretation: string };
   capital_flows: {
     current_period: { period_start: string; period_end: string; deal_records: number; deals_with_disclosed_amount: number;
       disclosed_amount_usd: number | null; disclosure_rate: number | null };
@@ -80,7 +83,7 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
           <thead className="text-xs text-[color:var(--muted)]"><tr>
             <th className="py-2 font-normal">Indicator</th><th className="py-2 font-normal">Latest</th>
             <th className="py-2 font-normal">Previous</th><th className="py-2 font-normal">Change</th>
-            <th className="py-2 font-normal">Direction</th>
+            <th className="py-2 font-normal">Direction</th><th className="py-2 font-normal">More recent</th>
           </tr></thead>
           <tbody>{data.macro.rows.map((row) => <tr key={row.indicator} className="border-t hairline">
             <td className="py-2 pr-3">{row.label}<span className="block text-xs text-[color:var(--dim)]">{row.unit}{row.redenominated_in ? ` · currency redenominated in ${row.redenominated_in}; earlier FX values excluded` : ""}</span></td>
@@ -88,9 +91,20 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
             <td className="py-2 kbd">{row.previous ? `${number(row.previous.value)} · ${row.previous.year}` : "n/a"}</td>
             <td className="py-2 kbd">{number(row.change)}</td>
             <td className="py-2 text-xs">{titleCase(row.trend)}</td>
+            <td className="py-2 kbd">{row.more_recent?.value != null ? <>{number(row.more_recent.value)} · {row.more_recent.period}<span className="block text-xs text-[color:var(--dim)]">{row.more_recent.source ?? data.macro.current_source}</span></> : <span className="text-[color:var(--dim)]">None</span>}</td>
           </tr>)}</tbody>
         </table>
       </div>
+      {data.macro.current?.length ? (
+        <div className="mt-4">
+          <p className="text-xs text-[color:var(--muted)]">Current signals, not in the annual series ({data.macro.current_source})</p>
+          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
+            {data.macro.current.map((o) => <li key={o.metric_key} className="rounded-lg border hairline px-3 py-2">
+              {o.label}: <strong>{number(o.value)}</strong> <span className="text-xs text-[color:var(--dim)]">{o.unit ?? ""} · {o.period} · {o.source ?? "source n/a"}</span>
+            </li>)}
+          </ul>
+        </div>
+      ) : null}
       <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation}</p>
     </Panel>
 

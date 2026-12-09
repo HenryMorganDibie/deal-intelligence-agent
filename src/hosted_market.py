@@ -668,14 +668,16 @@ async def countries_compare(codes: str = Query(..., max_length=40)) -> dict:
         macro_rows = {item["indicator"]: item for item in intelligence["macro"]["rows"]}
         gdp = macro_rows.get("NY.GDP.MKTP.KD.ZG") or {}
         inflation = macro_rows.get("FP.CPI.TOTL.ZG") or {}
+        recent_inflation = inflation.get("more_recent") or {}
         fx = macro_rows.get("PA.NUS.FCRF") or {}
         leading_sector = ci.most_specialised_sector(intelligence["opportunities"]["sectors"])
         row.update({
             "macro_coverage": intelligence["coverage"]["macro_coverage"],
             "wdi_gdp_growth": (gdp.get("latest") or {}).get("value"),
             "wdi_gdp_growth_year": gdp.get("observation_year"),
-            "wdi_inflation": (inflation.get("latest") or {}).get("value"),
-            "wdi_inflation_year": inflation.get("observation_year"),
+            "wdi_inflation": recent_inflation.get("value") if recent_inflation else (inflation.get("latest") or {}).get("value"),
+            "wdi_inflation_year": None if recent_inflation else inflation.get("observation_year"),
+            "wdi_inflation_period": recent_inflation.get("period"),
             "wdi_fx_trend": fx.get("trend"),
             "deal_count_change_pct": intelligence["capital_flows"]["deal_count_change_pct"],
             "top_specialised_sector": leading_sector.get("sector") if leading_sector else None,

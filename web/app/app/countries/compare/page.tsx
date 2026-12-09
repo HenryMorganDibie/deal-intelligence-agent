@@ -15,7 +15,7 @@ type Row = {
   market_cap_usd: number | null; policy_rate: number | null; tbill: number | null; stablecoin_premium: number | null;
   currency_depreciation_last_year_pct: number | null; gdp_growth: number | null; inflation: number | null; debt_to_gdp: number | null;
   macro_coverage: number | null; wdi_gdp_growth: number | null; wdi_gdp_growth_year: number | null;
-  wdi_inflation: number | null; wdi_inflation_year: number | null; wdi_fx_trend: string | null;
+  wdi_inflation: number | null; wdi_inflation_year: number | null; wdi_inflation_period?: string | null; wdi_fx_trend: string | null;
   deal_count_change_pct: number | null; top_specialised_sector: string | null; top_sector_specialisation: number | null;
 };
 
@@ -41,7 +41,7 @@ const LINES: [string, (r: Row) => string][] = [
   ["Inflation, this year (IMF)", (r) => plain(r.inflation, "%")],
   ["Government debt, % of GDP (IMF)", (r) => plain(r.debt_to_gdp, "%")],
   ["GDP growth, latest World Bank observation", (r) => r.wdi_gdp_growth == null ? "n/a" : `${plain(r.wdi_gdp_growth, "%")} · ${r.wdi_gdp_growth_year ?? "year n/a"}`],
-  ["Inflation, latest World Bank observation", (r) => r.wdi_inflation == null ? "n/a" : `${plain(r.wdi_inflation, "%")} · ${r.wdi_inflation_year ?? "year n/a"}`],
+  ["Inflation, latest observation", (r) => r.wdi_inflation == null ? "n/a" : `${plain(r.wdi_inflation, "%")} · ${r.wdi_inflation_period ?? r.wdi_inflation_year ?? "period n/a"}`],
   ["Annual FX direction (World Bank)", (r) => r.wdi_fx_trend ?? "n/a"],
   ["Macro data coverage", (r) => pct(r.macro_coverage)],
   ["Deal-count change vs prior 12 months", (r) => plain(r.deal_count_change_pct, "%")],

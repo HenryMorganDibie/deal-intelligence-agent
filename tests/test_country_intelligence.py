@@ -111,3 +111,19 @@ def test_most_specialised_sector_uses_highest_ratio_not_most_deals():
     ]
     assert ci.most_specialised_sector(sectors)["sector"] == "climate_tech"
     assert ci.most_specialised_sector([{"sector": "unknown", "relative_specialisation": None}]) is None
+
+
+def test_current_signals_sit_beside_annual_indicators_when_newer_and_unflagged():
+    snapshot = {"series": {"FP.CPI.TOTL.ZG": {"NGA": {"2023": 24.5, "2024": 33.2}},
+                           "PA.NUS.FCRF": {"NGA": {"2023": 700.0, "2024": 1500.0}}}, "labels": {}}
+    current = {"observations": [
+        {"metric_key": "inflation_cpi_latest_yoy_pct", "value": 18.0, "as_of_period": "2026-08", "frequency": "monthly", "source": "world_bank_gem_signals", "unit": "%"},
+        {"metric_key": "official_exchange_rate_latest_lcu_per_usd", "value": 9999.0, "as_of_period": "2026-09", "inconsistent": True},
+        {"metric_key": "policy_rate_pct", "value": 27.5, "as_of_period": "2026-07-22", "frequency": "irregular", "source": "cbn", "label": "Policy rate"},
+        {"metric_key": "fx_usd_daily", "value": 1480.0, "as_of_period": "2026-11-23", "out_of_date": True}]}
+    rows = {r["indicator"]: r for r in ci.macro_profile("NGA", snapshot, current_signals=current)["rows"]}
+    assert rows["FP.CPI.TOTL.ZG"]["more_recent"]["value"] == 18.0 and rows["FP.CPI.TOTL.ZG"]["latest"]["year"] == 2024
+    assert rows["PA.NUS.FCRF"]["more_recent"] is None                      # flagged inconsistent: never shown
+    assert [o["metric_key"] for o in ci.macro_profile("NGA", snapshot, current_signals=current)["current"]] == ["policy_rate_pct"]
+    older = {"observations": [{"metric_key": "inflation_cpi_latest_yoy_pct", "value": 5.0, "as_of_period": "2024-06"}]}
+    assert {r["indicator"]: r for r in ci.macro_profile("NGA", snapshot, current_signals=older)["rows"]}["FP.CPI.TOTL.ZG"]["more_recent"] is None

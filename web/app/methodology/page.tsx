@@ -278,7 +278,9 @@ export default async function MethodologyPage() {
               months of imports, the current account, external debt and GDP per capita). Each keeps its own observation year, which is
               not the retrieval date, and its direction compares the latest two observations: descriptive, not a forecast. Exchange-rate
               history is cut where a currency was redenominated, so a unit reset is never read as an appreciation. A missing observation is
-              unknown, not zero, and the page shows how many of the seven are available.
+              unknown, not zero, and the page shows how many of the seven are available. Where the Africa API snapshot has a later observation of the same quantity
+              (inflation, the official exchange rate), it is shown beside the annual figure with its own period and source, and is left out when the
+              snapshot itself flags it as out of date or inconsistent; policy rates and daily exchange rates appear as current signals. The annual series is not replaced.
             </p>
             <p>
               Capital flows compare two adjacent 365-day windows: deal records, disclosed amounts (summed only where disclosed), disclosure

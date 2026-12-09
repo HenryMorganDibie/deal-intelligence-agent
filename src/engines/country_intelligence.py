@@ -23,6 +23,30 @@ MACRO_INDICATORS = {
     "NY.GDP.PCAP.CD": {"label": "GDP per capita", "unit": "current US$", "direction": "higher_better"},
 }
 
+# Where the supplemental Africa API snapshot carries a figure for the same quantity as an annual indicator, it is shown
+# beside it when its period is later than the annual observation year. The annual series (history, trend) is unchanged.
+CURRENT_TWINS = {
+    "FP.CPI.TOTL.ZG": "inflation_cpi_latest_yoy_pct",
+    "PA.NUS.FCRF": "official_exchange_rate_latest_lcu_per_usd",
+}
+CURRENT_ONLY = ("policy_rate_pct", "fx_usd_daily", "overnight_interbank_rate_pct", "interbank_7d_rate_pct")
+
+
+def _usable_current(current_signals: dict | None) -> dict[str, dict]:
+    """Observations by metric, leaving out any the snapshot itself flags as out of date or inconsistent."""
+    out: dict[str, dict] = {}
+    for o in (current_signals or {}).get("observations") or []:
+        if o.get("out_of_date") or o.get("inconsistent") or _number(o.get("value")) is None:
+            continue
+        out.setdefault(o.get("metric_key"), o)
+    return out
+
+
+def _period_year(period: Any) -> int | None:
+    head = str(period or "")[:4]
+    return int(head) if head.isdigit() else None
+
+
 def _number(value: Any) -> float | None:
     try:
         n = float(value)
@@ -39,7 +63,7 @@ def _trend(key: str, latest: float | None, previous: float | None) -> str:
     improved = latest > previous if higher_is_better else latest < previous
     return "improving" if improved else "deteriorating"
 
-def macro_profile(iso3: str, snapshot: dict, years: int = 8) -> dict:
+def macro_profile(iso3: str, snapshot: dict, years: int = 8, current_signals: dict | None = None) -> dict:
     """Latest annual observations, a short history and direction-aware changes."""
     series = snapshot.get("series") or {}
     labels = snapshot.get("labels") or {}
@@ -47,6 +71,7 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8) -> dict:
                         for y in ((series.get(key) or {}).get(iso3) or {}) if str(y).isdigit()})
     selected_years = all_years[-max(2, min(years, 20)):]
     rows = []
+    current = _usable_current(current_signals)
     for key, meta in MACRO_INDICATORS.items():
         values = (series.get(key) or {}).get(iso3) or {}
         redenominated_in = None
@@ -69,7 +94,15 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8) -> dict:
             "history": observations,
             "observation_year": latest["year"] if latest else None,
             "redenominated_in": redenominated_in,
+            "more_recent": None,
         })
+        twin = current.get(CURRENT_TWINS.get(key, ""))
+        year = _period_year(twin.get("as_of_period")) if twin else None
+        if twin and year and (latest is None or year > latest["year"]):
+            rows[-1]["more_recent"] = {
+                "value": _number(twin.get("value")), "period": twin.get("as_of_period"), "frequency": twin.get("frequency"),
+                "source": twin.get("source"), "unit": twin.get("unit"),
+            }
     populated = sum(1 for row in rows if row["latest"])
     latest_years = [r["observation_year"] for r in rows if r["observation_year"]]
     return {
@@ -80,6 +113,10 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8) -> dict:
                      "share": round(populated / len(rows), 3) if rows else 0},
         "latest_observation_year": max(latest_years) if latest_years else None,
         "rows": rows,
+        "current": [{"metric_key": k, "label": current[k].get("label") or current[k].get("name"), "value": _number(current[k].get("value")),
+                     "unit": current[k].get("unit"), "period": current[k].get("as_of_period"), "frequency": current[k].get("frequency"),
+                     "source": current[k].get("source")} for k in CURRENT_ONLY if k in current],
+        "current_source": "Africa API (source kept per observation)",
         "interpretation": "Direction compares the latest two available annual observations for each indicator. Different indicators can have different observation years. Direction is descriptive, not a forecast or a composite country rating.",
     }
 
@@ -227,7 +264,7 @@ def build(iso2: str, iso3: str, deals: list[dict], events: list[dict], risk: dic
     from src.engines import country_dashboard as cd
     today = today or date.today()
     snapshot = snapshot if snapshot is not None else __import__("src.engines.country_risk", fromlist=["load_snapshot"]).load_snapshot()
-    macro = macro_profile(iso3, snapshot)
+    macro = macro_profile(iso3, snapshot, current_signals=current_signals)
     capital = capital_flows(iso2, deals, today)
     coverage = data_coverage(iso3, macro, risk)
     coverage["dashboard_datasets"] = {
