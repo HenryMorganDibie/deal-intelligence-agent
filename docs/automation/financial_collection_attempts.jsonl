@@ -1,23 +1,23 @@
 {"last_attempt": "2026-10-15", "market": "africa", "status": "collected", "ticker": "4SI.JO"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "7UP.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "7UP.LG"}
 {"last_attempt": "2026-10-15", "market": "us", "status": "collected", "ticker": "AA"}
-{"last_attempt": "2026-10-15", "market": "africa", "status": "no_annual_data_returned", "ticker": "AADS.GH"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "AAI.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "AADS.GH"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "AAI.NR"}
 {"last_attempt": "2026-10-16", "market": "us", "status": "collected", "ticker": "AAL"}
-{"last_attempt": "2026-10-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "AALR.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "AALR.CA"}
 {"last_attempt": "2026-10-16", "market": "us", "status": "collected", "ticker": "AAON"}
 {"last_attempt": "2026-10-17", "market": "us", "status": "collected", "ticker": "AAPL"}
 {"last_attempt": "2026-10-17", "market": "us", "status": "collected", "ticker": "AB"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABBEYBDS.LG"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABBEYBDS.LG"}
 {"last_attempt": "2026-10-17", "market": "us", "status": "collected", "ticker": "ABBV"}
 {"last_attempt": "2026-10-18", "market": "africa", "status": "collected", "ticker": "ABCTRANS.LG"}
-{"last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABG.GH"}
-{"last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABGZA.JO"}
-{"last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABJC.BV"}
-{"last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABL.JO"}
-{"last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABRD.CA"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABSA.NR"}
-{"last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABSP.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABG.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABGZA.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABJC.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABRD.CA"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-09", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/ABSA-Bank-Kenya-Plc-Audited-Group-Results-for-the-Year-Ended-31-Dec-2025.pdf", "status": "collected", "ticker": "ABSA.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "ABSP.JO"}
 {"last_attempt": "2026-10-18", "market": "africa", "status": "collected", "ticker": "ABUK.CA"}
 {"last_attempt": "2026-10-18", "market": "africa", "status": "collected", "ticker": "ACADEMY.LG"}
 {"last_attempt": "2026-10-18", "market": "africa", "status": "no_annual_data_returned", "ticker": "ACAMD.CA"}
