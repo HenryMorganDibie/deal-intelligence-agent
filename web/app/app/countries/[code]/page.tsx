@@ -107,7 +107,6 @@ function ResearchReport({ markdown }: { markdown: string }) {
 }
 
 /** Newest years first; older years sit behind a toggle so a 16-year record does not push the page down. */
-const HISTORY_ROWS_SHOWN = 6;
 
 /** The seven World Bank series the expanded macro table already shows, with history; the risk inputs table lists the rest. */
 const SHOWN_IN_MACRO_TABLE = new Set(["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "FI.RES.TOTL.MO", "BN.CAB.XOKA.GD.ZS", "DT.DOD.DECT.GN.ZS", "NY.GDP.PCAP.CD"]);
@@ -122,11 +121,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
   const [dealLimit, setDealLimit] = useState(25);
   const [eventOffset, setEventOffset] = useState(0);
   const [eventLimit, setEventLimit] = useState(25);
-  const [historyFailed, setHistoryFailed] = useState(false);
   const [riskHistory, setRiskHistory] = useState<{ year: number; score: number | null; tier: string | null; coverage: number; input_years: Record<string, number>; indicator_count: number }[]>([]);
-  const [showAllHistory, setShowAllHistory] = useState(false);
-  const [marketHistory, setMarketHistory] = useState<{ year: number; deal_records: number; event_records: number; disclosed_deal_value_usd: number; deals_with_official_host: number; events_with_official_host: number; source_links_checked: number; official_host_matched_links: number; dated_records: number }[]>([]);
-  const [marketHistoryNote, setMarketHistoryNote] = useState<string>("");
   const [historyMeta, setHistoryMeta] = useState<{ source: string; source_url: string; retrieved: string | null; method: string; archived_snapshots: { snapshot_date: string; score: number | null; tier: string | null; data_as_of: string | null }[]; snapshot_note: string } | null>(null);
 
   useEffect(() => {
@@ -137,15 +132,13 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
 
   useEffect(() => {
     let cancelled = false;
-    get<{ rows: typeof riskHistory; source: string; source_url: string; retrieved: string | null; method: string; archived_snapshots: { snapshot_date: string; score: number | null; tier: string | null; data_as_of: string | null }[]; snapshot_note: string; market_activity: typeof marketHistory; market_activity_note: string }>(`/api/countries/${encodeURIComponent(params.code)}/history`)
+    get<{ rows: typeof riskHistory; source: string; source_url: string; retrieved: string | null; method: string; archived_snapshots: { snapshot_date: string; score: number | null; tier: string | null; data_as_of: string | null }[]; snapshot_note: string}>(`/api/countries/${encodeURIComponent(params.code)}/history`)
       .then((result) => {
         if (cancelled) return;
         setRiskHistory(result.rows);
-        setMarketHistory(result.market_activity ?? []);
-        setMarketHistoryNote(result.market_activity_note ?? "Activity counts reflect records currently held, not a complete census of transactions.");
         setHistoryMeta({ source: result.source, source_url: result.source_url, retrieved: result.retrieved, method: result.method, archived_snapshots: result.archived_snapshots, snapshot_note: result.snapshot_note });
       })
-      .catch(() => { if (!cancelled) { setHistoryMeta(null); setHistoryFailed(true); } });
+      .catch(() => { if (!cancelled) { setHistoryMeta(null); } });
     return () => { cancelled = true; };
   }, [params.code]);
 
@@ -286,7 +279,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           <section className="panel mt-5 p-4 sm:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3 className="font-medium">Deal flow by year</h3>
-              <span className="text-xs text-[color:var(--dim)]">Deals by announcement year, every year shown; * this year so far; hover for value and events</span>
+              <span className="text-xs text-[color:var(--dim)]">Deals by announcement year, every year shown; * this year so far; hover for value and events, select a bar to list the deals</span>
             </div>
             {profile.by_year.length === 0 ? (
               <p className="mt-4 text-sm text-[color:var(--muted)]">No dated deal records yet. Check coverage before concluding that no deals occurred.</p>
@@ -295,9 +288,12 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
                 <div className="flex h-40 min-w-[32rem] items-end gap-1.5 border-b hairline pb-1">
                   {profile.by_year.map((y) => (
                     <div key={y.year} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
-                      title={`${y.year}${y.partial ? " (so far)" : ""}: ${y.deals} deals, ${y.with_amount} with an amount${y.disclosed_value_usd ? ` (${compactUsd(y.disclosed_value_usd)})` : ""}, ${y.events} events`}>
+                      title={`${y.year}${y.partial ? " (so far)" : ""}: ${y.deals} deals, ${y.with_amount} with an amount${y.disclosed_value_usd ? ` (${compactUsd(y.disclosed_value_usd)})` : ""}, ${y.events} events${y.deals ? "; select to list them" : ""}`}>
                       <span className="text-[10px] text-[color:var(--dim)]">{y.deals || ""}</span>
-                      <div className="w-full max-w-8 rounded-t bg-verified/80" style={{ height: `${Math.max(y.deals ? 4 : 0, (y.deals / maxYearDeals) * 100)}px` }} />
+                      {y.deals ? (
+                        <Link href={`/deals?country=${c.iso2}&since=${y.year}-01-01&until=${y.year}-12-31`} aria-label={`Show the ${y.deals.toLocaleString()} deal records for ${c.name} in ${y.year}`}
+                          className="block w-full max-w-8 rounded-t bg-verified/80 hover:bg-verified" style={{ height: `${Math.max(4, (y.deals / maxYearDeals) * 100)}px` }} />
+                      ) : null}
                     </div>
                   ))}
                 </div>
@@ -438,35 +434,6 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
         </div>
       ) : <p className="mt-3 text-sm text-[color:var(--muted)]">No complete annual country-risk scores are available for this market yet. The chart will begin at the first year all seven weighted components can be calculated.</p>}
 
-      <h2 className="eyebrow mt-12">Historical market activity</h2>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--muted)]">
-        Counts include only dated records currently held. Missing years are omitted because they may reflect missing coverage, not zero activity. Official-host matches verify the publisher domain, not the transaction claim itself.
-      </p>
-      {marketHistory.length > 0 ? (
-        <div className="panel mt-4 overflow-x-auto p-4 sm:p-5">
-          <Table head={["Year", "Deal records", "Corporate events", "Disclosed deal value", "Official-host deals", "Official-host events", "Official links / checked"]} minWidth="60rem">
-            {[...marketHistory].sort((a, b) => b.year - a.year).slice(0, showAllHistory ? undefined : HISTORY_ROWS_SHOWN).map((point) => <tr key={point.year}>
-              <Td className="kbd">
-                {point.deal_records ? <Link href={`/deals?country=${c.iso2}&since=${point.year}-01-01&until=${point.year}-12-31`} className="underline-offset-2 hover:underline" title={`Show the ${point.deal_records.toLocaleString()} deal records for ${c.name} in ${point.year}`}>{point.year}</Link> : point.year}
-              </Td>
-              <Td className="kbd">{point.deal_records.toLocaleString()}</Td>
-              <Td className="kbd">{point.event_records.toLocaleString()}</Td>
-              <Td className="kbd">{point.disclosed_deal_value_usd ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, notation: "compact" }).format(point.disclosed_deal_value_usd) : "Not disclosed"}</Td>
-              <Td className="kbd">{point.deals_with_official_host.toLocaleString()}</Td>
-              <Td className="kbd">{point.events_with_official_host.toLocaleString()}</Td>
-              <Td className="kbd">{point.official_host_matched_links} / {point.source_links_checked}</Td>
-            </tr>)}
-          </Table>
-          {marketHistory.length > HISTORY_ROWS_SHOWN ? (
-            <button type="button" onClick={() => setShowAllHistory((v) => !v)} aria-expanded={showAllHistory}
-              className="mt-3 text-[0.8125rem] text-verified hover:underline">
-              {showAllHistory ? "Show recent years only" : `Show all ${marketHistory.length} years`}
-            </button>
-          ) : null}
-          <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)]">{marketHistoryNote}</p>
-        </div>
-      ) : <p className="mt-3 text-sm text-[color:var(--muted)]">{historyFailed ? "The activity timeline could not be loaded. Reload the page to try again." : "No dated deal/event records are currently available for a historical activity timeline."}</p>}
-
       <h2 className="eyebrow mt-12">Country risk components</h2>
       <p className="mt-2 text-[0.8125rem] text-[color:var(--dim)]">{risk.method}</p>
       {risk.partial ? <p className="mt-2 text-[0.8125rem] text-[color:var(--muted)]">Partial score: no recent data for {(risk.missing_components ?? []).map(words).join(", ")}. The score averages the other components, so it can understate risk if the missing ones are weak.{risk.redenominated ? ` The currency was redenominated in ${risk.redenominated}, so there is no annual depreciation figure for that year.` : ""}</p> : null}
@@ -487,11 +454,11 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
         These observations are shown separately from the annual World Bank risk inputs. Each value keeps its source, frequency and reporting period; current signals do not silently overwrite the annual score.
       </p>
       <div className="panel mt-3 p-4">
-        {d.current_signals.observations.length ? (
+        {d.current_signals.observations.some((item) => item.metric_key !== "policy_rate_pct") ? (
           <>
             <div className="overflow-x-auto">
               <Table head={["Signal", "Value", "Frequency", "Period", "Source"]} minWidth="42rem">
-                {d.current_signals.observations.map((item, i) => (
+                {d.current_signals.observations.filter((item) => item.metric_key !== "policy_rate_pct").map((item, i) => (
                   <tr key={`${item.metric_key}-${item.as_of_period ?? "unknown"}-${i}`}>
                     <Td>{item.label ?? item.name}{item.location_name ? <span className="block text-xs text-[color:var(--dim)]">{item.location_name}</span> : null}
                       {item.inconsistent ? <span className="block text-xs text-[color:var(--muted)]">Disagrees with the daily rate by more than half; treat with caution</span> : null}</Td>

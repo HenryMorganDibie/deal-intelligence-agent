@@ -105,9 +105,9 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
                   <p className="text-[0.75rem] text-[color:var(--dim)]">{rates.policy_rate.date}{rates.policy_rate.source ? ` · ${rates.policy_rate.source}` : ""}{rates.policy_rate.date_kind === "observation" ? " · unconfirmed" : ""}</p></div>
               )}
               {rates.stablecoin && (
-                <div><p className="text-[0.75rem] text-[color:var(--muted)]">Dollar: official vs stablecoin</p>
-                  <p className="font-semibold">{rates.stablecoin.official_per_usd?.toLocaleString("en-US") ?? "n/a"} · {rates.stablecoin.rate.toLocaleString("en-US")}</p>
-                  <p className="text-[0.75rem] text-[color:var(--dim)]">Premium {pct(rates.stablecoin.premium)} ({rates.stablecoin.pair})</p></div>
+                <div><p className="text-[0.75rem] text-[color:var(--muted)]">Dollar on the stablecoin market</p>
+                  <p className="font-semibold">{rates.stablecoin.rate.toLocaleString("en-US")}</p>
+                  <p className="text-[0.75rem] text-[color:var(--dim)]">Premium {pct(rates.stablecoin.premium)} over the official rate ({rates.stablecoin.pair})</p></div>
               )}
             </div>
             {rates.tbills && rates.tbills.rows.length > 0 && (
