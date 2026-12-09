@@ -280,7 +280,7 @@ export default async function MethodologyPage() {
               history is cut where a currency was redenominated, so a unit reset is never read as an appreciation. A missing observation is
               unknown, not zero, and the page shows how many of the seven are available. Where the Africa API snapshot has a later observation of the same quantity
               (inflation, the official exchange rate), it is shown beside the annual figure with its own period and source, and is left out when the
-              snapshot itself flags it as out of date or inconsistent; policy rates and daily exchange rates appear as current signals. The annual series is not replaced.
+              snapshot itself flags it as out of date or inconsistent; policy rates and daily exchange rates are listed separately as more frequent signals. The annual series is not replaced.
             </p>
             <p>
               Capital flows compare two adjacent 365-day windows: deal records, disclosed amounts (summed only where disclosed), disclosure

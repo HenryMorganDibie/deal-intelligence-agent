@@ -124,6 +124,5 @@ def test_current_signals_sit_beside_annual_indicators_when_newer_and_unflagged()
     rows = {r["indicator"]: r for r in ci.macro_profile("NGA", snapshot, current_signals=current)["rows"]}
     assert rows["FP.CPI.TOTL.ZG"]["more_recent"]["value"] == 18.0 and rows["FP.CPI.TOTL.ZG"]["latest"]["year"] == 2024
     assert rows["PA.NUS.FCRF"]["more_recent"] is None                      # flagged inconsistent: never shown
-    assert [o["metric_key"] for o in ci.macro_profile("NGA", snapshot, current_signals=current)["current"]] == ["policy_rate_pct"]
     older = {"observations": [{"metric_key": "inflation_cpi_latest_yoy_pct", "value": 5.0, "as_of_period": "2024-06"}]}
     assert {r["indicator"]: r for r in ci.macro_profile("NGA", snapshot, current_signals=older)["rows"]}["FP.CPI.TOTL.ZG"]["more_recent"] is None

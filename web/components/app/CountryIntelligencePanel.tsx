@@ -12,7 +12,6 @@ export type CountryIntelligenceData = {
   generated_at: string;
   macro: { source: string; retrieved: string | null; coverage: { available: number; expected: number; share: number };
     latest_observation_year: number | null; rows: Metric[];
-    current?: { metric_key: string; label: string | null; value: number | null; unit: string | null; period: string | null; frequency: string | null; source: string | null }[];
     current_source?: string; interpretation: string };
   capital_flows: {
     current_period: { period_start: string; period_end: string; deal_records: number; deals_with_disclosed_amount: number;
@@ -95,17 +94,7 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
           </tr>)}</tbody>
         </table>
       </div>
-      {data.macro.current?.length ? (
-        <div className="mt-4">
-          <p className="text-xs text-[color:var(--muted)]">Current signals, not in the annual series ({data.macro.current_source})</p>
-          <ul className="mt-2 grid gap-2 text-sm sm:grid-cols-2">
-            {data.macro.current.map((o) => <li key={o.metric_key} className="rounded-lg border hairline px-3 py-2">
-              {o.label}: <strong>{number(o.value)}</strong> <span className="text-xs text-[color:var(--dim)]">{o.unit ?? ""} · {o.period} · {o.source ?? "source n/a"}</span>
-            </li>)}
-          </ul>
-        </div>
-      ) : null}
-      <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation}</p>
+      <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation} Policy rates, daily exchange rates and interbank rates are listed under More frequent macro signals below.</p>
     </Panel>
 
     <div className="grid gap-4 lg:grid-cols-2">

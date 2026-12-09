@@ -29,7 +29,6 @@ CURRENT_TWINS = {
     "FP.CPI.TOTL.ZG": "inflation_cpi_latest_yoy_pct",
     "PA.NUS.FCRF": "official_exchange_rate_latest_lcu_per_usd",
 }
-CURRENT_ONLY = ("policy_rate_pct", "fx_usd_daily", "overnight_interbank_rate_pct", "interbank_7d_rate_pct")
 
 
 def _usable_current(current_signals: dict | None) -> dict[str, dict]:
@@ -113,9 +112,6 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8, current_signals: di
                      "share": round(populated / len(rows), 3) if rows else 0},
         "latest_observation_year": max(latest_years) if latest_years else None,
         "rows": rows,
-        "current": [{"metric_key": k, "label": current[k].get("label") or current[k].get("name"), "value": _number(current[k].get("value")),
-                     "unit": current[k].get("unit"), "period": current[k].get("as_of_period"), "frequency": current[k].get("frequency"),
-                     "source": current[k].get("source")} for k in CURRENT_ONLY if k in current],
         "current_source": "Africa API (source kept per observation)",
         "interpretation": "Direction compares the latest two available annual observations for each indicator. Different indicators can have different observation years. Direction is descriptive, not a forecast or a composite country rating.",
     }
