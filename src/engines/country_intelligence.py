@@ -177,3 +177,83 @@ def stress_scenarios(risk: dict | None) -> dict:
                            "illustrative_score": round(max(0, min(100, score + s["assumed_score_change"])), 1)}
                           for s in shocks],
             "methodology": "Mechanical sensitivity to an assumed change in the existing 0–100 score. These shocks are user-independent illustrations, not modelled macroeconomic forecasts, probabilities or investment recommendations."}
+
+
+def opportunity_signals(iso2: str, deals: list[dict], today: date) -> dict:
+    """Compare recorded sector mix with Africa; descriptive signals, not investment recommendations."""
+    since = (today - timedelta(days=365)).isoformat()
+    recent = [d for d in deals if since <= str(d.get("announced") or "")[:10] <= today.isoformat()]
+    local = [d for d in recent if iso2 in (d.get("countries") or [d.get("country")])]
+    africa_mix = Counter(d.get("sector") for d in recent if d.get("sector"))
+    local_mix = Counter(d.get("sector") for d in local if d.get("sector"))
+    africa_n, local_n = sum(africa_mix.values()), sum(local_mix.values())
+    sectors = []
+    for sector, count in local_mix.most_common(10):
+        local_share = count / local_n if local_n else None
+        africa_share = africa_mix[sector] / africa_n if africa_n else None
+        sectors.append({
+            "sector": sector, "country_deals": count,
+            "country_share": round(local_share, 4) if local_share is not None else None,
+            "africa_share": round(africa_share, 4) if africa_share is not None else None,
+            "relative_specialisation": round(local_share / africa_share, 2)
+                if local_share is not None and africa_share else None,
+            "disclosed_deals": sum(1 for d in local if d.get("sector") == sector and _number(d.get("amount_usd")) is not None),
+        })
+    return {
+        "period": {"since": since, "until": today.isoformat()},
+        "country_deal_records": len(local), "africa_deal_records": len(recent),
+        "sectors": sectors,
+        "methodology": "Sector share in this country's recorded deals divided by the sector share in recorded African deals. This is descriptive specialisation, not a measure of market size, expected returns or suitability.",
+    }
+
+
+def build(iso2: str, iso3: str, deals: list[dict], events: list[dict], risk: dict,
+          current_signals: dict, dashboard: dict, today: date | None = None,
+          snapshot: dict | None = None) -> dict:
+    """Assemble source-aware country intelligence using already-loaded platform datasets."""
+    from src.engines import country_dashboard as cd
+    today = today or date.today()
+    snapshot = snapshot if snapshot is not None else __import__("src.engines.country_risk", fromlist=["load_snapshot"]).load_snapshot()
+    macro = macro_profile(iso3, snapshot)
+    capital = capital_flows(iso2, deals, today)
+    coverage = data_coverage(iso3, macro, risk)
+    coverage["dashboard_datasets"] = {
+        "exchange_market": bool(dashboard.get("market")),
+        "policy_rate": bool((dashboard.get("rates") or {}).get("policy_rate")),
+        "treasury_bills": bool((dashboard.get("rates") or {}).get("tbills")),
+        "local_stablecoin_fx": bool((dashboard.get("rates") or {}).get("stablecoin")),
+        "imf_outlook": bool(dashboard.get("outlook")),
+        "higher_frequency_signals": bool((current_signals or {}).get("observations")),
+    }
+    coverage["note"] = "Availability is not completeness or accuracy. Missing data is not interpreted as zero."
+    since = (today - timedelta(days=180)).isoformat()
+    recent_events = [e for e in events if iso2 in (e.get("countries") or [e.get("country")])
+                     and since <= str(e.get("day") or "")[:10] <= today.isoformat()]
+    political = {
+        "period": {"since": since, "until": today.isoformat()},
+        "monitored_events": len(recent_events),
+        "event_types": [{"type": k, "count": v} for k, v in Counter(e.get("signal_type") or "unclassified" for e in recent_events).most_common()],
+        "elections": dashboard.get("elections") or cd.elections(iso2, today),
+        "recent_events": sorted(recent_events, key=lambda e: e.get("day") or "", reverse=True)[:10],
+        "interpretation": "Monitored events and elections are an evidence feed, not a comprehensive political-risk measure. Event volume is not a proxy for instability.",
+    }
+    return {
+        "country": {"iso2": iso2, "iso3": iso3},
+        "generated_at": today.isoformat(),
+        "macro": macro,
+        "capital_flows": capital,
+        "opportunities": opportunity_signals(iso2, deals, today),
+        "political": political,
+        "coverage": coverage,
+        "trade": {"status": "not_available", "reason": "No validated country-normalised bilateral trade time series is currently ingested. No trade values are estimated."},
+        "sovereign_debt": {"status": "partial", "available": ["World Bank external debt stocks (% of GNI)", "IMF government gross debt (% of GDP) where available"],
+                           "missing": ["Sovereign bond issuance and maturity schedules", "Debt-service calendar", "Domestic versus external issuance breakdown"]},
+        "scenarios": stress_scenarios(risk),
+        "imf_outlook": dashboard.get("outlook"),
+        "sources": [
+            {"name": "World Bank World Development Indicators", "url": "https://data.worldbank.org/"},
+            {"name": "World Bank Worldwide Governance Indicators", "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators"},
+            {"name": "IMF World Economic Outlook", "url": "https://www.imf.org/en/Publications/WEO"},
+            {"name": "Deal Intelligence transaction records", "url": "/deals"},
+        ],
+    }
