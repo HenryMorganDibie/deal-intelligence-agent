@@ -892,7 +892,7 @@ async def deal_search(q: str = "", country: Optional[str] = None, type: Optional
         n = len(provenance.stories(d.get("sources") or []))
         row = {**d, "independent_stories": n, "verification": "corroborated" if n >= 2 else "single source"}
         # Surface the same deterministic quality checks to researchers in every search, not only dated roundups.
-        row["review_flags"] = deal_sanity.flags(d, matching)
+        row["review_flags"] = deal_sanity.flags(row, matching)
         out.append(row)
     return {"total_in_database": len(ds), "total_matching": total_matching, "offset": offset,
             "limit": limit, "count": len(out), "deals": out}
