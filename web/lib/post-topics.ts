@@ -1,13 +1,14 @@
 import { usd } from "../components/app/ui";
 import type { Deal } from "./market";
 import { electionOn } from "./elections";
+import { sourceHeadline, truncate } from "./source-headline";
 import { billYield, countryName, latestBills, pct, type Instruments, type Overview } from "./market-public";
 
 /* What each post's page and preview card show. The same function feeds both, so the card always matches the page
  * and the post: the movers post previews the movers, the bill post the yields, the roundup the day's deals.
  * Figures come from the platform's snapshots; a one-day move beyond 30% is left out, as in the post drafts. */
 
-export type TopicRow = { name: string; note?: string; value: string; tone?: "up" | "down" | "plain" };
+export type TopicRow = { name: string; note?: string; value: string; tone?: "up" | "down" | "plain"; headline?: { title: string; publisher: string | null } };
 /** kicker: a line above the figures that ties the day to an event, such as the countdown to an election. */
 export type Topic = { pill: string; title: string; intro: string; rows: TopicRow[]; more: { href: string; label: string }; kicker?: string };
 
@@ -117,10 +118,22 @@ export function topDeals(deals: Deal[], n: number): Deal[] {
   return out;
 }
 
-export const dealRow = (d: Deal): TopicRow => ({
-  name: d.target!, note: [TYPE[d.deal_type] ?? "Deal", countryName(d.country)].filter(Boolean).join(" · "),
-  value: d.amount_usd ? usd(d.amount_usd) : "undisclosed", tone: "plain",
-});
+export const dealRow = (d: Deal): TopicRow => {
+  const h = sourceHeadline(d.sources);
+  return {
+    name: d.target!, note: [TYPE[d.deal_type] ?? "Deal", countryName(d.country)].filter(Boolean).join(" · "),
+    value: d.amount_usd ? usd(d.amount_usd) : "undisclosed", tone: "plain",
+    ...(h ? { headline: { title: h.title, publisher: h.publisher } } : {}),
+  };
+};
+
+/** One sentence for a link preview: the largest deal and the headline it was reported under, from the stored source. */
+export function leadLine(rows: TopicRow[], more: number): string | null {
+  const r = rows.find((x) => x.headline);
+  if (!r?.headline) return null;
+  const who = r.headline.publisher ? ` (${r.headline.publisher})` : "";
+  return `${r.name}, ${r.value}: “${truncate(r.headline.title, 110)}”${who}${more > 0 ? `, and ${more} more deal${more === 1 ? "" : "s"}` : ""}.`;
+}
 
 export function roundupTopic(deals: Deal[], label: string): Topic {
   return { pill: "Deal roundup", title: `African deals, ${label}`, intro: "The largest deals tracked, one per company, each with its sources.",

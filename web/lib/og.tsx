@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { API_CONFIGURED, apiHeaders, apiUrl } from "./api-base";
+import { truncate } from "./source-headline";
 
 /* Shared pieces for the link-preview cards (1200x630): the brand frame, fonts and a timed API fetch, so each post's
  * card looks like the same publication while showing its own figures. */
@@ -69,7 +70,7 @@ export function Frame({ pill, title, body, foot, kicker }: { pill: string; title
 }
 
 /** A list row: a name on the left, a figure on the right, optionally coloured by direction. */
-export function Row({ name, note, value, tone, max = 30 }: { name: string; note?: string; value: string; tone?: "up" | "down" | "plain"; max?: number }) {
+export function Row({ name, note, value, tone, max = 30, headline }: { name: string; note?: string; value: string; tone?: "up" | "down" | "plain"; max?: number; headline?: { title: string; publisher: string | null } }) {
   name = name.length > max ? `${name.slice(0, max - 1).trimEnd()}…` : name;
   const color = tone === "up" ? C.accent : tone === "down" ? C.down : C.text;
   return (
@@ -77,6 +78,11 @@ export function Row({ name, note, value, tone, max = 30 }: { name: string; note?
       <div style={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
         <div style={{ display: "flex", fontFamily: "Display", fontSize: 30, fontWeight: 600 }}>{name}</div>
         {note ? <div style={{ display: "flex", fontSize: 19, color: C.muted, marginTop: 2 }}>{note}</div> : null}
+        {headline ? (
+          <div style={{ display: "flex", fontSize: 18, color: C.text, marginTop: 4, opacity: 0.85 }}>
+            {`“${truncate(headline.title, 82)}”${headline.publisher ? ` · ${truncate(headline.publisher, 20)}` : ""}`}
+          </div>
+        ) : null}
       </div>
       <div style={{ display: "flex", fontFamily: "Display", fontSize: 34, fontWeight: 600, color }}>{value}</div>
     </div>

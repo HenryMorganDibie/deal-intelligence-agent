@@ -28,7 +28,7 @@ export default async function Image(props: { params: Promise<{ day: string }> })
               ))}
             </div>
             <div style={{ display: "flex", flexDirection: "column", marginTop: 10 }}>
-              {t.rows.slice(0, 3).map((r) => <Row key={r.name} {...r} max={40} />)}
+              {t.rows.slice(0, 2).map((r) => <Row key={r.name} {...r} max={40} />)}
             </div>
           </div>
         } />
