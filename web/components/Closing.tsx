@@ -87,7 +87,8 @@ export function SiteFooter() {
           <p className="mt-4 max-w-xs text-[0.8125rem] leading-relaxed text-[color:var(--muted)]">
             Deal intelligence for African markets. Research tooling, not investment advice.
           </p>
-          <ul className="mt-5 flex items-center gap-3" aria-label="Deal Intelligence on social media">
+          <p className="eyebrow mt-5">Follow us</p>
+          <ul className="mt-3 flex items-center gap-3" aria-label="Deal Intelligence on social media">
             <li>
               <a
                 href={SOCIAL.linkedin}
