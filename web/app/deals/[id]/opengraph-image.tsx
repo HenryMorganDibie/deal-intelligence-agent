@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { API_CONFIGURED, apiHeaders, apiUrl } from "../../../lib/api-base";
+import { sourceHeadline, truncate } from "../../../lib/source-headline";
 
 /* The link-preview card for one deal (X, LinkedIn, WhatsApp, Slack): what happened, to whom, for how much, where,
  * and how many sources report it, from the stored record only. A crawler always gets an image: every fetch has a
@@ -95,7 +96,8 @@ export default async function Image(props: { params: Promise<{ id: string }> }) 
     ...(body ? [{ name: "Body", data: body, weight: 400 as const, style: "normal" as const }] : []),
   ];
   const name = d?.target ?? d?.headline ?? "African deal flow, every source linked";
-  const nameSize = name.length > 34 ? 52 : name.length > 22 ? 64 : 78;
+  const nameSize = name.length > 34 ? 46 : name.length > 22 ? 58 : 70;
+  const reported = sourceHeadline(d?.sources);
   const where = countryName(d?.country ?? null);
   const kind = d ? TYPE[d.deal_type ?? ""] ?? "Deal" : "Deal Intelligence";
   const who = d ? parties(d) : "Private-market deals across all 54 African countries";
@@ -122,11 +124,21 @@ export default async function Image(props: { params: Promise<{ id: string }> }) 
         <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", marginBottom: "auto" }}>
           <div style={{ display: "flex", fontFamily: "Display", fontSize: nameSize, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>{name}</div>
           {d?.amount_usd ? (
-            <div style={{ display: "flex", marginTop: 18, fontFamily: "Display", fontSize: 92, fontWeight: 600, color: C.accent, letterSpacing: -3 }}>
+            <div style={{ display: "flex", marginTop: 18, fontFamily: "Display", fontSize: 80, fontWeight: 600, color: C.accent, letterSpacing: -3 }}>
               {usd(d.amount_usd)}
             </div>
           ) : null}
-          {who ? <div style={{ display: "flex", marginTop: 16, fontSize: 30, color: C.muted }}>{who}</div> : null}
+          {who ? <div style={{ display: "flex", marginTop: 14, fontSize: 28, color: C.muted }}>{who}</div> : null}
+          {reported ? (
+            <div style={{ display: "flex", flexDirection: "column", marginTop: 26, paddingLeft: 22, borderLeft: `3px solid ${C.accent}` }}>
+              <div style={{ display: "flex", fontSize: 18, letterSpacing: 2, color: C.faint }}>
+                {`REPORTED BY ${(reported.publisher ?? "SOURCE").toUpperCase()}${reported.more ? ` · +${reported.more} MORE` : ""}`}
+              </div>
+              <div style={{ display: "flex", marginTop: 8, fontSize: 28, lineHeight: 1.25, color: C.text }}>
+                {`“${truncate(reported.title, 130)}”`}
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div style={{ display: "flex", alignItems: "center", borderTop: `1px solid ${C.line}`, paddingTop: 22, fontSize: 22, color: C.muted }}>

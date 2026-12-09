@@ -7,6 +7,7 @@ import { Container } from "../../../components/primitives";
 import { Stat, usd, words } from "../../../components/app/ui";
 import { apiHeaders, apiUrl } from "../../../lib/api-base";
 import { distinctSources, type Deal, type FieldAccuracy, type Verification } from "../../../lib/market";
+import { sourceHeadline, truncate } from "../../../lib/source-headline";
 import { VerificationPanel } from "../../../components/app/Verification";
 
 /**
@@ -65,7 +66,10 @@ export async function generateMetadata(props: { params: Promise<{ id: string }> 
   const d = data.deal;
   const where = country(d.country);
   const title = `${d.target ?? d.headline}${d.amount_usd ? `: ${usd(d.amount_usd)}` : ""} ${words(d.deal_type).toLowerCase()} | Deal Intelligence`;
-  const description = `${sentence(d)}${where ? ` ${where}.` : ""} Reported ${d.announced ?? ""}, with ${d.sources.length} source${d.sources.length === 1 ? "" : "s"}.`;
+  const reported = sourceHeadline(d.sources);
+  const description = reported
+    ? `${sentence(d)}${where ? ` ${where}.` : ""} ${reported.publisher ?? "Source"}: “${truncate(reported.title, 120)}”${reported.more ? ` and ${reported.more} more` : ""}.`
+    : `${sentence(d)}${where ? ` ${where}.` : ""} Reported ${d.announced ?? ""}, with ${d.sources.length} source${d.sources.length === 1 ? "" : "s"}.`;
   const image = `/deals/${d.id}/opengraph-image`;
   return {
     title,
