@@ -892,7 +892,7 @@ async def deal_search(q: str = "", country: Optional[str] = None, type: Optional
         n = len(provenance.stories(d.get("sources") or []))
         row = {**d, "independent_stories": n, "verification": "corroborated" if n >= 2 else "single source"}
         # Surface the same deterministic quality checks to researchers in every search, not only dated roundups.
-        row["review_flags"] = deal_sanity.flags(row, matching)
+        row["review_flags"] = deal_sanity.display_flags(row, matching)
         out.append(row)
     return {"total_in_database": len(ds), "total_matching": total_matching, "offset": offset,
             "limit": limit, "count": len(out), "deals": out}
@@ -993,7 +993,7 @@ async def deal(deal_id: str, comparables: bool = True) -> dict:
     if d is None or not deals_mod.is_visible(d) or deals_mod.is_investment_opportunity(d):
         raise HTTPException(404, "Deal not found.")
     from src.engines import deal_sanity
-    return {"deal": {**d, "review_flags": deal_sanity.flags(d, deals())}, "verification": provenance.verify(d),
+    return {"deal": {**d, "review_flags": deal_sanity.display_flags(d, deals())}, "verification": provenance.verify(d),
             "field_accuracy": _field_accuracy(),
             "parties": [{"name": n, "role": r} for n, r in investors.parties(d)],
             "comparables": deals_mod.comparables(deals(), sector=d.get("sector"), country=d.get("country"),
@@ -2531,7 +2531,7 @@ def _deal_summary(d: dict, others: list[dict] = ()) -> dict:
     from src.engines import deal_sanity
     return {**{k: d.get(k) for k in ("id", "announced", "deal_type", "stage", "target", "buyer", "seller", "amount_usd",
                                      "country", "headline", "excluded", "reviewed_on")},
-            "review_flags": deal_sanity.flags(d, others)}
+            "review_flags": deal_sanity.display_flags(d, others)}
 
 
 @router.post("/api/admin/deals/find")
@@ -2549,8 +2549,8 @@ async def admin_find_deals(request: Request) -> Response:
     elif q.casefold() in {"review", "needs review"}:
         # Queue discovery uses local field-quality checks first; full duplicate checks are added to the returned page.
         from src.engines import deal_sanity
-        rows = [d for d in all_deals if deal_sanity.flags(d)]
-        rows.sort(key=lambda d: (len(deal_sanity.flags(d)), d.get("announced") or ""), reverse=True)
+        rows = [d for d in all_deals if deal_sanity.display_flags(d)]
+        rows.sort(key=lambda d: (len(deal_sanity.display_flags(d)), d.get("announced") or ""), reverse=True)
     else:
         words = q.lower().split()
         for d in all_deals:
