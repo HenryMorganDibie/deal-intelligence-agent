@@ -45,12 +45,6 @@ def flags(d: dict, others: list[dict] = ()) -> list[str]:
             out.append(f"'{p}' is a place, not a company")
             break
     target = deals_mod.normalise_name(d.get("target"))
-    if not d.get("country") and not (d.get("countries") or []):
-        out.append("country is not identified")
-    if not d.get("sector"):
-        out.append("sector is not classified")
-    if d.get("deal_type") == "equity_funding" and _DEBT_LANGUAGE.search(d.get("headline") or ""):
-        out.append("headline contains debt or project-finance language; check the deal type")
     if target and any(deals_mod.normalise_name(i) == target for i in d.get("investors") or []):
         out.append("the company is listed as its own investor")
     usd = d.get("amount_usd") or 0
@@ -75,6 +69,18 @@ def flags(d: dict, others: list[dict] = ()) -> list[str]:
     return out
 
 
+def display_flags(d: dict, others: list[dict] = ()) -> list[str]:
+    """Research-facing quality signals; unlike flags(), these do not hold records back from editorial drafts."""
+    out = flags(d, others)
+    if not d.get("country") and not (d.get("countries") or []):
+        out.append("country is not identified")
+    if not d.get("sector"):
+        out.append("sector is not classified")
+    if d.get("deal_type") == "equity_funding" and _DEBT_LANGUAGE.search(d.get("headline") or ""):
+        out.append("headline contains debt or project-finance language; check the deal type")
+    return out
+
+
 def review(deals: list[dict]) -> dict[str, list[str]]:
-    """{deal id: reasons} for every flagged deal among those given."""
+    """{deal id: reasons} for every editorial hold-back flag among those given."""
     return {d["id"]: r for d in deals if (r := flags(d, deals))}
