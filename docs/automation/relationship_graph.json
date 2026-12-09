@@ -2823,6 +2823,14 @@
     "wealth and properties": {
       "name": "Wealth and Properties",
       "kind": "organization"
+    },
+    "west china cement": {
+      "name": "West China Cement",
+      "kind": "organization"
+    },
+    "afrisam": {
+      "name": "AfriSam",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -9945,6 +9953,11 @@
           "title": "Toyota Tsusho takes stake in Namibian green iron producer HyIron",
           "publisher": "energynews.pro",
           "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxONHV5WjIybThWcDhraHJxRVB1VnNTZUlzTWNMNk5sMHFfWnFYOHFDVHIxZHAycUQ5dEtKcVhNUG9pc0I5WGVMS0xGNHc2LW5hc282TFItek95M2dtOHB3MXpOTm8yTWd6c0pWcWdHNlFuNHhaRWlnSnZVNmFKZExEeHBkMFVEVGxEVW05UWUwaXFydW5u?oc=5"
+        },
+        {
+          "title": "Toyota Tsusho takes stake in Namibia’s HyIron to scale up green iron production",
+          "publisher": "Green Building Africa",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcXVpYTRQT3lwdUkwdlozWFJiaXNHUzJ2alhnNWx3NDBlNU1vMzd6ZzZDSWx5dFMzcVdHdktQMjE3Z1BVYmc2cU12UUdBVEdPQmVSa2RKYjlzUE5ydm02cmFCZzZGaUg3N2J5TVotOVNnMWh4MGtscVRlaGNQMkZWdE5ndm40bDVwbUN1UTZkMFE2aW9wazZxaklqcDJkbmhOcUIxVGJBZE10SU9VTW1yZkQwVVFjaW9Z?oc=5"
         }
       ]
     },
@@ -10116,6 +10129,11 @@
           "title": "Sonatel buys 35% of Gambia's Comium, eyes full control",
           "publisher": "Dealroom",
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTkFMYk5JeGRhRmVDbFZYNDI5eGd3Y1RPOFp1Vl82dXhHNDlBaEFhS3diN21IcjZhZWN4Q0h2M2dWdm1JckNoeHc0Y0E2LW5vbEZBbUlvMjBpTWU1ajBUdU9ISWZ3dUFFempxOVpBOXNZZ1BFcHh4QXdPQTNTSlRJSXlBOUNxb3BTRVhOckg2Zw?oc=5"
+        },
+        {
+          "title": "Sonatel buys 35% of Gambian telecoms operator Comium",
+          "publisher": "Punch Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5YZlllLXlqZG9oUm82SWQ3bDdPUXlVbTh1Znl3bm1weUwwUXp0M1lzX0xCTWJWSUNyakVZVFJRcGFBT0JZQ3AzWEN2SXNZVWk1Mldmck82NEU3Y1pITl9CMTgyNHdWaTBNbTBlQzFaU2t5Q19LRl9DMTBLZGo?oc=5"
         }
       ]
     },
@@ -10217,7 +10235,21 @@
           "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbUFoVVYyTC0zOXhRaHA3WXZ0MDZWTkNmbzM4bWxSUTZGMElyTXZPVDJEQmlHRUt1NDE0RlRocFc1S2NzQWN3RlBoRnJNWDZrd0k0Umd3aDlKTVd1YmhZb2cxdURsSjZyYnE0NjllOUdpREYxYlMxbUFubUlHS1k0ZzBEZC1ZQkNtcVFCd0lGclpGbFpfUTcxZDByM1hWdXFGaUtKd2VuZ2lRcXJERElZTHp3Yl9OaFZsd0pMYjNrWnNiQlk?oc=5"
         }
       ]
+    },
+    "ebe51e0e301d328948e3": {
+      "id": "ebe51e0e301d328948e3",
+      "from": "west china cement",
+      "to": "afrisam",
+      "type": "acquisition",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "West China Cement completes takeover of South Africa’s AfriSam",
+          "publisher": "Green Building Africa",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPa2pQVFliSm45N2hodTdXdkpyVWxVVXRwTkVUMFUtVThnN0RXNUc2Q3I0N2dwNlBXeV8xNi1HbVNQTkppdHgzVVNFcm5NQmtERld1QmJFT3ZQTjdtSGpWTHVJR3BaeGI1azBfbzFXMUJMeldDZGh5QmFBc0RkZ0FOcUlUd3dIMl9vdGY5cmtfZEhNekNGbVJObWZjR1otR1FGa3c?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-09T00:57:07.900377+00:00"
+  "updated_at": "2026-12-09T02:33:30.921856+00:00"
 }
