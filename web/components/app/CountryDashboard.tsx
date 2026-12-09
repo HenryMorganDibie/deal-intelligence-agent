@@ -65,6 +65,8 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
   if (failed) return null;
   if (!d) return <p className="mt-8 text-sm text-[color:var(--muted)]">Loading markets, rates and investors…</p>;
   const { market, rates, investor_origin: origin, benchmarks: b, elections, outlook } = d;
+  // Inflation is in the macroeconomic table above (Africa API, or the IMF estimate where it has none), so it is not repeated here.
+  const outlookRows = (outlook?.rows ?? []).filter((r) => r.indicator !== "PCPIPCH");
 
   return (
     <div className="mt-10 space-y-4">
@@ -148,11 +150,11 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           )}
         </Block>
 
-        {outlook && (
+        {outlookRows.length > 0 && outlook && (
           <Block title="IMF outlook" note={<>Figures from {outlook.projected_from} on are IMF projections. Source: <a className="underline" href={outlook.source_url} target="_blank" rel="noreferrer">{outlook.source}</a>.</>}>
             <table className="w-full text-left text-[0.8125rem]">
               <thead className="text-[color:var(--muted)]"><tr><th className="py-1 font-normal" />{outlook.years.map((y) => <th key={y} className="py-1 font-normal">{y}{y >= outlook.projected_from ? "*" : ""}</th>)}</tr></thead>
-              <tbody>{outlook.rows.map((r) => (
+              <tbody>{outlookRows.map((r) => (
                 <tr key={r.indicator} className="border-t hairline"><td className="py-1.5 pr-2">{r.label}</td>
                   {outlook.years.map((y) => <td key={y} className="py-1.5">{r.values[y] ?? "n/a"}</td>)}</tr>
               ))}</tbody>
