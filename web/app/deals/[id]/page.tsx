@@ -6,7 +6,8 @@ import { PublicDealCta } from "../../../components/PublicDealCta";
 import { Container } from "../../../components/primitives";
 import { Stat, usd, words } from "../../../components/app/ui";
 import { apiHeaders, apiUrl } from "../../../lib/api-base";
-import { distinctSources, type Deal, type Verification } from "../../../lib/market";
+import { distinctSources, type Deal, type FieldAccuracy, type Verification } from "../../../lib/market";
+import { VerificationPanel } from "../../../components/app/Verification";
 
 /**
  * Public, read-only view of one deal: the facts and their sources, readable without an account, so links shared
@@ -17,7 +18,7 @@ import { distinctSources, type Deal, type Verification } from "../../../lib/mark
 // another in the API, so a page is rebuilt at most every six hours (a correction shows within that time).
 export const revalidate = 21600;
 
-type DealResponse = { deal: Deal; parties: { name: string; role: string }[]; verification?: Verification };
+type DealResponse = { deal: Deal; parties: { name: string; role: string }[]; verification?: Verification; field_accuracy?: FieldAccuracy | null };
 
 async function load(id: string): Promise<DealResponse | null> {
   try {
@@ -86,7 +87,7 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
   const params = await props.params;
   const data = await load(params.id);
   if (!data) notFound();
-  const { deal: d, parties, verification: v } = data;
+  const { deal: d, parties, verification: v, field_accuracy } = data;
   const where = country(d.country);
   const tier = v?.tier ?? d.verification ?? ((d.independent_stories ?? 0) >= 2 ? "corroborated" : "single source");
   const stories = v?.independent_stories ?? d.independent_stories;
@@ -128,8 +129,8 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
           </>
         )}
 
-        <h2 className="eyebrow mt-10">Sources ({sources.length})</h2>
-        <ul className="mt-3 space-y-2 text-[0.875rem]">
+        {v ? <VerificationPanel v={v} accuracy={field_accuracy ?? null} /> : <h2 id="sources" className="eyebrow mt-10">Sources ({sources.length})</h2>}
+        <ul id="sources" className="mt-3 space-y-2 text-[0.875rem]">
           {sources.map((s, i) => (
             <li key={i}>
               <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:underline">
