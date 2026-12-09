@@ -2450,3 +2450,10 @@ def test_one_story_is_one_event_and_described_targets_join_the_named_deal():
     stored = {"9": {"id": "9", "merged_into": "0"}}
     assert ed.resolve([{"id": "9", "day": "2026-10-27", "signal_type": "m_and_a_activity", "headline": "x"}],
                       stored)[0]["merged_into"] == "0"
+
+
+def test_niger_delta_and_niger_state_are_nigeria_not_niger():
+    from src.data import africa_countries as ac
+    assert [c.iso2 for c in ac.countries_in_text("Renewvia raises USD 3M to power 32,000 in Niger Delta")] == ["NG"]
+    assert [c.iso2 for c in ac.countries_in_text("Flood relief reaches Niger State communities")] == ["NG"]
+    assert [c.iso2 for c in ac.countries_in_text("Niamey-based startup in Niger raises $2M")] == ["NE"]

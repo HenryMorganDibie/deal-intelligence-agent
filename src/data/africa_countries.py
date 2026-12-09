@@ -277,6 +277,10 @@ def countries_in_text(text: str) -> list[Country]:
         # "Niger" in title case only: avoids "niger" inside other contexts and "Chad" the first name.
         if name.lower() in ("niger", "chad", "togo", "mali") and not name[0].isupper():
             continue
+        # "Niger Delta" and "Niger State" are Nigerian places, not the country of Niger.
+        if name.lower() == "niger" and re.match(r"\s+(?:delta|state)\b", searchable[m.end():], re.IGNORECASE):
+            hits.append((m.start(), BY_ISO2["NG"]))
+            continue
         c = _NAME_LOOKUP.get(name.lower())
         if c:
             hits.append((m.start(), c))
