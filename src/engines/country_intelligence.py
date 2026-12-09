@@ -247,7 +247,13 @@ def build(iso2: str, iso3: str, deals: list[dict], events: list[dict], risk: dic
         "monitored_events": len(recent_events),
         "event_types": [{"type": k, "count": v} for k, v in Counter(e.get("signal_type") or "unclassified" for e in recent_events).most_common()],
         "elections": dashboard.get("elections") or cd.elections(iso2, today),
-        "recent_events": sorted(recent_events, key=lambda e: e.get("day") or "", reverse=True)[:10],
+        "recent_events": [
+            {**event, "headline": event.get("headline_en") or event.get("headline"),
+             "sources": (event.get("sources") if isinstance(event.get("sources"), list) else [])
+                        + ([{"url": event.get("source_url"), "title": event.get("source") or "Original source"}]
+                           if event.get("source_url") else [])}
+            for event in sorted(recent_events, key=lambda e: e.get("day") or "", reverse=True)[:10]
+        ],
         "interpretation": "Monitored events and elections are an evidence feed, not a comprehensive political-risk measure. Event volume is not a proxy for instability.",
     }
     return {
