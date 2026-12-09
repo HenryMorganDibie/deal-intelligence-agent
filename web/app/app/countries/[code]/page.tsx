@@ -106,6 +106,9 @@ function ResearchReport({ markdown }: { markdown: string }) {
   return <article className="panel mt-6 space-y-3 p-5">{blocks}</article>;
 }
 
+/** Newest years first; older years sit behind a toggle so a 16-year record does not push the page down. */
+const HISTORY_ROWS_SHOWN = 6;
+
 export default function CountryPage(props: { params: Promise<{ code: string }> }) {
   const params = use(props.params);
   const [d, setD] = useState<CountryResponse | null>(null);
@@ -118,6 +121,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
   const [eventLimit, setEventLimit] = useState(25);
   const [historyFailed, setHistoryFailed] = useState(false);
   const [riskHistory, setRiskHistory] = useState<{ year: number; score: number | null; tier: string | null; coverage: number; input_years: Record<string, number>; indicator_count: number }[]>([]);
+  const [showAllHistory, setShowAllHistory] = useState(false);
   const [marketHistory, setMarketHistory] = useState<{ year: number; deal_records: number; event_records: number; disclosed_deal_value_usd: number; deals_with_official_host: number; events_with_official_host: number; source_links_checked: number; official_host_matched_links: number; dated_records: number }[]>([]);
   const [marketHistoryNote, setMarketHistoryNote] = useState<string>("");
   const [historyMeta, setHistoryMeta] = useState<{ source: string; source_url: string; retrieved: string | null; method: string; archived_snapshots: { snapshot_date: string; score: number | null; tier: string | null; data_as_of: string | null }[]; snapshot_note: string } | null>(null);
@@ -438,7 +442,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
       {marketHistory.length > 0 ? (
         <div className="panel mt-4 overflow-x-auto p-4 sm:p-5">
           <Table head={["Year", "Deal records", "Corporate events", "Disclosed deal value", "Official-host deals", "Official-host events", "Official links / checked"]} minWidth="60rem">
-            {marketHistory.map((point) => <tr key={point.year}>
+            {[...marketHistory].sort((a, b) => b.year - a.year).slice(0, showAllHistory ? undefined : HISTORY_ROWS_SHOWN).map((point) => <tr key={point.year}>
               <Td className="kbd">{point.year}</Td>
               <Td className="kbd">{point.deal_records.toLocaleString()}</Td>
               <Td className="kbd">{point.event_records.toLocaleString()}</Td>
@@ -448,6 +452,12 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
               <Td className="kbd">{point.official_host_matched_links} / {point.source_links_checked}</Td>
             </tr>)}
           </Table>
+          {marketHistory.length > HISTORY_ROWS_SHOWN ? (
+            <button type="button" onClick={() => setShowAllHistory((v) => !v)} aria-expanded={showAllHistory}
+              className="mt-3 text-[0.8125rem] text-verified hover:underline">
+              {showAllHistory ? "Show recent years only" : `Show all ${marketHistory.length} years`}
+            </button>
+          ) : null}
           <p className="mt-3 text-xs leading-relaxed text-[color:var(--muted)]">{marketHistoryNote}</p>
         </div>
       ) : <p className="mt-3 text-sm text-[color:var(--muted)]">{historyFailed ? "The activity timeline could not be loaded. Reload the page to try again." : "No dated deal/event records are currently available for a historical activity timeline."}</p>}
