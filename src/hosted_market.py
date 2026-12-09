@@ -669,11 +669,7 @@ async def countries_compare(codes: str = Query(..., max_length=40)) -> dict:
         gdp = macro_rows.get("NY.GDP.MKTP.KD.ZG") or {}
         inflation = macro_rows.get("FP.CPI.TOTL.ZG") or {}
         fx = macro_rows.get("PA.NUS.FCRF") or {}
-        leading_sector = max(
-            (item for item in intelligence["opportunities"]["sectors"]
-             if item.get("relative_specialisation") is not None),
-            key=lambda item: item["relative_specialisation"], default=None,
-        )
+        leading_sector = ci.most_specialised_sector(intelligence["opportunities"]["sectors"])
         row.update({
             "macro_coverage": intelligence["coverage"]["macro_coverage"],
             "wdi_gdp_growth": (gdp.get("latest") or {}).get("value"),
