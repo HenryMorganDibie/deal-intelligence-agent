@@ -859,7 +859,9 @@ async def coverage_matrix(year: Optional[int] = Query(None, ge=1990, le=2100)) -
 @router.get("/api/deals")
 async def deal_search(q: str = "", country: Optional[str] = None, type: Optional[str] = None,
                       sector: Optional[str] = None, investor: Optional[str] = None, since: Optional[str] = None,
-                      until: Optional[str] = None, min_usd: Optional[float] = None,
+                      until: Optional[str] = None, min_usd: Optional[float] = Query(None, ge=0),
+                      max_usd: Optional[float] = Query(None, ge=0), stage: Optional[str] = None,
+                      sort_by: str = Query("relevance", pattern="^(relevance|newest|largest|recently_completed)$"),
                       limit: int = Query(50, ge=1, le=100),
                       offset: int = Query(0, ge=0, le=100000),
                       chronological: bool = False) -> dict:
@@ -868,10 +870,18 @@ async def deal_search(q: str = "", country: Optional[str] = None, type: Optional
     # The store is already cached in memory. Filter before slicing so pagination
     # covers the complete matching result set rather than only the first page.
     matching = deals_mod.search(ds, q=q, country=country, deal_type=type, sector=sector, since=since, until=until,
-                                investor=investor, min_usd=min_usd, limit=max(len(ds), 1))
-    # Latest-deals consumers can request strict announcement-date order without
-    # behavioural reranking. Other discovery surfaces retain their existing ranking.
-    if not chronological:
+                                investor=investor, min_usd=min_usd, max_usd=max_usd, stage=stage,
+                                limit=max(len(ds), 1))
+    # Explicit sort choices are deterministic and must not be changed by behavioural reranking.
+    if sort_by == "largest":
+        matching.sort(key=lambda deal: (deal.get("amount_usd") is not None, deal.get("amount_usd") or 0,
+                                        deal.get("announced") or ""), reverse=True)
+    elif sort_by == "recently_completed":
+        matching = [deal for deal in matching if deal.get("stage") == "completed"]
+        matching.sort(key=lambda deal: deal.get("announced") or "", reverse=True)
+    elif sort_by == "newest" or chronological:
+        matching.sort(key=lambda deal: deal.get("announced") or "", reverse=True)
+    else:
         interest = await run_in_threadpool(_behavioral_interest_scores)
         matching = _rerank_with_behavioral_interest(matching, interest)
     total_matching = len(matching)
