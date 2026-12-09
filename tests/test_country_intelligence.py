@@ -31,6 +31,7 @@ def test_stress_scenarios_are_clamped_and_labelled_as_sensitivity():
     out = ci.stress_scenarios({"score": 98})
     assert out["scenarios"][1]["illustrative_score"] == 100
     assert "not modelled" in out["methodology"]
+    assert out["scenarios"][0]["name"].startswith("Illustrative score increase")
     assert ci.stress_scenarios({})["available"] is False
 
 
@@ -71,3 +72,42 @@ def test_fx_trend_does_not_compare_across_currency_redenomination():
     assert fx["redenominated_in"] == 2023
     assert fx["previous"] is None
     assert fx["trend"] == "insufficient_history"
+
+
+def test_capital_flow_windows_are_equal_365_day_periods():
+    out = ci.capital_flows("NG", [], date(2026, 12, 1))
+    current = out["current_period"]
+    previous = out["previous_period"]
+    assert current["period_start"] == "2025-12-02"
+    assert current["period_end"] == "2026-12-01"
+    assert previous["period_start"] == "2024-12-02"
+    assert previous["period_end"] == "2025-12-01"
+    assert (date.fromisoformat(current["period_end"]) - date.fromisoformat(current["period_start"])).days == 364
+    assert (date.fromisoformat(previous["period_end"]) - date.fromisoformat(previous["period_start"])).days == 364
+
+
+def test_origin_metric_counts_country_once_per_deal_not_individual_investors():
+    from src.engines import investor_origin
+    original = investor_origin.deal_investor_countries
+    # The origin helper returns distinct home countries for each deal record.
+    investor_origin.deal_investor_countries = lambda deal: {"US", "GB"} if deal["id"] == "a" else set()
+    try:
+        out = ci.capital_flows("NG", [
+            {"id": "a", "country": "NG", "countries": ["NG"], "announced": "2026-10-01"},
+        ], date(2026, 12, 1))
+    finally:
+        investor_origin.deal_investor_countries = original
+    origin = out["investor_origin"]
+    assert origin["known_deal_origin_country_appearances"] == 2
+    assert {row["country"]: row["deal_origin_country_appearances"] for row in origin["origins"]} == {"US": 1, "GB": 1}
+    assert "one appearance per home country per deal record" in origin["counting_note"]
+
+
+def test_most_specialised_sector_uses_highest_ratio_not_most_deals():
+    sectors = [
+        {"sector": "financial_services", "country_deals": 20, "relative_specialisation": 1.2},
+        {"sector": "climate_tech", "country_deals": 3, "relative_specialisation": 2.8},
+        {"sector": "healthcare", "country_deals": 5, "relative_specialisation": None},
+    ]
+    assert ci.most_specialised_sector(sectors)["sector"] == "climate_tech"
+    assert ci.most_specialised_sector([{"sector": "unknown", "relative_specialisation": None}]) is None
