@@ -95,7 +95,7 @@ function productAction(path: string): ProductAction | null {
   return null;
 }
 
-export type Source = { publisher?: string; url?: string; date?: string; title?: string; stage?: string | null };
+export type Source = { publisher?: string; publisher_url?: string; url?: string; date?: string; title?: string; stage?: string | null };
 
 export type Interval = { value: number; low: number; high: number; k: number; n: number } | null;
 
@@ -116,6 +116,7 @@ export type Verification = {
   dates: { first_reported: string | null; announced_or_rumoured: string | null; completed_reported: string | null; note: string };
   fields: FieldCheck[];
   story_groups: { publisher: string | null; date: string | null; title: string | null; url: string | null }[][];
+  official_source_verification?: { status: string; official_host_matched_sources: number; note: string };
 };
 
 export type FieldAccuracy = {
@@ -158,7 +159,7 @@ export type Deal = {
   why?: string[];
   independent_stories?: number;
   verification?: "corroborated" | "single source";
-  /** Reasons the automatic checks hold this deal back from posts (dated window searches only). */
+  /** Deterministic data-quality signals that warrant human review; not automatic rejection. */
   review_flags?: string[];
 };
 
