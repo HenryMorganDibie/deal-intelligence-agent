@@ -59,6 +59,7 @@ def main() -> int:
         old_snapshot, old_countries = {}, {}
 
     countries: dict[str, dict] = {}
+    unused: dict[str, dict] = dict(old_snapshot.get("unused_by_country") or {})   # kept for countries not asked this run
     failures = 0
     success_count = 0
     skipped = 0
@@ -89,6 +90,11 @@ def main() -> int:
                 response.raise_for_status()
                 payload = response.json()
                 result = country_risk._normalize_current_macro_payload(country, payload)
+                leftovers = country_risk.unused_payload_fields(country, payload)
+                if any(leftovers.values()):
+                    unused[code] = leftovers
+                else:
+                    unused.pop(code, None)
                 result["country_code"] = country.iso2.upper()
                 result["country_name"] = country.name
                 result["fetched_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -133,6 +139,9 @@ def main() -> int:
         "countries_kept_from_this_week": skipped,
         "countries_failed": failures,
         "countries": countries,
+        # Audit: what the provider returned that the site does not use, per country, from each country's last request.
+        "unused_by_country": unused,
+        "unused_metric_keys": sorted({o["metric_key"] for u in unused.values() for o in u.get("skipped_observations", []) if o.get("metric_key")}),
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".json.tmp")

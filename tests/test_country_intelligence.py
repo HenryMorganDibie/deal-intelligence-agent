@@ -159,3 +159,20 @@ def test_signals_without_an_annual_series_become_table_rows():
     rows = ci.current_signal_rows(current, {"rate": 10.5, "date": "2026-10-01", "date_kind": "decision", "source": "Central bank"})
     assert [r["label"] for r in rows] == ["Policy rate", "Overnight interbank rate"]
     assert rows[0]["value"] == 10.5 and rows[0]["source"] == "Central bank" and rows[1]["unit"] == "%"
+
+
+def test_unused_provider_fields_are_reported_for_audit():
+    from src.data.africa_countries import BY_ISO2
+    from src.engines import country_risk
+    c = BY_ISO2["NG"]
+    payload = {"data": {"generated_at": "x", "extra": 1, "observations": [
+        {"metric_key": "policy_rate_pct", "value": 27.5, "frequency": "ad_hoc"},
+        {"metric_key": "inflation_cpi_latest_yoy_pct", "value": 20.0, "frequency": "annual", "as_of_period": "2025"},
+        {"metric_key": "brent_usd", "name": "Brent", "value": 80.0, "frequency": "daily"}],
+        "fx_rates": [{"quote_currency": "NGN", "rate": 1500.0}, {"quote_currency": "GHS", "rate": 15.0}]}}
+    out = country_risk.unused_payload_fields(c, payload)
+    assert [o["metric_key"] for o in out["skipped_observations"]] == ["inflation_cpi_latest_yoy_pct", "brent_usd"]
+    assert out["skipped_observations"][0]["why"] == "annual observation"
+    assert out["other_fx_quote_currencies"] == ["GHS"] and out["other_fields"] == ["extra"]
+    assert country_risk.unused_payload_fields(c, {"data": {"observations": [{"metric_key": "policy_rate_pct", "value": 1}]}}) == \
+        {"skipped_observations": [], "other_fx_quote_currencies": [], "other_fields": []}

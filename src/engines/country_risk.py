@@ -287,19 +287,22 @@ def spot_fx(currency: str, fetch: Optional[Callable[[], dict]] = None) -> Option
 
 
 
+_KEPT_SIGNAL_METRICS = frozenset({
+    "inflation_cpi_latest_yoy_pct",
+    "policy_rate_pct",
+    "official_exchange_rate_latest_lcu_per_usd",
+    "overnight_interbank_rate_pct",
+    "interbank_7d_rate_pct",
+})
+
+
 def _normalize_current_macro_payload(country: Country, payload: dict) -> dict:
     """Keep only source-attributed, higher-frequency macro and FX observations."""
     data = payload.get("data", payload) if isinstance(payload, dict) else {}
     if not isinstance(data, dict):
         raise ValueError("Unexpected current-signals response")
     observations = data.get("observations") or []
-    keep = {
-        "inflation_cpi_latest_yoy_pct",
-        "policy_rate_pct",
-        "official_exchange_rate_latest_lcu_per_usd",
-        "overnight_interbank_rate_pct",
-        "interbank_7d_rate_pct",
-    }
+    keep = _KEPT_SIGNAL_METRICS
     normalized = []
     for item in observations:
         if not isinstance(item, dict) or item.get("metric_key") not in keep:
@@ -351,6 +354,30 @@ def _normalize_current_macro_payload(country: Country, payload: dict) -> dict:
         "observations": normalized,
         "message": None if normalized else "No higher-frequency macro or FX observations are available for this country from the supplemental source.",
     }
+
+
+def unused_payload_fields(country: Country, payload: dict) -> dict:
+    """What the signals response carried that the page does not use, so a missed figure shows up in the snapshot:
+    observations outside the kept metrics (with their frequency, so annual ones are visible too), exchange rates quoted
+    in other currencies, and any other top-level fields."""
+    data = payload.get("data", payload) if isinstance(payload, dict) else {}
+    if not isinstance(data, dict):
+        return {}
+    skipped = []
+    for item in data.get("observations") or []:
+        if not isinstance(item, dict):
+            continue
+        key = item.get("metric_key")
+        annual = str(item.get("frequency") or "").lower() == "annual"
+        if key in _KEPT_SIGNAL_METRICS and not annual:
+            continue
+        skipped.append({"metric_key": key, "name": item.get("name"), "frequency": item.get("frequency"),
+                        "unit": item.get("unit"), "as_of_period": item.get("as_of_period"), "value": item.get("value"),
+                        "why": "annual observation" if annual and key in _KEPT_SIGNAL_METRICS else "metric not used"})
+    other_fx = sorted({str(i.get("quote_currency")) for i in data.get("fx_rates") or []
+                       if isinstance(i, dict) and i.get("quote_currency") != country.currency})
+    other_fields = sorted(k for k in data if k not in {"observations", "fx_rates", "generated_at"})
+    return {"skipped_observations": skipped, "other_fx_quote_currencies": other_fx, "other_fields": other_fields}
 
 
 _CURRENT_SIGNALS_SNAPSHOT: Optional[dict] = None
