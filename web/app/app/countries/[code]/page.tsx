@@ -109,6 +109,9 @@ function ResearchReport({ markdown }: { markdown: string }) {
 /** Newest years first; older years sit behind a toggle so a 16-year record does not push the page down. */
 
 /** The seven World Bank series the expanded macro table already shows, with history; the risk inputs table lists the rest. */
+// Shown elsewhere on the page: the policy rate under Rates and currency, the daily rate under Currency, and the two
+// figures with an annual twin in the macroeconomic table. An inconsistent figure is not placed there, so it stays listed.
+const SIGNALS_SHOWN_ELSEWHERE = new Set(["policy_rate_pct", "fx_usd_daily", "inflation_cpi_latest_yoy_pct", "official_exchange_rate_latest_lcu_per_usd"]);
 const SHOWN_IN_MACRO_TABLE = new Set(["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "FI.RES.TOTL.MO", "BN.CAB.XOKA.GD.ZS", "DT.DOD.DECT.GN.ZS", "NY.GDP.PCAP.CD"]);
 
 export default function CountryPage(props: { params: Promise<{ code: string }> }) {
@@ -200,6 +203,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
   if (error && !d) return <Container className="py-14"><ErrorNote message={error} /></Container>;
   if (!d) return <Container className="py-14"><Loading /></Container>;
   const { country: c, risk, currency: cur, coverage: cov } = d;
+  const remainingSignals = d.current_signals.observations.filter((item) => item.inconsistent || !SIGNALS_SHOWN_ELSEWHERE.has(item.metric_key));
   return (
     <Container className="max-w-5xl py-10 lg:py-14">
       <Link href="/countries" className="text-[0.8125rem] text-[color:var(--muted)] hover:text-[color:var(--text)]">
@@ -449,16 +453,17 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           ))}
         </Table>
       </div>
+      {remainingSignals.length ? (
+      <>
       <h3 className="eyebrow mt-8">More frequent macro signals</h3>
       <p className="mt-2 max-w-3xl text-xs leading-relaxed text-[color:var(--muted)]">
-        These observations are shown separately from the annual World Bank risk inputs. Each value keeps its source, frequency and reporting period; current signals do not silently overwrite the annual score.
+        These observations have no annual counterpart in the macroeconomic table above, and are kept apart from the annual World Bank risk inputs. Each value keeps its source, frequency and reporting period; current signals do not silently overwrite the annual score.
       </p>
       <div className="panel mt-3 p-4">
-        {d.current_signals.observations.some((item) => item.metric_key !== "policy_rate_pct") ? (
-          <>
+        <>
             <div className="overflow-x-auto">
               <Table head={["Signal", "Value", "Frequency", "Period", "Source"]} minWidth="42rem">
-                {d.current_signals.observations.filter((item) => item.metric_key !== "policy_rate_pct").map((item, i) => (
+                {remainingSignals.map((item, i) => (
                   <tr key={`${item.metric_key}-${item.as_of_period ?? "unknown"}-${i}`}>
                     <Td>{item.label ?? item.name}{item.location_name ? <span className="block text-xs text-[color:var(--dim)]">{item.location_name}</span> : null}
                       {item.inconsistent ? <span className="block text-xs text-[color:var(--muted)]">Disagrees with the daily rate by more than half; treat with caution</span> : null}</Td>
@@ -475,11 +480,10 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
               {d.current_signals.generated_at ? ` · response generated ${d.current_signals.generated_at}` : ""}. Reporting periods may lag retrieval dates.
               {d.current_signals.retained ? ` The latest refresh for this country failed, so these figures are kept from ${d.current_signals.retained_since ?? "an earlier refresh"}.` : ""}
             </p>
-          </>
-        ) : (
-          <p className="text-sm leading-relaxed text-[color:var(--muted)]">{d.current_signals.message ?? "No fresher macro observations are currently available."} The live FX figure in the currency section is a separate market-rate reference, not the annual official exchange-rate average.</p>
-        )}
+        </>
       </div>
+      </>
+      ) : null}
       <h3 className="eyebrow mt-8">Governance and currency inputs (World Bank)</h3>
       <p className="mt-2 text-xs text-[color:var(--dim)]">The six governance indicators and the annual change in the official exchange rate that feed the risk score. The seven macro indicators (growth, inflation, exchange rate, reserves, current account, external debt, income per head) are in the macroeconomic conditions table above, with their history. The snapshot retrieval date is not the observation date.</p>
       <div className="mt-3">

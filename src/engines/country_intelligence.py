@@ -32,10 +32,11 @@ CURRENT_TWINS = {
 
 
 def _usable_current(current_signals: dict | None) -> dict[str, dict]:
-    """Observations by metric, leaving out any the snapshot itself flags as out of date or inconsistent."""
+    """Observations by metric, leaving out any the snapshot flags as inconsistent. One flagged out of date is kept
+    (the caller marks it) because it can still be later than the annual figure it sits beside."""
     out: dict[str, dict] = {}
     for o in (current_signals or {}).get("observations") or []:
-        if o.get("out_of_date") or o.get("inconsistent") or _number(o.get("value")) is None:
+        if o.get("inconsistent") or _number(o.get("value")) is None:
             continue
         out.setdefault(o.get("metric_key"), o)
     return out
@@ -100,7 +101,7 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8, current_signals: di
         if twin and year and (latest is None or year > latest["year"]):
             rows[-1]["more_recent"] = {
                 "value": _number(twin.get("value")), "period": twin.get("as_of_period"), "frequency": twin.get("frequency"),
-                "source": twin.get("source"), "unit": twin.get("unit"),
+                "source": twin.get("source"), "unit": twin.get("unit"), "out_of_date": bool(twin.get("out_of_date")),
             }
     populated = sum(1 for row in rows if row["latest"])
     latest_years = [r["observation_year"] for r in rows if r["observation_year"]]

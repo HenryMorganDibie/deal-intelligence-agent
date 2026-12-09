@@ -6,7 +6,7 @@ type Metric = {
   previous: { year: number; value: number } | null;
   change: number | null; trend: string; redenominated_in?: number | null;
   history: { year: number; value: number }[];
-  more_recent?: { value: number | null; period: string | null; frequency: string | null; source: string | null; unit: string | null } | null;
+  more_recent?: { value: number | null; period: string | null; frequency: string | null; source: string | null; unit: string | null; out_of_date?: boolean } | null;
 };
 export type CountryIntelligenceData = {
   generated_at: string;
@@ -89,11 +89,11 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
             <td className="py-2 kbd">{row.previous ? `${number(row.previous.value)} · ${row.previous.year}` : "n/a"}</td>
             <td className="py-2 kbd">{number(row.change)}</td>
             <td className="py-2 text-xs">{titleCase(row.trend)}</td>
-            <td className="py-2 kbd">{row.more_recent?.value != null ? <>{number(row.more_recent.value)} · {row.more_recent.period}<span className="block text-xs text-[color:var(--dim)]">{row.more_recent.source ?? data.macro.current_source}</span></> : <span className="text-[color:var(--dim)]">None</span>}</td>
+            <td className="py-2 kbd">{row.more_recent?.value != null ? <>{number(row.more_recent.value)} · {row.more_recent.period}<span className="block text-xs text-[color:var(--dim)]">{row.more_recent.source ?? data.macro.current_source}{row.more_recent.out_of_date ? " · older than its usual update cycle" : ""}</span></> : <span className="text-[color:var(--dim)]">None</span>}</td>
           </tr>)}</tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation} Policy rates, daily exchange rates and interbank rates are listed under More frequent macro signals below.</p>
+      <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation} Policy rates are under Rates and currency, and the daily exchange rate is under Currency.</p>
     </Panel>
 
     <Panel title="Capital flows" note={`Current 365-day window: ${current.period_start} to ${current.period_end}. Disclosed amounts only.`}>

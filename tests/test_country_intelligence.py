@@ -126,3 +126,13 @@ def test_current_signals_sit_beside_annual_indicators_when_newer_and_unflagged()
     assert rows["PA.NUS.FCRF"]["more_recent"] is None                      # flagged inconsistent: never shown
     older = {"observations": [{"metric_key": "inflation_cpi_latest_yoy_pct", "value": 5.0, "as_of_period": "2024-06"}]}
     assert {r["indicator"]: r for r in ci.macro_profile("NGA", snapshot, current_signals=older)["rows"]}["FP.CPI.TOTL.ZG"]["more_recent"] is None
+
+
+def test_out_of_date_figure_still_later_than_the_annual_one_is_shown_and_marked():
+    snapshot = {"series": {"FP.CPI.TOTL.ZG": {"GHA": {"2024": 22.0, "2025": 10.0}}}, "labels": {}}
+    current = {"observations": [{"metric_key": "inflation_cpi_latest_yoy_pct", "value": 6.0, "as_of_period": "2026-08",
+                                 "frequency": "monthly", "out_of_date": True}]}
+    row = {r["indicator"]: r for r in ci.macro_profile("GHA", snapshot, current_signals=current)["rows"]}["FP.CPI.TOTL.ZG"]
+    assert row["more_recent"]["value"] == 6.0 and row["more_recent"]["out_of_date"] is True
+    stale = {"observations": [{"metric_key": "inflation_cpi_latest_yoy_pct", "value": 6.0, "as_of_period": "2025-03", "out_of_date": True}]}
+    assert {r["indicator"]: r for r in ci.macro_profile("GHA", snapshot, current_signals=stale)["rows"]}["FP.CPI.TOTL.ZG"]["more_recent"] is None
