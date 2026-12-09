@@ -90,6 +90,26 @@ def test_deal_searches_always_carry_research_quality_signals(monkeypatch):
     assert "sector is not classified" in plain["review_flags"]
 
 
+def test_recently_completed_sort_is_explicitly_by_announcement_date(monkeypatch):
+    from fastapi.testclient import TestClient
+    import api.index as api
+    from src import hosted_market as hm
+    rows = [
+        {"id": "announced-later", "target": "Alpha", "deal_type": "acquisition", "stage": "completed",
+         "announced": "2026-12-01", "completion_date": "2026-10-01", "country": "NG",
+         "sources": [{"url": "https://a"}], "headline": "Alpha completes acquisition"},
+        {"id": "completed-later", "target": "Beta", "deal_type": "acquisition", "stage": "completed",
+         "announced": "2026-11-01", "completion_date": "2026-12-01", "country": "KE",
+         "sources": [{"url": "https://b"}], "headline": "Beta completes acquisition"},
+    ]
+    monkeypatch.setattr(hm, "deals", lambda: rows)
+    monkeypatch.setenv("DEAL_INTEL_API_SECRET", "s")
+    client = TestClient(api.app)
+    response = client.get("/api/deals?sort_by=recently_completed", headers={"x-deal-intel-client": "s"})
+    assert response.status_code == 200
+    assert [row["id"] for row in response.json()["deals"]] == ["announced-later", "completed-later"]
+
+
 def _with_ngx():
     ov = {**OV, "exchanges": OV["exchanges"] + [{"exchange": "ngx", "name": "Nigerian Exchange", "country": "NG",
                                                 "as_of": "2026-11-10", "ytd_local": 0.412, "ytd_usd": 0.51}]}
