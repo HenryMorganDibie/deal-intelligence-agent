@@ -1,40 +1,108 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T19:42:16.793389+00:00",
+  "updated_at": "2026-12-09T03:46:56.132504+00:00",
   "current": {
-    "company": "Lions Bay Resources",
-    "company_url": "/companies?name=Lions%20Bay%20Resources",
-    "headline": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
-    "deal_type": "distressed_asset",
+    "company": "Candela Education Group",
+    "company_url": "/companies?name=Candela%20Education%20Group",
+    "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+    "deal_type": "leadership_change",
     "amount_usd": null,
-    "country": "ZA",
-    "sector": "mining",
-    "announced": "2026-12-07",
-    "score": 54.5,
+    "country": "NG",
+    "sector": "education",
+    "announced": "2026-12-08",
+    "score": 56.3,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: distressed asset",
-      "Event rule confidence: 0.95",
+      "Corporate signal: leadership change",
+      "Event rule confidence: 0.90",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "TradingView",
-        "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
-        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNZFJrUy0xZE5vd0JXVHY1OE1lbUU2R3BnMEY4VnpvVmlpWkFvRks0MG9rRzB0amJRcUpBZzFFaGduM0VqYUpHdVFsTHo1UjZULXdSS1ZNM0VXZl84NENkdkdBUGZaSFZQWGhsbGlkcjMyT2k1ZTFvMTFWM3RaSDUxWGQ0ME12VkFqRTFndzNWblIyUlQxMHU5TjJlQnFtV1UyV0tLYjM1d0ZOUzBxOFFKNW80c2llTi1IY3U0UmFmYzlpeC0yZkVwWGhRY3dhYng4Z2NXcXN0TVY0YUJxY1l6WlFibUZrOWw1TmVoUmJ2ZnI5b0d1bW5GcUg2TlFMdw?oc=5",
-        "date": "2026-12-07",
+        "publisher": "Benjamindada",
+        "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+        "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
+        "date": "2026-12-08",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-01",
-    "period_end": "2026-12-07",
-    "selected_at": "2026-12-08T19:42:16.790489+00:00",
+    "period_start": "2026-12-02",
+    "period_end": "2026-12-08",
+    "selected_at": "2026-12-09T03:46:56.130116+00:00",
     "selection_version": 5,
     "companies": [
+      {
+        "company": "Candela Education Group",
+        "company_url": "/companies?name=Candela%20Education%20Group",
+        "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": "education",
+        "announced": "2026-12-08",
+        "score": 56.3,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Benjamindada",
+            "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+            "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
+            "date": "2026-12-08",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-02",
+        "period_end": "2026-12-08",
+        "selected_at": "2026-12-09T03:46:56.130116+00:00",
+        "selection_version": 5
+      },
+      {
+        "company": "Eskom",
+        "company_url": "/companies?name=Eskom",
+        "headline": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "ZA",
+        "sector": "energy",
+        "announced": "2026-12-08",
+        "score": 56.0,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.80",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Moneyweb",
+            "title": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+            "url": "https://www.moneyweb.co.za/news/companies-and-deals/state-capture-fraud-allegations-haunt-ids-in-failed-eskom-tender-bid/",
+            "date": "2026-12-08",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-02",
+        "period_end": "2026-12-08",
+        "selected_at": "2026-12-09T03:46:56.130116+00:00",
+        "selection_version": 5
+      },
       {
         "company": "Lions Bay Resources",
         "company_url": "/companies?name=Lions%20Bay%20Resources",
@@ -44,7 +112,7 @@
         "country": "ZA",
         "sector": "mining",
         "announced": "2026-12-07",
-        "score": 54.5,
+        "score": 53.07,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-01",
-        "period_end": "2026-12-07",
-        "selected_at": "2026-12-08T19:42:16.790489+00:00",
+        "period_start": "2026-12-02",
+        "period_end": "2026-12-08",
+        "selected_at": "2026-12-09T03:46:56.130116+00:00",
         "selection_version": 5
       },
       {
@@ -78,7 +146,7 @@
         "country": "NG",
         "sector": "banking",
         "announced": "2026-12-04",
-        "score": 58.81,
+        "score": 57.39,
         "independent_stories": 2,
         "transaction_records": 0,
         "related_events": 2,
@@ -105,9 +173,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-01",
-        "period_end": "2026-12-07",
-        "selected_at": "2026-12-08T19:42:16.790489+00:00",
+        "period_start": "2026-12-02",
+        "period_end": "2026-12-08",
+        "selected_at": "2026-12-09T03:46:56.130116+00:00",
         "selection_version": 5
       },
       {
@@ -119,7 +187,7 @@
         "country": "TZ",
         "sector": null,
         "announced": "2026-12-04",
-        "score": 53.66,
+        "score": 52.24,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -139,84 +207,25 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-01",
-        "period_end": "2026-12-07",
-        "selected_at": "2026-12-08T19:42:16.790489+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Wema Bank",
-        "company_url": "/companies?name=Wema%20Bank",
-        "headline": "Wema Bank profit beats forecasts as loan growth eyes N5.5 trillion",
-        "deal_type": "earnings_surprise",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": "banking",
-        "announced": "2026-12-03",
-        "score": 50.89,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.82",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "BusinessDay Nigeria",
-            "title": "Wema Bank profit beats forecasts as loan growth eyes N5.5 trillion",
-            "url": "https://businessday.ng/companies/article/wema-bank-profit-beats-forecasts-as-loan-growth-eyes-n5-5-trillion/",
-            "date": "2026-12-03",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-01",
-        "period_end": "2026-12-07",
-        "selected_at": "2026-12-08T19:42:16.790489+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Centenary Bank",
-        "company_url": "/companies?name=Centenary%20Bank",
-        "headline": "Centenary Bank Malawi Appoints Annet Nakawunde as MD",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "MW",
-        "sector": "banking",
-        "announced": "2026-12-02",
-        "score": 41.36,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Malawi Freedom Network",
-            "title": "Centenary Bank Malawi Appoints Annet Nakawunde as MD",
-            "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMDhZMFNjWHNtR0VubFJwNjJOMDNCdUtvclRiUGZLczZrQ2RNcUlHQnc5UDVTMjVQMXRjWEU0RG1YZ1NUTFpXTWVldHJtMmNDQlNuYWg4b3NyQkdjUE56bk0tc3pzODRVNlZURXUxS21GNXVEVFdkSEVGZl92eThNS2FmU2M0NGVWUXlxS3hEWQ?oc=5",
-            "date": "2026-12-02",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-01",
-        "period_end": "2026-12-07",
-        "selected_at": "2026-12-08T19:42:16.790489+00:00",
+        "period_start": "2026-12-02",
+        "period_end": "2026-12-08",
+        "selected_at": "2026-12-09T03:46:56.130116+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
-        "company": "Airtel Money",
-        "score": 41.36,
+        "company": "Wema Bank",
+        "score": 49.46,
+        "reasons": [
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.82",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
+        "company": "Centenary Bank",
+        "score": 39.93,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.75",
@@ -224,20 +233,11 @@
         ]
       },
       {
-        "company": "Dangote",
-        "score": 51.33,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Sanlam",
-        "score": 50.28,
+        "company": "Airtel Money",
+        "score": 39.93,
         "reasons": [
           "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
+          "Event rule confidence: 0.75",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -9635,6 +9635,248 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Candela Education Group",
+      "company_url": "/companies?name=Candela%20Education%20Group",
+      "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+      "deal_type": "leadership_change",
+      "amount_usd": null,
+      "country": "NG",
+      "sector": "education",
+      "announced": "2026-12-08",
+      "score": 56.3,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: leadership change",
+        "Event rule confidence: 0.90",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Benjamindada",
+          "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+          "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
+          "date": "2026-12-08",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-02",
+      "period_end": "2026-12-08",
+      "selected_at": "2026-12-09T03:46:56.130116+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "Candela Education Group",
+          "company_url": "/companies?name=Candela%20Education%20Group",
+          "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "education",
+          "announced": "2026-12-08",
+          "score": 56.3,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Benjamindada",
+              "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+              "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
+              "date": "2026-12-08",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-02",
+          "period_end": "2026-12-08",
+          "selected_at": "2026-12-09T03:46:56.130116+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Eskom",
+          "company_url": "/companies?name=Eskom",
+          "headline": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "energy",
+          "announced": "2026-12-08",
+          "score": 56.0,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Moneyweb",
+              "title": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+              "url": "https://www.moneyweb.co.za/news/companies-and-deals/state-capture-fraud-allegations-haunt-ids-in-failed-eskom-tender-bid/",
+              "date": "2026-12-08",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-02",
+          "period_end": "2026-12-08",
+          "selected_at": "2026-12-09T03:46:56.130116+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Lions Bay Resources",
+          "company_url": "/companies?name=Lions%20Bay%20Resources",
+          "headline": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "mining",
+          "announced": "2026-12-07",
+          "score": 53.07,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "TradingView",
+              "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
+              "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNZFJrUy0xZE5vd0JXVHY1OE1lbUU2R3BnMEY4VnpvVmlpWkFvRks0MG9rRzB0amJRcUpBZzFFaGduM0VqYUpHdVFsTHo1UjZULXdSS1ZNM0VXZl84NENkdkdBUGZaSFZQWGhsbGlkcjMyT2k1ZTFvMTFWM3RaSDUxWGQ0ME12VkFqRTFndzNWblIyUlQxMHU5TjJlQnFtV1UyV0tLYjM1d0ZOUzBxOFFKNW80c2llTi1IY3U0UmFmYzlpeC0yZkVwWGhRY3dhYng4Z2NXcXN0TVY0YUJxY1l6WlFibUZrOWw1TmVoUmJ2ZnI5b0d1bW5GcUg2TlFMdw?oc=5",
+              "date": "2026-12-07",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-02",
+          "period_end": "2026-12-08",
+          "selected_at": "2026-12-09T03:46:56.130116+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Union Bank",
+          "company_url": "/companies?name=Union%20Bank",
+          "headline": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "banking",
+          "announced": "2026-12-04",
+          "score": 57.39,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Punch Nigeria",
+              "title": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+              "url": "https://punchng.com/arik-loan-efcc-investigator-faults-union-banks-debt-claim/?utm_source=rss.punchng.com&utm_medium=web",
+              "date": "2026-12-04",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "ThisDay Nigeria",
+              "title": "N76bn Fraud Trial: EFCC Investigator Says No Direct Union Bank Loan to Arik Air, N71bn Debt Unsubstantiated",
+              "url": "https://www.thisdaylive.com/2026/12/03/n76bn-fraud-trial-efcc-investigator-says-no-direct-union-bank-loan-to-arik-air-n71bn-debt-unsubstantiated/",
+              "date": "2026-12-03",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-02",
+          "period_end": "2026-12-08",
+          "selected_at": "2026-12-09T03:46:56.130116+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Beta Glass",
+          "company_url": "/companies?name=Beta%20Glass",
+          "headline": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "TZ",
+          "sector": null,
+          "announced": "2026-12-04",
+          "score": 52.24,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNXzB5Zmk2SW85dk1MWHFKM2tINUhabkJyeTVGQnRpakpkQ3BVekhEMDl2SmZxa1NCWHNONmZiVkdySGs0TzVoMlNvcHBXZzVBaG94Z2ZyMUpQRWNEVVJsNFZCTUhTaFBOLVdKaDlXOHBJMjNYZlVqeEVWTjBqTWRwQ1kyaE4xVXUwT1hLdDZaQ180TWR1M0FlZktn?oc=5",
+              "date": "2026-12-04",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-02",
+          "period_end": "2026-12-08",
+          "selected_at": "2026-12-09T03:46:56.130116+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Wema Bank",
+          "score": 49.46,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.82",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Centenary Bank",
+          "score": 39.93,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Airtel Money",
+          "score": 39.93,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
