@@ -1,0 +1,179 @@
+"""Country intelligence primitives built from the platform's existing public datasets.
+
+The module deliberately separates observed facts from interpretation:
+- annual macro series retain observation years and indicator-specific direction;
+- capital-flow counts distinguish deal records from investor appearances;
+- missing observations remain missing and are never coerced to zero;
+- scenario outputs are explicitly sensitivities, not forecasts.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from datetime import date, timedelta
+from typing import Any
+
+MACRO_INDICATORS = {
+    "NY.GDP.MKTP.KD.ZG": {"label": "Real GDP growth", "unit": "%", "direction": "higher_better"},
+    "FP.CPI.TOTL.ZG": {"label": "Consumer price inflation", "unit": "%", "direction": "lower_better"},
+    "PA.NUS.FCRF": {"label": "Official exchange rate", "unit": "local currency per USD", "direction": "lower_better",
+                    "note": "A rise means local-currency depreciation; redenominations can break comparability."},
+    "FI.RES.TOTL.MO": {"label": "Foreign reserves", "unit": "months of imports", "direction": "higher_better"},
+    "BN.CAB.XOKA.GD.ZS": {"label": "Current account balance", "unit": "% of GDP", "direction": "higher_better"},
+    "DT.DOD.DECT.GN.ZS": {"label": "External debt stocks", "unit": "% of GNI", "direction": "lower_better"},
+    "NY.GDP.PCAP.CD": {"label": "GDP per capita", "unit": "current US$", "direction": "higher_better"},
+}
+
+def _number(value: Any) -> float | None:
+    try:
+        n = float(value)
+        return n if n == n and abs(n) != float("inf") else None
+    except (TypeError, ValueError):
+        return None
+
+def _trend(key: str, latest: float | None, previous: float | None) -> str:
+    if latest is None or previous is None:
+        return "insufficient_history"
+    if abs(latest - previous) <= max(abs(previous) * 0.02, 0.01):
+        return "broadly_stable"
+    higher_is_better = MACRO_INDICATORS[key]["direction"] == "higher_better"
+    improved = latest > previous if higher_is_better else latest < previous
+    return "improving" if improved else "deteriorating"
+
+def macro_profile(iso3: str, snapshot: dict, years: int = 8) -> dict:
+    """Latest annual observations, a short history and direction-aware changes."""
+    series = snapshot.get("series") or {}
+    labels = snapshot.get("labels") or {}
+    all_years = sorted({int(y) for key in MACRO_INDICATORS
+                        for y in ((series.get(key) or {}).get(iso3) or {}) if str(y).isdigit()})
+    selected_years = all_years[-max(2, min(years, 20)):]
+    rows = []
+    for key, meta in MACRO_INDICATORS.items():
+        values = (series.get(key) or {}).get(iso3) or {}
+        observations = [{"year": int(y), "value": _number(values.get(str(y)))} for y in selected_years
+                        if _number(values.get(str(y))) is not None]
+        observations = observations[-years:]
+        latest = observations[-1] if observations else None
+        previous = observations[-2] if len(observations) > 1 else None
+        rows.append({
+            "indicator": key, "label": meta["label"], "source_label": labels.get(key, meta["label"]),
+            "unit": meta["unit"], "direction": meta["direction"], "note": meta.get("note"),
+            "latest": latest, "previous": previous,
+            "change": round(latest["value"] - previous["value"], 4) if latest and previous else None,
+            "trend": _trend(key, latest["value"] if latest else None, previous["value"] if previous else None),
+            "history": observations,
+            "observation_year": latest["year"] if latest else None,
+        })
+    populated = sum(1 for row in rows if row["latest"])
+    latest_years = [r["observation_year"] for r in rows if r["observation_year"]]
+    return {
+        "source": "World Bank World Development Indicators",
+        "source_url": "https://api.worldbank.org/v2/country",
+        "retrieved": snapshot.get("retrieved"),
+        "coverage": {"available": populated, "expected": len(rows),
+                     "share": round(populated / len(rows), 3) if rows else 0},
+        "latest_observation_year": max(latest_years) if latest_years else None,
+        "rows": rows,
+        "interpretation": "Direction compares the latest two available annual observations for each indicator. Different indicators can have different observation years. Direction is descriptive, not a forecast or a composite country rating.",
+    }
+
+def capital_flows(iso2: str, deals: list[dict], today: date) -> dict:
+    """Descriptive deal and investor-home-country analytics without summing duplicated capital."""
+    from src.engines import investor_origin
+
+    start = today - timedelta(days=365)
+    previous_start = start - timedelta(days=365)
+    relevant = []
+    prior = []
+    for deal in deals:
+        if iso2 not in (deal.get("countries") or [deal.get("country")]):
+            continue
+        raw_date = str(deal.get("announced") or "")[:10]
+        if raw_date < start.isoformat() or raw_date > today.isoformat():
+            if previous_start.isoformat() <= raw_date < start.isoformat():
+                prior.append(deal)
+            continue
+        relevant.append(deal)
+
+    def summary(rows: list[dict]) -> dict:
+        disclosed = [(_number(d.get("amount_usd"))) for d in rows]
+        disclosed = [v for v in disclosed if v is not None and v > 0]
+        return {"deal_records": len(rows), "deals_with_disclosed_amount": len(disclosed),
+                "disclosed_amount_usd": round(sum(disclosed), 2) if disclosed else None,
+                "disclosure_rate": round(len(disclosed) / len(rows), 3) if rows else None}
+
+    homes: Counter = Counter()
+    known_deals = 0
+    for deal in relevant:
+        countries = investor_origin.deal_investor_countries(deal)
+        if countries:
+            known_deals += 1
+            homes.update(countries)
+    appearances = sum(homes.values())
+    origin_rows = []
+    for country, count in homes.most_common(15):
+        name = investor_origin.country_name(country) or country
+        origin_rows.append({"country": country, "name": name, "investor_appearances": count,
+                            "share_of_known_appearances": round(count / appearances, 4) if appearances else None,
+                            "domestic": country == iso2})
+    sectors = Counter((d.get("sector") or "unclassified") for d in relevant)
+    types = Counter((d.get("deal_type") or "unclassified") for d in relevant)
+    cross_border = [d for d in relevant if len(set(d.get("countries") or [d.get("country")]) - {None}) > 1]
+    current, previous = summary(relevant), summary(prior)
+    current["period_start"] = start.isoformat()
+    current["period_end"] = today.isoformat()
+    previous["period_start"] = previous_start.isoformat()
+    previous["period_end"] = (start - timedelta(days=1)).isoformat()
+    delta = None
+    if previous["deal_records"]:
+        delta = round((current["deal_records"] / previous["deal_records"] - 1) * 100, 1)
+    return {
+        "current_period": current, "previous_period": previous,
+        "deal_count_change_pct": delta,
+        "investor_origin": {"deals_with_known_investor_origin": known_deals,
+                            "deals_with_unknown_origin": len(relevant) - known_deals,
+                            "known_investor_appearances": appearances, "origins": origin_rows,
+                            "counting_note": "Investor appearances, not unique investors or capital amounts. A transaction can have multiple investor home countries."},
+        "sector_mix": [{"sector": k, "deal_records": v} for k, v in sectors.most_common()],
+        "deal_type_mix": [{"deal_type": k, "deal_records": v} for k, v in types.most_common()],
+        "cross_border": {"deal_records": len(cross_border),
+                         "disclosed_amount_usd": round(sum(_number(d.get("amount_usd")) or 0 for d in cross_border), 2) if any(_number(d.get("amount_usd")) for d in cross_border) else None,
+                         "note": "A multi-country transaction is counted in full for each named country; cross-border totals must not be added to country totals."},
+        "methodology": "Amounts are sums of disclosed deal amounts only. Undisclosed transactions are not estimated. Records are sourced deal observations, not a census of all investment activity.",
+    }
+
+def data_coverage(iso3: str, macro: dict, risk: dict | None = None) -> dict:
+    rows = macro.get("rows") or []
+    available = [r for r in rows if r.get("latest")]
+    missing = [r["label"] for r in rows if not r.get("latest")]
+    years = [r["observation_year"] for r in available if r.get("observation_year")]
+    return {
+        "country_iso3": iso3, "macro_indicators_available": len(available),
+        "macro_indicators_expected": len(rows), "macro_coverage": macro.get("coverage", {}).get("share", 0),
+        "oldest_latest_observation": min(years) if years else None,
+        "newest_latest_observation": max(years) if years else None,
+        "missing_macro_indicators": missing,
+        "risk_score_partial": bool((risk or {}).get("partial")),
+        "risk_missing_components": (risk or {}).get("missing_components") or [],
+        "source_limitations": [
+            "Annual World Bank indicators are not real-time market prices.",
+            "Observation year and dataset retrieval date are different concepts.",
+            "A missing observation is unknown, not zero.",
+            "Risk-data coverage and market evidence coverage measure different things.",
+        ],
+    }
+
+def stress_scenarios(risk: dict | None) -> dict:
+    """A transparent score-sensitivity illustration; it is not a probability forecast."""
+    score = (risk or {}).get("score")
+    if not isinstance(score, (int, float)):
+        return {"available": False, "reason": "A baseline country risk score is unavailable."}
+    shocks = [
+        {"name": "Moderate deterioration", "assumed_score_change": 5},
+        {"name": "Severe deterioration", "assumed_score_change": 10},
+        {"name": "Moderate improvement", "assumed_score_change": -5},
+    ]
+    return {"available": True, "baseline_score": score,
+            "scenarios": [{"name": s["name"], "assumed_score_change": s["assumed_score_change"],
+                           "illustrative_score": round(max(0, min(100, score + s["assumed_score_change"])), 1)}
+                          for s in shocks],
+            "methodology": "Mechanical sensitivity to an assumed change in the existing 0–100 score. These shocks are user-independent illustrations, not modelled macroeconomic forecasts, probabilities or investment recommendations."}

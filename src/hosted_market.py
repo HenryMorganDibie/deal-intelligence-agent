@@ -806,6 +806,28 @@ async def country_dashboard_view(code: str) -> dict:
     return await _country_dashboard(c, deals(), await _country_parts([c.iso2]))
 
 
+@router.get("/api/countries/{code}/intelligence")
+async def country_intelligence_view(code: str) -> dict:
+    """Source-aware macro trends, capital-flow context, coverage and explicit score sensitivities."""
+    from src.engines import country_intelligence as ci, investor_origin
+    c = _country_or_404(code)
+    today = datetime.now(timezone.utc).date()
+    # Populate investor domicile mappings from the same source used by the existing country dashboard.
+    investor_origin.use_homes(await investor_homes())
+    snapshot = country_risk.load_snapshot()
+    macro = await run_in_threadpool(ci.macro_profile, c.iso3, snapshot)
+    risk = await run_in_threadpool(country_risk.assess, c, fx=lambda _: None)
+    capital = await run_in_threadpool(ci.capital_flows, c.iso2, deals(), today)
+    return {
+        "as_of": today.isoformat(),
+        "country": {"iso2": c.iso2, "iso3": c.iso3, "name": c.name},
+        "macro": macro,
+        "capital_flows": capital,
+        "coverage": ci.data_coverage(c.iso3, macro, risk),
+        "stress_scenarios": ci.stress_scenarios(risk),
+    }
+
+
 @router.get("/api/currencies")
 async def currencies() -> dict:
     return {"currencies": market_risk.all_currencies()}

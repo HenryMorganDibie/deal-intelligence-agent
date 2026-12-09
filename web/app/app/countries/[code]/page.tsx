@@ -6,6 +6,7 @@ import { Container } from "../../../../components/primitives";
 import { DealRows, ErrorNote, Loading, PageHeader, Pagination, Pill, Stat, Table, Td, num, words } from "../../../../components/app/ui";
 import { ResultFeedback } from "../../../../components/app/ResultFeedback";
 import { CountryDashboard } from "../../../../components/app/CountryDashboard";
+import { CountryIntelligence } from "../../../../components/app/country/CountryIntelligence";
 import { ApiError } from "../../../../lib/api";
 import { get, post, type CountryRisk, type CoverageRow, type CurrencyRisk, type Deal, type Event, type EvidenceItem, type InvestorRow } from "../../../../lib/market";
 
@@ -260,6 +261,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
       )}
 
       <CountryDashboard code={c.iso2} name={c.name} />
+      <CountryIntelligence code={c.iso2} />
 
       <h2 className="eyebrow mt-12">Market activity{profile?.first_year ? ` since ${profile.first_year}` : ""}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--muted)]">
