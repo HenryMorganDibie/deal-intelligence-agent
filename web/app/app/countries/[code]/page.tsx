@@ -109,6 +109,9 @@ function ResearchReport({ markdown }: { markdown: string }) {
 /** Newest years first; older years sit behind a toggle so a 16-year record does not push the page down. */
 const HISTORY_ROWS_SHOWN = 6;
 
+/** The seven World Bank series the expanded macro table already shows, with history; the risk inputs table lists the rest. */
+const SHOWN_IN_MACRO_TABLE = new Set(["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "FI.RES.TOTL.MO", "BN.CAB.XOKA.GD.ZS", "DT.DOD.DECT.GN.ZS", "NY.GDP.PCAP.CD"]);
+
 export default function CountryPage(props: { params: Promise<{ code: string }> }) {
   const params = use(props.params);
   const [d, setD] = useState<CountryResponse | null>(null);
@@ -510,11 +513,11 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           <p className="text-sm leading-relaxed text-[color:var(--muted)]">{d.current_signals.message ?? "No fresher macro observations are currently available."} The live FX figure in the currency section is a separate market-rate reference, not the annual official exchange-rate average.</p>
         )}
       </div>
-      <h3 className="eyebrow mt-8">Annual World Bank indicators</h3>
-      <p className="mt-2 text-xs text-[color:var(--dim)]">Latest observation year shown per indicator; the snapshot retrieval date is not the observation date.</p>
+      <h3 className="eyebrow mt-8">Governance and currency inputs (World Bank)</h3>
+      <p className="mt-2 text-xs text-[color:var(--dim)]">The six governance indicators and the annual change in the official exchange rate that feed the risk score. The seven macro indicators (growth, inflation, exchange rate, reserves, current account, external debt, income per head) are in the macroeconomic conditions table above, with their history. The snapshot retrieval date is not the observation date.</p>
       <div className="mt-3">
         <Table head={["Indicator", "Value", "Observation year"]} minWidth="28rem">
-          {Object.entries(risk.indicators).map(([k, v]) => (
+          {Object.entries(risk.indicators).filter(([k]) => !SHOWN_IN_MACRO_TABLE.has(k)).map(([k, v]) => (
             <tr key={k}>
               <Td>{v.label}</Td>
               <Td className="kbd">{v.value == null ? "n/a" : num(v.value, 2)}</Td>

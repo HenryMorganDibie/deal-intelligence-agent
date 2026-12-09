@@ -63,13 +63,12 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
 
 export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceData }) {
   const current = data.capital_flows.current_period;
-  const origins = data.capital_flows.investor_origin;
   const scenario = data.scenarios;
 
   return <section className="mt-12 space-y-4" aria-label="Expanded country intelligence">
     <div>
       <h2 className="eyebrow">Expanded country intelligence</h2>
-      <p className="mt-2 text-sm text-[color:var(--muted)]">Annual macro trends, investor origins, sector specialisation, political monitoring and dataset coverage. Generated {data.generated_at}.</p>
+      <p className="mt-2 text-sm text-[color:var(--muted)]">Annual macro trends, how deal flow changed on the previous 12 months, and what is not yet covered. Investors, sectors, events, elections and data coverage are in the sections of this page above and below. Generated {data.generated_at}.</p>
     </div>
 
     <Panel title="Macroeconomic conditions" note={`${data.macro.source}. Dataset retrieved ${data.macro.retrieved ?? "date unavailable"}; latest observation year across indicators: ${data.macro.latest_observation_year ?? "unavailable"}. Each metric has its own observation year.`}>
@@ -97,81 +96,16 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
       <p className="mt-3 text-xs text-[color:var(--dim)]">{data.macro.interpretation} Policy rates, daily exchange rates and interbank rates are listed under More frequent macro signals below.</p>
     </Panel>
 
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Capital flows" note={`Current 365-day window: ${current.period_start} to ${current.period_end}. Disclosed amounts only.`}>
+    <Panel title="Capital flows" note={`Current 365-day window: ${current.period_start} to ${current.period_end}. Disclosed amounts only.`}>
         <div className="grid grid-cols-2 gap-3">
           <div><p className="text-xs text-[color:var(--muted)]">Recorded deals</p><p className="text-xl font-semibold">{number(current.deal_records, 0)}</p>
             <p className="text-xs text-[color:var(--dim)]">{data.capital_flows.deal_count_change_pct == null ? "No comparable prior period" : `${number(data.capital_flows.deal_count_change_pct)}% vs previous 12 months`}</p></div>
           <div><p className="text-xs text-[color:var(--muted)]">Disclosed deal value</p><p className="text-xl font-semibold">{usd(current.disclosed_amount_usd)}</p>
             <p className="text-xs text-[color:var(--dim)]">{number(current.deals_with_disclosed_amount, 0)} deals with disclosed amounts</p></div>
-          <div><p className="text-xs text-[color:var(--muted)]">Disclosure rate</p><p className="text-xl font-semibold">{pct(current.disclosure_rate)}</p></div>
           <div><p className="text-xs text-[color:var(--muted)]">Cross-border records</p><p className="text-xl font-semibold">{number(data.capital_flows.cross_border.deal_records, 0)}</p></div>
         </div>
         <p className="mt-3 text-xs text-[color:var(--dim)]">{data.capital_flows.methodology}</p>
-      </Panel>
-
-      <Panel title="Deal-origin countries" note="Counts one appearance per home country per deal record, not individual investors or capital invested.">
-        {origins.origins.length ? <div className="space-y-2">
-          {origins.origins.slice(0, 8).map((origin) => <div key={origin.country} className="flex items-center justify-between gap-3 text-sm">
-            <span>{origin.name}{origin.domestic ? " · Domestic" : ""}</span>
-            <span className="kbd text-[color:var(--muted)]">{number(origin.deal_origin_country_appearances, 0)}</span>
-          </div>)}
-        </div> : <p className="text-sm text-[color:var(--muted)]">Investor home-country data is not available for the current period.</p>}
-        <p className="mt-3 text-xs text-[color:var(--dim)]">{number(origins.deals_with_known_investor_origin, 0)} deals with known origin; {number(origins.deals_with_unknown_origin, 0)} with unknown origin.</p>
-        <p className="mt-2 text-xs text-[color:var(--dim)]">{origins.counting_note}</p>
-      </Panel>
-    </div>
-
-    <Panel title="Sector opportunity signals" note={`Recorded deal mix, ${data.opportunities.period.since} to ${data.opportunities.period.until}. Relative specialisation compares sector shares with Africa-wide shares.`}>
-      {data.opportunities.sectors.length ? <div className="overflow-x-auto">
-        <table className="w-full min-w-[34rem] text-left text-sm">
-          <thead className="text-xs text-[color:var(--muted)]"><tr><th className="py-2 font-normal">Sector</th><th className="py-2 font-normal">Deals</th><th className="py-2 font-normal">Country share</th><th className="py-2 font-normal">Africa share</th><th className="py-2 font-normal">Relative specialisation</th></tr></thead>
-          <tbody>{data.opportunities.sectors.map((sector) => <tr key={sector.sector} className="border-t hairline">
-            <td className="py-2">{titleCase(sector.sector)}</td><td className="py-2 kbd">{number(sector.country_deals, 0)}</td>
-            <td className="py-2 kbd">{pct(sector.country_share)}</td><td className="py-2 kbd">{pct(sector.africa_share)}</td>
-            <td className="py-2 kbd">{sector.relative_specialisation == null ? "n/a" : `${number(sector.relative_specialisation)}x`}</td>
-          </tr>)}</tbody>
-        </table>
-      </div> : <p className="text-sm text-[color:var(--muted)]">No sector-classified deal records in this period.</p>}
-      <p className="mt-3 text-xs text-[color:var(--dim)]">{data.opportunities.methodology}</p>
     </Panel>
-
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Political and regulatory monitoring" note={data.political.interpretation}>
-        <p className="text-sm"><strong>{number(data.political.monitored_events, 0)}</strong> monitored events in the last 180 days.</p>
-        {data.political.event_types.length > 0 && <ul className="mt-2 space-y-1 text-sm">{data.political.event_types.slice(0, 6).map((item) =>
-          <li key={item.type} className="flex justify-between gap-3"><span>{titleCase(item.type)}</span><span className="kbd">{item.count}</span></li>)}</ul>}
-        {data.political.recent_events.length > 0 && <div className="mt-3 border-t hairline pt-3">
-          <p className="text-xs font-medium">Recent monitored events</p>
-          <ul className="mt-2 space-y-3">
-            {data.political.recent_events.map((event, index) => <li key={event.id ?? `${event.day ?? "event"}-${index}`} className="text-sm">
-              <p className="font-medium">{event.headline ?? "Monitored event"}</p>
-              <p className="mt-0.5 text-xs text-[color:var(--muted)]">{event.day ?? "Date unavailable"}{event.signal_type ? ` · ${titleCase(event.signal_type)}` : ""}</p>
-              {event.sources?.filter((source) => source.url && /^https?:\/\//i.test(source.url)).map((source, sourceIndex) =>
-                <a key={`${source.url}-${sourceIndex}`} href={source.url} target="_blank" rel="noreferrer noopener"
-                  className="mt-1 inline-block text-xs underline underline-offset-2">{source.title ?? "Open source"}</a>)}
-            </li>)}
-          </ul>
-        </div>}
-        {data.political.elections.length > 0 && <div className="mt-3 border-t hairline pt-3">
-          <p className="text-xs font-medium">Monitored elections</p>
-          {data.political.elections.map((election) => <div key={election.label} className="mt-2 text-sm">
-            <p>{election.label}</p>{election.dates.map((item) => <p key={item.date} className="text-xs text-[color:var(--muted)]">{item.date} · {item.label}</p>)}
-          </div>)}
-        </div>}
-      </Panel>
-
-      <Panel title="Data coverage and limitations" note={data.coverage.note}>
-        <p className="text-sm font-medium">Annual macro indicators: {data.coverage.macro_indicators_available} / {data.coverage.macro_indicators_expected}</p>
-        {data.coverage.missing_macro_indicators.length > 0 && <p className="mt-1 text-xs text-[color:var(--muted)]">Missing: {data.coverage.missing_macro_indicators.join(", ")}</p>}
-        <div className="mt-3 space-y-1.5 text-sm">
-          {Object.entries(data.coverage.dashboard_datasets).map(([key, available]) => <div key={key} className="flex justify-between gap-3">
-            <span>{titleCase(key)}</span><span className="text-xs text-[color:var(--muted)]">{available ? "Available" : "Not covered"}</span>
-          </div>)}
-        </div>
-        <p className="mt-3 text-xs text-[color:var(--dim)]">Structural risk score {data.coverage.risk_score_partial ? "is partial" : "coverage is complete or unavailable"}; missing components: {data.coverage.risk_missing_components.length ? data.coverage.risk_missing_components.join(", ") : "none reported"}.</p>
-      </Panel>
-    </div>
 
     <div className="grid gap-4 lg:grid-cols-2">
       <Panel title="Sovereign debt and trade" note="Only source-backed data is shown.">

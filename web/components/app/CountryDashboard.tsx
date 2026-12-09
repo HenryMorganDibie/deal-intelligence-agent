@@ -48,6 +48,12 @@ function Block({ title, children, note }: { title: string; children: React.React
 
 /** The country's live blocks beside its deal history: market, rates and currency, who invests, benchmarks against
  * Africa, elections and the IMF outlook. Each block hides itself when its data is missing. */
+/** Sector share here over its share in Africa, from the intelligence block; "n/a" when that sector is not in it. */
+function specialisation(intel: CountryIntelligenceData | undefined, sector: string): string {
+  const ratio = intel?.opportunities.sectors.find((x) => x.sector === sector)?.relative_specialisation;
+  return ratio == null ? "n/a" : `${ratio.toFixed(2)}x`;
+}
+
 export function CountryDashboard({ code, name }: { code: string; name: string }) {
   const [d, setD] = useState<Dashboard | null>(null);
   const [failed, setFailed] = useState(false);
@@ -139,9 +145,9 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </div>
           {b.sectors.length > 0 && (
             <table className="mt-4 w-full text-left text-[0.8125rem]">
-              <thead className="text-[color:var(--muted)]"><tr><th className="py-1 font-normal">Sector</th><th className="py-1 font-normal">Share here</th><th className="py-1 font-normal">Share in Africa</th></tr></thead>
+              <thead className="text-[color:var(--muted)]"><tr><th className="py-1 font-normal">Sector</th><th className="py-1 font-normal">Share here</th><th className="py-1 font-normal">Share in Africa</th><th className="py-1 font-normal" title="Share here divided by share in Africa: descriptive, not a recommendation">Specialisation</th></tr></thead>
               <tbody>{b.sectors.map((s) => (
-                <tr key={s.sector} className="border-t hairline"><td className="py-1.5">{s.sector}</td><td className="py-1.5">{pct(s.share, 0)}</td><td className="py-1.5">{pct(s.africa_share, 0)}</td></tr>
+                <tr key={s.sector} className="border-t hairline"><td className="py-1.5">{s.sector}</td><td className="py-1.5">{pct(s.share, 0)}</td><td className="py-1.5">{pct(s.africa_share, 0)}</td><td className="py-1.5">{specialisation(d.intelligence, s.sector)}</td></tr>
               ))}</tbody>
             </table>
           )}
