@@ -62,3 +62,12 @@ def test_capital_flow_summary_does_not_treat_missing_amount_as_zero():
     assert out["current_period"]["deal_records"] == 1
     assert out["current_period"]["disclosed_amount_usd"] == 100
     assert out["investor_origin"]["deals_with_unknown_origin"] == 0
+
+
+def test_fx_trend_does_not_compare_across_currency_redenomination():
+    snapshot = {"series": {"PA.NUS.FCRF": {"ZWE": {"2022": 3500, "2023": 30}}}}
+    out = ci.macro_profile("ZWE", snapshot)
+    fx = next(row for row in out["rows"] if row["indicator"] == "PA.NUS.FCRF")
+    assert fx["redenominated_in"] == 2023
+    assert fx["previous"] is None
+    assert fx["trend"] == "insufficient_history"
