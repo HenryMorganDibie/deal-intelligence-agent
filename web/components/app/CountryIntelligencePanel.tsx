@@ -7,7 +7,7 @@ type Metric = {
   indicator: string; label: string; unit: string; note?: string;
   latest: { year: number; value: number } | null;
   previous: { year: number; value: number } | null;
-  change: number | null; trend: string;
+  change: number | null; trend: string; redenominated_in?: number | null;
   history: { year: number; value: number }[];
 };
 type Intelligence = {
@@ -99,7 +99,7 @@ export function CountryIntelligencePanel({ code }: { code: string }) {
             <th className="py-2 font-normal">Direction</th>
           </tr></thead>
           <tbody>{data.macro.rows.map((row) => <tr key={row.indicator} className="border-t hairline">
-            <td className="py-2 pr-3">{row.label}<span className="block text-xs text-[color:var(--dim)]">{row.unit}</span></td>
+            <td className="py-2 pr-3">{row.label}<span className="block text-xs text-[color:var(--dim)]">{row.unit}{row.redenominated_in ? ` · currency redenominated in ${row.redenominated_in}; earlier FX values excluded` : ""}</span></td>
             <td className="py-2 kbd">{row.latest ? `${number(row.latest.value)} · ${row.latest.year}` : "n/a"}</td>
             <td className="py-2 kbd">{row.previous ? `${number(row.previous.value)} · ${row.previous.year}` : "n/a"}</td>
             <td className="py-2 kbd">{number(row.change)}</td>
