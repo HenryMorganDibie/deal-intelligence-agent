@@ -51,7 +51,7 @@ def test_capital_flow_summary_does_not_treat_missing_amount_as_zero():
         deals = [
             {"id": "a", "country": "NG", "countries": ["NG"], "announced": "2026-10-01",
              "amount_usd": 100, "sector": "fintech", "deal_type": "equity_funding"},
-            {"id": "b", "country": "NG", "countries": ["NG"], "announced": "2026-09-01",
+            {"id": "b", "country": "NG", "countries": ["NG"], "announced": "2025-09-01",
              "amount_usd": None, "sector": "energy", "deal_type": "debt"},
             {"id": "c", "country": "KE", "countries": ["KE"], "announced": "2026-10-01",
              "amount_usd": 500},
