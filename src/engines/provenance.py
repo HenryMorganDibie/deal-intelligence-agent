@@ -166,6 +166,6 @@ def verify(deal: dict) -> dict:
                   "completed_reported": stage_dates.get("completed"),
                   "note": "Dates are when sources reported each stage, not legal signing or closing dates."},
         "fields": fields,
-        "story_groups": [[{"publisher": s.get("publisher"), "date": s.get("date"), "title": s.get("title"),
-                           "url": s.get("url")} for s in g] for g in groups],
+        "story_groups": [[{"publisher": s.get("publisher"), "publisher_url": s.get("publisher_url"),
+                           "date": s.get("date"), "title": s.get("title"), "url": s.get("url")} for s in g] for g in groups],
     }
