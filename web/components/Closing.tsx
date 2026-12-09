@@ -1,5 +1,5 @@
 import { BUSINESS } from "../lib/legal";
-import { CONTACT_EMAIL, LINKS } from "../lib/site";
+import { CONTACT_EMAIL, LINKS, SOCIAL } from "../lib/site";
 import { ArrowRight, Container, LogoMark, Reveal } from "./primitives";
 
 export function FinalCta() {
@@ -87,6 +87,34 @@ export function SiteFooter() {
           <p className="mt-4 max-w-xs text-[0.8125rem] leading-relaxed text-[color:var(--muted)]">
             Deal intelligence for African markets. Research tooling, not investment advice.
           </p>
+          <ul className="mt-5 flex items-center gap-3" aria-label="Deal Intelligence on social media">
+            <li>
+              <a
+                href={SOCIAL.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Deal Intelligence on LinkedIn (opens in a new tab)"
+                className="grid h-9 w-9 place-items-center rounded-full border hairline text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)]"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+                  <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.83v1.57h.05c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.66 4.8 6.12v5.88h-4v-5.21c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75v5.3h-4V9.75Z" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href={SOCIAL.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Deal Intelligence on X (opens in a new tab)"
+                className="grid h-9 w-9 place-items-center rounded-full border hairline text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)]"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
+                  <path d="M17.75 3h3.08l-6.73 7.69L22 21h-6.2l-4.85-6.34L5.4 21H2.32l7.2-8.23L1.9 3h6.36l4.38 5.8L17.75 3Zm-1.08 16.15h1.71L7.4 4.75H5.56l11.11 14.4Z" />
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>

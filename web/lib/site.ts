@@ -1,7 +1,7 @@
 /**
  * Public site configuration.
  *
- * The site links only to its own pages. Requests go through the contact form (components/ContactForm.tsx), which
+ * The site links to its own pages and to the company's two social profiles. Requests go through the contact form (components/ContactForm.tsx), which
  * works without a mail app; the address is shown for anyone who prefers to write.
  */
 
@@ -22,6 +22,12 @@ export const LINKS = {
   limitations: "/methodology#limits",
   evaluation: "/evaluation",
   contact: "/contact",
+} as const;
+
+export const SOCIAL = {
+  linkedin: "https://www.linkedin.com/company/deal-intelligence-africa/",
+  x: "https://x.com/dealintelligenc",
+  xHandle: "@dealintelligenc",
 } as const;
 
 export const CONTACT_EMAIL = env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "info@deal-intelligence.app";

@@ -4,7 +4,7 @@ import { OwnerAnalytics } from "../components/OwnerAnalytics";
 import { THEME_BOOT } from "../lib/theme";
 import { Track } from "../components/Track";
 import { SiteBanner } from "../components/SiteBanner";
-import { SITE } from "../lib/site";
+import { SITE, SOCIAL } from "../lib/site";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: SOCIAL.xHandle,
+    creator: SOCIAL.xHandle,
     title: SITE.title,
     description: SITE.description,
   },
