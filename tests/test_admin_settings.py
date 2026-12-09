@@ -91,8 +91,8 @@ def test_review_queue_includes_duplicate_only_deals(monkeypatch):
     duplicate_rows = {row["id"]: row for row in rows if row["id"] in {"first", "second"}}
     assert set(duplicate_rows) == {"first", "second"}
     for row in duplicate_rows.values():
-        assert len(row["review_flags"]) == 1
-        assert "possible duplicate" in row["review_flags"][0]
+        assert len(row["quality_signals"]) == 1
+        assert "possible duplicate" in row["quality_signals"][0]
 
 
 def test_a_deal_correction_is_saved_as_reviewed(monkeypatch):

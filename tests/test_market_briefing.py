@@ -85,9 +85,11 @@ def test_deal_searches_always_carry_research_quality_signals(monkeypatch):
     h = {"x-deal-intel-client": "s"}
     windowed = client.get("/api/deals?since=2026-11-09&until=2026-11-11", headers=h).json()["deals"][0]
     plain = client.get("/api/deals", headers=h).json()["deals"][0]
-    assert "review_flags" in windowed and "review_flags" in plain
-    assert windowed["review_flags"] == plain["review_flags"]
-    assert "sector is not classified" in plain["review_flags"]
+    assert windowed["quality_signals"] == plain["quality_signals"]
+    assert "sector is not classified" in plain["quality_signals"]
+    # Posts hold back any deal with review_flags, so research-only signals must never appear there.
+    assert "review_flags" not in plain
+    assert "sector is not classified" not in windowed.get("review_flags", [])
 
 
 def test_recently_completed_sort_is_explicitly_by_announcement_date(monkeypatch):

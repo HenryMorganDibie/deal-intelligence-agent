@@ -214,7 +214,7 @@ async def deals(request: Request, response: Response, q: str = Query("", max_len
                 sector: Optional[str] = Query(None, max_length=60), investor: Optional[str] = Query(None, max_length=120),
                 since: Optional[str] = Query(None, max_length=10), until: Optional[str] = Query(None, max_length=10),
                 min_usd: Optional[float] = Query(None, ge=0), max_usd: Optional[float] = Query(None, ge=0),
-                stage: Optional[str] = Query(None, max_length=20),
+                stage: Optional[str] = Query(None, pattern="^(rumoured|announced|completed)$"),
                 sort_by: str = Query("relevance", pattern="^(relevance|newest|largest|recently_completed)$"),
                 limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0, le=100_000)) -> dict:
     await authorize(request, response)

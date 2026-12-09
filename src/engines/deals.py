@@ -2388,7 +2388,7 @@ def search(deals: Iterable[dict], q: str = "", country: Optional[str] = None, de
         if until and (d.get("announced") or "9999") > until:
             continue
         amount = d.get("amount_usd")
-        if min_usd is not None and (amount is None or amount < min_usd):
+        if min_usd and (amount is None or amount < min_usd):      # a minimum of 0 is no filter, as before
             continue
         if max_usd is not None and (amount is None or amount > max_usd):
             continue

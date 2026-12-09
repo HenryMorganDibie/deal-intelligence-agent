@@ -25,7 +25,7 @@ function exportDealsCsv(deals: Deal[]) {
     ["Stake percent", (d) => d.stake_pct], ["Reported valuation USD", (d) => d.reported_valuation_usd],
     ["Implied valuation USD", (d) => d.implied_valuation_usd], ["Country", (d) => d.country],
     ["Countries", (d) => (d.countries ?? []).join("; ")], ["Sector", (d) => d.sector],
-    ["Independent stories", (d) => d.independent_stories], ["Review flags", (d) => (d.review_flags ?? []).join("; ")],
+    ["Independent stories", (d) => d.independent_stories], ["Quality signals", (d) => (d.quality_signals ?? []).join("; ")],
     ["Sources", (d) => JSON.stringify((d.sources ?? []).map((source) => ({
       publisher: source.publisher, title: source.title, date: source.date, url: source.url, publisher_url: source.publisher_url,
     })))],

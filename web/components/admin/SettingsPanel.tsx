@@ -18,7 +18,7 @@ type Deal = {
   id: string; announced: string | null; deal_type: string; stage: string | null; target: string | null; buyer: string | null;
   seller: string | null; amount_usd: number | null; country: string | null; headline: string | null; excluded?: string | null;
   reviewed_on?: string | null;
-  review_flags?: string[];
+  quality_signals?: string[];
 };
 
 const PLAN_COLUMNS: [keyof Plan & string, string][] = [
@@ -226,7 +226,7 @@ function DealFixer({ adminKey }: { adminKey: string }) {
                   {d.amount_usd ? ` · $${Math.round(d.amount_usd).toLocaleString("en-US")}` : ""}</span>
                   {d.excluded && <span className="ml-2 text-risk">hidden</span>}{d.reviewed_on && <span className="ml-2 text-verified">reviewed</span>}</p>
                 <p className="truncate text-[0.75rem] text-[color:var(--muted)]">{d.headline}</p>
-                {d.review_flags?.length ? <p className="mt-1 text-[0.75rem] text-caution">Review: {d.review_flags.join(" · ")}</p> : null}
+                {d.quality_signals?.length ? <p className="mt-1 text-[0.75rem] text-caution">Review: {d.quality_signals.join(" · ")}</p> : null}
               </div>
               <button type="button" className={smallBtn} onClick={() => setOpen(d)}>Edit</button>
             </li>

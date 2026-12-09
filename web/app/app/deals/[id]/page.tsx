@@ -50,12 +50,12 @@ export default function DealPage(props: { params: Promise<{ id: string }> }) {
         <Stat label="First reported" value={d.announced ?? "n/a"} note={`${d.country ?? "Pan-African"} · ${words(d.sector) || "Sector n/a"}`} />
       </div>
 
-      {d.review_flags?.length ? (
+      {d.quality_signals?.length ? (
         <section className="mt-8 rounded-xl border border-caution/40 p-4" aria-labelledby="deal-review-signals">
           <h2 id="deal-review-signals" className="eyebrow">Data quality review signals</h2>
           <p className="mt-1 text-xs text-[color:var(--muted)]">Automated checks only. These are prompts for human review, not confirmed errors.</p>
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-            {d.review_flags.map((flag) => <li key={flag}>{flag}</li>)}
+            {d.quality_signals.map((flag) => <li key={flag}>{flag}</li>)}
           </ul>
         </section>
       ) : null}

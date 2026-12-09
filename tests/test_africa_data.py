@@ -2491,3 +2491,12 @@ def test_niger_delta_and_niger_state_are_nigeria_not_niger():
     assert [c.iso2 for c in ac.countries_in_text("Renewvia raises USD 3M to power 32,000 in Niger Delta")] == ["NG"]
     assert [c.iso2 for c in ac.countries_in_text("Flood relief reaches Niger State communities")] == ["NG"]
     assert [c.iso2 for c in ac.countries_in_text("Niamey-based startup in Niger raises $2M")] == ["NE"]
+
+
+def test_a_minimum_of_zero_does_not_filter_out_undisclosed_amounts():
+    from src.engines import deals as deals_mod
+    rows = [{"id": "a", "announced": "2026-01-01", "target": "A", "amount_usd": None},
+            {"id": "b", "announced": "2026-01-02", "target": "B", "amount_usd": 5e6}]
+    assert len(deals_mod.search(rows, min_usd=0)) == 2
+    assert [d["id"] for d in deals_mod.search(rows, min_usd=1e6)] == ["b"]
+    assert [d["id"] for d in deals_mod.search(rows, max_usd=1e7)] == ["b"]
