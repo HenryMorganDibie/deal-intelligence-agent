@@ -49,8 +49,14 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8) -> dict:
     rows = []
     for key, meta in MACRO_INDICATORS.items():
         values = (series.get(key) or {}).get(iso3) or {}
+        redenominated_in = None
+        if key == "PA.NUS.FCRF" and values:
+            # A redenomination can make LCU-per-USD fall by an order of magnitude.
+            # Never label that unit reset as currency appreciation.
+            from src.engines.country_risk import fx_series_after_break
+            values, redenominated_in = fx_series_after_break(values)
         observations = [{"year": int(y), "value": _number(values.get(str(y)))} for y in selected_years
-                        if _number(values.get(str(y))) is not None]
+                        if _number(values.get(str(y))) is not None and str(y) in values]
         observations = observations[-years:]
         latest = observations[-1] if observations else None
         previous = observations[-2] if len(observations) > 1 else None
@@ -62,6 +68,7 @@ def macro_profile(iso3: str, snapshot: dict, years: int = 8) -> dict:
             "trend": _trend(key, latest["value"] if latest else None, previous["value"] if previous else None),
             "history": observations,
             "observation_year": latest["year"] if latest else None,
+            "redenominated_in": redenominated_in,
         })
     populated = sum(1 for row in rows if row["latest"])
     latest_years = [r["observation_year"] for r in rows if r["observation_year"]]
