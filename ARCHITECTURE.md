@@ -166,14 +166,26 @@ Ratings/Macro: GCR Ratings, IMF Africa, World Bank Africa Blog, Moody's Africa, 
 
 ---
 
+## Hosting and Deployment
+
+The application code is host-agnostic: a Next.js web app (`web/`), a FastAPI API (`api/index.py`, `src/`), Supabase for data and auth, and GitHub Actions for scheduled work.
+
+| Target | Status | Notes |
+|---|---|---|
+| Hetzner VM (Docker Compose, Cloudflare Tunnel) | Current production | `docker-compose.oracle.yml` runs the `api` and `web` containers on a private Docker network with memory caps. `build-hetzner-api.yml` and `build-hetzner-web.yml` build on a GitHub runner and deploy on push to `main`. The API keeps a disk copy of the deal and event store on a named volume. |
+| Vercel | Planned return | `vercel.json`, `deploy/vercel-ignore-api.sh` and the serverless entry points in `api/` are kept for this. Scheduled jobs already run on GitHub Actions, so they do not depend on the host. |
+| Cloudflare Workers, Cloud Run | Validated fallbacks | See `docs/cloudflare-migration-readiness.md`. The full Python API does not fit Workers Free, so a container is the portable unit. |
+
+Moving between targets should change deployment configuration and environment variables only, not application code.
+
 ## Honest Limitations
 
 Each item says what was done about it and what remains. Where what remains is data,
 not code, the system now gathers that data itself.
 
 ### 1. Backtesting needs time to accumulate
-**Done.** Outcomes are labelled automatically (`outcomes --auto-label` locally; a daily
-Vercel cron for hosted briefs). For each prediction the labeller records the 5, 10 and
+**Done.** Outcomes are labelled automatically (`outcomes --auto-label` locally; a scheduled
+GitHub Actions job for hosted briefs). For each prediction the labeller records the 5, 10 and
 30-day price move and the same move net of a market benchmark (SPY for US listings, the
 Satrix 40 tracker for JSE), and, for US companies, whether a confirming SEC filing followed
 within 90 days (8-K Item 2.01/5.01 after an M&A signal, 5.02 after a leadership signal,
@@ -442,7 +454,7 @@ python main.py registry --show credit_risk
 | Hybrid NLP detection | FinBERT/sentence-transformers alongside deterministic (separate service) | Next |
 | ML severity model | Trained outcome model replacing the rule-strength bands | Next |
 | Live market data (pro) | Bloomberg/Refinitiv for full coverage | Next |
-| Hosted app | Open-access web app with shareable briefs (Next.js + Vercel) | ✅ Done |
+| Hosted app | Open-access web app with shareable briefs (Next.js; Docker on Hetzner behind Cloudflare today, Vercel planned) | ✅ Done |
 | All 54 African countries | Registry, national news editions and languages, regulators, coverage tiers | ✅ Done |
 | Deals database | PE, VC, debt, M&A, fund closes, exits, IPOs from 54-country feeds, two-year backfill | ✅ Done |
 | Investors and funds | Roles, registry, profiles, LPs and GP activity | ✅ Done |

@@ -146,6 +146,8 @@ For the deeper component-level design, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Hosted platform
 
+Production currently runs on Hetzner (Docker Compose behind a Cloudflare Tunnel). A return to Vercel is planned, and the repository keeps both deployment paths ready: the web app and API are host-agnostic, so a move changes deployment configuration and environment variables, not application code. The table below describes the current Hetzner setup, followed by the Vercel path.
+
 | Component | Deployment / location | Responsibility |
 |---|---|---|
 | Web application | Docker container `web` (web/Dockerfile), served at deal-intelligence.app | Public website, authentication, account settings and product interfaces |
@@ -156,7 +158,8 @@ For the deeper component-level design, see [ARCHITECTURE.md](ARCHITECTURE.md).
 | Email and notifications | SendByte and Supabase Auth email configuration | Product email, account messages and supported alerts |
 | Payments | Paystack integration | Subscription checkout and billing |
 
-Pushes to main that touch the API or web code build the image on a GitHub runner and deploy it to the host (build-hetzner-api.yml and build-hetzner-web.yml). The API keeps a disk copy of the deal and event store on a named volume (`DEAL_INTEL_STORE_CACHE_DIR`), so a restart or deploy downloads only what changed. Secrets live in a protected env file on the host; deploy/oracle-api.env.example lists the names. Earlier Vercel and Cloudflare Workers configurations remain in the repository (vercel.json, vinext scripts and the Cloudflare and Cloud Run preview workflows) as portable fallbacks, and docs/cloudflare-migration-readiness.md records why the full Python API runs in a container.
+Pushes to main that touch the API or web code build the image on a GitHub runner and deploy it to the host (build-hetzner-api.yml and build-hetzner-web.yml). The API keeps a disk copy of the deal and event store on a named volume (`DEAL_INTEL_STORE_CACHE_DIR`), so a restart or deploy downloads only what changed. Secrets live in a protected env file on the host; deploy/oracle-api.env.example lists the names. 
+**Vercel path (planned).** The repository still carries the Vercel configuration: vercel.json, deploy/vercel-ignore-api.sh, the serverless handlers in api/ (api/index.py for the FastAPI app, api/market_snapshot.py for market snapshots) and the web app in web/ as a Vercel project root. On Vercel the web application and the hosted API are separate projects, and scheduled work stays on GitHub Actions, so it does not change with the host. Cloudflare Workers and Cloud Run previews are validated fallbacks, and docs/cloudflare-migration-readiness.md records why the full Python API runs as a container rather than on Workers.
 
 ### Public pages and authenticated application
 
@@ -184,7 +187,7 @@ Public API responses are cached where appropriate. Expensive research and brief-
 
 ### Deployment variables
 
-The following names describe configuration used by the current code and workflows. Actual values belong only in the protected env file on the host or in GitHub Actions secrets.
+The following names describe configuration used by the current code and workflows. Actual values belong only in the host's protected env file (Hetzner), Vercel environment settings (once back on Vercel) or GitHub Actions secrets.
 
 | Runtime | Configuration examples |
 |---|---|
@@ -325,7 +328,7 @@ Some commands require external provider credentials or a configured database. Ru
     │   ├── migrations/               # Database schema, RPCs, auth and access-control changes
     │   └── tests/                    # Database policy tests
     ├── scripts/                      # Scheduled jobs, ingestion, refresh and data-loading scripts
-    ├── deploy/                       # Env template for the host and legacy Vercel helpers
+    ├── deploy/                       # Host env template and Vercel helpers
     ├── Dockerfile                    # API container image
     ├── docker-compose.oracle.yml     # Production services (api, web) and Cloudflare Tunnel
     ├── .github/workflows/            # Scheduled workflows, deploys and quality gates
