@@ -3787,6 +3787,10 @@ async def cron_ingest(
     else:
         # Re-scan a rolling week because news sources can index stories late.
         items = await market_feed.collect("when:7d")
+        try:
+            items = items + market_feed.regulatory_items()      # deals a competition authority has notified or cleared
+        except Exception as exc:                                  # noqa: BLE001 - the press feeds still run
+            log.warning("regulatory filings unavailable this run: %s", exc)
     new_deals, new_events = market_feed.to_deals(items), market_feed.to_events(items)
     _cache.clear()
     existing = {d["id"]: d for d in await run_in_threadpool(_load, "deals")}

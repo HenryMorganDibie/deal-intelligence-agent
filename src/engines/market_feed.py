@@ -294,6 +294,54 @@ async def collect_historical(since: date, until: date, concurrency: int = 6) -> 
     return out
 
 
+_LOCAL_FORM = re.compile(r"(?i)\b(limited|ltd|plc|\(pty\)\s*ltd|nigeria|botswana)\.?$")
+
+
+def _proper(name: str) -> str:
+    """Regulators print names in capitals; restore case without mangling abbreviations (S.p.A, SA, AG)."""
+    if not name.isupper():
+        return name.strip()
+    return " ".join(w if len(w) <= 2 or "." in w else w.capitalize() for w in name.split())
+
+
+def regulatory_items(days: int = 90, today: Optional[date] = None) -> list[dict]:
+    """Headline-shaped items for deals a competition authority has notified or cleared (Kenya, Nigeria, Botswana),
+    so they pass the same extraction, quality gates and de-duplication as press reports. Only filings that name
+    both parties; the authority is the publisher and its document the source."""
+    from src.engines import merger_filings as mf
+    cutoff = ((today or today_utc()) - timedelta(days=days)).isoformat()
+    out = []
+    for f in mf.load().get("filings", []):
+        if f.get("list") or (f.get("date") or "") < cutoff or not (f.get("acquirer") and f.get("target")):
+            continue
+        market = (f.get("markets") or [None])[0]
+        if f.get("authority") == mf.KENYA:
+            if not str(f.get("outcome") or "").startswith("approved"):
+                continue
+            verb, tail = "acquires", f"{f['authority']} approves"
+        elif f.get("authority") in (mf.NIGERIA, mf.BOTSWANA) and market in ("NG", "BW"):
+            verb = "to acquire"
+            tail = "notified to Nigeria's FCCPC" if market == "NG" else "Botswana competition authority decision"
+        else:
+            continue
+        acquirer, target = (_proper(str(f[k])) for k in ("acquirer", "target"))
+        if len(acquirer) > 90 or len(target) > 90 or re.match(r"(?i)(the\s+)?(entire|issued|shares?|stake)\b", target):
+            continue                                              # a parsed phrase, not a company name
+        if re.match(r"([A-Za-z]\s|\d)", acquirer) or "(pty)" in f"{acquirer}{target}".lower():
+            continue                                              # the extractor would drop a one-letter first word
+        if f["authority"] != mf.KENYA and not (deals_mod._african_party([acquirer, target]) or
+                all(_LOCAL_FORM.search(n) for n in (acquirer, target))):
+            continue                                              # a global deal that merely filed here
+        assets = re.search(r"(?i)\b(certain|the)\s+assets\s+of\b", f.get("excerpt", ""))
+        if assets:
+            target = f"{target} assets"
+        when = min(f["date"], (today or today_utc()).isoformat())    # month-level dates are never in the future
+        out.append({"title": f"{acquirer} {verb} {target}, {tail}", "snippet": f.get("excerpt", ""), "date": when,
+                    "publisher": f["authority"], "url": f.get("url", ""), "country_hint": market, "africa_source": True,
+                    "feed": "regulatory filings"})
+    return out
+
+
 # ── Extraction ────────────────────────────────────────────────────────────────
 
 def to_deals(items: Iterable[dict]) -> list[dict]:
