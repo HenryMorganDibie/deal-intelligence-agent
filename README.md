@@ -8,6 +8,8 @@
 **Developer documentation:** [deal-intelligence.app/developers](https://deal-intelligence.app/developers)  
 **API:** [api.deal-intelligence.app](https://api.deal-intelligence.app)
 
+At the time of writing the public platform indexes more than 4,300 deals across 53 African countries, scores 54 countries on World Bank-backed macro indicators, and monitors 49 news feeds plus 48 private-equity, development-finance and regulator sources. The live [platform page](https://deal-intelligence.app/platform) carries current counts; treat the figures here as a snapshot.
+
 Built for private-equity and venture-capital firms, development finance institutions, investment and credit analysts, research teams, asset managers, and corporate-finance teams.
 
 Deal Intelligence is research and data software. It does not provide investment advice, execute trades, arrange securities transactions, or hold client funds.
@@ -28,6 +30,10 @@ Deal Intelligence is research and data software. It does not provide investment 
 
 Deal coverage is built from public reporting and disclosures across African markets. Country inclusion does not mean equal deal volume, source depth or verification in every market. Undisclosed transactions cannot be represented, and an absent record is not evidence that no transaction occurred.
 
+### Country intelligence
+
+Each country page combines a macro table (growth, inflation, debt, reserves and similar indicators from the World Bank, the Africa API and the IMF World Economic Outlook), currency and country risk, deal and event activity, and the sources behind each figure. The macro layer is refreshed on a schedule, and every observation keeps its source and date. Where a source does not publish a series for a country, the gap is shown rather than filled.
+
 ### Listed markets and multi-asset data
 
 - Listed-company discovery, company directory, exchange overview, quotes, movers, sectors and cross-market screening.
@@ -45,6 +51,7 @@ This is public-source market information, not an execution venue or a complete i
 - Company governance research extracts board members and roles, committees, substantial shareholders, subsidiaries and corporate-registration details from filed annual reports. Company websites can also be crawled for board, management, group structure and contact facts. Extracted facts are checked against the cited page; names or percentages that cannot be verified are omitted rather than silently completed.
 - Company briefs surface source-backed signals from filings, exchange disclosures and news, with the underlying evidence available for review.
 - Valuation supports evidence-gated DCF and dividend-discount (DDM) workflows, scenario analysis and sensitivity review. Model suitability, statement dates, quote dates, source URLs, currencies and missing inputs are checked; unsupported or stale inputs should prevent a confident valuation conclusion.
+- A full financial model builder produces linked income statement, balance sheet and cash-flow projections, DCF valuation, scenarios, Monte Carlo simulation and an LBO view, and exports to an Excel workbook. Inputs and assumptions stay visible, and the same evidence gates described above apply.
 - Reported transaction comparables and listed-company multiples provide additional context where comparable data exists. Country cost-of-equity build-ups expose their component assumptions.
 - Portfolio tools support holdings, multi-currency exposure, CSV/XLSX workflows, transaction and valuation review, and available market-price/FX refreshes. The database-backed personal and organization portfolio model has separate ownership, role, RLS and audit controls; its implementation and release caveats are documented in [the portfolio storage and access model](docs/portfolio-storage-and-access-model.md).
 
@@ -57,6 +64,10 @@ A missing quote, stale input, unsupported asset or incomplete filing should rema
 - Watchlists can follow companies, countries and event types. A separate Corporate of the Week selection highlights up to five companies with verified, source-linked operating events from the latest seven complete days; transaction headlines already represented in Latest Deals and non-corporate political or sports stories are excluded.
 - Watchlist updates can be delivered by email, RSS and supported webhook formats, including Slack, Microsoft Teams, Discord and Google Chat.
 - Evaluation tools track labelled extraction, attribution and signal outcomes; results are published with sample sizes and uncertainty intervals.
+
+### Public deal pages and sharing
+
+Individual deals, daily roundups and weekly reviews have public pages that can be shared. Link previews (Open Graph and X cards) show the deal, the parties and amount, and the headline and publisher of the earliest reporting source, so a shared link identifies where the deal was reported. Signed-in users can invite colleagues from the account menu or the app footer; invite links carry UTM tags so referral traffic is measurable without extra tracking. The site footer links to the company's [LinkedIn](https://www.linkedin.com/company/deal-intelligence-africa/) and [X](https://x.com/dealintelligenc) profiles.
 
 ### Election intelligence
 
@@ -113,9 +124,11 @@ Coverage is not uniform. The current coverage model distinguishes stronger offic
             |                             |
             v                             v
     FastAPI hosted API                Next.js web platform
-    Vercel                            Vercel
+    Docker container                  Docker container
             |                             |
-            +---------- public and authenticated product experiences
+            +---- Hetzner host, Docker Compose, private network
+                  Cloudflare Tunnel and edge (deal-intelligence.app)
+                  public and authenticated product experiences
 
 ### Research and signal principles
 
@@ -135,18 +148,21 @@ For the deeper component-level design, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 | Component | Deployment / location | Responsibility |
 |---|---|---|
-| Web application | Vercel project deal-intelligence-app, root web/ | Public website, authentication, account settings and product interfaces |
-| Hosted API | Vercel project deal-intelligence-api, api/index.py and src/ | FastAPI endpoints, market data, research, scheduled-job handlers and API access |
+| Web application | Docker container `web` (web/Dockerfile), served at deal-intelligence.app | Public website, authentication, account settings and product interfaces |
+| Hosted API | Docker container `api` (Dockerfile, api/index.py and src/), served at api.deal-intelligence.app | FastAPI endpoints, market data, research, scheduled-job handlers and API access |
+| Hosting and edge | Hetzner VM running docker-compose.oracle.yml, behind a Cloudflare Tunnel | Runs both containers with memory caps, a private Docker network between web and API, and no public ports |
 | Database and authentication | Supabase | Postgres, Auth, row-level security, database functions and application data |
 | Scheduled collection and refresh | GitHub Actions | Ingestion, election collection, market refresh, enrichment, evaluation and maintenance |
 | Email and notifications | SendByte and Supabase Auth email configuration | Product email, account messages and supported alerts |
 | Payments | Paystack integration | Subscription checkout and billing |
 
+Pushes to main that touch the API or web code build the image on a GitHub runner and deploy it to the host (build-hetzner-api.yml and build-hetzner-web.yml). The API keeps a disk copy of the deal and event store on a named volume (`DEAL_INTEL_STORE_CACHE_DIR`), so a restart or deploy downloads only what changed. Secrets live in a protected env file on the host; deploy/oracle-api.env.example lists the names. Earlier Vercel and Cloudflare Workers configurations remain in the repository (vercel.json, vinext scripts and the Cloudflare and Cloud Run preview workflows) as portable fallbacks, and docs/cloudflare-migration-readiness.md records why the full Python API runs in a container.
+
 ### Public pages and authenticated application
 
 The web application is not a single /app page. It has public product and information pages, account and billing pages, and authenticated product routes. The proxy in web/proxy.ts (Next 16's renamed middleware) verifies and refreshes sessions, enforces required profile and MFA state, and rewrites authenticated short routes to their internal application pages.
 
-Public pages include the product overview, platform, pricing, methodology, coverage, limits, attribution and developer documentation. Public deal, market and research information is exposed only where the application explicitly supports it.
+Public pages include the product overview, platform, how it works, coverage, pricing, developers, methodology, limits, attribution, a worked example, evaluation (/review), contact, terms, privacy and copyright, plus shareable deal, roundup and weekly-review pages. Public deal, market and research information is exposed only where the application explicitly supports it.
 
 Authenticated product areas include Deals, Investors, Companies and company governance, company briefs, Markets and multi-asset investment discovery, portfolios, valuation, monitoring, Research, Countries, Market briefs, Watchlists, election news, incidents, results, candidates, polling units, election alerts, API-key management and account security.
 
@@ -156,7 +172,7 @@ Legacy /app/... URLs redirect to current short routes. Access is determined by t
 
 The account system supports email registration and confirmation, Google sign-in, password reset, profile completion, optional authenticator-based MFA and session sign-out. Password policy and account state are enforced by the application and authentication layer.
 
-The developer API uses account-issued API keys. API usage, quotas and access to certain endpoints are plan-controlled. The public developer page documents current monthly request allowances, key limits, endpoint parameters and election-specific restrictions. Pricing and plan catalogues are served by the application; consult the live [Pricing](https://deal-intelligence.app/pricing) page rather than relying on hard-coded prices in this README.
+The developer API uses account-issued API keys. API usage, quotas and access to certain endpoints are plan-controlled. Plans are Free, Pro, Team and Institutional, with monthly API request allowances that rise by tier (the Free plan includes a small allowance and Institutional the largest). The public developer page documents current monthly request allowances, key limits, endpoint parameters and election-specific restrictions. Pricing and plan catalogues are served by the application; consult the live [Pricing](https://deal-intelligence.app/pricing) page rather than relying on hard-coded prices in this README.
 
 The product uses Paystack for subscription payments. Deal Intelligence is research and data software; it does not execute trades, provide brokerage services or hold customer funds.
 
@@ -168,7 +184,7 @@ Public API responses are cached where appropriate. Expensive research and brief-
 
 ### Deployment variables
 
-The following names describe configuration used by the current code and workflows. Actual values belong only in Vercel environment settings or GitHub Actions secrets.
+The following names describe configuration used by the current code and workflows. Actual values belong only in the protected env file on the host or in GitHub Actions secrets.
 
 | Runtime | Configuration examples |
 |---|---|
@@ -184,7 +200,7 @@ Not every integration is required for every deployment or workflow. Configure on
 
 ## Scheduled jobs and automation
 
-Most collection and maintenance tasks run on GitHub-hosted runners. scripts/run_cron.py invokes the API's route handlers in-process, keeping scheduled ingestion and refresh work out of Vercel request execution.
+Most collection and maintenance tasks run on GitHub-hosted runners. scripts/run_cron.py invokes the API's route handlers in-process, keeping scheduled ingestion and refresh work out of the web-serving request path.
 
 The workflow inventory changes as the platform evolves. The following are the principal current workflows; their YAML files are the source of truth for exact schedules, manual inputs and permissions.
 
@@ -206,6 +222,15 @@ The workflow inventory changes as the platform evolves. The following are the pr
 | sens-capture.yml | Weekday JSE SENS announcement capture |
 | corporate-of-week.yml, content-drafts.yml | Editorial and showcase content workflows |
 | billing-status.yml | Manual Paystack billing-configuration check |
+| imf-outlook.yml | IMF World Economic Outlook refresh for the country macro table |
+| weekly-company-financials.yml, price-history-backfill.yml | Listed-company financial statements and historical price backfill |
+| market-instruments.yml, market-instruments-runner.yml | Multi-asset instrument refresh |
+| monitor-editions.yml | Monitoring of published editions |
+| historical-deal-backfill.yml | Historical deal backfill |
+| build-hetzner-api.yml, build-hetzner-web.yml | Build images on a GitHub runner and deploy to the Hetzner host |
+| hetzner-maintenance.yml, hetzner-diagnostics.yml, deploy-hetzner-api-preview.yml | Host maintenance (swap, image cleanup), diagnostics and API preview deploys |
+| cloudflare-*.yml, cloud-run-api-preview.yml, python-api-container-check.yml | Portable-hosting validation (Cloudflare Workers, Cloud Run, container checks) |
+| supabase-edge-check.yml, validate-company-enrichment-workflow.yml | Edge-function and enrichment-workflow validation |
 | python-quality-gates.yml, web-quality-gates.yml | Automated Python and web quality checks |
 
 GitHub may start scheduled workflows later than their cron time. Jobs should therefore be safe to retry and should not be treated as real-time execution guarantees.
@@ -300,7 +325,10 @@ Some commands require external provider credentials or a configured database. Ru
     │   ├── migrations/               # Database schema, RPCs, auth and access-control changes
     │   └── tests/                    # Database policy tests
     ├── scripts/                      # Scheduled jobs, ingestion, refresh and data-loading scripts
-    ├── .github/workflows/            # Scheduled workflows and quality gates
+    ├── deploy/                       # Env template for the host and legacy Vercel helpers
+    ├── Dockerfile                    # API container image
+    ├── docker-compose.oracle.yml     # Production services (api, web) and Cloudflare Tunnel
+    ├── .github/workflows/            # Scheduled workflows, deploys and quality gates
     ├── evaluation/                   # Labelled datasets, scorers and evaluation methodology
     ├── docs/                         # Architecture, portfolio access and technical notes
     ├── tests/                        # Python regression and engine tests
