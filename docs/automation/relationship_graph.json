@@ -2919,6 +2919,46 @@
     "nipco": {
       "name": "Nipco",
       "kind": "organization"
+    },
+    "africa finance corporation and afc capital partners": {
+      "name": "Africa Finance Corporation and AFC Capital Partners",
+      "kind": "organization"
+    },
+    "ease pressure": {
+      "name": "Ease Pressure",
+      "kind": "organization"
+    },
+    "uac of nigeria plc": {
+      "name": "UAC of Nigeria Plc",
+      "kind": "organization"
+    },
+    "chivita": {
+      "name": "Chivita",
+      "kind": "organization"
+    },
+    "south atlantic petroleum": {
+      "name": "South Atlantic Petroleum",
+      "kind": "organization"
+    },
+    "offshore block opl257": {
+      "name": "Offshore Block OPL257",
+      "kind": "organization"
+    },
+    "socadel": {
+      "name": "Socadel",
+      "kind": "organization"
+    },
+    "globeleq": {
+      "name": "Globeleq",
+      "kind": "organization"
+    },
+    "tgs": {
+      "name": "TGS",
+      "kind": "organization"
+    },
+    "niger delta project": {
+      "name": "Niger Delta Project",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -10559,7 +10599,105 @@
           "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVkNpMm5zT2ZfTm5BTkZPQWFMNzhtQ3VnNnZWemJEWVVpTDc0eUVnV0prSEVVUy1OaHJvOUdZRWFsXzF2cm5yZExNUjQyZWFtOHBrZDNJTF9vMTNSbThJZTFWT2R6OEFuV0o4NGszeWNoRTBjWVhJMkZoQ09vM3hONUVXZlhiQ2VuSHZlaXFvSVZfVnBZdGIzaDdWaXZMd2lSY01vOHV1SkJLb2g4QmltZ1BHUjNSU3RMVGt2NWlhN2k1S0RsVlhoRG0wS21fZw?oc=5"
         }
       ]
+    },
+    "012b8e571379739bcd46": {
+      "id": "012b8e571379739bcd46",
+      "from": "kcb",
+      "to": "ksh",
+      "type": "equity_funding",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "KCB Commits KSh 8 Billion to Kenya’s Matatu SACCOs in EV Push",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/09/kcb-commits-ksh-8-billion-to-kenyas-matatu-saccos-in-ev-push/"
+        }
+      ]
+    },
+    "05e87388eac9f966dfc9": {
+      "id": "05e87388eac9f966dfc9",
+      "from": "africa finance corporation and afc capital partners",
+      "to": "gridworks",
+      "type": "equity_funding",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "Africa Finance Corporation and AFC Capital Partners to invest $306 million in Gridworks",
+          "publisher": "Innovation Village",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWVRYU2F4NzJrN2lQUUlfN1hhLUJkUGhMYjh5OUJzaEYzZ29ibHN3Vi11VzZCTHRhbW5SSVpNQzY2TTVVYTdJeWxSS1dWYkQ2NUNWTm02T3VnRGVpNUl1SW81VTQ0S2x0TnZ1clZieGN4RjVuQTZodWIxZkhpZnBpVXZkZnBacnFhUWYwLWZYdjVrRWYtR1U0Z0RNQlFNaDdLTGNOZDRia3JJRlZhSGRGREtiMGhkWG1MMXc?oc=5"
+        }
+      ]
+    },
+    "b9f279f613ba3a721a46": {
+      "id": "b9f279f613ba3a721a46",
+      "from": "ease pressure",
+      "to": "additional",
+      "type": "exit",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "GoldBod Sells Additional US$120 Million to Ease Pressure on Cedi",
+          "publisher": "Modern Ghana",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMG43U3A5ZnpGclpRYUFJQXA5bTJoVFZ6dmxOSjdqZy1YVHNsRkZQN2xfbWtFc3hIclowRFp5ak4zZTRhY041UTdwZGt5RUY0ZkNBR09NSl9Pbk1oX1J2Mm5hZGNuelVyODNoaHVROHVKbUV6UTd2X0xyVDAwMTdFUHJEMmVUWmZhTGtoUUJKczJLcTQ4WXFr0gGWAUFVX3lxTFA4NU1tM3A2R0d5Wm13S1R1RVh4TzkwOWpDQ3JFSERxNjJlNXFPV2QteXcxbGxrczE2b0x3ZzdLM3lFeXdnYWpmdFpqWDNJZGFhd2ExSFd1T2RfTUZFTGhPRmFDakt6LURfUG5HV1VLbkJINndWSm9pTFFmclVLOVBOTnhaeXJXNlJUaFB5cjdFMUlBbkkxUQ?oc=5"
+        }
+      ]
+    },
+    "f4e5000848c92c77e746": {
+      "id": "f4e5000848c92c77e746",
+      "from": "uac of nigeria plc",
+      "to": "chivita",
+      "type": "acquisition",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "UAC of Nigeria Plc to Acquire Chivita/Hollandia from The Coca-Cola Company",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOd1dkeVlJdjlfQTVPOEh2TkFfMWhtREdobjdPcjBDbDlTNTVVN2d2bmp0TGFXTjZYeDgxOGJ6OU5kakYzd2JvbU9BZ1F3Vk9BbGtnSE9WVkx1TldoYlhGNVRGVk5TYUU3TG8yUEU1TlA0d1hCZl9iVjBWRldtdnBnNVZrV2ptSEE0VVJCUlRoNU43eTVuVmVpLXJPSVNvNV9iYVFJT1AyY3N5YUZCZkNlR1MzVmNkRzYwNjVEQk0wQlNXQlM1bUxleVVZSG9LV1psS0xXTGZMTHg4WTJXdGRwUUxQNDZ2eUVoVzRWYXlkRHVtcXBubVdtLVlCTkxUVC1Fd0E?oc=5"
+        }
+      ]
+    },
+    "215da9830bdbc25a0cfb": {
+      "id": "215da9830bdbc25a0cfb",
+      "from": "south atlantic petroleum",
+      "to": "offshore block opl257",
+      "type": "acquisition",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "South Atlantic Petroleum Agrees to Buy 40% Stake in Nigerian Offshore Block OPL257 From TotalEnergies",
+          "publisher": "Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZzZnUmMzRERmR3RreW92cmJJWEZUbFlvNFRIOU0ybVhfZDFITnJ0ME82MDZudVVFMUw0eE53QWRsb0lLZzd2ZzBEYXZFcWxLbWRVXzJqWjJnZmJKX2Fmd0xFLU90X0s4OUd6UlhSMDNjTXRFbXFsR05ObWZOM3lvZWxFX2lmLU16Rzcw?oc=5"
+        }
+      ]
+    },
+    "7632c9cfc7cfac6b30f0": {
+      "id": "7632c9cfc7cfac6b30f0",
+      "from": "socadel",
+      "to": "globeleq",
+      "type": "equity_funding",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "Globeleq Receives CFA28 Billion in Payments From Socadel but Unpaid Bills Disrupt Power Supply in Cameroon",
+          "publisher": "Business in Cameroon",
+          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQWE81bWl4WnpnUkNTZXQwd3hMUjdOX3BJRnZ2bG5kY0JkNGptbUpmcFJ2WmRfQ0J5ckFXQ01VUmY2c080SWl0TDIwZWxYQUt1S3JlZ1d4QkVhS194Y3FXUWNOMXl2WGNFXzZfZE01TjgxR25uejZWN1dQeF9JdTliZC1CSHo3WDZDeHJYT2w3bWJZMGVWbURQYmxPMFFHSTk0cDZVRVBRbEw2bVZndWg0QTdnSGxuWmV6dXZRaGpIdjBhR0N2UnVtOFh0MWotZ3BxckQxNHI4QzF2RkFpRXpaZzBqYUJLczdFNGlpNVFkRk0?oc=5"
+        }
+      ]
+    },
+    "f9cb0ed37e606c2cd011": {
+      "id": "f9cb0ed37e606c2cd011",
+      "from": "tgs",
+      "to": "niger delta project",
+      "type": "acquisition",
+      "first_seen": "2026-12-09",
+      "sources": [
+        {
+          "title": "TGS acquiring 3D seismic for western Niger Delta project",
+          "publisher": "Offshore Magazine",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNUlVT0Jia0R3YXpGai1fTVlub0xKam5ZRGNZVGZkczAxUldWRHBaVGdBODBpSTNZTHhEbTI3UmhVV0k5Wk1SYWpiVWFHSFhqclhnUjhWYkx2Mk9wbFZJTUxSajdrZjUyOUc4RWtSSmRWNERjeFcxZkZiSlNfMEJxazJxdHRnM3hsYVE3MldVNERMd2lsamYxRi1nOVBuU2V2c3I2Wk9GcTREN3NaYjRDLTRhMGtiWmp1RzNVSXdfMlZma3d0ZHc?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-09T18:28:53.700052+00:00"
+  "updated_at": "2026-12-10T05:12:51.949788+00:00"
 }
