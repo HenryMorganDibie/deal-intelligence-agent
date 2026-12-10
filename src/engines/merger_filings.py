@@ -238,6 +238,171 @@ def fetch_cak(client: httpx.Client, seen: set[str]) -> list[dict]:
     return out
 
 
+# ── Nigeria, Namibia and Botswana ─────────────────────────────────────────────
+
+NIGERIA = "Federal Competition and Consumer Protection Commission (Nigeria)"
+NAMIBIA = "Namibian Competition Commission"
+BOTSWANA = "Competition and Consumer Authority (Botswana)"
+FCCPC_LIST = "https://mergers.fccpc.gov.ng/publications"
+NACC_PAGES = (("https://www.nacc.com.na/determined-mergers-and-acquisitions", "determined"),
+              ("https://www.nacc.com.na/mergers-under-investigation", "under_review"))
+CCA_BASE = "https://www.competitionauthority.co.bw"
+CCA_LISTS = (CCA_BASE + "/merger-decisions", CCA_BASE + "/merger-notices")
+
+_FCCPC_CARD = re.compile(r'(?s)<h4 class="pub-card-title"[^>]*>(.*?)</h4>(.*?)(?=<h4 class="pub-card-title"|\Z)')
+_TAGS = re.compile(r"(?s)<[^>]+>")
+_ROLE = re.compile(r"(?i)\s*\((?:acquirer|acquiring|target|acquiree|purchaser|vendor|seller|merging party)s?\)\s*")
+_DAY_MON_YEAR = re.compile(r"(?i)\b(\d{1,2})\s+([A-Za-z]{3})[a-z]*\.?,?\s+(20\d\d)\b")
+
+
+def _text(fragment: str) -> str:
+    return " ".join(html.unescape(_TAGS.sub(" ", fragment)).split())
+
+
+def _dmy(text: str) -> Optional[str]:
+    """The first '4 Dec. 2026' or 'Thursday, 07 Nov 2024' style date in `text`."""
+    m = _DAY_MON_YEAR.search(text or "")
+    return _valid(int(m[3]), _MON[m[2].lower()], int(m[1])) if m and m[2].lower() in _MON else None
+
+
+def _slug(text: str, limit: int = 100) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:limit]
+
+
+def parse_fccpc_cards(page: str) -> list[dict]:
+    """Merger notifications and decisions on the FCCPC portal (published within days of the notification)."""
+    out = []
+    for m in _FCCPC_CARD.finditer(page):
+        title, body = _text(m[1]), m[2]
+        link = re.search(r'href="(https://mergers\.fccpc\.gov\.ng/publications/(\d+)-[^"]*)"', body)
+        published = re.search(r"Published:\s*([^<]+)<", body)
+        when = _dmy(published[1]) if published else None
+        if not (link and when):
+            continue
+        row = re.search(r'(?s)Parties:</div>\s*<div[^>]*>(.*?)</div>', body)
+        raw = re.split(r"\s*\|\s*", _text(row[1])) if row else []
+        parties = [n for n in (_ROLE.sub(" ", p).strip() for p in raw or title.split(" / ")) if n]
+        if not parties:
+            parties = [n for n in (_ROLE.sub(" ", p).strip() for p in title.split(" / ")) if n]
+        acquirers = [_ROLE.sub("", p).strip() for p in raw if re.search(r"(?i)\((acquirer|acquiring|purchaser)", p)]
+        targets = [_ROLE.sub("", p).strip() for p in raw if re.search(r"(?i)\((target|acquiree)", p)]
+        badge = re.search(r'pub-type-badge[^"]*"\s*>\s*([A-Za-z ]+?)\s*<', body)
+        stage = "decision" if badge and badge[1].strip().lower().startswith("decision") else "notified"
+        ref = re.search(r"(FCCPC\|[^<\s]+)", body)
+        subject = re.search(r'(?s)Subject:</div>.*?<a[^>]*>(.*?)</a>', body)
+        out.append({
+            "id": f"fccpc:{link[2]}", "authority": NIGERIA, "title": title[:240], "parties": parties,
+            "acquirer": "; ".join(acquirers) or None, "target": "; ".join(targets) or None,
+            "date": when, "date_basis": "date the FCCPC published the notice", "url": link[1],
+            "excerpt": (_text(subject[1]) if subject else title)[:400], "markets": ["NG"], "stage": stage,
+            "case_ref": html.unescape(ref[1]) if ref else None,
+        })
+    return out
+
+
+def fetch_fccpc(client: httpx.Client, seen: set[str]) -> list[dict]:
+    """Notifications and decisions on the FCCPC merger portal that have not been read (newest pages first)."""
+    out: list[dict] = []
+    for page in range(1, 60):
+        r = client.get(FCCPC_LIST, params={"page": page})
+        if r.status_code != 200:
+            break
+        rows = parse_fccpc_cards(r.text)
+        if not rows:
+            break
+        fresh = [x for x in rows if x["id"] not in seen]
+        out += fresh
+        seen |= {x["id"] for x in fresh}
+        if not fresh and any(k.startswith("fccpc:") for k in seen):
+            break
+    return out
+
+
+def parse_nacc_table(page: str, status: str) -> list[dict]:
+    """Rows of the Namibian Competition Commission's determined / under-investigation tables."""
+    out = []
+    for tr in re.findall(r"(?s)<tr[^>]*>(.*?)</tr>", page):
+        cells = re.findall(r"(?s)<td([^>]*)>(.*?)</td>", tr)
+        if len(cells) < 6:
+            continue
+        case = _text(cells[0][1])
+        if not re.match(r"(?i)20\d\d[A-Z]{3}\d+", case):
+            continue
+        link = re.search(r'href="([^"]+)"', cells[0][1])
+        received = re.search(r'data-sort="(20\d\d-\d\d-\d\d)', cells[1][0]) or None
+        received = received[1] if received else _dmy(_text(cells[1][1]))
+        determined = _dmy(_text(cells[2][1])) if status == "determined" else None
+        acquirer, target, kind = _text(cells[3][1]), _text(cells[4][1]), _text(cells[5][1])
+        when = determined or received
+        if when and when > date.today().isoformat():        # a mistyped future date: fall back to the case month
+            when, determined = date_from_case_number(case), None
+        if not when:
+            continue
+        out.append({
+            "id": f"nacc:{case.lower()}:{status}", "authority": NAMIBIA, "title": f"{acquirer} / {target}"[:240],
+            "parties": [acquirer, target], "acquirer": acquirer, "target": target, "date": when,
+            "date_basis": "determination date" if determined else "date the notification was received",
+            "url": ("https://www.nacc.com.na" + link[1]) if link and link[1].startswith("/") else (link[1] if link else NACC_PAGES[0][0]),
+            "excerpt": f"{case}: {acquirer} / {target} ({kind})"[:400], "markets": ["NA"], "stage": status,
+            "case_ref": case, "merger_type": kind or None,
+        })
+    return out
+
+
+def fetch_namibia(client: httpx.Client, seen: set[str]) -> list[dict]:
+    out: list[dict] = []
+    for url, status in NACC_PAGES:
+        r = client.get(url)
+        if r.status_code != 200:
+            continue
+        fresh = [x for x in parse_nacc_table(r.text, status) if x["id"] not in seen]
+        out += fresh
+        seen |= {x["id"] for x in fresh}
+    return out
+
+
+_CCA_ROW = re.compile(r'(?s)<a href="(/merger-(?:decision|notice)-[^"]+)"[^>]*>(.*?)</a>.*?<time datetime="(20\d\d-\d\d-\d\d)')
+_CCA_TITLE = re.compile(r"(?i)^merger\s+(decision|notice)\s+no\.?\s*(\d+)\s+(20\d\d)\s*[-–—]\s*(.+)$")
+
+
+def parse_cca_rows(page: str) -> list[dict]:
+    """Merger decisions and notices listed by Botswana's Competition and Consumer Authority."""
+    out = []
+    for path, raw, day in _CCA_ROW.findall(page):
+        title = _text(raw)
+        m = _CCA_TITLE.match(title)
+        if not m:
+            continue
+        names = [n.strip() for n in re.split(r"\s+and\s+", m[4], maxsplit=1)] if m[4].count(" and ") == 1 else [m[4].strip()]
+        out.append({
+            "id": "cca-bw:" + _slug(path.lstrip("/")), "authority": BOTSWANA, "title": m[4][:240], "parties": names,
+            "acquirer": names[0] if len(names) == 2 else None, "target": names[1] if len(names) == 2 else None,
+            "date": day, "date_basis": "date the authority posted it", "url": CCA_BASE + path,
+            "excerpt": title[:400], "markets": ["BW"], "stage": "decision" if m[1].lower() == "decision" else "notified",
+        })
+    return out
+
+
+def fetch_botswana(client: httpx.Client, seen: set[str]) -> list[dict]:
+    out: list[dict] = []
+    for base in CCA_LISTS:
+        held: set[str] = set()
+        for page in range(0, 40):
+            r = client.get(base, params={"page": page})
+            if r.status_code != 200:
+                break
+            rows = parse_cca_rows(r.text)
+            if not rows or all(x["id"] in held for x in rows):
+                break
+            held |= {x["id"] for x in rows}
+            fresh = [x for x in rows if x["id"] not in seen]
+            out += fresh
+            seen |= {x["id"] for x in fresh}
+            if not fresh:
+                break
+    return out
+
+
 # ── Fetching ──────────────────────────────────────────────────────────────────
 
 def _media(client: httpx.Client, base: str, term: str) -> list[dict]:
@@ -337,7 +502,8 @@ def refresh(path: Optional[Path] = None, client: Optional[httpx.Client] = None) 
     seen = {r["id"] for r in current.get("filings", [])}
     c = client or httpx.Client(timeout=60, headers=_HEADERS, follow_redirects=True)
     added = []
-    for name, fetch in (("COMESA", fetch_comesa), ("South Africa", fetch_south_africa), ("Kenya", fetch_cak)):
+    for name, fetch in (("COMESA", fetch_comesa), ("South Africa", fetch_south_africa), ("Kenya", fetch_cak),
+                         ("Nigeria", fetch_fccpc), ("Namibia", fetch_namibia), ("Botswana", fetch_botswana)):
         try:
             new = fetch(c, seen)
         except Exception as e:                       # one authority being down never loses the other
@@ -346,7 +512,7 @@ def refresh(path: Optional[Path] = None, client: Optional[httpx.Client] = None) 
         added += new
         seen |= {r["id"] for r in new}
     snapshot = {"generated_at": datetime.utcnow().isoformat(timespec="seconds") + "Z",
-                "sources": [COMESA, SOUTH_AFRICA, KENYA],
+                "sources": [COMESA, SOUTH_AFRICA, KENYA, NIGERIA, NAMIBIA, BOTSWANA],
                 "filings": sorted(current.get("filings", []) + added, key=lambda r: (r.get("date") or "", r["id"]))}
     path.write_text(json.dumps(snapshot, indent=0, ensure_ascii=False))
     global _SNAPSHOT
@@ -428,4 +594,4 @@ def _names_company(text: str, matchers: list) -> Optional[bool]:
 
 def coverage(markets: Callable[[str], bool] = lambda iso2: True) -> list[str]:
     """Markets with official merger-filing coverage."""
-    return sorted(m for m in COMESA_MEMBERS | {"ZA", "KE"} if markets(m))
+    return sorted(m for m in COMESA_MEMBERS | {"ZA", "KE", "NG", "NA", "BW"} if markets(m))

@@ -356,7 +356,7 @@ def _company_run(entry: tuple, start: date, end: date, dates: list[date], truth_
             "items": [r["items"] for r in sec_rows]}}})
     if ticker.upper().endswith(".LG"):
         events += src.ngx_events(ticker, company, start, horizon_end)
-    # Official merger-control filings (COMESA, South Africa, Kenya) naming the company: M&A ground truth that does
+    # Official merger-control filings (COMESA, South Africa, Kenya, Nigeria, Namibia, Botswana) naming the company: M&A ground truth that does
     # not depend on the press, read from the committed snapshot.
     from src.engines import merger_filings
     events += [e for e in merger_filings.events_for(company, ticker)
@@ -410,12 +410,12 @@ def _company_run(entry: tuple, start: date, end: date, dates: list[date], truth_
 
 
 def _merger_control_market(ticker: str, signal_type: str) -> bool:
-    """An African M&A flag whose market publishes merger-control decisions (South Africa, COMESA), so an
+    """An African M&A flag whose market publishes merger-control decisions (South Africa, Nigeria, Namibia, Botswana, COMESA), so an
     official filing could confirm it."""
     from src.data.africa_countries import from_ticker
     from src.engines.merger_filings import COMESA_MEMBERS
     c = from_ticker(ticker)
-    return signal_type == "m_and_a_activity" and c is not None and (c.iso2 == "ZA" or c.iso2 in COMESA_MEMBERS)
+    return signal_type == "m_and_a_activity" and c is not None and (c.iso2 in {"ZA", "NG", "NA", "BW"} or c.iso2 in COMESA_MEMBERS)
 
 
 def _sens_covers(ticker: str, as_of: date) -> bool:
