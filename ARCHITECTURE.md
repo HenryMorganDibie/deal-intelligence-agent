@@ -178,6 +178,120 @@ The application code is host-agnostic: a Next.js web app (`web/`), a FastAPI API
 
 Moving between targets should change deployment configuration and environment variables only, not application code.
 
+## Operations Reference
+
+Moved from the README: hosting detail, configuration names, scheduled jobs, repository layout and quality checks.
+
+### Hosted platform
+
+Production currently runs on Hetzner (Docker Compose behind a Cloudflare Tunnel). A return to Vercel is planned, and the repository keeps both deployment paths ready: the web app and API are host-agnostic, so a move changes deployment configuration and environment variables, not application code. The table below describes the current Hetzner setup, followed by the Vercel path.
+
+| Component | Deployment / location | Responsibility |
+|---|---|---|
+| Web application | Docker container `web` (web/Dockerfile), served at deal-intelligence.app | Public website, authentication, account settings and product interfaces |
+| Hosted API | Docker container `api` (Dockerfile, api/index.py and src/), served at api.deal-intelligence.app | FastAPI endpoints, market data, research, scheduled-job handlers and API access |
+| Hosting and edge | Hetzner VM running docker-compose.oracle.yml, behind a Cloudflare Tunnel | Runs both containers with memory caps, a private Docker network between web and API, and no public ports |
+| Database and authentication | Supabase | Postgres, Auth, row-level security, database functions and application data |
+| Scheduled collection and refresh | GitHub Actions | Ingestion, election collection, market refresh, enrichment, evaluation and maintenance |
+| Email and notifications | SendByte and Supabase Auth email configuration | Product email, account messages and supported alerts |
+| Payments | Paystack integration | Subscription checkout and billing |
+
+Pushes to main that touch the API or web code build the image on a GitHub runner and deploy it to the host (build-hetzner-api.yml and build-hetzner-web.yml). The API keeps a disk copy of the deal and event store on a named volume (`DEAL_INTEL_STORE_CACHE_DIR`), so a restart or deploy downloads only what changed. Secrets live in a protected env file on the host; deploy/oracle-api.env.example lists the names. 
+**Vercel path (planned).** The repository still carries the Vercel configuration: vercel.json, deploy/vercel-ignore-api.sh, the serverless handlers in api/ (api/index.py for the FastAPI app, api/market_snapshot.py for market snapshots) and the web app in web/ as a Vercel project root. On Vercel the web application and the hosted API are separate projects, and scheduled work stays on GitHub Actions, so it does not change with the host. Cloudflare Workers and Cloud Run previews are validated fallbacks, and docs/cloudflare-migration-readiness.md records why the full Python API runs as a container rather than on Workers.
+
+### Deployment variables
+
+The following names describe configuration used by the current code and workflows. Actual values belong only in the host's protected env file (Hetzner), Vercel environment settings (once back on Vercel) or GitHub Actions secrets.
+
+| Runtime | Configuration examples |
+|
+
+### Scheduled jobs and automation
+
+Most collection and maintenance tasks run on GitHub-hosted runners. scripts/run_cron.py invokes the API's route handlers in-process, keeping scheduled ingestion and refresh work out of the web-serving request path.
+
+The workflow inventory changes as the platform evolves. The following are the principal current workflows; their YAML files are the source of truth for exact schedules, manual inputs and permissions.
+
+| Workflow | Purpose |
+|---|---|
+| scheduled-api-jobs.yml | Twice-daily deal and event ingestion, outcome labelling and showcase refresh; hourly election-news collection, article enrichment and queued result-sheet processing |
+| company-web-enrichment.yml | Five-minute company website enrichment queue; concurrent site crawling, source verification and filing/report OCR |
+| live-deal-ingestion.yml | Nightly rolling ingestion, country-risk snapshots and Corporate of the Week refresh |
+| market-intraday.yml | Weekday intraday market quotes and instrument refresh |
+| market-snapshot.yml | Market snapshot and instrument refresh |
+| enrich-round-investors.yml | Investor enrichment from financing-round articles |
+| feed-health.yml | News-feed health checks and replacement discovery |
+| daily-learning-pipeline.yml | Macro-signal refresh, reference-data updates and research/evaluation maintenance |
+| refresh-country-history.yml | Historical World Bank country-indicator refresh |
+| historical-backfill.yml | On-demand historical deal and event backfill |
+| backtest.yml | Scheduled walk-forward evaluation |
+| independent-review-sample.yml, research-benchmark-review.yml, review-labels-import.yml | Independent review sampling, benchmark review and labelled-review imports |
+| polling-units.yml | Manual loading of INEC polling-unit reference data |
+| sens-capture.yml | Weekday JSE SENS announcement capture |
+| corporate-of-week.yml, content-drafts.yml | Editorial and showcase content workflows |
+| billing-status.yml | Manual Paystack billing-configuration check |
+| imf-outlook.yml | IMF World Economic Outlook refresh for the country macro table |
+| weekly-company-financials.yml, price-history-backfill.yml | Listed-company financial statements and historical price backfill |
+| market-instruments.yml, market-instruments-runner.yml | Multi-asset instrument refresh |
+| monitor-editions.yml | Monitoring of published editions |
+| historical-deal-backfill.yml | Historical deal backfill |
+| build-hetzner-api.yml, build-hetzner-web.yml | Build images on a GitHub runner and deploy to the Hetzner host |
+| hetzner-maintenance.yml, hetzner-diagnostics.yml, deploy-hetzner-api-preview.yml | Host maintenance (swap, image cleanup), diagnostics and API preview deploys |
+| cloudflare-*.yml, cloud-run-api-preview.yml, python-api-container-check.yml | Portable-hosting validation (Cloudflare Workers, Cloud Run, container checks) |
+| supabase-edge-check.yml, validate-company-enrichment-workflow.yml | Edge-function and enrichment-workflow validation |
+| python-quality-gates.yml, web-quality-gates.yml | Automated Python and web quality checks |
+
+GitHub may start scheduled workflows later than their cron time. Jobs should therefore be safe to retry and should not be treated as real-time execution guarantees.
+
+### Repository map
+
+    deal-intelligence-agent/
+    ├── api/
+    │   ├── index.py                 # FastAPI application and router registration
+    │   └── market_snapshot.py       # Scheduled market snapshot handler
+    ├── src/
+    │   ├── hosted_market.py         # Hosted market, company, research and cron API routes
+    │   ├── election_*.py             # Election news, results, polls, alerts and exports
+    │   ├── engines/                  # Deal, event, market, risk, investor, instrument,
+    │   │                             # portfolio, valuation and research engines
+    │   ├── agents/                   # Analyst-brief pipeline and model-provider integrations
+    │   ├── tools/                    # Filing, exchange, news and market-data collectors
+    │   └── data/                     # Country, election, source, indicator and reference datasets
+    ├── web/
+    │   ├── app/                      # Public pages, accounts, API routes and product pages
+    │   ├── components/               # Shared UI and product components
+    │   ├── lib/                      # API clients, market models and application utilities
+    │   └── proxy.ts                  # Session verification, access control and route rewrites
+    ├── supabase/
+    │   ├── migrations/               # Database schema, RPCs, auth and access-control changes
+    │   └── tests/                    # Database policy tests
+    ├── scripts/                      # Scheduled jobs, ingestion, refresh and data-loading scripts
+    ├── deploy/                       # Host env template and Vercel helpers
+    ├── Dockerfile                    # API container image
+    ├── docker-compose.oracle.yml     # Production services (api, web) and Cloudflare Tunnel
+    ├── .github/workflows/            # Scheduled workflows, deploys and quality gates
+    ├── evaluation/                   # Labelled datasets, scorers and evaluation methodology
+    ├── docs/                         # Architecture, portfolio access and technical notes
+    ├── tests/                        # Python regression and engine tests
+    ├── ARCHITECTURE.md               # Detailed architecture reference
+    └── LICENSE                       # Proprietary terms
+
+### Quality checks
+
+Install development dependencies and run the Python suite:
+
+    pip install -r requirements-dev.txt
+    pytest -q
+
+Run the web checks from web/:
+
+    npm run test:markets
+    npm run lint
+    npm run typecheck
+    npm run build
+
+The GitHub Actions quality gates also run the repository's configured browser tests. Check the workflow files for the exact test matrix and required environment. Tests should use isolated fixtures or test configuration and must not mutate production data.
+
 ## Honest Limitations
 
 Each item says what was done about it and what remains. Where what remains is data,

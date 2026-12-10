@@ -88,6 +88,16 @@ Election profiles, dates, result availability and feature entitlements vary by c
 
 ---
 
+## Who it is for and what people do with it
+
+- **Private-equity and venture-capital teams:** track reported deals, comparables, investor activity and fund closes in a target country or sector, and review the source behind each record.
+- **Development finance institutions:** follow co-investors, sector flows and country and currency risk alongside the deals themselves.
+- **Credit and investment analysts:** research a company with its filings, governance, financial statements and news, then build or review a valuation or full financial model.
+- **Asset managers and corporate-finance teams:** monitor listed markets, instruments and macro conditions across 24 exchanges, and keep portfolios and watchlists in one place.
+- **Research and policy teams:** use country intelligence, sector reports and election monitoring, and pull the same data through the API.
+
+---
+
 ## Data coverage and evidence
 
 Deal Intelligence is designed around source traceability rather than an opaque aggregate score.
@@ -110,7 +120,7 @@ Coverage is not uniform. The current coverage model distinguishes stronger offic
             |
             v
     Collection and scheduled refresh
-      GitHub Actions, source-specific collectors, article enrichment
+      scheduled source-specific collectors, article enrichment
             |
             v
     Deterministic data and signal engines
@@ -123,12 +133,9 @@ Coverage is not uniform. The current coverage model distinguishes stronger offic
             +-----------------------------+
             |                             |
             v                             v
-    FastAPI hosted API                Next.js web platform
-    Docker container                  Docker container
+    Hosted REST API                   Web platform
             |                             |
-            +---- Hetzner host, Docker Compose, private network
-                  Cloudflare Tunnel and edge (deal-intelligence.app)
-                  public and authenticated product experiences
+            +---- public and authenticated product experiences
 
 ### Research and signal principles
 
@@ -144,32 +151,15 @@ For the deeper component-level design, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ---
 
-## Hosted platform
+## The application
 
-Production currently runs on Hetzner (Docker Compose behind a Cloudflare Tunnel). A return to Vercel is planned, and the repository keeps both deployment paths ready: the web app and API are host-agnostic, so a move changes deployment configuration and environment variables, not application code. The table below describes the current Hetzner setup, followed by the Vercel path.
-
-| Component | Deployment / location | Responsibility |
-|---|---|---|
-| Web application | Docker container `web` (web/Dockerfile), served at deal-intelligence.app | Public website, authentication, account settings and product interfaces |
-| Hosted API | Docker container `api` (Dockerfile, api/index.py and src/), served at api.deal-intelligence.app | FastAPI endpoints, market data, research, scheduled-job handlers and API access |
-| Hosting and edge | Hetzner VM running docker-compose.oracle.yml, behind a Cloudflare Tunnel | Runs both containers with memory caps, a private Docker network between web and API, and no public ports |
-| Database and authentication | Supabase | Postgres, Auth, row-level security, database functions and application data |
-| Scheduled collection and refresh | GitHub Actions | Ingestion, election collection, market refresh, enrichment, evaluation and maintenance |
-| Email and notifications | SendByte and Supabase Auth email configuration | Product email, account messages and supported alerts |
-| Payments | Paystack integration | Subscription checkout and billing |
-
-Pushes to main that touch the API or web code build the image on a GitHub runner and deploy it to the host (build-hetzner-api.yml and build-hetzner-web.yml). The API keeps a disk copy of the deal and event store on a named volume (`DEAL_INTEL_STORE_CACHE_DIR`), so a restart or deploy downloads only what changed. Secrets live in a protected env file on the host; deploy/oracle-api.env.example lists the names. 
-**Vercel path (planned).** The repository still carries the Vercel configuration: vercel.json, deploy/vercel-ignore-api.sh, the serverless handlers in api/ (api/index.py for the FastAPI app, api/market_snapshot.py for market snapshots) and the web app in web/ as a Vercel project root. On Vercel the web application and the hosted API are separate projects, and scheduled work stays on GitHub Actions, so it does not change with the host. Cloudflare Workers and Cloud Run previews are validated fallbacks, and docs/cloudflare-migration-readiness.md records why the full Python API runs as a container rather than on Workers.
-
-### Public pages and authenticated application
-
-The web application is not a single /app page. It has public product and information pages, account and billing pages, and authenticated product routes. The proxy in web/proxy.ts (Next 16's renamed middleware) verifies and refreshes sessions, enforces required profile and MFA state, and rewrites authenticated short routes to their internal application pages.
+The web application has public product and information pages, account and billing pages, and authenticated product areas. Sessions are verified and refreshed on every request, and required profile and multi-factor state is enforced before product pages load.
 
 Public pages include the product overview, platform, how it works, coverage, pricing, developers, methodology, limits, attribution, a worked example, evaluation (/review), contact, terms, privacy and copyright, plus shareable deal, roundup and weekly-review pages. Public deal, market and research information is exposed only where the application explicitly supports it.
 
 Authenticated product areas include Deals, Investors, Companies and company governance, company briefs, Markets and multi-asset investment discovery, portfolios, valuation, monitoring, Research, Countries, Market briefs, Watchlists, election news, incidents, results, candidates, polling units, election alerts, API-key management and account security.
 
-Legacy /app/... URLs redirect to current short routes. Access is determined by the proxy and endpoint-level authorization, not by the route name alone.
+Access is determined by session checks and endpoint-level authorisation, not by the route name alone.
 
 ### Accounts, security and plans
 
@@ -179,64 +169,9 @@ The developer API uses account-issued API keys. API usage, quotas and access to 
 
 The product uses Paystack for subscription payments. Deal Intelligence is research and data software; it does not execute trades, provide brokerage services or hold customer funds.
 
-### Admin and operational controls
+### Safeguards and reliability
 
-The private admin interface is protected by a server-side admin secret. It provides operational visibility into anonymous visits, feature usage and account activity. Account activity updates are throttled and are not written on every page view.
-
-Public API responses are cached where appropriate. Expensive research and brief-generation requests have configurable daily limits, and the API applies per-IP rate limiting. Database writes use controlled server-side functions and secrets; service credentials must never be exposed to the browser.
-
-### Deployment variables
-
-The following names describe configuration used by the current code and workflows. Actual values belong only in the host's protected env file (Hetzner), Vercel environment settings (once back on Vercel) or GitHub Actions secrets.
-
-| Runtime | Configuration examples |
-|---|---|
-| API / FastAPI | SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, DEAL_INTEL_API_SECRET, CRON_SECRET, ALLOWED_ORIGINS, DEAL_INTEL_APP_URL, DEAL_INTEL_ADMIN_KEY |
-| Web / Next.js | NEXT_PUBLIC_API_URL, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, AUTH_STATE_SECRET, and the server-only API proxy secret where configured |
-| Model and research integrations | GROQ_API_KEY, OLLAMA_API_KEY, OPENCODE_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY and optional ANTHROPIC_API_KEY; DEAL_INTEL_PROVIDER can pin the provider |
-| Collection and notifications | SENDBYTE_API_KEY, optional TAVILY_API_KEY and optional AFRICA_API_KEY |
-| GitHub Actions | Repository secrets for the API secret and only the provider or integration keys required by each workflow |
-
-Not every integration is required for every deployment or workflow. Configure only the integrations being used. Never commit secret values, production tokens or private configuration files.
-
----
-
-## Scheduled jobs and automation
-
-Most collection and maintenance tasks run on GitHub-hosted runners. scripts/run_cron.py invokes the API's route handlers in-process, keeping scheduled ingestion and refresh work out of the web-serving request path.
-
-The workflow inventory changes as the platform evolves. The following are the principal current workflows; their YAML files are the source of truth for exact schedules, manual inputs and permissions.
-
-| Workflow | Purpose |
-|---|---|
-| scheduled-api-jobs.yml | Twice-daily deal and event ingestion, outcome labelling and showcase refresh; hourly election-news collection, article enrichment and queued result-sheet processing |
-| company-web-enrichment.yml | Five-minute company website enrichment queue; concurrent site crawling, source verification and filing/report OCR |
-| live-deal-ingestion.yml | Nightly rolling ingestion, country-risk snapshots and Corporate of the Week refresh |
-| market-intraday.yml | Weekday intraday market quotes and instrument refresh |
-| market-snapshot.yml | Market snapshot and instrument refresh |
-| enrich-round-investors.yml | Investor enrichment from financing-round articles |
-| feed-health.yml | News-feed health checks and replacement discovery |
-| daily-learning-pipeline.yml | Macro-signal refresh, reference-data updates and research/evaluation maintenance |
-| refresh-country-history.yml | Historical World Bank country-indicator refresh |
-| historical-backfill.yml | On-demand historical deal and event backfill |
-| backtest.yml | Scheduled walk-forward evaluation |
-| independent-review-sample.yml, research-benchmark-review.yml, review-labels-import.yml | Independent review sampling, benchmark review and labelled-review imports |
-| polling-units.yml | Manual loading of INEC polling-unit reference data |
-| sens-capture.yml | Weekday JSE SENS announcement capture |
-| corporate-of-week.yml, content-drafts.yml | Editorial and showcase content workflows |
-| billing-status.yml | Manual Paystack billing-configuration check |
-| imf-outlook.yml | IMF World Economic Outlook refresh for the country macro table |
-| weekly-company-financials.yml, price-history-backfill.yml | Listed-company financial statements and historical price backfill |
-| market-instruments.yml, market-instruments-runner.yml | Multi-asset instrument refresh |
-| monitor-editions.yml | Monitoring of published editions |
-| historical-deal-backfill.yml | Historical deal backfill |
-| build-hetzner-api.yml, build-hetzner-web.yml | Build images on a GitHub runner and deploy to the Hetzner host |
-| hetzner-maintenance.yml, hetzner-diagnostics.yml, deploy-hetzner-api-preview.yml | Host maintenance (swap, image cleanup), diagnostics and API preview deploys |
-| cloudflare-*.yml, cloud-run-api-preview.yml, python-api-container-check.yml | Portable-hosting validation (Cloudflare Workers, Cloud Run, container checks) |
-| supabase-edge-check.yml, validate-company-enrichment-workflow.yml | Edge-function and enrichment-workflow validation |
-| python-quality-gates.yml, web-quality-gates.yml | Automated Python and web quality checks |
-
-GitHub may start scheduled workflows later than their cron time. Jobs should therefore be safe to retry and should not be treated as real-time execution guarantees.
+Public API responses are cached where appropriate, expensive research and brief-generation requests have daily limits, and the API applies per-IP rate limiting. Database writes go through controlled server-side functions, and service credentials are never exposed to the browser.
 
 ### Resilient source collection
 
@@ -259,59 +194,6 @@ The hosted REST API is documented at [deal-intelligence.app/developers](https://
 - Election profiles, news, incidents, live results, candidates, polls, polling-unit reference data, result-sheet workflows, alerts and exports.
 
 API access uses account-issued keys and plan-based quotas. The developer documentation is the authoritative reference for endpoint paths, request parameters, response shapes, rate limits and feature entitlements. Do not infer that an endpoint is available to every plan simply because it exists in the codebase.
-
----
-
-## Repository map
-
-    deal-intelligence-agent/
-    ├── api/
-    │   ├── index.py                 # FastAPI application and router registration
-    │   └── market_snapshot.py       # Scheduled market snapshot handler
-    ├── src/
-    │   ├── hosted_market.py         # Hosted market, company, research and cron API routes
-    │   ├── election_*.py             # Election news, results, polls, alerts and exports
-    │   ├── engines/                  # Deal, event, market, risk, investor, instrument,
-    │   │                             # portfolio, valuation and research engines
-    │   ├── agents/                   # Analyst-brief pipeline and model-provider integrations
-    │   ├── tools/                    # Filing, exchange, news and market-data collectors
-    │   └── data/                     # Country, election, source, indicator and reference datasets
-    ├── web/
-    │   ├── app/                      # Public pages, accounts, API routes and product pages
-    │   ├── components/               # Shared UI and product components
-    │   ├── lib/                      # API clients, market models and application utilities
-    │   └── proxy.ts                  # Session verification, access control and route rewrites
-    ├── supabase/
-    │   ├── migrations/               # Database schema, RPCs, auth and access-control changes
-    │   └── tests/                    # Database policy tests
-    ├── scripts/                      # Scheduled jobs, ingestion, refresh and data-loading scripts
-    ├── deploy/                       # Host env template and Vercel helpers
-    ├── Dockerfile                    # API container image
-    ├── docker-compose.oracle.yml     # Production services (api, web) and Cloudflare Tunnel
-    ├── .github/workflows/            # Scheduled workflows, deploys and quality gates
-    ├── evaluation/                   # Labelled datasets, scorers and evaluation methodology
-    ├── docs/                         # Architecture, portfolio access and technical notes
-    ├── tests/                        # Python regression and engine tests
-    ├── ARCHITECTURE.md               # Detailed architecture reference
-    └── LICENSE                       # Proprietary terms
-
----
-
-## Quality checks
-
-Install development dependencies and run the Python suite:
-
-    pip install -r requirements-dev.txt
-    pytest -q
-
-Run the web checks from web/:
-
-    npm run test:markets
-    npm run lint
-    npm run typecheck
-    npm run build
-
-The GitHub Actions quality gates also run the repository's configured browser tests. Check the workflow files for the exact test matrix and required environment. Tests should use isolated fixtures or test configuration and must not mutate production data.
 
 ---
 
