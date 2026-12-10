@@ -9,6 +9,14 @@ export const MEMBERS_ONLY_RESEARCH = new Set<string>([
   "26c89d69-7e22-42c2-ba6e-0517c33df30f", // Regulator-Confirmed Deals: Financial Sector, Fintech and Private Equity
 ]);
 
+/** What each members-only page is, for the owner's admin shortcut. */
+export const MEMBERS_ONLY_TITLES: Record<string, { title: string; for: string }> = {
+  "26c89d69-7e22-42c2-ba6e-0517c33df30f": {
+    title: "Regulator-Confirmed Deals: Financial Sector, Fintech and Private Equity",
+    for: "Shared with Boardlot, 10 December 2026",
+  },
+};
+
 const PAGE = /^\/shared\/research\/([0-9a-f-]{36})\/?$/i;
 const DATA = /^\/api\/data\/shared-research\/([0-9a-f-]{36})\/?$/i;
 
