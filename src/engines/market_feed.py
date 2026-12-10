@@ -305,40 +305,125 @@ def _proper(name: str) -> str:
     return " ".join(w if len(w) <= 2 or "." in w else w.capitalize() for w in name.split())
 
 
+_NAMIBIAN_LINK = re.compile(r"(?i)\(?(?:proprietary|pty)\)?\s+(?:limited|ltd)|\bCC\b|\btrust\b|\bafric|namibia|windhoek|walvis")
+_LEGAL_TAIL = re.compile(r"(?i)(?:[\s,]*\(rf\))?[\s,]*\(?\b(?:proprietary\s+limited|\(?pty\)?\s*ltd\.?|pty\s+ltd\.?)\)?\s*$|\s*\(rf\)\s*$")
+_NOT_A_COMPANY = re.compile(r"\b(farm|erf|portion|nature reserve|participating interest|licen[cs]e|property|properties|"
+                            r"plot|portfolio of|shares? in|assets? of|shelf\w*|propert(?:y|ies)|property fund)\b|^\d|"
+                            r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred)\b",
+                            re.I)
+
+
+def _clean_company(name: str) -> str:
+    """A regulator's company name without the "(Pty) Ltd" or "Proprietary Limited" tail, which the extractor would
+    read as part of the name or reject."""
+    name = _proper(str(name))
+    name = _LEGAL_TAIL.sub("", name).strip(" ,")
+    return name if re.search(r"\b[A-Za-z]\.[A-Za-z]\.$", name) else name.rstrip(".")
+
+
+_COMESA_BY = re.compile(r"Proposed\s+(?:Acquisition|Merger)\s+(?:of\s+Control\s+of\s+)?(?:involving\s+)?"
+                        r"(?:by\s+(?P<a1>.+?)\s+of\s+(?P<t1>.+?)|(?P<t2>.+?)\s+by\s+(?P<a2>.+?))"
+                        r"(?:\s+via\b.*?)?\s*(?:\.\s|\.$|\bIt is hereby\b|\bECONOMIC SECTOR\b|$)", re.I | re.S)
+
+
+def comesa_parties(excerpt: str) -> Optional[tuple[str, str]]:
+    """(acquirer, target) from a COMESA notice or panel decision ("Proposed Acquisition by A of B" or "of B by A"),
+    or None for a joint venture or any wording that does not name a buyer and a target."""
+    text = " ".join((excerpt or "").split())
+    if re.search(r"(?i)joint\s+control|joint\s+venture", text[:400]):
+        return None
+    m = _COMESA_BY.search(text)
+    if not m:
+        return None
+    a, t = (m.group("a1"), m.group("t1")) if m.group("a1") else (m.group("a2"), m.group("t2"))
+    a, t = (re.sub(r"\s+", " ", x or "").strip(" ,.") for x in (a, t))
+    t = re.sub(r"(?i)^(?:of\s+)?(?:the\s+)?(?:entire\s+)?(?:issued\s+(?:and\s+to\s+be\s+issued\s+)?)?(?:share\s+capital\s+of\s+)?", "", t).strip()
+    if not a or not t or len(a) > 90 or len(t) > 90 or re.search(r"(?i)\b(?:Limited|Ltd|Inc|SA|Plc)\s+and\s+\w", f"{a} {t}"):
+        return None                                               # several buyers or targets: not one clean pair
+    if re.search(r"\b(?:[A-Za-z]\.)+[A-Za-z]$", t):
+        t += "."                                                  # "S.C." lost its last full stop to the sentence split
+    return a, t
+
+
+def _title_spelling(name: str, title_parties: list) -> str:
+    """The notice title's spelling of a party's first word, where the decision text (scanned) reads I as l ("Sll Rail")."""
+    fold = lambda w: re.sub(r"[l1I]", "i", w.lower())              # noqa: E731
+    first, _, rest = name.partition(" ")
+    for tp in title_parties or []:
+        w = str(tp).split(" ")[0]
+        if w and w != first and fold(w) == fold(first):
+            return f"{w} {rest}".strip()
+    return name
+
+
 def regulatory_items(days: int = 90, today: Optional[date] = None) -> list[dict]:
-    """Headline-shaped items for deals a competition authority has notified or cleared (Kenya, Nigeria, Botswana),
+    """Headline-shaped items for deals a competition authority has notified or decided (Kenya, Nigeria, Botswana, Namibia and COMESA),
     so they pass the same extraction, quality gates and de-duplication as press reports. Only filings that name
     both parties; the authority is the publisher and its document the source."""
     from src.engines import merger_filings as mf
     cutoff = ((today or today_utc()) - timedelta(days=days)).isoformat()
     out = []
     for f in mf.load().get("filings", []):
-        if f.get("list") or (f.get("date") or "") < cutoff or not (f.get("acquirer") and f.get("target")):
+        if f.get("list") or (f.get("date") or "") < cutoff:
+            continue
+        authority = f.get("authority")
+        acquirer, target = f.get("acquirer"), f.get("target")
+        if authority == mf.COMESA and not (acquirer and target):
+            pair = comesa_parties(f.get("excerpt", ""))
+            acquirer, target = pair if pair else (None, None)
+        if not (acquirer and target):
             continue
         market = (f.get("markets") or [None])[0]
-        if f.get("authority") == mf.KENYA:
+        hint = market
+        if authority == mf.KENYA:
             if not str(f.get("outcome") or "").startswith("approved"):
                 continue
-            verb, tail = "acquires", f"{f['authority']} approves"
-        elif f.get("authority") in (mf.NIGERIA, mf.BOTSWANA) and market in ("NG", "BW"):
+            verb, tail = "acquires", f"{authority} approves"
+        elif authority in (mf.NIGERIA, mf.BOTSWANA) and market in ("NG", "BW"):
             verb = "to acquire"
             tail = "notified to Nigeria's FCCPC" if market == "NG" else "Botswana competition authority decision"
+        elif authority == mf.NAMIBIA:
+            verb, hint = "to acquire", "NA"
+            tail = ("notified to Namibia's competition commission" if f.get("stage") == "under_review"
+                    else "Namibian Competition Commission decision")
+        elif authority == mf.COMESA:
+            verb = "to acquire"
+            tail = ("COMESA competition commission decision" if "Decision" in (f.get("excerpt") or "")[:200]
+                    else "notified to the COMESA competition commission")
+            hint = None                 # the notice covers 21 states; the extractor places the deal from the names
         else:
             continue
-        acquirer, target = (_proper(str(f[k])) for k in ("acquirer", "target"))
+        acquirer, target = (_clean_company(str(x)) for x in (acquirer, target))
+        acquirer = _title_spelling(acquirer, f.get("parties") or [])
         if len(acquirer) > 90 or len(target) > 90 or re.match(r"(?i)(the\s+)?(entire|issued|shares?|stake)\b", target):
             continue                                              # a parsed phrase, not a company name
         if re.match(r"([A-Za-z]\s|\d)", acquirer) or "(pty)" in f"{acquirer}{target}".lower():
             continue                                              # the extractor would drop a one-letter first word
-        if f["authority"] != mf.KENYA and not (deals_mod._african_party([acquirer, target]) or
-                all(_LOCAL_FORM.search(n) for n in (acquirer, target))):
+        if authority in (mf.NAMIBIA, mf.COMESA) and (_NOT_A_COMPANY.search(target) or _NOT_A_COMPANY.search(acquirer)
+                                                      or re.match(r"(?i)the\s", target)):
+            continue                                              # a farm, a licence interest or an asset, not a company
+        if authority == mf.COMESA:
+            if not (deals_mod._african_party([acquirer, target]) or countries_in_text(f"{acquirer} {target}")
+                    or re.search(r"(?i)\bafrica", f"{acquirer} {target}")):
+                continue                                          # a global deal that merely filed with COMESA
+            found = countries_in_text(f"{acquirer} {target}")
+            hint = found[0].iso2 if len({c.iso2 for c in found}) == 1 else None
+        elif authority == mf.NAMIBIA:
+            if not (deals_mod._african_party([acquirer, target]) or _NAMIBIAN_LINK.search(
+                    f"{f.get('acquirer')} {f.get('target')} {f.get('title')}")):
+                continue                                          # a global deal that merely filed in Namibia
+        elif authority != mf.KENYA and not (deals_mod._african_party([acquirer, target]) or
+                                            all(_LOCAL_FORM.search(n) for n in (acquirer, target))):
             continue                                              # a global deal that merely filed here
         assets = re.search(r"(?i)\b(certain|the)\s+assets\s+of\b", f.get("excerpt", ""))
         if assets:
             target = f"{target} assets"
         when = min(f["date"], (today or today_utc()).isoformat())    # month-level dates are never in the future
-        out.append({"title": f"{acquirer} {verb} {target}, {tail}", "snippet": f.get("excerpt", ""), "date": when,
-                    "publisher": f["authority"], "url": f.get("url", ""), "country_hint": market, "africa_source": True,
+        title = f"{acquirer} {verb} {target}, {tail}"
+        if any(o["title"] == title for o in out):
+            continue                                              # the same notice published twice
+        out.append({"title": title, "snippet": f.get("excerpt", ""), "date": when,
+                    "publisher": authority, "url": f.get("url", ""), "country_hint": hint, "africa_source": True,
                     "feed": "regulatory filings"})
     return out
 

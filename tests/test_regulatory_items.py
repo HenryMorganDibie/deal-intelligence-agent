@@ -49,3 +49,71 @@ def test_an_approval_of_a_deal_already_held_resolves_to_it(monkeypatch):
                                      "headline": "Cable Experts Acquires East African Cables in Rescue Deal"}}
     new = deals_mod.resolve_duplicates(mf.to_deals(mf.regulatory_items(today=date(2026, 12, 10))), existing)
     assert [d["id"] for d in new] == ["e8e21eef6727e0d3"]
+
+
+def _comesa(title, excerpt, date_="2026-12-04", parties=()):
+    return {"id": "comesa:1", "authority": filings.COMESA, "date": date_, "title": title, "excerpt": excerpt,
+            "parties": list(parties), "markets": ["EG", "ET", "KE"], "url": "https://c"}
+
+
+def test_comesa_notice_and_decision_wording_gives_buyer_and_target():
+    assert mf.comesa_parties("Notice of Inquiry into the Proposed Acquisition by Ola Energy Holdings Limited of "
+                             "TotalEnergies Marketing Ethiopia S.C. It is hereby notified in terms of") == \
+        ("Ola Energy Holdings Limited", "TotalEnergies Marketing Ethiopia S.C.")
+    assert mf.comesa_parties("Notice of Inquiry into the Proposed Acquisition of Delivery Hero SE by Uber "
+                             "Technologies Inc. via Uber International Technologies II Corporation. It is hereby") == \
+        ("Uber Technologies Inc", "Delivery Hero SE")
+    assert mf.comesa_parties("Notice of Inquiry into the Proposed Merger involving Joint Control by Forward I S.à.r.l. "
+                             "and Nestlé S.A. of WPB JVco S.à.r.l It is hereby") is None
+    assert mf.comesa_parties("Regarding the Proposed Acquisition by Mara BidCo Ltd of the entire issued and to be "
+                             "issued share capital of CAB Payments Holdings Plc ECONOMIC SECTOR: Banking") == \
+        ("Mara BidCo Ltd", "CAB Payments Holdings Plc")
+
+
+def test_comesa_filing_with_an_african_party_becomes_a_deal_but_a_global_one_does_not(monkeypatch):
+    _snap(monkeypatch, [
+        _comesa("Website Notice - Ola and Total", "4 December 2026 Notice of Inquiry into the Proposed Acquisition by "
+                "Ola Energy Holdings Limited of TotalEnergies Marketing Ethiopia S.C. It is hereby notified"),
+        _comesa("Website Notice - EQT and Intertek", "Notice of Inquiry into the Proposed Acquisition by EQT Fund "
+                "Management S.a.r.l of Intertek Group Plc It is hereby notified"),
+    ])
+    items = mf.regulatory_items(today=date(2026, 12, 10))
+    assert [i["title"] for i in items] == [
+        "Ola Energy Holdings Limited to acquire TotalEnergies Marketing Ethiopia S.C., "
+        "notified to the COMESA competition commission"]
+    assert items[0]["country_hint"] == "ET" and items[0]["publisher"] == filings.COMESA
+    assert mf.to_deals(items)[0]["country"] == "ET"
+
+
+def test_comesa_decision_uses_the_title_spelling_when_the_scan_misreads_a_letter(monkeypatch):
+    _snap(monkeypatch, [_comesa("Panel decision - SII Rail - Traxtion", "Decision of the Panel Regarding the Proposed "
+                                "Acquisition by Sll Rail Investments GP Proprietary Limited of Traxtion (Mauritius) "
+                                "Limited ECONOMIC SECTOR: Transport", parties=["SII Rail", "Traxtion"])])
+    (item,) = mf.regulatory_items(today=date(2026, 12, 10))
+    assert item["title"].startswith("SII Rail Investments GP to acquire Traxtion (Mauritius) Limited")
+    assert "COMESA competition commission decision" in item["title"]
+
+
+def _nacc(acquirer, target, stage="under_review", **kw):
+    return {"id": "nacc:1", "authority": filings.NAMIBIA, "date": "2026-11-18", "markets": ["NA"], "url": "https://n",
+            "excerpt": "", "stage": stage, "acquirer": acquirer, "target": target, "title": f"{acquirer} / {target}", **kw}
+
+
+def test_namibian_filing_becomes_a_deal_with_the_stage_in_its_wording(monkeypatch):
+    _snap(monkeypatch, [_nacc("ARC AF Holdings (RF) (Pty) Ltd", "Alexander Forbes Group Holdings Limited"),
+                        _nacc("African Critical Elements Limited", "Lepidico Holdings (Canada) Inc", stage="determined")])
+    items = mf.regulatory_items(today=date(2026, 12, 10))
+    assert items[0]["title"] == ("ARC AF Holdings to acquire Alexander Forbes Group Holdings Limited, "
+                                 "notified to Namibia's competition commission")
+    assert items[1]["title"].endswith("Namibian Competition Commission decision")
+    assert {d["country"] for d in mf.to_deals(items)} == {"NA"}
+
+
+def test_namibian_shelf_companies_farms_and_global_deals_are_left_out(monkeypatch):
+    _snap(monkeypatch, [
+        _nacc("Manmar Investments One Eight One (Proprietary) Limited", "PP Holdings (Proprietary) Limited"),
+        _nacc("Eindpaal-Stillerus Nature Reserve", "Farm Stillerus No. 694"),
+        _nacc("Isotope Bidco Limited", "Intertek Group Plc", stage="determined"),
+        _nacc("Boliden AB", "Nexa Resources S.A."),
+    ])
+    assert mf.regulatory_items(today=date(2026, 12, 10)) == []
