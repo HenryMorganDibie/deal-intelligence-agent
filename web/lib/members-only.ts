@@ -1,0 +1,22 @@
+/**
+ * Research pages that are shared with account holders only.
+ *
+ * A normal shared research page opens for anyone holding its link. A page listed here still lives at
+ * /shared/research/<id>, but the proxy lets only a signed-in account read it, and the same check covers the data
+ * address its page reads from, so the link alone is not enough.
+ */
+export const MEMBERS_ONLY_RESEARCH = new Set<string>([
+  "26c89d69-7e22-42c2-ba6e-0517c33df30f", // Regulator-Confirmed Deals: Financial Sector, Fintech and Private Equity
+]);
+
+const PAGE = /^\/shared\/research\/([0-9a-f-]{36})\/?$/i;
+const DATA = /^\/api\/data\/shared-research\/([0-9a-f-]{36})\/?$/i;
+
+/** "page" or "data" when the path is a members-only research page or the data it reads, otherwise null. */
+export function membersOnlyPath(path: string): "page" | "data" | null {
+  const page = PAGE.exec(path);
+  if (page && MEMBERS_ONLY_RESEARCH.has(page[1].toLowerCase())) return "page";
+  const data = DATA.exec(path);
+  if (data && MEMBERS_ONLY_RESEARCH.has(data[1].toLowerCase())) return "data";
+  return null;
+}

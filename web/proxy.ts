@@ -1,5 +1,6 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from "jose";
+import { membersOnlyPath } from "./lib/members-only";
 import { AUTH_STATE_COOKIE, AUTH_STATE_TTL_SECONDS, readAuthState, signAuthState } from "./lib/auth-state";
 
 // The app lives at the site's own addresses (/deals, /markets, /companies...); its pages are files under app/app/ and
@@ -308,7 +309,8 @@ const APP_ONLY = [
 ];
 
 /** Which kind of page a path is: one only the app has, one with a public version too, or neither. */
-function pageKind(path: string): "app" | "shared" | null {
+function pageKind(path: string): "app" | "shared" | "members" | null {
+  if (membersOnlyPath(path) === "page") return "members";    // a research page only a signed-in account may read
   if (APP_ONLY.some((re) => re.test(path))) return "app";
   if (SHARED.some((re) => re.test(path))) return "shared";
   return null;
@@ -357,6 +359,10 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   ) {
     return await proxyToPublicReadEdge(request, "deals", "deals");
   }
+  if (membersOnlyPath(path) === "data") {                      // the page's data: a verified session or nothing
+    const claims = await verify(request.cookies.get(ACCESS)?.value);
+    if (!claims) return NextResponse.json({ detail: "Sign in to read this page." }, { status: 401, headers: { "cache-control": "no-store" } });
+  }
   if (path.startsWith("/api/data/")) return await proxyToApi(request);
   if (path === "/app" || path.startsWith("/app/")) {             // old links: the short address, permanently
     const url = request.nextUrl.clone();
@@ -366,7 +372,9 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const kind = pageKind(path);
   if (!kind) return NextResponse.next();
   // Browser tests run against a local production build without an account; never in a Vercel production deploy.
-  if (process.env.DI_E2E_AUTH_BYPASS === "1" && process.env.VERCEL_ENV !== "production") return appRewrite(request);
+  if (process.env.DI_E2E_AUTH_BYPASS === "1" && process.env.VERCEL_ENV !== "production") {
+    return kind === "members" ? NextResponse.next() : appRewrite(request);
+  }
   // A visitor with no session at all sees a shared page's public version straight away.
   if (kind === "shared" && !request.cookies.get(ACCESS)?.value && !request.cookies.get(REFRESH)?.value) return NextResponse.next();
   if (!SUPABASE_URL || !SUPABASE_KEY) return kind === "shared" ? NextResponse.next() : redirectTo(request, "/account");
@@ -420,7 +428,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   let response: NextResponse;
   if (state.mfa && claims.aal !== "aal2") response = redirectTo(request, "/account/mfa");
   else if (!state.profile) response = redirectTo(request, "/account/profile");
-  else response = appRewrite(request);
+  else response = kind === "members" ? NextResponse.next() : appRewrite(request);   // a members page is served where it is
 
   if (renewed.access_token && renewed.refresh_token) {
     response.cookies.set(ACCESS, renewed.access_token, cookieOptions(Math.max(60, renewed.expires_in || 3600)));
@@ -433,5 +441,5 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
 export const config = {
   matcher: ["/app", "/app/:path*", "/api/data/:path*", "/api-keys", "/briefs/:path*", "/companies", "/countries/:path*",
             "/coverage", "/deals/:path*", "/elections/:path*", "/evaluation", "/investors/:path*", "/market-briefs/:path*",
-            "/markets/:path*", "/research", "/watchlists/:path*"],
+            "/markets/:path*", "/research", "/shared/research/:path*", "/watchlists/:path*"],
 };

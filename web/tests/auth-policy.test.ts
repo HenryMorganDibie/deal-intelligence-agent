@@ -2,6 +2,7 @@ import { test } from "node:test";
 import * as assert from "node:assert/strict";
 import { displayNameProblem, newPasswordGaps, passwordProblems, passwordStrength, usernameProblem } from "../lib/password-policy";
 import { safeNext } from "../lib/safe-next";
+import { MEMBERS_ONLY_RESEARCH, membersOnlyPath } from "../lib/members-only";
 
 test("a strong password passes every rule", () => {
   assert.deepEqual(passwordProblems("Kettle-Harbour-91!", { email: "ada@example.com", username: "ada_l" }), []);
@@ -49,4 +50,14 @@ test("new-password gaps name what is missing, in order", () => {
   assert.match(newPasswordGaps("Kettle-Nairobi-91!", "Kettle-Nairobi-91!")[0], /lagos, kenya/);
   assert.deepEqual(newPasswordGaps("Kettle-Harbour-91!", "Kettle-Harbour-91?"), ["the same password retyped"]);
   assert.deepEqual(newPasswordGaps("Kettle-Harbour-91!", "Kettle-Harbour-91!"), []);
+});
+
+test("a members-only research page is gated on its page address and its data address, and nothing else", () => {
+  const [id] = [...MEMBERS_ONLY_RESEARCH];
+  assert.equal(membersOnlyPath(`/shared/research/${id}`), "page");
+  assert.equal(membersOnlyPath(`/shared/research/${id.toUpperCase()}/`), "page");
+  assert.equal(membersOnlyPath(`/api/data/shared-research/${id}`), "data");
+  assert.equal(membersOnlyPath("/shared/research/00000000-0000-4000-8000-000000000000"), null);   // an ordinary shared page
+  assert.equal(membersOnlyPath(`/shared/research/${id}/opengraph-image`), null);
+  assert.equal(membersOnlyPath("/api/data/shared-research/00000000-0000-4000-8000-000000000000"), null);
 });
