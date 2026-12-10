@@ -1,10 +1,419 @@
 {
-"generated_at": "2026-12-07T16:21:18Z",
+"generated_at": "2026-12-10T14:49:05Z",
 "sources": [
 "COMESA Competition Commission",
-"Competition Commission of South Africa"
+"Competition Commission of South Africa",
+"Competition Authority of Kenya"
 ],
 "filings": [
+{
+"id": "cak:2024-07-cak-decision-on-a-consumer-complaint-against-kenya-airways",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on a Consumer Complaint Against Kenya Airways",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20a%20Consumer%20Complaint%20Against%20Kenya%20Airways.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-acquisition-of-proposed-acquisition-of-majority-ownership-of-nac-aviation-33-limited-and-nac-avi",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Acquisition of Proposed Acquisition of Majority Ownership of NAC Aviation 33 Limited and NAC Aviation 34 Limited",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Acquisition%20of%20Proposed%20Acquisition%20of%20Majority%20Ownership%20of%20NAC%20Aviation%2033%20Limited%20and%20NAC%20Aviation%2034%20Limited.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-cfao-motors-kenya-and-kenya-vehicle-manufacturers",
+"authority": "Competition Authority of Kenya",
+"title": "CAK DECISION ON CFAO MOTORS KENYA and KENYA VEHICLE MANUFACTURERS",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20CFAO%20MOTORS%20KENYA%20and%20KENYA%20VEHICLE%20MANUFACTURERS.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-lsf11-skyscraper-26-sika-international",
+"authority": "Competition Authority of Kenya",
+"title": "CAK DECISION ON LSF11 SKYSCRAPER %26 SIKA INTERNATIONAL",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20LSF11%20SKYSCRAPER%20%26%20SIKA%20INTERNATIONAL.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-lsf11-skyscraper-26-sika-international-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK DECISION ON LSF11 SKYSCRAPER %26 SIKA INTERNATIONAL_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20LSF11%20SKYSCRAPER%20%26%20SIKA%20INTERNATIONAL_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-merger-implemented-without-approval",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Merger Implemented Without Approval",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Merger%20Implemented%20Without%20Approval.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-merger-implemented-without-approval-asante-moringa",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Merger Implemented Without Approval - Asante  Moringa",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Merger%20Implemented%20Without%20Approval%20-%20Asante%20%20Moringa.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-100-25-acacia-exploration-limited-27s-issued-shares-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of 100%25 Acacia Exploration Limited%27s Issued Shares_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20100%25%20Acacia%20Exploration%20Limited%27s%20Issued%20Shares_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-100-25-of-the-ordinary-shares-of-national-bank-of-kenya-limited-by-kcb-g",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of 100%25 of the Ordinary Shares of National Bank of Kenya Limited by KCB Group PLC",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20100%25%20of%20the%20Ordinary%20Shares%20of%20National%20Bank%20of%20Kenya%20Limited%20by%20KCB%20Group%20PLC.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-24-1-25-of-icea-lion-insurance-holdings-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of 24.1%25 of ICEA Lion Insurance Holdings_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2024.1%25%20of%20ICEA%20Lion%20Insurance%20Holdings_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-24-9-25-issued-shares-in-montessori-learning-centre-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of 24.9%25 Issued Shares in Montessori Learning Centre Limited",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2024.9%25%20Issued%20Shares%20in%20Montessori%20Learning%20Centre%20Limited.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-25-25-interest-in-macquarie-airfinance-limited-1",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of 25%25 Interest in Macquarie Airfinance Limited_1",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2025%25%20Interest%20in%20Macquarie%20Airfinance%20Limited_1.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-50-25-of-the-issued-share-capital-of-bidco-land-o-e2-80-99-lakes-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of 50%25 of the Issued Share Capital of Bidco Land O%E2%80%99 Lakes Limited_0_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2050%25%20of%20the%20Issued%20Share%20Capital%20of%20Bidco%20Land%20O%E2%80%99%20Lakes%20Limited_0_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-control-of-africa-bio-systems-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of Control of Africa Bio Systems Limited",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Control%20of%20Africa%20Bio%20Systems%20Limited.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-control-of-ix-africa-data-center-1",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of Control of IX Africa Data Center_1",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Control%20of%20IX%20Africa%20Data%20Center_1.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-control-of-kingdom-5-kr-185",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of Control of Kingdom 5-KR-185",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Control%20of%20Kingdom%205-KR-185.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-gulf-energy-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of Gulf Energy Limited",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Gulf%20Energy%20Limited.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-panalpina-airflo-limited-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of Panalpina Airflo Limited_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Panalpina%20Airflo%20Limited_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-the-entire-issued-share-capital-of-dudutech-integrated-pest-management-l",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Acquisition of The Entire Issued Share Capital of Dudutech Integrated Pest Management Limited",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20The%20Entire%20Issued%20Share%20Capital%20of%20Dudutech%20Integrated%20Pest%20Management%20Limited.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-joint-venture-between-elopak-as-and-nampak-southern-africa-holdings-limited-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Joint Venture Between Elopak As And Nampak Southern Africa Holdings Limited_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Joint%20Venture%20Between%20Elopak%20As%20And%20Nampak%20Southern%20Africa%20Holdings%20Limited_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-merger-between-commercial-bank-of-africa-limited-and-nic-group-plc-281-29",
+"authority": "Competition Authority of Kenya",
+"title": "CAK_Decision_on_Proposed_Merger_between_Commercial_Bank_of_Africa_Limited_and_NIC_Group_Plc %281%29",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Merger_between_Commercial_Bank_of_Africa_Limited_and_NIC_Group_Plc%20%281%29.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-transfer-of-85-25-of-global-petroleum-products-kenya-27s-issued-share-capital-0-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on Proposed Transfer of 85%25 of Global Petroleum Products Kenya%27s Issued Share Capital_0_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Transfer%20of%2085%25%20of%20Global%20Petroleum%20Products%20Kenya%27s%20Issued%20Share%20Capital_0_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-the-business-and-assets-of-kartasi-industries-limited-kartasi-produc",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on the Proposed Acquisition Of the Business and Assets of Kartasi Industries Limited Kartasi Products Limited_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20Of%20the%20Business%20and%20Assets%20of%20Kartasi%20Industries%20Limited%20Kartasi%20Products%20Limited_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-the-entire-issued-share-capital-of-mayhouse-limited-28hotel-680-29",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on the Proposed Acquisition of the Entire Issued Share Capital of MayHouse Limited %28Hotel 680%29",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20the%20Entire%20Issued%20Share%20Capital%20of%20MayHouse%20Limited%20%28Hotel%20680%29.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-the-medical-insurance-business-of-allianz-insurance-company-of-kenya",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on the Proposed Acquisition of the Medical Insurance Business of Allianz Insurance Company of Kenya Limited %281%29",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20the%20Medical%20Insurance%20Business%20of%20Allianz%20Insurance%20Company%20of%20Kenya%20Limited%20%281%29.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-conversion-of-debt-in-wananchi-goup-28holdings-29-limited-into-equity-282-29",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on the Proposed Conversion of Debt in Wananchi Goup %28Holdings%29 Limited Into Equity %282%29",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Conversion%20of%20Debt%20in%20Wananchi%20Goup%20%28Holdings%29%20Limited%20Into%20Equity%20%282%29.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-recapitalisation-of-m-kopa-holdings-limited-share-capital-281-29",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on the Proposed Recapitalisation of M-KOPA Holdings Limited Share Capital %281%29",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Recapitalisation%20of%20M-KOPA%20Holdings%20Limited%20Share%20Capital%20%281%29.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-on-vivo-energy-investments-b-v-27s-proposed-investment-in-kuku-foods-limited-281-29-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision on VIVO Energy Investments B.V.%27s proposed investment in Kuku Foods Limited. %281%29_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20VIVO%20Energy%20Investments%20B.V.%27s%20proposed%20investment%20in%20Kuku%20Foods%20Limited.%20%281%29_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-07-cak-decision-regarding-consumer-welfare-violations-by-family-bank",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Decision Regarding Consumer Welfare Violations by Family Bank",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20Regarding%20Consumer%20Welfare%20Violations%20by%20Family%20Bank.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-08-cak-decision-on-jv-between-amstel-trading-and-kingsbourne-assets",
+"authority": "Competition Authority of Kenya",
+"title": "CAK DECISION ON JV BETWEEN AMSTEL TRADING AND KINGSBOURNE ASSETS",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-08/CAK%20DECISION%20ON%20JV%20BETWEEN%20AMSTEL%20TRADING%20AND%20KINGSBOURNE%20ASSETS.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-08-cak-decision-on-lipton-teas-and-b-commodities-me-28fze-29",
+"authority": "Competition Authority of Kenya",
+"title": "CAK DECISION ON LIPTON TEAS AND B COMMODITIES ME %28FZE%29",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-08/CAK%20DECISION%20ON%20LIPTON%20TEAS%20AND%20B%20COMMODITIES%20ME%20%28FZE%29.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-08-cak-decision-on-suntory-beverage-26-food-kenya-ltd-and-bidcoro-africa-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "CAK DECISION ON SUNTORY BEVERAGE %26 FOOD KENYA LTD AND BIDCORO AFRICA LTD",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-08/CAK%20DECISION%20ON%20SUNTORY%20BEVERAGE%20%26%20FOOD%20KENYA%20LTD%20AND%20BIDCORO%20AFRICA%20LTD.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2024-10-cak-decision-on-complaints-against-mogo-auto-limited-0",
+"authority": "Competition Authority of Kenya",
+"title": "CAK DECISION ON COMPLAINTS AGAINST MOGO AUTO LIMITED_0",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-10/CAK%20DECISION%20ON%20COMPLAINTS%20AGAINST%20MOGO%20AUTO%20LIMITED_0.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
+{
+"id": "cak:2026-02-cak-penalizes-gt-bank-for-consumer-welfare-violations",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Penalizes GT Bank for Consumer Welfare Violations",
+"list": true,
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-02/CAK%20Penalizes%20GT%20Bank%20for%20Consumer%20Welfare%20Violations.pdf",
+"parties": [],
+"date": null,
+"markets": [
+"KE"
+]
+},
 {
 "id": "comesa:1001",
 "authority": "COMESA Competition Commission",
@@ -24236,6 +24645,42 @@
 ]
 },
 {
+"id": "comesa:11185",
+"authority": "COMESA Competition Commission",
+"title": "Decision-ACA cornerstone-Capital alliance - Copy",
+"parties": [
+"ACA cornerstone Capital alliance",
+"Copy"
+],
+"date": "2023-04-02",
+"date_basis": "document",
+"url": "https://comesacompetition.org/wp-content/uploads/Decision-ACA-cornerstone-Capital-alliance-Copy.pdf",
+"excerpt": ".0 C o mpeti tion Commission COMESA Competition Commission Kang'ombe House , 5th Floor P.O. Box 30742 Lilongwe 3, Malawi Tel: + 265 1 772 466 Email- compcom@comesa .int Common Market for Eastern and Southern Africa Case File No. CCC/MER/02/04/2023 Decision1 of the Ninety-Fifth (95th ) Committee Responsible for Initial Determinations Regarding the Regarding the Proposed Acquisition of sole control ",
+"markets": [
+"BI",
+"CD",
+"DJ",
+"EG",
+"ER",
+"ET",
+"KE",
+"KM",
+"LY",
+"MG",
+"MU",
+"MW",
+"RW",
+"SC",
+"SD",
+"SO",
+"SZ",
+"TN",
+"UG",
+"ZM",
+"ZW"
+]
+},
+{
 "id": "comesa:2699",
 "authority": "COMESA Competition Commission",
 "title": "Decision-Serengeti-Rwaza",
@@ -26822,6 +27267,1518 @@
 ]
 },
 {
+"id": "cak:2024-07-1567663124264-cak-decision-on-proposed-acquisition-of-100-25-of-the-issued-share-capital-of-de-la-rue-kenya-limi",
+"authority": "Competition Authority of Kenya",
+"title": "HID CORPORATION LIMITED / DE LA RUE KENYA LIMITED",
+"parties": [
+"HID CORPORATION LIMITED",
+"DE LA RUE KENYA LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/1567663124264_CAK%20Decision%20on%20Proposed%20Acquisition%20of%20100%25%20of%20the%20Issued%20Share%20Capital%20Of%20De%20La%20Rue%20Kenya%20Limited%20by%20HID%20Corporation%20Limited.pdf",
+"excerpt": "Page 1 of 2 CAK DECISION ON PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL OF DE LA RUE KENYA LIMITED BY HID CORPORATION LIMITED 1. The Competition Authority of Kenya has approved, with conditions, the acquisition of 100% of the issued share capital of De La Rue Kenya Limited by HID Corporation Limited (HCL). 2. HCL offers identity and access management solutions such as contact smart ca",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "HID CORPORATION LIMITED",
+"target": "DE LA RUE KENYA LIMITED",
+"outcome": "approved_with_conditions",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-acquisition-of-control-of-certain-business-and-assets-of-gilani-27s-supermarket-limited-by-oak-h",
+"authority": "Competition Authority of Kenya",
+"title": "OAK HABOUR HOLDINGS LIMITED / CERTAIN BUSINESS AND ASSETS OF GILANI’S SUPERMARKET LIMITED",
+"parties": [
+"OAK HABOUR HOLDINGS LIMITED",
+"CERTAIN BUSINESS AND ASSETS OF GILANI’S SUPERMARKET LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Acquisition%20of%20Control%20of%20Certain%20Business%20and%20Assets%20of%20Gilani%27s%20Supermarket%20Limited%20By%20Oak%20Habour%20Holdings%20Limited.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON PROPOSED ACQUISITION OF CONTROL OF CERTAIN BUSINESS AND ASSETS OF GILANI’S SUPERMARKET LIMITED BY OAK HABOUR HOLDINGS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of certain business and assets (distribution business) of Gilani’s Supermarket by Oak Habour Holdings Limited unconditionally. 2. Oak Habour Holdings Limited (Oak), the a",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "OAK HABOUR HOLDINGS LIMITED",
+"target": "CERTAIN BUSINESS AND ASSETS OF GILANI’S SUPERMARKET LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 50.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-acquisition-of-control-of-gulf-energy-holdings-limited-by-kenolkobil-plc-281-29",
+"authority": "Competition Authority of Kenya",
+"title": "KenolKobil Plc / Gulf Energy Holdings Limited",
+"parties": [
+"KenolKobil Plc",
+"Gulf Energy Holdings Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Acquisition%20of%20Control%20of%20Gulf%20Energy%20Holdings%20Limited%20by%20KenolKobil%20Plc%20%281%29.pdf",
+"excerpt": "1 | P a g e THE ACQUISITION OF CONTROL OF GULF ENERGY HOLDINGS LIMITED BY KENOLKOBIL PLC 1. The Competition Authority of Kenya has approved the proposed acquisition of control of Gulf Energy Holdings Limited by KenolKobil Plc, subject to various conditions. 2. KenolKobil Plc (KenolKobil), the acquirer, is a wholly -owned subsidiary of Rubis Energie SAS (Rubis), a French-based international firm. 3",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "KenolKobil Plc",
+"target": "Gulf Energy Holdings Limited",
+"outcome": "approved_with_conditions",
+"stake_pct": 67.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-acquisition-of-issued-shares-of-eastern-chemicals-industries-by-shreeji-enterprises",
+"authority": "Competition Authority of Kenya",
+"title": "Shreeji Enterprises / Issued Shares of Eastern Chemicals Industries",
+"parties": [
+"Shreeji Enterprises",
+"Issued Shares of Eastern Chemicals Industries"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Acquisition%20of%20Issued%20Shares%20of%20Eastern%20Chemicals%20Industries%20by%20Shreeji%20Enterprises.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF 100% SHARES IN EASTERN CHEMICALS INDUSTRIES LIMITED BY SHREEJI ENTERPRISES (K) LIMITED. 1. The Competition Authority of Kenya has approved the acquisition of 100 % of the issued shares of Eastern Chemicals Industries Limited by Shreeji Enterprises (K) Limited on condition that there will be no cross-directorship between the two firms. 2. Shreeji Enterprises ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Shreeji Enterprises",
+"target": "Issued Shares of Eastern Chemicals Industries",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-acquisition-of-issued-shares-of-husky-outdoor-equipment-limited-by-husky-africa-limited",
+"authority": "Competition Authority of Kenya",
+"title": "Husky Africa Limited / Issued Shares of Husky Outdoor Equipment Limited",
+"parties": [
+"Husky Africa Limited",
+"Issued Shares of Husky Outdoor Equipment Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Acquisition%20of%20Issued%20Shares%20of%20Husky%20Outdoor%20Equipment%20Limited%20by%20Husky%20Africa%20Limited.pdf",
+"excerpt": "Page 1 of 4 THE PROPOSED ACQUISITION OF HUSKY OUTDOOR EQUIPMENT LIMITED BY HUSKY AFRICA LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of control of Husky Outdoor Equipment Limited by Husky Africa Limited unconditionally. 2. Husky Africa Limited (Husky Africa), the acquiring undertaking, holds the East Africa distribution rights for outdoor power product manuf",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Husky Africa Limited",
+"target": "Issued Shares of Husky Outdoor Equipment Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-acquisition-of-shareholding-in-juhudi-kilimo-by-nmi-fund-iv-ks",
+"authority": "Competition Authority of Kenya",
+"title": "NMI FUND IV KS / Shareholding in Juhudi Kilimo",
+"parties": [
+"NMI FUND IV KS",
+"Shareholding in Juhudi Kilimo"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Acquisition%20of%20Shareholding%20in%20Juhudi%20Kilimo%20by%20NMI%20FUND%20IV%20KS.pdf",
+"excerpt": "Page 1 of 4 THE PROPOSED ACQUISITION OF 39.4% SHAREHOLDING IN JUHUDI KILIMO COMPANY LIMITED BY NMI FUND IV KS. 1. The Competition Authority of Kenya has approved the acquisition of 39.4% of the issued share capital of Juhudi Kilimo Company Limited by NMI Fund IV KS unconditionally. 2. NMI Fund IV KS, the acquiring undertaking, is an company investing in financial inclusion companies seeking to bui",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "NMI FUND IV KS",
+"target": "Shareholding in Juhudi Kilimo",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-aig-kenya-insurance-and-ncba-group",
+"authority": "Competition Authority of Kenya",
+"title": "NCBA GROUP PLC / AIG KENYA INSURANCE COMPANY LIMITED",
+"parties": [
+"NCBA GROUP PLC",
+"AIG KENYA INSURANCE COMPANY LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20AIG%20KENYA%20INSURANCE%20and%20NCBA%20GROUP.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF 66.67% SHAREHOLDING OF AIG KENYA INSURANCE COMPANY LIMITED BY NCBA GROUP PLC 1. The Competition Authority of Kenya has approved the proposed acquisition of 66.67% of the issued share capital of AIG Kenya Insurance Company Limited by NCBA Group Plc unconditionally. 2. This approval has been granted based on the finding that the transaction is ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "NCBA GROUP PLC",
+"target": "AIG KENYA INSURANCE COMPANY LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 66.67
+},
+{
+"id": "cak:2024-07-cak-decision-on-base-titanium-ltd-and-efr-australia-pty-ltd-1",
+"authority": "Competition Authority of Kenya",
+"title": "EFR AUSTRALIA PTY LIMITED / INDIRECT CONTROL OF BASE TITANIUM LIMITED",
+"parties": [
+"EFR AUSTRALIA PTY LIMITED",
+"INDIRECT CONTROL OF BASE TITANIUM LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20BASE%20TITANIUM%20LTD%20AND%20EFR%20AUSTRALIA%20PTY%20LTD_1.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF INDIRECT CONTROL OF BASE TITANIUM LIMITED BY EFR AUSTRALIA PTY LIMITED 1. The Competition Authority of Kenya has approved the proposed indirect control of Base Titanium Limited by EFR Australia PTY Limited unconditionally. 2. This approval has been granted based on the finding that the transaction is unlikely to negatively impact competition ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "EFR AUSTRALIA PTY LIMITED",
+"target": "INDIRECT CONTROL OF BASE TITANIUM LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-dune-packaging-limited-and-ascent-capital-holdings-africa-ii-limited",
+"authority": "Competition Authority of Kenya",
+"title": "ASCENT CAPITAL HOLDINGS AFRICA II LIMITED / MINORITY CONTROL IN DUNE PACKAGING LIMITED",
+"parties": [
+"ASCENT CAPITAL HOLDINGS AFRICA II LIMITED",
+"MINORITY CONTROL IN DUNE PACKAGING LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20DUNE%20PACKAGING%20LIMITED%20and%20ASCENT%20CAPITAL%20HOLDINGS%20AFRICA%20II%20LIMITED.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF MINORITY CONTROL IN DUNE PACKAGING LIMITED BY ASCENT CAPITAL HOLDINGS AFRICA II LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of minority control in Dune Packaging Limited by Ascent Capital Holdings Africa II Limited unconditionally. 2. This approval is based on the finding that the transaction is unlikel",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "ASCENT CAPITAL HOLDINGS AFRICA II LIMITED",
+"target": "MINORITY CONTROL IN DUNE PACKAGING LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-i-26m-group-plc-v-east-africa-growth-holding",
+"authority": "Competition Authority of Kenya",
+"title": "EAST AFRICA GROWTH HOLDING / I&M GROUP PLC",
+"parties": [
+"EAST AFRICA GROWTH HOLDING",
+"I&M GROUP PLC"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20I%26M%20GROUP%20PLC%20v%20EAST%20AFRICA%20GROWTH%20HOLDING.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF 10.13% OF THE ISSUED SHARE CAPITAL OF I&M GROUP PLC BY EAST AFRICA GROWTH HOLDING 1. The Competition Authority of Kenya (‘the Authority’) has approved the proposed acquisition of 10.13% of the issued share capital of I&M Group P LC by East Africa Growth Holding unconditionally. 2. This approval has been granted based on the finding that the t",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "EAST AFRICA GROWTH HOLDING",
+"target": "I&M GROUP PLC",
+"outcome": "approved_unconditionally",
+"stake_pct": 10.13
+},
+{
+"id": "cak:2024-07-cak-decision-on-kopo-kopo-inc-v-moniepoint-inc",
+"authority": "Competition Authority of Kenya",
+"title": "MONIEPOINT INC / KOPO KOPO INC",
+"parties": [
+"MONIEPOINT INC",
+"KOPO KOPO INC"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20KOPO%20KOPO%20INC.%20v%20MONIEPOINT%20INC.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF 100% SHARES IN KOPO KOPO INC. BY MONIEPOINT INC. 1. The Competition Authority of Kenya has approved the proposed acquisition of 100% shares in Kopo Kopo Inc. by Moniepoint Inc. unconditionally. 2. This approval has been granted based on the two key considerations during the merger analysis that; first, the transaction is unlikely to negativel",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "MONIEPOINT INC",
+"target": "KOPO KOPO INC",
+"outcome": "approved_unconditionally",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-morgan-air-and-seafreight-logistics-kenya-ltd-v-kuenhe-2b-nagel-28kenya-29-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "KUENHE + NAGEL (KENYA) LIMITED / MORGAN AIR AND SEA FREIGHT LOGISTICS KENYA LIMITED",
+"parties": [
+"KUENHE + NAGEL (KENYA) LIMITED",
+"MORGAN AIR AND SEA FREIGHT LOGISTICS KENYA LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Morgan%20Air%20and%20Seafreight%20Logistics%20Kenya%20Ltd%20v%20Kuenhe%20%2B%20Nagel%20%28Kenya%29%20Ltd.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF SOLE CONTROL OF MORGAN AIR AND SEA FREIGHT LOGISTICS KENYA LIMITED BY KUENHE + NAGEL (KENYA) LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of sole control of Morgan Air and Sea Freight Logistics Kenya Limited by Kuenhe + Nagel (Kenya) Limited unconditionally. 2. This approval has been granted based on th",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "KUENHE + NAGEL (KENYA) LIMITED",
+"target": "MORGAN AIR AND SEA FREIGHT LOGISTICS KENYA LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-mpala-wildlife-foundation-inc-and-mpala-ranch-limited-by-the-trustees-of-princeton-university",
+"authority": "Competition Authority of Kenya",
+"title": "Trustees of Princeton University / Mpala Wildlife Foundation Inc. and Mpala Ranch Limited",
+"parties": [
+"Trustees of Princeton University",
+"Mpala Wildlife Foundation Inc. and Mpala Ranch Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Mpala%20Wildlife%20Foundation%20Inc.%20and%20Mpala%20Ranch%20Limited%20by%20the%20Trustees%20of%20Princeton%20University.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF CONTROL OF MPALA WILDLIFE FOUNDATION INC. AND MPALA RANCH LIMITED BY THE TRUSTEES OF PRINCETON UNIVERSITY. 1. The Competition Authority of Kenya has approved the acquisition of 100% control of Mpala Wildlife Foundation Inc. and Mpala Ranch Limited by the Trus tees of Princeton University unconditionally. 2. Princeton University (Princeton), the acquirer, is ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Trustees of Princeton University",
+"target": "Mpala Wildlife Foundation Inc. and Mpala Ranch Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-100-25-of-the-issued-share-capital-of-cr-honos-parent-limited-by-doctor",
+"authority": "Competition Authority of Kenya",
+"title": "Doctor No Parent Limited / CR Honos Parent Limited",
+"parties": [
+"Doctor No Parent Limited",
+"CR Honos Parent Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20100%25%20of%20the%20Issued%20Share%20Capital%20of%20CR%20Honos%20Parent%20Limited%20by%20Doctor%20No%20Parent%20Limited.%20%281%29.pdf",
+"excerpt": "1 | P a g e THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL OF CR HONOS PARENT LIMITED BY DOCTOR NO PARENT LIMITED 1. The Competition Authority of Kenya has approved the proposed a acquisition of 100% of the issued share capital of CR Honos Parent Limited by Doctor No Parent Limited unconditionally. 2. Doctor No Parent Limited (Doctor N.P), the acquiring undertaking, is incorporated i",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Doctor No Parent Limited",
+"target": "CR Honos Parent Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-100-25-of-the-publicly-held-shares-in-panalpina-welttransport-holding-28",
+"authority": "Competition Authority of Kenya",
+"title": "DSV. 0 / publicly held shares in Panalpina Welttransport Holding (Panalpina World Transport Holding) A.G",
+"parties": [
+"DSV. 0",
+"publicly held shares in Panalpina Welttransport Holding (Panalpina World Transport Holding) A.G"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20100%25%20of%20the%20publicly%20held%20shares%20in%20Panalpina%20Welttransport%20Holding%20%28Panalpina%20World%20Transport%20Holding%29%20A.G%20by%20DSV._0.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF 100% OF THE PUBLICLY HELD SHARES IN PANALPINA WELTTRANSPORT HOLDING (PANALPINA WORLD TRANSPORT HOLDING) A.G BY DSV 1. The Competition Authority of Kenya has approved the proposed acquisition of 100% of the publicly held shares in Panalpina Welttransport Holding (Panalpina World Transport Holding) A.G by DSV. 2. DSV, the acquiring undertaking, is incorporated",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "DSV. 0",
+"target": "publicly held shares in Panalpina Welttransport Holding (Panalpina World Transport Holding) A.G",
+"outcome": "approved",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-100-of-the-issued-share-capital-in-aquaplast-limited-by-aquapani-limited",
+"authority": "Competition Authority of Kenya",
+"title": "Aquapani Limited / Aquaplast Limited",
+"parties": [
+"Aquapani Limited",
+"Aquaplast Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Acquisition_of_100_of_the_Issued_Share_Capital_in_Aquaplast_Limited_by_Aquapani_Limited.pdf",
+"excerpt": "Page 1 of 2 THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL OF AQUAPLAST LIMITED BY AQUAPANI LIMITED 1. The Competition Authority of Kenya has approved t he proposed acquisition of 100% of the issued share capital in Aquaplast Limited by Aquapani Limited. 2. Aquapani Limited (Aquapani), the acquiring undertaking, is incorporated in Kenya as a wholly- owned subsidiary of the Menengai G",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Aquapani Limited",
+"target": "Aquaplast Limited",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-100-of-the-issued-shares-in-aquamist-limited-by-aquapani-limited",
+"authority": "Competition Authority of Kenya",
+"title": "Aquapani Limited / Aquamist Limited",
+"parties": [
+"Aquapani Limited",
+"Aquamist Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Acquisition_of_100_of_the_Issued_Shares_in_Aquamist_Limited_by_Aquapani_Limited.pdf",
+"excerpt": "Page 1 of 2 THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL OF AQUAMIST LIMITED BY AQUAPANI LIMITED 1. The Competition Authority of Kenya has approved the acquisition of 100% of the issued share capital of the issued shares in Aquamist Limited by Aquapani Limited. 2. Aquapani Limited (Aquapani), the acquiring undertaking, is newly incorporated in Kenya as a wholly-owned subsidiary of ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Aquapani Limited",
+"target": "Aquamist Limited",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-22-32-of-the-issued-share-capital-of-the-riara-group-of-schools-limited",
+"authority": "Competition Authority of Kenya",
+"title": "Actus Education Holdings AB / Riara Group of Schools Limited",
+"parties": [
+"Actus Education Holdings AB",
+"Riara Group of Schools Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Acquisition_of_22.32_of_the_Issued_Share_Capital_of_the_Riara_Group_of_Schools_Limited_by_Actus_Education_Holdings_AB.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF 22.32% OF THE ISSUED SHARE CAPITAL WITH CONTROLLING RIGHTS OF THE RIARA GROUP OF SCHOOLS LIMITED BY ACTUS EDUCATION HOLDINGS AB 1. The Competition Authority of Kenya has approved t he proposed acquisition, with controlling rights, of 22.32% of the issued share capital of the Riara Group of Schools Limited by Actus Education Holdings AB. 2. Actus Education Ho",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Actus Education Holdings AB",
+"target": "Riara Group of Schools Limited",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-40-25-interest-by-carlye-group-through-matador-bidco-s-a-r-l-in-compania",
+"authority": "Competition Authority of Kenya",
+"title": "Carlye Group through Matador Bidco S.A.R.L in Compania Espanola De Petroleos S.A.U. from Cepsa Holding LLC / interest",
+"parties": [
+"Carlye Group through Matador Bidco S.A.R.L in Compania Espanola De Petroleos S.A.U. from Cepsa Holding LLC",
+"interest"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2040%25%20interest%20by%20Carlye%20Group%20through%20Matador%20Bidco%20S.A.R.L%20in%20Compania%20Espanola%20De%20Petroleos%20S.A.U.%20from%20Cepsa%20Holding%20LLC.pdf",
+"excerpt": "1 | P a g e THE PROPOSED ACQUISITION OF A MAXIMUM OF 40% INTEREST WITH CERTAIN VETO RIGHTS BY CARLY LE GROUP THROUGH MATADOR BIDCO S.A.R.L IN COMPANIA ESPANOLA DE PETROLEOS S.A.U.FROM CEPSA HOLDING LLC 1. The Competition Authority of Kenya has approved the proposed acquisition of 40% interest, with certain veto rights , by Carlyle Group, through Matador Bidco S.A.R.L , in Compania Espanola De Petr",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Carlye Group through Matador Bidco S.A.R.L in Compania Espanola De Petroleos S.A.U. from Cepsa Holding LLC",
+"target": "interest",
+"outcome": "approved",
+"stake_pct": 40.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-54-237-25-of-issued-shares-of-aar-health-care-holdings-limited-by-hospit",
+"authority": "Competition Authority of Kenya",
+"title": "Hospital Holding Limited / AAR Health Care Holdings Limited",
+"parties": [
+"Hospital Holding Limited",
+"AAR Health Care Holdings Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2054.237%25%20of%20issued%20shares%20of%20AAR%20Health%20Care%20Holdings%20Limited%20by%20Hospital%20Holding%20Limited.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF 54.237% OF AAR HEALTH CARE HOLDINGS LIMITED’S ISSUED SHARE CAPITAL BY HOSPITAL HOLDINGS INVESTMENT B.V 1. The Competition Authority of Kenya has approved t he proposed acquisition of 54.237% of issued shares of AAR Health Care Holdings Limited by Hospital Holding Limited unconditionally. 2. Hospital Holding Limited , the acquiring undertaking, is as a non -o",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Hospital Holding Limited",
+"target": "AAR Health Care Holdings Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-55-8-25-of-maisha-microfinance-bank-kenya-ltd-by-cactus-cantina-investme",
+"authority": "Competition Authority of Kenya",
+"title": "CACTUS CANTINA INVESTMENTS LIMITED / MAISHA MICROFINANCE BANK KENYA LIMITED",
+"parties": [
+"CACTUS CANTINA INVESTMENTS LIMITED",
+"MAISHA MICROFINANCE BANK KENYA LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2055.8%25%20of%20Maisha%20Microfinance%20Bank%20Kenya%20Ltd%20by%20Cactus%20Cantina%20Investments%20Ltd.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF 55.8% SHAREHOLDING IN MAISHA MICROFINANCE BANK KENYA LIMITED BY CACTUS CANTINA INVESTMENTS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of 55.8% shareholding in Maisha Microfinance Bank Kenya Limited by Cactus Cantina Investments Limited unconditionally. 2. Cactus Cantina Investment Limited, the acquirin",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CACTUS CANTINA INVESTMENTS LIMITED",
+"target": "MAISHA MICROFINANCE BANK KENYA LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 55.8
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-56-25-of-the-issued-shares-of-acre-africa-by-zep-re",
+"authority": "Competition Authority of Kenya",
+"title": "Zep Re / Acre Africa",
+"parties": [
+"Zep Re",
+"Acre Africa"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2056%25%20of%20the%20Issued%20Shares%20of%20Acre%20Africa%20By%20Zep%20Re.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF 56% OF THE ISSUED SHARES OF AGRICULTURE AND CLIMATE RISK ENTERPRISE LIMITED (ACRE AFRICA) BY ZEP RE (PTA INSURANCE COMPANY) 1. The Competition Authority of Kenya has approved the acquisition of 56% of the issued shares of Agriculture and Climate Risk Enterprise Limited (ACRE) by ZEP RE unconditionally. 2. ZEP RE, the acquiring undertakin g, is a regional ins",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Zep Re",
+"target": "Acre Africa",
+"outcome": "approved_unconditionally",
+"stake_pct": 56.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-80-of-issued-share-capital-of-iwayafrica-kenya-limited-by-echotel-intern",
+"authority": "Competition Authority of Kenya",
+"title": "Echotel International Proprietary Limited / Iwayafrica Kenya Limited",
+"parties": [
+"Echotel International Proprietary Limited",
+"Iwayafrica Kenya Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Acquisition_of_80_of_Issued_Share_Capital_Of_Iwayafrica_Kenya_Limited_By_Echotel_International_Proprietary_Limited.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF 80% OF THE ISSUED SHARE CAPITAL OF IWAYAFRICA KENYA LIMITED BY ECHOTEL INTERNATIONAL PROPRIETARY LIMITED 1. The Competition Authority of Kenya has approved the acquisition of 80% of the issued share capital of iWayAfrica Kenya Limited by Echotel International Proprietary Limited. 2. Echotel International Proprietary Limited (Echotel International) , the acqu",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Echotel International Proprietary Limited",
+"target": "Iwayafrica Kenya Limited",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-84-89-25-of-the-issued-share-capital-in-century-microfinance-by-branch",
+"authority": "Competition Authority of Kenya",
+"title": "Branch / Century Microfinance",
+"parties": [
+"Branch",
+"Century Microfinance"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2084.89%25%20of%20the%20Issued%20Share%20Capital%20in%20Century%20Microfinance%20by%20Branch.pdf",
+"excerpt": "Page 1 of 5 THE PROPOSED ACQUISITION OF 84.89% OF THE ISSUED SHARE CAPITAL IN CENTURY MICROFINANCE BANK LIMITED BY BRANCH INTERNATIONAL LIMITED 1. The Competition Authority of Kenya has approved the proposed transfer of 84.99% of the issued share capital in Century Microfinance International Limited subject to fulfilment of certain conditions. 2. Branch International Limited, the acquirer, is inco",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Branch",
+"target": "Century Microfinance",
+"outcome": "approved_with_conditions",
+"stake_pct": 84.89
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-90-25-of-the-issued-share-capital-of-chemi-cotex-kenya-limited-by-unilev",
+"authority": "Competition Authority of Kenya",
+"title": "Unilever Overseas Holdings B.V. 0 / Chemi Cotex Kenya Limited",
+"parties": [
+"Unilever Overseas Holdings B.V. 0",
+"Chemi Cotex Kenya Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2090%25%20of%20the%20Issued%20Share%20Capital%20of%20Chemi%20%20Cotex%20Kenya%20Limited%20by%20Unilever%20Overseas%20Holdings%20B.V._0.pdf",
+"excerpt": "1 | P a g e THE PROPOSED ACQUISITION OF CONTROL OF CHEMI & COTEX KENYA LIMITED BY UNILEVER OVERSEAS HOLDINGS B.V 1. The Competition Authority of Kenya has conditionally approved the acquisition of 90% of the issued share capital of Chemi & Cotex Kenya Limited by Unilever Overseas Holdings B.V. 2. Unilever Overseas Holdings B.V (Unilever B.V), the acquirer, is a wholly owned subsidiary of Unilever ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Unilever Overseas Holdings B.V. 0",
+"target": "Chemi Cotex Kenya Limited",
+"outcome": "approved",
+"stake_pct": 90.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-93-57-25-of-the-issued-shares-of-transnational-bank-by-access-bank-plc",
+"authority": "Competition Authority of Kenya",
+"title": "Access Bank Plc / Transnational Bank",
+"parties": [
+"Access Bank Plc",
+"Transnational Bank"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%2093.57%25%20of%20the%20issued%20shares%20of%20Transnational%20Bank%20by%20Access%20Bank%20Plc.pdf",
+"excerpt": "1 | P a g e THE PROPOSED ACQUISITION OF 93.57% ISSUED SHARES OF TRANSNATIONAL BANK PLC BY ACCESS BANK PLC 1. The Competition Authority of Kenya has approved the proposed acquisition of 93.57% of the issued shares of Transnational Bank by Access Bank Plc unconditionally. 2. Access Bank Plc (Access) , the acquiring undertaking, is a company incorporated in Nigeria and is listed on the Nigerian Stock",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Access Bank Plc",
+"target": "Transnational Bank",
+"outcome": "approved_unconditionally",
+"stake_pct": 93.57
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-a-controlling-stake-in-almasi-beverages-ltd-by-coca-cola-sabco-28east-af",
+"authority": "Competition Authority of Kenya",
+"title": "Coca-Cola Sabco (East Africa) Limited 0 / a Controlling Stake in Almasi Beverages Ltd",
+"parties": [
+"Coca-Cola Sabco (East Africa) Limited 0",
+"a Controlling Stake in Almasi Beverages Ltd"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20a%20Controlling%20Stake%20in%20Almasi%20Beverages%20Ltd%20by%20Coca-Cola%20Sabco%20%28East%20Africa%29%20Limited_0.pdf",
+"excerpt": "Page 1 of 5 THE PROPOSED ACQUISITION OF A CONTROLLING STAKE IN ALMASI BEVERAGES LIMITED BY COCA-COLA SABCO (EAST AFRICA) LIMITED 1. The Competition Authority of Kenya has approved the acquisition of a controlling stake in Almasi Beverages Limited by Coca -Cola Sabco (East Africa) Limited, subject to several conditions. 2. Coca-Cola Sabco (East Africa) Limited (CCSEA), the acquiring undertaking is ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Coca-Cola Sabco (East Africa) Limited 0",
+"target": "a Controlling Stake in Almasi Beverages Ltd",
+"outcome": "approved_with_conditions",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-abercrombie-kent-group-of-companies-by-heritour-limited-0",
+"authority": "Competition Authority of Kenya",
+"title": "Heritour Limited 0 / Abercrombie Kent Group Of Companies",
+"parties": [
+"Heritour Limited 0",
+"Abercrombie Kent Group Of Companies"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Acquisition_of_Abercrombie__Kent_Group_Of_Companies_By_Heritour_Limited_0.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF CONTROL OF ABERCROMBIE & KENT GROUP OF COMPANIES BY HERITOUR LIMITED 1. The Competition Authority of Kenya has approved the acquisition of 100% of the shares in Abercrombie & Kent Group of Companies by Heritour Limited. 2. Heritour Limited (Heritour), the acquirer, is newly incorporated and does not have presence in Kenya and hence had no turnover for the pr",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Heritour Limited 0",
+"target": "Abercrombie Kent Group Of Companies",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-additional-47-5-shareholding-in-speedex-logistics-limited-by-suresh-nara",
+"authority": "Competition Authority of Kenya",
+"title": "Suresh Naran Varsani / Speedex Logistics Limited",
+"parties": [
+"Suresh Naran Varsani",
+"Speedex Logistics Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Acquisition_of_Additional_47.5_Shareholding_in_Speedex_Logistics_Limited_by_Suresh_Naran_Varsani.pdf",
+"excerpt": "Page 1 of 2 THE PROPOSED ACQUISITION OF ADDITIONAL 47.5% SHAREHOLDING IN SPEEDEX LOGISTICS LIMITED BY SURESH NARAN VARSANI FROM HARJI MAVJI KERAI FOR AN AGGREGATE 97.5% SHAREHOLDING 1. The Competition Authority of Kenya has approved the proposed acquisition of additional 47.5% shareholding in Speedex Logistics Limited by Suresh Naran Varsani. 2. Suresh Naran Varsani , the acquirer, is an individua",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Suresh Naran Varsani",
+"target": "Speedex Logistics Limited",
+"outcome": "approved",
+"stake_pct": 97.5
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-certain-assets-of-top-steel-kenya-limited-by-abyssinia-iron-steel-limite",
+"authority": "Competition Authority of Kenya",
+"title": "Abyssinia Iron Steel Limited 0 / Top Steel Kenya Limited",
+"parties": [
+"Abyssinia Iron Steel Limited 0",
+"Top Steel Kenya Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_Proposed_Acquisition_of_Certain_Assets_of_Top_Steel_Kenya_Limited_by_Abyssinia_Iron__Steel_Limited_0.pdf",
+"excerpt": "Page 1 of 2 THE PROPOSED ACQUISITION OF CERTAIN ASSETS OF TOP STEEL KENYA LIMITED BY ABYSSINIA IRON AND STEEL LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of certain assets of Top Steel Kenya Limited by Abyssinia Iron & Steel L imited on condition that the merged entity retains sixty six (66) employees of the target post-merger. 2. Abyssinia Iron and Steel L",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Abyssinia Iron Steel Limited 0",
+"target": "Top Steel Kenya Limited",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-control-of-gems-africa-limited-by-sunny-varkey",
+"authority": "Competition Authority of Kenya",
+"title": "Sunny Varkey / Gems Africa Limited",
+"parties": [
+"Sunny Varkey",
+"Gems Africa Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Control%20of%20Gems%20Africa%20Limited%20by%20Sunny%20Varkey..pdf",
+"excerpt": "Page 1 of 2 THE PROPOSED ACQUISITION OF CONTROL OF GEMS AFRICA LIMITED BY SUNNY VARKEY. 1. The Competition Authority of Kenya has unconditionally approved the acquisition of 18% of the shares in GEMS Africa, with controlling interest, by Sunny Varkey. 2. Sunny Varkey, the acquirer, is an Indian national who is the founder of GEMS Education Group which operated the K-12 chain of s chools. The acqui",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Sunny Varkey",
+"target": "Gems Africa Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-control-of-quick-mart-limited-by-sokoni-retail-kenya-limited",
+"authority": "Competition Authority of Kenya",
+"title": "SOKONI RETAIL KENYA LIMITED / QUICK MART LIMITED",
+"parties": [
+"SOKONI RETAIL KENYA LIMITED",
+"QUICK MART LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Control%20of%20Quick%20Mart%20Limited%20by%20Sokoni%20Retail%20Kenya%20Limited.pdf",
+"excerpt": "1 | P a g e CAK DECISION ON THE PROPOSED ACQUISITION OF CONTROL OF QUICK MART LIMITED BY SOKONI RETAIL KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of control of Quick Mart Limited by Sokoni Retail Kenya Limited unconditionally. 2. On 11th October, 2018, Sokoni acquired Tumaini Self Service Limited (Tumaini), a retailer in Kenya involved in the business",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "SOKONI RETAIL KENYA LIMITED",
+"target": "QUICK MART LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-dilpack-kenya-limited-assets-by-elgon-kenya-limited-0",
+"authority": "Competition Authority of Kenya",
+"title": "Elgon Kenya Limited 0 / Dilpack Kenya Limited Assets",
+"parties": [
+"Elgon Kenya Limited 0",
+"Dilpack Kenya Limited Assets"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Dilpack%20Kenya%20Limited%20Assets%20by%20Elgon%20Kenya%20Limited_0.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF DILPACK KENYA LIMITED’S ASSETS BY ELGON KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of Dilpack Kenya Limited’s assets by Elgon Kenya Limited unconditionally. 2. Elgon Kenya Limited (Elgon Kenya), the acquirer, is a limited liability company incorporated in Kenya. 3. The acquirer is involved in the distribution of",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Elgon Kenya Limited 0",
+"target": "Dilpack Kenya Limited Assets",
+"outcome": "approved_unconditionally",
+"stake_pct": 4.7
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-floriculture-business-of-oserian-development-company-limited-by-bohemian",
+"authority": "Competition Authority of Kenya",
+"title": "Bohemian Flowers Limited / Floriculture Business of Oserian Development Company Limited",
+"parties": [
+"Bohemian Flowers Limited",
+"Floriculture Business of Oserian Development Company Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Floriculture%20Business%20of%20Oserian%20Development%20Company%20Limited%20By%20Bohemian%20Flowers%20Limited..pdf",
+"excerpt": "THE PROPOSED ACQUISITION OF THE FLORICULTURE BUSINESS AND CERTAIN ASSETS OF OSERIAN DEVELOPMENT COMPANY LIMITED BY BOHEMIAN FLOWERS LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of the floriculture business and certain assets of Oserian Development Company Limited by Bohemian Flowers Limited unconditionally. 2. Bohemian Flowers Limited ( Bohemian), the acquir",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Bohemian Flowers Limited",
+"target": "Floriculture Business of Oserian Development Company Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-indirect-control-of-tvs-motor-company-limited-by-tvs-holdings-private-li",
+"authority": "Competition Authority of Kenya",
+"title": "TVS Holdings Private Limited 0 / Indirect Control of TVS Motor Company Limited",
+"parties": [
+"TVS Holdings Private Limited 0",
+"Indirect Control of TVS Motor Company Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Indirect%20Control%20of%20TVS%20Motor%20Company%20Limited%20by%20TVS%20Holdings%20Private%20Limited_0.pdf",
+"excerpt": "Page 1 of 4 PROPOSED ACQUISITION OF INDIRECT CONTROL OF TVS MOTOR COMPANY LIMITED BY TVS HOLDINGS PRIVATE LIMITED. 1. The Competition Authority of Kenya has approved the acquisition of indirect control of TVS Motor Company Limited by TVS Holdings Private Limited unconditionally. 2. TVS Holdings Private Limited, the acquiring undertaking, is a holding company in India with no commercial activities,",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "TVS Holdings Private Limited 0",
+"target": "Indirect Control of TVS Motor Company Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-jamii-bora-bank-limited-by-the-co-operative-bank-kenya-limited-0",
+"authority": "Competition Authority of Kenya",
+"title": "Co-operative Bank Kenya Limited 0 / Jamii Bora Bank Limited",
+"parties": [
+"Co-operative Bank Kenya Limited 0",
+"Jamii Bora Bank Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Jamii%20Bora%20Bank%20Limited%20by%20the%20Co-operative%20Bank%20Kenya%20Limited_0.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF 90% SHAREHOLDING OF JAMII BORA BANK LIMITED BY THE CO-OPERATIVE BANK OF KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of Jamii Bora Bank Limited by the Co-operative Bank Kenya Limited unconditionally. 2. The Co-operative Bank Kenya Limited (Co-op), the acquirer, is incorporated in Kenya and listed on the Nairobi Se",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Co-operative Bank Kenya Limited 0",
+"target": "Jamii Bora Bank Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-rhea-holdings-limited-28under-receivership-29-by-shalimar-flowers-kenya",
+"authority": "Competition Authority of Kenya",
+"title": "SHALIMAR FLOWERS KENYA LIMITED / RHEA HOLDINGS LIMITED (UNDER RECEIVERSHIP)",
+"parties": [
+"SHALIMAR FLOWERS KENYA LIMITED",
+"RHEA HOLDINGS LIMITED (UNDER RECEIVERSHIP)"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Rhea%20Holdings%20Limited%20%28under%20receivership%29%20by%20Shalimar%20Flowers%20Kenya%20Limited.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON PROPOSED ACQUISITION OF CERTAIN ASSETS OF RHEA HOLDINGS LIMITED (UNDER RECEIVERSHIP) BY SHALIMAR FLOWERS KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of the certain assets of Rhea Holdings Limited (under receivership) by Shalimar Flowers Kenya Limited unconditionally. 2. Shalimar Flowers Kenya Li mited, the acquiring undertak",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "SHALIMAR FLOWERS KENYA LIMITED",
+"target": "RHEA HOLDINGS LIMITED (UNDER RECEIVERSHIP)",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-sole-control-of-platinum-packaging-limited-by-ramco-plexus-limited",
+"authority": "Competition Authority of Kenya",
+"title": "RAMCO PLEXUS LIMITED / PLATINUM PACKAGING LIMITED",
+"parties": [
+"RAMCO PLEXUS LIMITED",
+"PLATINUM PACKAGING LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Sole%20Control%20of%20Platinum%20Packaging%20Limited%20by%20Ramco%20Plexus%20Limited.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON PROPOSED ACQUISITION OF SOLE CONTROL OF PLATINUM PACKAGING LIMITED BY RAMCO PLEXUS LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of sole control of Platinum Packaging Limited by Ramco Plexus Limited unconditionally. 2. Ramco Plexus Limited (Ramco), the acquiring undertaking , is an investment holding company with subsidiaries invol",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "RAMCO PLEXUS LIMITED",
+"target": "PLATINUM PACKAGING LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-the-entire-issued-share-capital-of-galana-k-limited-by-montford-holdings",
+"authority": "Competition Authority of Kenya",
+"title": "Montford Holdings Limited. 2 / Entire Issued Share Capital of Galana K Limited",
+"parties": [
+"Montford Holdings Limited. 2",
+"Entire Issued Share Capital of Galana K Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20the%20Entire%20Issued%20Share%20Capital%20of%20Galana%20K%20Limited%20By%20Montford%20Holdings%20Limited._2.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF GALANA K LIMITED BY MONTFORT HOLDINGS LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of the entire issued share capital of Galana K Limited by Montfort Holdings Limited unconditionally. 2. Montfort Holdings Limited, the acquiring undertaking has no commercial presence in Kenya. 3. Galan",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Montford Holdings Limited. 2",
+"target": "Entire Issued Share Capital of Galana K Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-the-entire-issued-share-capital-of-galana-k-limited-by-montford-holdings",
+"authority": "Competition Authority of Kenya",
+"title": "Montford Holdings Limited / Entire Issued Share Capital of Galana K Limited",
+"parties": [
+"Montford Holdings Limited",
+"Entire Issued Share Capital of Galana K Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20the%20Entire%20Issued%20Share%20Capital%20of%20Galana%20K%20Limited%20By%20Montford%20Holdings%20Limited..pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF GALANA K LIMITED BY MONTFORT HOLDINGS LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of the entire issued share capital of Galana K Limited by Montfort Holdings Limited unconditionally. 2. Montfort Holdings Limited, the acquiring undertaking has no commercial presence in Kenya. 3. Galan",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Montford Holdings Limited",
+"target": "Entire Issued Share Capital of Galana K Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-the-entire-issued-share-capital-of-galana-k-limited-by-montford-holdings",
+"authority": "Competition Authority of Kenya",
+"title": "Montford Holdings Limited. 0 / Entire Issued Share Capital of Galana K Limited",
+"parties": [
+"Montford Holdings Limited. 0",
+"Entire Issued Share Capital of Galana K Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20the%20Entire%20Issued%20Share%20Capital%20of%20Galana%20K%20Limited%20By%20Montford%20Holdings%20Limited._0.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF GALANA K LIMITED BY MONTFORT HOLDINGS LIMITED. 1. The Competition Authority of Kenya has approved the proposed acquisition of the entire issued share capital of Galana K Limited by Montfort Holdings Limited unconditionally. 2. Montfort Holdings Limited, the acquiring undertaking has no commercial presence in Kenya. 3. Galan",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Montford Holdings Limited. 0",
+"target": "Entire Issued Share Capital of Galana K Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-the-plastics-manufacturing-business-of-metro-plastics-28kenya-29-limited",
+"authority": "Competition Authority of Kenya",
+"title": "Metro Concepts East Africa Limited / plastics manufacturing business of Metro Plastics (Kenya) Limited",
+"parties": [
+"Metro Concepts East Africa Limited",
+"plastics manufacturing business of Metro Plastics (Kenya) Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20the%20plastics%20manufacturing%20business%20of%20Metro%20Plastics%20%28Kenya%29%20Limited%20by%20Metro%20Concepts%20East%20Africa%20Limited.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF THE PLASTIC MANUFACTURING BUSINESS OF METRO PLASTICS (KENYA) LIMITED BY METRO CONCEPTS EAST AFRICA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of the platics manufacturing business of Metro Plastics (Kenya) Limited by Metro Concepts East Africa Limited, subject to a condition. 2. Metro Concepts East Africa Limited, the",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Metro Concepts East Africa Limited",
+"target": "plastics manufacturing business of Metro Plastics (Kenya) Limited",
+"outcome": "approved_with_conditions",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquisition-of-ushindi-brand-limited-by-pwani-oil-product-limited",
+"authority": "Competition Authority of Kenya",
+"title": "Pwani Oil Product Limited / Ushindi Brand Limited",
+"parties": [
+"Pwani Oil Product Limited",
+"Ushindi Brand Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquisition%20of%20Ushindi%20Brand%20Limited%20by%20Pwani%20Oil%20Product%20Limited.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF THE USHINDI BRAND LIMITED BY PWANI OIL PRODUCTS LIMITED 1. The Competition Authority of Kenya has ap proved the proposed acquisition of Ushindi Brand Limited by Pwani Oil Product Limited unconditionally. 2. Pwani Oil Products Limited (Pwani Oil), the acquiring undertaking, is incorporated in Kenya. Its parent company also owns other entities doing business i",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Pwani Oil Product Limited",
+"target": "Ushindi Brand Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquistion-of-preferred-stock-in-windgen-power-usa-inc-by-omidyar-network-fund-llc-acum",
+"authority": "Competition Authority of Kenya",
+"title": "Omidyar Network Fund LLC Acumen Fund Inc. Stitching DOB Equity and Microgrid / Acquistion of Preferred Stock in WindGen Power USA Inc",
+"parties": [
+"Omidyar Network Fund LLC Acumen Fund Inc. Stitching DOB Equity and Microgrid",
+"Acquistion of Preferred Stock in WindGen Power USA Inc"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquistion%20of%20Preferred%20Stock%20in%20WindGen%20Power%20USA%20Inc.%20by%20Omidyar%20Network%20Fund%20LLC%20Acumen%20Fund%20Inc.%20Stitching%20DOB%20Equity%20and%20Microgrid.pdf",
+"excerpt": "Page 1 of 4 THE PROPOSED ACQUISITION OF 863,477 SERIES B PREFERRED STOCK IN WINDGEN POWER USA INC. BY OMIDYAR NETWORK FUND LLC, ACUMEN FUND INC., STITCHING DOB EQUITY AND MICROGRID CATALYTIC CAPITAL PARTNERS 1. The Competition Authority of Kenya has approved the proposed acquisition of 863,477 series B preferred stock in WindGen Power USA Inc. by Omidyar Network Fund LLC, Acumen Fund Inc., Stitchi",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Omidyar Network Fund LLC Acumen Fund Inc. Stitching DOB Equity and Microgrid",
+"target": "Acquistion of Preferred Stock in WindGen Power USA Inc",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-acquistition-of-20-25-of-the-share-capital-of-credit-bank-plc-by-shorecap-iii-2c-lp",
+"authority": "Competition Authority of Kenya",
+"title": "SHORECAP III, LP / CREDIT BANK PLC",
+"parties": [
+"SHORECAP III, LP",
+"CREDIT BANK PLC"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Acquistition%20of%2020%25%20of%20the%20Share%20Capital%20of%20Credit%20Bank%20Plc%20by%20Shorecap%20III%2C%20LP.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON PROPOSED ACQUISITION OF 20% OF THE SHARE CAPITAL OF CREDIT BANK PLC BY SHORECAP III, LP 1. The Competition Authority of Kenya has approved the proposed acquisition of 20% of the share capital of Credit Bank Plc by Shorecap III, LP unconditionally. 2. Shorecap III, LP, the acquirer, is a private equity firm investing in the financial services sector across Africa, specif",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "SHORECAP III, LP",
+"target": "CREDIT BANK PLC",
+"outcome": "approved_unconditionally",
+"stake_pct": 20.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-proposed-subscription-of-33-9-25-of-the-issued-share-capital-and-joint-control-of-maziwa-by-pled",
+"authority": "Competition Authority of Kenya",
+"title": "Pledge Holdco Limited / Subscription of 33.9% of the Issued Share Capital and Joint Control of Maziwa",
+"parties": [
+"Pledge Holdco Limited",
+"Subscription of 33.9% of the Issued Share Capital and Joint Control of Maziwa"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Proposed%20Subscription%20of%2033.9%25%20of%20the%20Issued%20Share%20Capital%20and%20Joint%20Control%20of%20Maziwa%20by%20Pledge%20Holdco%20Limited.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON PROPOSED SUBSCRIPTION OF 33.9% OF THE ISSUED SHARE CAPITAL AND JOINT CONTROL OF MAZIWA LIMITED BY PLEDGE HOLDCO LIMITED 1. The Competition Authority of Kenya has approved the proposed subscription of 33.9% of the issued share capital and joint control of Maziwa Limited by Pledge Holdco Limited unconditionally. 2. Pledge Holdco Limited, the acquiring undertaking, is whol",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Pledge Holdco Limited",
+"target": "Subscription of 33.9% of the Issued Share Capital and Joint Control of Maziwa",
+"outcome": "approved_unconditionally",
+"stake_pct": 33.9
+},
+{
+"id": "cak:2024-07-cak-decision-on-style-industries-limited-v-hair-manufacturing-kenya-limited",
+"authority": "Competition Authority of Kenya",
+"title": "HAIR MANUFACTURING KENYA LIMITED / STYLE INDUSTRIES LIMITED",
+"parties": [
+"HAIR MANUFACTURING KENYA LIMITED",
+"STYLE INDUSTRIES LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20Style%20Industries%20Limited%20v%20Hair%20Manufacturing%20Kenya%20Limited.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF CERTAIN ASSETS OF STYLE INDUSTRIES LIMITED BY HAIR MANUFACTURING KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of certain assets of Style Industries Limited by Hair Manufacturing Kenya Limited on condition that at least 70% of the target firm’s employees are retained on employment terms that are no ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "HAIR MANUFACTURING KENYA LIMITED",
+"target": "STYLE INDUSTRIES LIMITED",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-and-subscription-of-shares-in-ixafrica-data-centre-ltd-by-lion-investme",
+"authority": "Competition Authority of Kenya",
+"title": "LION INVESTMENT BIDCO LIMITED / AND SUBSCRIPTION OF SHARES IN IXAFRICA DATA CENTRE LIMITED",
+"parties": [
+"LION INVESTMENT BIDCO LIMITED",
+"AND SUBSCRIPTION OF SHARES IN IXAFRICA DATA CENTRE LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20and%20Subscription%20of%20Shares%20in%20IXAfrica%20Data%20Centre%20Ltd%20by%20Lion%20Investment%20Bidco%20Ltd.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION AND SUBSCRIPTION OF SHARES IN IXAFRICA DATA CENTRE LIMITED BY LION INVESTMENT BIDCO LIMITED 1. The Competition Authority of Kenya has approved the acquisition and subscription of shares in IXAfrica Data Centre Limited by Lion Investment Bidco Limited unconditionally. 2. Lion Investment Bidco Limited (Lion) , the acquiring undertaking) is an inve",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "LION INVESTMENT BIDCO LIMITED",
+"target": "AND SUBSCRIPTION OF SHARES IN IXAFRICA DATA CENTRE LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-54-9-25-of-the-issued-share-capital-in-metropolitan-hospital-holding",
+"authority": "Competition Authority of Kenya",
+"title": "METRO GROUP PLC FROM EVERCARE METROPOLITAN LIMITED / METROPOLITAN HOSPITAL HOLDINGS LIMITED",
+"parties": [
+"METRO GROUP PLC FROM EVERCARE METROPOLITAN LIMITED",
+"METROPOLITAN HOSPITAL HOLDINGS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%2054.9%25%20of%20the%20Issued%20Share%20Capital%20in%20Metropolitan%20Hospital%20Holdings%20by%20Metro%20Group%20Plc%20from%20Evecare%20Metropolitan%20Limited_0.pdf",
+"excerpt": "Page 1 of 5 CAK DECISION ON PROPOSED ACQUISITION OF 54.9% OF THE ISSUED SHARE CAPITAL IN METROPOLITAN HOSPITAL HOLDINGS LIMITED BY METRO GROUP PLC FROM EVERCARE METROPOLITAN LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of control of Metropolitan Group Holdings by Metro Group PLC unconditionally. 2. Metro PLC Group, the acquiring undertaking, is a company inco",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "METRO GROUP PLC FROM EVERCARE METROPOLITAN LIMITED",
+"target": "METROPOLITAN HOSPITAL HOLDINGS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 54.9
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-75-25-of-the-issued-share-capital-of-acme-containers-limited-by-asce",
+"authority": "Competition Authority of Kenya",
+"title": "ASCENT CAPITAL HOLDINGS AFRICA II LIMITED / ACME CONTAINERS LIMITED",
+"parties": [
+"ASCENT CAPITAL HOLDINGS AFRICA II LIMITED",
+"ACME CONTAINERS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%2075%25%20of%20the%20Issued%20Share%20Capital%20of%20ACME%20Containers%20Limited%20by%20ASCENT%20Capital%20Holdings%20AFRICA%20II%20Limited_0.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF 75% OF THE ISSUED SHARE CAPITAL OF ACME CONTAINERS LIMITED BY ASCENT CAPITAL HOLDINGS AFRICA II LIMITED 1. The Competition Authority of Kenya has approved the acquisition of the issued share capital of Acme Containers Limited by Ascent Capital Holdings Africa II Limited unconditionally. 2. Ascent Capital Holdings Africa II Limited (Ascent), t",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "ASCENT CAPITAL HOLDINGS AFRICA II LIMITED",
+"target": "ACME CONTAINERS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 75.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-a-majority-stake-in-ranfer-tea-28kenya-29-limited-by-akbar-brothers",
+"authority": "Competition Authority of Kenya",
+"title": "AKBAR BROTHERS (PRIVATE) LIMITED / MAJORITY STAKE IN RANFER TEAS (KENYA) LIMITED",
+"parties": [
+"AKBAR BROTHERS (PRIVATE) LIMITED",
+"MAJORITY STAKE IN RANFER TEAS (KENYA) LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20a%20Majority%20Stake%20in%20Ranfer%20Tea%20%28Kenya%29%20Limited%20by%20Akbar%20Brothers%20%28Private%29%20Limited_0.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON PROPOSED ACQUISITION OF MAJORITY STAKE IN RANFER TEAS (KENYA) LIMITED BY AKBAR BROTHERS (PRIVATE) LIMITED 1. The Competition Authority of Kenya has approved the acquisition of a majority shareholding in Ranfer Teas (Kenya) Limited by Akbar Brothers (Private) Limited unconditionally. 2. Akbar Brothers , the acquiring undertaking, is involved in the export of teas, power ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "AKBAR BROTHERS (PRIVATE) LIMITED",
+"target": "MAJORITY STAKE IN RANFER TEAS (KENYA) LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-cemtech-company-limited-by-simba-cement-company-limited",
+"authority": "Competition Authority of Kenya",
+"title": "Simba Cement Company Limited / Cemtech Company Limited",
+"parties": [
+"Simba Cement Company Limited",
+"Cemtech Company Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK_Decision_on_the_proposed_acquisition_of_Cemtech_Company_Limited_by_Simba_Cement_Company_Limited.pdf",
+"excerpt": "Page 1 of 2 THE PROPOSED ACQUISITION OF THE ENTIRE BUSINESS AND ASSETS OF CEMTECH COMPANY LIMITED BY SIMBA CEMENT LIMITED 1. The Competition Authority of Kenya has approved the acquisition of Cemtech Company Limited by Simba Cement Company Limited. 2. Simba Cement Limited (Simba Cement), the acquirer, is incorporated in Kenya and ultimately owned by the Devki Group of Companies. 3. Simba Cement is",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Simba Cement Company Limited",
+"target": "Cemtech Company Limited",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-certain-assets-of-match-masters-limited-by-pwani-oil-products-limite",
+"authority": "Competition Authority of Kenya",
+"title": "PWANI OIL PRODUCTS LIMITED / MATCH MASTERS LIMITED",
+"parties": [
+"PWANI OIL PRODUCTS LIMITED",
+"MATCH MASTERS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20Certain%20Assets%20of%20Match%20Masters%20Limited%20by%20Pwani%20Oil%20Products%20Limited_1.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON PROPOSED ACQUISITION OF CERTAIN ASSETS OF MATCH MASTERS LIMITED BY PWANI OIL PRODUCTS LIMITED 1. The Competition Authority of Kenya has approved the acquisition of certain assets of Match Masters Limited by Pwani Oil Products Limited unconditionally. 2. Pwani Oil Products Limited (the Acquirer) is a company incorporated in Kenya with four business segments in the manufa",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "PWANI OIL PRODUCTS LIMITED",
+"target": "MATCH MASTERS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-equity-stake-in-ofgen-limited-by-cfao-kenya-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CFAO Kenya Limited / Equity Stake in OFGEN Limited",
+"parties": [
+"CFAO Kenya Limited",
+"Equity Stake in OFGEN Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20Equity%20Stake%20in%20OFGEN%20Limited%20by%20CFAO%20Kenya%20Limited.pdf",
+"excerpt": "Page 1 of 4 THE PROPOSED ACQUISITION OF A 35% EQUITY STAKE IN OFGEN LIMITED BY CFAO KENYA LIMITED. 1. The Competition Authority of Kenya has approved the acquisition of a 35% equity stake in OFGEN Limited by CFAO Kenya Limited unconditionally, thereby enhancing investments in renewable energy in the country. 2. CFAO Limited, the acquiring undertaking, is incorporated in Kenya and is the business a",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CFAO Kenya Limited",
+"target": "Equity Stake in OFGEN Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-golden-jubilee-limiteds-entire-issued-shares-capital-by-falcon-nbo",
+"authority": "Competition Authority of Kenya",
+"title": "Falcon NBO / Golden Jubilee Limiteds Entire Issued Shares Capital",
+"parties": [
+"Falcon NBO",
+"Golden Jubilee Limiteds Entire Issued Shares Capital"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20Golden%20Jubilee%20Limiteds%20Entire%20Issued%20Shares%20Capital%20by%20Falcon%20NBO.pdf",
+"excerpt": "Page 1 of 4 THE PROPOSED ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF GOLDEN JUBILEE LIMITED BY FALCON NBO. 1. The Competition Authority of Kenya has approved the acquisition of Golden Jubilee Limited’s Entire Issue d Shares Capita l by Falcon NBO unconditionally. The transaction comes at a time when the hospitality industry is recovering from the negative impact of the COVID-19 pandemic. 2. ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Falcon NBO",
+"target": "Golden Jubilee Limiteds Entire Issued Shares Capital",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-rongai-workshop-and-transport-ltd-by-general-cargo-services-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "GENERAL CARGO SERVICES LIMITED / ENTIRE ISSUED SHARE CAPITAL OF RONGAI WORKSHOP AND TRANSPORT LIMITED",
+"parties": [
+"GENERAL CARGO SERVICES LIMITED",
+"ENTIRE ISSUED SHARE CAPITAL OF RONGAI WORKSHOP AND TRANSPORT LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20Rongai%20Workshop%20and%20Transport%20Ltd%20by%20General%20Cargo%20Services%20Ltd.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF RONGAI WORKSHOP AND TRANSPORT LIMITED BY GENERAL CARGO SERVICES LIMITED 1. The Competition Authority of Kenya has approved the acquisition of the entire issued share capital of Rongai Workshop and Transport Limited by General Cargo Services Limited unconditionally. 2. General Cargo Services Limited , the acq",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "GENERAL CARGO SERVICES LIMITED",
+"target": "ENTIRE ISSUED SHARE CAPITAL OF RONGAI WORKSHOP AND TRANSPORT LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-sole-control-of-coast-cables-limited-by-atul-premchand-shah-281-29",
+"authority": "Competition Authority of Kenya",
+"title": "Atul Premchand Shah / Coast Cables Limited",
+"parties": [
+"Atul Premchand Shah",
+"Coast Cables Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20Sole%20Control%20of%20Coast%20Cables%20Limited%20by%20Atul%20Premchand%20Shah%20%281%29.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF SOLE CONTROL OF COAST CABLES LIMITED BY ATUL PREMCHAND SHAH. 1. The Competition Authority of Kenya has approved the acquisition of sole control of Coast Cables Limited by Atul Premchand Shah unconditionally, as part of restructuring a family-owned business. 2. Coast Cables Limited, the target undertaking, is a limited liability company incorporated in Kenya.",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Atul Premchand Shah",
+"target": "Coast Cables Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-the-business-and-certain-assets-of-hillcrest-investments-limited-by",
+"authority": "Competition Authority of Kenya",
+"title": "Braeburn Schools Limited / Business and Certain Assets of Hillcrest Investments Limited",
+"parties": [
+"Braeburn Schools Limited",
+"Business and Certain Assets of Hillcrest Investments Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20the%20Business%20and%20Certain%20Assets%20of%20Hillcrest%20Investments%20Limited%20by%20Braeburn%20Schools%20Limited.pdf",
+"excerpt": "Page 1 of 4 THE PROPOSED ACQUISITION OF THE BUSINESS AND CERTAIN ASSETS OF HILLCREST INVESTMENTS LIMITED BY BRAEBURN SCHOOLS LIMITED 1. The Competition Authority of Kenya has approved the acquisition of the business and certain assets of Hillcrest Investments Limited by Braeburn Schools Limited on condition that the acquirer retains 97% of the target’s employees. 2. Braeburn Schools Limited, the a",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Braeburn Schools Limited",
+"target": "Business and Certain Assets of Hillcrest Investments Limited",
+"outcome": "approved",
+"stake_pct": 97.0
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-acquisition-of-the-customer-list-and-sales-agent-list-of-azuri-technologies-kenya-l",
+"authority": "Competition Authority of Kenya",
+"title": "Solar Panda Kenya Limited / Customer List and Sales Agent List of Azuri Technologies Kenya Limited",
+"parties": [
+"Solar Panda Kenya Limited",
+"Customer List and Sales Agent List of Azuri Technologies Kenya Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Decision%20on%20the%20Proposed%20Acquisition%20of%20the%20Customer%20List%20and%20Sales%20Agent%20List%20of%20Azuri%20Technologies%20Kenya%20Limited%20by%20Solar%20Panda%20Kenya%20Limited.pdf",
+"excerpt": "Page 1 of 3 THE PROPOSED ACQUISITION OF THE CUSTOMER AND SALES AGENTS LIST OF AZURI TECHNOLOGIES KENYA LIMITED BY SOLAR PANDA KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of the customer and sales agent s list of Azuri Technologies Kenya Limited by Solar Panda Kenya Limited unconditionally. 2. Solar Panda Kenya Limited (Solar Panda ), the acquiring unde",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "Solar Panda Kenya Limited",
+"target": "Customer List and Sales Agent List of Azuri Technologies Kenya Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-decision-on-the-proposed-sale-and-purchase-of-assets-of-mombasa-apparel-28epz-29-limited-by-nava-apparels-l",
+"authority": "Competition Authority of Kenya",
+"title": "NAVA APPARELS L.L / SALE AND PURCHASE OF ASSETS OF MOMBASA APPAREL (EPZ) LIMITED",
+"parties": [
+"NAVA APPARELS L.L",
+"SALE AND PURCHASE OF ASSETS OF MOMBASA APPAREL (EPZ) LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20DECISION%20ON%20THE%20PROPOSED%20SALE%20AND%20PURCHASE%20OF%20ASSETS%20OF%20MOMBASA%20APPAREL%20%28EPZ%29%20LIMITED%20BY%20NAVA%20APPARELS%20L.L..pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED SALE AND PURCHASE OF ASSETS OF MOMBASA APPAREL (EPZ) LIMITED BY NAVA APPARELS L.L.C-FZ 1. The Competition Authority of Kenya has approved the proposed acquisition of the entire assets of Mombasa Apparel (EPZ) by Nava Apparels L.L.C-FZ on condition that the acquirer retains all the target’s 4,478 employees on terms that are no less favorable than their curre",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "NAVA APPARELS L.L",
+"target": "SALE AND PURCHASE OF ASSETS OF MOMBASA APPAREL (EPZ) LIMITED",
+"outcome": "approved",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-determination-on-abland-diversified-holdings-limited-v-buffalo-mall-naivasha-limited",
+"authority": "Competition Authority of Kenya",
+"title": "ABLAND DIVERSIFIED HOLDINGS LIMITED / BUFFALO MALL NAIVASHA LIMITED",
+"parties": [
+"ABLAND DIVERSIFIED HOLDINGS LIMITED",
+"BUFFALO MALL NAIVASHA LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Abland%20Diversified%20Holdings%20Limited%20v%20Buffalo%20Mall%20Naivasha%20Limited.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF OUTSTANDING FIFTY PERCENT (50%) SHAREHOLDING IN BUFFALO MALL NAIVASHA LIMITED BY ABLAND DIVERSIFIED HOLDINGS LIMITED 1. Abland Diversified Holdings Limited now fully owns Buffalo Mall Naivasha Limited following the Competition Authority of Kenya ’s unconditional approval of its acquisition of outstanding 50% shareholding in the firm. 2. This ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "ABLAND DIVERSIFIED HOLDINGS LIMITED",
+"target": "BUFFALO MALL NAIVASHA LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 50.0
+},
+{
+"id": "cak:2024-07-cak-determination-on-african-originals-ltd-and-phoenix-beverages-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "PHOENIX BEVERAGES LIMITED / MINORITY CONTROL OF AFRICAN ORIGINALS LIMITED",
+"parties": [
+"PHOENIX BEVERAGES LIMITED",
+"MINORITY CONTROL OF AFRICAN ORIGINALS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20African%20Originals%20Ltd%20and%20Phoenix%20Beverages%20Ltd.pdf",
+"excerpt": "Page 1 of 5 CAK DECISION ON THE PROPOSED ACQUISITION OF MINORITY CONTROL OF AFRICAN ORIGINALS LIMITED BY PHOENIX BEVERAGES LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of minority control of African Originals Limited , the ulimtate owners of the KO brand of alocoholic and n on- alcoholic beverages, by Phoenix Beverages Limited unconditionally. 2. This approva",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "PHOENIX BEVERAGES LIMITED",
+"target": "MINORITY CONTROL OF AFRICAN ORIGINALS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-determination-on-cummins-c-26g-holdings-limited-v-car-26-general-28trading-29-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CAR & GENERAL (TRADING) LIMITED / CUMMINS C&G HOLDINGS LIMITED",
+"parties": [
+"CAR & GENERAL (TRADING) LIMITED",
+"CUMMINS C&G HOLDINGS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Cummins%20C%26G%20Holdings%20Limited%20v%20Car%20%26%20General%20%28Trading%29%20Limited.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF SOLE CONTROL OF CUMMINS C&G HOLDINGS LIMITED BY CAR & GENERAL (TRADING) LIMITED. 1. The Competition Authority of Kenya has unconditionally approved the proposed acquisition of sole control of Cummins C&G Holdings Limited by Car & General (Trading) Limited. 2. This approval has been granted based on the finding that the transaction is unlikely",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CAR & GENERAL (TRADING) LIMITED",
+"target": "CUMMINS C&G HOLDINGS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-determination-on-healthlink-management-limited-v-dr-sam-maina-thenya-1",
+"authority": "Competition Authority of Kenya",
+"title": "DR. SAM MAINA THENYA / HEALTHLINK MANAGEMENT LIMITED",
+"parties": [
+"DR. SAM MAINA THENYA",
+"HEALTHLINK MANAGEMENT LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Healthlink%20Management%20Limited%20v%20Dr.%20Sam%20Maina%20Thenya_1.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF 75% OF THE ISSUED SHARE CAPITAL IN HEALTHLINK MANAGEMENT LIMITED BY DR. SAM MAINA THENYA 1. The Competition Authority of Kenya has approved the proposed acquisition of 75% shareholding in Healthlink Management Limited by Dr. Sam Maina Thenya, a medical practitioner and founder of Nairobi Women’s Hospital Group, unconditionally. 2. This approv",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "DR. SAM MAINA THENYA",
+"target": "HEALTHLINK MANAGEMENT LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 75.0
+},
+{
+"id": "cak:2024-07-cak-determination-on-kel-chemicals-limited-v-various-individual-investors",
+"authority": "Competition Authority of Kenya",
+"title": "VARIOUS INDIVDUAL INVESTORS / ALL SHARES IN KEL CHEMICALS LIMITED",
+"parties": [
+"VARIOUS INDIVDUAL INVESTORS",
+"ALL SHARES IN KEL CHEMICALS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Kel%20Chemicals%20Limited%20v%20Various%20Individual%20Investors.pdf",
+"excerpt": "CAK DECISION ON THE PROPOSED ACQUISITION OF ALL SHARES IN KEL CHEMICALS LIMITED BY VARIOUS INDIVDUAL INVESTORS 1. The Competition Authority of Kenya has unconditionally approved the full acquisition of KEL Chemicals Limited by Jeetendra Kumar Somchand, Mahendra Kumar Somchand Haria, Pankaj Somchand Haria, Pradip Somchand Haria, and Deveshkumar Bhupendrabhai Patel. 2. The approval has been granted ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "VARIOUS INDIVDUAL INVESTORS",
+"target": "ALL SHARES IN KEL CHEMICALS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-determination-on-kel-chemicals-limited-v-various-individual-investors-0",
+"authority": "Competition Authority of Kenya",
+"title": "VARIOUS INDIVDUAL INVESTORS / ALL SHARES IN KEL CHEMICALS LIMITED",
+"parties": [
+"VARIOUS INDIVDUAL INVESTORS",
+"ALL SHARES IN KEL CHEMICALS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Kel%20Chemicals%20Limited%20v%20Various%20Individual%20Investors_0.pdf",
+"excerpt": "CAK DECISION ON THE PROPOSED ACQUISITION OF ALL SHARES IN KEL CHEMICALS LIMITED BY VARIOUS INDIVDUAL INVESTORS 1. The Competition Authority of Kenya has unconditionally approved the full acquisition of KEL Chemicals Limited by Jeetendra Kumar Somchand, Mahendra Kumar Somchand Haria, Pankaj Somchand Haria, Pradip Somchand Haria, and Deveshkumar Bhupendrabhai Patel. 2. The approval has been granted ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "VARIOUS INDIVDUAL INVESTORS",
+"target": "ALL SHARES IN KEL CHEMICALS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-determination-on-nova-academies-tatu-city-properties-ltd-and-heri-holdings-ltd-0",
+"authority": "Competition Authority of Kenya",
+"title": "HERI HOLDINGS LIMITED / NOVA ACADEMIES TATU CITY PROPERTY LIMITED",
+"parties": [
+"HERI HOLDINGS LIMITED",
+"NOVA ACADEMIES TATU CITY PROPERTY LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Nova%20Academies%20Tatu%20City%20Properties%20Ltd%20and%20Heri%20Holdings%20Ltd_0.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL OF NOVA ACADEMIES TATU CITY PROPERTY LIMITED BY HERI HOLDINGS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of 100% of the issued share capital of Nova Academies Tatu City Property Limited (Nova Academies/Target) by Heri Holdings Limited (Heri Holdings/Target) unconditiona",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "HERI HOLDINGS LIMITED",
+"target": "NOVA ACADEMIES TATU CITY PROPERTY LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2024-07-cak-determination-on-pharma-flowers-b-v-v-macroz-holding-b-v",
+"authority": "Competition Authority of Kenya",
+"title": "MARCOZ HOLDING B.V / ENTIRE ISSUED SHARE CAPITAL OF PHIMA FLOWERS B.V",
+"parties": [
+"MARCOZ HOLDING B.V",
+"ENTIRE ISSUED SHARE CAPITAL OF PHIMA FLOWERS B.V"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Pharma%20Flowers%20B.V.%20v%20Macroz%20Holding%20B.V..pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF PHIMA FLOWERS B.V. BY MARCOZ HOLDING B.V. 1. The Competition Authority of Kenya has approved the proposed acquisition of the entire issued share capital of Phima Flowers B.V by Marcoz Holding B.V unconditionally. 2. This app roval has been granted on the finding that the transaction is unlikely to negatively",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "MARCOZ HOLDING B.V",
+"target": "ENTIRE ISSUED SHARE CAPITAL OF PHIMA FLOWERS B.V",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-determination-on-provexa-pharma-kenya-limited-v-shalina-healthcare-kenya-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CAK Determination on Provexa Pharma Kenya Limited / Shalina Healthcare Kenya Limited",
+"parties": [
+"CAK Determination on Provexa Pharma Kenya Limited",
+"Shalina Healthcare Kenya Limited"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Provexa%20Pharma%20Kenya%20Limited%20v%20Shalina%20Healthcare%20Kenya%20Limited.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED PURCHASE OF THE ENTIRE ISSUED SHARE CAPITAL OF PROVEXA PHARMA KENYA LIMITED BY SHALINA HEALTHCARE KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of the entire issued share capital of Provexa Pharma Kenya Limited by Shalina Healthcare Kenya Limited unconditionally. 2. This approval has been granted on the finding th",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CAK Determination on Provexa Pharma Kenya Limited",
+"target": "Shalina Healthcare Kenya Limited",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2024-07-cak-determination-on-rafiki-millers-ltd-and-kitui-flour-mills-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "KITUI FLOUR MILLS LIMITED / ONE HUNDRED PERCENT (100%) SHAREHOLDING IN RAFIKI MILLERS LIMITED",
+"parties": [
+"KITUI FLOUR MILLS LIMITED",
+"ONE HUNDRED PERCENT (100%) SHAREHOLDING IN RAFIKI MILLERS LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20Rafiki%20Millers%20Ltd%20and%20Kitui%20Flour%20Mills%20Ltd.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF ONE HUNDRED PERCENT (100%) SHAREHOLDING IN RAFIKI MILLERS LIMITED BY KITUI FLOUR MILLS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of one hundred percent (100%) shareholding in Rafiki Millers Limited by Kitui Flour Mills Limited unconditionally. 2. This approval has been granted based on the finding tha",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "KITUI FLOUR MILLS LIMITED",
+"target": "ONE HUNDRED PERCENT (100%) SHAREHOLDING IN RAFIKI MILLERS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2024-07-cak-determination-on-smep-microfinance-bank-public-ltd-v-hope-advancement-inc",
+"authority": "Competition Authority of Kenya",
+"title": "HOPE ADVANCEMENT INC / ALL ISSUED ORDINARY SHARES OF SMEP MICROFINANCE BANK PUBLIC LIMITED",
+"parties": [
+"HOPE ADVANCEMENT INC",
+"ALL ISSUED ORDINARY SHARES OF SMEP MICROFINANCE BANK PUBLIC LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/CAK%20Determination%20on%20SMEP%20Microfinance%20Bank%20Public%20Ltd%20v%20Hope%20Advancement%20Inc..pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF 51.00% OF ALL ISSUED ORDINARY SHARES OF SMEP MICROFINANCE BANK PUBLIC LIMITED BY HOPE ADVANCEMENT INC. 1. The Competition Authority of Kenya has approved the acquisition of 51% of all issued ordinary shares of SMEP Microfinance Bank Public Limited by Hope Advancement Inc. unconditionally. 2. The approval has been granted based on the finding ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "HOPE ADVANCEMENT INC",
+"target": "ALL ISSUED ORDINARY SHARES OF SMEP MICROFINANCE BANK PUBLIC LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 51.0
+},
+{
+"id": "cak:2024-07-kenya-bottling-company-limited-by-crown-beverages-mauritius-281-29",
+"authority": "Competition Authority of Kenya",
+"title": "CROWN BEVERAGES MAURITIUS LIMITED / ENTIRE ISSUED SHARE CAPITAL OF KENYA BOTTLING COMPANY LIMITED",
+"parties": [
+"CROWN BEVERAGES MAURITIUS LIMITED",
+"ENTIRE ISSUED SHARE CAPITAL OF KENYA BOTTLING COMPANY LIMITED"
+],
+"date": "2024-07-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-07/KENYA%20BOTTLING%20COMPANY%20LIMITED%20BY%20CROWN%20BEVERAGES%20MAURITIUS%20%281%29.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF KENYA BOTTLING COMPANY LIMITED BY CROWN BEVERAGES MAURITIUS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of the entire issued share capital of Kenya Bottling Company Limited by Crown Beverages Mauritius Limited unconditionally. 2. This approval has been granted based on",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CROWN BEVERAGES MAURITIUS LIMITED",
+"target": "ENTIRE ISSUED SHARE CAPITAL OF KENYA BOTTLING COMPANY LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
 "id": "za:2024Jul0019",
 "authority": "Competition Commission of South Africa",
 "title": "International Container Terminal Services and DCT 2 SPV Proprietary Limited",
@@ -27085,6 +29042,27 @@
 "ZM",
 "ZW"
 ]
+},
+{
+"id": "cak:2024-08-cak-decision-on-monarch-insurance-and-ondoba-ltd-2c-kenyoro-limited-and-equico-thirteen-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "ONDOBA LIMITED, KENYORO LIMITED AND EQUICO THIRTEEN LIMITED / MONARCH INSURANCE COMPANY LIMITED",
+"parties": [
+"ONDOBA LIMITED, KENYORO LIMITED AND EQUICO THIRTEEN LIMITED",
+"MONARCH INSURANCE COMPANY LIMITED"
+],
+"date": "2024-08-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2024-08/CAK%20DECISION%20ON%20MONARCH%20INSURANCE%20AND%20ONDOBA%20LTD%2C%20KENYORO%20LIMITED%20AND%20EQUICO%20THIRTEEN%20LTD.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF 51% SHAREHOLDING IN MONARCH INSURANCE COMPANY LIMITED BY ONDOBA LIMITED, KENYORO LIMITED AND EQUICO THIRTEEN LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of 51% shareholding in Monarch Insurance Company Limited by a consortium of three firms, Ondoba Limited, Kenyoro Limited and Equico Thirteen Limited, u",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "ONDOBA LIMITED, KENYORO LIMITED AND EQUICO THIRTEEN LIMITED",
+"target": "MONARCH INSURANCE COMPANY LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 51.0
 },
 {
 "id": "comesa:3350",
@@ -27973,6 +29951,27 @@
 ]
 },
 {
+"id": "cak:2025-01-cak-decision-on-doctor-no-parent-limited-v-mr-stephan-cretier",
+"authority": "Competition Authority of Kenya",
+"title": "MR. STEPHAN CRÉTIER / DOCTOR NO PARENT LIMITED",
+"parties": [
+"MR. STEPHAN CRÉTIER",
+"DOCTOR NO PARENT LIMITED"
+],
+"date": "2025-01-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-01/CAK%20DECISION%20ON%20DOCTOR%20NO%20PARENT%20LIMITED%20v%20MR.%20STEPHAN%20CRETIER.pdf",
+"excerpt": "Page 1 of 3 Published on 9th January, 2025 CAK DECISION ON THE PROPOSED ACQUISITION OF SOLE CONTROL OF DOCTOR NO PARENT LIMITED BY MR. STEPHAN CRÉTIER 1. The Competition Authority of Kenya has approved the proposed acquisition of sole control of Doctor No Parent Limited by Mr. Stephan Crétier, a Canadian entrepreneur and philanthropist, unconditionally. 2. This approval has been granted based on t",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "MR. STEPHAN CRÉTIER",
+"target": "DOCTOR NO PARENT LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
 "id": "comesa:2774",
 "authority": "COMESA Competition Commission",
 "title": "Website-notice-RELCEnvision",
@@ -28816,6 +30815,69 @@
 "ZM",
 "ZW"
 ]
+},
+{
+"id": "cak:2025-05-cak-decision-on-mananasi-fibre-limited-v-del-monte-kenya-limited",
+"authority": "Competition Authority of Kenya",
+"title": "DEL MONTE KENYA LIMITED / MANANASI FIBRE LIMITED",
+"parties": [
+"DEL MONTE KENYA LIMITED",
+"MANANASI FIBRE LIMITED"
+],
+"date": "2025-05-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-05/CAK%20DECISION%20ON%20MANANASI%20FIBRE%20LIMITED%20v%20DEL%20MONTE%20KENYA%20LIMITED.pdf",
+"excerpt": "Page 1 of 4 Published on 5th May, 2025 CAK DECISION ON THE PROPOSED ACQUISITION OF 100% OF THE SHARES IN MANANASI FIBRE LIMITED BY DEL MONTE KENYA LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of 100% of the shares in Mananasi Fibre Limited by Del Monte Kenya Limited unconditionally, based on the finding that the transaction is unlikely to negatively impact co",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "DEL MONTE KENYA LIMITED",
+"target": "MANANASI FIBRE LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2025-05-cak-decision-on-pollman-e2-80-99s-tours-and-safaris-ltd-v-africa-travel-investments-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "AFRICA TRAVEL INVESTMENTS LIMITED / ENTIRE ISSUED SHARE CAPITAL IN POLLMAN’S TOURS AND SAFARIS LIMITED",
+"parties": [
+"AFRICA TRAVEL INVESTMENTS LIMITED",
+"ENTIRE ISSUED SHARE CAPITAL IN POLLMAN’S TOURS AND SAFARIS LIMITED"
+],
+"date": "2025-05-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-05/CAK%20DECISION%20ON%20POLLMAN%E2%80%99S%20TOURS%20AND%20SAFARIS%20LTD%20v%20AFRICA%20TRAVEL%20INVESTMENTS%20LTD.pdf",
+"excerpt": "Page 1 of 3 Published on 7th May, 2025 CAK DECISION ON THE PROPOSED ACQUISITION OF 100% OF THE ENTIRE ISSUED SHARE CAPITAL IN POLLMAN’S TOURS AND SAFARIS LIMITED BY AFRICA TRAVEL INVESTMENTS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of 100% of the entire issued share capital in Pollman’s Tours and Safaris Limited by Africa Travel Investments Limited uncond",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "AFRICA TRAVEL INVESTMENTS LIMITED",
+"target": "ENTIRE ISSUED SHARE CAPITAL IN POLLMAN’S TOURS AND SAFARIS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 100.0
+},
+{
+"id": "cak:2025-05-cak-decision-on-takaful-insurance-of-africa-ltd-v-tamini-s-a",
+"authority": "Competition Authority of Kenya",
+"title": "TAMINI S.A / TAKAFUL INSURANCE OF AFRICA LIMITED",
+"parties": [
+"TAMINI S.A",
+"TAKAFUL INSURANCE OF AFRICA LIMITED"
+],
+"date": "2025-05-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-05/CAK%20DECISION%20ON%20TAKAFUL%20INSURANCE%20OF%20AFRICA%20LTD%20v%20TAMINI%20S.A..pdf",
+"excerpt": "Page 1 of 4 Published on 28th April, 2025 CAK DECISION ON THE PROPOSED ACQUISITION OF 65% OF THE ISSUED SHARE CAPITAL IN TAKAFUL INSURANCE OF AFRICA LIMITED BY TAMINI S.A. 1. The Competition Authority of Kenya has approved the proposed acquisition of 65% of the issued share capital in Takaful Insurance of Africa Limited by Tamini Insurance S.A, unconditionally, given that the transaction is unlike",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "TAMINI S.A",
+"target": "TAKAFUL INSURANCE OF AFRICA LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 65.0
 },
 {
 "id": "comesa:10942",
@@ -30624,6 +32686,48 @@
 ]
 },
 {
+"id": "cak:2025-10-cak-decision-on-minet-28mautirius-29-holdings-ltd-v-bima-holdings-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "BIMA HOLDINGS LIMITED / MINET (MAURITIUS) HOLDINGS LIMITED",
+"parties": [
+"BIMA HOLDINGS LIMITED",
+"MINET (MAURITIUS) HOLDINGS LIMITED"
+],
+"date": "2025-10-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-10/CAK%20Decision%20on%20Minet%20%28Mautirius%29%20Holdings%20Ltd%20v%20Bima%20Holdings%20Ltd.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF CONTROL OF MINET (MAURITIUS) HOLDINGS LIMITED BY BIMA HOLDINGS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of control of Minet (Mauritius) Holdings Limited by Bima Holdings Ltd unconditionally, since the transaction is unlikely to negatively impact competition in market for provision of insurance broker",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "BIMA HOLDINGS LIMITED",
+"target": "MINET (MAURITIUS) HOLDINGS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2025-10-cak-decision-on-riverside-towers-ltd-v-batian-income-properties-llp",
+"authority": "Competition Authority of Kenya",
+"title": "BATIAN INCOME PROPERTIES LLP / RIVERSIDE TOWERS LIMITED",
+"parties": [
+"BATIAN INCOME PROPERTIES LLP",
+"RIVERSIDE TOWERS LIMITED"
+],
+"date": "2025-10-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-10/CAK%20Decision%20on%20Riverside%20Towers%20Ltd%20v%20Batian%20Income%20Properties%20LLP.pdf",
+"excerpt": "Page 1 of 4 Issued on 9th October, 2025 CAK DECISION ON THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL OF RIVERSIDE TOWERS LIMITED BY BATIAN INCOME PROPERTIES LLP 1. The Competition Authority of Kenya has unconditionally approved the proposed acquisition of 100% of the issued share capital of Riverside Towers Limited by Batian Income Properties LLP. 2. This approval has been granted ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "BATIAN INCOME PROPERTIES LLP",
+"target": "RIVERSIDE TOWERS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 100.0
+},
+{
 "id": "za:2025Oct0022",
 "authority": "Competition Commission of South Africa",
 "title": "Union Group (Pty) Ltd and Aquadale Holdings (Pty) Ltd and Union Tiles (Pty) Ltd and Phoenix Machine Properties (Pty) Ltd",
@@ -31418,6 +33522,48 @@
 "ZM",
 "ZW"
 ]
+},
+{
+"id": "cak:2025-11-cak-decision-on-mace-consult-holdings-limited-v-consult-bidco-ltd",
+"authority": "Competition Authority of Kenya",
+"title": "CONSULT BIDCO LIMITED / MACE CONSULT HOLDING LIMITED",
+"parties": [
+"CONSULT BIDCO LIMITED",
+"MACE CONSULT HOLDING LIMITED"
+],
+"date": "2025-11-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-11/CAK%20DECISION%20ON%20MACE%20CONSULT%20HOLDINGS%20LIMITED%20v%20CONSULT%20BIDCO%20LTD.pdf",
+"excerpt": "Page 1 of 3 Published on 18th November, 2025 CAK DECISION ON THE PROPOSED ACQUISITION OF SOLE CONTROL OF MACE CONSULT HOLDING LIMITED BY CONSULT BIDCO LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of control of Mace Consult Holding Limited by Consult Bidco Ltd unconditionally , based on the finding that the transaction is unlikely to lead to a substantial prev",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CONSULT BIDCO LIMITED",
+"target": "MACE CONSULT HOLDING LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2025-11-folio-25-1-cak-decision-on-the-proposed-acquisition-of-control-of-atlas-tower-kenya-limited-by-stoa-s",
+"authority": "Competition Authority of Kenya",
+"title": "STOA S.A / ATLAS TOWER KENYA LIMITED",
+"parties": [
+"STOA S.A",
+"ATLAS TOWER KENYA LIMITED"
+],
+"date": "2025-11-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2025-11/Folio%2025.1%20CAK%20DECISION%20ON%20THE%20PROPOSED%20ACQUISITION%20OF%20CONTROL%20OF%20ATLAS%20TOWER%20KENYA%20LIMITED%20BY%20STOA%20S.pdf",
+"excerpt": "Page 1 of 3 Published on 5th November, 2025 CAK DECISION ON THE PROPOSED ACQUISITION OF CONTROL OF ATLAS TOWER KENYA LIMITED BY STOA S.A 1. The Competition Authority of Kenya has approved the proposed acquisition of control of Atlas Tower Kenya Limited by STOA S.A unconditionally. The Authority determined that the transaction is unlikely to lead to a substantial prevention or lessening of competit",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "STOA S.A",
+"target": "ATLAS TOWER KENYA LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
 },
 {
 "id": "za:2025Nov0004",
@@ -32541,6 +34687,27 @@
 ]
 },
 {
+"id": "cak:2026-01-cak-decision-on-transglobal-cargo-centre-limited-v-celebi-cargo-gmbh",
+"authority": "Competition Authority of Kenya",
+"title": "CELEBI CARGO GMBH / ENTIRE ISSUED SHARE CAPITAL OF TRANSGLOBAL CARGO CENTRE LIMITED",
+"parties": [
+"CELEBI CARGO GMBH",
+"ENTIRE ISSUED SHARE CAPITAL OF TRANSGLOBAL CARGO CENTRE LIMITED"
+],
+"date": "2026-01-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-01/CAK%20DECISION%20ON%20TRANSGLOBAL%20CARGO%20CENTRE%20LIMITED%20v%20CELEBI%20CARGO%20GMBH.pdf",
+"excerpt": "Page 1 of 4 Released on 21st January, 2026 CAK DECISION ON THE ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF TRANSGLOBAL CARGO CENTRE LIMITED BY CELEBI CARGO GMBH 1. The Competition Authority of Kenya has approved the acquisition of the entire issued share capital of Transglobal Cargo Centre Li mited by Celebi Cargo GMBH unconditionally. T he transaction is unlikely to negatively impact compet",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CELEBI CARGO GMBH",
+"target": "ENTIRE ISSUED SHARE CAPITAL OF TRANSGLOBAL CARGO CENTRE LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
 "id": "za:2026Jan0004",
 "authority": "Competition Commission of South Africa",
 "title": "West International New Building Materials Pte. Ltd and AfriSam Holdings Proprietary Limited",
@@ -32956,6 +35123,27 @@
 "ZM",
 "ZW"
 ]
+},
+{
+"id": "cak:2026-02-cak-decision-on-twiga-stationers-and-printers-limited-v-atlas-axilia-company-28private-29-limited",
+"authority": "Competition Authority of Kenya",
+"title": "ATLAS AXILIA COMPANY (PRIVATE) LIMITED / SEVENTY FIVE PERCENT (75%) OF THE ISSUED SHARE CAPITAL OF TWIGA STATIONERS AND PRINTERS LIMITED",
+"parties": [
+"ATLAS AXILIA COMPANY (PRIVATE) LIMITED",
+"SEVENTY FIVE PERCENT (75%) OF THE ISSUED SHARE CAPITAL OF TWIGA STATIONERS AND PRINTERS LIMITED"
+],
+"date": "2026-02-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-02/CAK%20DECISION%20ON%20TWIGA%20STATIONERS%20AND%20PRINTERS%20LIMITED%20v%20ATLAS%20AXILIA%20COMPANY%20%28PRIVATE%29%20LIMITED.pdf",
+"excerpt": "Page 1 of 3 Published on 11th February, 2026 CAK DECISION ON THE PROPOSED ACQUISITION OF SEVENTY FIVE PERCENT (75%) OF THE ISSUED SHARE CAPITAL OF TWIGA STATIONERS AND PRINTERS LIMITED BY ATLAS AXILIA COMPANY (PRIVATE) LIMITED 1. The Competition Authority of Kenya (“the Authority”) has approved that the proposed acquisition of 75% of the issued share capital of Twiga Stationers and Printers Limite",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "ATLAS AXILIA COMPANY (PRIVATE) LIMITED",
+"target": "SEVENTY FIVE PERCENT (75%) OF THE ISSUED SHARE CAPITAL OF TWIGA STATIONERS AND PRINTERS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 75.0
 },
 {
 "id": "za:2026Feb0036",
@@ -35738,6 +37926,195 @@
 "ZM",
 "ZW"
 ]
+},
+{
+"id": "cak:2026-12-cak-decision-on-a-squared-holding-ag-v-nawiri-group-limited",
+"authority": "Competition Authority of Kenya",
+"title": "A SQUARED HOLDING AG / NAWIRI GROUP LIMITED",
+"parties": [
+"A SQUARED HOLDING AG",
+"NAWIRI GROUP LIMITED"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20A%20SQUARED%20HOLDING%20AG%20v%20NAWIRI%20GROUP%20LIMITED.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF SOLE CONTROL OF NAWIRI GROUP LIMITED BY A SQUARED HOLDING AG 1. The Competition Authority of Kenya has approved the proposed acquisition of sole control of Nawiri Group Limited by A Squared Holding AG unconditionally. The approval has been granted following the Authority’s determination that the transaction is unlikely to negatively impact co",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "A SQUARED HOLDING AG",
+"target": "NAWIRI GROUP LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2026-12-cak-decision-on-b-f-s-p-a-v-arum-s-p",
+"authority": "Competition Authority of Kenya",
+"title": "ARUM S.P.A / B.F S.P.A",
+"parties": [
+"ARUM S.P.A",
+"B.F S.P.A"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20B.F%20S.P.A%20v%20ARUM%20S.P.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF SOLE CONTROL OF B.F S.P.A BY ARUM S.P.A 1. The Competition Authority of Kenya has approved the proposed acquisition of sole control of B.F S.p.A by Arum S.p.A unconditionally. The approval has been granted following the Authority’s determination that the transaction is unlikely to negatively impact competition in the markets for (i ) the prov",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "ARUM S.P.A",
+"target": "B.F S.P.A",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2026-12-cak-decision-on-cross-country-developers-limited-v-crossroads-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CROSS COUNTRY DEVELOPERS LIMITED / ENTIRE ISSUED SHARE CAPITAL OF CROSSROADS LIMITED",
+"parties": [
+"CROSS COUNTRY DEVELOPERS LIMITED",
+"ENTIRE ISSUED SHARE CAPITAL OF CROSSROADS LIMITED"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20CROSS%20COUNTRY%20DEVELOPERS%20LIMITED%20v%20CROSSROADS%20LIMITED.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE ACQUISITION OF THE ENTIRE ISSUED SHARE CAPITAL OF CROSSROADS LIMITED BY CROSS COUNTRY DEVELOPERS LIMITED 1. The Competition Authority of Kenya has approved the acquisition of the entire issued share capital of Crossroads Limited by Cross Country Developers Limited unconditionally. 2. The approval has been granted following the Authority’s determination that the tran",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CROSS COUNTRY DEVELOPERS LIMITED",
+"target": "ENTIRE ISSUED SHARE CAPITAL OF CROSSROADS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2026-12-cak-decision-on-east-african-cables-plc-v-cable-ex",
+"authority": "Competition Authority of Kenya",
+"title": "CABLE EXPERTS LIMITED / EAST AFRICAN CABLES PLC",
+"parties": [
+"CABLE EXPERTS LIMITED",
+"EAST AFRICAN CABLES PLC"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20EAST%20AFRICAN%20CABLES%20PLC%20v%20CABLE%20EX.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE PROPOSED ACQUISITION OF CONTROL OF EAST AFRICAN CABLES PLC (UNDER ADMINISTRATION) BY CABLE EXPERTS LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of control of East African Cables PLC (Under Administration) by Cable Experts Limited unconditionally. This approval has been granted based on the finding that the transaction is unli k",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CABLE EXPERTS LIMITED",
+"target": "EAST AFRICAN CABLES PLC",
+"outcome": "approved_unconditionally",
+"stake_pct": 68.37
+},
+{
+"id": "cak:2026-12-cak-decision-on-evergreen-avocados-ltd-v-shalimar-fresh-limited",
+"authority": "Competition Authority of Kenya",
+"title": "EVERGREEN AVOCADOS LTD / SHALIMAR FRESH LIMITED",
+"parties": [
+"EVERGREEN AVOCADOS LTD",
+"SHALIMAR FRESH LIMITED"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20EVERGREEN%20AVOCADOS%20LTD%20v%20SHALIMAR%20FRESH%20LIMITED.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ESTABLISHMENT OF A FULL FUNCTION JOINT VENTURE BETWEEN EVERGREEN AVOCADOS LTD AND SHALIMAR FRESH LIMITED 1. The Competition Authority of Kenya has approved the proposed establishment of a full function joint venture between Evergreen Avocados Ltd and Shalimar Fresh Limited, through the incorporation of SE Packaging Limited, unconditionally. 2. The approval ",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "EVERGREEN AVOCADOS LTD",
+"target": "SHALIMAR FRESH LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 50.0
+},
+{
+"id": "cak:2026-12-cak-decision-on-saxon-court-holdings-v-prim-and-pmm",
+"authority": "Competition Authority of Kenya",
+"title": "SAXON COURT HOLDINGS PROPRIETARY LIMITED / PEMBANI REMGRO INFRASTRUCTURE MANAGERS PROPRIETARY LIMITED AND PRIF MAURITIUS MANAGERS LIMITED",
+"parties": [
+"SAXON COURT HOLDINGS PROPRIETARY LIMITED",
+"PEMBANI REMGRO INFRASTRUCTURE MANAGERS PROPRIETARY LIMITED AND PRIF MAURITIUS MANAGERS LIMITED"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20SAXON%20COURT%20HOLDINGS%20v%20PRIM%20and%20PMM.pdf",
+"excerpt": "Page 1 of 5 CAK DECISION ON THE ACQUISITION OF SOLE CONTROL OF PEMBANI REMGRO INFRASTRUCTURE MANAGERS PROPRIETARY LIMITED AND PRIF MAURITIUS MANAGERS LIMITED BY SAXON COURT HOLDINGS PROPRIETARY LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of sole control of Pembani Remgro Infrastructure Managers Proprietary Limited and PRIF Mauritius Managers Limited by Saxon",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "SAXON COURT HOLDINGS PROPRIETARY LIMITED",
+"target": "PEMBANI REMGRO INFRASTRUCTURE MANAGERS PROPRIETARY LIMITED AND PRIF MAURITIUS MANAGERS LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2026-12-cak-decision-on-sga-group-holding-v-ethos-mezzanine-partners-gp-proprietary-limited",
+"authority": "Competition Authority of Kenya",
+"title": "ETHOS MEZZANINE PARTNERS GP PROPRIETARY LIMITED, IN ITS CAPACITY AS GENERAL PARTNER OF THE ETHOS MEZZANINE PARTNERS 4 DIRECT FUNDING GP PARTNERSHIP / SGA GROUP HOLDING",
+"parties": [
+"ETHOS MEZZANINE PARTNERS GP PROPRIETARY LIMITED, IN ITS CAPACITY AS GENERAL PARTNER OF THE ETHOS MEZZANINE PARTNERS 4 DIRECT FUNDING GP PARTNERSHIP",
+"SGA GROUP HOLDING"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20SGA%20GROUP%20HOLDING%20v%20ETHOS%20MEZZANINE%20PARTNERS%20GP%20PROPRIETARY%20LIMITED.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE ACQUISITION OF SOLE CONTROL OF SGA GROUP HOLDING BY ETHOS MEZZANINE PARTNERS GP PROPRIETARY LIMITED, IN ITS CAPACITY AS GENERAL PARTNER OF THE ETHOS MEZZANINE PARTNERS 4 DIRECT FUNDING GP PARTNERSHIP 1. The Competition Authority of Kenya has unconditionally approved the acquisition of sole control of SGA Group Holding by Ethos Mezzanine Partners GP Proprietary Limit",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "ETHOS MEZZANINE PARTNERS GP PROPRIETARY LIMITED, IN ITS CAPACITY AS GENERAL PARTNER OF THE ETHOS MEZZANINE PARTNERS 4 DIRECT FUNDING GP PARTNERSHIP",
+"target": "SGA GROUP HOLDING",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2026-12-cak-decision-on-signature-leaf-limited-v-mastermind-tobacco",
+"authority": "Competition Authority of Kenya",
+"title": "SIGNATURE LEAF LIMITED / MASTERMIND TOBACCO (K) LIMITED",
+"parties": [
+"SIGNATURE LEAF LIMITED",
+"MASTERMIND TOBACCO (K) LIMITED"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20ON%20SIGNATURE%20LEAF%20LIMITED%20v%20MASTERMIND%20TOBACCO.pdf",
+"excerpt": "Page 1 of 3 CAK DECISION ON THE PROPOSED ACQUISITION OF CERTAIN ASSETS OF MASTERMIND TOBACCO (K) LIMITED (UNDER ADMINISTRATION) BY SIGNATURE LEAF LIMITED 1. The Competition Authority of Kenya has approved the proposed acquisition of certain assets of Mastermind Tobacco (K) Limited (Under Administration) by Signature Leaf Limited unconditionally. 2. The approval has been granted following the Autho",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "SIGNATURE LEAF LIMITED",
+"target": "MASTERMIND TOBACCO (K) LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": null
+},
+{
+"id": "cak:2026-12-cak-decision-radio-africa-limited-v-century-ventures-limited",
+"authority": "Competition Authority of Kenya",
+"title": "CENTURY VENTURES LIMITED / RADIO AFRICA LIMITED",
+"parties": [
+"CENTURY VENTURES LIMITED",
+"RADIO AFRICA LIMITED"
+],
+"date": "2026-12-15",
+"date_basis": "month the decision was published",
+"url": "https://www.cak.go.ke/sites/default/files/determinations/2026-12/CAK%20DECISION%20RADIO%20AFRICA%20LIMITED%20v%20CENTURY%20VENTURES%20LIMITED.pdf",
+"excerpt": "Page 1 of 4 CAK DECISION ON THE ACQUISITION OF 60.22% AGGREGATE BENEFICIAL OWNERSHIP OF RADIO AFRICA LIMITED BY CENTURY VENTURES LIMITED 1. The Competition Authority of Kenya approved the acquisition of 60.22% aggregate beneficial ownership of Radio Africa Limited by Century Ventures Limited unconditionally. The transaction is unlikely to negatively impact competition in the market for media servi",
+"markets": [
+"KE"
+],
+"kind": "acquisition",
+"acquirer": "CENTURY VENTURES LIMITED",
+"target": "RADIO AFRICA LIMITED",
+"outcome": "approved_unconditionally",
+"stake_pct": 60.22
 }
 ]
 }

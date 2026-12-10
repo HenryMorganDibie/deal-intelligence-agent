@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the committed snapshot of official merger-control filings (COMESA and South Africa).
+"""Refresh the committed snapshot of official merger-control filings (COMESA, South Africa and Kenya).
 
 Reads only documents not already in src/data/merger_filings.json, so a weekly run is light.
 """

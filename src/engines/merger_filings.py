@@ -10,6 +10,9 @@ Sources (public-sector publications, read from the authorities' own sites):
                                   upload dates reflect a 2026 migration, not the decision)
   Competition Commission of South Africa   the quarterly Government Gazette lists of merger decisions
                                   (dated by the filing month in each case number) and its media statements
+  Competition Authority of Kenya   the determinations page: one decision per notified transaction, read from the
+                                  decision's own first page (parties, stake, outcome); dated by the month folder
+                                  the decision is published under
 
 The committed snapshot is src/data/merger_filings.json, refreshed by scripts/refresh_merger_filings.py;
 each refresh reads only documents it has not seen. Only metadata is kept: authority, parties, date, a
@@ -25,6 +28,7 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 from typing import Callable, Iterable, Optional
+from urllib.parse import quote, unquote
 
 import httpx
 from src.utils.storage import read_text_or_gzip
@@ -38,6 +42,9 @@ COMESA_MEDIA = "https://www.comesacompetition.org/wp-json/wp/v2/media"
 SA_MEDIA = "https://www.compcom.co.za/wp-json/wp/v2/media"
 COMESA = "COMESA Competition Commission"
 SOUTH_AFRICA = "Competition Commission of South Africa"
+KENYA = "Competition Authority of Kenya"
+CAK_BASE = "https://www.cak.go.ke"
+CAK_LIST = CAK_BASE + "/information-center/CAK-latest-determinations"
 # COMESA member states (ISO2): a COMESA filing evidences deals touching these markets.
 COMESA_MEMBERS = {"BI", "KM", "CD", "DJ", "EG", "ER", "SZ", "ET", "KE", "LY", "MG", "MW", "MU", "RW", "SC", "SO",
                   "SD", "TN", "UG", "ZM", "ZW"}
@@ -115,6 +122,120 @@ def parties_from_title(title: str) -> list[str]:
     t = _TITLE_NOISE.sub(" ", t)
     parts = [" ".join(re.sub(r"[-.,;:]+(?=\s|$)", " ", p).split()) for p in t.split("|")]
     return [p for p in parts if len(p) >= 2 and not p.isdigit()]
+
+
+# ── Competition Authority of Kenya ────────────────────────────────────────────
+
+_CAK_FILE = re.compile(r"/sites/default/files/determinations/(20\d\d)-(0[1-9]|1[0-2])/([^/\"?#]+\.pdf)", re.I)
+_CAK_TITLE = re.compile(r"(?is)\bDECISION\s+ON\s+(?:THE\s+)?(?:PROPOSED\s+)?(.+?)\s+BY\s+(.+?)(?=\s+1\.\s|\s+Page\s+\d|$)")
+_CAK_KIND = re.compile(r"(?i)^(acquisition|merger|joint venture|takeover|disposal|transfer)\b[\s,]*(?:of\s+)?")
+_CAK_SCOPE = re.compile(
+    r"(?i)^(?:(?:sole|joint)\s+control\s+of|control\s+of|certain\s+assets\s+of|(?:the\s+)?assets\s+of|the\s+business\s+of|"
+    r"(?:an?\s+)?(?:additional\s+)?(?:approximately\s+)?(?:outstanding\s+)?(?:\w+\s+percent\s+)?\(?\d[\d.]*\s*%?\)?\s*"
+    r"(?:aggregate\s+)?(?:beneficial\s+)?(?:of\s+)?(?:the\s+)?(?:issued\s+)?"
+    r"(?:(?:ordinary\s+)?share\s+capital|shares?|shareholding|ownership|equity(?:\s+interest)?|stake)?\s*(?:of|in)?|"
+    r"outstanding\s+\w+\s+percent\s+\(\d+%\)\s+shareholding\s+in|the)\s+")
+_CAK_STAKE = re.compile(r"(?i)\b(\d{1,3}(?:\.\d{1,2})?)\s*(?:%|per\s*cent)")
+
+
+def _tidy_party(name: str) -> str:
+    name = re.sub(r"\s*\(\d\)\s*$", "", name)                 # "(1)": a re-upload of the same document
+    name = re.sub(r"(?i)\s*\((?:under\s+administration|in\s+administration|in\s+liquidation|in\s+receivership)\)", "", name)
+    return re.sub(r"(?i)^the\s+", "", " ".join(name.replace("\n", " ").split()).strip(" ,.;"))
+
+
+def parse_cak_decision(text: str, filename: str = "") -> Optional[dict]:
+    """Acquirer, target, outcome and stake from a CAK decision's first page; None if it is not a merger decision.
+
+    "CAK DECISION ON THE PROPOSED ACQUISITION OF CONTROL OF EAST AFRICAN CABLES PLC (UNDER ADMINISTRATION) BY CABLE
+    EXPERTS LIMITED" -> target East African Cables PLC, acquirer Cable Experts Limited, kind acquisition."""
+    t = " ".join(text.split())
+    filename = unquote(filename)
+    m = _CAK_TITLE.search(t)
+    if m and not _CAK_KIND.match(m[1].strip()):              # "...decision on complaints by X": not a transaction
+        m = None
+    if not m and filename:                                  # the file name carries the same title: "Decision_on_Proposed_..._by_X"
+        m = _CAK_TITLE.search(re.sub(r"(?i)\.pdf$", "", filename).replace("_", " ").replace("%20", " ").strip() + " 1. ")
+    kind = target = acquirer = None
+    if m:
+        what, acquirer = m[1].strip(), _tidy_party(m[2])
+        km = _CAK_KIND.match(what)
+        kind = km[1].lower() if km else "acquisition"
+        rest = what[km.end():] if km else what
+        while (sm := _CAK_SCOPE.match(rest)):
+            rest = rest[sm.end():]
+        target = _tidy_party(rest)
+    else:                                                   # fall back to the file name: "... A v B.pdf"
+        base = re.sub(r"(?i)\.pdf$", "", filename).replace("%20", " ").replace("_", " ")
+        fm = re.search(r"(?i)\bv\s+(.+)$", base)
+        if not fm:
+            return None
+        acquirer = _tidy_party(re.sub(r"(?i)^.*?DECISION\s+(?:ON\s+)?(?:THE\s+)?", "", base[:fm.start()]))
+        target, kind = _tidy_party(fm[1]), "acquisition"
+    if not target or not acquirer or len(target) > 160 or len(acquirer) > 160:
+        return None
+    # Paragraph 1 states the decision. Judge it, not the whole page: party names carry full stops ("B.F S.p.A").
+    pm = re.search(r"(?s)\b1\.\s+(The\s+Competition\s+Authority.+?)(?=\s2\.\s|$)", t)
+    para = pm[1] if pm else t[:1200]
+    if re.search(r"(?i)\b(declin|reject|prohibit|not\s+approv)", para):
+        outcome = "prohibited"
+    elif re.search(r"(?i)\bunconditional", para):
+        outcome = "approved_unconditionally"
+    elif re.search(r"(?i)\bapproved\b", para) and re.search(r"(?i)\b(subject\s+to|with)\b[^.]{0,40}\bcondition", para):
+        outcome = "approved_with_conditions"
+    elif re.search(r"(?i)\bapproved\b", para):
+        outcome = "approved"
+    else:
+        outcome = None
+    stake = None
+    sm = _CAK_STAKE.search(m[1]) if m else None
+    if not sm:
+        sm = re.search(r"(?i)(?:will\s+hold|hold(?:ing)?|acquir\w+)[^.]{0,80}?\b(\d{1,3}(?:\.\d{1,2})?)\s*(?:%|per\s*cent)", t)
+    if sm and 0 < float(sm[1]) <= 100:
+        stake = float(sm[1])
+    return {"kind": kind, "acquirer": acquirer, "target": target, "outcome": outcome, "stake_pct": stake}
+
+
+def fetch_cak(client: httpx.Client, seen: set[str]) -> list[dict]:
+    """Every decision on the CAK determinations pages that has not been read yet (newest pages first)."""
+    out: list[dict] = []
+    for page in range(0, 15):
+        r = client.get(CAK_LIST, params={"page": page})
+        if r.status_code != 200:
+            break
+        files, ordered = {}, []
+        for m in _CAK_FILE.finditer(r.text.replace("%20", " ").replace("&amp;", "&")):
+            path = m[0]
+            if path not in files:
+                files[path] = (m[1], m[2], m[3])
+                ordered.append(path)
+        if not ordered:
+            break
+        fresh = 0
+        for path in ordered:
+            year, month, name = files[path]
+            key = "cak:" + re.sub(r"[^a-z0-9]+", "-", f"{year}-{month}-{name[:-4]}".lower())[:120].strip("-")
+            if key in seen:
+                continue
+            fresh += 1
+            url = CAK_BASE + quote(path, safe="/%")
+            try:
+                text = _pdf_text(client, url, pages=2)
+            except Exception as e:
+                log.info("CAK decision unreadable %s: %s", url, e)
+                continue
+            parsed = parse_cak_decision(text, name)
+            if not parsed:                                  # penalties, consumer cases and other non-merger papers
+                out.append({"id": key, "authority": KENYA, "title": name[:-4], "list": True, "url": url,
+                            "parties": [], "date": None, "markets": ["KE"]})
+                continue
+            out.append({"id": key, "authority": KENYA, "title": f"{parsed['acquirer']} / {parsed['target']}"[:240],
+                        "parties": [parsed["acquirer"], parsed["target"]], "date": f"{year}-{month}-15",
+                        "date_basis": "month the decision was published", "url": url,
+                        "excerpt": " ".join(text.split())[:400], "markets": ["KE"], **parsed})
+        if fresh == 0 and any(k for k in seen if k.startswith("cak:")):
+            break                                           # a page already read in full: older ones are held
+    return out
 
 
 # ── Fetching ──────────────────────────────────────────────────────────────────
@@ -216,7 +337,7 @@ def refresh(path: Optional[Path] = None, client: Optional[httpx.Client] = None) 
     seen = {r["id"] for r in current.get("filings", [])}
     c = client or httpx.Client(timeout=60, headers=_HEADERS, follow_redirects=True)
     added = []
-    for name, fetch in (("COMESA", fetch_comesa), ("South Africa", fetch_south_africa)):
+    for name, fetch in (("COMESA", fetch_comesa), ("South Africa", fetch_south_africa), ("Kenya", fetch_cak)):
         try:
             new = fetch(c, seen)
         except Exception as e:                       # one authority being down never loses the other
@@ -225,7 +346,7 @@ def refresh(path: Optional[Path] = None, client: Optional[httpx.Client] = None) 
         added += new
         seen |= {r["id"] for r in new}
     snapshot = {"generated_at": datetime.utcnow().isoformat(timespec="seconds") + "Z",
-                "sources": [COMESA, SOUTH_AFRICA],
+                "sources": [COMESA, SOUTH_AFRICA, KENYA],
                 "filings": sorted(current.get("filings", []) + added, key=lambda r: (r.get("date") or "", r["id"]))}
     path.write_text(json.dumps(snapshot, indent=0, ensure_ascii=False))
     global _SNAPSHOT
@@ -307,4 +428,4 @@ def _names_company(text: str, matchers: list) -> Optional[bool]:
 
 def coverage(markets: Callable[[str], bool] = lambda iso2: True) -> list[str]:
     """Markets with official merger-filing coverage."""
-    return sorted(m for m in COMESA_MEMBERS | {"ZA"} if markets(m))
+    return sorted(m for m in COMESA_MEMBERS | {"ZA", "KE"} if markets(m))

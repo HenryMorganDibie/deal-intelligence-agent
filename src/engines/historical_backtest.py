@@ -356,7 +356,7 @@ def _company_run(entry: tuple, start: date, end: date, dates: list[date], truth_
             "items": [r["items"] for r in sec_rows]}}})
     if ticker.upper().endswith(".LG"):
         events += src.ngx_events(ticker, company, start, horizon_end)
-    # Official merger-control filings (COMESA, South Africa) naming the company: M&A ground truth that does
+    # Official merger-control filings (COMESA, South Africa, Kenya) naming the company: M&A ground truth that does
     # not depend on the press, read from the committed snapshot.
     from src.engines import merger_filings
     events += [e for e in merger_filings.events_for(company, ticker)
