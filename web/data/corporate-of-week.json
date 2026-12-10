@@ -1,40 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T22:42:37.474816+00:00",
+  "updated_at": "2026-12-10T07:39:29.956894+00:00",
   "current": {
-    "company": "Candela Education Group",
-    "company_url": "/companies?name=Candela%20Education%20Group",
-    "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
-    "deal_type": "leadership_change",
+    "company": "Putprop",
+    "company_url": "/companies?name=Putprop",
+    "headline": "Putprop public censure: JSE fines property firm R500 000",
+    "deal_type": "regulatory_action",
     "amount_usd": null,
-    "country": "NG",
-    "sector": "education",
-    "announced": "2026-12-08",
-    "score": 56.3,
+    "country": "ZA",
+    "sector": "real_estate",
+    "announced": "2026-12-09",
+    "score": 53.9,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: leadership change",
-      "Event rule confidence: 0.90",
+      "Corporate signal: regulatory action",
+      "Event rule confidence: 0.93",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "Benjamindada",
-        "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
-        "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
-        "date": "2026-12-08",
+        "publisher": "businessnewssouthafrica.co.za",
+        "title": "Putprop public censure: JSE fines property firm R500 000",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSGN1emZfTHQzekRNQ0RRNFkzdEU2R3lDMkJXVGQzcnBEWlNRTGpxRG9YTUhEMHhGdno4VTY0ZXh3aVdzMGNiQXhoS2VXV250SjJjekExNzJ6eks5NjNITFFfUHp0TkJxR3RLSktvRnh2YTRMSjhVekI5VG1oaXJrRnptVnJEWFVpdTM5OElvWnFwNUdWM3I5ajJ1TlQ3Z2tIZ3Y1NmJqNzV3M0hOT1A0QUY4SDkxd0pyTThLQzhUcm10UWFNMmhkSmE3Zw?oc=5",
+        "date": "2026-12-09",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-02",
-    "period_end": "2026-12-08",
-    "selected_at": "2026-12-09T22:42:37.472262+00:00",
+    "period_start": "2026-12-03",
+    "period_end": "2026-12-09",
+    "selected_at": "2026-12-10T07:39:29.955004+00:00",
     "selection_version": 5,
     "companies": [
+      {
+        "company": "Putprop",
+        "company_url": "/companies?name=Putprop",
+        "headline": "Putprop public censure: JSE fines property firm R500 000",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "ZA",
+        "sector": "real_estate",
+        "announced": "2026-12-09",
+        "score": 53.9,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "businessnewssouthafrica.co.za",
+            "title": "Putprop public censure: JSE fines property firm R500 000",
+            "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSGN1emZfTHQzekRNQ0RRNFkzdEU2R3lDMkJXVGQzcnBEWlNRTGpxRG9YTUhEMHhGdno4VTY0ZXh3aVdzMGNiQXhoS2VXV250SjJjekExNzJ6eks5NjNITFFfUHp0TkJxR3RLSktvRnh2YTRMSjhVekI5VG1oaXJrRnptVnJEWFVpdTM5OElvWnFwNUdWM3I5ajJ1TlQ3Z2tIZ3Y1NmJqNzV3M0hOT1A0QUY4SDkxd0pyTThLQzhUcm10UWFNMmhkSmE3Zw?oc=5",
+            "date": "2026-12-09",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-09",
+        "selected_at": "2026-12-10T07:39:29.955004+00:00",
+        "selection_version": 5
+      },
       {
         "company": "Candela Education Group",
         "company_url": "/companies?name=Candela%20Education%20Group",
@@ -44,7 +78,7 @@
         "country": "NG",
         "sector": "education",
         "announced": "2026-12-08",
-        "score": 56.3,
+        "score": 54.87,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +98,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-02",
-        "period_end": "2026-12-08",
-        "selected_at": "2026-12-09T22:42:37.472262+00:00",
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-09",
+        "selected_at": "2026-12-10T07:39:29.955004+00:00",
         "selection_version": 5
       },
       {
@@ -78,7 +112,7 @@
         "country": "ZA",
         "sector": "energy",
         "announced": "2026-12-08",
-        "score": 56.0,
+        "score": 54.57,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-02",
-        "period_end": "2026-12-08",
-        "selected_at": "2026-12-09T22:42:37.472262+00:00",
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-09",
+        "selected_at": "2026-12-10T07:39:29.955004+00:00",
         "selection_version": 5
       },
       {
@@ -112,7 +146,7 @@
         "country": "ZA",
         "sector": "mining",
         "announced": "2026-12-07",
-        "score": 53.07,
+        "score": 51.64,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-02",
-        "period_end": "2026-12-08",
-        "selected_at": "2026-12-09T22:42:37.472262+00:00",
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-09",
+        "selected_at": "2026-12-10T07:39:29.955004+00:00",
         "selection_version": 5
       },
       {
@@ -146,7 +180,7 @@
         "country": "NG",
         "sector": "banking",
         "announced": "2026-12-04",
-        "score": 57.39,
+        "score": 55.96,
         "independent_stories": 2,
         "transaction_records": 0,
         "related_events": 2,
@@ -173,71 +207,28 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-02",
-        "period_end": "2026-12-08",
-        "selected_at": "2026-12-09T22:42:37.472262+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Beta Glass",
-        "company_url": "/companies?name=Beta%20Glass",
-        "headline": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "TZ",
-        "sector": null,
-        "announced": "2026-12-04",
-        "score": 52.24,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Nairametrics",
-            "title": "Beta Glass names Obinna Anyalebechi CEO as Gendis resigns",
-            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNXzB5Zmk2SW85dk1MWHFKM2tINUhabkJyeTVGQnRpakpkQ3BVekhEMDl2SmZxa1NCWHNONmZiVkdySGs0TzVoMlNvcHBXZzVBaG94Z2ZyMUpQRWNEVVJsNFZCTUhTaFBOLVdKaDlXOHBJMjNYZlVqeEVWTjBqTWRwQ1kyaE4xVXUwT1hLdDZaQ180TWR1M0FlZktn?oc=5",
-            "date": "2026-12-04",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-02",
-        "period_end": "2026-12-08",
-        "selected_at": "2026-12-09T22:42:37.472262+00:00",
+        "period_start": "2026-12-03",
+        "period_end": "2026-12-09",
+        "selected_at": "2026-12-10T07:39:29.955004+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
+        "company": "Beta Glass",
+        "score": 50.81,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
         "company": "Wema Bank",
-        "score": 49.46,
+        "score": 48.03,
         "reasons": [
           "Corporate signal: earnings surprise",
           "Event rule confidence: 0.82",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Centenary Bank",
-        "score": 39.93,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Airtel Money",
-        "score": 39.93,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -9877,6 +9868,239 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Putprop",
+      "company_url": "/companies?name=Putprop",
+      "headline": "Putprop public censure: JSE fines property firm R500 000",
+      "deal_type": "regulatory_action",
+      "amount_usd": null,
+      "country": "ZA",
+      "sector": "real_estate",
+      "announced": "2026-12-09",
+      "score": 53.9,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: regulatory action",
+        "Event rule confidence: 0.93",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "businessnewssouthafrica.co.za",
+          "title": "Putprop public censure: JSE fines property firm R500 000",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSGN1emZfTHQzekRNQ0RRNFkzdEU2R3lDMkJXVGQzcnBEWlNRTGpxRG9YTUhEMHhGdno4VTY0ZXh3aVdzMGNiQXhoS2VXV250SjJjekExNzJ6eks5NjNITFFfUHp0TkJxR3RLSktvRnh2YTRMSjhVekI5VG1oaXJrRnptVnJEWFVpdTM5OElvWnFwNUdWM3I5ajJ1TlQ3Z2tIZ3Y1NmJqNzV3M0hOT1A0QUY4SDkxd0pyTThLQzhUcm10UWFNMmhkSmE3Zw?oc=5",
+          "date": "2026-12-09",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-03",
+      "period_end": "2026-12-09",
+      "selected_at": "2026-12-10T07:39:29.955004+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "Putprop",
+          "company_url": "/companies?name=Putprop",
+          "headline": "Putprop public censure: JSE fines property firm R500 000",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "real_estate",
+          "announced": "2026-12-09",
+          "score": 53.9,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "businessnewssouthafrica.co.za",
+              "title": "Putprop public censure: JSE fines property firm R500 000",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSGN1emZfTHQzekRNQ0RRNFkzdEU2R3lDMkJXVGQzcnBEWlNRTGpxRG9YTUhEMHhGdno4VTY0ZXh3aVdzMGNiQXhoS2VXV250SjJjekExNzJ6eks5NjNITFFfUHp0TkJxR3RLSktvRnh2YTRMSjhVekI5VG1oaXJrRnptVnJEWFVpdTM5OElvWnFwNUdWM3I5ajJ1TlQ3Z2tIZ3Y1NmJqNzV3M0hOT1A0QUY4SDkxd0pyTThLQzhUcm10UWFNMmhkSmE3Zw?oc=5",
+              "date": "2026-12-09",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-03",
+          "period_end": "2026-12-09",
+          "selected_at": "2026-12-10T07:39:29.955004+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Candela Education Group",
+          "company_url": "/companies?name=Candela%20Education%20Group",
+          "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "education",
+          "announced": "2026-12-08",
+          "score": 54.87,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Benjamindada",
+              "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+              "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
+              "date": "2026-12-08",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-03",
+          "period_end": "2026-12-09",
+          "selected_at": "2026-12-10T07:39:29.955004+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Eskom",
+          "company_url": "/companies?name=Eskom",
+          "headline": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "energy",
+          "announced": "2026-12-08",
+          "score": 54.57,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Moneyweb",
+              "title": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+              "url": "https://www.moneyweb.co.za/news/companies-and-deals/state-capture-fraud-allegations-haunt-ids-in-failed-eskom-tender-bid/",
+              "date": "2026-12-08",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-03",
+          "period_end": "2026-12-09",
+          "selected_at": "2026-12-10T07:39:29.955004+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Lions Bay Resources",
+          "company_url": "/companies?name=Lions%20Bay%20Resources",
+          "headline": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "mining",
+          "announced": "2026-12-07",
+          "score": 51.64,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "TradingView",
+              "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
+              "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNZFJrUy0xZE5vd0JXVHY1OE1lbUU2R3BnMEY4VnpvVmlpWkFvRks0MG9rRzB0amJRcUpBZzFFaGduM0VqYUpHdVFsTHo1UjZULXdSS1ZNM0VXZl84NENkdkdBUGZaSFZQWGhsbGlkcjMyT2k1ZTFvMTFWM3RaSDUxWGQ0ME12VkFqRTFndzNWblIyUlQxMHU5TjJlQnFtV1UyV0tLYjM1d0ZOUzBxOFFKNW80c2llTi1IY3U0UmFmYzlpeC0yZkVwWGhRY3dhYng4Z2NXcXN0TVY0YUJxY1l6WlFibUZrOWw1TmVoUmJ2ZnI5b0d1bW5GcUg2TlFMdw?oc=5",
+              "date": "2026-12-07",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-03",
+          "period_end": "2026-12-09",
+          "selected_at": "2026-12-10T07:39:29.955004+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Union Bank",
+          "company_url": "/companies?name=Union%20Bank",
+          "headline": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "banking",
+          "announced": "2026-12-04",
+          "score": 55.96,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Punch Nigeria",
+              "title": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
+              "url": "https://punchng.com/arik-loan-efcc-investigator-faults-union-banks-debt-claim/?utm_source=rss.punchng.com&utm_medium=web",
+              "date": "2026-12-04",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "ThisDay Nigeria",
+              "title": "N76bn Fraud Trial: EFCC Investigator Says No Direct Union Bank Loan to Arik Air, N71bn Debt Unsubstantiated",
+              "url": "https://www.thisdaylive.com/2026/12/03/n76bn-fraud-trial-efcc-investigator-says-no-direct-union-bank-loan-to-arik-air-n71bn-debt-unsubstantiated/",
+              "date": "2026-12-03",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-03",
+          "period_end": "2026-12-09",
+          "selected_at": "2026-12-10T07:39:29.955004+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Beta Glass",
+          "score": 50.81,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Wema Bank",
+          "score": 48.03,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.82",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
