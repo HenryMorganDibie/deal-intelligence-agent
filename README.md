@@ -262,49 +262,6 @@ API access uses account-issued keys and plan-based quotas. The developer documen
 
 ---
 
-## Local development
-
-This is a proprietary repository. Clone and run it only if you are authorised to access the code.
-
-    git clone https://github.com/HenryMorganDibie/deal-intelligence-agent
-    cd deal-intelligence-agent
-    python -m venv .venv
-    # Activate the virtual environment, then:
-    pip install -r requirements.txt
-    uvicorn api.index:app --reload --port 8787
-
-In another terminal:
-
-    cd web
-    npm install
-    npm run dev
-
-Configure the web app's local environment (for example, web/.env.local) with the appropriate local API URL and the Supabase settings for the environment you are authorised to use. Do not point local development at production data unless explicitly intended and authorised.
-
-Without hosted database configuration, some Python engines can use local files under data/; hosted account, billing and multi-user features require their backing services.
-
-### Command line
-
-The Python CLI in main.py includes commands for analysis, deals, country risk, research, company profiles, backtests, portfolios, outcomes, market data, entity resolution, explainability, monitoring, feedback, calibration, memory, registry, graph and audit operations.
-
-Examples:
-
-    python main.py --help
-    python main.py deals --help
-    python main.py deals --ingest
-    python main.py deals --search Moniepoint --country NG
-    python main.py countries --country SN
-    python main.py research "Which Kenyan fintechs raised money this year, and from whom?"
-    python main.py profile --company "Dangote Cement" --ticker DANGCEM.LG
-    python main.py analyse --company "GTBank" --ticker GTCO --output markdown
-    python main.py backtest --report
-    python main.py portfolio --name africa_fund --risk
-    python main.py audit --verify
-
-Some commands require external provider credentials or a configured database. Run each command's --help for its current arguments.
-
----
-
 ## Repository map
 
     deal-intelligence-agent/
