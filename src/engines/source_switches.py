@@ -34,6 +34,20 @@ def is_on(name: str) -> bool:
     return name not in disabled()
 
 
+def _key(name: str) -> str:
+    return "".join(ch for ch in (name or "").lower() if ch.isalnum())
+
+
+def without_disabled(items: list[dict], off: frozenset[str] | None = None) -> list[dict]:
+    """Headlines minus those from a switched-off source. A source's own feed is skipped before it is read; this also
+    drops its stories that arrive through a country or pan-African search, which name the outlet as their publisher."""
+    off = disabled() if off is None else off
+    if not off:
+        return items
+    blocked = {_key(n) for n in off}
+    return [it for it in items if _key(it.get("publisher", "")) not in blocked and _key(it.get("feed", "")) not in blocked]
+
+
 def all_sources() -> list[dict]:
     """Every switchable source: the news outlets read for deals and events, and the private-capital pages."""
     from src.tools.africa_tool import AFRICAN_NEWS_FEEDS, PE_CAPITAL_SOURCES

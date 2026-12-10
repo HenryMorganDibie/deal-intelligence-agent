@@ -119,3 +119,20 @@ def test_article_reader_records_only_unambiguous_descriptions():
     assert fetched == ["https://news.google.com/rss/articles/x", "https://example.com/a", "https://example.com/b"]
     assert [(r[1], r[2]) for r in recorded] == [("Madica", "KE")]                  # conflicting Saviu left to the owner
     assert "Nairobi-based" in recorded[0][3] and result == {"fetched": 3, "recorded": 1}
+
+
+def test_review_list_offers_countries_beyond_the_first_two_dozen():
+    for name, code in {"Australia": "AU", "Ireland": "IE", "Israel": "IL", "Malta": "MT", "Brazil": "BR",
+                       "Hong Kong": "HK", "Kuwait": "KW", "Finland": "FI"}.items():
+        assert io.FOREIGN[code][0] == name
+        assert io.country_code(name) == code and io.country_code(code.lower()) == code
+    assert io.place_country("Dublin") == "IE" and io.place_country("Irish") == "IE"
+    assert io.deal_investor_countries(deal("Irish investor Atlas backs Beta", investors=["Atlas"])) == {"IE"}
+
+
+def test_review_list_leaves_out_fragments_the_extractor_lifted_from_sentences():
+    for junk in ("Mn", "000", "Million", "Interim Dividend", "Sale of Cameroon Unit",
+                 "Stock Exchange Bell Ringing Marks Uganda", "One Two Three Four Five Six Seven"):
+        assert not io.looks_like_party(junk), junk
+    for real in ("Kholo Capital", "4DX Ventures", "20VC", "A.P. Moller Capital", "8VC"):
+        assert io.looks_like_party(real), real

@@ -252,7 +252,8 @@ async def collect(window: str = "when:2d", include_feeds: bool = True, include_c
                 continue
             seen.add(key)
             out.append(it)
-    return out
+    from src.engines.source_switches import without_disabled
+    return without_disabled(out)                  # stories from a source switched off in admin never enter
 
 
 def historical_queries(since: date, until: date) -> list[tuple[str, str, Optional[Country]]]:

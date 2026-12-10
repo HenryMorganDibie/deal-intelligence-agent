@@ -42,6 +42,43 @@ FOREIGN: dict[str, tuple[str, tuple[str, ...]]] = {
     "SG": ("Singapore", ("Singaporean", "Singapore")),
     "KR": ("South Korea", ("Korean", "South Korea")),
     "TR": ("Turkey", ("Turkish", "Turkey", "Türkiye")),
+    # Further home countries for the owner's review list. Headline words are kept to unambiguous nationalities and
+    # country names, so a person's surname or a US state is never read as a country.
+    "AU": ("Australia", ("Australian", "Australia")),
+    "NZ": ("New Zealand", ("New Zealand",)),
+    "IE": ("Ireland", ("Irish", "Ireland")),
+    "FI": ("Finland", ("Finnish", "Finland")),
+    "AT": ("Austria", ("Austrian", "Austria")),
+    "PT": ("Portugal", ("Portuguese", "Portugal")),
+    "GR": ("Greece", ("Greek", "Greece")),
+    "PL": ("Poland", ("Polish", "Poland")),
+    "CZ": ("Czechia", ("Czech", "Czechia")),
+    "RU": ("Russia", ("Russian", "Russia")),
+    "UA": ("Ukraine", ("Ukrainian", "Ukraine")),
+    "IS": ("Iceland", ("Icelandic", "Iceland")),
+    "MT": ("Malta", ("Maltese", "Malta")),
+    "CY": ("Cyprus", ("Cypriot", "Cyprus")),
+    "IL": ("Israel", ("Israeli", "Israel")),
+    "KW": ("Kuwait", ("Kuwaiti", "Kuwait")),
+    "BH": ("Bahrain", ("Bahraini", "Bahrain")),
+    "OM": ("Oman", ("Omani", "Oman")),
+    "JO": ("Jordan", ("Jordanian",)),
+    "LB": ("Lebanon", ("Lebanese", "Lebanon")),
+    "PK": ("Pakistan", ("Pakistani", "Pakistan")),
+    "HK": ("Hong Kong", ("Hong Kong",)),
+    "TW": ("Taiwan", ("Taiwanese", "Taiwan")),
+    "TH": ("Thailand", ("Thai", "Thailand")),
+    "MY": ("Malaysia", ("Malaysian", "Malaysia")),
+    "ID": ("Indonesia", ("Indonesian", "Indonesia")),
+    "PH": ("Philippines", ("Filipino", "Philippines")),
+    "VN": ("Vietnam", ("Vietnamese", "Vietnam")),
+    "KZ": ("Kazakhstan", ("Kazakh", "Kazakhstan")),
+    "BR": ("Brazil", ("Brazilian", "Brazil")),
+    "MX": ("Mexico", ("Mexican", "Mexico")),
+    "AR": ("Argentina", ("Argentine", "Argentinian", "Argentina")),
+    "CL": ("Chile", ("Chilean", "Chile")),
+    "CO": ("Colombia", ("Colombian", "Colombia")),
+    "KY": ("Cayman Islands", ("Cayman",)),
 }
 _BY_NAME = {name.lower(): code for code, (name, _) in FOREIGN.items()}
 # Head offices of companies and groups that invest but are companies first (MTN, Old Mutual, Naspers). They stay out of
@@ -164,6 +201,13 @@ _CITIES: dict[str, str] = {
     "Dubai": "AE", "Abu Dhabi": "AE", "Riyadh": "SA", "Jeddah": "SA", "Doha": "QA", "Beijing": "CN", "Shanghai": "CN",
     "Shenzhen": "CN", "Tokyo": "JP", "Mumbai": "IN", "Bengaluru": "IN", "Bangalore": "IN", "New Delhi": "IN",
     "Singapore": "SG", "Seoul": "KR", "Istanbul": "TR",
+    "Houston": "US", "Dallas": "US", "Miami": "US", "Seattle": "US", "Denver": "US", "Atlanta": "US",
+    "Philadelphia": "US", "Manchester": "GB", "Lyon": "FR", "Cologne": "DE", "Düsseldorf": "DE", "Vancouver": "CA",
+    "Sydney": "AU", "Melbourne": "AU", "Dublin": "IE", "Tel Aviv": "IL", "Helsinki": "FI", "Vienna": "AT",
+    "Lisbon": "PT", "Athens": "GR", "Warsaw": "PL", "Moscow": "RU", "Valletta": "MT", "Nicosia": "CY", "Limassol": "CY",
+    "Kuwait City": "KW", "Manama": "BH", "Muscat": "OM", "Amman": "JO", "Beirut": "LB", "Karachi": "PK",
+    "Hong Kong": "HK", "Taipei": "TW", "Bangkok": "TH", "Kuala Lumpur": "MY", "Jakarta": "ID", "Auckland": "NZ",
+    "São Paulo": "BR", "Sao Paulo": "BR", "Mexico City": "MX",
 }
 _PLACE = r"(?P<place>[A-Z][\w'’.-]*(?:\s+[A-Z][\w'’.-]*){0,2})"
 
@@ -262,6 +306,22 @@ def money_parties(deal: dict) -> list[str]:
     return [name for name, role in investors.parties(deal) if role in _MONEY_ROLES]
 
 
+_AMOUNT_WORDS = {"mn", "m", "bn", "k", "million", "billion", "thousand"}
+_NOT_PARTIES = {"interim dividend", "asset sales", "brigade", "commercial bank", "reps", "gov t", "washington"}
+
+
+def looks_like_party(name: str) -> bool:
+    """False for fragments the extractor lifted out of a sentence ("Mn", "000", "Interim Dividend", a whole clause):
+    they are not investors, so they stay out of the owner's review list rather than waiting for a country."""
+    key = name_key(name)
+    words = key.split()
+    if not words or len(words) > 6 or len(key) < 2:
+        return False
+    if all(w in _AMOUNT_WORDS or w.isdigit() for w in words) or key in _NOT_PARTIES:
+        return False
+    return not re.match(r"(?:sale|stock exchange|purchase) of\b|stock exchange\b", key)
+
+
 def unplaced_investors(deals: Iterable[dict], limit: int = 100) -> list[dict]:
     """Investors with no known home country, most frequent first, with a sample headline: the owner's review list."""
     from src.engines import investors
@@ -269,7 +329,7 @@ def unplaced_investors(deals: Iterable[dict], limit: int = 100) -> list[dict]:
     for d in deals:
         for name in money_parties(d):
             key = name_key(name)
-            if not key or key in _homes:
+            if not key or key in _homes or not looks_like_party(name):
                 continue
             entry = investors.registry_entry(name)
             if entry and (entry.kind == "multilateral" or entry.name in _INTERNATIONAL or _hq_country(entry.hq)):
