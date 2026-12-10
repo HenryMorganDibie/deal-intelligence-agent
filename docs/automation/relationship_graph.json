@@ -2959,6 +2959,74 @@
     "niger delta project": {
       "name": "Niger Delta Project",
       "kind": "organization"
+    },
+    "aiim": {
+      "name": "AIIM",
+      "kind": "organization"
+    },
+    "16mw johannesburg": {
+      "name": "16MW Johannesburg",
+      "kind": "organization"
+    },
+    "cable experts": {
+      "name": "Cable Experts",
+      "kind": "organization"
+    },
+    "east african cables": {
+      "name": "East African Cables",
+      "kind": "organization"
+    },
+    "ihs towers": {
+      "name": "IHS Towers",
+      "kind": "organization"
+    },
+    "competition watchdog clears uae firm": {
+      "name": "Competition Watchdog Clears UAE Firm",
+      "kind": "organization"
+    },
+    "radio africa group": {
+      "name": "Radio Africa Group",
+      "kind": "organization"
+    },
+    "major japanese metals manufacturer": {
+      "name": "Major Japanese Metals Manufacturer",
+      "kind": "organization"
+    },
+    "rwandan tungsten miner": {
+      "name": "Rwandan Tungsten Miner",
+      "kind": "organization"
+    },
+    "jx": {
+      "name": "JX",
+      "kind": "organization"
+    },
+    "trinity metals": {
+      "name": "Trinity Metals",
+      "kind": "organization"
+    },
+    "jx advanced metals": {
+      "name": "JX Advanced Metals",
+      "kind": "organization"
+    },
+    "rwandan tungsten and tin miner trinity metals": {
+      "name": "Rwandan Tungsten and Tin Miner Trinity Metals",
+      "kind": "organization"
+    },
+    "walvis basin 3d seismic": {
+      "name": "Walvis Basin 3D Seismic",
+      "kind": "organization"
+    },
+    "oil and gas ltd": {
+      "name": "Oil and Gas Ltd",
+      "kind": "organization"
+    },
+    "3d seismic": {
+      "name": "3D Seismic",
+      "kind": "organization"
+    },
+    "southern gauteng network": {
+      "name": "Southern Gauteng Network",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -5856,6 +5924,11 @@
           "title": "MTN's $2.2 Billion IHS Takeover Still Awaits CEMAC Approval After 170 Days",
           "publisher": "Investir au Cameroun",
           "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVW1wNFZVT3FBaXdKM0xUTWhiYnBXb1o4amozaWREby13Ulp6SDRTNHBZY19Eb0d6dF9sN3hWWFRnRmdob1VIZjNkYnRXU19OOTdPSTF6NFRmTnNYblA2aUhOaG1tN1prOUxWTkN5cFZPSUFualFfNUZxRE9UY3pYc1JjcGhrNmNsZk5lY01JcTkwZVQxdU1JX1Vtdi13Y0Fqby1sNVJDQUlRMG1Ta09LSGNRR3ZXZTFS0gG-AUFVX3lxTE5pUnZVVndkX1NFNDlicGU2NjM3LXkyTC1kMzlIVmFsUjZ5cV9kLXVyN2xFR0NjelpjYThiS0NrRGJGT0JIclE4ZFF1VlJ5TlUwY2sybzVGZDZKVjdnQnBLdVBkTFh0M2phbnRTUjJJYVdFT3lRSWFxd2xucjJYYWl0aGptWWpDTVE2clN3dEtmYmJkNjZyeUZFWXpuVmhJcVhvZkRaWkc3bWMwRXRjOWMzYld1S1QtSUI1ckJOdmc?oc=5"
+        },
+        {
+          "title": "Tribunal clears course for MTN’s IHS takeover",
+          "publisher": "ITWeb",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOaFp0c0F3VXVRRlEzZ1lXLVJjS2stbGlidzdZRU9PVFlSOW11RUFXWmlmZW44MFpsWi1NNFFHQUVUTmhYVDRROTlDVEZzVW5rNFp2SGZCRWQwLVVzRXB5cS1GNm1xenh0NDFwMU4tSkxQR0I5ZXZBYjdvWmRhamI1UzN6TGktRWRJQzRPTHNRbThmbHh5ZmNkaw?oc=5"
         }
       ]
     },
@@ -10043,6 +10116,11 @@
           "title": "Ministry Says Approval Yet To Be Given For Senegal’s Sonatel To Acquire 30% Of Comium Gambia",
           "publisher": "standard.gm",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdXljY0h4WW5NUXgyenpINzlJR1hyNXNIX1FWanNZN0ZYb0V1UFpia1JyLURnSXFSX3JrS0ZDVHdYRThsSVVUaUZ4emNqcGVFQXYzZWxZOGVQTmNvTFFVR1g5aHdlLWp1ajNGYll2WVBOS2RrTkF3Xy1LUUtnczVWaEp0MFRNdlZ0NEIxZFNjQ2VfdDN5SlhQWExOM29xRkVXaUoxYXFZTHdjbVppRVhMOA?oc=5"
+        },
+        {
+          "title": "Sonatel agrees to buy 35% of Comium Gambia",
+          "publisher": "tech dot africa",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9CZ09TTm9nTm9aN3ZUNkVYMTFBMFpNV2tGNUR1NHBFVEZzUjIzUjlnd1NIY2xtMEZBRnRmSWVwX0NSOUpDUVRaYmd2c0FYZ203UlhQUkNzdFVXLXVW?oc=5"
         }
       ]
     },
@@ -10072,6 +10150,11 @@
           "title": "Sonatel Group Acquires 35% Stake in Comium Gambia as Part of Planned Full Takeover",
           "publisher": "The Fast Mode",
           "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPQ1ZVRWFfOHRMNzNVR0FlTHlmNW0wYmpzR3ItcEJ2a3htdVZ4VWpncjF4SjBvZXhmY3ltbHpoOVRUWS1YUWZYbHoxcUlsb0VlbFFVOHpFeFd6WTZoVkNzUWRBYnpjU3VLb0l5dm9oT1M4MzdVWndyXzVaYnZBWFhfX0p5QkNWYi0yMi1NTktIdE0tUVJBV0JUTmtuaFpoVmp3UVBFUEpUbnlVZ0pGNXk2TF94YlFzdUVaNFRfQUZOT1VoR2hkTTh6UC1sTGpWaUFQLUR3Nko2RnlPb2lp?oc=5"
+        },
+        {
+          "title": "Sonatel Group Moves To Acquire Comium Gambia, Announces Initial 35% Stake In Major Telecom Investment",
+          "publisher": "Trendsnafrica",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYUFBOFRmVGQzSXVFYjF5d1lKSExMWC1UcjB1TkNLWGlYSWtpU3BNSlpUZkl4UHRqbEMwZDE2TEFQbDNIcDVtdWdjLXZCVlBWZXlFSXk3M3NMekxZYTdlbzJpZG51RzktT0dsc2o3ZW0yRjlsVElZcUhURmVoMWJWN0NKNUkwMkpaUUh0QzNLem1zRGUwSU9FTXNJUll4Wk11alZvMHpWckhodGdoYmZlMUFIblFZd1l4M2dIMS1yUHhIZEo20gHMAUFVX3lxTE0yeWR4NmkyUGhwTlRmZ3BpTkpEbHZIN1lnbDBUUURWSXpVVHpYSzIwS1NzaHVxU2lZMUFnWHFVQ3dHVmhHLXZlQm9JRldCSmYwUUZJMzh1X3h0ajVFT2VCSkVicFY3MXo4Z3kxZWF2V1YxMjlTYzV3TGhMb3UwdklvcGVsek1DWEVKMHhtY1M3anhtbE1PcHR2M3pjV254SGdSSHNIa3dVYlc2UjlDYnBrUVFKYjJiTG93UGU5SDV4WFRoTHVPOFNNNDVEOA?oc=5"
         }
       ]
     },
@@ -10697,7 +10780,147 @@
           "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNUlVT0Jia0R3YXpGai1fTVlub0xKam5ZRGNZVGZkczAxUldWRHBaVGdBODBpSTNZTHhEbTI3UmhVV0k5Wk1SYWpiVWFHSFhqclhnUjhWYkx2Mk9wbFZJTUxSajdrZjUyOUc4RWtSSmRWNERjeFcxZkZiSlNfMEJxazJxdHRnM3hsYVE3MldVNERMd2lsamYxRi1nOVBuU2V2c3I2Wk9GcTREN3NaYjRDLTRhMGtiWmp1RzNVSXdfMlZma3d0ZHc?oc=5"
         }
       ]
+    },
+    "fcb0cb8b6d9a08e90e56": {
+      "id": "fcb0cb8b6d9a08e90e56",
+      "from": "aiim",
+      "to": "16mw johannesburg",
+      "type": "acquisition",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "AIIM acquires 16MW Johannesburg hyperscale data centre from Vantage Data Centers",
+          "publisher": "Innovation Village",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOaVBUOTZFLWJqY1FWTW4yQ1NmUXVLN1BuUzdfQjdpcUZQOXFHRV90RlU1UlBMUjE4a1dlVzZQeDFrT245eVpwLS1lWnBRcmZZS2RueEZnUXE3N3dCbThMbmFzeVBpWUUwRW96RHFnVzBXZ1BTQjFjUXh6bm0zQThFMXozQm1mVUNMUFNlVTFLb0Q1cnhRcnFjVl9waXd0ZDJjcTlfd0FraWZ1QkJvZWlKbTlB?oc=5"
+        }
+      ]
+    },
+    "c5e31bce9c880b3fe333": {
+      "id": "c5e31bce9c880b3fe333",
+      "from": "cable experts",
+      "to": "east african cables",
+      "type": "acquisition",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "Cable Experts gets approval to acquire 68pc stake in East African Cables",
+          "publisher": "Capital FM Africa",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ0NTSGpqci1xYUwyY1B1dllvSHNVMjBUek1LVVVnd29iTFhCV0JLM1JpS2VCWE1MSzBTQlBnLXJfQ0V2bC04RTlXa1ExOTFxdnI1YTR3elRGRl9PWldQRFNicGl6SlJ6N2Y1TTJJWWpsNHR5alVyUmExNmt3M3RQQ0FmbzYzNnBmT3pYNEQ5QkN1RzF1VnhrRE4zSmo3TWc?oc=5"
+        }
+      ]
+    },
+    "77d2cf14d0877735b9e1": {
+      "id": "77d2cf14d0877735b9e1",
+      "from": "mtn",
+      "to": "ihs towers",
+      "type": "acquisition",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "MTN Secures Regulatory Approval To Acquire IHS Towers In US$2.2 Billion Deal",
+          "publisher": "Broadcast Media Africa",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMWNxNmQxTmVpTElIQU8tRDM3QnI1dVpNQXB0eW5TYnBTaGdRUjA4NU83UTlNdFRXZzVneFZWOVB2ZFpjeWhSelI1ZE5fTlB1STBmZEl2TzFVZWV3enljQnZLVGtMam4tQkhwUDA1X09hN3JwVjhhSjdMOGNpcTJCN3ItQ3lZcHlJVUwzOEo3RElJZFZjWXJMTlh0UHhMUWo2Yl93cF9taHR3SDdCdkE4QWhOUTd1QQ?oc=5"
+        }
+      ]
+    },
+    "dd08a1a2a8d8dea7cac8": {
+      "id": "dd08a1a2a8d8dea7cac8",
+      "from": "competition watchdog clears uae firm",
+      "to": "radio africa group",
+      "type": "acquisition",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "Kenya’s Competition Watchdog Clears UAE Firm to Take Over Radio Africa Group",
+          "publisher": "Nairobi Wire -",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcWotUjY4b3ZoVll4RXA5bkszLWJRSzFFX2hNTFFSYXVIRUtCTlAtS091cHZzYUN0bERzc2tGc3huTjIxQU9WM2tubGtrTEtCQTM5TFRLUlZKNUFzY1AtNWVRNzdXWWNTcTh2cHlyejlYMzhEX040M1FpSWJUaERKU1MycUFMYXc3U1RydkpvNjh5bmhQV3c?oc=5"
+        }
+      ]
+    },
+    "af235411fc57e1ff51ce": {
+      "id": "af235411fc57e1ff51ce",
+      "from": "major japanese metals manufacturer",
+      "to": "rwandan tungsten miner",
+      "type": "equity_funding",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "Major Japanese Metals Manufacturer Invests in Rwandan Tungsten Miner to Reduce Reliance on China",
+          "publisher": "The Common Sense",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZ0FjS3RocDJwSEs5SGp4NURxUWE0c0hSb0kySVN0NnN5NlJJaDFGXzhETlZJZFg1eFZMckFobnNIVGo4TTlEX3BtaXUxUVlUM2dHRXNwZ0R5Ry1MNi1jYXBuYlZYRnBfRDhQRGxsTEFQM3FxaTduVVA5azI2MFBvWENkN0FNUDVtNVNBc0xlLW1CRGFBNExuc0hIVE1nOWdPZ1BuU1NGZU5xRWxqS2RUZ2V1RQ?oc=5"
+        }
+      ]
+    },
+    "a5ca1b941c1500363d50": {
+      "id": "a5ca1b941c1500363d50",
+      "from": "jx",
+      "to": "trinity metals",
+      "type": "equity_funding",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "Trinity Metals lands $20M equity stake from JX, C5 to scale Rwanda tungsten",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdmxCZE9QLWh0dVV1VEdqODliMmZKeWFUSUFVU3E5QkFXRDNSQXlOOFFhLXpBeFFmVG51TUFfZUM2M1BhSGFLaHRPRDVoN19SbmNYYUFRZnpvdE5LWDR5U3ZFWE1Sb0ExVVA1Si1WVXFYT3hLM2pjZEY1TzNLbThSNUdoXzJuZmktTHl6UlEwaXZET0xSeVY4V041aHp5MVMwQUhnc0pZaEFJRTQ?oc=5"
+        }
+      ]
+    },
+    "2e9ce3c1267c39f0fdc2": {
+      "id": "2e9ce3c1267c39f0fdc2",
+      "from": "jx advanced metals",
+      "to": "rwandan tungsten and tin miner trinity metals",
+      "type": "equity_funding",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "JX Advanced Metals Invests in Rwandan Tungsten and Tin Miner Trinity Metals",
+          "publisher": "Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcGh4R0VxdnR4Ni01Y0JqbEF1bC0xTVVhaHZfUUFPQ0lfV3Z0OGFIUlhMUHFEWU5ZNm4tOHExakkyWGtpdm51WDFvdjctS09FV3oyUTlmbzJOUnRwYWkzMlNUdXl6VkdHcEdkaGVOcmpRSklSaVhOY1ZrTDFSVGk4anFxRjh3WDF5TVhFTUxDU0o?oc=5"
+        }
+      ]
+    },
+    "3bc74b950500916f19b2": {
+      "id": "3bc74b950500916f19b2",
+      "from": "tgs",
+      "to": "walvis basin 3d seismic",
+      "type": "acquisition",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "TGS Will Finalise its Walvis Basin 3D Seismic Acquisition in April 2027",
+          "publisher": "Africa Oil+Gas Report",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNaUdSWTRzV2hIcnFDdWNFOHJkOUlGNHUxRVE5WGRPOU5oWS1HWE5jdC1pQ3R0cG5DQ1RZZ3ZBVTA0WDF0RVdjNk9PWWh4RWppc2gydjJwejZhaGp6SGNrSGpVcTNYbl9qZXpQYVFmckYwYVY2Wi15bENWU2NXb09UTnZMUnRSWHlOZ1BGQzFoRjdEaVlVbGRGMzRhdWdBY2UxNVZmd2h6RHNUYml4UzNVSzY5enU4dVcyZ2VheTZPREY1WkhYX2xDa2xxR00?oc=5"
+        }
+      ]
+    },
+    "7bc841056d473f6cb5af": {
+      "id": "7bc841056d473f6cb5af",
+      "from": "oil and gas ltd",
+      "to": "3d seismic",
+      "type": "acquisition",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "Eco (Atlantic) Oil and Gas Ltd. Announces 3D Seismic Acquisition on Namibian Licences",
+          "publisher": "ACCESS Newswire",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQklTblJ1Tzl2SGMyUHItSEtPcXZWZFFoNkd0RGVoRUh0SmN4akllb2V0SkZqMFN6Rk5QdlJUZ3c2Tk9uZDZBbE85a29BQjNXVTFDNEZ1T2J3WWhxbmN1aG5KdnRNTjV2Z2lqelF6ZTFmTUp2LVkyYmJTLTlxT19vVlNUTVdwc0lQWVItRGlFU3BYTTFBSy1NbHhsUDNJaWgwc1NhRkZGdFN3aldkdHh4MUNQOUt5TXJJcU5HdnB4QkxBVzExcDhnYkVoWUxMSkx6aXRvc29TZ1JfZlg5U1d6Njd4RHU?oc=5"
+        }
+      ]
+    },
+    "2d9a1493a9d9d120eab7": {
+      "id": "2d9a1493a9d9d120eab7",
+      "from": "vodacom",
+      "to": "southern gauteng network",
+      "type": "equity_funding",
+      "first_seen": "2026-12-10",
+      "sources": [
+        {
+          "title": "Vodacom Invests ZAR 844 Million in Southern Gauteng Network",
+          "publisher": "Telecom Review Africa",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNV1F4UGhQeFhWTE9wWE1LeFVWcG1MX0tzTDYxSVZXZTN2Qm5TYXNpbzZvY2x5MlRIQkt2STluUFZTRGdFSXYtLXhxcnJvRXlqUWJCX1JMZnhmZUY4RmZLTnJYMDgtdFZfMEFzVlVIOXJ1R1V2M0h6Z0ZiampDZlZtNGdvdE1MemJLQWhyU25WNDdhRXFXUlBJVnIxRkJjWXRvbTV5ZWdhcUlVWjZDSTUyRlN5aC1KZ0p4RC1haEtieUxOOWhkZ09TUg?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-10T05:12:51.949788+00:00"
+  "updated_at": "2026-12-10T20:06:24.826076+00:00"
 }

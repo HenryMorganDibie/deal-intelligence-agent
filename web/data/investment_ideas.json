@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T05:12:54.303973+00:00",
+  "updated_at": "2026-12-10T20:06:29.626445+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 38,
+      "new_review_items_today": 88,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 0,
+      "new_review_items_today": 1,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 479,
-      "entities": 740,
+      "relationships": 489,
+      "entities": 757,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 439,
     "new_rows": 0,
     "failures": [
-      "ACAMD.CA",
-      "ACAP.CA",
-      "ACCESS.LG",
-      "ACCS.NR",
-      "ACE.JO",
-      "ACG.JO",
-      "ACI.GH",
-      "ACRO.CA",
-      "ACTF.CA",
-      "ACZ.JO",
-      "ADB.GH",
-      "ADCI.CA"
+      "ADHMA.CS",
+      "ADI.JO",
+      "ADIMA.CS",
+      "ADPC.CA",
+      "ADSWITCH.LG",
+      "AEA.JO",
+      "AEE.JO",
+      "AER.JO",
+      "AET.JO",
+      "AEY.JO",
+      "AFDI.CA",
+      "AFI.CS"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 740,
-    "relationships": 479,
-    "source_links": 685,
+    "nodes": 757,
+    "relationships": 489,
+    "source_links": 698,
     "most_connected": [
       {
         "name": "Afreximbank",
