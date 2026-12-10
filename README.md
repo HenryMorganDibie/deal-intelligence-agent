@@ -53,7 +53,7 @@ This is public-source market information, not an execution venue or a complete i
 - Valuation supports evidence-gated DCF and dividend-discount (DDM) workflows, scenario analysis and sensitivity review. Model suitability, statement dates, quote dates, source URLs, currencies and missing inputs are checked; unsupported or stale inputs should prevent a confident valuation conclusion.
 - A full financial model builder produces linked income statement, balance sheet and cash-flow projections, DCF valuation, scenarios, Monte Carlo simulation and an LBO view, and exports to an Excel workbook. Inputs and assumptions stay visible, and the same evidence gates described above apply.
 - Reported transaction comparables and listed-company multiples provide additional context where comparable data exists. Country cost-of-equity build-ups expose their component assumptions.
-- Portfolio tools support holdings, multi-currency exposure, CSV/XLSX workflows, transaction and valuation review, and available market-price/FX refreshes. The database-backed personal and organization portfolio model has separate ownership, role, RLS and audit controls; its implementation and release caveats are documented in [the portfolio storage and access model](docs/portfolio-storage-and-access-model.md).
+- Portfolio tools support holdings, multi-currency exposure, CSV/XLSX workflows, transaction and valuation review, and available market-price/FX refreshes. The database-backed personal and organization portfolio model has separate ownership, role, RLS and audit controls.
 
 A missing quote, stale input, unsupported asset or incomplete filing should remain visible as a limitation rather than being filled with an invented value.
 
