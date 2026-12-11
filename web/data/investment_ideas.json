@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T20:06:29.626445+00:00",
+  "updated_at": "2026-12-11T07:16:26.796286+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 88,
+      "new_review_items_today": 41,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 1,
+      "new_review_items_today": 0,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 489,
-      "entities": 757,
+      "relationships": 494,
+      "entities": 765,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 439,
     "new_rows": 0,
     "failures": [
-      "ADHMA.CS",
-      "ADI.JO",
-      "ADIMA.CS",
-      "ADPC.CA",
-      "ADSWITCH.LG",
-      "AEA.JO",
-      "AEE.JO",
-      "AER.JO",
-      "AET.JO",
-      "AEY.JO",
-      "AFDI.CA",
-      "AFI.CS"
+      "AFM.CS",
+      "AFMC.CA",
+      "AFRIK.LG",
+      "AFRPAINTS.LG",
+      "AGIN.CA",
+      "AGLEVENT.LG",
+      "AGM.CS",
+      "AHA.JO",
+      "AHB.JO",
+      "AHL.JO",
+      "AIA.JO",
+      "AIL.JO"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 757,
-    "relationships": 489,
-    "source_links": 698,
+    "nodes": 765,
+    "relationships": 494,
+    "source_links": 706,
     "most_connected": [
       {
         "name": "Afreximbank",
@@ -225,16 +225,16 @@
         "degree": 7
       },
       {
+        "name": "Dangote",
+        "degree": 6
+      },
+      {
         "name": "BII",
         "degree": 6
       },
       {
         "name": "IDC",
         "degree": 6
-      },
-      {
-        "name": "Dangote",
-        "degree": 5
       },
       {
         "name": "Sapetro",
