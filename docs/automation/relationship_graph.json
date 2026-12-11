@@ -3059,6 +3059,54 @@
     "eco oil and gas ltd": {
       "name": "Eco Oil and Gas Ltd",
       "kind": "organization"
+    },
+    "attijariwafa bank": {
+      "name": "Attijariwafa Bank",
+      "kind": "organization"
+    },
+    "soci t g n rale ghana": {
+      "name": "Société Générale Ghana",
+      "kind": "organization"
+    },
+    "building ethiopia": {
+      "name": "Building Ethiopia",
+      "kind": "organization"
+    },
+    "raya": {
+      "name": "Raya",
+      "kind": "organization"
+    },
+    "holley technology": {
+      "name": "Holley Technology",
+      "kind": "organization"
+    },
+    "beluluane": {
+      "name": "Beluluane",
+      "kind": "organization"
+    },
+    "nbc": {
+      "name": "NBC",
+      "kind": "organization"
+    },
+    "absa bank tanzania": {
+      "name": "Absa Bank Tanzania",
+      "kind": "organization"
+    },
+    "marula mining": {
+      "name": "Marula Mining",
+      "kind": "organization"
+    },
+    "enhancing kinusi copper project": {
+      "name": "Enhancing Kinusi Copper Project",
+      "kind": "organization"
+    },
+    "redefine": {
+      "name": "Redefine",
+      "kind": "organization"
+    },
+    "pan africa shopping centre": {
+      "name": "Pan Africa Shopping Centre",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -10979,6 +11027,16 @@
           "title": "Dangote raises stake in Jaiz Bank to 18.05% with N32.2 billion share purchase",
           "publisher": "Nairametrics",
           "url": "https://nairametrics.com/2026/12/11/dangote-raises-stake-in-jaiz-bank-to-18-05-with-n32-2-billion-share-purchase/"
+        },
+        {
+          "title": "Dangote raises stake in Jaiz Bank to 18.05% with N32.2 billion share purchase",
+          "publisher": "Nairametrics",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZGJhQzY0SzJzRS1wTzA2YlBvbTU2NGtQVEhUVTIzQ2ROSHFMNnRjRmZXLTZvUllIYUNvZXlCM0FSak1CZ212QUp5a0N6N1BwTVhRN2VIZldtVDQtMGVsZmk1bUozNE5iYnVYNDBuOXgzc2JZSnFnNXRUXzF0aE42cGVSdUhOMXk2ZGV3dXNhWFNPSjBIY1FoeU5rei0xNlNmQ0VoNEdLS0U4b0VTSlhDVmQ2MA?oc=5"
+        },
+        {
+          "title": "Dangote increases stake in Jaiz Bank with $21 million share acquisition",
+          "publisher": "Businessfront",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBPWU4xUzlRS1N0Z29JMTlIMDhtOGwyVTdJRjhvb2JZZS1tQ3E1bU0zR04zektuVUZOMFBSekhfS0JaLXFKTHRFbmNfSDU4Y3pkX0dhYlhYNkdnZEdhQzVQcXZJdlFEMTFIRDN1NnBJUkxLZE8yRm1JbU80TTBJdw?oc=5"
         }
       ]
     },
@@ -11037,7 +11095,115 @@
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOR0RadEdiSEhSZHI4WjNmMlRoNXJMcy1DeHU1M0ZMUXRqQTlqQ0VRV1k0bzVVQmtWVUpDOVV5amVrY3pycWx2MEtzZEZZeEdsRndhTHdmS0hXOTRlM1VCZDNqenlQNG5sX0dOal90eFlpLUs4SG5jOFkxQklhQUpwRGxVSG84cTZuQkpWaC03S21mT21wUzlyaDYxNGlYUk13TVE?oc=5"
         }
       ]
+    },
+    "69a1e91205d1988aca9e": {
+      "id": "69a1e91205d1988aca9e",
+      "from": "attijariwafa bank",
+      "to": "soci t g n rale ghana",
+      "type": "acquisition",
+      "first_seen": "2026-12-11",
+      "sources": [
+        {
+          "title": "Attijariwafa Bank set to acquire majority stake in Société Générale Ghana",
+          "publisher": "GhanaWeb",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTE9TWnBxWDkxZVJZckVnbnplT0VXTUZ5VnB1MklUN0syX25WV29SYVNqTzktTXpRQ190QnhTQ0djUFc0VW1UUHROWkZxTUZ0eFRNNVZ0Mk5OMFVvTjlsZ2RoY1puc1FiLXZNTER2d3cydkFhdjYzSllxWWZUclA0djd3RFBRZDZrdmFBNG5EdENaVGJrSjlaZkFLdHdfWkIyQUptM09FVFZMMnpGLTU2MFFNU1lpZXRTRDhxbFhxeHNXVFVxMlU0?oc=5"
+        }
+      ]
+    },
+    "d2d9b5b37a267d793638": {
+      "id": "d2d9b5b37a267d793638",
+      "from": "afc",
+      "to": "building ethiopia",
+      "type": "acquisition",
+      "first_seen": "2026-12-11",
+      "sources": [
+        {
+          "title": "AFC Acquires Majority Stake In UK Firm Building Ethiopia’s USD400m Power Lines",
+          "publisher": "The Reporter Ethiopia",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9xOWpkV0FtVmdXNERnOEZFWVBZakZzQ3E3YVA0Z0VkejM1c0NwV3FmS3ViRkJCeFpaRTJ3Q012b3lwV09JbEVVaVlhT3I1ODZFaEVpRA?oc=5"
+        }
+      ]
+    },
+    "fc1fcbe37d7d42d0c6dd": {
+      "id": "fc1fcbe37d7d42d0c6dd",
+      "from": "raya",
+      "to": "gpx egypt",
+      "type": "acquisition",
+      "first_seen": "2026-12-11",
+      "sources": [
+        {
+          "title": "Raya agrees to buy GPX Egypt data centres for $145m",
+          "publisher": "Utilities Middle East",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9yMkZONUZONDdqZ3M2aWZ2dmYxQUV0MGRCbGxZTkdnc1ViTE4xb3M1alEyaWZZMmpzWXZPMWFPd0hiajRPNUVsX191U3liTXFyZnlNbXlseUNGbk9jZUo3TmF3VHRkQQ?oc=5"
+        }
+      ]
+    },
+    "27e5853b3bad85ef94ea": {
+      "id": "27e5853b3bad85ef94ea",
+      "from": "holley technology",
+      "to": "beluluane",
+      "type": "equity_funding",
+      "first_seen": "2026-12-11",
+      "sources": [
+        {
+          "title": "Industrializar Moçambique: Holley Technology investe 20 milhões de dólares em Beluluane",
+          "publisher": "Integrity Magazine",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ZeHYxX0h6aWtUZ0tsbGxOSXVpOV9ZUWp1NUFIU1ZidG9aU2FwRkpHUHlrQzd5SktRNXBsNVdacXRhQzVoUHpOcExCVkd5c0hBd0EtcFJUbVlvUQ?oc=5"
+        }
+      ]
+    },
+    "2abf16108de8c809e790": {
+      "id": "2abf16108de8c809e790",
+      "from": "nbc",
+      "to": "absa bank tanzania",
+      "type": "acquisition",
+      "first_seen": "2026-12-11",
+      "sources": [
+        {
+          "title": "NBC to acquire Absa Bank Tanzania in group merger deal",
+          "publisher": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNS1p5VFBzNG9xVW82UFNhUktMQnhUZXRVWnJoRGxXN3lXdDkwajN3d2dTNmNMT0dvWnVIeVk2MVBRY1NfbzhLWlVZUEMyUkoxTlo5bXEyZFZVVENWUFM3VFh3RmZaMW5KX0FiNUJzOVJuS04xTjFESk9hMFpKazBpWUFJNGMtSTI3OHBQcjlNYTh2N3I2QkpDZ3MwMHk4QTZSd3pLbFkydVhNaGpUWkJZbjRnYjEyb0k?oc=5"
+        },
+        {
+          "title": "NBC to acquire Absa Bank Tanzania in major deal",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUlpmSGVxM1AtQk1XTnd6UzJ1Q1ZlWFpkeTJJTUJqSmNkM1Y4aDZCQlRhaS1CWlJDLVUwLVFGY2FVSF9hQ09RLXZfak5CMHhFaGxyZ3p5eUpvaVIxb3NTSXlyamk0LWhuei0za21FVXYwRUxJM2MtdkVNaVRPTGVHaXoyM2hjWEJHa0cyOGtwLTQ0ZFlFUFpoeVc0c0NGbHFnS04tNUcwenJJSHI3YkdXSWtJUEpLdw?oc=5"
+        },
+        {
+          "title": "NBC to acquire Absa Bank Tanzania in group merger deal By Investing.com",
+          "publisher": "Investing.com India",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUHFqTnYybTU3YXhkNlV3Mmg1OHBCV3VialRXYTNwdXZzU0RzQ05pRER5V2dqZExMRUdnMEN4NEZPajVZMVpDU0tIM3ZtaTE3WnBla1BQaEkyTVlQUllyMnBlMC14ZDZEb3lkNkZGZ2FkSjBaMjdvOW9mbkJRY19TTlB2a1FLdUpzLVBjNHRkZzJ4OWVFdnFEQWpvWU40dFMtdmM3Q2dTd1VPQ2djdWw1R2NnblUxUQ?oc=5"
+        }
+      ]
+    },
+    "24e30a60a1c5cfa2431e": {
+      "id": "24e30a60a1c5cfa2431e",
+      "from": "marula mining",
+      "to": "enhancing kinusi copper project",
+      "type": "acquisition",
+      "first_seen": "2026-12-11",
+      "sources": [
+        {
+          "title": "Marula Mining Finalizes Acquisition of Rio Ashanti, Enhancing Kinusi Copper Project to 173.5 km² in Tanzania",
+          "publisher": "Kalkine Media",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNcktGYlJXblJTMW9vQmhzRnRoRk41cGlITFRBald2cnJkaWtyX3dkN1AwQ3BkS1VHUUIxb1BDWVd2S3VIa2MzZExHdzNLVl8yWFA1MGtLdEE1Y3Vka2NXZDE1STFfSUVuM255RlRYeTRMVTJVOTl1dlYxdWhyOENUUGFZODdkY1JfY1NMMmwtdVlpTmtBZmdJQXlGZEg3RDNNZEZvT3ZBTWQyXzlPbmh1ZXRnWWJTZFpHTFhIQlpVcXF6MElvbWdyVDUtZnEtdHhoY3NmQVgyTDFKakFuV0lUVGdKWTJTYW9q?oc=5"
+        }
+      ]
+    },
+    "431d73bcbbc9b28cd0d7": {
+      "id": "431d73bcbbc9b28cd0d7",
+      "from": "redefine",
+      "to": "pan africa shopping centre",
+      "type": "acquisition",
+      "first_seen": "2024-05-13",
+      "sources": [
+        {
+          "title": "Redefine acquires Pan Africa Shopping Centre in Alexandra",
+          "publisher": "Property Wheel",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNX0hhRm9nNWVUXzRMajNyLVoxSTFvM3pSYXljX3llSjYxNTlhcVFJc2ZtbFJKQkh3V1U3SnVDU19BcU9jenpkaXVLbUh3djRkU1FSY0VBdkw0NHZEcDM2dmEwcWRZZTh2enNuMHZSTUwxZ1FWYXJWYVpLdzh1d24xN2Y2aU1jbUZYTzdRWXVrRjJGeGlYX0pObnhB?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-11T07:16:23.036766+00:00"
+  "updated_at": "2026-12-11T21:21:18.361349+00:00"
 }

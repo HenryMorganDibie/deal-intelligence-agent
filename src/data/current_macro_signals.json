@@ -1933,12 +1933,12 @@
     "ST": {
       "country_code": "ST",
       "country_name": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
-      "fetched_at": "2026-12-03T04:20:10Z",
-      "generated_at": "2026-12-03T04:20:10.266352Z",
+      "fetched_at": "2026-12-11T21:19:16Z",
+      "generated_at": "2026-12-11T21:19:16.410072Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-02",
+          "as_of_period": "2026-12-11",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1947,7 +1947,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "STN per USD",
-          "value": 22.5236
+          "value": 22.6708
         },
         {
           "as_of_period": "2026-05",
@@ -1962,8 +1962,6 @@
           "value": 20.984
         }
       ],
-      "retained": true,
-      "retained_since": "2026-12-03T04:20:10Z",
       "source": "Africa API (source attribution retained per observation)",
       "source_url": "https://africa-api.com/docs/signals",
       "status": "available"
@@ -2413,11 +2411,11 @@
       "status": "available"
     }
   },
-  "countries_failed": 6,
-  "countries_kept_from_this_week": 47,
+  "countries_failed": 5,
+  "countries_kept_from_this_week": 48,
   "countries_refreshed": 1,
   "countries_requested": 54,
-  "generated_at": "2026-12-10T20:05:51Z",
+  "generated_at": "2026-12-11T21:20:21Z",
   "source": "Africa API country signals endpoint",
   "source_url": "https://africa-api.com/docs/signals",
   "unused_by_country": {
@@ -10920,6 +10918,172 @@
           "name": null,
           "unit": "subscriptions_per_100_people",
           "value": 46.61523695,
+          "why": "metric not used"
+        }
+      ]
+    },
+    "ST": {
+      "other_fields": [
+        "commodity_benchmarks",
+        "country",
+        "disaster_alerts",
+        "government",
+        "market_snapshots",
+        "trade"
+      ],
+      "other_fx_quote_currencies": [],
+      "skipped_observations": [
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "pm25_air_pollution_ug_per_m3",
+          "name": null,
+          "unit": "micrograms_per_cubic_meter",
+          "value": 15.11953353,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2026-12-08",
+          "frequency": "ad_hoc",
+          "metric_key": "precipitation_30d_mm",
+          "name": null,
+          "unit": "millimeters",
+          "value": 177.79,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2026-12-08",
+          "frequency": "ad_hoc",
+          "metric_key": "precipitation_7d_mm",
+          "name": null,
+          "unit": "millimeters",
+          "value": 55.06,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2026-12-08",
+          "frequency": "ad_hoc",
+          "metric_key": "relative_humidity_latest_pct",
+          "name": null,
+          "unit": "percent",
+          "value": 76.61,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2026-12-08",
+          "frequency": "ad_hoc",
+          "metric_key": "temperature_2m_latest_c",
+          "name": null,
+          "unit": "celsius",
+          "value": 28.15,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "current_account_balance_pct_gdp",
+          "name": null,
+          "unit": "percent",
+          "value": -6.1,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "access_to_clean_fuels_pct",
+          "name": null,
+          "unit": "percent",
+          "value": 7.0,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "hydro_capacity_mw",
+          "name": null,
+          "unit": "mw",
+          "value": 1.92,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "offgrid_renewable_capacity_mw",
+          "name": null,
+          "unit": "mw",
+          "value": 0.01,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "renewable_capacity_total_mw",
+          "name": null,
+          "unit": "mw",
+          "value": 5.13,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "solar_capacity_mw",
+          "name": null,
+          "unit": "mw",
+          "value": 1.71,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2025",
+          "frequency": "annual",
+          "metric_key": "non_state_conflict_dyads_total",
+          "name": null,
+          "unit": "dyads",
+          "value": 0.0,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2025",
+          "frequency": "annual",
+          "metric_key": "one_sided_violence_dyads_total",
+          "name": null,
+          "unit": "dyads",
+          "value": 0.0,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2025",
+          "frequency": "annual",
+          "metric_key": "organized_violence_deaths_estimate",
+          "name": null,
+          "unit": "deaths",
+          "value": 0.0,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": "2025",
+          "frequency": "annual",
+          "metric_key": "state_based_conflict_dyads_total",
+          "name": null,
+          "unit": "dyads",
+          "value": 0.0,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "fixed_broadband_subscriptions_per_100",
+          "name": null,
+          "unit": "subscriptions_per_100_people",
+          "value": 2.99402215,
+          "why": "metric not used"
+        },
+        {
+          "as_of_period": null,
+          "frequency": "annual",
+          "metric_key": "mobile_subscriptions_per_100",
+          "name": null,
+          "unit": "subscriptions_per_100_people",
+          "value": 62.43674003,
           "why": "metric not used"
         }
       ]
