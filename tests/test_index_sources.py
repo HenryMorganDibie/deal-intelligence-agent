@@ -109,3 +109,27 @@ def test_zimbabwe_and_victoria_falls_all_share_indices_use_the_percentage_as_a_f
     row = s.parse_vfex_index(ZSEH)
     assert (row["exchange"], row["level"], row["date"], row["chg_1d"]) == ("vfex", 260.86, "2026-12-10", 0.005706)
     assert s.parse_zse_index({"data": []}) is None and s.parse_vfex_index("x") is None
+
+
+ESE_PAGE = ('<span><strong class="name">ESE All Share Index</strong>: <span\n class="green">502.65&nbsp; <i class="fa '
+            'fa-chevron-up"></i></span></span> <span><strong class="name">ESE Market Capitalisation (SZL)</strong>')
+
+SGBV_PAGE = """<div id="orange" class="fl"><span style="color:#FFFFFF"> Séance du Jeudi :</span>
+<center><h2> 10  Décembre 2026</h2></center></div>
+series : [{ type: 'line', name : 'Dzair Indice', data : [[1796169600000,3818.4],[1796342400000,3821.712]] }]
+<div id="indice-var"><span class="black">0,00 %</span> <img src="e.png" />
+<span>
+3 821,712</span></div>"""
+
+
+def test_eswatini_all_share_level_is_read_from_the_home_page_and_dated_by_the_caller():
+    assert s.parse_ese(ESE_PAGE, "2026-12-10") == {"exchange": "ese", "name": "ESE ASI", "level": 502.65,
+                                                   "chg_1d": None, "date": "2026-12-10", "source": "ESE official"}
+    assert s.parse_ese("<html></html>", "2026-12-10") is None
+
+
+def test_algiers_index_level_date_and_change_from_the_chart_series():
+    row = s.parse_sgbv_index(SGBV_PAGE)
+    assert (row["exchange"], row["level"], row["date"]) == ("sgbv", 3821.71, "2026-12-10")
+    assert round(row["chg_1d"], 6) == round(3821.712 / 3818.4 - 1, 6)
+    assert s.parse_sgbv_index("<html></html>") is None

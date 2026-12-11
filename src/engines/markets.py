@@ -98,8 +98,8 @@ EXCHANGES: dict[str, Exchange] = {e.key: e for e in (
     Exchange("vfex", "Victoria Falls Stock Exchange", "ZW", "USD", "vfex", "VFEX ASI", source="vfex"),
     Exchange("bvmac", "BVMAC (Central African regional exchange)", "GA", "XAF", "bvmac", "", source="bvmac"),
     Exchange("bodiva", "BODIVA (Angola)", "AO", "AOA", "bodiva", "", source="bodiva"),
-    Exchange("sgbv", "Algiers Stock Exchange", "DZ", "DZD", "sgbv", "", source="sgbv"),
-    Exchange("ese", "Eswatini Stock Exchange", "SZ", "SZL", "ese", "", source="ese"),
+    Exchange("sgbv", "Algiers Stock Exchange", "DZ", "DZD", "sgbv", "DZAIRINDEX", source="sgbv"),
+    Exchange("ese", "Eswatini Stock Exchange", "SZ", "SZL", "ese", "ESE ASI", source="ese"),
     Exchange("merj", "MERJ Exchange (Seychelles)", "SC", "USD", "merj", "", source="merj"),
 )}
 _BY_SLUG = {e.slug: e for e in EXCHANGES.values()}

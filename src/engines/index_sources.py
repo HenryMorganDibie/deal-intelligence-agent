@@ -8,6 +8,8 @@ index table) went down for maintenance on 29 October 2026.
   MSE ASI    the Malawi exchange's index table (MASI open and close)   mse.co.mw
   USE ASI    the Uganda exchange's delayed-data feed (ALSI level)      use.or.ug
   SEM ASI    the Mauritius exchange's home page (SEM-ASI level)        stockexchangeofmauritius.com
+  ESE ASI    the Eswatini exchange's home page (All Share level)       ese.co.sz
+  DZAIRINDEX the Algiers exchange's home page (level, chart series)    sgbv.dz
   BSE DCI    the exchange's own index-chart API (daily history)        apis.bse.co.bw
   ZSE ASI,   the exchanges' own indices API (close, % change, date)    ds88jcmqc11je.cloudfront.net
   VFEX ASI
@@ -40,6 +42,8 @@ MSE_HOME = "https://www.mse.co.mw/"
 USE_DATA = "https://www.use.or.ug/api/delayed-data"
 SEM_HOME = "https://www.stockexchangeofmauritius.com/"
 SIKA_INDICES = "https://www.sikafinance.com/marches/indices_afrique"
+ESE_HOME = "https://www.ese.co.sz/"
+SGBV_HOME = "https://www.sgbv.dz/"
 BSE_INDEX_CHART = "https://apis.bse.co.bw/api/v1/index-chart"          # the endpoint bse.co.bw's own chart script calls
 ZSE_INDICES = "https://ds88jcmqc11je.cloudfront.net/api/fetch/indices?exchange=ZSE"   # the one zse.co.zw's page calls
 VFEX_INDICES = "https://ds88jcmqc11je.cloudfront.net/api/fetch/indices?exchange=VFEX"  # as its price sheet already does
@@ -160,6 +164,40 @@ def parse_sika_indices(page: str) -> list[dict]:
     return out
 
 
+_ESE_ASI = re.compile(r"ESE All Share Index</strong>\s*:\s*<span[^>]*>\s*([\d,.]+)")
+
+
+def parse_ese(page: str, day: str) -> Optional[dict]:
+    m = _ESE_ASI.search(page or "")
+    return _row("ese", "ESE ASI", _num(m.group(1)), day, None, "ESE official") if m else None
+
+
+_FR_MONTH = {m: i for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+                                         "septembre", "octobre", "novembre", "décembre"], 1)}
+_SGBV_LEVEL = re.compile(r'id="indice-var">.*?<span>\s*([\d\s.,\xa0]+?)\s*</span>', re.S)
+_SGBV_SESSION = re.compile(r"Séance du[^<]*</span>\s*<center><h2>\s*(\d{1,2})\s+([^\W\d_]+)\s+(\d{4})", re.S)
+_SGBV_SERIES = re.compile(r"name\s*:\s*'Dzair Indice'.*?data\s*:\s*\[(.*?)\]\s*\}", re.S)
+
+
+def parse_sgbv_index(page: str) -> Optional[dict]:
+    """DZAIRINDEX: the level shown beside the chart, dated by the session banner; the change is the last step of the
+    chart's own series (the page prints it as a bare percentage with no sign)."""
+    lvl, ses = _SGBV_LEVEL.search(page or ""), _SGBV_SESSION.search(page or "")
+    month = _FR_MONTH.get(ses.group(2).lower().replace("fevrier", "février").replace("aout", "août")
+                          .replace("decembre", "décembre")) if ses else None
+    level = _num(re.sub(r"[\s\xa0]", "", lvl.group(1)).replace(",", ".")) if lvl else None
+    if not (level and month):
+        return None
+    chg = None
+    series = _SGBV_SERIES.search(page)
+    if series:
+        pts = [float(v) for v in re.findall(r"\[\d+,\s*([\d.]+)\]", series.group(1))]
+        if len(pts) > 1 and pts[-1] and abs(pts[-1] - level) < 0.01 and pts[-2]:
+            chg = level / pts[-2] - 1
+    return _row("sgbv", "DZAIRINDEX", level, f"{int(ses.group(3)):04d}-{month:02d}-{int(ses.group(1)):02d}", chg,
+                "SGBV official")
+
+
 def parse_bse_index(data: object) -> Optional[dict]:
     """The Domestic Company Index from the exchange's index-chart response: the last two history points give the
     level, its date and the one-session change (a repeated level is a day without trading, so the change is 0)."""
@@ -265,6 +303,8 @@ def official_indices(client: httpx.Client, today: date, previous: Optional[list[
         lambda: bare(parse_use_index, lambda: _json(client, USE_DATA), 7, 12),              # 10:00-15:00 EAT
         lambda: bare(parse_sem, lambda: _page(client, SEM_HOME), 6, 10),                    # 10:00-13:30 MUT
         lambda: parse_sika_indices(_page(client, SIKA_INDICES)),
+        lambda: bare(parse_ese, lambda: _page(client, ESE_HOME), 7, 13),                    # 09:00-15:00 SAST
+        lambda: parse_sgbv_index(_page(client, SGBV_HOME)),
         lambda: parse_bse_index(_post_json(client, BSE_INDEX_CHART)),
         lambda: parse_zse_index(_json(client, ZSE_INDICES)),
         lambda: parse_vfex_index(_json(client, VFEX_INDICES)),
