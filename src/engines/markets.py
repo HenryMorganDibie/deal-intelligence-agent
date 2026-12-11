@@ -95,7 +95,7 @@ EXCHANGES: dict[str, Exchange] = {e.key: e for e in (
     Exchange("zse", "Zimbabwe Stock Exchange", "ZW", "ZWG", "zse", "ZSE ASI"),
     Exchange("use", "Uganda Securities Exchange", "UG", "UGX", "use", "USE ASI", source="use"),
     Exchange("esx", "Ethiopian Securities Exchange", "ET", "ETB", "esx", "", source="esx"),
-    Exchange("vfex", "Victoria Falls Stock Exchange", "ZW", "USD", "vfex", "", source="vfex"),
+    Exchange("vfex", "Victoria Falls Stock Exchange", "ZW", "USD", "vfex", "VFEX ASI", source="vfex"),
     Exchange("bvmac", "BVMAC (Central African regional exchange)", "GA", "XAF", "bvmac", "", source="bvmac"),
     Exchange("bodiva", "BODIVA (Angola)", "AO", "AOA", "bodiva", "", source="bodiva"),
     Exchange("sgbv", "Algiers Stock Exchange", "DZ", "DZD", "sgbv", "", source="sgbv"),

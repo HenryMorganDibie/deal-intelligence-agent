@@ -8,6 +8,9 @@ index table) went down for maintenance on 29 October 2026.
   MSE ASI    the Malawi exchange's index table (MASI open and close)   mse.co.mw
   USE ASI    the Uganda exchange's delayed-data feed (ALSI level)      use.or.ug
   SEM ASI    the Mauritius exchange's home page (SEM-ASI level)        stockexchangeofmauritius.com
+  BSE DCI    the exchange's own index-chart API (daily history)        apis.bse.co.bw
+  ZSE ASI,   the exchanges' own indices API (close, % change, date)    ds88jcmqc11je.cloudfront.net
+  VFEX ASI
   BRVM-CI,   sikafinance's African indices table (level, change,       sikafinance.com
   TUNINDEX   date); its other rows stopped with the listing site
 
@@ -37,6 +40,9 @@ MSE_HOME = "https://www.mse.co.mw/"
 USE_DATA = "https://www.use.or.ug/api/delayed-data"
 SEM_HOME = "https://www.stockexchangeofmauritius.com/"
 SIKA_INDICES = "https://www.sikafinance.com/marches/indices_afrique"
+BSE_INDEX_CHART = "https://apis.bse.co.bw/api/v1/index-chart"          # the endpoint bse.co.bw's own chart script calls
+ZSE_INDICES = "https://ds88jcmqc11je.cloudfront.net/api/fetch/indices?exchange=ZSE"   # the one zse.co.zw's page calls
+VFEX_INDICES = "https://ds88jcmqc11je.cloudfront.net/api/fetch/indices?exchange=VFEX"  # as its price sheet already does
 
 # sikafinance row name -> (exchange, index name as stored)
 _SIKA_NAMES = {"BRVM COMPOSITE": ("brvm", "BRVM-CI"), "TUNINDEX": ("bvmt", "TUNINDEX")}
@@ -154,6 +160,43 @@ def parse_sika_indices(page: str) -> list[dict]:
     return out
 
 
+def parse_bse_index(data: object) -> Optional[dict]:
+    """The Domestic Company Index from the exchange's index-chart response: the last two history points give the
+    level, its date and the one-session change (a repeated level is a day without trading, so the change is 0)."""
+    try:
+        blocks = data["message"]                                    # type: ignore[index]
+        series = next(ix for b in blocks for ix in b["indices"]["data"] if ix.get("indexname") == "DCI")["history"]
+        pts = [(h["date"], float(h["price"])) for h in series if h.get("date") and h.get("price")]
+    except (KeyError, TypeError, ValueError, StopIteration, IndexError):
+        return None
+    if not pts:
+        return None
+    pts.sort()
+    (day, level), prev = pts[-1], (pts[-2][1] if len(pts) > 1 else None)
+    return _row("bse", "BSE DCI", level, day, (level / prev - 1) if prev else None, "BSE official")
+
+
+def _zseh_index(data: object, api_name: str, exchange: str, name: str, source: str) -> Optional[dict]:
+    """One index from the Zimbabwe exchanges' indices response (close, the day's percentage change, [y, m, d])."""
+    try:
+        r = next(x for x in data["data"] if str(x.get("index")).upper() == api_name)   # type: ignore[index]
+        y, m, d = r["latestDate"]
+        return _row(exchange, name, float(r["close"]), f"{int(y):04d}-{int(m):02d}-{int(d):02d}",
+                    float(r["percentageChange"]) / 100, source)
+    except (KeyError, TypeError, ValueError, StopIteration):
+        return None
+
+
+def parse_zse_index(data: object) -> Optional[dict]:
+    """ZSE's ALL SHARE index."""
+    return _zseh_index(data, "ALL SHARE", "zse", "ZSE ASI", "ZSE official")
+
+
+def parse_vfex_index(data: object) -> Optional[dict]:
+    """The Victoria Falls exchange's ALLSHARE index, from the same API family as its price sheet."""
+    return _zseh_index(data, "VFEX ALLSHARE", "vfex", "VFEX ASI", "VFEX official")
+
+
 def with_change_from_previous(row: dict, previous: Optional[dict]) -> dict:
     """A level with no published change: if it equals the previous official level, the exchange did not trade (a
     holiday), so the previous row stands; otherwise the change is taken from it when it was official and at most
@@ -180,6 +223,15 @@ def _json(client: httpx.Client, url: str) -> object:
     try:
         return r.json()
     except (ValueError, json.JSONDecodeError):
+        return None
+
+
+def _post_json(client: httpx.Client, url: str, body: Optional[dict] = None) -> object:
+    """The JSON a site's own script gets from POSTing to its API; None on any failure."""
+    try:
+        r = client.post(url, json=body, headers={"Accept": "application/json"})
+        return r.json() if r.status_code == 200 else None
+    except (httpx.HTTPError, ValueError, json.JSONDecodeError, AttributeError):
         return None
 
 
@@ -213,6 +265,9 @@ def official_indices(client: httpx.Client, today: date, previous: Optional[list[
         lambda: bare(parse_use_index, lambda: _json(client, USE_DATA), 7, 12),              # 10:00-15:00 EAT
         lambda: bare(parse_sem, lambda: _page(client, SEM_HOME), 6, 10),                    # 10:00-13:30 MUT
         lambda: parse_sika_indices(_page(client, SIKA_INDICES)),
+        lambda: parse_bse_index(_post_json(client, BSE_INDEX_CHART)),
+        lambda: parse_zse_index(_json(client, ZSE_INDICES)),
+        lambda: parse_vfex_index(_json(client, VFEX_INDICES)),
     ]
     out: dict[str, dict] = {}
     for job in jobs:

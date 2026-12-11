@@ -84,3 +84,28 @@ def test_level_only_sources_are_not_read_during_the_session(monkeypatch):
     assert s.NGX_SNAPSHOT not in calls                   # 11:00 in Lagos: NGX is trading
     rows = s.official_indices(None, tuesday, now=datetime(2026, 11, 17, 17, 23, tzinfo=timezone.utc))
     assert [(r["exchange"], r["date"]) for r in rows] == [("ngx", "2026-11-17")]
+
+
+BSE_CHART = {"message": [{"indices": {"data": [
+    {"indexname": "FCI", "history": [{"price": 4772.2, "date": "2026-12-10"}]},
+    {"indexname": "DCI", "history": [{"price": 11250.0, "date": "2026-12-08"}, {"price": 11266.51, "date": "2026-12-09"},
+                                     {"price": 11266.51, "date": "2026-12-10"}]}]}}]}
+
+ZSEH = {"status": "success", "data": [
+    {"index": "ZSE TOP 10", "latestDate": [2026, 12, 10], "close": 520.55, "percentageChange": 0.5563},
+    {"index": "ALL SHARE", "latestDate": [2026, 12, 10], "close": 530.02, "percentageChange": 0.4454},
+    {"index": "VFEX ALLSHARE", "latestDate": [2026, 12, 10], "close": 260.86, "percentageChange": 0.5706}]}
+
+
+def test_botswana_dci_comes_from_the_exchange_index_chart_with_a_zero_change_on_a_flat_day():
+    assert s.parse_bse_index(BSE_CHART) == {"exchange": "bse", "name": "BSE DCI", "level": 11266.51,
+                                            "chg_1d": 0.0, "date": "2026-12-10", "source": "BSE official"}
+    assert s.parse_bse_index({"message": []}) is None and s.parse_bse_index(None) is None
+
+
+def test_zimbabwe_and_victoria_falls_all_share_indices_use_the_percentage_as_a_fraction():
+    assert s.parse_zse_index(ZSEH) == {"exchange": "zse", "name": "ZSE ASI", "level": 530.02, "chg_1d": 0.004454,
+                                       "date": "2026-12-10", "source": "ZSE official"}
+    row = s.parse_vfex_index(ZSEH)
+    assert (row["exchange"], row["level"], row["date"], row["chg_1d"]) == ("vfex", 260.86, "2026-12-10", 0.005706)
+    assert s.parse_zse_index({"data": []}) is None and s.parse_vfex_index("x") is None
