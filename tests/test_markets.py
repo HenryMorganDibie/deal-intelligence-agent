@@ -615,3 +615,15 @@ def test_implausible_day_move_never_heads_the_movers():
     assert plausible_day_move({"chg_1d": 0.1452}) and plausible_day_move({"chg_1d": -0.2}) and plausible_day_move({"chg_1d": None})
     assert not plausible_day_move({"chg_1d": 5.45})          # BGFI Holding on BVMAC: +545% in a day, a bad print
     assert not plausible_day_move({"chg_1d": -0.8})
+
+
+def test_rwanda_index_is_estimated_from_its_constituents_and_flagged_as_an_estimate():
+    shares = {"BK": 930571429, "BRL": 1028607143, "EQTY": 3773633333, "KCB": 3213400000, "MTNR": 1351285714, "IMR": 1515652174}
+    before = [{"symbol": k, "name": k, "price": 100.0, "shares": v, "date": "2026-12-09"} for k, v in shares.items()]
+    after = [{**q, "price": 101.0 if q["symbol"] == "BK" else 100.0, "date": "2026-12-10"} for q in before]
+    snap = {"quotes": {"rse": after}, "indices": []}
+    markets.chain_indices(snap, [{"exchange": "rse", "name": "RSE ASI", "level": 269.94, "date": "2026-12-09",
+                                  "base_date": "2026-10-28", "estimated": True}], {"rse": before})
+    (row,) = snap["indices"]
+    assert row["estimated"] and row["base_date"] == "2026-10-28" and row["date"] == "2026-12-10"
+    assert row["level"] > 269.94 and row["source"] == "Estimated from constituent prices"

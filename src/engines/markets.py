@@ -919,9 +919,12 @@ def yahoo_indices(today: Optional[date] = None) -> list[dict]:
 
 # Cap-weighted all-share indices carried forward from their last official close by the combined value of their own
 # shares, while their published levels are unavailable. Kept to the exchanges where this reproduced the official
-# daily move to within 0.3 percentage points (28 October 2026: NGX ASI -0.455% against -0.44%); BRVM, Zimbabwe,
-# Mauritius and Rwanda were further off and keep their last official level, shown with its date.
-ESTIMATED_INDICES = {"ngx", "nse", "gse", "bvc", "luse", "mse", "dse"}
+# daily move to within 0.3 percentage points (28 October 2026: NGX ASI -0.455% against -0.44%); BRVM, Zimbabwe and
+# Mauritius were further off and keep their last official level, shown with its date. Rwanda's daily moves are
+# mostly zero (ten shares, price limits), so only the six-week drift since 28 October could be checked: nine
+# constituents carried the 267.53 level to 269.94 against a published 269.49, within 0.2%. It is shown as an
+# estimate, with its base date, until RSE's own level can be read.
+ESTIMATED_INDICES = {"ngx", "nse", "gse", "bvc", "luse", "mse", "dse", "rse"}
 _NOT_A_CONSTITUENT = re.compile(r"(?i)preference|\bpref\b|\bnotes?\b|\bbonds?\b|\betf\b|us dollar line")
 
 
