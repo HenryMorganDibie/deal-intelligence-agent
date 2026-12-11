@@ -428,6 +428,17 @@ def _pdf_text(client: httpx.Client, url: str, pages: int = 1) -> str:
     return " ".join((reader.pages[i].extract_text() or "") for i in range(min(pages, len(reader.pages))))
 
 
+_TARGET_HOME = re.compile(r"(?:Target(?:\s+Firm)?|Target\s+Company)\s+is\s+(?:a\s+|an\s+)?[^.]{0,120}?"
+                          r"(?:incorporated|registered|domiciled)[^.]{0,80}?\bin\s+(?:the\s+)?(?P<where>[A-Z][A-Za-z' ]{2,30})")
+
+
+def target_home(text: str) -> Optional[str]:
+    """Where a COMESA notice says the target is incorporated ("a Global Business Licence company in Mauritius"), kept
+    because the stored excerpt is too short to hold it and the party names rarely show a country."""
+    m = _TARGET_HOME.search(" ".join((text or "").split()))
+    return m.group("where").strip() if m else None
+
+
 def fetch_comesa(client: httpx.Client, seen: set[str]) -> list[dict]:
     items: dict[int, dict] = {}
     for term in ("merger", "notice", "decision", "summary", "statement", "acquisition"):
@@ -448,7 +459,8 @@ def fetch_comesa(client: httpx.Client, seen: set[str]) -> list[dict]:
         when = date_in_name(title) or date_in_name(url.rsplit("/", 1)[-1]) or date_in_text(text)
         out.append({"id": key, "authority": COMESA, "title": title, "parties": parties_from_title(title),
                     "date": when, "date_basis": "document" if when else None, "url": url,
-                    "excerpt": " ".join(text.split())[:400], "markets": sorted(COMESA_MEMBERS)})
+                    "excerpt": " ".join(text.split())[:400], "markets": sorted(COMESA_MEMBERS),
+                    **({"target_home": home} if (home := target_home(text)) else {})})
     return out
 
 

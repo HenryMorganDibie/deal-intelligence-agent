@@ -28,7 +28,7 @@ from urllib.parse import quote
 
 import httpx
 
-from src.data.africa_countries import COUNTRIES, Country, countries_in_text
+from src.data.africa_countries import COUNTRIES, Country, countries_in_text, get as get_country
 from src.engines import deals as deals_mod
 from src.engines.alpha_scorer import evidence_direction
 from src.engines.deterministic_engine import _match_rules, _source_credibility
@@ -318,7 +318,25 @@ def _clean_company(name: str) -> str:
     read as part of the name or reject."""
     name = _proper(str(name))
     name = _LEGAL_TAIL.sub("", name).strip(" ,")
+    # "Mining Co., Ltd": the comma ends the name for the extractor, which then reads the buyer as "Ltd".
+    name = re.sub(r",\s*(?=(?:Ltd|Limited|Inc|LLC|Plc|Corp|Co)\b)", " ", name)
     return name if re.search(r"\b[A-Za-z]\.[A-Za-z]\.$", name) else name.rstrip(".")
+
+
+_BRAND_BY = re.compile(r"\s+by\s+[A-Z]\w*(?=\s)")
+def _tidy_for_headline(name: str, *, brackets: bool = False) -> str:
+    """A party's name as the headline extractor can read it: a buyer's bracketed word keeps its letters ("Chinalco
+    (Xiong'an) Mining" otherwise yields the buyer "Co Ltd") and a hotel brand's "by Marriott" is not mistaken for the
+    seller. A target's brackets are left alone ("Traxtion (Mauritius) Limited" reads fine)."""
+    if brackets:
+        name = re.sub(r"\(([^)]*)\)", r"\1", name)
+    return re.sub(r"\s{2,}", " ", _BRAND_BY.sub("", name)).strip()
+
+
+def _target_home(filing: dict) -> Optional[str]:
+    """ISO2 of the country a COMESA notice says the target is incorporated in, when the party names show none."""
+    found = countries_in_text(str(filing.get("target_home") or ""))
+    return found[0].iso2 if len({c.iso2 for c in found}) == 1 else None
 
 
 _COMESA_BY = re.compile(r"Proposed\s+(?:Acquisition|Merger)\s+(?:of\s+Control\s+of\s+)?(?:involving\s+)?"
@@ -408,6 +426,11 @@ def regulatory_items(days: int = 90, today: Optional[date] = None) -> list[dict]
                 continue                                          # a global deal that merely filed with COMESA
             found = countries_in_text(f"{acquirer} {target}")
             hint = found[0].iso2 if len({c.iso2 for c in found}) == 1 else None
+            home = None if hint else _target_home(f)
+            if home:
+                # The extractor does not place a deal on a hint alone, so the incorporation country the notice
+                # gives for the target goes into the headline: "Stratton Africa Holdings Limited (Mauritius)".
+                hint, target = home, f"{target} ({get_country(home).name})"
         elif authority == mf.NAMIBIA:
             if not (deals_mod._african_party([acquirer, target]) or _NAMIBIAN_LINK.search(
                     f"{f.get('acquirer')} {f.get('target')} {f.get('title')}")):
@@ -415,6 +438,7 @@ def regulatory_items(days: int = 90, today: Optional[date] = None) -> list[dict]
         elif authority != mf.KENYA and not (deals_mod._african_party([acquirer, target]) or
                                             all(_LOCAL_FORM.search(n) for n in (acquirer, target))):
             continue                                              # a global deal that merely filed here
+        acquirer, target = _tidy_for_headline(acquirer, brackets=True), _tidy_for_headline(target)
         assets = re.search(r"(?i)\b(certain|the)\s+assets\s+of\b", f.get("excerpt", ""))
         if assets:
             target = f"{target} assets"

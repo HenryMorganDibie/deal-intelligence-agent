@@ -117,3 +117,35 @@ def test_namibian_shelf_companies_farms_and_global_deals_are_left_out(monkeypatc
         _nacc("Boliden AB", "Nexa Resources S.A."),
     ])
     assert mf.regulatory_items(today=date(2026, 12, 10)) == []
+
+
+def test_a_buyer_with_a_bracketed_word_and_a_comma_before_ltd_is_read_whole(monkeypatch):
+    """"Chinalco (Xiong'an) Mining Co., Ltd" used to be read as the buyer "Ltd"."""
+    _snap(monkeypatch, [_nacc("Chinalco (Xiong’an) Mining Co., Ltd", "Opuwo Cobalt Holdings (Proprietary) Limited")])
+    deal = mf.to_deals(mf.regulatory_items(today=date(2026, 12, 10)))[0]
+    assert deal["buyer"] == "Chinalco Xiong’an Mining Co. Ltd" and deal["target"] == "Opuwo Cobalt Holdings"
+
+
+def test_a_hotel_brand_is_not_read_as_the_seller_and_protea_is_not_tea(monkeypatch):
+    _snap(monkeypatch, [_nacc("Frans Indongo Investment Trust", "Protea Hotel by Marriott Pelican Bay")])
+    deal = mf.to_deals(mf.regulatory_items(today=date(2026, 12, 10)))[0]
+    assert deal["target"] == "Protea Hotel Pelican Bay" and deal["sector"] == "hospitality"
+    assert deals_mod.classify_sector("Protea Hotel") != "agriculture"
+    assert deals_mod.classify_sector("Kenya tea estate sold") == "agriculture"
+
+
+def test_comesa_deal_is_placed_in_the_country_the_notice_gives_for_the_target(monkeypatch):
+    row = _comesa("Website Notice - Binga HoldCo Limited and Stratton Africa Holdings Limited",
+                  "Notice of Inquiry into the Proposed Acquisition by Binga HoldCo Limited of Stratton Africa "
+                  "Holdings Limited It is hereby notified", parties=["Binga HoldCo Limited", "Stratton Africa Holdings Limited"])
+    _snap(monkeypatch, [{**row, "target_home": "Mauritius"}])
+    (item,) = mf.regulatory_items(today=date(2026, 12, 10))
+    assert item["title"].startswith("Binga HoldCo Limited to acquire Stratton Africa Holdings Limited (Mauritius)")
+    deal = mf.to_deals([item])[0]
+    assert deal["country"] == "MU" and deal["target"] == "Stratton Africa Holdings Limited"
+
+
+def test_target_home_reads_the_incorporation_country_from_a_notice():
+    text = ("The Target Firm is a private company incorporated as a Global Business Licence company in Mauritius. "
+            "The Target Firm is active in the production and supply of wheat flour.")
+    assert filings.target_home(text) == "Mauritius" and filings.target_home("no such wording") is None

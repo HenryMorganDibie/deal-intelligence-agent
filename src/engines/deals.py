@@ -1032,7 +1032,7 @@ SECTORS: tuple[tuple[str, str], ...] = (
     ("oil_gas", r"(?<!non-)(?<!non )\boil\b|\bgas\b|petroleum|refinery|upstream|downstream|lng|crude|oilfield"),
     ("mining", r"mining|\bmine\b|gold|copper|lithium|cobalt|platinum|iron\s+ore|bauxite|manganese"),
     ("telecom", r"telecom|telco|mobile\s+operator|\bmtn\b|airtel|safaricom|vodacom|orange|fibre|fiber|data\s+cent(er|re)|tower"),
-    ("agriculture", r"agri|agritech|farm|food\s+security|cocoa|coffee|tea\b|fertili[sz]er|poultry|crop|dairy"),
+    ("agriculture", r"agri|agritech|farm|food\s+security|cocoa|coffee|\btea\b|fertili[sz]er|poultry|crop|dairy"),
     ("healthcare", r"health|hospital|pharma|clinic|medical|healthtech|diagnostic|drug"),
     ("logistics", r"logistics|delivery|freight|shipping|supply\s+chain|\bports?\b|trucking|courier|last-mile"),
     ("mobility", r"mobility|ride-hailing|electric\s+vehicle|\bevs?\b|motorbike|e-bike|transport"),
