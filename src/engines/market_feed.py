@@ -446,7 +446,8 @@ def regulatory_items(days: int = 90, today: Optional[date] = None) -> list[dict]
         title = f"{acquirer} {verb} {target}, {tail}"
         if any(o["title"] == title for o in out):
             continue                                              # the same notice published twice
-        out.append({"title": title, "snippet": f.get("excerpt", ""), "date": when,
+        snippet = f"{f.get('excerpt', '')} Target is active in {f['target_activity']}." if f.get("target_activity") else f.get("excerpt", "")
+        out.append({"title": title, "snippet": snippet, "date": when,
                     "publisher": authority, "url": f.get("url", ""), "country_hint": hint, "africa_source": True,
                     "feed": "regulatory filings"})
     return out

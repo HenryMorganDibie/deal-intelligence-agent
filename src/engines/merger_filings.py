@@ -439,6 +439,16 @@ def target_home(text: str) -> Optional[str]:
     return m.group("where").strip() if m else None
 
 
+_TARGET_ACTIVITY = re.compile(r"Target(?:\s+Firm)?\s+is\s+active\s+in\s+(?P<what>[^.]{5,160})")
+
+
+def target_activity(text: str) -> Optional[str]:
+    """What a COMESA notice says the target does ("the production and supply of wheat flour, maize, pasta, and
+    bran"), kept because a notice rarely states a sector and the stored excerpt is too short to hold this."""
+    m = _TARGET_ACTIVITY.search(" ".join((text or "").split()))
+    return m.group("what").strip() if m else None
+
+
 def fetch_comesa(client: httpx.Client, seen: set[str]) -> list[dict]:
     items: dict[int, dict] = {}
     for term in ("merger", "notice", "decision", "summary", "statement", "acquisition"):
@@ -460,7 +470,8 @@ def fetch_comesa(client: httpx.Client, seen: set[str]) -> list[dict]:
         out.append({"id": key, "authority": COMESA, "title": title, "parties": parties_from_title(title),
                     "date": when, "date_basis": "document" if when else None, "url": url,
                     "excerpt": " ".join(text.split())[:400], "markets": sorted(COMESA_MEMBERS),
-                    **({"target_home": home} if (home := target_home(text)) else {})})
+                    **({"target_home": home} if (home := target_home(text)) else {}),
+                    **({"target_activity": what} if (what := target_activity(text)) else {})})
     return out
 
 

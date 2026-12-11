@@ -149,3 +149,15 @@ def test_target_home_reads_the_incorporation_country_from_a_notice():
     text = ("The Target Firm is a private company incorporated as a Global Business Licence company in Mauritius. "
             "The Target Firm is active in the production and supply of wheat flour.")
     assert filings.target_home(text) == "Mauritius" and filings.target_home("no such wording") is None
+
+
+def test_comesa_notice_without_a_sector_takes_one_from_the_targets_stated_activity(monkeypatch):
+    text = "The Target Firm is active in the production and supply of wheat flour, maize, pasta, and bran. In the Common Market"
+    assert filings.target_activity(text) == "the production and supply of wheat flour, maize, pasta, and bran"
+    row = _comesa("Website Notice - Binga HoldCo Limited and Stratton Africa Holdings Limited",
+                  "Notice of Inquiry into the Proposed Acquisition by Binga HoldCo Limited of Stratton Africa Holdings "
+                  "Limited It is hereby notified", parties=["Binga HoldCo Limited", "Stratton Africa Holdings Limited"])
+    _snap(monkeypatch, [{**row, "target_home": "Mauritius",
+                         "target_activity": "the production and supply of wheat flour, maize, pasta, and bran"}])
+    deal = mf.to_deals(mf.regulatory_items(today=date(2026, 12, 10)))[0]
+    assert deal["sector"] == "manufacturing" and deal["country"] == "MU"

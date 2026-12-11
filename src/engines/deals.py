@@ -1044,7 +1044,7 @@ SECTORS: tuple[tuple[str, str], ...] = (
     ("education", r"edtech|education|school|university|learning"),
     ("media_tech", r"\bmedia\b|software|saas|\bai\b|artificial\s+intelligence|cloud|cybersecurity|gaming|streaming"),
     ("manufacturing", r"manufactur|cement|steel|factory|industrial|plastics|packaging|beverages?|brewer(?:y|ies)?|"
-                      r"bottl(?:er|ing)|textiles?|tobacco|food\s+(?:process\w*|manufactur\w*|producer)|tyres?|tires?"),
+                      r"bottl(?:er|ing)|textiles?|tobacco|food\s+(?:process\w*|manufactur\w*|producer)|tyres?|tires?|flour|pasta"),
     ("hospitality", r"hotel|hospitality|tourism|restaurant"),
 )
 _SECTOR_RE = [(name, re.compile(rf"(?:{pat})", re.IGNORECASE)) for name, pat in SECTORS]
