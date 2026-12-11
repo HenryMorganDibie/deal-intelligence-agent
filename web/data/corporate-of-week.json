@@ -1,40 +1,108 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T12:16:57.362188+00:00",
+  "updated_at": "2026-12-11T00:32:48.193584+00:00",
   "current": {
-    "company": "Putprop",
-    "company_url": "/companies?name=Putprop",
-    "headline": "Putprop public censure: JSE fines property firm R500 000",
-    "deal_type": "regulatory_action",
+    "company": "OCP",
+    "company_url": "/companies?name=OCP",
+    "headline": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+    "deal_type": "debt_restructuring",
     "amount_usd": null,
-    "country": "ZA",
-    "sector": "real_estate",
-    "announced": "2026-12-09",
-    "score": 53.9,
+    "country": "MA",
+    "sector": null,
+    "announced": "2026-12-10",
+    "score": 52.7,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: regulatory action",
-      "Event rule confidence: 0.93",
+      "Corporate signal: debt restructuring",
+      "Event rule confidence: 0.72",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "businessnewssouthafrica.co.za",
-        "title": "Putprop public censure: JSE fines property firm R500 000",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSGN1emZfTHQzekRNQ0RRNFkzdEU2R3lDMkJXVGQzcnBEWlNRTGpxRG9YTUhEMHhGdno4VTY0ZXh3aVdzMGNiQXhoS2VXV250SjJjekExNzJ6eks5NjNITFFfUHp0TkJxR3RLSktvRnh2YTRMSjhVekI5VG1oaXJrRnptVnJEWFVpdTM5OElvWnFwNUdWM3I5ajJ1TlQ3Z2tIZ3Y1NmJqNzV3M0hOT1A0QUY4SDkxd0pyTThLQzhUcm10UWFNMmhkSmE3Zw?oc=5",
-        "date": "2026-12-09",
+        "publisher": "Medias24",
+        "title": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3dvQjNOazVQLUFBUGlzR2NrbE1XN2JMYnVYQkYydHJFTzl2WUFOa1pOMW1udXdmVHZXMGF4UzNUZWFPS25NY2gxc2RzU0RSbU96Z1RWdDlFQTI1eThRTzRPSHZUeGRXUElNOVZKX1o0MUcwTFVGQ2tiV0tlX3dPaGdVN2l0ZFFzSERTZzJyZjVMRjZXblpIandUVjBHdWJQX0hwX1IwaU1sSmpON3U0?oc=5",
+        "date": "2026-12-10",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-03",
-    "period_end": "2026-12-09",
-    "selected_at": "2026-12-10T12:16:57.359770+00:00",
+    "period_start": "2026-12-04",
+    "period_end": "2026-12-10",
+    "selected_at": "2026-12-11T00:32:48.191059+00:00",
     "selection_version": 5,
     "companies": [
+      {
+        "company": "OCP",
+        "company_url": "/companies?name=OCP",
+        "headline": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+        "deal_type": "debt_restructuring",
+        "amount_usd": null,
+        "country": "MA",
+        "sector": null,
+        "announced": "2026-12-10",
+        "score": 52.7,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: debt restructuring",
+          "Event rule confidence: 0.72",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Medias24",
+            "title": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+            "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3dvQjNOazVQLUFBUGlzR2NrbE1XN2JMYnVYQkYydHJFTzl2WUFOa1pOMW1udXdmVHZXMGF4UzNUZWFPS25NY2gxc2RzU0RSbU96Z1RWdDlFQTI1eThRTzRPSHZUeGRXUElNOVZKX1o0MUcwTFVGQ2tiV0tlX3dPaGdVN2l0ZFFzSERTZzJyZjVMRjZXblpIandUVjBHdWJQX0hwX1IwaU1sSmpON3U0?oc=5",
+            "date": "2026-12-10",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-04",
+        "period_end": "2026-12-10",
+        "selected_at": "2026-12-11T00:32:48.191059+00:00",
+        "selection_version": 5
+      },
+      {
+        "company": "Olam",
+        "company_url": "/companies?name=Olam",
+        "headline": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+        "deal_type": "insider_activity",
+        "amount_usd": null,
+        "country": "GA",
+        "sector": null,
+        "announced": "2026-12-10",
+        "score": 48.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Direct Infos Gabon",
+            "title": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+            "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVHJseHdJeTNBQ0pObURPSVl5VVQ5TDgzR2NNWHVFOFZwYm9tSFllS0l4UkJtZHB3UU13R1p5QnF1SEt5QTVsdWk0RmZIaE5DVXZrSS1MVUtZc0swMjJSMjFKVHMxSkFHTmZ2cWg5bG5MZFdPcnJBWFExSURsaUJWUmktVU80djdEcVlyWW9JTEVFdzBJak9ody1qQV9Odw?oc=5",
+            "date": "2026-12-10",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-04",
+        "period_end": "2026-12-10",
+        "selected_at": "2026-12-11T00:32:48.191059+00:00",
+        "selection_version": 5
+      },
       {
         "company": "Putprop",
         "company_url": "/companies?name=Putprop",
@@ -44,7 +112,7 @@
         "country": "ZA",
         "sector": "real_estate",
         "announced": "2026-12-09",
-        "score": 53.9,
+        "score": 52.47,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-03",
-        "period_end": "2026-12-09",
-        "selected_at": "2026-12-10T12:16:57.359770+00:00",
+        "period_start": "2026-12-04",
+        "period_end": "2026-12-10",
+        "selected_at": "2026-12-11T00:32:48.191059+00:00",
         "selection_version": 5
       },
       {
@@ -78,7 +146,7 @@
         "country": "NG",
         "sector": "education",
         "announced": "2026-12-08",
-        "score": 54.87,
+        "score": 53.44,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-03",
-        "period_end": "2026-12-09",
-        "selected_at": "2026-12-10T12:16:57.359770+00:00",
+        "period_start": "2026-12-04",
+        "period_end": "2026-12-10",
+        "selected_at": "2026-12-11T00:32:48.191059+00:00",
         "selection_version": 5
       },
       {
@@ -112,7 +180,7 @@
         "country": "ZA",
         "sector": "energy",
         "announced": "2026-12-08",
-        "score": 54.57,
+        "score": 53.14,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,103 +200,37 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-03",
-        "period_end": "2026-12-09",
-        "selected_at": "2026-12-10T12:16:57.359770+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Lions Bay Resources",
-        "company_url": "/companies?name=Lions%20Bay%20Resources",
-        "headline": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
-        "deal_type": "distressed_asset",
-        "amount_usd": null,
-        "country": "ZA",
-        "sector": "mining",
-        "announced": "2026-12-07",
-        "score": 51.64,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: distressed asset",
-          "Event rule confidence: 0.95",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "TradingView",
-            "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
-            "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNZFJrUy0xZE5vd0JXVHY1OE1lbUU2R3BnMEY4VnpvVmlpWkFvRks0MG9rRzB0amJRcUpBZzFFaGduM0VqYUpHdVFsTHo1UjZULXdSS1ZNM0VXZl84NENkdkdBUGZaSFZQWGhsbGlkcjMyT2k1ZTFvMTFWM3RaSDUxWGQ0ME12VkFqRTFndzNWblIyUlQxMHU5TjJlQnFtV1UyV0tLYjM1d0ZOUzBxOFFKNW80c2llTi1IY3U0UmFmYzlpeC0yZkVwWGhRY3dhYng4Z2NXcXN0TVY0YUJxY1l6WlFibUZrOWw1TmVoUmJ2ZnI5b0d1bW5GcUg2TlFMdw?oc=5",
-            "date": "2026-12-07",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-03",
-        "period_end": "2026-12-09",
-        "selected_at": "2026-12-10T12:16:57.359770+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Union Bank",
-        "company_url": "/companies?name=Union%20Bank",
-        "headline": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": "banking",
-        "announced": "2026-12-04",
-        "score": 55.96,
-        "independent_stories": 2,
-        "transaction_records": 0,
-        "related_events": 2,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "2 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Punch Nigeria",
-            "title": "Arik loan: EFCC investigator faults Union Bank’s debt claim",
-            "url": "https://punchng.com/arik-loan-efcc-investigator-faults-union-banks-debt-claim/?utm_source=rss.punchng.com&utm_medium=web",
-            "date": "2026-12-04",
-            "kind": "corporate_event"
-          },
-          {
-            "publisher": "ThisDay Nigeria",
-            "title": "N76bn Fraud Trial: EFCC Investigator Says No Direct Union Bank Loan to Arik Air, N71bn Debt Unsubstantiated",
-            "url": "https://www.thisdaylive.com/2026/12/03/n76bn-fraud-trial-efcc-investigator-says-no-direct-union-bank-loan-to-arik-air-n71bn-debt-unsubstantiated/",
-            "date": "2026-12-03",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-03",
-        "period_end": "2026-12-09",
-        "selected_at": "2026-12-10T12:16:57.359770+00:00",
+        "period_start": "2026-12-04",
+        "period_end": "2026-12-10",
+        "selected_at": "2026-12-11T00:32:48.191059+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
-        "company": "Beta Glass",
-        "score": 50.81,
+        "company": "Lions Bay Resources",
+        "score": 50.21,
         "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
+          "Corporate signal: distressed asset",
+          "Event rule confidence: 0.95",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Wema Bank",
-        "score": 48.03,
+        "company": "Union Bank",
+        "score": 49.53,
         "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.82",
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
+        "company": "Beta Glass",
+        "score": 49.38,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -10101,6 +10103,241 @@
           "reasons": [
             "Corporate signal: earnings surprise",
             "Event rule confidence: 0.82",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "OCP",
+      "company_url": "/companies?name=OCP",
+      "headline": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+      "deal_type": "debt_restructuring",
+      "amount_usd": null,
+      "country": "MA",
+      "sector": null,
+      "announced": "2026-12-10",
+      "score": 52.7,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: debt restructuring",
+        "Event rule confidence: 0.72",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Medias24",
+          "title": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3dvQjNOazVQLUFBUGlzR2NrbE1XN2JMYnVYQkYydHJFTzl2WUFOa1pOMW1udXdmVHZXMGF4UzNUZWFPS25NY2gxc2RzU0RSbU96Z1RWdDlFQTI1eThRTzRPSHZUeGRXUElNOVZKX1o0MUcwTFVGQ2tiV0tlX3dPaGdVN2l0ZFFzSERTZzJyZjVMRjZXblpIandUVjBHdWJQX0hwX1IwaU1sSmpON3U0?oc=5",
+          "date": "2026-12-10",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-04",
+      "period_end": "2026-12-10",
+      "selected_at": "2026-12-11T00:32:48.191059+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "OCP",
+          "company_url": "/companies?name=OCP",
+          "headline": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": null,
+          "announced": "2026-12-10",
+          "score": 52.7,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Medias24",
+              "title": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3dvQjNOazVQLUFBUGlzR2NrbE1XN2JMYnVYQkYydHJFTzl2WUFOa1pOMW1udXdmVHZXMGF4UzNUZWFPS25NY2gxc2RzU0RSbU96Z1RWdDlFQTI1eThRTzRPSHZUeGRXUElNOVZKX1o0MUcwTFVGQ2tiV0tlX3dPaGdVN2l0ZFFzSERTZzJyZjVMRjZXblpIandUVjBHdWJQX0hwX1IwaU1sSmpON3U0?oc=5",
+              "date": "2026-12-10",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-04",
+          "period_end": "2026-12-10",
+          "selected_at": "2026-12-11T00:32:48.191059+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Olam",
+          "company_url": "/companies?name=Olam",
+          "headline": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "GA",
+          "sector": null,
+          "announced": "2026-12-10",
+          "score": 48.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Direct Infos Gabon",
+              "title": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVHJseHdJeTNBQ0pObURPSVl5VVQ5TDgzR2NNWHVFOFZwYm9tSFllS0l4UkJtZHB3UU13R1p5QnF1SEt5QTVsdWk0RmZIaE5DVXZrSS1MVUtZc0swMjJSMjFKVHMxSkFHTmZ2cWg5bG5MZFdPcnJBWFExSURsaUJWUmktVU80djdEcVlyWW9JTEVFdzBJak9ody1qQV9Odw?oc=5",
+              "date": "2026-12-10",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-04",
+          "period_end": "2026-12-10",
+          "selected_at": "2026-12-11T00:32:48.191059+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Putprop",
+          "company_url": "/companies?name=Putprop",
+          "headline": "Putprop public censure: JSE fines property firm R500 000",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "real_estate",
+          "announced": "2026-12-09",
+          "score": 52.47,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "businessnewssouthafrica.co.za",
+              "title": "Putprop public censure: JSE fines property firm R500 000",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSGN1emZfTHQzekRNQ0RRNFkzdEU2R3lDMkJXVGQzcnBEWlNRTGpxRG9YTUhEMHhGdno4VTY0ZXh3aVdzMGNiQXhoS2VXV250SjJjekExNzJ6eks5NjNITFFfUHp0TkJxR3RLSktvRnh2YTRMSjhVekI5VG1oaXJrRnptVnJEWFVpdTM5OElvWnFwNUdWM3I5ajJ1TlQ3Z2tIZ3Y1NmJqNzV3M0hOT1A0QUY4SDkxd0pyTThLQzhUcm10UWFNMmhkSmE3Zw?oc=5",
+              "date": "2026-12-09",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-04",
+          "period_end": "2026-12-10",
+          "selected_at": "2026-12-11T00:32:48.191059+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Candela Education Group",
+          "company_url": "/companies?name=Candela%20Education%20Group",
+          "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "education",
+          "announced": "2026-12-08",
+          "score": 53.44,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Benjamindada",
+              "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
+              "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
+              "date": "2026-12-08",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-04",
+          "period_end": "2026-12-10",
+          "selected_at": "2026-12-11T00:32:48.191059+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Eskom",
+          "company_url": "/companies?name=Eskom",
+          "headline": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "energy",
+          "announced": "2026-12-08",
+          "score": 53.14,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Moneyweb",
+              "title": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
+              "url": "https://www.moneyweb.co.za/news/companies-and-deals/state-capture-fraud-allegations-haunt-ids-in-failed-eskom-tender-bid/",
+              "date": "2026-12-08",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-04",
+          "period_end": "2026-12-10",
+          "selected_at": "2026-12-11T00:32:48.191059+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Lions Bay Resources",
+          "score": 50.21,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Union Bank",
+          "score": 49.53,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Beta Glass",
+          "score": 49.38,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
