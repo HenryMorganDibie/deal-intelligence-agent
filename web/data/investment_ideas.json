@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T21:21:23.211961+00:00",
+  "updated_at": "2026-12-12T07:13:24.789863+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 78,
+      "new_review_items_today": 33,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 1,
+      "new_review_items_today": 0,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -180,25 +180,25 @@
     "collected_tickers": 439,
     "new_rows": 0,
     "failures": [
-      "AIND.CA",
-      "AIP.JO",
-      "AIRSERVICE.LG",
-      "AITG.CA",
-      "AIVC.CA",
-      "AIVCB.CA",
-      "AJWA.CA",
-      "AKT.CS",
-      "ALEX.LG",
-      "ALEXA.CA",
-      "ALH.JO",
-      "ALLGH.GH"
+      "ALM.CS",
+      "ALP.JO",
+      "ALP.NR",
+      "ALRA.CA",
+      "ALUM.CA",
+      "ALUMACO.LG",
+      "ALW.GH",
+      "AMAC.NR",
+      "AMEC.CA",
+      "AMES.CA",
+      "AMIA.CA",
+      "AMPI.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
     "nodes": 777,
     "relationships": 501,
-    "source_links": 717,
+    "source_links": 719,
     "most_connected": [
       {
         "name": "Afreximbank",
