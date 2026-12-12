@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditionChart } from "../../../../components/EditionChart";
 import { CopyLink } from "../../../../components/CopyLink";
 import { DownloadReport } from "../../../../components/DownloadReport";
 import { ShareEdition } from "../../../../components/ShareEdition";
@@ -252,6 +253,7 @@ export default async function SharedResearchPage({ params, searchParams }: PageP
               <div><p className="eyebrow">The analysis</p><p className="mt-1 text-xs text-[color:var(--dim)]">Citations link directly to the evidence register</p></div>
               <span className="tag">{brief.mode === "llm" ? "AI-assisted synthesis" : "Rules-based synthesis"}</span>
             </div>
+            {brief.visual ? <EditionChart visual={brief.visual} /> : null}
             <article><Answer blocks={blocks.filter((_, index) => index !== registerIndex)} transactionRows={transactionRows} /></article>
 
             <section id="sources" className="mt-20 scroll-mt-28 border-t hairline pt-10">

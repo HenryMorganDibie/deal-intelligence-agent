@@ -20,6 +20,7 @@ from urllib.parse import urlparse
 
 from src.data import africa_countries as ac
 from src.engines import content_drafts as cd
+from src.engines import edition_visual as ev_visual
 from src.engines import deal_sanity
 
 WINDOW_DAYS = 14
@@ -326,6 +327,11 @@ def build(series: str, deals: list[dict], today: date, edition_no: int, now: Opt
         "question": spec["question"], "researched_at": now.isoformat(), "result_id": rid, "shareable": True,
         "deal_ids": [d["id"] for d in picked],
     }
+    visual = ev_visual.build(picked, window=_period(start, end), published=today.isoformat(), evidence=len(evidence),
+                             publishers=domains, where=_where)
+    result["visual"] = visual
+    result["post_text"] = ev_visual.post_text(visual, picked, where=_where, start=start, end=end,
+                                              report_url=f"https://deal-intelligence.app/shared/research/{rid}")
     return result
 
 
@@ -337,6 +343,12 @@ def check(result: dict) -> list[str]:
     problems += [f"evidence record {i} is never cited" for i in range(1, n + 1) if i not in cited]
     if "—" in answer:
         problems.append("the text contains an em dash")
+    for key in ("post_text",):
+        if any(c in (result.get(key) or "") for c in "\u2014\u2013"):
+            problems.append(f"{key} contains an em or en dash")
+    vis = result.get("visual") or {}
+    if vis and sum(c["n"] for c in vis.get("counts", [])) != vis.get("total"):
+        problems.append("the chart's status counts do not add up to its item total")
     return problems
 
 

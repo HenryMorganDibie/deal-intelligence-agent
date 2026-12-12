@@ -2,8 +2,18 @@
  * cleaned and internal audit fields left out by the API. */
 import type { ResearchResult } from "./market";
 
+/** The data behind an edition's two charts, built by the API from the same deal records as the report. */
+export type EditionVisual = {
+  title: string; window: string; published: string; total: number; completed: number;
+  counts: { status: string; n: number; names: string[] }[];
+  values: { name: string; place: string; status: string; usd: number; usd_label: string; local: string | null; hollow: boolean }[];
+  undisclosed: string[]; evidence: number; publishers: number; note: string;
+};
+
 export type SharedResearch = Omit<ResearchResult, "validation" | "query_plan" | "query_execution"> & {
   researched_at?: string;
+  visual?: EditionVisual;
+  post_text?: string;
   validation?: { grounded_share: number | null; needs_review: boolean };
 };
 

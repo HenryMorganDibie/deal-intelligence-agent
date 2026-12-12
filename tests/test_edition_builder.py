@@ -239,3 +239,30 @@ def test_an_oil_interest_and_a_tiny_unlabelled_round_are_not_climate_finance():
     assert "d83" not in [d["id"] for d in pool] and skipped == {"too small and unlabelled to read as a funding round": 1}
     seed = deal(84, amount_usd=80_000, round="Pre-seed")
     assert "d84" in [d["id"] for d in eb.eligible(many(6) + [seed], date(2026, 12, 9), TODAY, "deal_flow")[0]]
+
+
+def test_an_edition_carries_a_chart_and_a_post_that_match_its_records():
+    deals = many(6, stage="completed", amount_usd=2e6) + [deal(7, stage="pending", amount_usd=3e8, deal_type="acquisition", buyer="Asahi Group", round=None, sector="brewing", country="TZ"),
+                                                          deal(8, amount_usd=None, amount=None, sector="telecom", country="UG")]
+    r = eb.build("deal_flow", deals, TODAY, 2, now=datetime(2026, 12, 22, tzinfo=timezone.utc))
+    v, post = r["visual"], r["post_text"]
+    assert eb.check(r) == []
+    assert v["total"] == len(r["deal_ids"]) == sum(c["n"] for c in v["counts"])
+    assert all(x["usd"] > 0 for x in v["values"]) and len(v["values"]) + len(v["undisclosed"]) == v["total"]
+    assert any(x["hollow"] for x in v["values"] if x["status"] == "Pending")
+    assert [x["usd"] for x in v["values"]] == sorted((x["usd"] for x in v["values"]), reverse=True)
+    assert post.startswith(("Only", str(v["completed"]))) and "Full report in the first comment" in post
+    assert "—" not in post and "–" not in post and f"/shared/research/{r['result_id']}" in post
+    assert "not added up" in post and v["note"]
+
+
+def test_check_stops_an_edition_whose_post_has_a_dash_or_chart_does_not_add_up():
+    r = eb.build("deal_flow", many(), TODAY, 2)
+    assert eb.check({**r, "post_text": "a — b"}) and eb.check({**r, "visual": {**r["visual"], "total": 99}})
+
+
+def test_the_public_view_keeps_the_chart_and_post():
+    from src.engines import shared_research as sr
+    r = eb.build("deal_flow", many(), TODAY, 2)
+    out = sr.public_view(r)
+    assert out["visual"] == r["visual"] and out["post_text"] == r["post_text"]
