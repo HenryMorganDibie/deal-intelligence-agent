@@ -266,3 +266,23 @@ def test_the_public_view_keeps_the_chart_and_post():
     r = eb.build("deal_flow", many(), TODAY, 2)
     out = sr.public_view(r)
     assert out["visual"] == r["visual"] and out["post_text"] == r["post_text"]
+
+
+def test_a_hand_written_edition_converts_at_a_stated_rate_and_keeps_its_own_statuses():
+    from src.engines import edition_visual as ev
+    items = [
+        {"name": "Alpha Bank", "place": "Kenya", "status": "Completed", "what": "Alpha Bank closed its KES 13bn rights issue", "amount": 13e9, "currency": "KES"},
+        {"name": "Beta Air", "place": "Kenya", "status": "Conditional", "what": "Beta Air has a conditional recapitalisation", "usd": 1.5e9, "hollow": True},
+        {"name": "Gamma", "place": "Nigeria", "status": "Prospective", "what": "Gamma is exploring a sale"},
+    ]
+    v, post = ev.from_items(items, fx={"KES": 130.0}, fx_date="12 Dec 2026", window="December 2026", published="2026-12-12",
+                            evidence=9, publishers=5, report_url="https://x.test/r")
+    assert [c["status"] for c in v["counts"]] == ["Completed", "Conditional", "Prospective"] and v["total"] == 3
+    assert v["values"][0]["name"] == "Beta Air" and v["values"][0]["hollow"] and v["undisclosed"] == ["Gamma"]
+    assert abs(v["values"][1]["usd"] - 1e8) < 1 and v["values"][1]["local"] == "KES13bn"
+    assert "KES 130.00 per US$" in v["note"] and post.startswith("Only 1 of the 3")
+    assert "—" not in post and "–" not in post
+    import pytest
+    with pytest.raises(ValueError):
+        ev.from_items([{"name": "X", "place": "Y", "status": "Completed", "what": "w", "amount": 1e9, "currency": "ZAR"}],
+                      fx={}, fx_date="d", window="w", published="p", evidence=1, publishers=1, report_url="u")

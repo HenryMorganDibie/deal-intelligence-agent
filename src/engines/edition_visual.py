@@ -66,20 +66,29 @@ def _name(d: dict) -> str:
 def build(picked: list[dict], *, window: str, published: str, evidence: int, publishers: int,
           where=lambda d: _PLACE_FALLBACK) -> dict:
     """The data behind the charts. `where` names a deal's country."""
+    return _assemble([{"name": _name(d), "place": where(d), "status": status_group(d), "usd": d.get("amount_usd"),
+                       "local": _local(d)} for d in picked], window=window, published=published, evidence=evidence,
+                     publishers=publishers)
+
+
+def _assemble(items: list[dict], *, window: str, published: str, evidence: int, publishers: int) -> dict:
+    """Charts data from plain items: name, place, status, usd (or None), local (label or None), optional hollow."""
+    order = list(STATUSES) + [s for s in dict.fromkeys(i["status"] for i in items) if s not in STATUSES]
     counts = []
-    for s in STATUSES:
-        names = [_name(d) for d in picked if status_group(d) == s]
+    for s in order:
+        names = [i["name"] for i in items if i["status"] == s]
         if names:
             counts.append({"status": s, "n": len(names), "names": names})
+    picked = items
     values, undisclosed = [], []
-    for d in picked:
-        usd = d.get("amount_usd")
+    for i in items:
+        usd = i.get("usd")
         if not usd or usd <= 0:
-            undisclosed.append(_name(d))
+            undisclosed.append(i["name"])
             continue
-        status = status_group(d)
-        values.append({"name": _name(d), "place": where(d), "status": status, "usd": float(usd),
-                       "usd_label": _money(float(usd)), "local": _local(d), "hollow": status in HOLLOW})
+        hollow = i.get("hollow", i["status"] in HOLLOW)
+        values.append({"name": i["name"], "place": i["place"], "status": i["status"], "usd": float(usd),
+                       "usd_label": _money(float(usd)), "local": i.get("local"), "hollow": bool(hollow)})
     values.sort(key=lambda v: -v["usd"])
     return {"version": 1, "title": "Deal status and capital figures", "window": window, "published": published,
             "total": len(picked), "completed": next((c["n"] for c in counts if c["status"] == "Completed"), 0),
@@ -112,3 +121,45 @@ def post_text(visual: dict, picked: list[dict], *, where, report_url: str, start
              "The values measure different things (price, facility, target), so they are not added up.",
              f"Research and data: Deal Intelligence. Full report in the first comment: {report_url}"]
     return "\n\n".join(p for p in parts if p)
+
+
+def from_items(items: list[dict], *, fx: dict[str, float], fx_date: str, window: str, published: str,
+               evidence: int, publishers: int, report_url: str, headline_count: Optional[int] = None) -> tuple[dict, str]:
+    """The chart data and post for a hand-written edition, from items the editor lists.
+
+    Each item: name, place, status (any plain-words label), what (one sentence), and either usd or
+    amount plus currency (converted at fx[currency] units per US dollar, a rate the chart footnote states).
+    Optional: hollow (True for capital that is not secured), note."""
+    rows = []
+    for i in items:
+        usd, local = i.get("usd"), None
+        cur = str(i.get("currency") or "").upper()
+        if not usd and i.get("amount") and cur:
+            if cur == "USD":
+                usd = i["amount"]
+            elif cur in fx:
+                usd = i["amount"] / fx[cur]
+            else:
+                raise ValueError(f"no exchange rate given for {cur} ({i['name']})")
+        if i.get("amount") and cur and cur != "USD":
+            local = _local({"amount": i["amount"], "currency": cur})
+        rows.append({"name": i["name"], "place": i["place"], "status": i["status"], "usd": usd, "local": local,
+                     "hollow": i.get("hollow", i["status"] in HOLLOW)})
+    v = _assemble(rows, window=window, published=published, evidence=evidence, publishers=publishers)
+    used = sorted({str(i.get("currency")).upper() for i in items if i.get("currency") and str(i["currency"]).upper() != "USD"})
+    if used:
+        v["note"] += f" Converted at indicative rates of {fx_date}: " + ", ".join(f"{c} {fx[c]:,.2f} per US$" for c in used) + "."
+    n = v["total"]
+    done = sum(c["n"] for c in v["counts"] if c["status"] == "Completed")
+    v["completed"] = done
+    lead = (f"Only {done} of the {n} African deals we tracked in {window} have closed." if done * 2 < n
+            else f"{done} of the {n} African deals we tracked in {window} have closed.")
+    rest = [f"{c['n']} {c['status'].lower()}" for c in v["counts"] if c["status"] != "Completed"]
+    lines = [f"\u27a1\ufe0f {i['name']} ({i['place']}): {i['what'].rstrip('.')}. Status: {i['status'].lower()}."
+             + ("" if not r["usd"] else f" {_money(float(r['usd']))}" + (f" ({r['local']})" if r["local"] else "") + ".")
+             for i, r in zip(items, rows)]
+    post = "\n\n".join(p for p in [lead, ("The rest: " + ", ".join(rest) + ".") if rest else "",
+                                     f"The {n} developments and the key players:", *lines,
+                                     "The values measure different things (price, facility, target), so they are not added up.",
+                                     f"Research and data: Deal Intelligence. Full report in the first comment: {report_url}"] if p)
+    return v, post

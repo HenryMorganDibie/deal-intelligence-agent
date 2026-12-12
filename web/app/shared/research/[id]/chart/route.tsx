@@ -8,7 +8,8 @@ export const runtime = "edge";
 export const revalidate = 3600;
 
 const C = { bg: "#07080a", line: "rgba(255,255,255,0.14)", text: "#f2efe8", muted: "#a3a39e",
-  Completed: "#6ee7c8", Announced: "#7aa7ff", Pending: "#f0b86e", "Financing announced": "#c58bff" } as Record<string, string>;
+  Completed: "#6ee7c8", Announced: "#7aa7ff", Pending: "#f0b86e", "Financing announced": "#c58bff",
+  Conditional: "#f0b86e", "Facility announced": "#c58bff", "Announced stake": "#7aa7ff", Reported: "#a3a39e", Proposed: "#ff9d8a", Prospective: "#ff9d8a" } as Record<string, string>;
 
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
