@@ -7,6 +7,7 @@ import type { EditionVisual } from "../lib/shared-research";
 const STATUS_COLOUR: Record<string, string> = {
   Completed: "var(--verified)", Announced: "#7aa7ff", Pending: "#f0b86e", "Financing announced": "#c58bff",
   Conditional: "#f0b86e", "Facility announced": "#c58bff", "Announced stake": "#7aa7ff", Reported: "#a3a39e", Proposed: "#ff9d8a", Prospective: "#ff9d8a",
+  Signed: "#c58bff", Committed: "#7aa7ff", "Financial close": "var(--verified)", "Approval reported": "#f0b86e",
 };
 
 export function EditionChart({ visual }: { visual: EditionVisual }) {

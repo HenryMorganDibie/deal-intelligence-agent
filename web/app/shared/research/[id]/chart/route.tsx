@@ -9,7 +9,8 @@ export const revalidate = 3600;
 
 const C = { bg: "#0a0b0d", line: "rgba(255,255,255,0.12)", text: "#f2efe8", muted: "#a3a39e",
   Completed: "#5fcdb0", Announced: "#7f9fe0", Pending: "#d9a864", "Financing announced": "#b393e0",
-  Conditional: "#d9a864", "Facility announced": "#b393e0", "Announced stake": "#7f9fe0", Reported: "#a3a39e", Proposed: "#e08c7d", Prospective: "#e08c7d" } as Record<string, string>;
+  Conditional: "#d9a864", "Facility announced": "#b393e0", "Announced stake": "#7f9fe0", Reported: "#a3a39e", Proposed: "#e08c7d", Prospective: "#e08c7d",
+  Signed: "#b393e0", Committed: "#7f9fe0", "Financial close": "#5fcdb0", "Approval reported": "#d9a864" } as Record<string, string>;
 
 /* The renderer ships one regular-weight font, so weight is added with a stroke in the text colour. */
 const bold = (colour: string, px = 1.4) => ({ WebkitTextStroke: `${px}px ${colour}` });
@@ -69,7 +70,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17, color: C.muted, borderTop: `1px solid ${C.line}`, paddingTop: 16 }}>
-          <span>Values measure different things and are not added up. Outlined bars are not secured capital.</span>
+          <span>Values measure different things and are not added up.{v.values.some((x) => x.hollow) ? " Outlined bars are not secured capital." : ""}</span>
           <span>Research and data: Deal Intelligence</span>
         </div>
       </div>

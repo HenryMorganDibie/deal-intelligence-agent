@@ -90,12 +90,13 @@ def _assemble(items: list[dict], *, window: str, published: str, evidence: int, 
         values.append({"name": i["name"], "place": i["place"], "status": i["status"], "usd": float(usd),
                        "usd_label": _money(float(usd)), "local": i.get("local"), "hollow": bool(hollow)})
     values.sort(key=lambda v: -v["usd"])
+    outlined = " Outlined bars are not secured capital." if any(v["hollow"] for v in values) else ""
     return {"version": 1, "title": "Deal status and capital figures", "window": window, "published": published,
             "total": len(picked), "completed": next((c["n"] for c in counts if c["status"] == "Completed"), 0),
             "counts": counts, "values": values, "undisclosed": undisclosed,
             "evidence": evidence, "publishers": publishers,
             "note": "Values are in US dollars as stored on each record. They measure different things "
-                    "(price, facility, target) and are not added up. Outlined bars are not secured capital."}
+                    "(price, facility, target) and are not added up." + outlined}
 
 
 def post_text(visual: dict, picked: list[dict], *, where, report_url: str, start: date, end: date) -> str:
@@ -129,7 +130,7 @@ def from_items(items: list[dict], *, fx: dict[str, float], fx_date: str, window:
 
     Each item: name, place, status (any plain-words label), what (one sentence), and either usd or
     amount plus currency (converted at fx[currency] units per US dollar, a rate the chart footnote states).
-    Optional: hollow (True for capital that is not secured), note."""
+    Optional: hollow (True for capital that is not secured), hide_local (convert, but show only the US dollar figure), note."""
     rows = []
     for i in items:
         usd, local = i.get("usd"), None
@@ -141,7 +142,7 @@ def from_items(items: list[dict], *, fx: dict[str, float], fx_date: str, window:
                 usd = i["amount"] / fx[cur]
             else:
                 raise ValueError(f"no exchange rate given for {cur} ({i['name']})")
-        if i.get("amount") and cur and cur != "USD":
+        if i.get("amount") and cur and cur != "USD" and not i.get("hide_local"):
             local = _local({"amount": i["amount"], "currency": cur})
         rows.append({"name": i["name"], "place": i["place"], "status": i["status"], "usd": usd, "local": local,
                      "hollow": i.get("hollow", i["status"] in HOLLOW)})
