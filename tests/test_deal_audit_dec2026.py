@@ -146,3 +146,29 @@ def test_an_asset_sale_names_the_seller():
 
 def test_an_asset_with_nobody_named_is_not_kept_as_an_asset_deal():
     assert deal_quality.asset_fix({"deal_type": "acquisition", "headline": "Stake in PEL 90 changes hands"}) is None
+
+
+def test_a_payment_received_under_a_contract_is_not_funding():
+    h = "Globeleq Receives CFA28 Billion in Payments From Socadel but Unpaid Bills Disrupt Power Supply in Cameroon"
+    stored = {"headline": h, "deal_type": "equity_funding", "target": "Globeleq", "buyer": "Socadel", "stage": "completed"}
+    assert deal_quality.review(stored)["excluded"].startswith("reviewed: payment under a commercial contract")
+
+
+@pytest.mark.parametrize("headline", [
+    "Saviu Secures $43.6 Million Fund to Expand Startup Investments Across Francophone Africa",
+    "First Circle Capital closes $26 million fund to back early-stage African fintechs",
+    "Saviu raises €40 million second fund to back 20 African startups",
+])
+def test_a_fund_close_is_a_fund_raise_not_an_equity_round(headline):
+    stored = {"headline": headline, "deal_type": "equity_funding", "target": "Saviu", "stage": "completed"}
+    assert deal_quality.review(stored)["deal_type"] == "fund_raise", headline
+
+
+@pytest.mark.parametrize("headline", [
+    "Lumepay raises $6m pre-seed to build Africa's payments rails",
+    "Startup X raises $5 million from Acme Fund",
+    "Enza Raises $6mn as Investors Bet on Africa's Payments Plumbing",
+])
+def test_a_company_round_is_not_turned_into_a_fund_raise(headline):
+    stored = {"headline": headline, "deal_type": "equity_funding", "target": "Lumepay", "stage": "completed"}
+    assert (deal_quality.review(stored) or {}).get("deal_type", "equity_funding") == "equity_funding", headline
