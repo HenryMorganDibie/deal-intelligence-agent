@@ -7,9 +7,9 @@ import type { SharedResearch } from "../../../../../lib/shared-research";
 export const runtime = "edge";
 export const revalidate = 3600;
 
-const C = { bg: "#07080a", line: "rgba(255,255,255,0.18)", text: "#f2efe8", muted: "#a3a39e",
-  Completed: "#6ee7c8", Announced: "#7aa7ff", Pending: "#f0b86e", "Financing announced": "#c58bff",
-  Conditional: "#f0b86e", "Facility announced": "#c58bff", "Announced stake": "#7aa7ff", Reported: "#a3a39e", Proposed: "#ff9d8a", Prospective: "#ff9d8a" } as Record<string, string>;
+const C = { bg: "#0a0b0d", line: "rgba(255,255,255,0.12)", text: "#f2efe8", muted: "#a3a39e",
+  Completed: "#5fcdb0", Announced: "#7f9fe0", Pending: "#d9a864", "Financing announced": "#b393e0",
+  Conditional: "#d9a864", "Facility announced": "#b393e0", "Announced stake": "#7f9fe0", Reported: "#a3a39e", Proposed: "#e08c7d", Prospective: "#e08c7d" } as Record<string, string>;
 
 /* The renderer ships one regular-weight font, so weight is added with a stroke in the text colour. */
 const bold = (colour: string, px = 1.4) => ({ WebkitTextStroke: `${px}px ${colour}` });
@@ -28,49 +28,49 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const top = Math.max(...v.counts.map((c) => c.n), 1);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.bg, color: C.text, padding: "44px 56px", fontFamily: "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.bg, color: C.text, padding: "52px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-          <span style={{ fontSize: 54, letterSpacing: -1, ...bold(C.text, 1.2) }}>{v.title}</span>
-          <span style={{ fontSize: 26, color: C.muted, fontWeight: 600 }}>{v.window}</span>
+          <span style={{ fontSize: 40, ...bold(C.text, 0.8) }}>{v.title}</span>
+          <span style={{ fontSize: 22, color: C.muted }}>{v.window}</span>
         </div>
-        <div style={{ display: "flex", flex: 1, gap: 56, marginTop: 28 }}>
-          <div style={{ display: "flex", flexDirection: "column", width: 470 }}>
-            <div style={{ display: "flex", fontSize: 32, marginBottom: 16, color: C.Completed, ...bold(C.Completed, 0.8) }}>DEAL STATUS</div>
+        <div style={{ display: "flex", flex: 1, gap: 72, marginTop: 36 }}>
+          <div style={{ display: "flex", flexDirection: "column", width: 440 }}>
+            <div style={{ display: "flex", fontSize: 20, marginBottom: 22, color: C.muted, letterSpacing: 3 }}>DEAL STATUS</div>
             {v.counts.map((c) => (
-              <div key={c.status} style={{ display: "flex", flexDirection: "column", marginBottom: 16 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-                  <span style={{ fontSize: 30, ...bold(C.text, 0.4) }}>{c.status}</span>
-                  <span style={{ fontSize: 56, lineHeight: 1, color: C[c.status] ?? C.text, ...bold(C[c.status] ?? C.text, 1.5) }}>{c.n}</span>
+              <div key={c.status} style={{ display: "flex", flexDirection: "column", marginBottom: 20 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                  <span style={{ fontSize: 24 }}>{c.status}</span>
+                  <span style={{ fontSize: 28, color: C[c.status] ?? C.text, ...bold(C[c.status] ?? C.text, 0.5) }}>{c.n}</span>
                 </div>
-                <div style={{ display: "flex", height: 20, marginTop: 6, background: C.line, borderRadius: 10 }}>
-                  <div style={{ display: "flex", height: 20, borderRadius: 10, width: `${(c.n / top) * 100}%`, background: C[c.status] ?? C.muted }} />
+                <div style={{ display: "flex", height: 8, marginTop: 8, background: C.line, borderRadius: 4 }}>
+                  <div style={{ display: "flex", height: 8, borderRadius: 4, width: `${(c.n / top) * 100}%`, background: C[c.status] ?? C.muted }} />
                 </div>
               </div>
             ))}
           </div>
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ display: "flex", fontSize: 32, marginBottom: 16, color: C.Completed, ...bold(C.Completed, 0.8) }}>DISCLOSED VALUE, US$</div>
+            <div style={{ display: "flex", fontSize: 20, marginBottom: 22, color: C.muted, letterSpacing: 3 }}>DISCLOSED VALUE, US$</div>
             {rows.map((x, i) => {
               const col = C[x.status] ?? C.muted;
               return (
-                <div key={i} style={{ display: "flex", alignItems: "center", marginBottom: 10 }}>
-                  <div style={{ display: "flex", flexDirection: "column", width: 390 }}>
-                    <span style={{ fontSize: 27, ...bold(C.text, 0.4) }}>{x.name.length > 27 ? `${x.name.slice(0, 26)}...` : x.name}</span>
-                    <span style={{ fontSize: 20, color: C.muted }}>{x.place} | {x.status.toLowerCase()}</span>
+                <div key={i} style={{ display: "flex", alignItems: "center", marginBottom: 14 }}>
+                  <div style={{ display: "flex", flexDirection: "column", width: 400 }}>
+                    <span style={{ fontSize: 23 }}>{x.name.length > 30 ? `${x.name.slice(0, 29)}...` : x.name}</span>
+                    <span style={{ fontSize: 16, color: C.muted }}>{x.place} | {x.status.toLowerCase()}</span>
                   </div>
-                  <div style={{ display: "flex", height: 44, borderRadius: 6, width: Math.max(26, (x.usd / max) * 260), background: x.hollow ? `${col}33` : col, border: `4px ${x.hollow ? "dashed" : "solid"} ${col}` }} />
-                  <span style={{ fontSize: 28, marginLeft: 14, ...bold(C.text, 0.7) }}>{x.usd_label}{x.local ? ` (${x.local})` : ""}</span>
+                  <div style={{ display: "flex", height: 22, borderRadius: 3, width: Math.max(18, (x.usd / max) * 280), background: x.hollow ? "transparent" : col, border: `2px ${x.hollow ? "dashed" : "solid"} ${col}`, opacity: 0.9 }} />
+                  <span style={{ fontSize: 22, marginLeft: 14 }}>{x.usd_label}{x.local ? ` (${x.local})` : ""}</span>
                 </div>
               );
             })}
           </div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 21, color: C.muted, borderTop: `2px solid ${C.line}`, paddingTop: 14 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17, color: C.muted, borderTop: `1px solid ${C.line}`, paddingTop: 16 }}>
           <span>Values measure different things and are not added up. Outlined bars are not secured capital.</span>
-          <span style={{ color: C.text, ...bold(C.text, 0.8) }}>Research and data: Deal Intelligence</span>
+          <span>Research and data: Deal Intelligence</span>
         </div>
       </div>
     ),
-    { width: 1600, height: 1000, headers: { "Content-Disposition": `inline; filename="deal-intelligence-edition-chart.png"` } },
+    { width: 1600, height: 880, headers: { "Content-Disposition": `inline; filename="deal-intelligence-edition-chart.png"` } },
   );
 }

@@ -12,36 +12,36 @@ const STATUS_COLOUR: Record<string, string> = {
 export function EditionChart({ visual }: { visual: EditionVisual }) {
   const max = Math.max(...visual.values.map((v) => v.usd), 1);
   const top = Math.max(...visual.counts.map((c) => c.n), 1);
-  const rowH = 58;
+  const rowH = 44;
   const height = Math.max(visual.values.length, 1) * rowH + 8;
   return (
     <figure className="my-10 rounded-2xl border hairline p-5 sm:p-8" aria-label={visual.title}>
       <figcaption>
-        <p className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{visual.title}</p>
-        <p className="mt-2 text-sm font-medium text-[color:var(--muted)]">{visual.window} | {visual.total} developments | {visual.evidence} sources from {visual.publishers} publishers</p>
+        <p className="font-display text-xl font-semibold tracking-tight sm:text-2xl">{visual.title}</p>
+        <p className="mt-2 text-xs text-[color:var(--muted)]">{visual.window} | {visual.total} developments | {visual.evidence} sources from {visual.publishers} publishers</p>
       </figcaption>
 
       <div className="mt-8 grid gap-12">
         <div>
-          <p className="text-lg font-bold">Deal status</p>
-          <ul className="mt-4 space-y-5">
+          <p className="eyebrow">Deal status</p>
+          <ul className="mt-4 space-y-4">
             {visual.counts.map((c) => (
               <li key={c.status}>
                 <div className="flex items-end justify-between gap-3">
-                  <span className="text-base font-semibold">{c.status}</span>
-                  <span className="text-3xl font-bold leading-none tabular-nums" style={{ color: STATUS_COLOUR[c.status] ?? "var(--text)" }}>{c.n}</span>
+                  <span className="text-sm">{c.status}</span>
+                  <span className="text-xl font-semibold leading-none tabular-nums" style={{ color: STATUS_COLOUR[c.status] ?? "var(--text)" }}>{c.n}</span>
                 </div>
-                <div className="mt-2 h-3 rounded-full bg-[color:var(--text)]/15">
-                  <div className="h-3 rounded-full" style={{ width: `${(c.n / top) * 100}%`, background: STATUS_COLOUR[c.status] ?? "var(--muted)" }} />
+                <div className="mt-2 h-1.5 rounded-full bg-[color:var(--text)]/10">
+                  <div className="h-1.5 rounded-full" style={{ width: `${(c.n / top) * 100}%`, background: STATUS_COLOUR[c.status] ?? "var(--muted)" }} />
                 </div>
-                <p className="mt-2 text-sm leading-5 text-[color:var(--muted)]">{c.names.join(", ")}</p>
+                <p className="mt-2 text-xs leading-5 text-[color:var(--dim)]">{c.names.join(", ")}</p>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <p className="text-lg font-bold">Disclosed value, US$</p>
+          <p className="eyebrow">Disclosed value, US$</p>
           {visual.values.length === 0 ? (
             <p className="mt-3 text-base text-[color:var(--muted)]">No item in this edition carries a disclosed amount.</p>
           ) : (
@@ -52,10 +52,10 @@ export function EditionChart({ visual }: { visual: EditionVisual }) {
                 const colour = STATUS_COLOUR[v.status] ?? "var(--muted)";
                 return (
                   <g key={`${v.name}-${i}`}>
-                    <text x={0} y={y + 20} fontSize={16} fontWeight={600} fill="currentColor">{v.name.length > 23 ? `${v.name.slice(0, 22)}...` : v.name}</text>
-                    <text x={0} y={y + 40} fontSize={13} fontWeight={500} fill="currentColor" opacity={0.7}>{v.place} | {v.status.toLowerCase()}</text>
-                    <rect x={200} y={y + 9} width={w} height={28} rx={4} fill={colour} fillOpacity={v.hollow ? 0.18 : 1} stroke={colour} strokeWidth={v.hollow ? 3 : 0} strokeDasharray={v.hollow ? "7 5" : undefined} />
-                    <text x={200 + w + 10} y={y + 30} fontSize={17} fontWeight={700} fill="currentColor">{v.usd_label}{v.local ? ` (${v.local})` : ""}</text>
+                    <text x={0} y={y + 16} fontSize={14} fontWeight={500} fill="currentColor">{v.name.length > 24 ? `${v.name.slice(0, 23)}...` : v.name}</text>
+                    <text x={0} y={y + 31} fontSize={11} fill="currentColor" opacity={0.7}>{v.place} | {v.status.toLowerCase()}</text>
+                    <rect x={200} y={y + 13} width={w} height={18} rx={2} fill={colour} fillOpacity={v.hollow ? 0.08 : 0.9} stroke={colour} strokeWidth={v.hollow ? 1.5 : 0} strokeDasharray={v.hollow ? "5 4" : undefined} />
+                    <text x={200 + w + 10} y={y + 27} fontSize={14} fontWeight={500} fill="currentColor">{v.usd_label}{v.local ? ` (${v.local})` : ""}</text>
                   </g>
                 );
               })}
@@ -64,7 +64,7 @@ export function EditionChart({ visual }: { visual: EditionVisual }) {
         </div>
       </div>
 
-      <p className="mt-8 border-t hairline pt-4 text-sm leading-6 text-[color:var(--muted)]">
+      <p className="mt-8 border-t hairline pt-4 text-xs leading-6 text-[color:var(--dim)]">
         {visual.note}{visual.undisclosed.length ? ` No disclosed amount: ${visual.undisclosed.join(", ")}.` : ""}
       </p>
     </figure>
