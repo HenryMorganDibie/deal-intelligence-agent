@@ -15,7 +15,7 @@ export function EditionChart({ visual }: { visual: EditionVisual }) {
   const rowH = 58;
   const height = Math.max(visual.values.length, 1) * rowH + 8;
   return (
-    <figure className="my-10 rounded-2xl border-2 hairline p-5 sm:p-8" aria-label={visual.title}>
+    <figure className="my-10 rounded-2xl border hairline p-5 sm:p-8" aria-label={visual.title}>
       <figcaption>
         <p className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{visual.title}</p>
         <p className="mt-2 text-sm font-medium text-[color:var(--muted)]">{visual.window} | {visual.total} developments | {visual.evidence} sources from {visual.publishers} publishers</p>
@@ -29,10 +29,10 @@ export function EditionChart({ visual }: { visual: EditionVisual }) {
               <li key={c.status}>
                 <div className="flex items-end justify-between gap-3">
                   <span className="text-base font-semibold">{c.status}</span>
-                  <span className="text-3xl font-extrabold leading-none tabular-nums" style={{ color: STATUS_COLOUR[c.status] ?? "var(--text)" }}>{c.n}</span>
+                  <span className="text-3xl font-bold leading-none tabular-nums" style={{ color: STATUS_COLOUR[c.status] ?? "var(--text)" }}>{c.n}</span>
                 </div>
-                <div className="mt-2 h-4 rounded-full bg-[color:var(--text)]/15">
-                  <div className="h-4 rounded-full" style={{ width: `${(c.n / top) * 100}%`, background: STATUS_COLOUR[c.status] ?? "var(--muted)" }} />
+                <div className="mt-2 h-3 rounded-full bg-[color:var(--text)]/15">
+                  <div className="h-3 rounded-full" style={{ width: `${(c.n / top) * 100}%`, background: STATUS_COLOUR[c.status] ?? "var(--muted)" }} />
                 </div>
                 <p className="mt-2 text-sm leading-5 text-[color:var(--muted)]">{c.names.join(", ")}</p>
               </li>
@@ -52,10 +52,10 @@ export function EditionChart({ visual }: { visual: EditionVisual }) {
                 const colour = STATUS_COLOUR[v.status] ?? "var(--muted)";
                 return (
                   <g key={`${v.name}-${i}`}>
-                    <text x={0} y={y + 20} fontSize={16} fontWeight={700} fill="currentColor">{v.name.length > 23 ? `${v.name.slice(0, 22)}...` : v.name}</text>
+                    <text x={0} y={y + 20} fontSize={16} fontWeight={600} fill="currentColor">{v.name.length > 23 ? `${v.name.slice(0, 22)}...` : v.name}</text>
                     <text x={0} y={y + 40} fontSize={13} fontWeight={500} fill="currentColor" opacity={0.7}>{v.place} | {v.status.toLowerCase()}</text>
-                    <rect x={200} y={y + 6} width={w} height={34} rx={4} fill={colour} fillOpacity={v.hollow ? 0.18 : 1} stroke={colour} strokeWidth={v.hollow ? 3 : 0} strokeDasharray={v.hollow ? "7 5" : undefined} />
-                    <text x={200 + w + 10} y={y + 30} fontSize={17} fontWeight={800} fill="currentColor">{v.usd_label}{v.local ? ` (${v.local})` : ""}</text>
+                    <rect x={200} y={y + 9} width={w} height={28} rx={4} fill={colour} fillOpacity={v.hollow ? 0.18 : 1} stroke={colour} strokeWidth={v.hollow ? 3 : 0} strokeDasharray={v.hollow ? "7 5" : undefined} />
+                    <text x={200 + w + 10} y={y + 30} fontSize={17} fontWeight={700} fill="currentColor">{v.usd_label}{v.local ? ` (${v.local})` : ""}</text>
                   </g>
                 );
               })}

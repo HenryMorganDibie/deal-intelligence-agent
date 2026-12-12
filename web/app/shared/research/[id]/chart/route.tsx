@@ -30,17 +30,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.bg, color: C.text, padding: "44px 56px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-          <span style={{ fontSize: 54, letterSpacing: -1, ...bold(C.text, 2) }}>{v.title}</span>
+          <span style={{ fontSize: 54, letterSpacing: -1, ...bold(C.text, 1.2) }}>{v.title}</span>
           <span style={{ fontSize: 26, color: C.muted, fontWeight: 600 }}>{v.window}</span>
         </div>
         <div style={{ display: "flex", flex: 1, gap: 56, marginTop: 28 }}>
           <div style={{ display: "flex", flexDirection: "column", width: 470 }}>
-            <div style={{ display: "flex", fontSize: 32, marginBottom: 16, color: C.Completed, ...bold(C.Completed, 1.4) }}>DEAL STATUS</div>
+            <div style={{ display: "flex", fontSize: 32, marginBottom: 16, color: C.Completed, ...bold(C.Completed, 0.8) }}>DEAL STATUS</div>
             {v.counts.map((c) => (
               <div key={c.status} style={{ display: "flex", flexDirection: "column", marginBottom: 16 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-                  <span style={{ fontSize: 30, ...bold(C.text, 1) }}>{c.status}</span>
-                  <span style={{ fontSize: 56, lineHeight: 1, color: C[c.status] ?? C.text, ...bold(C[c.status] ?? C.text, 2.5) }}>{c.n}</span>
+                  <span style={{ fontSize: 30, ...bold(C.text, 0.4) }}>{c.status}</span>
+                  <span style={{ fontSize: 56, lineHeight: 1, color: C[c.status] ?? C.text, ...bold(C[c.status] ?? C.text, 1.5) }}>{c.n}</span>
                 </div>
                 <div style={{ display: "flex", height: 20, marginTop: 6, background: C.line, borderRadius: 10 }}>
                   <div style={{ display: "flex", height: 20, borderRadius: 10, width: `${(c.n / top) * 100}%`, background: C[c.status] ?? C.muted }} />
@@ -49,17 +49,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
             ))}
           </div>
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ display: "flex", fontSize: 32, marginBottom: 16, color: C.Completed, ...bold(C.Completed, 1.4) }}>DISCLOSED VALUE, US$</div>
+            <div style={{ display: "flex", fontSize: 32, marginBottom: 16, color: C.Completed, ...bold(C.Completed, 0.8) }}>DISCLOSED VALUE, US$</div>
             {rows.map((x, i) => {
               const col = C[x.status] ?? C.muted;
               return (
                 <div key={i} style={{ display: "flex", alignItems: "center", marginBottom: 10 }}>
                   <div style={{ display: "flex", flexDirection: "column", width: 390 }}>
-                    <span style={{ fontSize: 27, ...bold(C.text, 1) }}>{x.name.length > 27 ? `${x.name.slice(0, 26)}...` : x.name}</span>
+                    <span style={{ fontSize: 27, ...bold(C.text, 0.4) }}>{x.name.length > 27 ? `${x.name.slice(0, 26)}...` : x.name}</span>
                     <span style={{ fontSize: 20, color: C.muted }}>{x.place} | {x.status.toLowerCase()}</span>
                   </div>
                   <div style={{ display: "flex", height: 44, borderRadius: 6, width: Math.max(26, (x.usd / max) * 260), background: x.hollow ? `${col}33` : col, border: `4px ${x.hollow ? "dashed" : "solid"} ${col}` }} />
-                  <span style={{ fontSize: 28, marginLeft: 14, ...bold(C.text, 1.2) }}>{x.usd_label}{x.local ? ` (${x.local})` : ""}</span>
+                  <span style={{ fontSize: 28, marginLeft: 14, ...bold(C.text, 0.7) }}>{x.usd_label}{x.local ? ` (${x.local})` : ""}</span>
                 </div>
               );
             })}
