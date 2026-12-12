@@ -3107,6 +3107,38 @@
     "pan africa shopping centre": {
       "name": "Pan Africa Shopping Centre",
       "kind": "organization"
+    },
+    "covertina": {
+      "name": "Covertina",
+      "kind": "organization"
+    },
+    "vienna": {
+      "name": "VIENNA",
+      "kind": "organization"
+    },
+    "aerospace manufacturer simra maroc": {
+      "name": "Aerospace Manufacturer SIMRA Maroc",
+      "kind": "organization"
+    },
+    "dangote industries": {
+      "name": "Dangote Industries",
+      "kind": "organization"
+    },
+    "hoganhost": {
+      "name": "HoganHost",
+      "kind": "organization"
+    },
+    "tellerhost": {
+      "name": "TellerHost",
+      "kind": "organization"
+    },
+    "holding legally": {
+      "name": "Holding Legally",
+      "kind": "organization"
+    },
+    "dollars despite easing criminal penalties": {
+      "name": "Dollars Despite Easing Criminal Penalties",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -11112,6 +11144,11 @@
           "title": "Attijariwafa Bank set to acquire majority stake in Société Générale Ghana",
           "publisher": "GhanaWeb",
           "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTE9TWnBxWDkxZVJZckVnbnplT0VXTUZ5VnB1MklUN0syX25WV29SYVNqTzktTXpRQ190QnhTQ0djUFc0VW1UUHROWkZxTUZ0eFRNNVZ0Mk5OMFVvTjlsZ2RoY1puc1FiLXZNTER2d3cydkFhdjYzSllxWWZUclA0djd3RFBRZDZrdmFBNG5EdENaVGJrSjlaZkFLdHdfWkIyQUptM09FVFZMMnpGLTU2MFFNU1lpZXRTRDhxbFhxeHNXVFVxMlU0?oc=5"
+        },
+        {
+          "title": "Attijariwafa Bank to Buy 55.22% of Société Générale Ghana, Plans Takeover Offer",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONlRvYzFqd1VZQ3dtNjBvTmNnT3phUjdvR3lXWHpnQ251aHhxc1pwd242NlRpM3g3dHhNNU9mMy1DcW90bURtUnlDUVotcS1oY2NFOTYwd2hmbHZ4N2M3N2ladEtVTkM4UkM3OUNHdU9qMC1qTC12MEYtNjFxeTZUOEpBVld0ai0zRWJ5eEtfV1dZQ0lTY0hOakxIa2lXUDlDcjJ4WC1wZE11NTZVbnUtVEJ4WE9zckZnSlAtZ2plVXRYQ2cz?oc=5"
         }
       ]
     },
@@ -11213,7 +11250,91 @@
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNX0hhRm9nNWVUXzRMajNyLVoxSTFvM3pSYXljX3llSjYxNTlhcVFJc2ZtbFJKQkh3V1U3SnVDU19BcU9jenpkaXVLbUh3djRkU1FSY0VBdkw0NHZEcDM2dmEwcWRZZTh2enNuMHZSTUwxZ1FWYXJWYVpLdzh1d24xN2Y2aU1jbUZYTzdRWXVrRjJGeGlYX0pObnhB?oc=5"
         }
       ]
+    },
+    "6c018772a67a6c0cbc10": {
+      "id": "6c018772a67a6c0cbc10",
+      "from": "covertina",
+      "to": "vienna",
+      "type": "acquisition",
+      "first_seen": "2026-12-12",
+      "sources": [
+        {
+          "title": "Covertina acquires VIENNA brand in deal exceeding EGP 1bn",
+          "publisher": "Daily News Egypt",
+          "url": "https://dailynewsegypt.com/2026/12/12/covertina-acquires-vienna-brand-in-deal-exceeding-egp-1bn/"
+        }
+      ]
+    },
+    "780ada64297b7a1ab39a": {
+      "id": "780ada64297b7a1ab39a",
+      "from": "alphavest capital",
+      "to": "aerospace manufacturer simra maroc",
+      "type": "acquisition",
+      "first_seen": "2026-12-12",
+      "sources": [
+        {
+          "title": "Morocco’s Alphavest Capital Acquires Aerospace Manufacturer SIMRA Maroc",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbEVNNEJFal90Q1RUS2hKN1RqZnlGTGh3U05XQkowNDV3WmFMcWJmVHBsMW1GRklwTkV4d2VuZTQ4R0JidlF6d3VOaVFwUXZxNW5BamZ4dGVGeWxMZFFvTHdBZnc4c1JDenlXRVkxbmJKLV9xbWRGdWc3OWJWdmZ2dGV5XzlRSUMwYXV2U0hMaE1zdldHUUladmVkNjhEeVYzeWdBelJyMEJEZVBzZUVialdPbGh1anBqeVZ3?oc=5"
+        }
+      ]
+    },
+    "813bd053621df0376aae": {
+      "id": "813bd053621df0376aae",
+      "from": "orange",
+      "to": "comium",
+      "type": "exit",
+      "first_seen": "2026-12-12",
+      "sources": [
+        {
+          "title": "Lebanese telecom tycoon Mountasser Hachem's Monty to sell 35% of Gambia's Comium to Orange",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxONDNRWGR1dGdGVlN0VGJaZU1oSTRRMWplczc4V29YbVpNcW8xT0xWNDNYYllPbDhyak9fM0ktQWw2dDhCVi1lcVA2WGVyMVhTcnhxbE9RRHRLbHZYLVhTVzdvYS1WRmw5aXJoZTBEUnRhNmtKVUttZm8zRWs5aGs4eU1KTEYxNV9xZkFfbEdoSFQ5NEFHV2JUYXJfNVF0azRPU3R4cV9raGx4ZlN3QS0wZGNLaXBlMlU0SEZxb1BwbEhFOXRsNEpXVHM3Zw?oc=5"
+        }
+      ]
+    },
+    "0098b65270c4111cb35b": {
+      "id": "0098b65270c4111cb35b",
+      "from": "dangote industries",
+      "to": "additional",
+      "type": "acquisition",
+      "first_seen": "2026-12-12",
+      "sources": [
+        {
+          "title": "Dangote Industries Acquires Additional N32.22bn Jaiz Bank Shares, Raises Stake to 18.05%",
+          "publisher": "The Muslim Voice, Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUWNwZkMzTTgzekRob1JtemJHbkZhZ3FNMzZtMDVkU3MtTkJwMlZaNktKMzJnNnN3b3BJM0dwcGM5STZ4cnozbGFOR1NmSEZFUUxZQXAzZy0zcjhNSHYtRmx1YUdCczl4RllNVDEwVjZzcmxhU0Y2NWViRWpFZm1uMGlSWnpNSW5YUk1xcFJvTFhzN1FTZXhDS2N5NjJocUEzc2YyMWpvMnlqV1FUa2FQWVUxSnh1MHJQT3dJd2Z6TjFnUmM?oc=5"
+        }
+      ]
+    },
+    "8a681264a0a643667b5a": {
+      "id": "8a681264a0a643667b5a",
+      "from": "hoganhost",
+      "to": "tellerhost",
+      "type": "acquisition",
+      "first_seen": "2026-12-12",
+      "sources": [
+        {
+          "title": "Nigeria's HoganHost buys TellerHost in second hosting deal this year",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRHJhMXhhc08teXFFNXQ4WTdMVjBRd0E1TDdoczl0VTJPeHNyWWJuZUc4czBIOURGS1VGTG5zNU0tNnpIWGVkMnBzSUNkVVFhSHZkUFVzT0Y3UkNrSFBHUTlwc2Y1eVIzcXZ4Um5iVktfWXQycnpQUF9HWjJ5NGtSakluMVhDOUVjNUttdEFNUUJsSm9PaGpYNk5XUDBSa0FZZHBBMA?oc=5"
+        }
+      ]
+    },
+    "ba5aca2e3c0f4e02e293": {
+      "id": "ba5aca2e3c0f4e02e293",
+      "from": "holding legally",
+      "to": "dollars despite easing criminal penalties",
+      "type": "acquisition",
+      "first_seen": "2026-12-12",
+      "sources": [
+        {
+          "title": "Ethiopia Retains 30-Day Limit on Holding Legally Purchased Dollars Despite Easing Criminal Penalties",
+          "publisher": "Birr Metrics",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdklHU2hwVndINW1LX0lza2p5LS1KemJPNFBOSWlEWF9wbWxCQng2bjQzVVNyYXViUnNsQ0RBQmE1Tk1tbzU1VUF5YUFHUlB0N0FYQUVvYlhwSkdwM2ZwRHVBaDJLbU5JZGdEQUl2TjFJWXJ5SUtGZEV6T0ROLUxjdDRNcmpzTjl3OWNSR2ZCZURCMmF4LV96VzJiZnhQNnpHVWNRQ1JsMkVtZElERlNJaVJPcjY3ajZNUVdGYXg3N0lXMXc?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T07:13:20.188709+00:00"
+  "updated_at": "2026-12-12T20:01:56.904429+00:00"
 }
