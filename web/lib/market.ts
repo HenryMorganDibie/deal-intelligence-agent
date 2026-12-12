@@ -138,6 +138,8 @@ export type Deal = {
   commitment_confirmed?: boolean;
   deal_type: string;
   stage: string | null;
+  /** A reviewed note on where the deal stands, for example approvals received and what is still pending. */
+  stage_note?: string | null;
   round: string | null;
   target: string | null;
   buyer: string | null;

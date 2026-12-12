@@ -50,10 +50,17 @@ function sentence(d: Deal): string {
       return `${d.target} raised ${amount ?? "new funding"}${d.round ? ` (${words(d.round)})` : ""}${who ? ` from ${who}` : ""}.`;
     case "debt_financing":
       return `${d.target} secured ${amount ? `${amount} in ` : ""}debt financing${who ? ` from ${who}` : ""}.`;
-    case "acquisition":
-      return `${d.buyer ?? "A buyer"} acquired ${d.stake_pct && d.stake_pct < 100 ? `a ${d.stake_pct}% stake in ` : ""}${d.target}${amount ? ` for ${amount}` : ""}.`;
-    case "exit":
-      return `${d.seller ?? "A seller"} sold its stake in ${d.target}${d.buyer ? ` to ${d.buyer}` : ""}${amount ? ` for ${amount}` : ""}.`;
+    case "acquisition": {
+      // Only a completed deal is described as done; an announced one is not yet an acquisition.
+      const done = d.stage === "completed";
+      const verb = done ? "acquired" : d.stage === "rumoured" ? "was reported to be pursuing" : "agreed to acquire";
+      return `${d.buyer ?? "A buyer"} ${verb} ${d.stake_pct && d.stake_pct < 100 ? `a ${d.stake_pct}% stake in ` : ""}${d.target}${amount ? ` for ${amount}` : ""}.`;
+    }
+    case "exit": {
+      const done = d.stage === "completed";
+      const verb = done ? "sold" : d.stage === "rumoured" ? "was reported to be selling" : "agreed to sell";
+      return `${d.seller ?? "A seller"} ${verb} its stake in ${d.target}${d.buyer ? ` to ${d.buyer}` : ""}${amount ? ` for ${amount}` : ""}.`;
+    }
     default:
       return d.headline;
   }
@@ -106,6 +113,12 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
         </p>
         <h1 className="h2 mt-3">{d.target ?? d.headline}</h1>
         <p className="lede mt-4 max-w-2xl">{sentence(d)}</p>
+        {d.stage_note ? (
+          <p className="mt-4 max-w-2xl text-[0.9375rem] text-[color:var(--muted)]">
+            <span className="eyebrow mr-2">Status</span>
+            {d.stage_note}
+          </p>
+        ) : null}
 
         <div className="mt-8 grid gap-3 sm:grid-cols-4">
           <Stat label="Amount" value={usd(d.amount_usd)} note={d.amount && d.currency && d.currency !== "USD" ? `${d.amount.toLocaleString()} ${d.currency}` : undefined} />
