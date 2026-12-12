@@ -1,40 +1,108 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T16:36:25.444550+00:00",
+  "updated_at": "2026-12-12T00:44:48.561811+00:00",
   "current": {
-    "company": "OCP",
-    "company_url": "/companies?name=OCP",
-    "headline": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
-    "deal_type": "debt_restructuring",
+    "company": "Sanlam",
+    "company_url": "/companies?name=Sanlam",
+    "headline": "Sanlam names Anton Gildenhuys as next group CEO",
+    "deal_type": "leadership_change",
     "amount_usd": null,
-    "country": "MA",
+    "country": "ZA",
     "sector": null,
-    "announced": "2026-12-10",
-    "score": 52.7,
+    "announced": "2026-12-11",
+    "score": 54.5,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: debt restructuring",
-      "Event rule confidence: 0.72",
+      "Corporate signal: leadership change",
+      "Event rule confidence: 0.75",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "Medias24",
-        "title": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
-        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3dvQjNOazVQLUFBUGlzR2NrbE1XN2JMYnVYQkYydHJFTzl2WUFOa1pOMW1udXdmVHZXMGF4UzNUZWFPS25NY2gxc2RzU0RSbU96Z1RWdDlFQTI1eThRTzRPSHZUeGRXUElNOVZKX1o0MUcwTFVGQ2tiV0tlX3dPaGdVN2l0ZFFzSERTZzJyZjVMRjZXblpIandUVjBHdWJQX0hwX1IwaU1sSmpON3U0?oc=5",
-        "date": "2026-12-10",
+        "publisher": "Moneyweb",
+        "title": "Sanlam names Anton Gildenhuys as next group CEO",
+        "url": "https://www.moneyweb.co.za/news/companies-and-deals/sanlam-names-anton-gildenhuys-as-next-group-ceo/",
+        "date": "2026-12-11",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-04",
-    "period_end": "2026-12-10",
-    "selected_at": "2026-12-11T16:36:25.441062+00:00",
+    "period_start": "2026-12-05",
+    "period_end": "2026-12-11",
+    "selected_at": "2026-12-12T00:44:48.559263+00:00",
     "selection_version": 5,
     "companies": [
+      {
+        "company": "Sanlam",
+        "company_url": "/companies?name=Sanlam",
+        "headline": "Sanlam names Anton Gildenhuys as next group CEO",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "ZA",
+        "sector": null,
+        "announced": "2026-12-11",
+        "score": 54.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Moneyweb",
+            "title": "Sanlam names Anton Gildenhuys as next group CEO",
+            "url": "https://www.moneyweb.co.za/news/companies-and-deals/sanlam-names-anton-gildenhuys-as-next-group-ceo/",
+            "date": "2026-12-11",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-05",
+        "period_end": "2026-12-11",
+        "selected_at": "2026-12-12T00:44:48.559263+00:00",
+        "selection_version": 5
+      },
+      {
+        "company": "Sonangol",
+        "company_url": "/companies?name=Sonangol",
+        "headline": "Sonangol prepara nova emissão de obrigações no mercado angolano em 2027",
+        "deal_type": "debt_restructuring",
+        "amount_usd": null,
+        "country": "AO",
+        "sector": null,
+        "announced": "2026-12-11",
+        "score": 47.6,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: debt restructuring",
+          "Event rule confidence: 0.72",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Jornal Mercado",
+            "title": "Sonangol prepara nova emissão de obrigações no mercado angolano em 2027",
+            "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRGdHRm0ydm9IYlByN25kME9UWnJxT2dRblpGeER4VGNzWGt2MEg5d0dBbm1fRlJxaENTdC1PNk5FbUVMa21FOE5kWWx0QWJ0Wl9HOHB4OWJDTjNYbGNZc0xMNzNFSFEwMk5LV1BFbjhpN3dXNktqcXJvRkE0TlFLR2JUSVBpTENpMnZNNTFQMF9Ed3FfNFNFREpB?oc=5",
+            "date": "2026-12-11",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-05",
+        "period_end": "2026-12-11",
+        "selected_at": "2026-12-12T00:44:48.559263+00:00",
+        "selection_version": 5
+      },
       {
         "company": "OCP",
         "company_url": "/companies?name=OCP",
@@ -44,7 +112,7 @@
         "country": "MA",
         "sector": null,
         "announced": "2026-12-10",
-        "score": 52.7,
+        "score": 51.27,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-04",
-        "period_end": "2026-12-10",
-        "selected_at": "2026-12-11T16:36:25.441062+00:00",
+        "period_start": "2026-12-05",
+        "period_end": "2026-12-11",
+        "selected_at": "2026-12-12T00:44:48.559263+00:00",
         "selection_version": 5
       },
       {
@@ -78,7 +146,7 @@
         "country": "GA",
         "sector": null,
         "announced": "2026-12-10",
-        "score": 48.5,
+        "score": 47.07,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-04",
-        "period_end": "2026-12-10",
-        "selected_at": "2026-12-11T16:36:25.441062+00:00",
+        "period_start": "2026-12-05",
+        "period_end": "2026-12-11",
+        "selected_at": "2026-12-12T00:44:48.559263+00:00",
         "selection_version": 5
       },
       {
@@ -112,7 +180,7 @@
         "country": "ZA",
         "sector": "real_estate",
         "announced": "2026-12-09",
-        "score": 52.47,
+        "score": 51.04,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,105 +200,37 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-04",
-        "period_end": "2026-12-10",
-        "selected_at": "2026-12-11T16:36:25.441062+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Candela Education Group",
-        "company_url": "/companies?name=Candela%20Education%20Group",
-        "headline": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": "education",
-        "announced": "2026-12-08",
-        "score": 53.44,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Benjamindada",
-            "title": "Sim Shagaya steps down as CEO of uLesson Group as it becomes Candela Education Group",
-            "url": "https://thecondia.com/ulesson-rebrands-candela-education-group-ceo-handover/",
-            "date": "2026-12-08",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-04",
-        "period_end": "2026-12-10",
-        "selected_at": "2026-12-11T16:36:25.441062+00:00",
-        "selection_version": 5
-      },
-      {
-        "company": "Eskom",
-        "company_url": "/companies?name=Eskom",
-        "headline": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "ZA",
-        "sector": "energy",
-        "announced": "2026-12-08",
-        "score": 53.14,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.80",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Moneyweb",
-            "title": "State capture, fraud allegations haunt IDS in failed Eskom tender bid",
-            "url": "https://www.moneyweb.co.za/news/companies-and-deals/state-capture-fraud-allegations-haunt-ids-in-failed-eskom-tender-bid/",
-            "date": "2026-12-08",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-04",
-        "period_end": "2026-12-10",
-        "selected_at": "2026-12-11T16:36:25.441062+00:00",
+        "period_start": "2026-12-05",
+        "period_end": "2026-12-11",
+        "selected_at": "2026-12-12T00:44:48.559263+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
-        "company": "Lions Bay Resources",
-        "score": 50.21,
-        "reasons": [
-          "Corporate signal: distressed asset",
-          "Event rule confidence: 0.95",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Union Bank",
-        "score": 49.53,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Beta Glass",
-        "score": 49.38,
+        "company": "Candela Education Group",
+        "score": 52.01,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
+        "company": "Eskom",
+        "score": 51.71,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.80",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
+        "company": "Lions Bay Resources",
+        "score": 48.79,
+        "reasons": [
+          "Corporate signal: distressed asset",
+          "Event rule confidence: 0.95",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -10338,6 +10338,241 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Sanlam",
+      "company_url": "/companies?name=Sanlam",
+      "headline": "Sanlam names Anton Gildenhuys as next group CEO",
+      "deal_type": "leadership_change",
+      "amount_usd": null,
+      "country": "ZA",
+      "sector": null,
+      "announced": "2026-12-11",
+      "score": 54.5,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: leadership change",
+        "Event rule confidence: 0.75",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Moneyweb",
+          "title": "Sanlam names Anton Gildenhuys as next group CEO",
+          "url": "https://www.moneyweb.co.za/news/companies-and-deals/sanlam-names-anton-gildenhuys-as-next-group-ceo/",
+          "date": "2026-12-11",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-05",
+      "period_end": "2026-12-11",
+      "selected_at": "2026-12-12T00:44:48.559263+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "Sanlam",
+          "company_url": "/companies?name=Sanlam",
+          "headline": "Sanlam names Anton Gildenhuys as next group CEO",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-11",
+          "score": 54.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Moneyweb",
+              "title": "Sanlam names Anton Gildenhuys as next group CEO",
+              "url": "https://www.moneyweb.co.za/news/companies-and-deals/sanlam-names-anton-gildenhuys-as-next-group-ceo/",
+              "date": "2026-12-11",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-05",
+          "period_end": "2026-12-11",
+          "selected_at": "2026-12-12T00:44:48.559263+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Sonangol",
+          "company_url": "/companies?name=Sonangol",
+          "headline": "Sonangol prepara nova emissão de obrigações no mercado angolano em 2027",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "AO",
+          "sector": null,
+          "announced": "2026-12-11",
+          "score": 47.6,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Jornal Mercado",
+              "title": "Sonangol prepara nova emissão de obrigações no mercado angolano em 2027",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRGdHRm0ydm9IYlByN25kME9UWnJxT2dRblpGeER4VGNzWGt2MEg5d0dBbm1fRlJxaENTdC1PNk5FbUVMa21FOE5kWWx0QWJ0Wl9HOHB4OWJDTjNYbGNZc0xMNzNFSFEwMk5LV1BFbjhpN3dXNktqcXJvRkE0TlFLR2JUSVBpTENpMnZNNTFQMF9Ed3FfNFNFREpB?oc=5",
+              "date": "2026-12-11",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-05",
+          "period_end": "2026-12-11",
+          "selected_at": "2026-12-12T00:44:48.559263+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "OCP",
+          "company_url": "/companies?name=OCP",
+          "headline": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": null,
+          "announced": "2026-12-10",
+          "score": 51.27,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Medias24",
+              "title": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3dvQjNOazVQLUFBUGlzR2NrbE1XN2JMYnVYQkYydHJFTzl2WUFOa1pOMW1udXdmVHZXMGF4UzNUZWFPS25NY2gxc2RzU0RSbU96Z1RWdDlFQTI1eThRTzRPSHZUeGRXUElNOVZKX1o0MUcwTFVGQ2tiV0tlX3dPaGdVN2l0ZFFzSERTZzJyZjVMRjZXblpIandUVjBHdWJQX0hwX1IwaU1sSmpON3U0?oc=5",
+              "date": "2026-12-10",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-05",
+          "period_end": "2026-12-11",
+          "selected_at": "2026-12-12T00:44:48.559263+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Olam",
+          "company_url": "/companies?name=Olam",
+          "headline": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "GA",
+          "sector": null,
+          "announced": "2026-12-10",
+          "score": 47.07,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Direct Infos Gabon",
+              "title": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVHJseHdJeTNBQ0pObURPSVl5VVQ5TDgzR2NNWHVFOFZwYm9tSFllS0l4UkJtZHB3UU13R1p5QnF1SEt5QTVsdWk0RmZIaE5DVXZrSS1MVUtZc0swMjJSMjFKVHMxSkFHTmZ2cWg5bG5MZFdPcnJBWFExSURsaUJWUmktVU80djdEcVlyWW9JTEVFdzBJak9ody1qQV9Odw?oc=5",
+              "date": "2026-12-10",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-05",
+          "period_end": "2026-12-11",
+          "selected_at": "2026-12-12T00:44:48.559263+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Putprop",
+          "company_url": "/companies?name=Putprop",
+          "headline": "Putprop public censure: JSE fines property firm R500 000",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "real_estate",
+          "announced": "2026-12-09",
+          "score": 51.04,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "businessnewssouthafrica.co.za",
+              "title": "Putprop public censure: JSE fines property firm R500 000",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSGN1emZfTHQzekRNQ0RRNFkzdEU2R3lDMkJXVGQzcnBEWlNRTGpxRG9YTUhEMHhGdno4VTY0ZXh3aVdzMGNiQXhoS2VXV250SjJjekExNzJ6eks5NjNITFFfUHp0TkJxR3RLSktvRnh2YTRMSjhVekI5VG1oaXJrRnptVnJEWFVpdTM5OElvWnFwNUdWM3I5ajJ1TlQ3Z2tIZ3Y1NmJqNzV3M0hOT1A0QUY4SDkxd0pyTThLQzhUcm10UWFNMmhkSmE3Zw?oc=5",
+              "date": "2026-12-09",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-05",
+          "period_end": "2026-12-11",
+          "selected_at": "2026-12-12T00:44:48.559263+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Candela Education Group",
+          "score": 52.01,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Eskom",
+          "score": 51.71,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Lions Bay Resources",
+          "score": 48.79,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
