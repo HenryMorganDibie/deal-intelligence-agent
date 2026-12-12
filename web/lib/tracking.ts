@@ -76,14 +76,50 @@ function landingSource(): Record<string, string> {
       const value = params.get(param);
       if (value) source[key] = value.slice(0, 60);
     }
+    // A partner link (?ref=boardlot) is counted as a visit from that partner unless a campaign tag says otherwise.
+    const ref = partnerTag();
+    if (ref && !source.us) { source.us = ref; source.um = source.um || "partner"; }
     return source;
   } catch {
     return {};
   }
 }
 
+const PARTNER_TAG = /^[a-z0-9][a-z0-9_-]{0,39}$/;
+
+/** The partner tag on the landing address (?ref=boardlot), lowercased, or null. */
+function partnerTag(): string | null {
+  try {
+    const ref = (new URLSearchParams(window.location.search).get("ref") || "").trim().toLowerCase();
+    return PARTNER_TAG.test(ref) ? ref : null;
+  } catch {
+    return null;
+  }
+}
+
+/** First touch wins: the first partner whose link brought this browser is kept, so the account that signs up
+ * later can be credited to them. Held in this browser only until it is sent once to the signed-in account. */
+function rememberPartner() {
+  try {
+    const ref = partnerTag();
+    if (ref && !localStorage.getItem("di_ref")) localStorage.setItem("di_ref", ref);
+  } catch { /* storage blocked: the visit is still counted, the account link is not */ }
+}
+
+/** Once a person is signed in, tell the API which partner brought this browser. Sent once, then forgotten. */
+export function linkPartnerToAccount() {
+  try {
+    const ref = localStorage.getItem("di_ref");
+    if (!ref || localStorage.getItem("di_ref_sent") === ref || !API_CONFIGURED) return;
+    void fetch(apiUrl("/api/account/referral"), {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ partner: ref }),
+    }).then((r) => { if (r.ok) localStorage.setItem("di_ref_sent", ref); }).catch(() => undefined);
+  } catch { /* nothing to link */ }
+}
+
 export function trackPageView(path: string) {
   const id = visitorId();
+  rememberPartner();
   if (id) send({ v: id, p: path, ...landingSource() });
 }
 

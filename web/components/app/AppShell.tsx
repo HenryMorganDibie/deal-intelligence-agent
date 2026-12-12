@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { LINKS, SOCIAL } from "../../lib/site";
-import { setInApp } from "../../lib/tracking";
+import { linkPartnerToAccount, setInApp } from "../../lib/tracking";
 import { Container, LogoMark } from "../primitives";
 import { AccountMenu } from "./AccountMenu";
 import { InviteLinks } from "./InviteLinks";
@@ -93,6 +93,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   // Marked during render, so the page view recorded in the same commit counts as app use; cleared on leaving.
   setInApp(true);
   useEffect(() => () => setInApp(false), []);
+  useEffect(() => { linkPartnerToAccount(); }, []);
   const qualityActive = QUALITY_LINKS.some(([href]) =>
     href === "/" ? pathname === href : pathname.startsWith(href),
   );

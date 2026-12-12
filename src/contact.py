@@ -127,6 +127,9 @@ async def submit(owner: Optional[str], plan: str, body: ContactIn, ip: str = "un
     _recent[key] = recent + [now]
     if not owner:
         _public.append(now)
+    if referral(body.ref):                      # counted for the partner's monthly report; never blocks the form
+        from src import partner_attribution
+        await run_in_threadpool(partner_attribution.record_enquiry, body.ref)
     return {"sent": True, "reply_to": email}
 
 
