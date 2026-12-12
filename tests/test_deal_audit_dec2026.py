@@ -172,3 +172,17 @@ def test_a_fund_close_is_a_fund_raise_not_an_equity_round(headline):
 def test_a_company_round_is_not_turned_into_a_fund_raise(headline):
     stored = {"headline": headline, "deal_type": "equity_funding", "target": "Lumepay", "stage": "completed"}
     assert (deal_quality.review(stored) or {}).get("deal_type", "equity_funding") == "equity_funding", headline
+
+
+def test_a_name_before_a_colon_is_the_company_not_its_description():
+    h = "First Circle Capital: Austrian Investor Raises $26 Million for African Fintechs"
+    d = extract(h)      # extraction applies the review, so the stored record carries the corrected fields
+    assert d["target"] == "First Circle Capital" and d["deal_type"] == "fund_raise"
+    stored = {"headline": h, "deal_type": "equity_funding", "target": "Austrian Investor", "stage": "completed"}
+    fix = deal_quality.review(stored)
+    assert fix["target"] == "First Circle Capital" and fix["deal_type"] == "fund_raise"
+
+
+def test_a_company_round_with_a_colon_headline_is_left_alone():
+    d = {"headline": "Acme: Lagos Startup Raises $2 Million", "deal_type": "equity_funding", "target": "Lagos Startup"}
+    assert (deal_quality.review(d) or {}).get("deal_type", "equity_funding") == "equity_funding"

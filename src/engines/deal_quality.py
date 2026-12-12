@@ -60,6 +60,11 @@ _PAYMENT_RECEIPT = re.compile(r"(?i)\b(?:receives?|received|gets?|collects?)\b[^
 _FUND_CLOSE = re.compile(r"(?i)\b(?:secures?|closes?|raises?|completes?|announces?)\s+(?:a\s+|an\s+|its\s+)?"
                          r"(?:[$€£₦]|US\$|KSh|R)?\s?[\d.,]+\s?(?:million|billion|mn|bn|m|b)?\s+"
                          r"(?:(?:final|first|second|third|debut|maiden|new)\s+)?(?:(?!(?:from|by|with|to|for|in|of)\b)[\w-]+\s+){0,2}fund\b")
+# "First Circle Capital: Austrian Investor Raises $26 Million": the name before the colon is the company, and the
+# description after it ("Austrian Investor") is what it is, not a second company.
+_NAME_COLON_DESCRIBED = re.compile(
+    r"^(?P<n>[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,3}):\s+(?:An?\s+)?(?P<d>(?:[A-Z][\w-]*\s+){0,2}"
+    r"(?:Investor|Investors|Firm|Manager|Lender|Venture\s+Firm|Fund\s+Manager))\s+(?:Raises?|Secures?|Closes?|Launches?)\b")
 _BANK_FINANCING = re.compile(r"(?i)\b(?:financing|facility|loan|credit\s+line|syndicated)\b")
 _FROM_BANK = re.compile(r"(?i)\bfrom\s+[^,;]{0,40}\b(?:bank|banque|nbe|cib|afreximbank|ecobank|stanbic|absa|"
                         r"standard\s+chartered|ifc|afdb|ebrd|eib|bii|fmo|proparco|dfc)\b")
@@ -173,6 +178,10 @@ def review(deal: dict) -> Optional[dict]:
             return _excluded("a sentence, not a named party")
 
     fix: dict = {}
+    if (m := _NAME_COLON_DESCRIBED.match(h)) and target and target.strip().lower() == m.group("d").strip().lower():
+        fix["target"] = target = m.group("n").strip()
+        if dtype == "equity_funding":
+            fix["deal_type"] = dtype = "fund_raise"       # an investor raising money is raising a fund
     if (af := asset_fix(deal)):
         fix.update(af)
         target = fix["target"]
