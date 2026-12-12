@@ -12,7 +12,7 @@ const STATUS_COLOUR: Record<string, string> = {
 export function EditionChart({ visual }: { visual: EditionVisual }) {
   const max = Math.max(...visual.values.map((v) => v.usd), 1);
   const top = Math.max(...visual.counts.map((c) => c.n), 1);
-  const rowH = 44;
+  const rowH = 50;
   const height = Math.max(visual.values.length, 1) * rowH + 8;
   return (
     <figure className="my-10 rounded-2xl border hairline p-5 sm:p-8" aria-label={visual.title}>
@@ -28,11 +28,11 @@ export function EditionChart({ visual }: { visual: EditionVisual }) {
             {visual.counts.map((c) => (
               <li key={c.status}>
                 <div className="flex items-end justify-between gap-3">
-                  <span className="text-sm">{c.status}</span>
+                  <span className="text-base">{c.status}</span>
                   <span className="text-xl font-semibold leading-none tabular-nums" style={{ color: STATUS_COLOUR[c.status] ?? "var(--text)" }}>{c.n}</span>
                 </div>
-                <div className="mt-2 h-1.5 rounded-full bg-[color:var(--text)]/10">
-                  <div className="h-1.5 rounded-full" style={{ width: `${(c.n / top) * 100}%`, background: STATUS_COLOUR[c.status] ?? "var(--muted)" }} />
+                <div className="mt-2 h-2 rounded-full bg-[color:var(--text)]/10">
+                  <div className="h-2 rounded-full" style={{ width: `${(c.n / top) * 100}%`, background: STATUS_COLOUR[c.status] ?? "var(--muted)" }} />
                 </div>
                 <p className="mt-2 text-xs leading-5 text-[color:var(--dim)]">{c.names.join(", ")}</p>
               </li>
@@ -47,15 +47,15 @@ export function EditionChart({ visual }: { visual: EditionVisual }) {
           ) : (
             <svg viewBox={`0 0 560 ${height}`} className="mt-4 w-full" role="img" aria-label="Disclosed value of each development in US dollars">
               {visual.values.map((v, i) => {
-                const w = Math.max(10, (v.usd / max) * 170);
+                const w = Math.max(10, (v.usd / max) * 150);
                 const y = i * rowH + 4;
                 const colour = STATUS_COLOUR[v.status] ?? "var(--muted)";
                 return (
                   <g key={`${v.name}-${i}`}>
-                    <text x={0} y={y + 16} fontSize={14} fontWeight={500} fill="currentColor">{v.name.length > 24 ? `${v.name.slice(0, 23)}...` : v.name}</text>
-                    <text x={0} y={y + 31} fontSize={11} fill="currentColor" opacity={0.7}>{v.place} | {v.status.toLowerCase()}</text>
-                    <rect x={200} y={y + 13} width={w} height={18} rx={2} fill={colour} fillOpacity={v.hollow ? 0.08 : 0.9} stroke={colour} strokeWidth={v.hollow ? 1.5 : 0} strokeDasharray={v.hollow ? "5 4" : undefined} />
-                    <text x={200 + w + 10} y={y + 27} fontSize={14} fontWeight={500} fill="currentColor">{v.usd_label}{v.local ? ` (${v.local})` : ""}</text>
+                    <text x={0} y={y + 18} fontSize={16} fontWeight={500} fill="currentColor">{v.name.length > 22 ? `${v.name.slice(0, 21)}...` : v.name}</text>
+                    <text x={0} y={y + 35} fontSize={13} fill="currentColor" opacity={0.7}>{v.place} | {v.status.toLowerCase()}</text>
+                    <rect x={228} y={y + 15} width={w} height={14} rx={2} fill={colour} fillOpacity={v.hollow ? 0.08 : 0.9} stroke={colour} strokeWidth={v.hollow ? 1.5 : 0} strokeDasharray={v.hollow ? "5 4" : undefined} />
+                    <text x={228 + w + 10} y={y + 29} fontSize={16} fontWeight={500} fill="currentColor">{v.usd_label}{v.local ? ` (${v.local})` : ""}</text>
                   </g>
                 );
               })}

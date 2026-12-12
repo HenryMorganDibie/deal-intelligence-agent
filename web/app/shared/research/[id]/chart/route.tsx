@@ -34,35 +34,38 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
           <span style={{ fontSize: 22, color: C.muted }}>{v.window}</span>
         </div>
         <div style={{ display: "flex", flex: 1, gap: 72, marginTop: 36 }}>
-          <div style={{ display: "flex", flexDirection: "column", width: 440 }}>
-            <div style={{ display: "flex", fontSize: 20, marginBottom: 22, color: C.muted, letterSpacing: 3 }}>DEAL STATUS</div>
-            {v.counts.map((c) => (
-              <div key={c.status} style={{ display: "flex", flexDirection: "column", marginBottom: 20 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-                  <span style={{ fontSize: 24 }}>{c.status}</span>
-                  <span style={{ fontSize: 28, color: C[c.status] ?? C.text, ...bold(C[c.status] ?? C.text, 0.5) }}>{c.n}</span>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+            <div style={{ display: "flex", fontSize: 20, marginBottom: 18, color: C.muted, letterSpacing: 3 }}>DEAL STATUS</div>
+            <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between", paddingBottom: 28 }}>
+              {v.counts.map((c) => (
+                <div key={c.status} style={{ display: "flex", alignItems: "center" }}>
+                  <div style={{ display: "flex", flexDirection: "column", width: 340 }}>
+                    <span style={{ fontSize: 23 }}>{c.status}</span>
+                    <span style={{ fontSize: 16, color: C.muted }}>{c.n === 1 ? "1 deal" : `${c.n} deals`}</span>
+                  </div>
+                  <div style={{ display: "flex", height: 22, borderRadius: 3, width: Math.max(18, (c.n / top) * 170), background: C[c.status] ?? C.muted, opacity: 0.9 }} />
+                  <span style={{ fontSize: 22, marginLeft: 14, color: C[c.status] ?? C.text }}>{c.n}</span>
                 </div>
-                <div style={{ display: "flex", height: 8, marginTop: 8, background: C.line, borderRadius: 4 }}>
-                  <div style={{ display: "flex", height: 8, borderRadius: 4, width: `${(c.n / top) * 100}%`, background: C[c.status] ?? C.muted }} />
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            <div style={{ display: "flex", fontSize: 20, marginBottom: 22, color: C.muted, letterSpacing: 3 }}>DISCLOSED VALUE, US$</div>
-            {rows.map((x, i) => {
-              const col = C[x.status] ?? C.muted;
-              return (
-                <div key={i} style={{ display: "flex", alignItems: "center", marginBottom: 14 }}>
-                  <div style={{ display: "flex", flexDirection: "column", width: 400 }}>
-                    <span style={{ fontSize: 23 }}>{x.name.length > 30 ? `${x.name.slice(0, 29)}...` : x.name}</span>
-                    <span style={{ fontSize: 16, color: C.muted }}>{x.place} | {x.status.toLowerCase()}</span>
+            <div style={{ display: "flex", fontSize: 20, marginBottom: 18, color: C.muted, letterSpacing: 3 }}>DISCLOSED VALUE, US$</div>
+            <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "space-between", paddingBottom: 28 }}>
+              {rows.map((x, i) => {
+                const col = C[x.status] ?? C.muted;
+                return (
+                  <div key={i} style={{ display: "flex", alignItems: "center" }}>
+                    <div style={{ display: "flex", flexDirection: "column", width: 340 }}>
+                      <span style={{ fontSize: 23 }}>{x.name.length > 24 ? `${x.name.slice(0, 23)}...` : x.name}</span>
+                      <span style={{ fontSize: 16, color: C.muted }}>{x.place} | {x.status.toLowerCase()}</span>
+                    </div>
+                    <div style={{ display: "flex", height: 22, borderRadius: 3, width: Math.max(18, (x.usd / max) * 170), background: x.hollow ? "transparent" : col, border: `2px ${x.hollow ? "dashed" : "solid"} ${col}`, opacity: 0.9 }} />
+                    <span style={{ fontSize: 22, marginLeft: 14 }}>{x.usd_label}{x.local ? ` (${x.local})` : ""}</span>
                   </div>
-                  <div style={{ display: "flex", height: 22, borderRadius: 3, width: Math.max(18, (x.usd / max) * 280), background: x.hollow ? "transparent" : col, border: `2px ${x.hollow ? "dashed" : "solid"} ${col}`, opacity: 0.9 }} />
-                  <span style={{ fontSize: 22, marginLeft: 14 }}>{x.usd_label}{x.local ? ` (${x.local})` : ""}</span>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17, color: C.muted, borderTop: `1px solid ${C.line}`, paddingTop: 16 }}>
@@ -71,6 +74,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         </div>
       </div>
     ),
-    { width: 1600, height: 880, headers: { "Content-Disposition": `inline; filename="deal-intelligence-edition-chart.png"` } },
+    { width: 1600, height: 1000, headers: { "Content-Disposition": `inline; filename="deal-intelligence-edition-chart.png"` } },
   );
 }
