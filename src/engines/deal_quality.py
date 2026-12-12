@@ -52,6 +52,14 @@ _GENERIC_BUYER = re.compile(r"(?i)^(?:(?:top|leading|unnamed|undisclosed|local|f
 _ADVERB_TAIL = re.compile(r"\s+(?:Reportedly|Officially|Formally|Quietly|Finally|Now|Also)$")
 _VERB_TAIL = re.compile(r"\s+(?:And|To)\s+(?:Expand|Grow|Boost|Strengthen|Enter|Launch|Scale|Build|Deepen|Accelerate|"
                         r"Drive|Support)\b.*$")
+# A company being paid what it is owed ("Globeleq receives CFA28 billion in payments from Socadel"): a receivable
+# settled under a supply contract, not funding.
+_PAYMENT_RECEIPT = re.compile(r"(?i)\b(?:receives?|received|gets?|collects?)\b[^.;]{0,40}\bpayments?\b[^.;]{0,30}\bfrom\b|"
+                              r"\bunpaid\s+(?:bills?|invoices?|arrears)\b|\b(?:arrears|outstanding\s+(?:bills?|invoices?))\b")
+# A fund being closed is a fund raise, not an equity round into a company ("Saviu secures $43.6 million fund").
+_FUND_CLOSE = re.compile(r"(?i)\b(?:secures?|closes?|raises?|completes?|announces?)\s+(?:a\s+|an\s+|its\s+)?"
+                         r"(?:[$€£₦]|US\$|KSh|R)?\s?[\d.,]+\s?(?:million|billion|mn|bn|m|b)?\s+"
+                         r"(?:(?:final|first|second|third|debut|maiden|new)\s+)?(?:(?!(?:from|by|with|to|for|in|of)\b)[\w-]+\s+){0,2}fund\b")
 _BANK_FINANCING = re.compile(r"(?i)\b(?:financing|facility|loan|credit\s+line|syndicated)\b")
 _FROM_BANK = re.compile(r"(?i)\bfrom\s+[^,;]{0,40}\b(?:bank|banque|nbe|cib|afreximbank|ecobank|stanbic|absa|"
                         r"standard\s+chartered|ifc|afdb|ebrd|eib|bii|fmo|proparco|dfc)\b")
@@ -158,6 +166,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a cumulative total over years, not one transaction")
     if _HEDGE.search(h):
         return _excluded("a currency or rate hedge, not funding")
+    if _PAYMENT_RECEIPT.search(h) and dtype in ("equity_funding", "debt_financing", "fund_raise", None):
+        return _excluded("payment under a commercial contract, not a funding transaction")
     for name in (target, buyer):
         if name and name.strip().lower() in _PROSE_WORDS:
             return _excluded("a sentence, not a named party")
@@ -244,6 +254,8 @@ def review(deal: dict) -> Optional[dict]:
     # Deal types.
     if _IPO.search(h) and dtype in ("equity_funding", "fund_raise"):
         fix["deal_type"] = "ipo"
+    elif dtype == "equity_funding" and _FUND_CLOSE.search(h):
+        fix["deal_type"] = "fund_raise"
     elif dtype == "equity_funding" and _BANK_FINANCING.search(h) and (
             _FROM_BANK.search(h) or (buyer and _LENDER_NAME.search(buyer))):
         fix["deal_type"] = "debt_financing"
