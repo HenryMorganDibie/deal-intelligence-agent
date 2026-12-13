@@ -1,0 +1,76 @@
+name: Hetzner set SendByte key
+
+# One-off and safe to re-run: makes sure the production API container has SENDBYTE_API_KEY, which the contact form,
+# sign-up confirmations and password resets need. It changes only that one line of the host's env file and recreates
+# only the api container; it never prints the key.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hetzner-api-preview
+  cancel-in-progress: false
+
+jobs:
+  set-key:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Configure verified SSH access
+        env:
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$HETZNER_SSH_PRIVATE_KEY"
+          test -n "$HETZNER_KNOWN_HOSTS"
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$HETZNER_SSH_PRIVATE_KEY" > ~/.ssh/hetzner_deploy
+          chmod 600 ~/.ssh/hetzner_deploy
+          printf '%s\n' "$HETZNER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Ensure the API container has the SendByte key
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$SENDBYTE_API_KEY"
+          case "$SENDBYTE_API_KEY" in *[[:space:]]*) echo "::error::The secret contains whitespace."; exit 1;; esac
+          printf '%s' "$SENDBYTE_API_KEY" | timeout 240s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
+            set -eu
+            IFS= read -r key
+            cd /opt/deal-intelligence-agent
+            f=deploy/hetzner-api.env
+            C="sudo docker compose --env-file $f -f docker-compose.oracle.yml"
+            if sudo grep -q "^SENDBYTE_API_KEY=.\+" "$f"; then
+              echo "Host env file: SENDBYTE_API_KEY already set (value not shown). Leaving it as it is."
+              CHANGED=0
+            else
+              echo "Host env file: SENDBYTE_API_KEY missing or empty. Adding it."
+              sudo sed -i "/^SENDBYTE_API_KEY=\$/d" "$f"
+              printf "SENDBYTE_API_KEY=%s\n" "$key" | sudo tee -a "$f" >/dev/null
+              CHANGED=1
+            fi
+            $C config --quiet
+            if [ "$CHANGED" = 1 ]; then
+              $C up -d --no-build --no-deps api
+              for attempt in $(seq 1 45); do
+                api_id="$($C ps -q api)"
+                if [ -n "$api_id" ] && [ "$(sudo docker inspect --format "{{.State.Health.Status}}" "$api_id")" = "healthy" ]; then break; fi
+                sleep 4
+              done
+            fi
+            echo "=== API container status ==="
+            $C ps api
+            echo "=== Key present inside the container ==="
+            $C exec -T api python -c "import os; print(\"SENDBYTE_API_KEY inside container:\", \"configured\" if os.environ.get(\"SENDBYTE_API_KEY\") else \"MISSING\")"
+            echo "=== Recent failed contact sends (reasons only) ==="
+            $C logs --tail=400 api 2>&1 | grep "contact request not sent" | tail -n 5 || echo "none in the last 400 log lines"
+          '
