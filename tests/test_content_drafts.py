@@ -244,3 +244,30 @@ def test_the_election_monitor_edition_is_drafted_with_its_own_hashtags():
               "The main points are:\n- Police confirmed six dead after the attack; blame is disputed [5][6].\n")
     d = me.draft({"id": "024f6f1c", "question": "Nigeria Election Monitor", "answer": answer})
     assert "#Nigeria2027" in d["linkedin"] and "blame is disputed" in d["linkedin"] and cd.x_length(d["x"]) <= cd.X_LIMIT
+
+
+def test_owner_notify_email_overrides_the_account_email(cron, monkeypatch):
+    monkeypatch.setenv("DEAL_INTEL_OWNER_USER_ID", "owner-user-id")
+    monkeypatch.setenv("OWNER_NOTIFY_EMAIL", "team@example.org")
+    monkeypatch.setattr(hm, "_rpc_sync", lambda fn, args, timeout=30:
+                        httpx.Response(200, json="owner@example.com",
+                                       request=httpx.Request("POST", "https://supabase.test")))
+    r = client().get("/api/cron/content-drafts")
+    assert r.json()["sent"] is True and cron[0][0] == "team@example.org"
+
+
+def test_a_malformed_owner_notify_email_is_ignored(cron, monkeypatch):
+    monkeypatch.setenv("DEAL_INTEL_OWNER_USER_ID", "owner-user-id")
+    monkeypatch.setenv("OWNER_NOTIFY_EMAIL", "not an address")
+    monkeypatch.setattr(hm, "_rpc_sync", lambda fn, args, timeout=30:
+                        httpx.Response(200, json="owner@example.com",
+                                       request=httpx.Request("POST", "https://supabase.test")))
+    r = client().get("/api/cron/content-drafts")
+    assert r.json()["sent"] is True and cron[0][0] == "owner@example.com"
+
+
+def test_no_owner_account_means_no_email_even_with_an_override(cron, monkeypatch):
+    monkeypatch.delenv("DEAL_INTEL_OWNER_USER_ID", raising=False)
+    monkeypatch.setenv("OWNER_NOTIFY_EMAIL", "team@example.org")
+    r = client().get("/api/cron/content-drafts")
+    assert r.json()["sent"] is False and cron == []

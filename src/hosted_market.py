@@ -3305,15 +3305,17 @@ async def cron_content_drafts(request: Request, dry_run: bool = False) -> dict:
     if not owner_id:
         log.error("content drafts: DEAL_INTEL_OWNER_USER_ID is not configured")
         return {**result, "sent": False, "reason": "owner account is not configured"}
-    try:
-        recipient = _rpc_sync("election_alert_recipient", {"p_owner": owner_id}, timeout=10)
-        if not recipient.is_success:
-            log.error("content drafts: owner email lookup failed (HTTP %s)", recipient.status_code)
+    to = _owner_notify_override()
+    if to is None:
+        try:
+            recipient = _rpc_sync("election_alert_recipient", {"p_owner": owner_id}, timeout=10)
+            if not recipient.is_success:
+                log.error("content drafts: owner email lookup failed (HTTP %s)", recipient.status_code)
+                return {**result, "sent": False, "reason": "owner email lookup failed"}
+            to = recipient.json()
+        except (httpx.HTTPError, ValueError, TypeError) as exc:
+            log.error("content drafts: owner email lookup failed: %s", type(exc).__name__)
             return {**result, "sent": False, "reason": "owner email lookup failed"}
-        to = recipient.json()
-    except (httpx.HTTPError, ValueError, TypeError) as exc:
-        log.error("content drafts: owner email lookup failed: %s", type(exc).__name__)
-        return {**result, "sent": False, "reason": "owner email lookup failed"}
     if not isinstance(to, str) or not to.strip():
         return {**result, "sent": False, "reason": "owner account email is not confirmed"}
     to = to.strip()
@@ -3365,11 +3367,22 @@ def _page(title: str, body: str, status: int = 200):
                         f"<h1 style='font-size:1.3rem'>{escape(title)}</h1>{body}</body>", status_code=status)
 
 
+_NOTIFY_EMAIL = re.compile(r"^[^@\s<>\"']{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$")
+
+
+def _owner_notify_override() -> Optional[str]:
+    """Where the owner's own notification emails (daily post drafts, edition approvals) go when the owner wants a
+    different mailbox than the sign-in account's: OWNER_NOTIFY_EMAIL. Anything that is not a plain address is ignored,
+    so a typo falls back to the account's confirmed email."""
+    v = os.environ.get("OWNER_NOTIFY_EMAIL", "").strip()
+    return v if _NOTIFY_EMAIL.match(v) else None
+
+
 async def _announce_monitor_drafts(built: list[dict]) -> dict:
     """Email the owner stored draft editions: each on our own preview page (sources included), with a publish button."""
     owner_id = os.environ.get("DEAL_INTEL_OWNER_USER_ID", "").strip()
-    to = None
-    if owner_id:
+    to = _owner_notify_override() if owner_id else None
+    if owner_id and to is None:
         try:
             rec = await run_in_threadpool(_rpc_sync, "election_alert_recipient", {"p_owner": owner_id}, 10)
             to = rec.json() if rec.is_success else None

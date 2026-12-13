@@ -23,6 +23,7 @@ env:
   DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
   SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
   DEAL_INTEL_OWNER_USER_ID: 32e28d9b-9a39-4e32-9c1a-1eff29ffc7cb
+  OWNER_NOTIFY_EMAIL: dealintelligence.africa@gmail.com
 
 jobs:
   send:
