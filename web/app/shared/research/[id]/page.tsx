@@ -225,10 +225,10 @@ export default async function SharedResearchPage({ params, searchParams }: PageP
               </dl>
             </aside>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border hairline bg-[color:var(--line)] sm:grid-cols-4">
+          <div className={`mt-12 grid gap-px overflow-hidden rounded-xl border hairline bg-[color:var(--line)] ${grounded == null ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`}>
             <div className="bg-[color:var(--bg)] p-4 sm:p-5"><p className="text-xs text-[color:var(--dim)]">Source text retrieved</p><p className="mt-2 font-display text-2xl">{directText}</p></div>
             <div className="bg-[color:var(--bg)] p-4 sm:p-5"><p className="text-xs text-[color:var(--dim)]">Excerpt-only sources</p><p className="mt-2 font-display text-2xl">{excerptOnly}</p></div>
-            <div className="bg-[color:var(--bg)] p-4 sm:p-5"><p className="text-xs text-[color:var(--dim)]">Grounded sentences</p><p className="mt-2 font-display text-2xl">{grounded == null ? "Not reported" : `${Math.round(grounded * 100)}%`}</p></div>
+            {grounded != null && <div className="bg-[color:var(--bg)] p-4 sm:p-5"><p className="text-xs text-[color:var(--dim)]">Grounded sentences</p><p className="mt-2 font-display text-2xl">{`${Math.round(grounded * 100)}%`}</p></div>}
             <div className="bg-[color:var(--bg)] p-4 sm:p-5"><p className="text-xs text-[color:var(--dim)]">Sections</p><p className="mt-2 font-display text-2xl">{headings.length || "—"}</p></div>
           </div>
           <p className="mt-3 text-xs leading-5 text-[color:var(--dim)]">Evidence counts describe the material attached to this brief. They do not represent independent verification of every claim.</p>
