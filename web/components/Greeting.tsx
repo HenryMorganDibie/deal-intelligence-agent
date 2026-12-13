@@ -31,7 +31,7 @@ function firstName(profile: { displayName?: string | null; username?: string | n
 }
 
 /** Signed-in members are greeted by first name wherever this appears; everyone else gets the plain greeting. */
-export function Greeting({ personal = false }: { personal?: boolean }) {
+export function Greeting({ personal = false, compact = false }: { personal?: boolean; compact?: boolean }) {
   const [stamp, setStamp] = useState<Stamp | null>(null);
   const [name, setName] = useState("");
 
@@ -52,11 +52,15 @@ export function Greeting({ personal = false }: { personal?: boolean }) {
   }, []);
 
   return (
-    <div className={personal ? "mb-8 min-h-[4.5rem]" : "mb-8 min-h-[5rem]"} aria-live="off">
+    <div className={compact ? "min-h-[3.5rem]" : personal ? "mb-8 min-h-[4.5rem]" : "mb-8 min-h-[5rem]"} aria-live="off">
       {stamp && (
         <>
           {stamp.date && <p className="eyebrow">{stamp.date}</p>}
-          {personal ? (
+          {compact ? (
+            <p className="mt-1 font-display text-[1.375rem] leading-tight tracking-tight sm:text-[1.625rem]">
+              {stamp.greeting}{name ? `, ${name}` : ""}.
+            </p>
+          ) : personal ? (
             <p className="mt-2 font-display text-[1.75rem] leading-tight tracking-tight sm:text-[2.25rem]">
               {stamp.greeting}{name ? `, ${name}` : ""}.
             </p>
