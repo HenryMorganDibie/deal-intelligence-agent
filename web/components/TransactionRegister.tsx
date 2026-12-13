@@ -17,10 +17,14 @@ function statusTone(status: string): string {
   return "border-[color:var(--line-strong)] bg-[color:var(--panel)] text-[color:var(--muted)]";
 }
 
+// On phones the register shows a short preview first; the desktop table is unaffected.
+const PHONE_PREVIEW = 5;
+
 export function TransactionRegister({ rows }: { rows: TransactionRow[] }) {
   const [market, setMarket] = useState("All markets");
   const [status, setStatus] = useState("All statuses");
   const [query, setQuery] = useState("");
+  const [expanded, setExpanded] = useState(false);
   const markets = useMemo(() => ["All markets", ...Array.from(new Set(rows.map((row) => row.market))).sort()], [rows]);
   const statuses = ["All statuses", "Completed / reported", "Conditional", "Prospective / proposal", "Financing"];
   const filtered = rows.filter((row) => {
@@ -56,7 +60,12 @@ export function TransactionRegister({ rows }: { rows: TransactionRow[] }) {
         </table>
       </div>
       <div className="divide-y divide-[color:var(--line)] md:hidden">
-        {filtered.map((row) => <article key={row.transaction} className="space-y-2 p-4"><div className="flex flex-wrap items-center justify-between gap-2"><span className="eyebrow">{row.market}</span><span className={`inline-flex rounded-full border px-2.5 py-1 text-[0.65rem] ${statusTone(row.status)}`}>{row.status}</span></div><h3 className="font-medium leading-6">{row.transaction}</h3><p className="font-mono text-xs text-[color:var(--muted)]">{row.value}</p><p className="text-xs leading-5 text-[color:var(--muted)]">{row.qualification}</p></article>)}
+        {(expanded ? filtered : filtered.slice(0, PHONE_PREVIEW)).map((row) => <article key={row.transaction} className="space-y-2 p-4"><div className="flex flex-wrap items-center justify-between gap-2"><span className="eyebrow">{row.market}</span><span className={`inline-flex rounded-full border px-2.5 py-1 text-[0.65rem] ${statusTone(row.status)}`}>{row.status}</span></div><h3 className="font-medium leading-6">{row.transaction}</h3><p className="font-mono text-xs text-[color:var(--muted)]">{row.value}</p><p className="text-xs leading-5 text-[color:var(--muted)]">{row.qualification}</p></article>)}
+        {!expanded && filtered.length > PHONE_PREVIEW && (
+          <button type="button" onClick={() => setExpanded(true)} className="w-full p-4 text-center text-sm font-medium text-verified hover:underline">
+            Show all {filtered.length} records
+          </button>
+        )}
       </div>
       {filtered.length === 0 && <p className="p-8 text-center text-sm text-[color:var(--muted)]">No records match those filters. Clear the search or choose another status.</p>}
       <div className="border-t hairline px-4 py-3 text-xs leading-5 text-[color:var(--dim)]">Reported value is not a single comparable measure: consideration, asset value, financing, project cost and prospective investment remain distinct. Status reflects the report&apos;s cited evidence at publication.</div>
