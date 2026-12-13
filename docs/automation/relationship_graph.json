@@ -3139,6 +3139,14 @@
     "dollars despite easing criminal penalties": {
       "name": "Dollars Despite Easing Criminal Penalties",
       "kind": "organization"
+    },
+    "bfa global": {
+      "name": "BFA Global",
+      "kind": "organization"
+    },
+    "four climate ventures": {
+      "name": "Four Climate Ventures",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -11334,7 +11342,21 @@
           "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdklHU2hwVndINW1LX0lza2p5LS1KemJPNFBOSWlEWF9wbWxCQng2bjQzVVNyYXViUnNsQ0RBQmE1Tk1tbzU1VUF5YUFHUlB0N0FYQUVvYlhwSkdwM2ZwRHVBaDJLbU5JZGdEQUl2TjFJWXJ5SUtGZEV6T0ROLUxjdDRNcmpzTjl3OWNSR2ZCZURCMmF4LV96VzJiZnhQNnpHVWNRQ1JsMkVtZElERlNJaVJPcjY3ajZNUVdGYXg3N0lXMXc?oc=5"
         }
       ]
+    },
+    "1b0dc864d20e60f8256d": {
+      "id": "1b0dc864d20e60f8256d",
+      "from": "bfa global",
+      "to": "four climate ventures",
+      "type": "equity_funding",
+      "first_seen": "2026-12-12",
+      "sources": [
+        {
+          "title": "Four Climate Ventures to receive US$273,000 in Follow-on Support from BFA Global and FSD Africa",
+          "publisher": "NewsGhana",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVmd4Z3dTUW1JbEEzYU5sX3RiUklfQlBtYjVLS01UV1pab3RsOFZCU2l2TDJIbGtaWjN6aFhMa3pVZ0FjMzJhNF9mTGZBZ01yeEtDeGlNYU4tY3JkMkhiTXhYOVhsS1AzQWcteUF1UEoyT3ZTb2pTbkVlYWZOa3hwbnlQb0ZVQ2NHOFFJZm9KTk9yVkhTRHZ3M3VFdnpreDBGenpQaklmY1k1b1lkdHhqbkowUi1TWVFYV2ww?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-12T20:01:56.904429+00:00"
+  "updated_at": "2026-12-13T05:43:40.579142+00:00"
 }
