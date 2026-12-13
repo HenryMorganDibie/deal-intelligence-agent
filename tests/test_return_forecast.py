@@ -102,6 +102,7 @@ def test_published_report_is_rechecked_for_freshness_and_gates_estimates():
     assert current_status(report, date(2026, 9, 1))["qualified"] is True
     stale = current_status(report, date(2027, 3, 1))
     assert stale["qualified"] is False and "days old" in stale["reason"]
-    refused = estimate({**report, "qualified": False, "reason": "MAE improvement below 5%"}, "us", "m_and_a_activity", "high")
+    refused = estimate({**report, "qualified": False, "reason": "MAE improvement below 5%"}, "us", "m_and_a_activity", "high",
+                      today=date(2026, 9, 1))
     assert refused == {"issued": False, "reason": "MAE improvement below 5%"}
     assert estimate(report, "us", "m_and_a_activity", "high", today=date(2027, 3, 1))["issued"] is False

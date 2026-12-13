@@ -1,0 +1,21 @@
+name: Keep the deal store between runs
+description: >
+  Scheduled jobs run on fresh runners and would each download the whole deal and event history from the database
+  (about 4 MB compressed, up to 20 times a day). This keeps a copy between runs, so a job downloads only what changed
+  since. The copy is rebuilt in full about once a day by the app itself, whatever the cache holds.
+
+runs:
+  using: composite
+  steps:
+    - name: Point the app at the kept copy
+      shell: bash
+      run: |
+        echo "DEAL_INTEL_STORE_CACHE_DIR=${RUNNER_TEMP}/deal-intel-store" >> "$GITHUB_ENV"
+        echo "STORE_CACHE_DAY=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+    - name: Restore the kept copy
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/deal-intel-store
+        key: deal-intel-store-v1-${{ env.STORE_CACHE_DAY }}
+        restore-keys: |
+          deal-intel-store-v1-

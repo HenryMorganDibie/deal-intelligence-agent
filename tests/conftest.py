@@ -63,5 +63,6 @@ def isolated_data_dir(tmp_path, monkeypatch):
     alpha_scorer._load_learned_ranker.cache_clear()
     # Cached singletons hold data loaded from the previous test's store.
     monkeypatch.setattr(importlib.import_module("src.engines.entity_resolver"), "_resolver", None)
+    importlib.import_module("src.hosted_market")._snapshot_raw.clear()
     yield data_dir
     alpha_scorer._load_learned_ranker.cache_clear()

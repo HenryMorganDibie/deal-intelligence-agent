@@ -3999,20 +3999,88 @@ _markets_cache: dict[str, tuple[float, dict]] = {}
 _MARKETS_TTL = 1800  # snapshots change hourly at most; each read is ~0.1 MB of database egress
 
 
+# Database egress: the daily kinds (closing quotes, indices, FX, instruments) are written once a weekday evening, and
+# intraday quotes once an hour in market hours, yet each read downloads up to 350 kB. The response body of each kind is
+# therefore kept for a time that fits how often it changes, and a copy is kept on disk so a restart does not read
+# them all again. A job that writes a snapshot calls _snapshot_forget() so the next read sees the new rows.
+_SNAPSHOT_TTL = {"quotes": 7200, "indices": 7200, "fx": 7200, "instruments": 7200, "intraday": 1800}
+_snapshot_raw: dict[str, tuple[float, bytes]] = {}      # kind -> (wall-clock time it was read, response body)
+# Set only on the server (never on a scheduled job's runner, whose cache directory is restored between runs: a job
+# that records a snapshot must read the stored one, not a copy from hours ago). Unset: kept in memory only.
+_SNAPSHOT_DIR = os.environ.get("DEAL_INTEL_SNAPSHOT_CACHE_DIR", "").strip()
+
+
+def _snapshot_disk_file(kind: str) -> Optional[Path]:
+    return Path(_SNAPSHOT_DIR) / f"snapshot_{re.sub(r'[^a-z]+', '_', kind.lower())}.json" if _SNAPSHOT_DIR else None
+
+
+def _snapshot_cached(kind: str) -> Optional[bytes]:
+    """The kept response body for a kind while it is younger than its time-to-live, else None."""
+    ttl = _SNAPSHOT_TTL.get(kind, 1800)
+    hit = _snapshot_raw.get(kind)
+    path = _snapshot_disk_file(kind)
+    if hit is None and path is not None:
+        try:
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(saved.get("read_at"), (int, float)) and isinstance(saved.get("body"), str):
+                hit = (float(saved["read_at"]), saved["body"].encode("utf-8"))
+                _snapshot_raw[kind] = hit
+        except (OSError, ValueError):
+            hit = None
+    if hit is not None and 0 <= time.time() - hit[0] < ttl:
+        return hit[1]
+    return None
+
+
+def _snapshot_keep(kind: str, body: bytes) -> None:
+    """Keep a successful response body, in memory and (when a cache directory is set) on disk; never raises."""
+    now = time.time()
+    _snapshot_raw[kind] = (now, body)
+    path = _snapshot_disk_file(kind)
+    if path is None:
+        return
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"read_at": now, "body": body.decode("utf-8")}, separators=(",", ":")), encoding="utf-8")
+        tmp.replace(path)
+    except (OSError, UnicodeDecodeError) as e:
+        log.warning("could not keep a disk copy of the %s snapshot: %s", kind, e)
+
+
+def _snapshot_forget() -> None:
+    """After a snapshot is written: drop every kept body, so the next read comes from the database."""
+    _snapshot_raw.clear()
+    if _SNAPSHOT_DIR:
+        for path in Path(_SNAPSHOT_DIR).glob("snapshot_*.json"):
+            try:
+                path.unlink()
+            except OSError:
+                pass
+
+
 def _snapshot_rows(kind: str):
-    """The list_market_snapshots rows for a kind: through the CDN (one database read per kind per hour) when it is
-    available, else from the database. Returns the response."""
+    """The list_market_snapshots rows for a kind: from the kept copy while it is fresh, else through the CDN (one
+    database read per kind per hour) when it is available, else from the database. Returns the response."""
+    body = _snapshot_cached(kind)
+    if body is not None:
+        return httpx.Response(200, content=body, headers={"content-type": "application/json"},
+                              request=httpx.Request("POST", "https://snapshot-cache.invalid/"))
     from src import visible_cdn
     if visible_cdn.available() and API_SECRET:
         try:
             r = visible_cdn.fetch_snapshot(API_SECRET, kind)
             if r.status_code == 200:
+                _snapshot_keep(kind, r.content)
                 return r
             log.warning("snapshot %s through the CDN returned %s", kind, r.status_code)
         except httpx.HTTPError as e:
             visible_cdn.failed()
             log.warning("snapshot %s through the CDN failed, reading the database: %s", kind, e)
-    return _rpc_sync("list_market_snapshots", {"p_kind": kind})
+    r = _rpc_sync("list_market_snapshots", {"p_kind": kind})
+    if r.status_code == 200:
+        _snapshot_keep(kind, r.content)
+    return r
 
 
 def _daily_quotes() -> tuple[dict[str, list[dict]], dict[str, dict]]:
@@ -4111,6 +4179,7 @@ async def cron_market_snapshot(request: Request) -> dict:
             raise HTTPException(502, "Could not persist the market snapshot.")
         written = r.json()
     _markets_cache.clear()
+    _snapshot_forget()
     _directory_cache.clear()
     return {"status": "ok", "rows_written": written,
             "exchanges": {k: len(v) for k, v in snap["quotes"].items()},
@@ -4150,6 +4219,7 @@ async def cron_market_intraday(request: Request) -> dict:
             raise HTTPException(502, "Could not persist intraday quotes.")
         written = r.json()
     _markets_cache.clear()
+    _snapshot_forget()
     _directory_cache.clear()
     return {"status": "ok", "rows_written": written, "instruments": instruments,
             "exchanges": {k: len(v["rows"]) for k, v in intraday.items()}}
@@ -4188,6 +4258,7 @@ def _record_instruments(with_tbills: bool) -> dict:
             log.error("instruments write failed: %s %s", r.status_code, r.text[:300])
             return {**summary, "written": 0, "error": "write failed"}
     _markets_cache.pop("instruments", None)
+    _snapshot_forget()
     return {**summary, "written": len(rows)}
 
 

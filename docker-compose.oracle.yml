@@ -21,6 +21,8 @@ services:
       DEAL_INTEL_DATA_DIR: /tmp/deal-intel-data
       # A disk copy of the deal and event store on a named volume: a restart or deploy then downloads only changes.
       DEAL_INTEL_STORE_CACHE_DIR: /var/cache/deal-intel-store
+      # Market snapshot responses kept between restarts, so a deploy does not read them from the database again.
+      DEAL_INTEL_SNAPSHOT_CACHE_DIR: /var/cache/deal-intel-store
       SUPABASE_URL: ${SUPABASE_URL:?Set SUPABASE_URL in the protected env file}
       SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?Set SUPABASE_PUBLISHABLE_KEY in the protected env file}
       DEAL_INTEL_API_SECRET: ${DEAL_INTEL_API_SECRET:?Set DEAL_INTEL_API_SECRET in the protected env file}

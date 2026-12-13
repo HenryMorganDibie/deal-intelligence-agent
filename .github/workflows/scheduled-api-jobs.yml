@@ -53,6 +53,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/store-cache
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

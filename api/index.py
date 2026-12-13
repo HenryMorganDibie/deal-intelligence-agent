@@ -525,7 +525,9 @@ _showcase_cache: tuple[float, dict] | None = None
 async def get_showcase() -> dict:
     """The strongest recent showcase brief (hero) and the strongest from another company (example)."""
     global _showcase_cache
-    if _showcase_cache and time.monotonic() - _showcase_cache[0] < 300:
+    # The showcase is refreshed once a day, and each cache miss reads up to three windows of it from the database
+    # (the 60-day window is about 100 kB), so an hour in memory is plenty.
+    if _showcase_cache and time.monotonic() - _showcase_cache[0] < 3600:
         return _showcase_cache[1]
     if not _configured():
         raise HTTPException(503, "The API is not configured.")
