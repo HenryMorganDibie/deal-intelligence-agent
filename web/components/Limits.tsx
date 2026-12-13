@@ -56,8 +56,7 @@ export function Limits({ quality = null }: { quality?: Quality | null }) {
         <div className="mt-14 grid gap-px overflow-hidden rounded-[14px] border hairline bg-[color:var(--line)] sm:grid-cols-2 lg:grid-cols-3">
           {LIMITS.map((l, i) => (
             <Reveal key={l.title} delay={(i % 3) * 60} className="bg-[color:var(--bg)] p-6">
-              <p className="kbd text-[0.6875rem] text-[color:var(--dim)]">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="h3 mt-4">{l.title}</h3>
+              <h3 className="h3">{l.title}</h3>
               <p className="mt-3 text-[0.875rem] leading-relaxed text-[color:var(--muted)]">{l.body}</p>
             </Reveal>
           ))}

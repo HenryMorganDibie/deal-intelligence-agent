@@ -30,12 +30,13 @@ export function Section({
   );
 }
 
-/** Mono section index + label, e.g. "02 / The problem". */
+/** Section label. A numeric index is ignored (sections are not numbered); a word such as "Live" still shows. */
 export function Eyebrow({ index, children, className = "" }: { index?: string; children: ReactNode; className?: string }) {
+  const showIndex = Boolean(index) && !/^\d+$/.test(index ?? "");
   return (
     <p className={`eyebrow flex items-center gap-3 ${className}`}>
-      {index && <span className="text-[color:var(--dim)]">{index}</span>}
-      {index && <span aria-hidden className="h-px w-6 bg-white/15" />}
+      {showIndex && <span className="text-[color:var(--dim)]">{index}</span>}
+      {showIndex && <span aria-hidden className="h-px w-6 bg-white/15" />}
       <span>{children}</span>
     </p>
   );

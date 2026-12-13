@@ -93,7 +93,7 @@ export function Pipeline() {
               <li key={node.n} className="spotlight relative bg-[color:var(--bg)] p-6">
                 <Reveal delay={(i % 4) * 70}>
                   <div className="flex items-center justify-between">
-                    <span className="kbd text-[0.75rem] text-[color:var(--dim)]">{node.n}</span>
+                    <span />
                     <span className={`kbd text-[0.625rem] uppercase tracking-[0.14em] ${accent}`}>
                       {node.kind === "verified" ? "Deterministic" : "LLM · explain only"}
                     </span>
