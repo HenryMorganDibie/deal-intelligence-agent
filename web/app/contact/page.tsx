@@ -24,7 +24,7 @@ export default async function ContactPage(props: { searchParams?: Promise<{ topi
           <p className="eyebrow">Contact</p>
           <h1 className="h2 mt-3 text-[2rem] sm:text-[2.5rem]">Talk to the person who built it.</h1>
           <p className="mt-4 text-[1rem] leading-relaxed text-[color:var(--muted)]">
-            Every request goes to Henry Dibie directly. Choose a topic below or use the form; you can also write to{" "}
+            Every request is read by the founder and answered personally. Choose a topic below or use the form; you can also write to{" "}
             <span className="text-verified">{CONTACT_EMAIL}</span>.
           </p>
           <div className="mt-10 grid gap-4">
