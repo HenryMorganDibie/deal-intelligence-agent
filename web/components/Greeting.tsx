@@ -53,7 +53,7 @@ export function Greeting({ personal = false }: { personal?: boolean }) {
   }, []);
 
   return (
-    <div className={personal ? "mb-8 min-h-[4.5rem]" : "min-h-[3.25rem]"} aria-live="off">
+    <div className={personal ? "mb-8 min-h-[4.5rem]" : "mb-8 min-h-[5rem]"} aria-live="off">
       {stamp && (
         <>
           {stamp.date && <p className="eyebrow">{stamp.date}</p>}
@@ -62,7 +62,7 @@ export function Greeting({ personal = false }: { personal?: boolean }) {
               {stamp.greeting}{name ? `, ${name}` : ""}.
             </p>
           ) : (
-            <p className="mt-1 font-display text-lg text-[color:var(--muted)]">{stamp.greeting}.</p>
+            <p className="mt-2 font-display text-[1.75rem] leading-tight tracking-tight sm:text-[2.25rem]">{stamp.greeting}.</p>
           )}
         </>
       )}
