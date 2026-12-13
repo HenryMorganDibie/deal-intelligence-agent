@@ -23,8 +23,27 @@ function now(): Stamp {
   return { date, greeting: greetingFor(d.getHours()) };
 }
 
-export function Greeting() {
+/** First name for the signed-in greeting: the display name, else the username. Never an email address. */
+function firstName(profile: { displayName?: string | null; username?: string | null } | null | undefined): string {
+  const raw = (profile?.displayName || profile?.username || "").trim();
+  if (!raw || raw.includes("@")) return "";
+  return raw.split(/\s+/)[0].slice(0, 30);
+}
+
+/** `personal` is for the signed-in app: a larger greeting that uses the member's first name when there is one. */
+export function Greeting({ personal = false }: { personal?: boolean }) {
   const [stamp, setStamp] = useState<Stamp | null>(null);
+  const [name, setName] = useState("");
+
+  useEffect(() => {
+    if (!personal) return;
+    let cancelled = false;
+    fetch("/api/portfolio/auth", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => { if (!cancelled && data?.authenticated) setName(firstName(data.profile)); })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [personal]);
 
   useEffect(() => {
     setStamp(now());
@@ -34,11 +53,17 @@ export function Greeting() {
   }, []);
 
   return (
-    <div className="min-h-[3.25rem]" aria-live="off">
+    <div className={personal ? "mb-8 min-h-[4.5rem]" : "min-h-[3.25rem]"} aria-live="off">
       {stamp && (
         <>
           {stamp.date && <p className="eyebrow">{stamp.date}</p>}
-          <p className="mt-1 font-display text-lg text-[color:var(--muted)]">{stamp.greeting}.</p>
+          {personal ? (
+            <p className="mt-2 font-display text-[1.75rem] leading-tight tracking-tight sm:text-[2.25rem]">
+              {stamp.greeting}{name ? `, ${name}` : ""}.
+            </p>
+          ) : (
+            <p className="mt-1 font-display text-lg text-[color:var(--muted)]">{stamp.greeting}.</p>
+          )}
         </>
       )}
     </div>
