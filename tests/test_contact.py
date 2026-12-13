@@ -111,3 +111,17 @@ def test_partner_referral_is_shown_and_tagged(monkeypatch):
 @pytest.mark.parametrize("ref", ["", "<script>", "a b", "x" * 41, None])
 def test_malformed_referrals_are_ignored(ref):
     assert contact.referral(ref) is None
+
+
+def test_a_failed_send_logs_its_reason_without_the_visitor_address(monkeypatch, caplog):
+    async def fail(*a, **k):
+        return {"sent": False, "status": 422, "error": "http_422", "detail": "reply_to visitor@example.org rejected"}
+    monkeypatch.setattr(email_alerts, "send", fail)
+    contact._recent.clear()
+    body = contact.ContactIn(name="A Visitor", email="visitor@example.org", message="Please call me about a pilot.",
+                             elapsed_ms=60000)
+    with caplog.at_level("WARNING"), pytest.raises(HTTPException) as e:
+        asyncio.run(contact.submit(None, "free", body))
+    assert e.value.status_code == 503
+    assert "status=422" in caplog.text and "http_422" in caplog.text
+    assert "visitor@example.org" not in caplog.text and "[visitor]" in caplog.text

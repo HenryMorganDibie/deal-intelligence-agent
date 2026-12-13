@@ -11,6 +11,7 @@ three requests per address in ten minutes and a cap on public requests per hour.
 from __future__ import annotations
 
 import html
+import logging
 import re
 import time
 import uuid
@@ -25,6 +26,7 @@ from src import hosted_market as hm
 from src.engines import email_alerts
 
 router = APIRouter()
+log = logging.getLogger(__name__)
 
 TOPICS = {
     "demo": "Demonstration request",
@@ -123,6 +125,9 @@ async def submit(owner: Optional[str], plan: str, body: ContactIn, ip: str = "un
                                          tags=["contact-request"] + ([f"ref-{referral(body.ref)}"] if referral(body.ref) else []),
                                          reply_to_address=email)
     if not result["sent"]:
+        # The reason for the failure, so it can be found in the container logs. The visitor's address is left out.
+        detail = (result.get("detail") or "").replace(email or "\0", "[visitor]")[:200]
+        log.warning("contact request not sent: status=%s error=%s detail=%s", result.get("status"), result.get("error"), detail)
         raise HTTPException(503, "Your request could not be sent just now. Please try again in a few minutes.")
     _recent[key] = recent + [now]
     if not owner:
