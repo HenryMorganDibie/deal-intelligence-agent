@@ -75,6 +75,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         </div>
       </div>
     ),
-    { width: 1600, height: 1000, headers: { "Content-Disposition": `inline; filename="deal-intelligence-edition-chart.png"` } },
+    { width: 1600, height: 1000, headers: { "Cache-Control": "public, max-age=60, s-maxage=3600, stale-while-revalidate=14400", "Content-Disposition": `inline; filename="deal-intelligence-edition-chart.png"` } },
   );
 }

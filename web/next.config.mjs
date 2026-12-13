@@ -10,7 +10,6 @@ const nextConfig = {
     const edge = (seconds) => [{ key: "Cache-Control", value: `public, max-age=60, s-maxage=${seconds}, stale-while-revalidate=${seconds * 4}` }];
     return [
       { source: "/shared/research/:id", headers: edge(300) },
-      { source: "/shared/research/:id/chart", headers: edge(3600) },
     ];
   },
   async redirects() {

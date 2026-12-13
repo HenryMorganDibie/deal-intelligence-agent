@@ -177,6 +177,10 @@ export default async function SharedResearchPage({ params, searchParams }: PageP
       && previous?.kind === "heading"
       && previous.text.toLowerCase().includes("transaction and development status register");
   });
+  // Main sections only (Executive summary, At a glance, and the numbered markets) for the phone menu.
+  const jumpLinks = blocks
+    .filter((block): block is Extract<ReportBlock, { kind: "heading" }> => block.kind === "heading")
+    .filter((heading) => /^(\d+\.\s|executive summary|at a glance)/i.test(heading.text));
   const register = registerIndex >= 0 ? blocks[registerIndex] as Extract<ReportBlock, { kind: "table" }> : null;
   const transactionRows: TransactionRow[] = register?.rows.slice(1).map((row) => ({ market: row[0] || "Unspecified", transaction: row[1] || "Unnamed transaction", value: row[2] || "Not disclosed", status: row[3] || "Status not stated", qualification: row[4] || "No additional qualification supplied" })) || [];
   const sources = brief.evidence || [];
@@ -253,6 +257,18 @@ export default async function SharedResearchPage({ params, searchParams }: PageP
               <div><p className="eyebrow">The analysis</p><p className="mt-1 text-xs text-[color:var(--dim)]">Citations link directly to the evidence register</p></div>
               <span className="tag">{brief.mode === "llm" ? "AI-assisted synthesis" : "Rules-based synthesis"}</span>
             </div>
+            {jumpLinks.length > 2 && (
+              <details className="group mb-8 rounded-xl border hairline bg-[color:var(--panel)] lg:hidden print-hide">
+                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium">
+                  Jump to a section <span aria-hidden className="text-[color:var(--dim)] transition group-open:rotate-180">⌄</span>
+                </summary>
+                <nav aria-label="Jump to a section" className="border-t hairline px-4 py-2">
+                  {jumpLinks.map((item) => <a key={item.id} href={`#${item.id}`} className="block py-2.5 text-sm text-[color:var(--muted)] hover:text-[color:var(--text)]">{item.text}</a>)}
+                  <a href="#sources" className="block py-2.5 text-sm text-[color:var(--muted)] hover:text-[color:var(--text)]">Evidence register</a>
+                  <a href="#methodology" className="block py-2.5 text-sm text-[color:var(--muted)] hover:text-[color:var(--text)]">Methodology and limits</a>
+                </nav>
+              </details>
+            )}
             {brief.visual ? <EditionChart visual={brief.visual} /> : null}
             <article><Answer blocks={blocks.filter((_, index) => index !== registerIndex)} transactionRows={transactionRows} /></article>
 
