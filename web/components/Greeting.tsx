@@ -30,20 +30,19 @@ function firstName(profile: { displayName?: string | null; username?: string | n
   return raw.split(/\s+/)[0].slice(0, 30);
 }
 
-/** `personal` is for the signed-in app: a larger greeting that uses the member's first name when there is one. */
+/** Signed-in members are greeted by first name wherever this appears; everyone else gets the plain greeting. */
 export function Greeting({ personal = false }: { personal?: boolean }) {
   const [stamp, setStamp] = useState<Stamp | null>(null);
   const [name, setName] = useState("");
 
   useEffect(() => {
-    if (!personal) return;
     let cancelled = false;
     fetch("/api/portfolio/auth", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => { if (!cancelled && data?.authenticated) setName(firstName(data.profile)); })
       .catch(() => {});
     return () => { cancelled = true; };
-  }, [personal]);
+  }, []);
 
   useEffect(() => {
     setStamp(now());
@@ -62,7 +61,7 @@ export function Greeting({ personal = false }: { personal?: boolean }) {
               {stamp.greeting}{name ? `, ${name}` : ""}.
             </p>
           ) : (
-            <p className="mt-2 font-display text-[1.75rem] leading-tight tracking-tight sm:text-[2.25rem]">{stamp.greeting}.</p>
+            <p className="mt-2 font-display text-[1.75rem] leading-tight tracking-tight sm:text-[2.25rem]">{stamp.greeting}{name ? `, ${name}` : ""}.</p>
           )}
         </>
       )}
