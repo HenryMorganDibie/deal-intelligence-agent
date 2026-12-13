@@ -67,6 +67,7 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           DEAL_INTEL_ADMIN_KEY: ${{ secrets.DEAL_INTEL_ADMIN_KEY }}
           SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
+          SEND_EMAIL_HOOK_SECRET: ${{ secrets.SEND_EMAIL_HOOK_SECRET }}
         run: |
           set -euo pipefail
           SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes)
@@ -104,6 +105,7 @@ jobs:
             printf 'CRON_SECRET=%s\n' "$CRON_SECRET"
             printf 'DEAL_INTEL_ADMIN_KEY=%s\n' "$DEAL_INTEL_ADMIN_KEY"
             printf 'SENDBYTE_API_KEY=%s\n' "$SENDBYTE_API_KEY"
+            printf 'SEND_EMAIL_HOOK_SECRET=%s\n' "$SEND_EMAIL_HOOK_SECRET"
           } > "$RUNNER_TEMP/hetzner-api.env"
           "${SCP[@]}" "$RUNNER_TEMP/hetzner-api.env" "$HETZNER_USER@$HETZNER_HOST:/tmp/hetzner-api.env"
           rm -f "$RUNNER_TEMP/hetzner-api.env"

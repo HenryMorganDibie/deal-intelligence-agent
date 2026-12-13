@@ -1,8 +1,8 @@
-name: Hetzner set SendByte key
+name: Hetzner set mail keys
 
-# One-off and safe to re-run: makes sure the production API container has SENDBYTE_API_KEY, which the contact form,
-# sign-up confirmations and password resets need. It changes only that one line of the host's env file and recreates
-# only the api container; it never prints the key.
+# Safe to re-run: makes sure the production API container has SENDBYTE_API_KEY (contact form, account emails) and
+# SEND_EMAIL_HOOK_SECRET (verifies Supabase's Send Email hook). It adds only a missing line to the host's env file,
+# never changes one already set, recreates only the api container, and never prints a value.
 
 on:
   workflow_dispatch:
@@ -39,25 +39,36 @@ jobs:
           HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
           SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
+          SEND_EMAIL_HOOK_SECRET: ${{ secrets.SEND_EMAIL_HOOK_SECRET }}
         run: |
           set -euo pipefail
           test -n "$SENDBYTE_API_KEY"
-          case "$SENDBYTE_API_KEY" in *[[:space:]]*) echo "::error::The secret contains whitespace."; exit 1;; esac
-          printf '%s\n' "$SENDBYTE_API_KEY" | timeout 240s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
+          test -n "$SEND_EMAIL_HOOK_SECRET" || { echo "::error::The SEND_EMAIL_HOOK_SECRET repository secret is missing."; exit 1; }
+          for v in "$SENDBYTE_API_KEY" "$SEND_EMAIL_HOOK_SECRET"; do
+            case "$v" in *[[:space:]]*|*\"*|*\'*) echo "::error::A secret contains whitespace or a quote."; exit 1;; esac
+          done
+          case "$SEND_EMAIL_HOOK_SECRET" in v1,whsec_*|whsec_*) ;; *) echo "::error::SEND_EMAIL_HOOK_SECRET does not look like a Supabase hook secret."; exit 1;; esac
+          printf '%s\n%s\n' "$SENDBYTE_API_KEY" "$SEND_EMAIL_HOOK_SECRET" | timeout 240s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
             set -eu
             IFS= read -r key || true
+            IFS= read -r hook || true
             cd /opt/deal-intelligence-agent
             f=deploy/hetzner-api.env
             C="sudo docker compose --env-file $f -f docker-compose.oracle.yml"
-            if sudo grep -q "^SENDBYTE_API_KEY=.\+" "$f"; then
-              echo "Host env file: SENDBYTE_API_KEY already set (value not shown). Leaving it as it is."
-              CHANGED=0
-            else
-              echo "Host env file: SENDBYTE_API_KEY missing or empty. Adding it."
-              sudo sed -i "/^SENDBYTE_API_KEY=\$/d" "$f"
-              printf "SENDBYTE_API_KEY=%s\n" "$key" | sudo tee -a "$f" >/dev/null
-              CHANGED=1
-            fi
+            CHANGED=0
+            ensure() {
+              name="$1"; value="$2"
+              if sudo grep -q "^${name}=.\+" "$f"; then
+                echo "Host env file: $name already set (value not shown). Leaving it as it is."
+              else
+                echo "Host env file: $name missing or empty. Adding it."
+                sudo sed -i "/^${name}=\$/d" "$f"
+                printf "%s=%s\n" "$name" "$value" | sudo tee -a "$f" >/dev/null
+                CHANGED=1
+              fi
+            }
+            ensure SENDBYTE_API_KEY "$key"
+            ensure SEND_EMAIL_HOOK_SECRET "$hook"
             $C config --quiet
             if [ "$CHANGED" = 1 ]; then
               $C up -d --no-build --no-deps api
@@ -69,8 +80,8 @@ jobs:
             fi
             echo "=== API container status ==="
             $C ps api
-            echo "=== Key present inside the container ==="
-            $C exec -T api python -c "import os; print(\"SENDBYTE_API_KEY inside container:\", \"configured\" if os.environ.get(\"SENDBYTE_API_KEY\") else \"MISSING\")"
+            echo "=== Settings present inside the container ==="
+            $C exec -T api python -c "import os; print(\"SENDBYTE_API_KEY:\", \"configured\" if os.environ.get(\"SENDBYTE_API_KEY\") else \"MISSING\"); print(\"SEND_EMAIL_HOOK_SECRET:\", \"configured\" if os.environ.get(\"SEND_EMAIL_HOOK_SECRET\") else \"MISSING\")"
             echo "=== Recent failed contact sends (reasons only) ==="
             $C logs --tail=400 api 2>&1 | grep "contact request not sent" | tail -n 5 || echo "none in the last 400 log lines"
           '
