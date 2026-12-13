@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { SeverityBadge } from "../../components/app/BriefView";
-import { Greeting } from "../../components/Greeting";
 import { Container } from "../../components/primitives";
 import { analyse, ApiError } from "../../lib/api";
 import { formatDate } from "../../lib/brief";
@@ -123,7 +122,6 @@ export default function Dashboard() {
 
   return (
     <Container className="py-10 lg:py-14">
-      <Greeting personal />
       <header className="max-w-2xl">
         <p className="eyebrow">Briefs</p>
         <h1 className="h2 mt-3 text-[1.75rem] sm:text-[2.25rem]">Sourced reports, written for you.</h1>

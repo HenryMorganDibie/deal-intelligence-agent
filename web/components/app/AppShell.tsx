@@ -8,7 +8,6 @@ import { linkPartnerToAccount, setInApp } from "../../lib/tracking";
 import { Container, LogoMark } from "../primitives";
 import { AccountMenu } from "./AccountMenu";
 import { InviteLinks } from "./InviteLinks";
-import { Greeting } from "../Greeting";
 import { ThemeToggle } from "../ThemeToggle";
 
 // Deals first: it is where "Open app" lands and what a first visit should see. Briefs and research, which run
@@ -165,11 +164,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </Container>
       </header>
-      <main id="main">
-        {/* Briefs has its own larger greeting; every other app page gets this compact one. */}
-        {!pathname.startsWith("/briefs") && pathname !== "/app" && <Container className="pt-8"><Greeting compact /></Container>}
-        {children}
-      </main>
+      <main id="main">{children}</main>
       <footer className="border-t hairline pb-[calc(5rem+env(safe-area-inset-bottom))] pt-6 md:pb-8">
         <Container>
           <div className="space-y-2">
