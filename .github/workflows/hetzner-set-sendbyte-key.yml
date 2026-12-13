@@ -43,9 +43,9 @@ jobs:
           set -euo pipefail
           test -n "$SENDBYTE_API_KEY"
           case "$SENDBYTE_API_KEY" in *[[:space:]]*) echo "::error::The secret contains whitespace."; exit 1;; esac
-          printf '%s' "$SENDBYTE_API_KEY" | timeout 240s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
+          printf '%s\n' "$SENDBYTE_API_KEY" | timeout 240s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
             set -eu
-            IFS= read -r key
+            IFS= read -r key || true
             cd /opt/deal-intelligence-agent
             f=deploy/hetzner-api.env
             C="sudo docker compose --env-file $f -f docker-compose.oracle.yml"
