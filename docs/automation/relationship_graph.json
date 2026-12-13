@@ -3147,6 +3147,18 @@
     "four climate ventures": {
       "name": "Four Climate Ventures",
       "kind": "organization"
+    },
+    "cib": {
+      "name": "CIB",
+      "kind": "organization"
+    },
+    "hayat egypt": {
+      "name": "Hayat Egypt",
+      "kind": "organization"
+    },
+    "west qurna 2": {
+      "name": "West Qurna-2",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -9269,6 +9281,11 @@
           "title": "IDC to acquire 78% stake in ArcelorMittal South Africa",
           "publisher": "Windhoek Observer",
           "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY3IzcE1VRzY1dVM2WVIzbTFSX2RJOWk3cTRsLXBZY2VLLWFFbkRVUXhmVU93Z2J0bWFBVDVrY0hPUV9sdEVOR2JWT0lLZE1CS1A3dnVlU2xEWE9INTA5WXpHOHp4S0s2LXdHZW83amJndU9IOF96ZkJiZWFnUzdsdTZHQ3BCaU0?oc=5"
+        },
+        {
+          "title": "IDC to Take 78% Stake in ArcelorMittal South Africa for R8.5bn and Delist From JSE",
+          "publisher": "Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMm9JNExXbmJnLVRkeDF4X19kWWYwUmpUMTlNS09IQWVjYS1zYVVUekVXSWhVUnhFTUoyOWdCelNKcy0xaHp3dWpzbGp0cjRCeW9qN3RWVFRPVzkzQnBaME5UNnZoQmwyTmVMMlhVZUpHYmdzc2pWMnpLV0s0cUpIUFV1ZHl6U19sR3pR?oc=5"
         }
       ]
     },
@@ -10647,6 +10664,11 @@
           "title": "Alphavest Capital acquiert SIMRA Maroc auprès de Segula Technologies",
           "publisher": "Boursenews.ma",
           "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVVdzNndiYmlWVHUyc1VyN012UzlHTWctWjU1Z0ZzaDduUUg2MEhlVk9HcFh4SG0tU1pDSHhFeUQ0YmpNYVF0ZDNyMUd3cjVHbjBPV2Z5ZzAwUEFhN2FsRFQwVVBlU2I1SkthMjBZLXpzOTJzQUh4Uk5XS1lwVzBNOHhTLVFrMzBJRWV1elJSclJla0pQcDBZMlI0aUprb25iZzVnbEVFYVByTUcz?oc=5"
+        },
+        {
+          "title": "Aéronautique : Alphavest Capital rachète SIMRA Maroc à Segula Technologies",
+          "publisher": "La Presse de Tunisie",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSFM0TktlLVhOWTFfQWRKb3Eyd2UtRzFBMnN5by15endkQ20tNnIzbTVDZjZUUEdreTJUaEZUR2NYLW1IeE55MDYxVDlPeGx3aldMOUV6bVpIMXlSRnVaLWJ5MjBBMGdMeE1sZV9Eci1IZlFwTVF6T1REdVphVWVrM0IzRVBiMFpQU0VrWU9ySTR6WVZKRVRFNXFNcGw2dk5WWElobzBjQjM0U2Zm?oc=5"
         }
       ]
     },
@@ -11157,6 +11179,11 @@
           "title": "Attijariwafa Bank to Buy 55.22% of Société Générale Ghana, Plans Takeover Offer",
           "publisher": "Morocco World News",
           "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxONlRvYzFqd1VZQ3dtNjBvTmNnT3phUjdvR3lXWHpnQ251aHhxc1pwd242NlRpM3g3dHhNNU9mMy1DcW90bURtUnlDUVotcS1oY2NFOTYwd2hmbHZ4N2M3N2ladEtVTkM4UkM3OUNHdU9qMC1qTC12MEYtNjFxeTZUOEpBVld0ai0zRWJ5eEtfV1dZQ0lTY0hOakxIa2lXUDlDcjJ4WC1wZE11NTZVbnUtVEJ4WE9zckZnSlAtZ2plVXRYQ2cz?oc=5"
+        },
+        {
+          "title": "Attijariwafa Bank set to acquire majority stake in Société Générale Ghana",
+          "publisher": "GhanaWeb",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNG1hZWpzY1YtdGctU0duTUs5RWZVNkl1TGdxSUZZV0k4bXBmR3RlcDZXbFdnVnpzRThKZVVjUW8xNml4SzVIM3pDMVNUNGRRX3A4WngtWEVyY1dueXhFOThkUS00RzhKVTk2LTVIMEZZMG9wMEJXM3N1QlVRUFZYa3d4QXBGSk9LNklDenJrYVRJVmM2TmQxRUVKZ0piSF9qRXRQaVl3SXhUdXVRZnU5R0trTU1DblBaYWZfRy1HaFR2VlVKeHRnLWtYd1NBMFB3eU1VVg?oc=5"
         }
       ]
     },
@@ -11356,7 +11383,49 @@
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVmd4Z3dTUW1JbEEzYU5sX3RiUklfQlBtYjVLS01UV1pab3RsOFZCU2l2TDJIbGtaWjN6aFhMa3pVZ0FjMzJhNF9mTGZBZ01yeEtDeGlNYU4tY3JkMkhiTXhYOVhsS1AzQWcteUF1UEoyT3ZTb2pTbkVlYWZOa3hwbnlQb0ZVQ2NHOFFJZm9KTk9yVkhTRHZ3M3VFdnpreDBGenpQaklmY1k1b1lkdHhqbkowUi1TWVFYV2ww?oc=5"
         }
       ]
+    },
+    "fb6976cdcdd89277c41d": {
+      "id": "fb6976cdcdd89277c41d",
+      "from": "cib",
+      "to": "hayat egypt",
+      "type": "debt_financing",
+      "first_seen": "2026-12-13",
+      "sources": [
+        {
+          "title": "Hayat Egypt secures €40m financing from CIB",
+          "publisher": "Daily News Egypt",
+          "url": "https://dailynewsegypt.com/2026/12/13/hayat-egypt-secures-e40m-financing-from-cib/"
+        }
+      ]
+    },
+    "7db26290c4c77eebf736": {
+      "id": "7db26290c4c77eebf736",
+      "from": "chevron",
+      "to": "west qurna 2",
+      "type": "exit",
+      "first_seen": "2026-12-13",
+      "sources": [
+        {
+          "title": "Lukoil Says It Sold West Qurna-2 Stake to Chevron as Iraq Negotiations Continue",
+          "publisher": "Egypt Oil & Gas",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZlFLYjBaNURNNlUtbmNBVFZoTTdpamI4MmNfRlZFZ3JBQ0JuSUU0UTVkdEFYZjdmZWd3czBUeld2ZkRhZ2R5UXNtcVk3M0VTcVR5NGdicnJoQnJtX3MwWGo4UGJEOW9LYTBFcU9nald2M3RWZzlkdi1xMS10dDYzRWlqclhsM1oxTEVSSTJmMHNoeVo2TXhZaTlaWGlUOGtLeDExbnZXaGh3Y3hzNGFZ?oc=5"
+        }
+      ]
+    },
+    "93b4039f321eabb7a2e1": {
+      "id": "93b4039f321eabb7a2e1",
+      "from": "psg achraf hakimi",
+      "to": "one retail",
+      "type": "equity_funding",
+      "first_seen": "2026-12-13",
+      "sources": [
+        {
+          "title": "« Une évidence et une fierté » : le défenseur du PSG Achraf Hakimi investit au Maroc dans One Retail, le futur exploitant d'Intersport",
+          "publisher": "L’Express Franchise",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUHd5ZGRuN1hFYnVqM0JuTHJETFAyOVNMYzVtazFIYzNuLTgyQlF5QWRjbVZHWHQxbkU4X0xpaHRacEUxNXhCaGVFVzBoTWVtLXRmNlg5VGExWEx3WkVqWHhyZXlvSVBBWE9mSmFidFVYRjZmUmw1TjVFYzdxTzJndGNaTFp2cUhicXBENDlOc2VESzJQX09WVg?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-13T05:43:40.579142+00:00"
+  "updated_at": "2026-12-13T19:27:22.581279+00:00"
 }
