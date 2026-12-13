@@ -29,7 +29,7 @@ export function ContactForm({ initialTopic = "demo", referral }: { initialTopic?
         topic, name: name.trim(), email: email.trim(), organisation: organisation.trim() || null, message: message.trim(),
         website, elapsed_ms: Date.now() - opened.current, ref: referral || null,
       });
-      setDone(`Thank you. Your request has been sent${r.reply_to ? `, and the reply will go to ${r.reply_to}` : ""}.`);
+      setDone(`Thank you. Your request has been sent${r.reply_to ? `, and the reply will go to ${r.reply_to}` : ""}. Our reply may come from dealintelligence.africa@gmail.com, so please check your spam folder if you do not see it.`);
       setMessage("");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : `The request could not be sent. You can also write to ${CONTACT_EMAIL}.`);
