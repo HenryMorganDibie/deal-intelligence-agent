@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-10T14:57:59Z",
+"generated_at": "2026-12-14T21:29:20Z",
 "sources": [
 "COMESA Competition Commission",
 "Competition Commission of South Africa",
@@ -44251,6 +44251,25 @@
 "case_ref": "FCCPC|M&A|0520|5C79A2"
 },
 {
+"id": "cca-bw:merger-notice-no-18-2026-alliance-energy-group-and-prax-botswana",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Alliance Energy Group and Prax Botswana",
+"parties": [
+"Alliance Energy Group",
+"Prax Botswana"
+],
+"acquirer": "Alliance Energy Group",
+"target": "Prax Botswana",
+"date": "2026-06-19",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-18-2026-alliance-energy-group-and-prax-botswana",
+"excerpt": "Merger Notice No 18 2026 - Alliance Energy Group and Prax Botswana",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
 "id": "fccpc:165",
 "authority": "Federal Competition and Consumer Protection Commission (Nigeria)",
 "title": "RESILIENCE INVESTMENT HOLDINGS LTD / TECNOTREE CORPORATION",
@@ -44403,6 +44422,24 @@
 "stage": "determined",
 "case_ref": "2026MAY0028MER",
 "merger_type": "Conglomerate"
+},
+{
+"id": "cca-bw:merger-notice-no-21-2026-residential-holdings-letsema-property-fund",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Residential Holdings Letsema Property Fund",
+"parties": [
+"Residential Holdings Letsema Property Fund"
+],
+"acquirer": null,
+"target": null,
+"date": "2026-07-02",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-21-2026-residential-holdings-letsema-property-fund",
+"excerpt": "Merger Notice No 21 2026 - Residential Holdings Letsema Property Fund",
+"markets": [
+"BW"
+],
+"stage": "notified"
 },
 {
 "id": "comesa:10561",
@@ -44772,6 +44809,25 @@
 ],
 "stage": "notified",
 "case_ref": "FCCPC|M&A|0717|0B57FB"
+},
+{
+"id": "cca-bw:merger-notice-no-25-2026-element-technologies-and-dimension-data-botswana",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Element Technologies and Dimension Data Botswana",
+"parties": [
+"Element Technologies",
+"Dimension Data Botswana"
+],
+"acquirer": "Element Technologies",
+"target": "Dimension Data Botswana",
+"date": "2026-07-23",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-25-2026-element-technologies-and-dimension-data-botswana",
+"excerpt": "Merger Notice No 25 2026 - Element Technologies and Dimension Data Botswana",
+"markets": [
+"BW"
+],
+"stage": "notified"
 },
 {
 "id": "comesa:10643",
@@ -45456,6 +45512,44 @@
 ]
 },
 {
+"id": "cca-bw:merger-notice-no-27-2026-gvh33-and-springer-nature-ag-co-kgaa",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "GvH33 and Springer Nature AG Co. KgaA",
+"parties": [
+"GvH33",
+"Springer Nature AG Co. KgaA"
+],
+"acquirer": "GvH33",
+"target": "Springer Nature AG Co. KgaA",
+"date": "2026-08-09",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-27-2026-gvh33-and-springer-nature-ag-co-kgaa",
+"excerpt": "Merger Notice No 27 2026 - GvH33 and Springer Nature AG Co. KgaA",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
+"id": "cca-bw:merger-notice-no-28-2026-rema-tip-top-holding-sa-and-mbense-sosibo-investment",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Rema Tip Top Holding SA and Mbense Sosibo Investment",
+"parties": [
+"Rema Tip Top Holding SA",
+"Mbense Sosibo Investment"
+],
+"acquirer": "Rema Tip Top Holding SA",
+"target": "Mbense Sosibo Investment",
+"date": "2026-08-09",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-28-2026-rema-tip-top-holding-sa-and-mbense-sosibo-investment",
+"excerpt": "Merger Notice No 28 2026 - Rema Tip Top Holding SA and Mbense Sosibo Investment",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
 "id": "comesa:10678",
 "authority": "COMESA Competition Commission",
 "title": "Website Notice - Nikolaus - Everllence",
@@ -45604,6 +45698,25 @@
 "stage": "decision"
 },
 {
+"id": "cca-bw:merger-notice-no-29-2026-trumpetfish-holdco-limited-and-unicaf-limited",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "TrumpetFish HoldCo Limited and UNICAF Limited",
+"parties": [
+"TrumpetFish HoldCo Limited",
+"UNICAF Limited"
+],
+"acquirer": "TrumpetFish HoldCo Limited",
+"target": "UNICAF Limited",
+"date": "2026-08-12",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-29-2026-trumpetfish-holdco-limited-and-unicaf-limited",
+"excerpt": "Merger Notice No 29 2026 - TrumpetFish HoldCo Limited and UNICAF Limited",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
 "id": "comesa:10682",
 "authority": "COMESA Competition Commission",
 "title": "Website Notice -Hapag Llyod-ZIM Integrated 120826",
@@ -45727,6 +45840,25 @@
 "date_basis": "date the authority posted it",
 "url": "https://www.competitionauthority.co.bw/merger-decision-no-27-2026-alliance-energy-group-and-prax-botswana",
 "excerpt": "Merger Decision No 27 2026 - Alliance Energy Group and Prax Botswana",
+"markets": [
+"BW"
+],
+"stage": "decision"
+},
+{
+"id": "cca-bw:merger-decision-no-28-2026-residential-holdings-and-letsema-property-fund",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Residential Holdings and Letsema Property Fund",
+"parties": [
+"Residential Holdings",
+"Letsema Property Fund"
+],
+"acquirer": "Residential Holdings",
+"target": "Letsema Property Fund",
+"date": "2026-08-24",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-decision-no-28-2026-residential-holdings-and-letsema-property-fund",
+"excerpt": "Merger Decision No 28 2026 - Residential Holdings and Letsema Property Fund",
 "markets": [
 "BW"
 ],
@@ -45857,6 +45989,24 @@
 "stage": "determined",
 "case_ref": "2026JUN0042MER",
 "merger_type": "Horizontal"
+},
+{
+"id": "cca-bw:merger-notice-no-31-2026-thunderstruck-holdings-augusta-steel",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Thunderstruck Holdings Augusta Steel",
+"parties": [
+"Thunderstruck Holdings Augusta Steel"
+],
+"acquirer": null,
+"target": null,
+"date": "2026-08-28",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-31-2026-thunderstruck-holdings-augusta-steel",
+"excerpt": "Merger Notice No 31 2026 - Thunderstruck Holdings Augusta Steel",
+"markets": [
+"BW"
+],
+"stage": "notified"
 },
 {
 "id": "comesa:10710",
@@ -46200,6 +46350,25 @@
 "stage": "under_review",
 "case_ref": "2026SEP0059MER",
 "merger_type": "Horizontal"
+},
+{
+"id": "cca-bw:merger-notice-no-33-2026-drifters-safaris-and-sense-africa",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Drifters Safaris and Sense of Africa",
+"parties": [
+"Drifters Safaris",
+"Sense of Africa"
+],
+"acquirer": "Drifters Safaris",
+"target": "Sense of Africa",
+"date": "2026-09-16",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-33-2026-drifters-safaris-and-sense-africa",
+"excerpt": "Merger Notice No 33 2026 - Drifters Safaris and Sense of Africa",
+"markets": [
+"BW"
+],
+"stage": "notified"
 },
 {
 "id": "fccpc:181",
@@ -46695,6 +46864,24 @@
 "merger_type": "Vertical"
 },
 {
+"id": "cca-bw:merger-notice-no-34-2026-square-mart-shoprite",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "The Square Mart Shoprite",
+"parties": [
+"The Square Mart Shoprite"
+],
+"acquirer": null,
+"target": null,
+"date": "2026-10-08",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-34-2026-square-mart-shoprite",
+"excerpt": "Merger Notice No 34 2026 - The Square Mart Shoprite",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
 "id": "fccpc:182",
 "authority": "Federal Competition and Consumer Protection Commission (Nigeria)",
 "title": "KONE OYJ / VERTICAL TOPCO II S.A",
@@ -46834,6 +47021,25 @@
 "case_ref": "FCCPC|M&A|1006|56EC47"
 },
 {
+"id": "cca-bw:merger-notice-no-35-2026-crab-apple-pty-ltd-and-maun-trading-pty-ltd",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Crab Apple (Pty) Ltd and Maun Trading (Pty) Ltd",
+"parties": [
+"Crab Apple (Pty) Ltd",
+"Maun Trading (Pty) Ltd"
+],
+"acquirer": "Crab Apple (Pty) Ltd",
+"target": "Maun Trading (Pty) Ltd",
+"date": "2026-10-16",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-35-2026-crab-apple-pty-ltd-and-maun-trading-pty-ltd",
+"excerpt": "Merger Notice No 35 2026 - Crab Apple (Pty) Ltd and Maun Trading (Pty) Ltd",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
 "id": "comesa:10871",
 "authority": "COMESA Competition Commission",
 "title": "Website Notice - Uber International Technologies and Delivery Hero",
@@ -46868,6 +47074,25 @@
 "ZM",
 "ZW"
 ]
+},
+{
+"id": "cca-bw:merger-notice-no-37-2026-solar-sa-investments-pty-ltd-and-omnia-holdings-limited",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Solar SA Investments (Pty) Ltd and Omnia Holdings Limited",
+"parties": [
+"Solar SA Investments (Pty) Ltd",
+"Omnia Holdings Limited"
+],
+"acquirer": "Solar SA Investments (Pty) Ltd",
+"target": "Omnia Holdings Limited",
+"date": "2026-10-22",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-37-2026-solar-sa-investments-pty-ltd-and-omnia-holdings-limited",
+"excerpt": "Merger Notice No 37 2026 - Solar SA Investments (Pty) Ltd and Omnia Holdings Limited",
+"markets": [
+"BW"
+],
+"stage": "notified"
 },
 {
 "id": "fccpc:183",
@@ -46973,6 +47198,25 @@
 "merger_type": "Horizontal"
 },
 {
+"id": "cca-bw:merger-notice-no-38-2026-agfi-partnership-and-transport-holdings-lacrose",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "AGFI Partnership and Transport Holdings Lacrose",
+"parties": [
+"AGFI Partnership",
+"Transport Holdings Lacrose"
+],
+"acquirer": "AGFI Partnership",
+"target": "Transport Holdings Lacrose",
+"date": "2026-10-26",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-38-2026-agfi-partnership-and-transport-holdings-lacrose",
+"excerpt": "Merger Notice No. 38 2026 - AGFI Partnership and Transport Holdings Lacrose",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
 "id": "nacc:2026oct0066mer:under_review",
 "authority": "Namibian Competition Commission",
 "title": "Jesko Woermann, Abigail Amela Nelao Stellmacher (“née Woermann”) and Rebecca Nyanyukweni Woermann / Hallie Investments Number Thirty-Seven, August Scherenbeck Haus, Khomas Investments, Crest Distributors Namibia (Pty) Ltd, Edan Oshikango (P",
@@ -46992,6 +47236,24 @@
 "stage": "under_review",
 "case_ref": "2026OCT0066MER",
 "merger_type": "Horizontal"
+},
+{
+"id": "cca-bw:merger-notice-no-39-2026-tony-and-loungo-gorata-stegling-and-pie-city-pty-ltd",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Tony and Loungo Gorata Stegling and Pie City (Pty) Ltd",
+"parties": [
+"Tony and Loungo Gorata Stegling and Pie City (Pty) Ltd"
+],
+"acquirer": null,
+"target": null,
+"date": "2026-10-29",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-39-2026-tony-and-loungo-gorata-stegling-and-pie-city-pty-ltd",
+"excerpt": "Merger Notice No. 39 2026 - Tony and Loungo Gorata Stegling and Pie City (Pty) Ltd",
+"markets": [
+"BW"
+],
+"stage": "notified"
 },
 {
 "id": "fccpc:188",
@@ -47702,6 +47964,102 @@
 ],
 "stage": "notified",
 "case_ref": "FCCPC|M&A|1202|8B605D"
+},
+{
+"id": "cca-bw:merger-decision-no-42-2026-crab-apple-and-maun-trading",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Crab Apple and Maun Trading",
+"parties": [
+"Crab Apple",
+"Maun Trading"
+],
+"acquirer": "Crab Apple",
+"target": "Maun Trading",
+"date": "2026-12-11",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-decision-no-42-2026-crab-apple-and-maun-trading",
+"excerpt": "Merger Decision No 42 2026 - Crab Apple and Maun Trading",
+"markets": [
+"BW"
+],
+"stage": "decision"
+},
+{
+"id": "cca-bw:merger-decision-no-43-2026-solar-sa-investments-and-omnia-holdings",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Solar SA Investments and Omnia Holdings",
+"parties": [
+"Solar SA Investments",
+"Omnia Holdings"
+],
+"acquirer": "Solar SA Investments",
+"target": "Omnia Holdings",
+"date": "2026-12-11",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-decision-no-43-2026-solar-sa-investments-and-omnia-holdings",
+"excerpt": "Merger Decision No 43 2026 - Solar SA Investments and Omnia Holdings",
+"markets": [
+"BW"
+],
+"stage": "decision"
+},
+{
+"id": "cca-bw:merger-decision-no-44-2026-agfi-partnership-and-transport-holdings-lacrose",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "AGFI Partnership and Transport Holdings Lacrose",
+"parties": [
+"AGFI Partnership",
+"Transport Holdings Lacrose"
+],
+"acquirer": "AGFI Partnership",
+"target": "Transport Holdings Lacrose",
+"date": "2026-12-11",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-decision-no-44-2026-agfi-partnership-and-transport-holdings-lacrose",
+"excerpt": "Merger Decision No 44 2026 - AGFI Partnership and Transport Holdings Lacrose",
+"markets": [
+"BW"
+],
+"stage": "decision"
+},
+{
+"id": "cca-bw:merger-notice-no-44-2026-bifm-local-property-fund-and-meridian-fun-pty-ltd",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "BIFM Local Property Fund and Meridian Fun (Pty) Ltd",
+"parties": [
+"BIFM Local Property Fund",
+"Meridian Fun (Pty) Ltd"
+],
+"acquirer": "BIFM Local Property Fund",
+"target": "Meridian Fun (Pty) Ltd",
+"date": "2026-12-11",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-notice-no-44-2026-bifm-local-property-fund-and-meridian-fun-pty-ltd",
+"excerpt": "Merger Notice No. 44 2026 - BIFM Local Property Fund and Meridian Fun (Pty) Ltd",
+"markets": [
+"BW"
+],
+"stage": "notified"
+},
+{
+"id": "fccpc:198",
+"authority": "Federal Competition and Consumer Protection Commission (Nigeria)",
+"title": "McCormick & Company, Incorporated / Unilever PLC",
+"parties": [
+"McCormick & Company, Incorporated",
+"Unilever PLC"
+],
+"acquirer": null,
+"target": null,
+"date": "2026-12-12",
+"date_basis": "date the FCCPC published the notice",
+"url": "https://mergers.fccpc.gov.ng/publications/198-project-apollo-proposed-acquisition-of-sole-control-of-unilever-plcs-global-foods-business-by-mccormick-company-incorporated-2835611",
+"excerpt": "Project Apollo - Proposed Acquisition of Sole Control of Unilever PLC’s Global Foods Business by McCormick & Company, Incorporated",
+"markets": [
+"NG"
+],
+"stage": "notified",
+"case_ref": "FCCPC|M&A|1126|565B9F"
 },
 {
 "id": "cak:2026-12-cak-decision-on-a-squared-holding-ag-v-nawiri-group-limited",

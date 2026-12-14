@@ -3159,6 +3159,134 @@
     "west qurna 2": {
       "name": "West Qurna-2",
       "kind": "organization"
+    },
+    "nala": {
+      "name": "NALA",
+      "kind": "organization"
+    },
+    "uk regulated payments firm mon remit": {
+      "name": "UK-Regulated Payments Firm Mon Remit",
+      "kind": "organization"
+    },
+    "sawari ventures": {
+      "name": "Sawari Ventures",
+      "kind": "organization"
+    },
+    "bokra": {
+      "name": "Bokra",
+      "kind": "organization"
+    },
+    "monremit": {
+      "name": "MonRemit",
+      "kind": "organization"
+    },
+    "s p global": {
+      "name": "S&P Global",
+      "kind": "organization"
+    },
+    "agusto co": {
+      "name": "Agusto & Co",
+      "kind": "organization"
+    },
+    "etg": {
+      "name": "ETG",
+      "kind": "organization"
+    },
+    "african rating agency previously identified": {
+      "name": "African Rating Agency Previously Identified",
+      "kind": "organization"
+    },
+    "greenwheels africa": {
+      "name": "Greenwheels Africa",
+      "kind": "organization"
+    },
+    "africa go green fund": {
+      "name": "Africa Go Green Fund",
+      "kind": "organization"
+    },
+    "central bank of kenya": {
+      "name": "Central Bank of Kenya",
+      "kind": "organization"
+    },
+    "facing cash crisis": {
+      "name": "Facing Cash Crisis",
+      "kind": "organization"
+    },
+    "cbk": {
+      "name": "CBK",
+      "kind": "organization"
+    },
+    "after it faced cash shortage": {
+      "name": "After It Faced Cash Shortage",
+      "kind": "organization"
+    },
+    "genel energy": {
+      "name": "Genel Energy",
+      "kind": "organization"
+    },
+    "capricorn": {
+      "name": "Capricorn",
+      "kind": "organization"
+    },
+    "kenko ventures": {
+      "name": "KenKo Ventures",
+      "kind": "organization"
+    },
+    "egyptian gaming studio eldera": {
+      "name": "Egyptian Gaming Studio Eldera",
+      "kind": "organization"
+    },
+    "prasa signalling and gsm r renewal": {
+      "name": "PRASA Signalling and GSM-R Renewal",
+      "kind": "organization"
+    },
+    "new development bank": {
+      "name": "New Development Bank",
+      "kind": "organization"
+    },
+    "pan african": {
+      "name": "Pan-African",
+      "kind": "organization"
+    },
+    "vp koung": {
+      "name": "VP Koung",
+      "kind": "organization"
+    },
+    "new annex": {
+      "name": "New Annex",
+      "kind": "organization"
+    },
+    "casa dos ventos": {
+      "name": "Casa dos Ventos",
+      "kind": "organization"
+    },
+    "sixpoint capital and absa bank kenya": {
+      "name": "SixPoint Capital And Absa Bank Kenya",
+      "kind": "organization"
+    },
+    "shekel mobility": {
+      "name": "Shekel Mobility",
+      "kind": "organization"
+    },
+    "etg group": {
+      "name": "ETG Group",
+      "kind": "organization"
+    },
+    "exxon": {
+      "name": "Exxon",
+      "kind": "organization"
+    },
+    "gnl": {
+      "name": "GNL",
+      "kind": "organization"
+    },
+    "national bank of commerce": {
+      "name": "National Bank of Commerce",
+      "kind": "organization"
+    },
+    "pretoria born billionaire tshepo mahloele": {
+      "name": "Pretoria-Born Billionaire Tshepo Mahloele",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -11255,6 +11383,11 @@
           "title": "NBC to Acquire Absa Bank Tanzania in Major Banking Sector Consolidation",
           "publisher": "Uchumi360",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCY1h2cXdsZ3JzemJDN2NjeExCWE9IR3pqd1EtekRaWnNfTURpOU5PSEl0M0RNNWl2TWFfU1dKbTEzY2dIcjRIY2Y5amswclZ2ZmlwT3BLSmVia00?oc=5"
+        },
+        {
+          "title": "NBC to acquire Absa Bank Tanzania, creating country’s third-largest lender",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdk9TdFNNcENDWDZuekFHYUhLdXZtX2E5elNFYm1BemVRbWlibUFEc1VUSEFxLWZoZWJodnJaWlphM09kZTNUYm5PM2g2dEQzazZvQUVaSDQwUFNlNEFUY0pWRFl1aHI0Qkh0VlhXLUtfTWxVeHVRakR1ZjNwSXNxNWlGd3VndmhPbnFKbTdxamt3VW1OU2E2VnZheFhFaGR5aDJlUEsxZ2NNcUxYaHdhMk1nNU1VUQ?oc=5"
         }
       ]
     },
@@ -11425,7 +11558,292 @@
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUHd5ZGRuN1hFYnVqM0JuTHJETFAyOVNMYzVtazFIYzNuLTgyQlF5QWRjbVZHWHQxbkU4X0xpaHRacEUxNXhCaGVFVzBoTWVtLXRmNlg5VGExWEx3WkVqWHhyZXlvSVBBWE9mSmFidFVYRjZmUmw1TjVFYzdxTzJndGNaTFp2cUhicXBENDlOc2VESzJQX09WVg?oc=5"
         }
       ]
+    },
+    "a979329e73d517520936": {
+      "id": "a979329e73d517520936",
+      "from": "nala",
+      "to": "uk regulated payments firm mon remit",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "NALA Acquires UK-Regulated Payments Firm Mon Remit After FCA Approval",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/14/nala-acquires-uk-regulated-payments-firm-mon-remit-after-fca-approval/"
+        }
+      ]
+    },
+    "f062a1731404a8e41083": {
+      "id": "f062a1731404a8e41083",
+      "from": "sawari ventures",
+      "to": "bokra",
+      "type": "equity_funding",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Sawari Ventures Leads Investment in Egyptian Fintech Bokra as It Raises $7.4 Million in Pre-Series A Funding",
+          "publisher": "بوابة التكنولوجيا المالية",
+          "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5RUXd0MTZ5eF9nNkliaTlscnY0Q1hJa0s0bU1SX29yYUw1YnlmVVlSNzlXMFhuRGcxb004SC1EUzB1S0RL?oc=5"
+        }
+      ]
+    },
+    "95fa82841de882624b89": {
+      "id": "95fa82841de882624b89",
+      "from": "nala",
+      "to": "monremit",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "NALA Acquires UK Payments Firm MonRemit as African Fintechs Turn to M&A for Regulatory Licences",
+          "publisher": "Tech Build Africa",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5TWEtwbDVuLXBhSjBjQTE2Z0VPZmRjRmMxSmY1b1Q1Q3pMakR5b3d4Mk13UFF2bGR0ZEFyTG1PQ2lFOWQxeURwQ3gwSDhRWGRzYTdtaXA3MTBhMVNXSzVjUDI0dEpCNnZ1VURqY1dFdWNwckY3VEtiaV84a3NiZkk?oc=5"
+        },
+        {
+          "title": "Tanzanian-Founded Fintech NALA Acquires UK Payments Firm MonRemit In First Acquisition",
+          "publisher": "WeeTracker",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5TYXBybm5udFdKaHd1eDZ2Q2U0MFRkT3BoTTNSbkozd2M3MnNwTWE4ZG1lWXRJX1RBZEtLcGlhTjR5YXdGc0ZMaFZjSjZoZWYyTDJJNk9oOHN2ZVplN3VaXzRCQVB4UmNSYnR4S1otY2ZRQkpiUHlsQlVmM3lXYVE?oc=5"
+        }
+      ]
+    },
+    "15fc4bc37589851f2270": {
+      "id": "15fc4bc37589851f2270",
+      "from": "s p global",
+      "to": "agusto co",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "S&P Global Acquires Majority Stake In Agusto & Co. To Expand African Credit Ratings Business",
+          "publisher": "Pulse 2.0",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORnhfU19TMnFtcFc1WHFURWkzTE96MklpbllHelJ6T2FvRGlvbU51WEhhRU12UXI3dVVXYllwSnlnOFNkUjB5MHNLcFdGSm5jNDF4Tk03WC1CUlNrVjRGamNDUEZmaFpwNy01X0F4cnh5SVdKYzQxck1pR0JraW5VaEtVMXdLNnBmb3A2QkhoRkhxTlM2d1MwbjQteU5fcHdKR0sySG9yQjhpbDdk?oc=5"
+        }
+      ]
+    },
+    "70a2d2902d97b59b0da8": {
+      "id": "70a2d2902d97b59b0da8",
+      "from": "bii",
+      "to": "etg",
+      "type": "equity_funding",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "BII Invests $100m In ETG To Support Farmers, Food Security In Africa",
+          "publisher": "LEADERSHIP Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNakU3VzZVOEx1R3k3RGxtQnhMcXk3Rk16bDdpRUUyYkxhaGExdjdlQ3ZLUEFNWWU1cnB5MEk4cGZTTmxxVk5QMmZMZlVVMXFDNU9kN29fS0E2X0lyM1ZMS1MyQ2dHTmxGLWNuSW02TmtnWFFuWHdrT1FVU045a2t6TkJicnZxR2JNTUFfbC1oZEJTeEk?oc=5"
+        }
+      ]
+    },
+    "ff6a4af50faeb0949f69": {
+      "id": "ff6a4af50faeb0949f69",
+      "from": "s p global",
+      "to": "african rating agency previously identified",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "S&P Global Acquires African Rating Agency Previously Identified as Potential Entrant to Ethiopian Market",
+          "publisher": "Birr Metrics",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcTdPRW00dlQ2RFJQbTVNQm55RGd1dDdTM1pyNWJqb3N5N3Q1bnllLU5WWDNZNHZNS25uejlWZThKTWhKVDl1ZTIxTUxodjY0Nk1McEtvZ1h3YUlOQm0welFMeTI0Z0NRd2oyUmx3TjU1aFREWlZnc3d0cjRxaHM4SWFUYVdtbEZTendoaVFHcTdaZmRYVW1XZnZsUFZHRVhFYXNLTjBidnUzdDdTbEthUHlDT2oteVkyNUlSN3JPRzJlcFExamhz?oc=5"
+        }
+      ]
+    },
+    "bc4bda157ed3d228d059": {
+      "id": "bc4bda157ed3d228d059",
+      "from": "greenwheels africa",
+      "to": "africa go green fund",
+      "type": "debt_financing",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Greenwheels Africa Secures USD 12 M Debt From Africa Go Green Fund",
+          "publisher": "WeeTracker",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUFRGeE9KYjg5TFE0VHdRb3J3Wk0zaEVHbmZMSGZHUkh4eDB6aEpMTVN1RU96QXlhSVo0YVhIWmhTUlduUUhmQ25Jd29XUUlTYmsxWTJZSk4yNVl3cG9OaV9qZHByR2lQRVVSajZSSXZoSktlbzVnRHc2VnRjMlRjc3A0em93N2s0WlVv?oc=5"
+        }
+      ]
+    },
+    "a4eb8a75dbe9a94606f9": {
+      "id": "a4eb8a75dbe9a94606f9",
+      "from": "central bank of kenya",
+      "to": "facing cash crisis",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Central Bank of Kenya Announces Takeover of Kenyan Bank Facing Cash Crisis",
+          "publisher": "Tuko News",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZVZYRkd1V3k4bzBjeFBpVElZZkdxQTNLaUZvMWtPZmE2Ukd0d21oSEIzNngtOTVGN1BBN3dObEZQZjNkdTNNTlZMMTM2LXJfbmt1M1JjYUV1T3VlWVNpcWVpcFRMYnlZSmI2UE1fVWg1T2xJbHVuSDhZdVVHazFibzdMRER1dWNkUGpKdHlwUlo3RkRGQWZhZE1RSlphcnJjZ2pDWnRnRGREM0NIb0QzYmtJMA?oc=5"
+        }
+      ]
+    },
+    "212e563220715db974d9": {
+      "id": "212e563220715db974d9",
+      "from": "cbk",
+      "to": "after it faced cash shortage",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "CBK Takes Over Popular Kenyan Bank After It Faced Cash Shortage",
+          "publisher": "The Kenya Times",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1JVDRIVzlaN25ValA5UkFiTUMzaFBTUUl2bXdIeDhkbVhVZldzRHR5SW5MVnVVZEtkWlhzUmczMmVyV3ZpYS1EZktoOVNESHBlX3NsWmhxc0hTQXpnOG42TDN0cmMta0Rj?oc=5"
+        }
+      ]
+    },
+    "a6a24a256579bd7c35b1": {
+      "id": "a6a24a256579bd7c35b1",
+      "from": "genel energy",
+      "to": "capricorn",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Genel Energy Completes Capricorn Acquisition",
+          "publisher": "Egypt Oil & Gas",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPS21hTy1OZ3hzTDJacHZCbERFMkl4VFFqbFU0TUNPVk1qdmIwdzJWV2VmYmYxVUp4WmxMc2l2Nm1xUEg4cGpWUHMwbk4wWnRFSm1jWUF4UERPUFN0OFA3Q0N1Mk9BYzRRVzQ4VGVLQ2RiR0p6cHZlV0x4RTBpUzMtSw?oc=5"
+        }
+      ]
+    },
+    "45aed52ca3f5f9c5b4cd": {
+      "id": "45aed52ca3f5f9c5b4cd",
+      "from": "kenko ventures",
+      "to": "egyptian gaming studio eldera",
+      "type": "equity_funding",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Egyptian Gaming Studio Eldera Raises Pre-Seed Funding From KenKo Ventures",
+          "publisher": "WeeTracker",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkbVQzYUtSOFgyN2tZam9MSkhERm1XS3Q0U1ctSWVWZ2ptMjUzWWhNRkFDbktPcTBmR0JvaFQ1S20xeWhBYkRBczFwOUh2MjhoVUVsRWtsaFVMRjFkb2twa0Nhb1F5U1B0elJwS3phejRXVWcyejd0RTkxdDVGdw?oc=5"
+        }
+      ]
+    },
+    "c8d706a37738ee2af9eb": {
+      "id": "c8d706a37738ee2af9eb",
+      "from": "prasa signalling and gsm r renewal",
+      "to": "new development bank",
+      "type": "debt_financing",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "New Development Bank Signs US$1 Billion Loan for PRASA Signalling and GSM-R Renewal",
+          "publisher": "Railways Africa",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRUMzWmJsRER2dU5VSURFeUJZYnZiWTJFQ0s0QmplXzgxQ0NCaGY0czBJd0NsZGwzUDlBNDZPYTlCTEgyeGc4d09DRnZSa0c3aDk2a3hqM1Q3N3BnOHJlbWpkQ0VUbjg2c2ZaejZsY1JUa1YyaUNqUGp6VTg4SnNlTGpfRklqQ3hzd3dINmYwdGxseG1TTmlYYkVGR21XSkgxREZUWll5UC14MGpvRDlMNnlMLTd4SzRaOXBz?oc=5"
+        }
+      ]
+    },
+    "c4e1c0cafe9dbc0bc619": {
+      "id": "c4e1c0cafe9dbc0bc619",
+      "from": "s p global",
+      "to": "pan african",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "S&P Global takes majority stake in Pan-African rater Agusto",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNU2ZBa2d5WU02TTZHWVh4Si1IRi1fTTJZS1FxRjFEc2JHLXhPNzlzT0k1NTZKZDc5WXpRUHl6T3FOUkZ1aGZ0ekkwVFZvQzNnd1c2RVppXzhER290RWhfcWlZYVhJUzJOWHZ4c0tiVWJjY0xEX00yRUQxZ2dZLUNmOUhPVVo0cGxtcmxFdmtpWGVqSGFlUG4xQQ?oc=5"
+        }
+      ]
+    },
+    "5c503a50d5c45ee37d0d": {
+      "id": "5c503a50d5c45ee37d0d",
+      "from": "vp koung",
+      "to": "new annex",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "VP Koung Acquires New Annex for Nimba University",
+          "publisher": "The New Dawn Liberia",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVUxjZG12Z1gzZUo0WG4yMWJfb2RrcGVYSmk4N0EwYzZudmlMNS1VWnY4aTU4UDR6dWE3YkpvXzdfRmh4YWw3RHk4U1NESEhMTWJ1dzFiUUlFXzdIR0hvdnRyLWtBa054WEt2dHBmZXp6U0VTc0k2OWRETXFnV1lDUDlvNlAtVUxPYVpZ?oc=5"
+        }
+      ]
+    },
+    "16551a95edfc9fdccb2e": {
+      "id": "16551a95edfc9fdccb2e",
+      "from": "totalenergies",
+      "to": "casa dos ventos",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "TotalEnergies raises stake in Brazil’s Casa dos Ventos to 49%, boosts renewable energy portfolio",
+          "publisher": "EnviroNews Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUGoxanpZa0EzdjRSMXFFVllYZFNXSFBjU2hhMV9mLXdUN2Q5OEwycC1FNXZBdWRVQkFWSkU4SkQtdVRiMkpfYVlUR3I0VUJTYkJ3WjhiTzF1RE1xdWQ5LVE3dHhhMW5mOHBTVnRRVUJwMEJwSWJFVDBqZUh6R3FMamp2YkFoLTFEOGd2Zm5JODBTSW9sUUphVWlzcG9zeldpcG1pbjdmY2hlY2habEZaMm1MZUpmcUNNUlNGb2RUVmdham1ZeElR?oc=5"
+        }
+      ]
+    },
+    "07906d24df94c555e411": {
+      "id": "07906d24df94c555e411",
+      "from": "sixpoint capital and absa bank kenya",
+      "to": "shekel mobility",
+      "type": "debt_financing",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Shekel Mobility Secures $40 Million Financing Facilities From SixPoint Capital And Absa Bank Kenya",
+          "publisher": "Pulse 2.0",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWTcxdF9FakRwTUtZU29vM3dsUC1XTXFueW8zRnE3aEE3bTk3ZlhiNWpIbHV3d3VfWXFnMEFPTXk1a01jMGlka1E3TGhTVmtxajFYanRDMkpWamlYdHZaUDRlNnVpNU1SenFwQXhDZ2ZjSkRwMXlnN21ieUhjUEI2dmhfbnBDWG01S2N2d0xxSVh0RDloZXhQTEZkLTZwVkZGUkVEZm1DclFRY3poNTdtWEF1MlpIN3hV?oc=5"
+        }
+      ]
+    },
+    "0d1f11bde52833126fe8": {
+      "id": "0d1f11bde52833126fe8",
+      "from": "bii",
+      "to": "etg group",
+      "type": "equity_funding",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "BII invests $100 million in African agricultural business ETG Group to support farmers and food security",
+          "publisher": "Head Topics",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdFBOd1dsRjNuQXRjTHZEUjFSOUJYWDNnbllFcUFTQXZRMUwySDRJQXo0YlJPZkZnTUVrakNpd0FROXBhQkRYbVNmNXlRdlViZWNkUHcxdWl0NUpnU2lCUTR6N3oyM1hnaFdWSFp0Sk1aMWhZcnRNYks3cWRZOVJrX1ZTdkxDbUlfZ194aW9TOE43dThyQzJ2OHVvOHc?oc=5"
+        }
+      ]
+    },
+    "0af896bf6d068bc1e31e": {
+      "id": "0af896bf6d068bc1e31e",
+      "from": "exxon",
+      "to": "gnl",
+      "type": "equity_funding",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Exxon investe US$44,5 mil milhões em GNL na Papua-Nova Guiné e em Moçambique",
+          "publisher": "IDNFinancials",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQSzFGSVBzcHVZZ3lCMW9jZk5YdkpqUERIZWpfcFZfVVFINUNOb3EzQjhTYTRJRWd6cXNSamJGUVRPSlF3OTVBMXg5Uy1JUjNhOTZZWnowOG5ya2FNdmxzUGJMUWVvT19sTDRaOVF6Q3hmWWxIYUlWbGh6ZEVQelZsWld4Y2xMZ3cxNG5oTWJ2bjVFeE9mYm5qaHRwejFhQTduSXd5SHE0UFZFdTBwanRIZkpXSkYxQzU1QlhBUTdSWVdZWHhJeWNDQUMwZnduM0U?oc=5"
+        }
+      ]
+    },
+    "8a65bb78ff914a63b6c0": {
+      "id": "8a65bb78ff914a63b6c0",
+      "from": "national bank of commerce",
+      "to": "absa bank tanzania",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "National Bank of Commerce agrees to buy Absa Bank Tanzania operations",
+          "publisher": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPcVpsejBpaS1nWXEzR1hCZjUxWkloaERCanhGcnAzV3huckxORVJIME1UZHpTX0ozQzlkOTNhY2M4TlY0Zm12RUc1dGotNHZHemg1X0FkNU8xVUZ5a2VnSU5uZndMdWl1YlFHSGZKSE9yX015SWJzUkRHUGZIZ2poUzJlVzN4QQ?oc=5"
+        }
+      ]
+    },
+    "99c1e6bfe63f04fd6896": {
+      "id": "99c1e6bfe63f04fd6896",
+      "from": "pretoria born billionaire tshepo mahloele",
+      "to": "flysafair",
+      "type": "acquisition",
+      "first_seen": "2026-12-14",
+      "sources": [
+        {
+          "title": "Pretoria-Born Billionaire Tshepo Mahloele Acquires 100% of FlySafair in Reported R7 Billion Deal",
+          "publisher": "Central News South Africa",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPX1ByRXd1bHVjQXBfVlQtTHpjVmphUk1PVXBralFKMWt4QjZ5djJtOWRGRkdCYXZ1YVlmcFNvdm1IU3VPckNaVHV2ZkRMelIzMGZEbmpicGVUNldNWUl0cUdfbWRON2F1LW9xcjRJRXZ0bmc0Tklpd2hRWVlGVXBoRTdGVS1Yak1icUJQNDc1WkVLNWRPVWx2d0I3UkE2Qy1nRlNCajRrR3RlQUtzcVhYYUpWcThrUU9BUlZYaTdiRQ?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-14T05:20:59.788579+00:00"
+  "updated_at": "2026-12-14T21:33:19.257736+00:00"
 }
