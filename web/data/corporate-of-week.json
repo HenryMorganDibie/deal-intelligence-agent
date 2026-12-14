@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-13T23:01:22.993575+00:00",
+  "updated_at": "2026-12-14T07:55:45.313183+00:00",
   "current": {
     "company": "Longhorn Publishers",
     "company_url": "/companies?name=Longhorn%20Publishers",
@@ -10,7 +10,7 @@
     "country": "RW",
     "sector": "manufacturing",
     "announced": "2026-12-12",
-    "score": 52.4,
+    "score": 50.97,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
@@ -30,9 +30,9 @@
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-06",
-    "period_end": "2026-12-12",
-    "selected_at": "2026-12-13T23:01:22.990635+00:00",
+    "period_start": "2026-12-07",
+    "period_end": "2026-12-13",
+    "selected_at": "2026-12-14T07:55:45.311107+00:00",
     "selection_version": 5,
     "companies": [
       {
@@ -44,7 +44,7 @@
         "country": "RW",
         "sector": "manufacturing",
         "announced": "2026-12-12",
-        "score": 52.4,
+        "score": 50.97,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +64,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-06",
-        "period_end": "2026-12-12",
-        "selected_at": "2026-12-13T23:01:22.990635+00:00",
+        "period_start": "2026-12-07",
+        "period_end": "2026-12-13",
+        "selected_at": "2026-12-14T07:55:45.311107+00:00",
         "selection_version": 5
       },
       {
@@ -78,7 +78,7 @@
         "country": "ZA",
         "sector": null,
         "announced": "2026-12-11",
-        "score": 53.07,
+        "score": 51.64,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +98,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-06",
-        "period_end": "2026-12-12",
-        "selected_at": "2026-12-13T23:01:22.990635+00:00",
+        "period_start": "2026-12-07",
+        "period_end": "2026-12-13",
+        "selected_at": "2026-12-14T07:55:45.311107+00:00",
         "selection_version": 5
       },
       {
@@ -112,7 +112,7 @@
         "country": "AO",
         "sector": null,
         "announced": "2026-12-11",
-        "score": 46.17,
+        "score": 44.74,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-06",
-        "period_end": "2026-12-12",
-        "selected_at": "2026-12-13T23:01:22.990635+00:00",
+        "period_start": "2026-12-07",
+        "period_end": "2026-12-13",
+        "selected_at": "2026-12-14T07:55:45.311107+00:00",
         "selection_version": 5
       },
       {
@@ -146,7 +146,7 @@
         "country": "MA",
         "sector": null,
         "announced": "2026-12-10",
-        "score": 49.84,
+        "score": 48.41,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -166,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-06",
-        "period_end": "2026-12-12",
-        "selected_at": "2026-12-13T23:01:22.990635+00:00",
+        "period_start": "2026-12-07",
+        "period_end": "2026-12-13",
+        "selected_at": "2026-12-14T07:55:45.311107+00:00",
         "selection_version": 5
       },
       {
@@ -180,7 +180,7 @@
         "country": "GA",
         "sector": null,
         "announced": "2026-12-10",
-        "score": 45.64,
+        "score": 44.21,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -200,16 +200,16 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-06",
-        "period_end": "2026-12-12",
-        "selected_at": "2026-12-13T23:01:22.990635+00:00",
+        "period_start": "2026-12-07",
+        "period_end": "2026-12-13",
+        "selected_at": "2026-12-14T07:55:45.311107+00:00",
         "selection_version": 5
       }
     ],
     "runner_ups": [
       {
         "company": "Putprop",
-        "score": 49.61,
+        "score": 48.19,
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
@@ -218,7 +218,7 @@
       },
       {
         "company": "Candela Education Group",
-        "score": 50.59,
+        "score": 49.16,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.90",
@@ -227,7 +227,7 @@
       },
       {
         "company": "Eskom",
-        "score": 50.29,
+        "score": 48.86,
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.80",
@@ -10805,6 +10805,241 @@
         {
           "company": "Eskom",
           "score": 50.29,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Longhorn Publishers",
+      "company_url": "/companies?name=Longhorn%20Publishers",
+      "headline": "Longhorn Publishers seeks to sell Industrial Area land parcel amid debt restructuring plan",
+      "deal_type": "debt_restructuring",
+      "amount_usd": null,
+      "country": "RW",
+      "sector": "manufacturing",
+      "announced": "2026-12-12",
+      "score": 50.97,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: debt restructuring",
+        "Event rule confidence: 0.88",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Mjengo Hub",
+          "title": "Longhorn Publishers seeks to sell Industrial Area land parcel amid debt restructuring plan",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQYkx0ZTE4YzBSdmIzUTBpYVhCX1poTFJJQVpFd0xuY3Q0NnNDWUFFWVU2SEkxLUJqS1hqWElETUM1R2hhN3hrM3N3WU5vSVZlM1pqZkRYU295TGNZYjVKRWdzN3NmQnF3UU5ROFN4YXR1QW5FemE4cHVhYlRVNzZwS1BUS3d3N1QyaE1BcXlhTExDcXNTSFpwRHVYdjh5cjNVMXV0dFEtQ29kZV9wVnZNTjR5WTQ2RDhsV3lHemRLcW5lU3VsR1FvMlRUMFdWZw?oc=5",
+          "date": "2026-12-12",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-07",
+      "period_end": "2026-12-13",
+      "selected_at": "2026-12-14T07:55:45.311107+00:00",
+      "selection_version": 5,
+      "companies": [
+        {
+          "company": "Longhorn Publishers",
+          "company_url": "/companies?name=Longhorn%20Publishers",
+          "headline": "Longhorn Publishers seeks to sell Industrial Area land parcel amid debt restructuring plan",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "RW",
+          "sector": "manufacturing",
+          "announced": "2026-12-12",
+          "score": 50.97,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Mjengo Hub",
+              "title": "Longhorn Publishers seeks to sell Industrial Area land parcel amid debt restructuring plan",
+              "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQYkx0ZTE4YzBSdmIzUTBpYVhCX1poTFJJQVpFd0xuY3Q0NnNDWUFFWVU2SEkxLUJqS1hqWElETUM1R2hhN3hrM3N3WU5vSVZlM1pqZkRYU295TGNZYjVKRWdzN3NmQnF3UU5ROFN4YXR1QW5FemE4cHVhYlRVNzZwS1BUS3d3N1QyaE1BcXlhTExDcXNTSFpwRHVYdjh5cjNVMXV0dFEtQ29kZV9wVnZNTjR5WTQ2RDhsV3lHemRLcW5lU3VsR1FvMlRUMFdWZw?oc=5",
+              "date": "2026-12-12",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-07",
+          "period_end": "2026-12-13",
+          "selected_at": "2026-12-14T07:55:45.311107+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Sanlam",
+          "company_url": "/companies?name=Sanlam",
+          "headline": "Sanlam names Anton Gildenhuys as next group CEO",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-11",
+          "score": 51.64,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Moneyweb",
+              "title": "Sanlam names Anton Gildenhuys as next group CEO",
+              "url": "https://www.moneyweb.co.za/news/companies-and-deals/sanlam-names-anton-gildenhuys-as-next-group-ceo/",
+              "date": "2026-12-11",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-07",
+          "period_end": "2026-12-13",
+          "selected_at": "2026-12-14T07:55:45.311107+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Sonangol",
+          "company_url": "/companies?name=Sonangol",
+          "headline": "Sonangol prepara nova emissão de obrigações no mercado angolano em 2027",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "AO",
+          "sector": null,
+          "announced": "2026-12-11",
+          "score": 44.74,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Jornal Mercado",
+              "title": "Sonangol prepara nova emissão de obrigações no mercado angolano em 2027",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRGdHRm0ydm9IYlByN25kME9UWnJxT2dRblpGeER4VGNzWGt2MEg5d0dBbm1fRlJxaENTdC1PNk5FbUVMa21FOE5kWWx0QWJ0Wl9HOHB4OWJDTjNYbGNZc0xMNzNFSFEwMk5LV1BFbjhpN3dXNktqcXJvRkE0TlFLR2JUSVBpTENpMnZNNTFQMF9Ed3FfNFNFREpB?oc=5",
+              "date": "2026-12-11",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-07",
+          "period_end": "2026-12-13",
+          "selected_at": "2026-12-14T07:55:45.311107+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "OCP",
+          "company_url": "/companies?name=OCP",
+          "headline": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": null,
+          "announced": "2026-12-10",
+          "score": 48.41,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Medias24",
+              "title": "OCP lance une nouvelle émission obligataire hybride de 5 MMDH maximum",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZ3dvQjNOazVQLUFBUGlzR2NrbE1XN2JMYnVYQkYydHJFTzl2WUFOa1pOMW1udXdmVHZXMGF4UzNUZWFPS25NY2gxc2RzU0RSbU96Z1RWdDlFQTI1eThRTzRPSHZUeGRXUElNOVZKX1o0MUcwTFVGQ2tiV0tlX3dPaGdVN2l0ZFFzSERTZzJyZjVMRjZXblpIandUVjBHdWJQX0hwX1IwaU1sSmpON3U0?oc=5",
+              "date": "2026-12-10",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-07",
+          "period_end": "2026-12-13",
+          "selected_at": "2026-12-14T07:55:45.311107+00:00",
+          "selection_version": 5
+        },
+        {
+          "company": "Olam",
+          "company_url": "/companies?name=Olam",
+          "headline": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "GA",
+          "sector": null,
+          "announced": "2026-12-10",
+          "score": 44.21,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Direct Infos Gabon",
+              "title": "Olam cède sa participation dans ARISE P&L pour 112 milliards de FCFA",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVHJseHdJeTNBQ0pObURPSVl5VVQ5TDgzR2NNWHVFOFZwYm9tSFllS0l4UkJtZHB3UU13R1p5QnF1SEt5QTVsdWk0RmZIaE5DVXZrSS1MVUtZc0swMjJSMjFKVHMxSkFHTmZ2cWg5bG5MZFdPcnJBWFExSURsaUJWUmktVU80djdEcVlyWW9JTEVFdzBJak9ody1qQV9Odw?oc=5",
+              "date": "2026-12-10",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-07",
+          "period_end": "2026-12-13",
+          "selected_at": "2026-12-14T07:55:45.311107+00:00",
+          "selection_version": 5
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Putprop",
+          "score": 48.19,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Candela Education Group",
+          "score": 49.16,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Eskom",
+          "score": 48.86,
           "reasons": [
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.80",
