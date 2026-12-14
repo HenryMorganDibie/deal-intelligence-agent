@@ -32,10 +32,9 @@ export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; bri
         style={{ background: "radial-gradient(closest-side, rgb(var(--verified-rgb) / 0.14), rgb(var(--explain-rgb) / 0.06) 55%, transparent)" }}
       />
 
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <Container className="relative grid items-start gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="min-w-0">
           <Greeting />
-          <HomeStrip />
           <Reveal>
             <a
               href="/platform"
@@ -92,6 +91,7 @@ export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; bri
             className="absolute -inset-6 -z-10 rounded-[28px] opacity-70 blur-2xl"
             style={{ background: "radial-gradient(closest-side, rgb(var(--verified-rgb) / 0.10), transparent)" }}
           />
+          <HomeStrip />
           <HeroBrief brief={brief} />
         </Reveal>
       </Container>

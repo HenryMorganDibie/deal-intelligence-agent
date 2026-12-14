@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UPCOMING_AFRICA } from "../lib/elections";
 import { apiUrl } from "../lib/api-base";
 import {
@@ -63,6 +63,18 @@ export function HomeStrip() {
   const [policy, setPolicy] = useState<PolicyRate[] | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [mine, setMine] = useState<Row | null>(null);
+  const [picking, setPicking] = useState(false);
+  const pickerRef = useRef<HTMLDivElement>(null);
+
+  // The market picker closes on Escape and on a click or tap outside it.
+  useEffect(() => {
+    if (!picking) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setPicking(false); };
+    const onDown = (e: PointerEvent) => { if (pickerRef.current && !pickerRef.current.contains(e.target as Node)) setPicking(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [picking]);
 
   // Day-level rows, built once per visit: since last visit, prices on file, fact of the day, next election.
   useEffect(() => {
@@ -189,6 +201,7 @@ export function HomeStrip() {
     if (!isHomeMarket(code)) return;
     remember(MARKET_KEY, code);
     setMarket(code);
+    setPicking(false);
   }
 
   const marketRow = built && built.market === market ? built.row : null;
@@ -200,7 +213,7 @@ export function HomeStrip() {
   if (settled && !all.length && !overview) return null;
 
   return (
-    <section aria-label="Today on Deal Intelligence" className={`mb-6 max-w-xl border-l hairline pl-4 ${settled ? "" : "min-h-[4.5rem]"}`}>
+    <section aria-label="Today on Deal Intelligence" className={`mb-5 border-l hairline pl-4 ${settled ? "" : "min-h-[4.5rem]"}`}>
       <ul className="grid gap-1.5">
         {shown.map((r) => (
           <li key={r.key} className="text-[0.8125rem] leading-snug">
@@ -215,18 +228,38 @@ export function HomeStrip() {
             {expanded ? "Less" : "More today"}
           </button>
         )}
-        <label className="flex items-center gap-1.5">
-          <span>Market</span>
-          <select
-            aria-label="Choose your market"
-            className="cursor-pointer appearance-none border-0 bg-transparent p-0 text-[0.75rem] text-[color:var(--muted)] underline decoration-dotted underline-offset-2 focus:outline-none focus-visible:ring-1"
-            value={market ?? ""}
-            onChange={(e) => choose(e.target.value)}
+        <div ref={pickerRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setPicking((v) => !v)}
+            aria-haspopup="listbox"
+            aria-expanded={picking}
+            className="inline-flex items-center gap-1.5 hover:text-[color:var(--text)]"
           >
-            {!market && <option value="" disabled>Choose</option>}
-            {HOME_MARKETS.map((m) => <option key={m.iso2} value={m.iso2}>{m.name}</option>)}
-          </select>
-        </label>
+            <span>Market</span>
+            <span className="text-[color:var(--muted)]">{HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? "Choose"}</span>
+            <svg aria-hidden width="10" height="10" viewBox="0 0 10 10" className={`transition-transform ${picking ? "rotate-180" : ""}`}><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+          {picking && (
+            <ul
+              role="listbox"
+              aria-label="Choose your market"
+              className="absolute left-0 top-full z-30 mt-2 grid max-h-[22rem] w-[min(17rem,calc(100vw-2rem))] grid-cols-2 gap-0.5 overflow-auto rounded-xl border border-[color:var(--line-strong)] bg-[color:var(--panel)] p-1.5 shadow-[0_18px_40px_-12px_var(--shadow)]"
+            >
+              {HOME_MARKETS.map((m) => (
+                <li key={m.iso2} role="option" aria-selected={m.iso2 === market}>
+                  <button
+                    type="button"
+                    onClick={() => choose(m.iso2)}
+                    className={`w-full rounded-lg px-2.5 py-1.5 text-left text-[0.8125rem] transition-colors hover:bg-white/[0.06] ${m.iso2 === market ? "bg-white/[0.06] text-[color:var(--text)]" : "text-[color:var(--muted)]"}`}
+                  >
+                    {m.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </section>
   );
