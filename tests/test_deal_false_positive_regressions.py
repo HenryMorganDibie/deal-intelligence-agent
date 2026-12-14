@@ -301,3 +301,33 @@ def test_fund_first_close_remains_a_fundraise():
         "Enza Capital",
         "fund_raise",
     ) is None
+
+
+def test_government_project_money_after_gets_is_not_a_funding_round():
+    # Found on the Nigeria page on 14 Dec 2026: typed equity_funding, N740bn, no investor named.
+    assert extract_deal(
+        "Lagos Airport Gets ₦740bn Upgrade as FG Targets Better Passenger Experience",
+        published="2026-12-11",
+        africa_source=True,
+    ) is None
+
+
+def test_a_headline_fragment_ending_in_a_preposition_is_not_a_company():
+    # The buyer was extracted as "Preserving Nigerian Stories Through".
+    assert extract_deal(
+        "Preserving Nigerian Stories Through Investment in Theatre",
+        published="2026-12-11",
+        africa_source=True,
+    ) is None
+
+
+@pytest.mark.parametrize("title", [
+    "Kuda gets $10m from investors",
+    "Twiga Foods gets $30m to expand",
+    "Moniepoint raises $110m Series C",
+    "Flutterwave secures $50 million in new funding",
+    "Paystack gets $20m boost from investors",
+])
+def test_real_funding_that_uses_the_same_verbs_still_extracts(title):
+    deal = extract_deal(title, published="2026-12-11", africa_source=True)
+    assert deal is not None and deal["deal_type"] == "equity_funding"

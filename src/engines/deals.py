@@ -992,6 +992,15 @@ _CAPEX_AFTER = re.compile(r"^\s*(?:'s\s+)?(?:\S+\s+)?(plant|factory|facility|fac
                           r"(?:feed\s+|flour\s+|rice\s+|sugar\s+|steel\s+|paper\s+)?mills?|"
                           r"warehouse|site|refinery|mine|campus|infrastructure|network|schools?|programme|scheme)\b",
                           re.IGNORECASE)
+# "Lagos Airport Gets N740bn Upgrade": money that follows a raise verb is a raise only when it is funding. When the next
+# word names the work it pays for (an upgrade, a road, a contract), it is a project or a budget line, not a deal.
+_AMOUNT_LEAD = re.compile(r"^\W*(?:(?:US\$|\$|€|£|₦|N|R|KSh|USD|EUR|NGN|ZAR)\s?)?[\d][\d.,]*\s*"
+                          r"(?:m|mn|bn|b|k|million|billion|trillion|thousand)?\s*", re.IGNORECASE)
+_PROJECT_WORD = re.compile(r"^(?:upgrades?|rehabilitation|renovation|refurbishment|facelift|overhaul|revamp|"
+                           r"modernis\w+|moderniz\w+|construction|contracts?|allocations?|budgets?|roads?|bridges?|"
+                           r"airports?|terminals?|stadiums?|hospitals?|railway|pipeline|housing)\b", re.IGNORECASE)
+# A name that ends in one of these is a headline fragment ("Preserving Nigerian Stories Through"), never a company.
+_DANGLING_END = frozenset({"through", "for", "to", "into", "via", "towards", "across", "with", "by", "from", "of", "in"})
 _EQUITY_EVIDENCE = re.compile(r"\b(invest\w*|funding|capital|stake|equity|round|seed|series|raise[sd]?|"
                               r"lève|levée|investit|investe|capta|financing|financement|investimento)\b", re.IGNORECASE)
 _PUBLIC_SECTOR = re.compile(r"(?i)\b(government|ministry|treasury|trésor|state|federal|senate|house|parliament|court|"
@@ -1381,6 +1390,8 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
             deal_type, m = "equity_funding", lead_raise
     subj = _clean_name(m.groupdict().get("subj"))
     obj = _clean_name(m.groupdict().get("obj"))
+    if subj and subj.split()[-1].lower() in _DANGLING_END:
+        return None                                  # a headline fragment, not a company
     # "acquire 49% of Mozambican flour miller Merec Industries": the capitalised object stopped at the demonym;
     # the company is the name after its lowercase description.
     raw = m.groupdict().get("obj") or ""
@@ -1403,6 +1414,9 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
     if deal_type == "equity_funding" and not m.groupdict().get("obj"):
         after = re.sub(r"(?i)^\s*(?:about|over|around|nearly|almost|some|another|an\s+additional|additional|fresh|new|a\s+further)\s+",
                        "", norm[m.end(): m.end() + 45])
+        lead = _AMOUNT_LEAD.match(after.lstrip())
+        if lead and _PROJECT_WORD.match(after.lstrip()[lead.end():]):
+            return None                              # "Gets N740bn upgrade": a project, not funding
         if not (_AMOUNT_PREFIXED.match(after.lstrip()) or _AMOUNT_SUFFIXED.match(after.lstrip())
                 or re.search(r"(?i)^\W*(?:\S+\s+){0,3}?(funding|capital|round|seed|series|investment|"
                              r"financing|fonds|financement|investimento|pre-seed)", after)):
