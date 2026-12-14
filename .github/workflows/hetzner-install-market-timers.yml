@@ -2,7 +2,8 @@ name: Hetzner install market timers
 
 # Installs (or updates) the systemd timers that run the market jobs on the Hetzner host itself, so they start on
 # time instead of waiting for GitHub's best-effort scheduler. Idempotent. Run it by hand after changing anything
-# under deploy/hetzner/. It stops before enabling anything when the API container has no CRON_SECRET.
+# under deploy/hetzner/. The timers authenticate with the API container's CRON_SECRET; if the host has none, the first
+# step generates one on the host (never printed) and recreates only the api container, as an API deploy does.
 on:
   workflow_dispatch:
     inputs:
@@ -45,23 +46,42 @@ jobs:
           printf '%s\n' "$HETZNER_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
 
-      - name: Check the API container can authenticate the timers
+      - name: Ensure the API container has a CRON_SECRET
         env:
           HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
           HETZNER_USER: ${{ secrets.HETZNER_USER }}
         run: |
           set -euo pipefail
-          # Reports only whether CRON_SECRET is set, never its value.
-          timeout 90s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
+          # The timers authenticate to the cron routes with the container's own CRON_SECRET. When it is missing, the
+          # host generates one and adds it to its protected env file (never changing a value already set), recreates
+          # only the api container (as every API deploy does), and waits for it to be healthy. The value is created
+          # on the host and is never printed, passed through GitHub or sent anywhere.
+          timeout 300s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
+            set -eu
             cd /opt/deal-intelligence-agent
-            if sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml exec -T api \
-                 python -c "import os,sys; sys.exit(0 if os.environ.get(\"CRON_SECRET\",\"\").strip() else 1)"; then
-              echo "CRON_SECRET is set in the API container."
+            f=deploy/hetzner-api.env
+            C="sudo docker compose --env-file $f -f docker-compose.oracle.yml"
+            if sudo grep -q "^CRON_SECRET=.\+" "$f"; then
+              echo "Host env file: CRON_SECRET already set (value not shown). Leaving it as it is."
             else
-              echo "CRON_SECRET is NOT set in the API container; nothing was installed."
-              exit 3
+              echo "Host env file: CRON_SECRET missing or empty. Generating one on the host and adding it."
+              value="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d " \n")"
+              test "${#value}" -eq 64
+              sudo sed -i "/^CRON_SECRET=\$/d" "$f"
+              printf "CRON_SECRET=%s\n" "$value" | sudo tee -a "$f" >/dev/null
+              unset value
+              $C config --quiet
+              $C up -d --no-build --no-deps api
+              for attempt in $(seq 1 45); do
+                api_id="$($C ps -q api)"
+                if [ -n "$api_id" ] && [ "$(sudo docker inspect --format "{{.State.Health.Status}}" "$api_id")" = "healthy" ]; then break; fi
+                sleep 4
+              done
             fi
-          ' || { echo "::error::The API container has no CRON_SECRET (or cannot be reached). Add CRON_SECRET to deploy/hetzner-api.env on the host and recreate the api container, then run this workflow again."; exit 1; }
+            echo "=== API container status ==="
+            $C ps api
+            $C exec -T api python -c "import os,sys; ok=bool(os.environ.get(\"CRON_SECRET\",\"\").strip()); print(\"CRON_SECRET:\", \"configured\" if ok else \"MISSING\"); sys.exit(0 if ok else 1)"
+          ' || { echo "::error::The API container still has no CRON_SECRET or is unhealthy. Nothing else was installed."; exit 1; }
 
       - name: Copy the runner script and units to the host
         env:
