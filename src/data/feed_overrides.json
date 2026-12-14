@@ -1,43 +1,23 @@
 {
-  "Agence Ecofin": {
-    "url": "https://agenceecofin.com/component/obrss/agence-ecofin-full",
-    "since": "2026-12-14",
-    "reason": "preferred feed: HTTPStatusError 503"
-  },
   "Launch Base Africa": {
-    "url": "https://launchbaseafrica.com/rss/",
+    "url": "https://news.google.com/rss/search?q=site%3Alaunchbaseafrica.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
     "since": "2026-12-14",
     "reason": "preferred feed: ConnectError"
-  },
-  "Mail & Guardian Business": {
-    "url": "https://mg.co.za/atom/",
-    "since": "2026-12-14",
-    "reason": "preferred feed: HTTPStatusError 503"
-  },
-  "News24 Business": {
-    "url": "https://news24.com/feed/",
-    "since": "2026-12-14",
-    "reason": "preferred feed: HTTPStatusError 503"
-  },
-  "Quartz Africa": {
-    "url": "https://qz.com/feed/",
-    "since": "2026-12-14",
-    "reason": "preferred feed: HTTPStatusError 503"
   },
   "The Big Deal": {
     "url": "https://news.google.com/rss/search?q=site%3Athebigdeal.substack.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
     "since": "2026-12-11",
     "reason": "preferred feed: HTTPStatusError 403"
   },
-  "The Citizen Tanzania": {
-    "url": "https://www.thecitizen.co.tz/tanzania/rss.xml",
-    "since": "2026-12-14",
-    "reason": "preferred feed: HTTPStatusError 503"
-  },
   "The East African": {
     "url": "https://news.google.com/rss/search?q=site%3Atheeastafrican.co.ke%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
     "since": "2026-12-03",
     "reason": "preferred feed: HTTPStatusError 404"
+  },
+  "The Reporter Ethiopia": {
+    "url": "https://news.google.com/rss/search?q=site%3Athereporterethiopia.com%20when%3A2d&hl=en-ET&gl=ET&ceid=ET:en",
+    "since": "2026-12-14",
+    "reason": "preferred feed: HTTPStatusError 304"
   },
   "Zambia Daily Mail": {
     "url": "https://news.google.com/rss/search?q=site%3Adaily-mail.co.zm%20when%3A2d&hl=en-ZM&gl=ZM&ceid=ZM:en",
