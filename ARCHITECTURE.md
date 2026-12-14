@@ -234,7 +234,6 @@ The workflow inventory changes as the platform evolves. The following are the pr
 | weekly-company-financials.yml, price-history-backfill.yml | Listed-company financial statements and historical price backfill |
 | market-instruments.yml, market-instruments-runner.yml | Multi-asset instrument refresh |
 | monitor-editions.yml | Monitoring of published editions |
-| historical-deal-backfill.yml | Historical deal backfill |
 | build-hetzner-api.yml, build-hetzner-web.yml | Build images on a GitHub runner and deploy to the Hetzner host |
 | hetzner-maintenance.yml, hetzner-diagnostics.yml, deploy-hetzner-api-preview.yml | Host maintenance (swap, image cleanup), diagnostics and API preview deploys |
 | cloudflare-*.yml, cloud-run-api-preview.yml, python-api-container-check.yml | Portable-hosting validation (Cloudflare Workers, Cloud Run, container checks) |
