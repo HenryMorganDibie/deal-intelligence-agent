@@ -1,0 +1,38 @@
+name: Replay deal rules over stored deals
+
+# Weekly, report only: re-runs the extractor and the review rules over every stored deal and lists records the
+# current rules would change or the extractor no longer accepts (see scripts/replay_deal_rules.py). Ingestion already
+# applies the review rules to stored records on every run; this catches records it did not reach and extractor drift.
+# A failed run means stored records still await a rule change.
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: replay-deal-rules
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+  SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+  DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - run: pip install --disable-pip-version-check -r requirements.txt
+      - run: python scripts/replay_deal_rules.py
