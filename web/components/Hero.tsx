@@ -1,6 +1,7 @@
 import { count, type Pulse, type ShowcaseBrief } from "../lib/pulse";
 import { LINKS } from "../lib/site";
 import { Greeting } from "./Greeting";
+import { HomeStrip } from "./HomeStrip";
 import { HeroBrief } from "./HeroBrief";
 import { ArrowRight, Container, Reveal } from "./primitives";
 
@@ -34,6 +35,7 @@ export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; bri
       <Container className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="min-w-0">
           <Greeting />
+          <HomeStrip />
           <Reveal>
             <a
               href="/platform"

@@ -1,0 +1,167 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { UPCOMING_AFRICA } from "../lib/elections";
+import { apiUrl } from "../lib/api-base";
+import {
+  HOME_MARKETS, buildFacts, countdownText, currencyLine, factOfTheDay, isHomeMarket, latestPricing, localDay,
+  marketForTimezone, move, nextElection, pctText, pickTile, rollVisit, shortDay, sinceLine, sinceWindow,
+  type Currency, type Fact, type Tile,
+} from "../lib/home-strip";
+
+/* The strip under the home greeting. The page is edge cached for everyone, so everything personal (last visit, home
+ * market) is read and fetched here in the browser, from the same public data endpoints the rest of the site uses.
+ * Nothing is sent about the visitor: the last visit and the chosen market stay in this browser's local storage. A row
+ * that cannot be built from real data is left out, never filled in. */
+
+const VISIT_KEY = "di:visit";
+const MARKET_KEY = "di:home-market";
+
+function remembered(key: string): string | null {
+  try { return window.localStorage.getItem(key); } catch { return null; }
+}
+function remember(key: string, value: string): void {
+  try { window.localStorage.setItem(key, value); } catch { /* private mode or blocked storage: the strip still works */ }
+}
+
+async function getJson<T>(path: string, signal: AbortSignal): Promise<T | null> {
+  try {
+    const r = await fetch(apiUrl(path), { signal });
+    return r.ok ? ((await r.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+type Pulse = { deals?: { since?: string; window_days?: number; active_investors?: { name: string; deals: number }[]; top_countries?: { name: string; deals: number }[] } };
+type Deals = { total_matching?: number; deals?: { headline?: string | null; amount_usd?: number | null; country?: string | null; announced?: string | null }[] };
+type Events = { count?: number };
+type Overview = { exchanges?: Tile[]; currencies?: Currency[] };
+
+type Row = { key: string; label: string; body: React.ReactNode };
+
+export function HomeStrip() {
+  const [rows, setRows] = useState<Row[]>([]);
+  const [settled, setSettled] = useState(false);
+  const [market, setMarket] = useState<string | null>(null);
+  const [built, setBuilt] = useState<{ market: string; row: Row | null } | null>(null);
+  const [overview, setOverview] = useState<Overview | null>(null);
+
+  // Day-level rows, built once per visit: since last visit, prices on file, fact of the day, next election.
+  useEffect(() => {
+    const ctl = new AbortController();
+    const timer = window.setTimeout(() => ctl.abort(), 9000);
+    const today = localDay(new Date());
+
+    const memory = rollVisit(remembered(VISIT_KEY), today);
+    remember(VISIT_KEY, JSON.stringify(memory));
+    const saved = remembered(MARKET_KEY);
+    let zone: string | null = null;
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { zone = null; }
+
+    const window_ = sinceWindow(memory.prev, today);
+    const election = nextElection(today, UPCOMING_AFRICA);
+
+    (async () => {
+      setMarket(isHomeMarket(saved) ? saved : marketForTimezone(zone));
+      const [pulse, ov, deals, events] = await Promise.all([
+        getJson<Pulse>("/api/pulse", ctl.signal),
+        getJson<Overview>("/api/markets/overview", ctl.signal),
+        getJson<Deals>(`/api/deals?since=${window_.since}&limit=1`, ctl.signal),
+        getJson<Events>(`/api/events?since=${window_.since}&limit=1`, ctl.signal),
+      ]);
+      const largest = pulse?.deals?.since
+        ? await getJson<Deals>(`/api/deals?since=${pulse.deals.since}&sort_by=largest&limit=10`, ctl.signal)
+        : null;
+
+      const next: Row[] = [];
+      const line = sinceLine(window_, deals?.total_matching ?? null, events?.count ?? null);
+      if (line) next.push({ key: "since", label: window_.kind === "visit" ? "Since you were last here" : "Lately", body: line });
+
+      const pricing = ov?.exchanges ? latestPricing(ov.exchanges) : null;
+      if (pricing) {
+        next.push({ key: "prices", label: "Prices on file", body: `${shortDay(pricing.day)}: ${pricing.priced} of ${pricing.total} African exchanges.` });
+      }
+
+      const fact: Fact | null = factOfTheDay(today, buildFacts(pulse, largest?.deals));
+      if (fact) next.push({ key: "fact", label: fact.label, body: fact.text });
+
+      if (election) next.push({ key: "election", label: "Next election", body: countdownText(election) });
+
+      setOverview(ov);
+      setRows(next);
+      setSettled(true);
+    })();
+
+    return () => { window.clearTimeout(timer); ctl.abort(); };
+  }, []);
+
+  // Home market row: rebuilt when the visitor picks another market.
+  useEffect(() => {
+    if (!market || !overview?.exchanges) return;
+    const name = HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? market;
+    const ctl = new AbortController();
+    const tile = pickTile(overview.exchanges, market);
+    const m = tile ? move(tile) : null;
+    const fx = tile ? currencyLine(overview.currencies?.find((c) => c.currency === tile.currency)) : null;
+    (async () => {
+      const latest = await getJson<Deals>(`/api/deals?country=${market}&sort_by=newest&limit=1`, ctl.signal);
+      const deal = latest?.deals?.[0];
+      const parts: React.ReactNode[] = [];
+      if (tile && m) {
+        const tone = m.change > 0 ? "text-verified" : m.change < 0 ? "text-risk" : "text-[color:var(--muted)]";
+        parts.push(
+          <span key="move">
+            {m.label} <span className={tone}>{pctText(m.change)}</span>
+            {m.basis !== "index" ? <> ({m.basis})</> : null}
+            {tile.as_of ? <> on {shortDay(tile.as_of)}</> : null}.
+          </span>,
+        );
+      }
+      if (fx) parts.push(<span key="fx">{fx}.</span>);
+      if (deal?.headline) {
+        parts.push(<span key="deal">Latest deal: {deal.headline}{deal.announced ? ` (${shortDay(deal.announced)})` : ""}.</span>);
+      }
+      setBuilt({ market, row: parts.length ? { key: "market", label: name, body: parts.reduce<React.ReactNode[]>((a, p, i) => (i ? [...a, " ", p] : [p]), []) } : null });
+    })();
+    return () => ctl.abort();
+  }, [market, overview]);
+
+  function choose(code: string) {
+    if (!isHomeMarket(code)) return;
+    remember(MARKET_KEY, code);
+    setMarket(code);
+  }
+
+  const marketRow = built && built.market === market ? built.row : null;
+  const shown = marketRow ? [marketRow, ...rows] : rows;
+  if (settled && !shown.length && !overview) return null;
+
+  return (
+    <section aria-label="Today on Deal Intelligence" className={`mb-7 max-w-xl rounded-xl border hairline bg-white/[0.03] px-4 py-3 ${settled ? "" : "min-h-[6.5rem]"}`}>
+      <div className="flex items-center justify-between gap-3">
+        <p className="eyebrow">At a glance</p>
+        <label className="flex items-center gap-2 text-[0.75rem] text-[color:var(--muted)]">
+          <span className="sr-only sm:not-sr-only">Your market</span>
+          <select
+            aria-label="Choose your market"
+            className="field h-8 w-auto py-0 text-[0.75rem]"
+            value={market ?? ""}
+            onChange={(e) => choose(e.target.value)}
+          >
+            {!market && <option value="" disabled>Choose a market</option>}
+            {HOME_MARKETS.map((m) => <option key={m.iso2} value={m.iso2}>{m.name}</option>)}
+          </select>
+        </label>
+      </div>
+      <ul className="mt-2 grid gap-2">
+        {shown.map((r) => (
+          <li key={r.key} className="text-[0.8125rem] leading-snug">
+            <span className="eyebrow mr-2 inline-block text-[0.6875rem]">{r.label}</span>
+            <span className="text-[color:var(--muted)]">{r.body}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
