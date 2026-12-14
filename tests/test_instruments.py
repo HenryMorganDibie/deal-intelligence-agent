@@ -497,9 +497,38 @@ def test_a_source_that_refuses_is_reported_with_its_status_not_a_parser_error():
     from src.engines import instruments as I, markets
     client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(403, text="Forbidden")))
     I.take_errors()
+    I.take_refusals()
     out = I._safe("umoa", lambda: I.parse_umoa_list(markets._get(client, "https://www.umoatitres.org/fr/emissions/").text))
     assert out is None
-    assert I.take_errors() == ["umoa: no answer (www.umoatitres.org/fr/emissions/: HTTP 403)"]
+    # A refusal is reported on its own: it is the source's to lift, and must not bury a real breakage.
+    assert I.take_errors() == []
+    assert I.take_refusals() == ["umoa: no answer (www.umoatitres.org/fr/emissions/: HTTP 403)"]
+
+
+def test_a_block_page_with_status_200_is_a_refusal_not_a_json_error():
+    import httpx
+    from src.engines import instruments as I, markets
+    page = "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected.</body></html>"
+    client = httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(200, text=page, headers={"content-type": "text/html"})))
+    I.take_errors()
+    I.take_refusals()
+    assert I._safe("sarb", lambda: I.parse_sarb_rates(I.json_or_refused(markets._get(client, I.SARB_RATES)))) is None
+    assert I.take_errors() == []
+    assert I.take_refusals() == ["sarb: answered with a block page (Request Rejected) instead of data"]
+
+
+def test_a_redirect_that_never_resolves_and_a_real_404_are_told_apart():
+    import httpx
+    from src.engines import instruments as I, markets
+    def handler(request):
+        return httpx.Response(307) if "cbk" in request.url.host else httpx.Response(404)
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    I.take_errors()
+    I.take_refusals()
+    I._safe("cbk-cbr", lambda: I.parse_cbk_cbr(markets._get(client, "https://cbk.example/rate").text))
+    I._safe("bog", lambda: I.parse_bog_tbills(markets._get(client, "https://bog.example/bills").text))
+    assert I.take_refusals() == ["cbk-cbr: no answer (cbk.example/rate: HTTP 307)"]
+    assert I.take_errors() == ["bog: no answer (bog.example/bills: HTTP 404)"]
 
 
 def test_a_real_parser_error_keeps_its_own_message():

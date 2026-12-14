@@ -20,10 +20,12 @@ def main() -> int:
         print("missing SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY or DEAL_INTEL_API_SECRET", file=sys.stderr)
         return 2
     instruments.take_errors()
+    instruments.take_refusals()
     with httpx.Client(timeout=30, follow_redirects=True) as client:
         rows = instruments.build_runner_fallback(client)
     failures = instruments.take_errors()
-    summary = {"scopes": [r["scope"] for r in rows], "source_failures": failures}
+    summary = {"scopes": [r["scope"] for r in rows], "source_failures": failures,
+               "source_refusals": instruments.take_refusals()}
     print(json.dumps(summary))
     if not rows:
         return 1

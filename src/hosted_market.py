@@ -4229,6 +4229,7 @@ def _record_instruments(with_tbills: bool) -> dict:
     """ETF quotes, and on the daily run the Treasury bill auctions; a source failing is reported, not raised."""
     from src.engines import instruments
     instruments.take_errors()                                   # start this run's failure list empty
+    instruments.take_refusals()
     with httpx.Client(timeout=30, follow_redirects=True) as client:
         etfs = instruments.build_etfs(client)
         today = datetime.now(timezone.utc).date().isoformat()
@@ -4247,7 +4248,8 @@ def _record_instruments(with_tbills: bool) -> dict:
                "deposits": len((extra or {}).get("deposits") or []),
                "funds": sum(len(f["rows"]) for f in (extra or {}).get("funds") or []), "tbills": {c: len(b["rows"]) for c, b in tbills.items()},
                "policy_rates": [r["country"] for r in (policy or {}).get("rows") or []],
-               "source_failures": instruments.take_errors()}
+               "source_failures": instruments.take_errors(),
+               "source_refusals": instruments.take_refusals()}
     if not rows:
         return {**summary, "written": 0}
     if not _configured():

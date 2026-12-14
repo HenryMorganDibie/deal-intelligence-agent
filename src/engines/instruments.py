@@ -731,6 +731,27 @@ def parse_beac_curve(text: str, code: str, doc: dict) -> dict:
 
 
 _ERRORS: list[str] = []          # source failures in the current build, reported by the cron that ran it
+_REFUSALS: list[str] = []        # sources that refused us (403, a challenge, a block page): theirs to lift, not a fault here
+
+# A source that answers 401, 403 or 429, or a redirect that never resolves (a challenge), or a block page, is refusing
+# automated clients. That is reported on its own so a real breakage (a changed page, a parser error) is not buried
+# under it, and we do not try to get around it.
+_REFUSAL = re.compile(r"HTTP (401|403|429|307)\b|Request Rejected|block page")
+
+
+class SourceRefused(Exception):
+    """The source answered, but with a block page instead of the data."""
+
+
+def json_or_refused(response) -> object:
+    """The JSON body of a response, or SourceRefused when a block page (HTML) came back with a 200."""
+    try:
+        return response.json()
+    except ValueError:
+        head = response.text.lstrip()[:400]
+        if head.startswith("<") or "Request Rejected" in head:
+            raise SourceRefused("answered with a block page (Request Rejected) instead of data") from None
+        raise
 
 
 _CBK_BOND_LINK = re.compile(r'href="([^"]*historical_treasury_bond_results/[^"]*?RESULTS[^"]*?DATED\s+(\d\d)-(\d\d)-(\d{4})[^"]*\.pdf)"', re.I)
@@ -865,14 +886,27 @@ def _safe(label: str, fn):
     markets.LAST_MISS.clear()
     try:
         return fn()
+    except SourceRefused as exc:
+        log.warning("Treasury bill source %s refused: %s", label, exc)
+        _REFUSALS.append(f"{label}: {exc}")
+        return None
     except Exception as exc:                                  # one source failing never stops the others
         log.warning("Treasury bill source %s failed: %s", label, exc)
         if isinstance(exc, AttributeError) and "NoneType" in str(exc) and markets.LAST_MISS:
             # The page never arrived; say why instead of naming the attribute the parser then reached for.
-            _ERRORS.append(f"{label}: no answer ({'; '.join(markets.LAST_MISS[:3])})")
+            miss = markets.LAST_MISS[:3]
+            line = f"{label}: no answer ({'; '.join(miss)})"
+            (_REFUSALS if all(_REFUSAL.search(m) for m in miss) else _ERRORS).append(line)
         else:
             _ERRORS.append(f"{label}: {type(exc).__name__}: {str(exc)[:120]}")
         return None
+
+
+def take_refusals() -> list[str]:
+    """The sources that refused us since the last call, cleared."""
+    out = list(_REFUSALS)
+    _REFUSALS.clear()
+    return out
 
 
 def take_errors() -> list[str]:
@@ -909,7 +943,7 @@ def build_tbills(client: httpx.Client, now: Optional[datetime] = None) -> dict[s
     blocks: list[Optional[dict]] = [
         _safe("cbn", lambda: parse_cbn_ntb(get(CBN_NTB).json())),
         _safe("cbk", lambda: kenya()),
-        _safe("sarb", lambda: parse_sarb_rates(get(SARB_RATES).json())),
+        _safe("sarb", lambda: parse_sarb_rates(json_or_refused(get(SARB_RATES)))),
         _safe("bog", lambda: parse_bog_tbills(get(BOG_TBILLS).text)),
         _safe("bam", lambda: parse_bam_tbills(get(BAM_TBILLS).text)),
         _safe("cbg", lambda: parse_cbg_tbills(get(CBG_TBILLS).text)),
@@ -1151,7 +1185,7 @@ def build_policy_rates(client: httpx.Client, now: Optional[datetime] = None) -> 
     today = now.date().isoformat()
     get = lambda url: markets._get(client, url, headers=_UA)                      # noqa: E731
     found = [
-        _safe("sarb-policy", lambda: parse_sarb_policy(get(SARB_RATES).json())),
+        _safe("sarb-policy", lambda: parse_sarb_policy(json_or_refused(get(SARB_RATES)))),
         _safe("cbk-cbr", lambda: parse_cbk_cbr((get(CBK_HOME) or get(CBK_CBR)).text)),
         _safe("cbn-mpr", lambda: parse_cbn_mpr(get(CBN_MPR).json(), today)),
         _safe("bog-mpr", lambda: parse_bog_mpr(get(BOG_HOME).text, today)),
