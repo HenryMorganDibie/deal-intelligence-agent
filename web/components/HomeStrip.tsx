@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { UPCOMING_AFRICA } from "../lib/elections";
 import { apiUrl } from "../lib/api-base";
 import {
-  HOME_MARKETS, buildFacts, countdownText, currencyLine, factOfTheDay, isHomeMarket, latestPricing, localDay,
-  marketForTimezone, move, nextElection, pctText, pickTile, rollVisit, shortDay, sinceLine, sinceWindow,
-  type Currency, type Fact, type Tile,
+  HOME_MARKETS, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
+  indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile,
+  policyText, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
+  type Currency, type Fact, type Mover, type PolicyRate, type Sector, type Tile,
 } from "../lib/home-strip";
 
 /* The strip under the home greeting. The page is edge cached for everyone, so everything personal (last visit, home
@@ -36,7 +37,8 @@ async function getJson<T>(path: string, signal: AbortSignal): Promise<T | null> 
 type Pulse = { deals?: { since?: string; window_days?: number; active_investors?: { name: string; deals: number }[]; top_countries?: { name: string; deals: number }[] } };
 type Deals = { total_matching?: number; deals?: { headline?: string | null; amount_usd?: number | null; country?: string | null; announced?: string | null }[] };
 type Events = { count?: number };
-type Overview = { exchanges?: Tile[]; currencies?: Currency[] };
+type Overview = { exchanges?: Tile[]; currencies?: Currency[]; gainers?: Mover[]; losers?: Mover[]; sectors?: Sector[] };
+type Instruments = { policy_rates?: PolicyRate[] };
 
 type Row = { key: string; label: string; body: React.ReactNode };
 
@@ -46,6 +48,8 @@ export function HomeStrip() {
   const [market, setMarket] = useState<string | null>(null);
   const [built, setBuilt] = useState<{ market: string; row: Row | null } | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
+  const [policy, setPolicy] = useState<PolicyRate[] | null>(null);
+  const [expanded, setExpanded] = useState(false);
 
   // Day-level rows, built once per visit: since last visit, prices on file, fact of the day, next election.
   useEffect(() => {
@@ -64,11 +68,12 @@ export function HomeStrip() {
 
     (async () => {
       setMarket(isHomeMarket(saved) ? saved : marketForTimezone(zone));
-      const [pulse, ov, deals, events] = await Promise.all([
+      const [pulse, ov, deals, events, instruments] = await Promise.all([
         getJson<Pulse>("/api/pulse", ctl.signal),
         getJson<Overview>("/api/markets/overview", ctl.signal),
         getJson<Deals>(`/api/deals?since=${window_.since}&limit=1`, ctl.signal),
         getJson<Events>(`/api/events?since=${window_.since}&limit=1`, ctl.signal),
+        getJson<Instruments>("/api/markets/instruments", ctl.signal),
       ]);
       const largest = pulse?.deals?.since
         ? await getJson<Deals>(`/api/deals?since=${pulse.deals.since}&sort_by=largest&limit=10`, ctl.signal)
@@ -77,6 +82,15 @@ export function HomeStrip() {
       const next: Row[] = [];
       const line = sinceLine(window_, deals?.total_matching ?? null, events?.count ?? null);
       if (line) next.push({ key: "since", label: window_.kind === "visit" ? "Since you were last here" : "Lately", body: line });
+
+      const ix = ov?.exchanges ? indexMoves(ov.exchanges) : null;
+      if (ix) next.push({ key: "indices", label: "Indices", body: indexMovesText(ix) });
+      const sh = shareMovers(ov?.gainers, ov?.losers);
+      if (sh) next.push({ key: "shares", label: "Shares", body: shareMoversText(sh) });
+      const fxs = currencyExtremes(ov?.currencies);
+      if (fxs) next.push({ key: "fx", label: "Currencies", body: currencyExtremesText(fxs) });
+      const sec = sectorMoves(ov?.sectors);
+      if (sec) next.push({ key: "sectors", label: "Sectors", body: sectorMovesText(sec) });
 
       const pricing = ov?.exchanges ? latestPricing(ov.exchanges) : null;
       if (pricing) {
@@ -88,6 +102,7 @@ export function HomeStrip() {
 
       if (election) next.push({ key: "election", label: "Next election", body: countdownText(election) });
 
+      setPolicy(instruments?.policy_rates ?? null);
       setOverview(ov);
       setRows(next);
       setSettled(true);
@@ -119,13 +134,15 @@ export function HomeStrip() {
         );
       }
       if (fx) parts.push(<span key="fx">{fx}.</span>);
+      const pol = policyText(policy, market);
+      if (pol) parts.push(<span key="pol">{pol}</span>);
       if (deal?.headline) {
         parts.push(<span key="deal">Latest deal: {deal.headline}{deal.announced ? ` (${shortDay(deal.announced)})` : ""}.</span>);
       }
       setBuilt({ market, row: parts.length ? { key: "market", label: name, body: parts.reduce<React.ReactNode[]>((a, p, i) => (i ? [...a, " ", p] : [p]), []) } : null });
     })();
     return () => ctl.abort();
-  }, [market, overview]);
+  }, [market, overview, policy]);
 
   function choose(code: string) {
     if (!isHomeMarket(code)) return;
@@ -134,8 +151,10 @@ export function HomeStrip() {
   }
 
   const marketRow = built && built.market === market ? built.row : null;
-  const shown = marketRow ? [marketRow, ...rows] : rows;
-  if (settled && !shown.length && !overview) return null;
+  const all = marketRow ? [marketRow, ...rows] : rows;
+  const LIMIT = 5;
+  const shown = expanded ? all : all.slice(0, LIMIT);
+  if (settled && !all.length && !overview) return null;
 
   return (
     <section aria-label="Today on Deal Intelligence" className={`mb-7 max-w-xl rounded-xl border hairline bg-white/[0.03] px-4 py-3 ${settled ? "" : "min-h-[6.5rem]"}`}>
@@ -162,6 +181,11 @@ export function HomeStrip() {
           </li>
         ))}
       </ul>
+      {all.length > LIMIT && (
+        <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className="mt-2 text-[0.75rem] text-[color:var(--muted)] underline-offset-2 hover:text-[color:var(--text)] hover:underline">
+          {expanded ? "Show less" : `Show ${all.length - LIMIT} more`}
+        </button>
+      )}
     </section>
   );
 }

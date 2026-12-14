@@ -125,7 +125,7 @@ export function sinceLine(w: SinceWindow, deals: number | null, events: number |
 
 export type Tile = {
   exchange: string; name: string; country: string; currency: string;
-  index: { name: string; chg_1d: number | null; date: string | null } | null;
+  index: { name: string; chg_1d: number | null; date: string | null; stale?: boolean; estimated?: boolean } | null;
   market_chg_1d?: number | null; market_chg_basis?: "cap-weighted" | "median share" | null;
   mcap_usd: number | null; as_of: string | null; stale: boolean;
 };
@@ -173,12 +173,131 @@ export function currencyLine(c: Currency | undefined | null): string | null {
   return `${rate}, ${y < 0 ? "down" : "up"} ${rounded}% against the dollar this year`;
 }
 
-/** The latest trading day in the snapshot and how many exchanges have prices for it. Stale tiles are not counted. */
+/** The trading day most exchanges have prices for, and how many do. Stale tiles are not counted. */
 export function latestPricing(tiles: Tile[]): { day: string; priced: number; total: number } | null {
   const live = tiles.filter((t) => !t.stale && validDay(t.as_of));
   if (!live.length) return null;
-  const day = live.map((t) => t.as_of as string).sort().at(-1) as string;
-  return { day, priced: live.filter((t) => t.as_of === day).length, total: tiles.length };
+  // The date most exchanges share (ties go to the newer), so one tile dated a day ahead of the rest cannot stand for all.
+  const counts = new Map<string, number>();
+  for (const t of live) counts.set(t.as_of as string, (counts.get(t.as_of as string) ?? 0) + 1);
+  const day = [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0].localeCompare(a[0]))[0][0];
+  return { day, priced: counts.get(day) as number, total: tiles.length };
+}
+
+/* ---------- Market wide movers ---------- */
+
+const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+const signed = (v: number) => pctText(v);
+
+export type IndexMoves = { day: string; best: { name: string; change: number } | null; worst: { name: string; change: number } | null };
+
+/** The strongest and weakest index of the latest trading day. Estimated and stale indices are left out, and only
+ * indices dated that day compete, so the comparison is like for like. Needs three indices to be worth ranking. */
+export function indexMoves(tiles: Tile[]): IndexMoves | null {
+  const rows = tiles
+    .filter((t) => !t.stale && t.index && !t.index.stale && !t.index.estimated && finite(t.index.chg_1d) && validDay(t.index.date))
+    .map((t) => ({ name: t.index!.name, change: t.index!.chg_1d as number, day: t.index!.date as string }));
+  if (!rows.length) return null;
+  const day = rows.map((r) => r.day).sort().at(-1) as string;
+  const same = rows.filter((r) => r.day === day).sort((a, b) => b.change - a.change);
+  if (same.length < 3) return null;
+  const best = same[0].change > 0 ? { name: same[0].name, change: same[0].change } : null;
+  const worstRow = same[same.length - 1];
+  const worst = worstRow.change < 0 ? { name: worstRow.name, change: worstRow.change } : null;
+  return best || worst ? { day, best, worst } : null;
+}
+
+export function indexMovesText(m: IndexMoves): string {
+  const parts: string[] = [];
+  if (m.best) parts.push(`strongest ${m.best.name} ${signed(m.best.change)}`);
+  if (m.worst) parts.push(`weakest ${m.worst.name} ${signed(m.worst.change)}`);
+  return `${shortDay(m.day)}: ${parts.join(", ")}.`;
+}
+
+export type Mover = { exchange: string; symbol: string; name: string; chg_1d: number | null; mcap_usd: number | null; date: string | null };
+
+export const MOVER_MIN_MCAP_USD = 250e6;
+export const MOVER_MIN_MOVE = 0.03;
+
+/** The largest rise and fall among shares worth at least US$250m, so a thin micro cap does not stand for the day.
+ * A move under 3% is not reported as a mover. Quotes more than three days older than the newest are ignored. */
+export function shareMovers(gainers: Mover[] | null | undefined, losers: Mover[] | null | undefined): { up: Mover | null; down: Mover | null } | null {
+  const all = [...(gainers ?? []), ...(losers ?? [])].filter((m) => validDay(m.date));
+  if (!all.length) return null;
+  const newest = all.map((m) => m.date as string).sort().at(-1) as string;
+  const ok = (m: Mover) => finite(m.chg_1d) && finite(m.mcap_usd) && m.mcap_usd >= MOVER_MIN_MCAP_USD && validDay(m.date) && daysBetween(m.date, newest) <= 3;
+  const up = (gainers ?? []).filter((m) => ok(m) && (m.chg_1d as number) >= MOVER_MIN_MOVE).sort((a, b) => (b.chg_1d as number) - (a.chg_1d as number))[0] ?? null;
+  const down = (losers ?? []).filter((m) => ok(m) && (m.chg_1d as number) <= -MOVER_MIN_MOVE).sort((a, b) => (a.chg_1d as number) - (b.chg_1d as number))[0] ?? null;
+  return up || down ? { up, down } : null;
+}
+
+export function shareMoversText(m: { up: Mover | null; down: Mover | null }): string {
+  const one = (x: Mover) => `${x.name} (${x.exchange.toUpperCase()}) ${signed(x.chg_1d as number)}`;
+  const parts: string[] = [];
+  if (m.up) parts.push(`up, ${one(m.up)}`);
+  if (m.down) parts.push(`down, ${one(m.down)}`);
+  return `Largest moves among shares worth US$250m or more: ${parts.join("; ")}.`;
+}
+
+/** Weakest and strongest currency against the dollar since 1 January. The dollar itself and unchanged rates are left out. */
+export function currencyExtremes(list: Currency[] | null | undefined): { weakest: Currency | null; strongest: Currency | null } | null {
+  const rows = (list ?? []).filter((c) => c.currency !== "USD" && finite(c.ytd_vs_usd) && (c.ytd_vs_usd as number) !== 0);
+  if (rows.length < 3) return null;
+  const sorted = [...rows].sort((a, b) => (a.ytd_vs_usd as number) - (b.ytd_vs_usd as number));
+  const weakest = (sorted[0].ytd_vs_usd as number) < 0 ? sorted[0] : null;
+  const top = sorted[sorted.length - 1];
+  const strongest = (top.ytd_vs_usd as number) > 0 ? top : null;
+  return weakest || strongest ? { weakest, strongest } : null;
+}
+
+export function currencyExtremesText(e: { weakest: Currency | null; strongest: Currency | null }): string {
+  const parts: string[] = [];
+  if (e.weakest) parts.push(`weakest ${e.weakest.currency} ${signed(e.weakest.ytd_vs_usd as number)}`);
+  if (e.strongest) parts.push(`strongest ${e.strongest.currency} ${signed(e.strongest.ytd_vs_usd as number)}`);
+  return `Against the US dollar since 1 January: ${parts.join(", ")}.`;
+}
+
+export type Sector = { sector: string; shares: number; chg_1d: number | null };
+
+/** Best and weakest sector of the day, counting only sectors with at least ten priced shares. */
+export function sectorMoves(sectors: Sector[] | null | undefined): { best: Sector | null; worst: Sector | null } | null {
+  const rows = (sectors ?? []).filter((s) => s.shares >= 10 && finite(s.chg_1d)).sort((a, b) => (b.chg_1d as number) - (a.chg_1d as number));
+  if (rows.length < 3) return null;
+  const best = (rows[0].chg_1d as number) > 0 ? rows[0] : null;
+  const last = rows[rows.length - 1];
+  const worst = (last.chg_1d as number) < 0 ? last : null;
+  return best || worst ? { best, worst } : null;
+}
+
+export function sectorMovesText(m: { best: Sector | null; worst: Sector | null }): string {
+  const parts: string[] = [];
+  if (m.best) parts.push(`best ${m.best.sector} ${signed(m.best.chg_1d as number)}`);
+  if (m.worst) parts.push(`weakest ${m.worst.sector} ${signed(m.worst.chg_1d as number)}`);
+  return `Sectors across all exchanges: ${parts.join(", ")}.`;
+}
+
+export type PolicyRate = { country: string; rate: number; date: string | null; date_kind?: string | null; source?: string | null; country_name?: string | null };
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** The policy rate for a country, worded by what the date means: a decision, a rate in force from a month, a figure
+ * confirmed or published on a day, or a reading from a third party feed. A date we cannot read is left out. */
+export function policyText(rates: PolicyRate[] | null | undefined, iso2: string): string | null {
+  const r = (rates ?? []).find((x) => x.country === iso2);
+  if (!r || !finite(r.rate)) return null;
+  const rate = `${Number(r.rate.toFixed(2))}%`;
+  const src = r.source ? `${r.source}, ` : "";
+  const d = r.date ?? "";
+  let when: string | null = null;
+  const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(d) ? d : null;
+  if (month) {
+    when = `in force from ${MONTHS[Number(month.slice(5)) - 1]} ${month.slice(0, 4)}`;
+  } else if (validDay(d)) {
+    when = r.date_kind === "decision" ? `decided ${shortDay(d)}`
+      : r.date_kind === "observation" ? `last reading ${shortDay(d)}`
+      : `checked ${shortDay(d)}`;
+  }
+  return `Policy rate ${rate} (${src}${when ?? "date not published"}).`;
 }
 
 /* ---------- Fact of the day ---------- */

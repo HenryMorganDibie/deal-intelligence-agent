@@ -3,7 +3,8 @@ import * as assert from "node:assert/strict";
 import {
   addDays, buildFacts, countdownText, currencyLine, daysBetween, factOfTheDay, isHomeMarket, latestPricing,
   localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, shortDay, sinceLine, sinceWindow, usdText,
-  validDay, weekdayDay, type Tile,
+  validDay, weekdayDay, indexMoves, indexMovesText, shareMovers, shareMoversText, currencyExtremes, currencyExtremesText,
+  sectorMoves, sectorMovesText, policyText, type Tile,
 } from "../lib/home-strip";
 
 const tile = (over: Partial<Tile>): Tile => ({
@@ -101,6 +102,8 @@ test("latest pricing counts only fresh exchanges on the newest day", () => {
   assert.deepEqual(latestPricing(tiles), { day: "2026-12-11", priced: 2, total: 5 });
   assert.equal(latestPricing([tile({ stale: true, as_of: null })]), null);
   assert.equal(latestPricing([]), null);
+  const odd = [tile({ as_of: "2026-12-11" }), tile({ as_of: "2026-12-11" }), tile({ as_of: "2026-12-10" }), tile({ as_of: "2026-12-12" })];
+  assert.deepEqual(latestPricing(odd), { day: "2026-12-11", priced: 2, total: 4 });   // one early dated outlier does not win
 });
 
 test("facts: only what the data supports, and a deal without a country is never called African", () => {
@@ -170,4 +173,83 @@ test("visit memory keeps the earlier visit through same-day reloads and survives
   assert.deepEqual(rollVisit(JSON.stringify(first), "2026-12-14"), { prev: "2026-12-11", seen: "2026-12-14" });
   assert.deepEqual(rollVisit("{not json", "2026-12-14"), { prev: null, seen: "2026-12-14" });
   assert.deepEqual(rollVisit(JSON.stringify({ prev: "bad", seen: "also bad" }), "2026-12-14"), { prev: null, seen: "2026-12-14" });
+});
+
+const ix = (name: string, chg: number | null, date = "2026-12-11", extra: Record<string, unknown> = {}) =>
+  tile({ index: { name, chg_1d: chg, date, ...extra } as Tile["index"] });
+
+test("index moves rank only fresh, real, same day indices", () => {
+  const tiles = [
+    ix("NSE 20", 0.0032), ix("JSE ASI", -0.0074), ix("ZSE ASI", 0.0079), ix("BVC MASI", -0.0152, "2026-12-11", { estimated: true }),
+    ix("Old", 0.09, "2026-12-08"), tile({ index: null }), tile({ stale: true, index: { name: "Stale", chg_1d: -0.2, date: "2026-12-11" } }),
+  ];
+  const m = indexMoves(tiles)!;
+  assert.equal(m.day, "2026-12-11");
+  assert.equal(m.best?.name, "ZSE ASI");
+  assert.equal(m.worst?.name, "JSE ASI");
+  assert.equal(indexMovesText(m), "11 Dec: strongest ZSE ASI +0.8%, weakest JSE ASI -0.7%.");
+  assert.equal(indexMoves([ix("A", 0.01), ix("B", -0.01)]), null);               // fewer than three
+  const allUp = indexMoves([ix("A", 0.01), ix("B", 0.02), ix("C", 0.03)])!;
+  assert.equal(allUp.worst, null);                                                 // no fall to report
+});
+
+const mv = (exchange: string, name: string, chg: number, mcap: number | null, date = "2026-12-11") =>
+  ({ exchange, symbol: name.slice(0, 3), name, chg_1d: chg, mcap_usd: mcap, date });
+
+test("share movers ignore micro caps, small moves and old quotes", () => {
+  const up = [mv("jse", "Micro", 0.18, 146e6), mv("vfex", "Simbisa", 0.1778, 428e6), mv("egx", "NoCap", 0.1, null), mv("jse", "Sappi", 0.0791, 251e6)];
+  const down = [mv("jse", "Sasol", -0.1092, 6.7e9), mv("ngx", "Old", -0.3, 9e9, "2026-12-01"), mv("jse", "Tiny", -0.01, 5e9)];
+  const m = shareMovers(up, down)!;
+  assert.equal(m.up?.name, "Simbisa");
+  assert.equal(m.down?.name, "Sasol");
+  assert.equal(shareMoversText(m), "Largest moves among shares worth US$250m or more: up, Simbisa (VFEX) +17.8%; down, Sasol (JSE) -10.9%.");
+  assert.equal(shareMovers([mv("jse", "Micro", 0.18, 1e6)], []), null);
+  assert.equal(shareMovers(null, undefined), null);
+});
+
+test("currency extremes and sector moves", () => {
+  const cur = [
+    { currency: "GHS", per_usd: 12, ytd_vs_usd: -0.128 }, { currency: "NGN", per_usd: 1500, ytd_vs_usd: 0.044 },
+    { currency: "KES", per_usd: 129, ytd_vs_usd: -0.009 }, { currency: "USD", per_usd: 1, ytd_vs_usd: 0 },
+  ];
+  const e = currencyExtremes(cur)!;
+  assert.equal(e.weakest?.currency, "GHS");
+  assert.equal(e.strongest?.currency, "NGN");
+  assert.equal(currencyExtremesText(e), "Against the US dollar since 1 January: weakest GHS -12.8%, strongest NGN +4.4%.");
+  assert.equal(currencyExtremes(cur.slice(0, 2)), null);
+  const sec = [
+    { sector: "Telecom", shares: 17, chg_1d: -0.0146 }, { sector: "Basic Materials", shares: 42, chg_1d: 0.0034 },
+    { sector: "Financials", shares: 252, chg_1d: -0.001 }, { sector: "Assurance", shares: 1, chg_1d: -0.5 },
+  ];
+  const sm = sectorMoves(sec)!;
+  assert.equal(sectorMovesText(sm), "Sectors across all exchanges: best Basic Materials +0.3%, weakest Telecom -1.5%.");
+  assert.equal(sectorMoves(sec.slice(0, 2)), null);
+});
+
+test("policy rate wording follows what the date means", () => {
+  const rates = [
+    { country: "NG", rate: 23.0, date: "2026-12-14", date_kind: "confirmed", source: "Central Bank of Nigeria" },
+    { country: "KE", rate: 8.75, date: "2026-10-07", date_kind: "decision", source: "Central Bank of Kenya" },
+    { country: "GH", rate: 11, date: "2026-03", date_kind: "effective", source: "BCEAO" },
+    { country: "TZ", rate: 6.25, date: "2026-Q4", date_kind: "observation", source: "Africa API" },
+    { country: "ZA", rate: 7.25, date: "2026-11-01", date_kind: "observation", source: "Africa API" },
+  ];
+  assert.equal(policyText(rates, "NG"), "Policy rate 23% (Central Bank of Nigeria, checked 14 Dec).");
+  assert.equal(policyText(rates, "KE"), "Policy rate 8.75% (Central Bank of Kenya, decided 7 Oct).");
+  assert.equal(policyText(rates, "GH"), "Policy rate 11% (BCEAO, in force from Mar 2026).");
+  assert.equal(policyText(rates, "TZ"), "Policy rate 6.25% (Africa API, date not published).");
+  assert.equal(policyText(rates, "ZA"), "Policy rate 7.25% (Africa API, last reading 1 Nov).");
+  assert.equal(policyText(rates, "EG"), null);
+  assert.equal(policyText(null, "NG"), null);
+});
+
+test("market texts carry no dash characters", () => {
+  const t = [
+    indexMovesText({ day: "2026-12-11", best: { name: "A", change: 0.01 }, worst: { name: "B", change: -0.02 } }),
+    shareMoversText({ up: mv("jse", "X", 0.1, 1e9), down: mv("jse", "Y", -0.1, 1e9) }),
+    currencyExtremesText({ weakest: { currency: "GHS", per_usd: 1, ytd_vs_usd: -0.1 }, strongest: { currency: "NGN", per_usd: 1, ytd_vs_usd: 0.1 } }),
+    sectorMovesText({ best: { sector: "A", shares: 20, chg_1d: 0.01 }, worst: { sector: "B", shares: 20, chg_1d: -0.01 } }),
+    policyText([{ country: "NG", rate: 23, date: "bad", source: "CBN" }], "NG") ?? "",
+  ].join(" ");
+  assert.equal(/[–—]/.test(t), false);
 });
