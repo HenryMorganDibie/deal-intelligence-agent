@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily market snapshot (weekdays 17:23 UTC, after the African closes)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 17:23:00 UTC
+AccuracySec=30s
+Persistent=true
+Unit=di-market@snapshot.service
+
+[Install]
+WantedBy=timers.target

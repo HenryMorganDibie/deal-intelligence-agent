@@ -1,0 +1,11 @@
+[Unit]
+Description=Delayed intraday quotes (weekdays, hourly 07:12 to 15:12 UTC)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 07..15:12:00 UTC
+AccuracySec=30s
+Persistent=false
+Unit=di-market@intraday.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Deal Intelligence market job %i
+After=docker.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/di-market-cron %i
+TimeoutStartSec=1500
+Nice=10

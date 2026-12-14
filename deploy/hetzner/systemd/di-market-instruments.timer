@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily ETFs, Treasury bills, bonds and rates (weekdays 17:47 UTC)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 17:47:00 UTC
+AccuracySec=30s
+Persistent=true
+Unit=di-market@instruments.service
+
+[Install]
+WantedBy=timers.target

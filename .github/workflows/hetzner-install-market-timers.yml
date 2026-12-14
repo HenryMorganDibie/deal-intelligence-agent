@@ -1,0 +1,113 @@
+name: Hetzner install market timers
+
+# Installs (or updates) the systemd timers that run the market jobs on the Hetzner host itself, so they start on
+# time instead of waiting for GitHub's best-effort scheduler. Idempotent. Run it by hand after changing anything
+# under deploy/hetzner/. It stops before enabling anything when the API container has no CRON_SECRET.
+on:
+  workflow_dispatch:
+    inputs:
+      run_once:
+        description: "Also run one job now to prove the path works (a normal, idempotent refresh)"
+        required: true
+        default: none
+        type: choice
+        options: [none, instruments, snapshot, intraday]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hetzner-services-deploy
+  cancel-in-progress: false
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure verified SSH access
+        env:
+          HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+          HETZNER_KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for name in HETZNER_SSH_PRIVATE_KEY HETZNER_KNOWN_HOSTS; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Required repository secret $name is missing."
+              exit 1
+            fi
+          done
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$HETZNER_SSH_PRIVATE_KEY" > ~/.ssh/hetzner_deploy
+          chmod 600 ~/.ssh/hetzner_deploy
+          printf '%s\n' "$HETZNER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Check the API container can authenticate the timers
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          # Reports only whether CRON_SECRET is set, never its value.
+          timeout 90s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
+            cd /opt/deal-intelligence-agent
+            if sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml exec -T api \
+                 python -c "import os,sys; sys.exit(0 if os.environ.get(\"CRON_SECRET\",\"\").strip() else 1)"; then
+              echo "CRON_SECRET is set in the API container."
+            else
+              echo "CRON_SECRET is NOT set in the API container; nothing was installed."
+              exit 3
+            fi
+          ' || { echo "::error::The API container has no CRON_SECRET (or cannot be reached). Add CRON_SECRET to deploy/hetzner-api.env on the host and recreate the api container, then run this workflow again."; exit 1; }
+
+      - name: Copy the runner script and units to the host
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+          "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'rm -rf /tmp/di-market-install && mkdir -p /tmp/di-market-install'
+          "${SCP[@]}" deploy/hetzner/market-cron.sh deploy/hetzner/systemd/* "$HETZNER_USER@$HETZNER_HOST:/tmp/di-market-install/"
+
+      - name: Install, enable and list the timers
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -euo pipefail
+          timeout 180s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "$HETZNER_USER@$HETZNER_HOST" '
+            set -eu
+            cd /tmp/di-market-install
+            sudo install -m 755 market-cron.sh /usr/local/bin/di-market-cron
+            for unit in di-market@.service di-market-snapshot.timer di-market-instruments.timer di-market-intraday.timer; do
+              sudo install -m 644 "$unit" "/etc/systemd/system/$unit"
+            done
+            sudo systemd-analyze verify /etc/systemd/system/di-market@.service /etc/systemd/system/di-market-*.timer
+            sudo systemctl daemon-reload
+            sudo systemctl enable --now di-market-snapshot.timer di-market-instruments.timer di-market-intraday.timer
+            echo "=== TIMERS ==="
+            systemctl list-timers "di-market-*" --no-pager
+            rm -rf /tmp/di-market-install
+          '
+
+      - name: Run one job now (optional)
+        if: inputs.run_once != 'none'
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+          JOB: ${{ inputs.run_once }}
+        run: |
+          set -euo pipefail
+          case "$JOB" in snapshot|instruments|intraday) ;; *) echo "::error::Unknown job"; exit 1 ;; esac
+          timeout 700s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 "$HETZNER_USER@$HETZNER_HOST" "
+            set -eu
+            if sudo systemctl start di-market@${JOB}.service; then echo started-ok; else echo start-failed; fi
+            echo '=== JOURNAL ==='
+            sudo journalctl -u di-market@${JOB}.service -n 25 --no-pager
+            sudo systemctl is-failed di-market@${JOB}.service && exit 1 || exit 0
+          "
