@@ -24,7 +24,7 @@ function facts(pulse: Pulse | null) {
 export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; brief?: ShowcaseBrief | null }) {
   const FACTS = facts(pulse);
   return (
-    <section id="top" aria-labelledby="hero-title" className="noise relative overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-40">
+    <section id="top" aria-labelledby="hero-title" className="noise relative overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-28">
       <div aria-hidden className="grid-bg absolute inset-0" />
       <div
         aria-hidden
