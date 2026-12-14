@@ -42,7 +42,7 @@ type Events = { count?: number };
 type Overview = { exchanges?: Tile[]; currencies?: Currency[]; gainers?: Mover[]; losers?: Mover[]; sectors?: Sector[] };
 type Instruments = { policy_rates?: PolicyRate[] };
 
-type Row = { key: string; label: string; body: React.ReactNode };
+type Row = { key: string; label: string; body: React.ReactNode; more?: React.ReactNode };
 type Watchlist = { watchlist?: { companies?: unknown } };
 
 async function postJson<T>(path: string, body: unknown, signal: AbortSignal): Promise<T | null> {
@@ -158,10 +158,11 @@ export function HomeStrip() {
     (async () => {
       const latest = await getJson<Deals>(`/api/deals?country=${market}&sort_by=newest&limit=1`, ctl.signal);
       const deal = latest?.deals?.[0];
-      const parts: React.ReactNode[] = [];
+      const lead: React.ReactNode[] = [];
+      const rest: React.ReactNode[] = [];
       if (tile && m) {
         const tone = m.change > 0 ? "text-verified" : m.change < 0 ? "text-risk" : "text-[color:var(--muted)]";
-        parts.push(
+        lead.push(
           <span key="move">
             {m.label} <span className={tone}>{pctText(m.change)}</span>
             {m.basis !== "index" ? <> ({m.basis})</> : null}
@@ -169,13 +170,17 @@ export function HomeStrip() {
           </span>,
         );
       }
-      if (fx) parts.push(<span key="fx">{fx}.</span>);
+      if (fx) lead.push(<span key="fx">{fx}.</span>);
       const pol = policyText(policy, market);
-      if (pol) parts.push(<span key="pol">{pol}</span>);
+      if (pol) rest.push(<span key="pol">{pol}</span>);
       if (deal?.headline) {
-        parts.push(<span key="deal">Latest deal: {deal.headline}{deal.announced ? ` (${shortDay(deal.announced)})` : ""}.</span>);
+        rest.push(<span key="deal">Latest deal: {deal.headline}{deal.announced ? ` (${shortDay(deal.announced)})` : ""}.</span>);
       }
-      setBuilt({ market, row: parts.length ? { key: "market", label: name, body: parts.reduce<React.ReactNode[]>((a, p, i) => (i ? [...a, " ", p] : [p]), []) } : null });
+      const join = (xs: React.ReactNode[]) => xs.reduce<React.ReactNode[]>((a, p, i) => (i ? [...a, " ", p] : [p]), []);
+      // With no move or rate to lead with, the details lead instead.
+      const body = lead.length ? join(lead) : join(rest);
+      const more = lead.length && rest.length ? join(rest) : undefined;
+      setBuilt({ market, row: body.length ? { key: "market", label: name, body, more } : null });
     })();
     return () => ctl.abort();
   }, [market, overview, policy]);
@@ -188,40 +193,41 @@ export function HomeStrip() {
 
   const marketRow = built && built.market === market ? built.row : null;
   const all = [...(mine ? [mine] : []), ...(marketRow ? [marketRow] : []), ...rows];
-  const LIMIT = 5;
+  // Two rows by default; everything else, and the longer details of a row, sit behind one quiet link.
+  const LIMIT = 2;
   const shown = expanded ? all : all.slice(0, LIMIT);
+  const hidden = all.length - LIMIT + (all.slice(0, LIMIT).some((r) => r.more) ? 1 : 0);
   if (settled && !all.length && !overview) return null;
 
   return (
-    <section aria-label="Today on Deal Intelligence" className={`mb-7 max-w-xl rounded-xl border hairline bg-white/[0.03] px-4 py-3 ${settled ? "" : "min-h-[6.5rem]"}`}>
-      <div className="flex items-center justify-between gap-3">
-        <p className="eyebrow">At a glance</p>
-        <label className="flex items-center gap-2 text-[0.75rem] text-[color:var(--muted)]">
-          <span className="sr-only sm:not-sr-only">Your market</span>
+    <section aria-label="Today on Deal Intelligence" className={`mb-6 max-w-xl border-l hairline pl-4 ${settled ? "" : "min-h-[4.5rem]"}`}>
+      <ul className="grid gap-1.5">
+        {shown.map((r) => (
+          <li key={r.key} className="text-[0.8125rem] leading-snug">
+            <span className="mr-2 text-[0.6875rem] uppercase tracking-[0.08em] text-[color:var(--dim)]">{r.label}</span>
+            <span className="text-[color:var(--muted)]">{r.body}{expanded && r.more ? <> {r.more}</> : null}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.75rem] text-[color:var(--dim)]">
+        {hidden > 0 && (
+          <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className="underline-offset-2 hover:text-[color:var(--text)] hover:underline">
+            {expanded ? "Less" : "More today"}
+          </button>
+        )}
+        <label className="flex items-center gap-1.5">
+          <span>Market</span>
           <select
             aria-label="Choose your market"
-            className="field h-8 w-auto py-0 text-[0.75rem]"
+            className="cursor-pointer appearance-none border-0 bg-transparent p-0 text-[0.75rem] text-[color:var(--muted)] underline decoration-dotted underline-offset-2 focus:outline-none focus-visible:ring-1"
             value={market ?? ""}
             onChange={(e) => choose(e.target.value)}
           >
-            {!market && <option value="" disabled>Choose a market</option>}
+            {!market && <option value="" disabled>Choose</option>}
             {HOME_MARKETS.map((m) => <option key={m.iso2} value={m.iso2}>{m.name}</option>)}
           </select>
         </label>
       </div>
-      <ul className="mt-2 grid gap-2">
-        {shown.map((r) => (
-          <li key={r.key} className="text-[0.8125rem] leading-snug">
-            <span className="eyebrow mr-2 inline-block text-[0.6875rem]">{r.label}</span>
-            <span className="text-[color:var(--muted)]">{r.body}</span>
-          </li>
-        ))}
-      </ul>
-      {all.length > LIMIT && (
-        <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className="mt-2 text-[0.75rem] text-[color:var(--muted)] underline-offset-2 hover:text-[color:var(--text)] hover:underline">
-          {expanded ? "Show less" : `Show ${all.length - LIMIT} more`}
-        </button>
-      )}
     </section>
   );
 }
