@@ -64,6 +64,8 @@ export function HomeStrip() {
   const [expanded, setExpanded] = useState(false);
   const [mine, setMine] = useState<Row | null>(null);
   const [picking, setPicking] = useState(false);
+  const [place, setPlace] = useState<{ up: boolean; shift: number }>({ up: false, shift: 0 });
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
 
   // The market picker closes on Escape and on a click or tap outside it.
@@ -197,6 +199,20 @@ export function HomeStrip() {
     return () => ctl.abort();
   }, [market, overview, policy]);
 
+  // Opens the list where it fits: upward when there is more room above than below, and shifted left when it would run
+  // past the right edge of the screen (the button sits right of centre on a phone).
+  function togglePicker() {
+    if (picking) { setPicking(false); return; }
+    const r = buttonRef.current?.getBoundingClientRect();
+    if (r) {
+      const panelW = Math.min(272, window.innerWidth - 32);
+      const panelH = 22 * 16;
+      const below = window.innerHeight - r.bottom;
+      setPlace({ up: below < panelH && r.top > below, shift: Math.min(0, window.innerWidth - 16 - (r.left + panelW)) });
+    }
+    setPicking(true);
+  }
+
   function choose(code: string) {
     if (!isHomeMarket(code)) return;
     remember(MARKET_KEY, code);
@@ -230,8 +246,9 @@ export function HomeStrip() {
         )}
         <div ref={pickerRef} className="relative">
           <button
+            ref={buttonRef}
             type="button"
-            onClick={() => setPicking((v) => !v)}
+            onClick={togglePicker}
             aria-haspopup="listbox"
             aria-expanded={picking}
             className="inline-flex items-center gap-1.5 hover:text-[color:var(--text)]"
@@ -244,7 +261,8 @@ export function HomeStrip() {
             <ul
               role="listbox"
               aria-label="Choose your market"
-              className="absolute left-0 top-full z-30 mt-2 grid max-h-[22rem] w-[min(17rem,calc(100vw-2rem))] grid-cols-2 gap-0.5 overflow-auto rounded-xl border border-[color:var(--line-strong)] bg-[color:var(--panel)] p-1.5 shadow-[0_18px_40px_-12px_var(--shadow)]"
+              style={{ left: place.shift }}
+              className={`absolute z-30 grid ${place.up ? "bottom-full mb-2" : "top-full mt-2"} max-h-[22rem] w-[min(17rem,calc(100vw-2rem))] grid-cols-2 gap-0.5 overflow-auto rounded-xl border border-[color:var(--line-strong)] bg-[color:var(--panel)] p-1.5 shadow-[0_18px_40px_-12px_var(--shadow)]`}
             >
               {HOME_MARKETS.map((m) => (
                 <li key={m.iso2} role="option" aria-selected={m.iso2 === market}>
