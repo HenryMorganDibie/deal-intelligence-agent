@@ -6,8 +6,8 @@ import { apiUrl } from "../lib/api-base";
 import {
   HOME_MARKETS, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
   indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile,
-  policyText, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
-  type Currency, type Fact, type Mover, type PolicyRate, type Sector, type Tile,
+  followedItems, followedMoves, followedMovesText, policyText, readHoldings, readWatchlistIds, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
+  type Currency, type Fact, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
 } from "../lib/home-strip";
 
 /* The strip under the home greeting. The page is edge cached for everyone, so everything personal (last visit, home
@@ -17,6 +17,8 @@ import {
 
 const VISIT_KEY = "di:visit";
 const MARKET_KEY = "di:home-market";
+const PORTFOLIO_KEY = "deal-intelligence-markets-portfolio-v1";   // the saved portfolio (read here for names only)
+const WATCHLISTS_KEY = "deal-intel:watchlists";                     // the watchlists saved in this browser
 
 function remembered(key: string): string | null {
   try { return window.localStorage.getItem(key); } catch { return null; }
@@ -41,6 +43,16 @@ type Overview = { exchanges?: Tile[]; currencies?: Currency[]; gainers?: Mover[]
 type Instruments = { policy_rates?: PolicyRate[] };
 
 type Row = { key: string; label: string; body: React.ReactNode };
+type Watchlist = { watchlist?: { companies?: unknown } };
+
+async function postJson<T>(path: string, body: unknown, signal: AbortSignal): Promise<T | null> {
+  try {
+    const r = await fetch(apiUrl(path), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
+    return r.ok ? ((await r.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}
 
 export function HomeStrip() {
   const [rows, setRows] = useState<Row[]>([]);
@@ -50,6 +62,7 @@ export function HomeStrip() {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [policy, setPolicy] = useState<PolicyRate[] | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [mine, setMine] = useState<Row | null>(null);
 
   // Day-level rows, built once per visit: since last visit, prices on file, fact of the day, next election.
   useEffect(() => {
@@ -111,6 +124,29 @@ export function HomeStrip() {
     return () => { window.clearTimeout(timer); ctl.abort(); };
   }, []);
 
+  // The companies this visitor follows (saved portfolio and watchlists in this browser), priced from the daily snapshot.
+  // Only names, tickers, country and currency are sent, to this site's own price service; quantities and costs are
+  // never read. Nothing is shown when nothing is saved or nothing matches.
+  useEffect(() => {
+    const holdings = readHoldings(remembered(PORTFOLIO_KEY));
+    const ids = readWatchlistIds(remembered(WATCHLISTS_KEY));
+    if (!holdings.length && !ids.length) return;
+    const ctl = new AbortController();
+    const timer = window.setTimeout(() => ctl.abort(), 9000);
+    (async () => {
+      const since = localDay(new Date());
+      const lists = await Promise.all(ids.map((id) => getJson<Watchlist>(`/api/watchlists/${id}?since=${since}`, ctl.signal)));
+      const names = lists.flatMap((l) => (Array.isArray(l?.watchlist?.companies) ? (l!.watchlist!.companies as unknown[]) : []))
+        .filter((n): n is string => typeof n === "string");
+      const items = followedItems(holdings, names);
+      if (!items.length) return;
+      const priced = await postJson<{ results?: PricedQuote[] }>("/api/markets/prices", { items }, ctl.signal);
+      const moves = followedMoves(items, priced?.results);
+      if (moves) setMine({ key: "mine", label: "Your companies", body: followedMovesText(moves) });
+    })();
+    return () => { window.clearTimeout(timer); ctl.abort(); };
+  }, []);
+
   // Home market row: rebuilt when the visitor picks another market.
   useEffect(() => {
     if (!market || !overview?.exchanges) return;
@@ -151,7 +187,7 @@ export function HomeStrip() {
   }
 
   const marketRow = built && built.market === market ? built.row : null;
-  const all = marketRow ? [marketRow, ...rows] : rows;
+  const all = [...(mine ? [mine] : []), ...(marketRow ? [marketRow] : []), ...rows];
   const LIMIT = 5;
   const shown = expanded ? all : all.slice(0, LIMIT);
   if (settled && !all.length && !overview) return null;

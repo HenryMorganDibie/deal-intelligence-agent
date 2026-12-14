@@ -300,6 +300,84 @@ export function policyText(rates: PolicyRate[] | null | undefined, iso2: string)
   return `Policy rate ${rate} (${src}${when ?? "date not published"}).`;
 }
 
+/* ---------- Companies the visitor follows ---------- */
+
+/** What the price service needs to find a listing: names, tickers, country and currency. Quantities and costs from the
+ * saved portfolio are never read here, so they cannot be sent anywhere. */
+export type FollowedItem = { name: string; ticker: string; country: string; currency: string };
+
+export const MAX_FOLLOWED = 60;
+
+const text = (v: unknown, max: number): string => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/** Holdings from the browser's saved portfolio (name, ticker, country and currency only). Bad storage gives none. */
+export function readHoldings(raw: string | null | undefined): FollowedItem[] {
+  let parsed: unknown;
+  try { parsed = raw ? JSON.parse(raw) : null; } catch { return []; }
+  const list = (parsed as { holdings?: unknown } | null)?.holdings;
+  if (!Array.isArray(list)) return [];
+  const out: FollowedItem[] = [];
+  for (const h of list) {
+    const o = (h ?? {}) as Record<string, unknown>;
+    const item = { name: text(o.name, 120), ticker: text(o.ticker, 24).toUpperCase(), country: text(o.country, 60), currency: text(o.currency, 3).toUpperCase() };
+    if (item.name || item.ticker) out.push(item);
+  }
+  return out;
+}
+
+/** The ids of the watchlists saved in this browser, newest kept first, capped so the page never fans out. */
+export function readWatchlistIds(raw: string | null | undefined, max = 5): string[] {
+  let parsed: unknown;
+  try { parsed = raw ? JSON.parse(raw) : null; } catch { return []; }
+  if (!Array.isArray(parsed)) return [];
+  const ids = parsed.map((r) => (r as { id?: unknown })?.id).filter((id): id is string => typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id));
+  return [...new Set(ids)].slice(0, max);
+}
+
+/** Holdings first (they carry a ticker), then followed company names, each once and capped. */
+export function followedItems(holdings: FollowedItem[], watchNames: string[]): FollowedItem[] {
+  const seen = new Set<string>();
+  const out: FollowedItem[] = [];
+  const add = (item: FollowedItem) => {
+    const keys = [item.name.toLowerCase(), item.ticker].filter(Boolean);
+    if (!keys.length || keys.some((k) => seen.has(k))) return;
+    keys.forEach((k) => seen.add(k));
+    out.push(item);
+  };
+  holdings.forEach(add);
+  watchNames.map((n) => text(n, 120)).filter(Boolean).forEach((name) => add({ name, ticker: "", country: "", currency: "" }));
+  return out.slice(0, MAX_FOLLOWED);
+}
+
+export type PricedQuote = { exchange?: string | null; exchange_name?: string | null; symbol?: string | null; name?: string | null; price?: number | null; currency?: string | null; chg_1d?: number | null; date?: string | null; stale?: boolean | null } | null;
+
+export type FollowedMoves = { total: number; priced: number; day: string; movers: { name: string; venue: string; change: number }[] };
+
+/** The day's biggest moves among the companies the visitor follows. Only fresh quotes count (not stale, dated in the
+ * last three days of the newest), and a move beyond 60% is treated as a data fault. A company the snapshot cannot
+ * match is counted in the total but never shown. */
+export function followedMoves(items: FollowedItem[], results: PricedQuote[] | null | undefined, maxMovers = 3): FollowedMoves | null {
+  if (!items.length || !results) return null;
+  const fresh = results
+    .map((q, i) => ({ q, i }))
+    .filter(({ q }) => q && !q.stale && finite(q.price) && finite(q.chg_1d) && Math.abs(q.chg_1d as number) <= 0.6 && validDay(q.date)) as { q: NonNullable<PricedQuote>; i: number }[];
+  if (!fresh.length) return null;
+  const newest = fresh.map(({ q }) => q.date as string).sort().at(-1) as string;
+  const recent = fresh.filter(({ q }) => daysBetween(q.date as string, newest) <= 3);
+  const seen = new Set<string>();
+  const movers = recent
+    .filter(({ q }) => { const k = `${q.exchange}:${q.symbol}`; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => Math.abs(b.q.chg_1d as number) - Math.abs(a.q.chg_1d as number))
+    .slice(0, maxMovers)
+    .map(({ q, i }) => ({ name: q.name || items[i]?.name || q.symbol || "Company", venue: (q.exchange || q.exchange_name || "").toString().toUpperCase(), change: q.chg_1d as number }));
+  return { total: items.length, priced: recent.length, day: newest, movers };
+}
+
+export function followedMovesText(m: FollowedMoves): string {
+  const list = m.movers.map((x) => `${x.name}${x.venue ? ` (${x.venue})` : ""} ${signed(x.change)}`).join(", ");
+  return `${plural(m.priced, "of your companies has", "of your companies have")} a price for ${shortDay(m.day)} (${m.total} followed). Biggest moves: ${list}.`;
+}
+
 /* ---------- Fact of the day ---------- */
 
 export type Fact = { label: string; text: string };

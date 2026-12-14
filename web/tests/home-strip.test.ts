@@ -4,7 +4,7 @@ import {
   addDays, buildFacts, countdownText, currencyLine, daysBetween, factOfTheDay, isHomeMarket, latestPricing,
   localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, shortDay, sinceLine, sinceWindow, usdText,
   validDay, weekdayDay, indexMoves, indexMovesText, shareMovers, shareMoversText, currencyExtremes, currencyExtremesText,
-  sectorMoves, sectorMovesText, policyText, type Tile,
+  sectorMoves, sectorMovesText, policyText, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
 } from "../lib/home-strip";
 
 const tile = (over: Partial<Tile>): Tile => ({
@@ -252,4 +252,46 @@ test("market texts carry no dash characters", () => {
     policyText([{ country: "NG", rate: 23, date: "bad", source: "CBN" }], "NG") ?? "",
   ].join(" ");
   assert.equal(/[–—]/.test(t), false);
+});
+
+test("saved portfolio and watchlists are read for names only, and bad storage gives nothing", () => {
+  const raw = JSON.stringify({ version: 1, baseCurrency: "USD", holdings: [
+    { id: "a", name: " Dangote Cement ", ticker: "dangcem", country: "Nigeria", currency: "ngn", quantity: 1000, costPerUnit: 400 },
+    { id: "b", name: "", ticker: "", quantity: 5 },
+    { id: "c", name: "Safaricom", ticker: "SCOM", country: "Kenya", currency: "KES", quantity: 7 },
+    null,
+  ] });
+  const h = readHoldings(raw);
+  assert.deepEqual(h, [
+    { name: "Dangote Cement", ticker: "DANGCEM", country: "Nigeria", currency: "NGN" },
+    { name: "Safaricom", ticker: "SCOM", country: "Kenya", currency: "KES" },
+  ]);
+  assert.equal(JSON.stringify(h).includes("quantity"), false);       // nothing but identity fields survives
+  assert.deepEqual(readHoldings("{bad"), []);
+  assert.deepEqual(readHoldings(null), []);
+  const id = "0b0e7a52-aaaa-4bbb-8ccc-123456789abc";
+  assert.deepEqual(readWatchlistIds(JSON.stringify([{ id }, { id }, { id: "nope" }, { name: "x" }])), [id]);
+  assert.deepEqual(readWatchlistIds("{bad"), []);
+});
+
+test("followed items keep each company once, holdings first", () => {
+  const holdings = [{ name: "Dangote Cement", ticker: "DANGCEM", country: "Nigeria", currency: "NGN" }];
+  const items = followedItems(holdings, ["dangote cement", "MTN Nigeria", "  ", "MTN Nigeria"]);
+  assert.deepEqual(items.map((i) => i.name), ["Dangote Cement", "MTN Nigeria"]);
+  assert.equal(followedItems([], []).length, 0);
+});
+
+test("followed moves show fresh, matched, plausible moves only", () => {
+  const items = ["A", "B", "C", "D", "E", "F"].map((name) => ({ name, ticker: "", country: "", currency: "" }));
+  const q = (name: string, chg: number | null, over: Record<string, unknown> = {}) =>
+    ({ exchange: "ngx", symbol: name, name, price: 10, currency: "NGN", chg_1d: chg, date: "2026-12-11", stale: false, ...over });
+  const results = [q("A", 0.032), q("B", -0.011), null, q("D", 0.9), q("E", 0.05, { stale: true }), q("F", 0.02, { date: "2026-12-01" })];
+  const m = followedMoves(items, results)!;
+  assert.equal(m.total, 6);
+  assert.equal(m.priced, 2);                                         // D is a data fault, E stale, F old, C unmatched
+  assert.deepEqual(m.movers.map((x) => x.name), ["A", "B"]);
+  assert.equal(followedMovesText(m), "2 of your companies have a price for 11 Dec (6 followed). Biggest moves: A (NGX) +3.2%, B (NGX) -1.1%.");
+  assert.equal(followedMoves(items, [null, null]), null);
+  assert.equal(followedMoves([], []), null);
+  assert.equal(followedMovesText({ total: 1, priced: 1, day: "2026-12-11", movers: [{ name: "X", venue: "", change: 0.01 }] }), "1 of your companies has a price for 11 Dec (1 followed). Biggest moves: X +1.0%.");
 });
