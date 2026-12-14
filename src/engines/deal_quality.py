@@ -176,6 +176,19 @@ def review(deal: dict) -> Optional[dict]:
     for name in (target, buyer):
         if name and name.strip().lower() in _PROSE_WORDS:
             return _excluded("a sentence, not a named party")
+    from src.engines import deals as dl
+    # "Preserving Nigerian Stories Through Investment in Theatre": a name ending in a preposition is a headline
+    # fragment, never a company.
+    parties = [n for n in [target, buyer, *(deal.get("investors") or [])] if isinstance(n, str) and n.strip()]
+    if any(n.split()[-1].lower() in dl._DANGLING_END for n in parties):
+        return _excluded("a headline fragment, not a named party")
+    # "Lagos Airport Gets N740bn Upgrade": money for a project, with nobody named as the funder.
+    if dtype in ("equity_funding", "debt_financing") and not buyer and not (deal.get("investors") or []):
+        m = re.search(r"(?i)\b(?:gets?|receives?|secures?|bags?|lands?|attracts?|nets?)\s+(?P<rest>\S.*)", h)
+        if m:
+            lead = dl._AMOUNT_LEAD.match(m.group("rest"))
+            if lead and dl._PROJECT_WORD.match(m.group("rest")[lead.end():]):
+                return _excluded("public project spending with no funder named, not a funding transaction")
 
     fix: dict = {}
     if (m := _NAME_COLON_DESCRIBED.match(h)) and target and target.strip().lower() == m.group("d").strip().lower():

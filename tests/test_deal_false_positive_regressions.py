@@ -331,3 +331,30 @@ def test_a_headline_fragment_ending_in_a_preposition_is_not_a_company():
 def test_real_funding_that_uses_the_same_verbs_still_extracts(title):
     deal = extract_deal(title, published="2026-12-11", africa_source=True)
     assert deal is not None and deal["deal_type"] == "equity_funding"
+
+
+def _stored(headline, **over):
+    deal = {"id": "x", "headline": headline, "deal_type": "equity_funding", "buyer": None, "target": "T",
+            "investors": [], "announced": "2026-12-11", "country": "NG"}
+    return {**deal, **over}
+
+
+def test_stored_project_spending_with_no_funder_is_excluded():
+    from src.engines import deal_quality
+    out = deal_quality.review(_stored("Lagos Airport Gets ₦740bn Upgrade as FG Targets Better Passenger Experience",
+                                      target="Lagos Airport"))
+    assert out and "project spending" in out["excluded"]
+
+
+def test_stored_headline_fragment_party_is_excluded():
+    from src.engines import deal_quality
+    out = deal_quality.review(_stored("Preserving Nigerian Stories Through Investment in Theatre", target="Theatre",
+                                      buyer="Preserving Nigerian Stories Through",
+                                      investors=["Preserving Nigerian Stories Through"]))
+    assert out and "fragment" in out["excluded"]
+
+
+def test_stored_real_funding_with_a_named_funder_is_kept():
+    from src.engines import deal_quality
+    out = deal_quality.review(_stored("Twiga Foods gets $30m to expand", target="Twiga Foods", investors=["Fund A"]))
+    assert not out or "excluded" not in out
