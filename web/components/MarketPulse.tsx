@@ -24,7 +24,7 @@ export function MarketPulse({ pulse, latestDeals, compact = false }: {
       { value: String(deals.recent_countries), label: "countries with recent deal activity" },
     ];
     return (
-      <Section id="pulse" labelledBy="pulse-title" className="py-14 sm:py-16">
+      <Section id="pulse" labelledBy="pulse-title" className="!py-14 sm:!py-16">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">

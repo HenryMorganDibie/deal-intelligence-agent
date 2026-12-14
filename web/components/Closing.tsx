@@ -4,7 +4,7 @@ import { ArrowRight, Container, LogoMark, Reveal } from "./primitives";
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="noise relative overflow-hidden border-t hairline py-28 sm:py-36">
+    <section aria-labelledby="cta-title" className="noise relative overflow-hidden border-t hairline py-20 sm:py-24">
       <div aria-hidden className="grid-bg absolute inset-0 opacity-70" />
       <div
         aria-hidden

@@ -193,7 +193,7 @@ export default async function LandingPage() {
             )}
           </Container>
         </section>
-        <section aria-labelledby="capabilities-title" className="border-t hairline py-20 sm:py-24">
+        <section aria-labelledby="capabilities-title" className="border-t hairline py-14 sm:py-16">
           <Container>
             <Reveal>
               <p className="eyebrow">The platform</p>
@@ -222,8 +222,8 @@ export default async function LandingPage() {
             </div>
           </Container>
         </section>
-        <Example brief={showcase?.example ?? showcase?.hero ?? null} />
-        <section className="border-t hairline py-16 sm:py-20">
+        <Example brief={showcase?.example ?? showcase?.hero ?? null} compact />
+        <section className="border-t hairline py-12 sm:py-14">
           <Container className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
               <p className="eyebrow">Built for scrutiny</p>

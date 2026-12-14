@@ -4,7 +4,7 @@ import { Container, Heading, Reveal, Section } from "./primitives";
 const words = (v: string | null | undefined) => (v ? v.replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase()) : "n/a");
 
 /** An excerpt of a real brief: the latest showcase run when there is one, else the Dangote Cement run of 6 Nov 2026. */
-export function Example({ brief = null }: { brief?: ShowcaseBrief | null }) {
+export function Example({ brief = null, compact = false }: { brief?: ShowcaseBrief | null; compact?: boolean }) {
   const live = brief && brief.created_at ? brief : null;
   const sig = live?.signals[0];
   const facts: [string, string][] = live
@@ -34,7 +34,7 @@ export function Example({ brief = null }: { brief?: ShowcaseBrief | null }) {
     ? "An excerpt from a showcase run on Dangote Cement. Every signal, source and review flag below was decided by the rule engine; the full brief adds the model-written narrative."
     : "An excerpt from this week's runs, regenerated every day on a fixed list of African companies. Every signal, source and review flag below was decided by the rule engine; the full brief adds the model-written narrative.";
   return (
-    <Section id="example" labelledBy="example-title">
+    <Section id="example" labelledBy="example-title" className={compact ? "!py-14 sm:!py-16" : ""}>
       <Container>
         <Heading
           index="07"
