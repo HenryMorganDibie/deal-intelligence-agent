@@ -7,7 +7,7 @@ import { AccountsPanel } from "../../components/admin/AccountsPanel";
 import { ClaimsPanel } from "../../components/admin/ClaimsPanel";
 import { InvestorHomesPanel } from "../../components/admin/InvestorHomesPanel";
 import { SettingsPanel } from "../../components/admin/SettingsPanel";
-import { MEMBERS_ONLY_TITLES } from "../../lib/members-only";
+import { MEMBERS_ONLY_TITLES, PARTNER_SHARED_PAGES } from "../../lib/members-only";
 
 type Row = { views: number; visitors: number; users: number };
 type ActionRow = { action: string; completions: number; clients: number };
@@ -586,6 +586,15 @@ export default function Admin() {
                 {Object.entries(MEMBERS_ONLY_TITLES).map(([id, page]) => (
                   <li key={id} className="rounded-xl border hairline p-4">
                     <a href={`/shared/research/${id}`} target="_blank" rel="noreferrer" className="font-medium underline-offset-4 hover:underline">{page.title}</a>
+                    <p className="mt-1 text-sm text-[color:var(--muted)]">{page.for}</p>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mb-3 mt-8 text-sm font-medium">Public pages sent to partners</h3>
+              <ul className="space-y-3">
+                {PARTNER_SHARED_PAGES.map((page) => (
+                  <li key={page.id} className="rounded-xl border hairline p-4">
+                    <a href={`/shared/research/${page.id}`} target="_blank" rel="noreferrer" className="font-medium underline-offset-4 hover:underline">{page.title}</a>
                     <p className="mt-1 text-sm text-[color:var(--muted)]">{page.for}</p>
                   </li>
                 ))}

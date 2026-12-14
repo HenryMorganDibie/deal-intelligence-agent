@@ -17,6 +17,20 @@ export const MEMBERS_ONLY_TITLES: Record<string, { title: string; for: string }>
   },
 };
 
+/** Public research pages (anyone with the link can read them) that were sent to a partner, for the owner's admin shortcut. */
+export const PARTNER_SHARED_PAGES: { id: string; title: string; for: string }[] = [
+  {
+    id: "b7f2c4a1-6d83-4e29-9a51-2c8e7f4d6103",
+    title: "African Deal Activity & Property Monitor, second edition (Boardlot edition)",
+    for: "Shared with Boardlot, 7 December 2026. Public link. The Boardlot-branded copy.",
+  },
+  {
+    id: "e5d1a8c3-2f47-4b96-8c0d-7a3b9e6f1d52",
+    title: "African Deal Activity & Property Monitor, second edition (Deal Intelligence edition)",
+    for: "Published 7 December 2026. Public link. The Deal Intelligence-branded copy.",
+  },
+];
+
 const PAGE = /^\/shared\/research\/([0-9a-f-]{36})\/?$/i;
 const DATA = /^\/api\/data\/shared-research\/([0-9a-f-]{36})\/?$/i;
 
