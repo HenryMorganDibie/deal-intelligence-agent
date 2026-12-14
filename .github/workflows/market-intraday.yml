@@ -1,12 +1,11 @@
 name: Market intraday
 
 # Delayed intraday quotes (Johannesburg from Yahoo, about 15 minutes behind; Lagos from NGX's own list), plus
-# ETFs, Treasury bills, bonds, policy and deposit rates and unlisted funds, hourly through Johannesburg and Lagos
-# trading hours (07:12 to 15:12 UTC) on weekdays. Runs on GitHub's runner, not as a Vercel function. The daily
-# snapshot supersedes the quotes.
+# ETFs, Treasury bills, bonds, policy and deposit rates and unlisted funds. The hourly schedule (07:12 to 15:12
+# UTC on weekdays, through Johannesburg and Lagos trading hours) now lives on the Hetzner host (systemd timer
+# di-market-intraday.timer; see deploy/hetzner/), because GitHub dropped most hourly runs. This workflow stays
+# as a manual fallback on GitHub's runner: Run workflow. The daily snapshot supersedes the quotes.
 on:
-  schedule:
-    - cron: "12 7-15 * * 1-5"
   workflow_dispatch:
 
 permissions:

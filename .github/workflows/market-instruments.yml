@@ -1,11 +1,11 @@
 name: Market instruments
 
-# ETFs, Treasury bills, bonds, central bank policy rates and deposit rates, every weekday after the African closes
-# (the quote snapshot runs separately at 17:23 UTC). The refresh executes inside the Hetzner API container,
-# avoiding Cloudflare's browser challenge on requests from GitHub-hosted runners.
+# ETFs, Treasury bills, bonds, central bank policy rates and deposit rates. The schedule now lives on the Hetzner
+# host (systemd timer di-market-instruments.timer, weekdays 17:47 UTC, after the 17:23 snapshot; see
+# deploy/hetzner/), because GitHub started scheduled runs many hours late. This workflow stays as a manual
+# fallback: Run workflow. The refresh executes inside the Hetzner API container, avoiding Cloudflare's browser
+# challenge on requests from GitHub-hosted runners.
 on:
-  schedule:
-    - cron: "47 17 * * 1-5"
   workflow_dispatch:
 
 permissions:
