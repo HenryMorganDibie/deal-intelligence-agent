@@ -5,8 +5,8 @@ import { UPCOMING_AFRICA } from "../lib/elections";
 import { apiUrl } from "../lib/api-base";
 import {
   HOME_MARKETS, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
-  indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile,
-  followedItems, followedMoves, followedMovesText, policyText, readHoldings, readWatchlistIds, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
+  indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
+  clip, followedItems, followedMoves, followedMovesText, policyText, readHoldings, readWatchlistIds, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
   type Currency, type Fact, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
 } from "../lib/home-strip";
 
@@ -174,7 +174,8 @@ export function HomeStrip() {
       const deal = latest?.deals?.[0];
       const lead: React.ReactNode[] = [];
       const rest: React.ReactNode[] = [];
-      if (tile && m) {
+      // A price more than a few days behind is not shown as the market's move (the strip then leads with the rate).
+      if (tile && m && tileIsRecent(tile, localDay(new Date()))) {
         const tone = m.change > 0 ? "text-verified" : m.change < 0 ? "text-risk" : "text-[color:var(--muted)]";
         lead.push(
           <span key="move">
@@ -188,7 +189,7 @@ export function HomeStrip() {
       const pol = policyText(policy, market);
       if (pol) rest.push(<span key="pol">{pol}</span>);
       if (deal?.headline) {
-        rest.push(<span key="deal">Latest deal: {deal.headline}{deal.announced ? ` (${shortDay(deal.announced)})` : ""}.</span>);
+        rest.push(<span key="deal">Latest deal: {clip(deal.headline)}{deal.announced ? ` (${shortDay(deal.announced)})` : ""}.</span>);
       }
       const join = (xs: React.ReactNode[]) => xs.reduce<React.ReactNode[]>((a, p, i) => (i ? [...a, " ", p] : [p]), []);
       // With no move or rate to lead with, the details lead instead.

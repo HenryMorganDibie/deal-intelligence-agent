@@ -4,7 +4,7 @@ import {
   addDays, buildFacts, countdownText, currencyLine, daysBetween, factOfTheDay, isHomeMarket, latestPricing,
   localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, shortDay, sinceLine, sinceWindow, usdText,
   validDay, weekdayDay, indexMoves, indexMovesText, shareMovers, shareMoversText, currencyExtremes, currencyExtremesText,
-  sectorMoves, sectorMovesText, policyText, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
+  sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
 } from "../lib/home-strip";
 
 const tile = (over: Partial<Tile>): Tile => ({
@@ -294,4 +294,19 @@ test("followed moves show fresh, matched, plausible moves only", () => {
   assert.equal(followedMoves(items, [null, null]), null);
   assert.equal(followedMoves([], []), null);
   assert.equal(followedMovesText({ total: 1, priced: 1, day: "2026-12-11", movers: [{ name: "X", venue: "", change: 0.01 }] }), "1 of your companies has a price for 11 Dec (1 followed). Biggest moves: X +1.0%.");
+});
+
+test("an old price is not shown as the market's move, and long headlines are clipped", () => {
+  assert.equal(tileIsRecent(tile({ as_of: "2026-12-14" }), "2026-12-15"), true);
+  assert.equal(tileIsRecent(tile({ as_of: "2026-12-11" }), "2026-12-14"), true);     // Friday close seen on Monday
+  assert.equal(tileIsRecent(tile({ as_of: "2026-12-10" }), "2026-12-15"), false);    // five days behind
+  assert.equal(tileIsRecent(tile({ as_of: "2026-12-14", stale: true }), "2026-12-14"), false);
+  assert.equal(tileIsRecent(tile({ as_of: null }), "2026-12-14"), false);
+  assert.equal(clip("Short headline"), "Short headline");
+  const long = "Lagos Airport Gets N740bn Upgrade as FG Targets Better Passenger Experience and Faster Turnaround at Terminals";
+  const c = clip(long);
+  assert.equal(c.endsWith("..."), true);
+  assert.equal(c.length <= 93, true);
+  assert.equal(c.includes(" ..."), false);
+  assert.equal(/[–—]/.test(c), false);
 });

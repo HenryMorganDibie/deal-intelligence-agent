@@ -154,6 +154,24 @@ export function move(t: Tile): Move | null {
   return null;
 }
 
+/** Days a tile's price may be behind today and still be shown as the market's move. A weekend and a public holiday fit
+ * inside it; beyond it the price is too old to describe how the market is doing, so the move is left out. */
+export const MAX_TILE_AGE_DAYS = 4;
+
+export function tileIsRecent(t: Tile, today: string): boolean {
+  if (t.stale || !validDay(t.as_of) || !validDay(today)) return false;
+  return daysBetween(t.as_of, today) <= MAX_TILE_AGE_DAYS;
+}
+
+/** A headline cut at a word boundary with three dots when it runs long, so one row stays one or two lines. */
+export function clip(text: string, max = 90): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const at = cut.lastIndexOf(" ");
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[ ,;:]+$/, "")}...`;
+}
+
 /** A fraction as a signed percentage: 0.0032 becomes "+0.3%". */
 export function pctText(v: number | null | undefined, digits = 1): string {
   if (v == null || !Number.isFinite(v)) return "n/a";
