@@ -37,3 +37,11 @@ def test_company_loan_headlines_are_found_as_debt():
 def test_seed_financing_is_not_debt():
     d = _x("Nigerian fintech Paylode secures $2m seed financing")
     assert not d or d["deal_type"] == "equity_funding"
+
+
+def test_exploration_raise_stays_equity():
+    for title in ["Vantage Metals raises $1.5m for Botswana exploration project",
+                  "Vantage Metals Secures $1.5M Placement for Botswana Copper Project"]:
+        d = dl.extract_deal(title, "", published="2026-12-14", publisher="x", url="", country_hint="BW",
+                            africa_source=True, rates=lambda c, y: None)
+        assert d and d["deal_type"] == "equity_funding", title

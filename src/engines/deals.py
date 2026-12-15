@@ -1030,9 +1030,15 @@ _PROJECT_RAISE = re.compile(r"(?i)\b(?:pour\s+(?:le\s+|la\s+|l['’]\s*)?(?:proj
                             r"|to\s+(?:fund|finance)\s+(?:the\s+)?(?:\S+\s+){0,3}?project)\b")
 
 
+_EXPLORATION_RAISE = re.compile(r"(?i)\b(?:explor\w*|drill\w*|placement|placing|private\s+placement|rights\s+issue|"
+                                r"share\s+(?:sale|issue|purchase)|prospect\w*|licen[cs]e)\b")
+
+
 def _lender_or_project_raise(subj: str, title: str) -> bool:
-    """A bank or an infrastructure project that "raises" or "secures" money is borrowing unless the headline says equity."""
-    if _EQUITY_WORDS.search(title):
+    """A bank or an infrastructure project that "raises" or "secures" money is borrowing unless the headline says equity.
+
+    Mining and oil juniors raise equity "for the exploration project", so exploration and placement wording is equity."""
+    if _EQUITY_WORDS.search(title) or _EXPLORATION_RAISE.search(title):
         return False
     return bool(_LENDER_SUBJECT.search(subj or "") or _PROJECT_RAISE.search(title))
 
