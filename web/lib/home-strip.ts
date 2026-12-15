@@ -457,7 +457,27 @@ type PulseLike = {
     top_countries?: { name: string; deals: number }[];
   };
 } | null | undefined;
-type DealLike = { headline?: string | null; amount_usd?: number | null; country?: string | null; announced?: string | null };
+type DealLike = {
+  headline?: string | null; amount_usd?: number | null; country?: string | null; announced?: string | null;
+  buyer?: string | null; seller?: string | null; investors?: (string | null)[] | null;
+};
+
+/** A deal is stated as "the largest" only when someone is named on the other side: a buyer, a seller or an investor. A
+ * large figure with nobody named is too easily a misread headline to be put forward as a fact. */
+export function hasNamedParty(d: DealLike): boolean {
+  const named = (x: unknown) => typeof x === "string" && x.trim().length > 1;
+  return named(d.buyer) || named(d.seller) || (d.investors ?? []).some(named);
+}
+
+/** Whether a headline already states this dollar amount ("$100 Million", "$4.3bn", "US$1.5m"), so it is not added again. */
+export function headlineStatesAmount(headline: string, usd: number): boolean {
+  const unit: Record<string, number> = { m: 1e6, mn: 1e6, million: 1e6, b: 1e9, bn: 1e9, billion: 1e9, k: 1e3, thousand: 1e3 };
+  for (const m of headline.matchAll(/(?:US)?\$\s?(\d+(?:[.,]\d+)?)\s?(million|billion|thousand|mn|bn|m|b|k)\b/gi)) {
+    const v = Number(m[1].replace(",", ".")) * unit[m[2].toLowerCase()];
+    if (Number.isFinite(v) && Math.abs(v - usd) <= usd * 0.01) return true;
+  }
+  return false;
+}
 
 /** The facts we can state from the data. A deal counts as the largest African deal only when it carries a country,
  * so a record without one is never presented as African. */
@@ -468,8 +488,8 @@ export function buildFacts(pulse: PulseLike, largestDeals: DealLike[] | null | u
   if (top?.name && top.deals > 0) facts.push({ label: "Top investor", text: `${top.name}, ${plural(top.deals, "deal")} in the last ${window} days.` });
   const country = pulse?.deals?.top_countries?.[0];
   if (country?.name && country.deals > 0) facts.push({ label: "Busiest market", text: `${country.name}, ${plural(country.deals, "deal")} in the last ${window} days.` });
-  const big = (largestDeals ?? []).find((d) => d.headline && d.country && usdText(d.amount_usd));
-  if (big) facts.push({ label: "Top deal", text: `${big.headline} (${usdText(big.amount_usd)}), the largest disclosed in the last ${window} days.` });
+  const big = (largestDeals ?? []).find((d) => d.headline && d.country && usdText(d.amount_usd) && hasNamedParty(d));
+  if (big) facts.push({ label: "Top deal", text: `${big.headline}${headlineStatesAmount(big.headline as string, big.amount_usd as number) ? "" : ` (${usdText(big.amount_usd)})`}, the largest disclosed in the last ${window} days.` });
   return facts;
 }
 
@@ -480,14 +500,15 @@ export type RiskLike = { score?: number | null; tier?: string | null; partial?: 
  * named institution with at least two deals, not an inferred type) and its country risk score when all seven components
  * are present. Each is left out when the data does not support it. */
 export function countryFacts(input: {
-  largest: DealLike | null | undefined; investors: InvestorLike[] | null | undefined; risk: RiskLike | null | undefined; windowDays: number;
+  largest: DealLike[] | null | undefined; investors: InvestorLike[] | null | undefined; risk: RiskLike | null | undefined; windowDays: number;
 }): Fact[] {
   const facts: Fact[] = [];
-  const { largest, investors, risk, windowDays } = input;
+  const { investors, risk, windowDays } = input;
+  const largest = (input.largest ?? []).find((d) => d.headline && usdText(d.amount_usd) && hasNamedParty(d));
   if (largest?.headline && usdText(largest.amount_usd)) {
     // The amount is added only when the headline does not already state it.
     const amount = usdText(largest.amount_usd) as string;
-    const shown = largest.headline.includes(amount) ? "" : ` (${amount})`;
+    const shown = headlineStatesAmount(largest.headline, largest.amount_usd as number) ? "" : ` (${amount})`;
     facts.push({ label: "Top deal", text: `${clip(largest.headline, 110)}${shown}, the largest disclosed in the last ${windowDays} days.` });
   }
   const top = (investors ?? [])

@@ -4,7 +4,7 @@ import {
   addDays, buildFacts, countdownText, currencyLine, daysBetween, factOfTheDay, isHomeMarket, latestPricing,
   localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, pinTile, shortDay, sinceLine, sinceWindow, usdText,
   validDay, weekdayDay, indexMoves, indexMovesText, shareMovers, shareMoversText, currencyExtremes, currencyExtremesText,
-  sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, countryFacts, topStory, storyText, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
+  sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, countryFacts, hasNamedParty, headlineStatesAmount, topStory, storyText, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
 } from "../lib/home-strip";
 
 const tile = (over: Partial<Tile>): Tile => ({
@@ -121,13 +121,13 @@ test("facts: only what the data supports, and a deal without a country is never 
   assert.equal(usdText(null), null);
   const pulse = { deals: { window_days: 30, active_investors: [{ name: "EBRD", deals: 6 }], top_countries: [{ name: "Nigeria", deals: 41 }] } };
   const big = [
-    { headline: "Samsung to Acquire Modexus for $14.5 Billion", amount_usd: 14.5e9, country: null },
-    { headline: "Vantage Metals raises $1.5m for Botswana", amount_usd: 1.5e6, country: "BW" },
+    { headline: "Samsung to Acquire Modexus for $14.5 Billion", amount_usd: 14.5e9, country: null, buyer: "Samsung" },
+    { headline: "Vantage Metals raises $1.5m for Botswana", amount_usd: 1.5e6, country: "BW", investors: ["Acme Capital"] },
   ];
   const facts = buildFacts(pulse, big);
   assert.deepEqual(facts.map((f) => f.label), ["Top investor", "Busiest market", "Top deal"]);
   assert.equal(facts[0].text, "EBRD, 6 deals in the last 30 days.");
-  assert.equal(facts[2].text, "Vantage Metals raises $1.5m for Botswana ($1.5m), the largest disclosed in the last 30 days.");
+  assert.equal(facts[2].text, "Vantage Metals raises $1.5m for Botswana, the largest disclosed in the last 30 days.");
   assert.deepEqual(buildFacts(null, null), []);
   assert.deepEqual(buildFacts({ deals: { active_investors: [{ name: "X", deals: 0 }] } }, [{ headline: "h", amount_usd: 5e6, country: null }]), []);
 });
@@ -346,21 +346,37 @@ test("the market's top story: recent, strongest flag and credibility first, newe
 
 test("country facts: only what the country's data supports", () => {
   const all = countryFacts({
-    largest: { headline: "KCB Secures $100 Million From EBRD to Boost Kenya's Cross-Border Trade", amount_usd: 1e8, country: "KE" },
+    largest: [{ headline: "KCB Secures $100 Million From EBRD to Boost Kenya's Cross-Border Trade", amount_usd: 1e8, country: "KE", investors: ["EBRD"] }],
     investors: [{ name: "Ally Awadh", type_inferred: true, deal_count: 3 }, { name: "EBRD", type_inferred: false, deal_count: 1 }, { name: "Norfund", type_inferred: false, deal_count: 2 }],
     risk: { score: 34.5, tier: "moderate", partial: false, coverage: 1 }, windowDays: 30,
   });
   assert.deepEqual(all.map((f) => f.label), ["Top deal", "Top investor", "Country risk"]);
   assert.equal(all[1].text, "Norfund, 2 deals in the last 30 days.");
   assert.equal(all[2].text, "35 out of 100, moderate (higher is riskier).");
-  assert.deepEqual(countryFacts({ largest: null, investors: [], risk: { score: 40, tier: "moderate", partial: true, coverage: 0.8 }, windowDays: 30 }), []);
-  assert.equal(countryFacts({ largest: { headline: "No amount", amount_usd: null }, investors: null, risk: null, windowDays: 30 }).length, 0);
+  assert.deepEqual(countryFacts({ largest: [], investors: [], risk: { score: 40, tier: "moderate", partial: true, coverage: 0.8 }, windowDays: 30 }), []);
+  assert.equal(countryFacts({ largest: [{ headline: "No amount", amount_usd: null, investors: ["X"] }], investors: null, risk: null, windowDays: 30 }).length, 0);
 });
 
 test("a country's own election line leads with the kind, and a deal headline that states its amount is not repeated", () => {
   const e = { country: "Nigeria", kind: "General (presidential and National Assembly)", date: "2027-01-16", label: "16 January 2027", days: 32 };
   assert.equal(countdownText(e, true), "General (presidential and National Assembly): 16 January 2027, in 32 days.");
   assert.equal(countdownText(e), "Nigeria, general (presidential and national assembly): 16 January 2027, in 32 days.");
-  const f = countryFacts({ largest: { headline: "Renaissance secures $4.3bn for contractors", amount_usd: 4.3e9, country: "NG" }, investors: null, risk: null, windowDays: 30 });
+  const f = countryFacts({ largest: [{ headline: "Renaissance secures $4.3bn for contractors", amount_usd: 4.3e9, country: "NG", investors: ["Acme"] }], investors: null, risk: null, windowDays: 30 });
   assert.equal(f[0].text, "Renaissance secures $4.3bn for contractors, the largest disclosed in the last 30 days.");
+});
+
+test("the largest deal is stated only with a named party, and an amount the headline gives is not repeated", () => {
+  const unnamed = { headline: "Renaissance Energy secures $4.3bn to empower local oil contractors", amount_usd: 4.3e9, country: "NG", investors: [] };
+  const named = { headline: "KCB Secures $100 Million From EBRD", amount_usd: 1e8, country: "KE", investors: ["EBRD"] };
+  assert.equal(hasNamedParty(unnamed), false);
+  assert.equal(hasNamedParty(named), true);
+  assert.equal(hasNamedParty({ headline: "x", buyer: " " }), false);
+  const facts = countryFacts({ largest: [unnamed, named], investors: null, risk: null, windowDays: 30 });
+  assert.equal(facts.length, 1);
+  assert.equal(facts[0].text, "KCB Secures $100 Million From EBRD, the largest disclosed in the last 30 days.");
+  assert.equal(countryFacts({ largest: [unnamed], investors: null, risk: null, windowDays: 30 }).length, 0);
+  assert.equal(headlineStatesAmount("Firm raises US$1.5m", 1.5e6), true);
+  assert.equal(headlineStatesAmount("Firm raises $4.3bn", 4.3e9), true);
+  assert.equal(headlineStatesAmount("Firm raises $4.3bn", 1e8), false);
+  assert.equal(headlineStatesAmount("Firm raises funds", 1e8), false);
 });

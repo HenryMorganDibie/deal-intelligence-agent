@@ -37,7 +37,7 @@ async function getJson<T>(path: string, signal: AbortSignal): Promise<T | null> 
 }
 
 type Pulse = { deals?: { since?: string; window_days?: number; active_investors?: { name: string; deals: number }[]; top_countries?: { name: string; deals: number }[] } };
-type Deals = { total_matching?: number; deals?: { headline?: string | null; amount_usd?: number | null; country?: string | null; announced?: string | null }[] };
+type Deals = { total_matching?: number; deals?: { headline?: string | null; amount_usd?: number | null; country?: string | null; announced?: string | null; buyer?: string | null; seller?: string | null; investors?: (string | null)[] | null }[] };
 type Events = { count?: number };
 type Overview = { exchanges?: Tile[]; currencies?: Currency[]; gainers?: Mover[]; losers?: Mover[]; sectors?: Sector[] };
 type Instruments = { policy_rates?: PolicyRate[] };
@@ -190,7 +190,7 @@ export function HomeStrip() {
       const from = addDays(today, -FACT_DAYS);
       const [feed, big, board, country] = await Promise.all([
         getJson<{ events?: NewsEvent[] }>(`/api/events?country=${market}&since=${addDays(today, -7)}&limit=60`, ctl.signal),
-        getJson<Deals>(`/api/deals?country=${market}&since=${from}&sort_by=largest&limit=1`, ctl.signal),
+        getJson<Deals>(`/api/deals?country=${market}&since=${from}&sort_by=largest&limit=8`, ctl.signal),
         getJson<{ investors?: InvestorLike[] }>(`/api/investors?country=${market}&since=${from}&limit=10`, ctl.signal),
         getJson<{ risk?: RiskLike }>(`/api/countries/${market}`, ctl.signal),
       ]);
@@ -200,7 +200,7 @@ export function HomeStrip() {
       if (story) rows.push({ key: "news", label: "News", body: storyText(story), ref: story.headline ?? undefined });
       const vote = nextElection(today, UPCOMING_AFRICA.filter((e) => e.country === name));
       if (vote) rows.push({ key: "election", label: "Election", body: countdownText(vote, true) });
-      const fact = factOfTheDay(today, countryFacts({ largest: big?.deals?.[0], investors: board?.investors, risk: country?.risk, windowDays: FACT_DAYS }));
+      const fact = factOfTheDay(today, countryFacts({ largest: big?.deals, investors: board?.investors, risk: country?.risk, windowDays: FACT_DAYS }));
       if (fact) rows.push({ key: "fact", label: fact.label, body: fact.text });
       setLocal({ market, rows });
     })();
