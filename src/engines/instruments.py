@@ -19,7 +19,7 @@ import html as html_mod
 import logging
 import re
 from datetime import date, datetime, timezone
-from typing import Optional
+from typing import Callable, Optional
 
 import httpx
 
@@ -1000,19 +1000,7 @@ def build_tbills(client: httpx.Client, now: Optional[datetime] = None) -> dict[s
         if r is not None:
             blocks.append(_safe(f"beac-{code}", lambda r=r, c=code, d=doc: parse_beac_curve(pdf_text(r.content), c, d)))
 
-    listing = _safe("umoa", lambda: parse_umoa_list(get(UMOA_LIST).text)) or {}
-    if not listing:                                  # a page that answers but lists nothing is a fault, not a quiet week
-        _ERRORS.append("umoa: auction list was empty or unreadable; no UMOA bill rates stored this run")
-    for code, recent in listing.items():
-        found = False
-        for auction in recent:                       # an auction that allotted no bills has no rate: try the one before
-            block = _safe(f"umoa-{code}", lambda a=auction: parse_umoa_auction(get(a["url"]).text, a))
-            if block and block["rows"]:
-                blocks.append(block)
-                found = True
-                break
-        if not found:
-            _ERRORS.append(f"umoa-{code}: none of the last {len(recent)} auctions gave a bill rate")
+    blocks.extend(umoa_blocks(get))
 
     out: dict[str, dict] = {}
     for b in blocks:
@@ -1335,6 +1323,26 @@ def load_local() -> dict[str, dict]:
 RUNNER_POLICY, RUNNER_DEPOSITS = "policy_rates_runner", "deposits_runner"
 
 
+def umoa_blocks(get: Callable[[str], Optional[httpx.Response]]) -> list[dict]:
+    """One bill block per UMOA state from UMOA-Titres' list of completed auctions (newest auction that allotted bills)."""
+    blocks: list[dict] = []
+    listing = _safe("umoa", lambda: parse_umoa_list(get(UMOA_LIST).text)) or {}
+    if not listing:                                  # a page that answers but lists nothing is a fault, not a quiet week
+        _ERRORS.append("umoa: auction list was empty or unreadable; no UMOA bill rates stored this run")
+    for code, recent in listing.items():
+        found = False
+        for auction in recent:                       # an auction that allotted no bills has no rate: try the one before
+            block = _safe(f"umoa-{code}", lambda a=auction: parse_umoa_auction(get(a["url"]).text, a))
+            if block and block["rows"]:
+                blocks.append(block)
+                found = True
+                break
+        if not found:
+            _ERRORS.append(f"umoa-{code}: none of the last {len(recent)} auctions gave a bill rate")
+
+    return blocks
+
+
 def build_runner_fallback(client: httpx.Client, now: Optional[datetime] = None) -> list[dict]:
     """Snapshot rows for Kenya and Morocco read from where the central banks answer. Written under their own scopes
     so the daily Hetzner write cannot overwrite them; the API merges them in when the primary lacks the country."""
@@ -1348,6 +1356,10 @@ def build_runner_fallback(client: httpx.Client, now: Optional[datetime] = None) 
                (_safe("bam-deposits", lambda: parse_bam_deposits(get(BAM_DEPOSITS).text)) or [])
     bills = _safe("bam", lambda: parse_bam_tbills(get(BAM_TBILLS).text))
     rows = []
+    for b in umoa_blocks(get):                         # UMOA-Titres also refuses the Hetzner address (HTTP 403)
+        rows.append({"snapshot_date": day, "kind": "instruments", "scope": f"tbill_{b['country'].lower()}",
+                     "captured_at": at, "payload": {"country_name": COUNTRY_NAMES.get(b["country"], b["country"]),
+                                                    **b, "captured_at": at}})
     if policy:
         rows.append({"snapshot_date": day, "kind": "instruments", "scope": RUNNER_POLICY, "captured_at": at,
                      "payload": {"captured_at": at, "rows": policy}})
