@@ -7,5 +7,5 @@
   "instruments/tbill_ne": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
   "instruments/tbill_sn": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
   "instruments/tbill_tg": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
-  "intraday/nse": "Nairobi intraday has not updated since 9 Dec; cause not yet found"
+  "intraday/nse": "myStocks now lists the last completed session (14 Dec shown at 14:40 Nairobi time on 15 Dec), so it carries no live Nairobi prices; the daily close is unaffected. No free live source found"
 }
