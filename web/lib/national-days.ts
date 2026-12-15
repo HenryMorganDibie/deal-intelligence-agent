@@ -1,7 +1,10 @@
 /* National days for the home greeting. Fixed-date days only: moveable and religious holidays (Eid, Easter, days set by
  * lunar sighting or a yearly government notice) are left out on purpose, because a greeting on the wrong date is worse
  * than none. Each entry is month-day in the visitor's own calendar. "celebrate" days get "Happy ...", "observe" days
- * are solemn or commemorative and are only named, never wished. Review once a year against each government calendar. */
+ * are solemn or commemorative and are only named, never wished. Dates checked on 15 Dec 2026 against official or statute-backed
+ * sources where one was found (gov.za for South Africa, the Ministry of Information's 2026 list for Ghana, the Kenya
+ * Public Holidays Act, the Ivorian decree 96-205, Tanzania's Public Holidays Act via listings) and against standard
+ * holiday calendars for the rest. Review once a year against each government calendar. */
 
 export type NationalDay = { md: string; name: string; kind: "celebrate" | "observe" };
 
@@ -34,7 +37,7 @@ export const NATIONAL_DAYS: Record<string, NationalDay[]> = {
   ],
   GH: [
     { md: "03-06", name: "Independence Day", kind: "celebrate" },
-    { md: "05-01", name: "May Day", kind: "celebrate" },
+    { md: "05-01", name: "Labour Day", kind: "celebrate" },
   ],
   MA: [
     { md: "05-01", name: "Labour Day", kind: "celebrate" },
