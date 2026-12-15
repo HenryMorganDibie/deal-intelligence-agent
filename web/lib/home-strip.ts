@@ -124,7 +124,7 @@ export function sinceLine(w: SinceWindow, deals: number | null, events: number |
   const tail = w.kind === "visit" ? `announced since your last visit on ${weekdayDay(w.lastVisit)}` : `in the last ${w.days} days`;
   const africa = text(deals, events);
   const own = place && place.deals != null && place.events != null
-    ? `${place.name}: ${text(place.deals, place.events) ?? "none"} ${tail}.`
+    ? `${text(place.deals, place.events) ?? "None"} ${tail}.`
     : null;
   if (own) return own;                         // a chosen market sees its own counts only
   return africa ? `Across Africa: ${africa} ${tail}.` : null;
@@ -465,11 +465,11 @@ export function buildFacts(pulse: PulseLike, largestDeals: DealLike[] | null | u
   const facts: Fact[] = [];
   const window = pulse?.deals?.window_days ?? 30;
   const top = pulse?.deals?.active_investors?.[0];
-  if (top?.name && top.deals > 0) facts.push({ label: `Most active investor, last ${window} days`, text: `${top.name}, ${plural(top.deals, "deal")}.` });
+  if (top?.name && top.deals > 0) facts.push({ label: "Top investor", text: `${top.name}, ${plural(top.deals, "deal")} in the last ${window} days.` });
   const country = pulse?.deals?.top_countries?.[0];
-  if (country?.name && country.deals > 0) facts.push({ label: `Busiest market, last ${window} days`, text: `${country.name}, ${plural(country.deals, "deal")}.` });
+  if (country?.name && country.deals > 0) facts.push({ label: "Busiest market", text: `${country.name}, ${plural(country.deals, "deal")} in the last ${window} days.` });
   const big = (largestDeals ?? []).find((d) => d.headline && d.country && usdText(d.amount_usd));
-  if (big) facts.push({ label: `Largest disclosed deal, last ${window} days`, text: `${big.headline} (${usdText(big.amount_usd)}).` });
+  if (big) facts.push({ label: "Top deal", text: `${big.headline} (${usdText(big.amount_usd)}), the largest disclosed in the last ${window} days.` });
   return facts;
 }
 
@@ -485,12 +485,15 @@ export function countryFacts(input: {
   const facts: Fact[] = [];
   const { largest, investors, risk, windowDays } = input;
   if (largest?.headline && usdText(largest.amount_usd)) {
-    facts.push({ label: `Largest disclosed deal, last ${windowDays} days`, text: `${clip(largest.headline, 110)} (${usdText(largest.amount_usd)}).` });
+    // The amount is added only when the headline does not already state it.
+    const amount = usdText(largest.amount_usd) as string;
+    const shown = largest.headline.includes(amount) ? "" : ` (${amount})`;
+    facts.push({ label: "Top deal", text: `${clip(largest.headline, 110)}${shown}, the largest disclosed in the last ${windowDays} days.` });
   }
   const top = (investors ?? [])
     .filter((i) => i.name && !i.type_inferred && finite(i.deal_count) && i.deal_count >= 2)
     .sort((a, b) => (b.deal_count as number) - (a.deal_count as number))[0];
-  if (top?.name) facts.push({ label: `Most active investor, last ${windowDays} days`, text: `${top.name}, ${plural(top.deal_count as number, "deal")}.` });
+  if (top?.name) facts.push({ label: "Top investor", text: `${top.name}, ${plural(top.deal_count as number, "deal")} in the last ${windowDays} days.` });
   if (risk && finite(risk.score) && risk.tier && !risk.partial && risk.coverage === 1) {
     facts.push({ label: "Country risk", text: `${Math.round(risk.score)} out of 100, ${risk.tier} (higher is riskier).` });
   }
@@ -519,7 +522,8 @@ export function nextElection(today: string, list: ElectionDate[]): (ElectionDate
   return e ? { ...e, days: daysBetween(today, e.date) } : null;
 }
 
-export function countdownText(e: ElectionDate & { days: number }): string {
+export function countdownText(e: ElectionDate & { days: number }, scoped = false): string {
   const when = e.days === 0 ? "today" : e.days === 1 ? "tomorrow" : `in ${e.days} days`;
-  return `${e.country}, ${e.kind.toLowerCase()}: ${e.label}, ${when}.`;
+  // On a country's own strip the country is already named, so the line leads with the kind of election.
+  return scoped ? `${e.kind}: ${e.label}, ${when}.` : `${e.country}, ${e.kind.toLowerCase()}: ${e.label}, ${when}.`;
 }

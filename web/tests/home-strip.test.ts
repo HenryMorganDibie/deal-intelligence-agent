@@ -56,8 +56,8 @@ test("since line says only what was counted, and names where", () => {
   assert.equal(sinceLine(visit, null, null), null);
   const period = sinceWindow(null, "2026-12-14");
   assert.equal(sinceLine(period, 1234, 5), "Across Africa: 1,234 deals and 5 corporate events in the last 7 days.");
-  assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: 12, events: 20 }), "Kenya: 12 deals and 20 corporate events in the last 7 days.");
-  assert.equal(sinceLine(period, 90, 109, { name: "Malawi", deals: 0, events: 0 }), "Malawi: none in the last 7 days.");
+  assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: 12, events: 20 }), "12 deals and 20 corporate events in the last 7 days.");
+  assert.equal(sinceLine(period, 90, 109, { name: "Malawi", deals: 0, events: 0 }), "None in the last 7 days.");
   assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: null, events: 3 }),
     "Across Africa: 90 deals and 109 corporate events in the last 7 days.");
 });
@@ -125,9 +125,9 @@ test("facts: only what the data supports, and a deal without a country is never 
     { headline: "Vantage Metals raises $1.5m for Botswana", amount_usd: 1.5e6, country: "BW" },
   ];
   const facts = buildFacts(pulse, big);
-  assert.deepEqual(facts.map((f) => f.label), ["Most active investor, last 30 days", "Busiest market, last 30 days", "Largest disclosed deal, last 30 days"]);
-  assert.equal(facts[0].text, "EBRD, 6 deals.");
-  assert.equal(facts[2].text, "Vantage Metals raises $1.5m for Botswana ($1.5m).");
+  assert.deepEqual(facts.map((f) => f.label), ["Top investor", "Busiest market", "Top deal"]);
+  assert.equal(facts[0].text, "EBRD, 6 deals in the last 30 days.");
+  assert.equal(facts[2].text, "Vantage Metals raises $1.5m for Botswana ($1.5m), the largest disclosed in the last 30 days.");
   assert.deepEqual(buildFacts(null, null), []);
   assert.deepEqual(buildFacts({ deals: { active_investors: [{ name: "X", deals: 0 }] } }, [{ headline: "h", amount_usd: 5e6, country: null }]), []);
 });
@@ -350,9 +350,17 @@ test("country facts: only what the country's data supports", () => {
     investors: [{ name: "Ally Awadh", type_inferred: true, deal_count: 3 }, { name: "EBRD", type_inferred: false, deal_count: 1 }, { name: "Norfund", type_inferred: false, deal_count: 2 }],
     risk: { score: 34.5, tier: "moderate", partial: false, coverage: 1 }, windowDays: 30,
   });
-  assert.deepEqual(all.map((f) => f.label), ["Largest disclosed deal, last 30 days", "Most active investor, last 30 days", "Country risk"]);
-  assert.equal(all[1].text, "Norfund, 2 deals.");
+  assert.deepEqual(all.map((f) => f.label), ["Top deal", "Top investor", "Country risk"]);
+  assert.equal(all[1].text, "Norfund, 2 deals in the last 30 days.");
   assert.equal(all[2].text, "35 out of 100, moderate (higher is riskier).");
   assert.deepEqual(countryFacts({ largest: null, investors: [], risk: { score: 40, tier: "moderate", partial: true, coverage: 0.8 }, windowDays: 30 }), []);
   assert.equal(countryFacts({ largest: { headline: "No amount", amount_usd: null }, investors: null, risk: null, windowDays: 30 }).length, 0);
+});
+
+test("a country's own election line leads with the kind, and a deal headline that states its amount is not repeated", () => {
+  const e = { country: "Nigeria", kind: "General (presidential and National Assembly)", date: "2027-01-16", label: "16 January 2027", days: 32 };
+  assert.equal(countdownText(e, true), "General (presidential and National Assembly): 16 January 2027, in 32 days.");
+  assert.equal(countdownText(e), "Nigeria, general (presidential and national assembly): 16 January 2027, in 32 days.");
+  const f = countryFacts({ largest: { headline: "Renaissance secures $4.3bn for contractors", amount_usd: 4.3e9, country: "NG" }, investors: null, risk: null, windowDays: 30 });
+  assert.equal(f[0].text, "Renaissance secures $4.3bn for contractors, the largest disclosed in the last 30 days.");
 });

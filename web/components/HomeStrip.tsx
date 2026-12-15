@@ -42,7 +42,7 @@ type Events = { count?: number };
 type Overview = { exchanges?: Tile[]; currencies?: Currency[]; gainers?: Mover[]; losers?: Mover[]; sectors?: Sector[] };
 type Instruments = { policy_rates?: PolicyRate[] };
 
-type Row = { key: string; label: string; body: React.ReactNode; more?: React.ReactNode };
+type Row = { key: string; label: string; body: React.ReactNode; ref?: string };   // ref: the headline behind a row, to avoid showing one story twice
 type Watchlist = { watchlist?: { companies?: unknown } };
 
 async function postJson<T>(path: string, body: unknown, signal: AbortSignal): Promise<T | null> {
@@ -58,7 +58,7 @@ export function HomeStrip() {
   const [rows, setRows] = useState<Row[]>([]);
   const [settled, setSettled] = useState(false);
   const [market, setMarket] = useState<string | null>(null);
-  const [built, setBuilt] = useState<{ market: string; row: Row | null } | null>(null);
+  const [built, setBuilt] = useState<{ market: string; main: Row | null; details: Row[] } | null>(null);
   const [overview, setOverview] = useState<Overview | null>(null);
   const [policy, setPolicy] = useState<PolicyRate[] | null>(null);
   const [expanded, setExpanded] = useState(false);
@@ -124,13 +124,13 @@ export function HomeStrip() {
 
       const pricing = ov?.exchanges ? latestPricing(ov.exchanges) : null;
       if (pricing) {
-        next.push({ key: "prices", label: "Prices on file", body: `${shortDay(pricing.day)}: ${pricing.priced} of ${pricing.total} African exchanges.` });
+        next.push({ key: "prices", label: "Prices", body: `${shortDay(pricing.day)}: ${pricing.priced} of ${pricing.total} African exchanges.` });
       }
 
       const fact: Fact | null = factOfTheDay(today, buildFacts(pulse, largest?.deals));
       if (fact) next.push({ key: "fact", label: fact.label, body: fact.text });
 
-      if (election) next.push({ key: "election", label: "Next election", body: countdownText(election) });
+      if (election) next.push({ key: "election", label: "Election", body: countdownText(election) });
 
       setPolicy(instruments?.policy_rates ?? null);
       setOverview(ov);
@@ -197,9 +197,9 @@ export function HomeStrip() {
       if (ctl.signal.aborted) return;
       const rows: Row[] = [];
       const story = topStory(feed?.events, today);
-      if (story) rows.push({ key: "news", label: "In the news", body: storyText(story) });
+      if (story) rows.push({ key: "news", label: "News", body: storyText(story), ref: story.headline ?? undefined });
       const vote = nextElection(today, UPCOMING_AFRICA.filter((e) => e.country === name));
-      if (vote) rows.push({ key: "election", label: "Next election", body: countdownText(vote) });
+      if (vote) rows.push({ key: "election", label: "Election", body: countdownText(vote, true) });
       const fact = factOfTheDay(today, countryFacts({ largest: big?.deals?.[0], investors: board?.investors, risk: country?.risk, windowDays: FACT_DAYS }));
       if (fact) rows.push({ key: "fact", label: fact.label, body: fact.text });
       setLocal({ market, rows });
@@ -218,30 +218,29 @@ export function HomeStrip() {
     (async () => {
       const latest = await getJson<Deals>(`/api/deals?country=${market}&sort_by=newest&limit=1`, ctl.signal);
       const deal = latest?.deals?.[0];
-      const lead: React.ReactNode[] = [];
-      const rest: React.ReactNode[] = [];
+      const parts: React.ReactNode[] = [];
       // A price more than a few days behind is not shown as the market's move (the strip then leads with the rate).
       if (tile && m && tileIsRecent(tile, localDay(new Date()))) {
         const tone = m.change > 0 ? "text-verified" : m.change < 0 ? "text-risk" : "text-[color:var(--muted)]";
-        lead.push(
+        parts.push(
           <span key="move">
             {m.label} <span className={tone}>{pctText(m.change)}</span>
             {m.basis !== "index" ? <> ({m.basis})</> : null}
-            {tile.as_of ? <> on {shortDay(tile.as_of)}</> : null}.
+            {tile.as_of ? <> on {shortDay(tile.as_of)}</> : null}
           </span>,
         );
       }
-      if (fx) lead.push(<span key="fx">{fx}.</span>);
+      if (fx) parts.push(<span key="fx">{fx}</span>);
+      const main: Row | null = parts.length
+        ? { key: "market", label: name, body: parts.reduce<React.ReactNode[]>((acc, p, i) => (i ? [...acc, " \u00b7 ", p] : [p]), []) }
+        : null;
+      const details: Row[] = [];
       const pol = policyText(policy, market);
-      if (pol) rest.push(<span key="pol">{pol}</span>);
+      if (pol) details.push({ key: "rate", label: "Rate", body: pol.replace(/^Policy rate\s+/i, "") });
       if (deal?.headline) {
-        rest.push(<span key="deal">Latest deal: {clip(deal.headline)}{deal.announced ? ` (${shortDay(deal.announced)})` : ""}.</span>);
+        details.push({ key: "deal", label: "Latest deal", body: `${clip(deal.headline)}${deal.announced ? ` (${shortDay(deal.announced)})` : ""}.`, ref: deal.headline });
       }
-      const join = (xs: React.ReactNode[]) => xs.reduce<React.ReactNode[]>((a, p, i) => (i ? [...a, " ", p] : [p]), []);
-      // With no move or rate to lead with, the details lead instead.
-      const body = lead.length ? join(lead) : join(rest);
-      const more = lead.length && rest.length ? join(rest) : undefined;
-      setBuilt({ market, row: body.length ? { key: "market", label: name, body, more } : null });
+      setBuilt({ market, main, details });
     })();
     return () => ctl.abort();
   }, [market, overview, policy]);
@@ -268,30 +267,34 @@ export function HomeStrip() {
     setPicking(false);
   }
 
-  const marketRow = built && built.market === market ? built.row : null;
+  const marketBuilt = built && built.market === market ? built : null;
   const sincePlace: SincePlace | null = market && own && own.market === market
     ? { name: HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? market, deals: own.deals, events: own.events } : null;
   const sinceText = since ? sinceLine(since.window, since.deals, since.events, sincePlace) : null;
   const sinceRow: Row | null = since && sinceText
-    ? { key: "since", label: since.window.kind === "visit" ? "Since you were last here" : "Lately", body: sinceText } : null;
+    ? { key: "since", label: since.window.kind === "visit" ? "Since visit" : "Lately", body: sinceText } : null;
   // A chosen market sees only its own rows; the continental ones stay for a visitor with no market.
-  const own_rows = market && local && local.market === market ? local.rows : [];
-  const all = market
-    ? [...(mine ? [mine] : []), ...(marketRow ? [marketRow] : []), ...(sinceRow ? [sinceRow] : []), ...own_rows]
-    : [...(mine ? [mine] : []), ...(sinceRow ? [sinceRow] : []), ...rows];
-  // Two rows by default; everything else, and the longer details of a row, sit behind one quiet link.
-  const LIMIT = 2;
-  const shown = expanded ? all : all.slice(0, LIMIT);
-  const hidden = all.length - LIMIT + (all.slice(0, LIMIT).some((r) => r.more) ? 1 : 0);
+  const ownRows = market && local && local.market === market ? local.rows : [];
+  // The box: a few rows up front, the rest behind "More today". A chosen market sees only its own rows.
+  const primary: Row[] = market
+    ? [...(mine ? [mine] : []), ...(marketBuilt?.main ? [marketBuilt.main] : []), ...(sinceRow ? [sinceRow] : []), ...ownRows.filter((r) => r.key === "news")]
+    : [...(mine ? [mine] : []), ...(sinceRow ? [sinceRow] : []), ...rows].slice(0, 2);
+  const details: Row[] = market
+    ? [...(marketBuilt?.details ?? []), ...ownRows.filter((r) => r.key !== "news")]
+        .filter((r) => !(r.key === "deal" && r.ref && ownRows.some((n) => n.key === "news" && n.ref?.trim().toLowerCase() === r.ref?.trim().toLowerCase())))
+    : [...(mine ? [mine] : []), ...(sinceRow ? [sinceRow] : []), ...rows].slice(2);
+  const shown = expanded ? [...primary, ...details] : primary;
+  const hidden = details.length;
+  const all = [...primary, ...details];
   if (settled && !all.length && !overview) return null;
 
   return (
     <section aria-label="Today on Deal Intelligence" className={`mb-5 border-l hairline pl-4 ${settled ? "" : "min-h-[4.5rem]"}`}>
-      <ul className="grid gap-1.5">
+      <ul className="grid gap-2">
         {shown.map((r) => (
-          <li key={r.key} className="text-[0.8125rem] leading-snug">
-            <span className="mr-2 text-[0.6875rem] uppercase tracking-[0.08em] text-[color:var(--dim)]">{r.label}</span>
-            <span className="text-[color:var(--muted)]">{r.body}{expanded && r.more ? <> {r.more}</> : null}</span>
+          <li key={r.key} className="grid grid-cols-[5.75rem_1fr] items-baseline gap-x-3 text-[0.8125rem] leading-snug">
+            <span className="break-words text-[0.6875rem] uppercase leading-tight tracking-[0.08em] text-[color:var(--dim)]">{r.label}</span>
+            <span className="text-[color:var(--muted)]">{r.body}</span>
           </li>
         ))}
       </ul>
