@@ -59,7 +59,9 @@ _PAYMENT_RECEIPT = re.compile(r"(?i)\b(?:receives?|received|gets?|collects?)\b[^
 # A fund being closed is a fund raise, not an equity round into a company ("Saviu secures $43.6 million fund").
 _FUND_CLOSE = re.compile(r"(?i)\b(?:secures?|closes?|raises?|completes?|announces?)\s+(?:a\s+|an\s+|its\s+)?"
                          r"(?:[$€£₦]|US\$|KSh|R)?\s?[\d.,]+\s?(?:million|billion|mn|bn|m|b)?\s+"
-                         r"(?:(?:final|first|second|third|debut|maiden|new)\s+)?(?:(?!(?:from|by|with|to|for|in|of)\b)[\w-]+\s+){0,2}fund\b")
+                         r"(?:(?:final|first|second|third|debut|maiden|new)\s+)?(?:(?!(?:from|by|with|to|for|in|of)\b)[\w-]+\s+){0,2}fund\b|"
+                         r"\bfund\s+(?:raises?|secures?|closes?|reaches|completes?)\s+(?:over\s+|more\s+than\s+|about\s+)?"
+                         r"(?:[$€£₦]|US\$)\s?[\d.,]+")
 # "First Circle Capital: Austrian Investor Raises $26 Million": the name before the colon is the company, and the
 # description after it ("Austrian Investor") is what it is, not a second company.
 _NAME_COLON_DESCRIBED = re.compile(

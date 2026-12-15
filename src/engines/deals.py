@@ -2593,9 +2593,14 @@ def _same_fund_close(a: dict, b: dict, gap: int) -> Optional[bool]:
     sa, sb = _close_stage(a.get("headline")), _close_stage(b.get("headline"))
     if sa and sb and sa != sb:
         return False
+    ua, ub = a.get("amount_usd"), b.get("amount_usd")
+    # "DPI closes $112 million Nclude fund" and "Nclude Fund raises over $112M": the same house and the same amount
+    # (within 1%) within a week are one close even when neither report names its stage.
+    if not (sa and sb) and _fund_brand_match(a, b) and ua and ub and max(ua, ub) / min(ua, ub) <= 1.01 \
+            and abs((date.fromisoformat(a["announced"][:10]) - date.fromisoformat(b["announced"][:10])).days) <= 7:
+        return True
     if not (sa and sb) or not _fund_brand_match(a, b):
         return None
-    ua, ub = a.get("amount_usd"), b.get("amount_usd")
     if ua and ub and max(ua, ub) / min(ua, ub) > 1.5 and not _names_close_size(a, b):
         return False
     agree = bool(ua and ub) and max(ua, ub) / min(ua, ub) <= 1.1
