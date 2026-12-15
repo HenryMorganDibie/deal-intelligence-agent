@@ -1799,11 +1799,13 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
     if deal["deal_type"] in ("equity_funding", "debt_financing") and (fix := beneficiary_target_fix(deal)) \
             and "target" in fix:
         deal["target"] = fix["target"]
-    from src.engines import deal_quality
+    from src.engines import deal_quality, deal_scope
     if (q := deal_quality.review(deal)):
         if "excluded" in q:
             return None
         deal.update(q)
+    if deal_scope.exclusion(title, deal):                # spending and unnamed raises, judged on the repaired record
+        return None
     deal["id"] = deal_id(deal)
     # Last-mile invariant: a series numeral alone is never a valid fund target.
     if deal["deal_type"] == "fund_raise" and re.fullmatch(r"(?i)(?:ii|iii|iv|v|vi|vii|viii|ix|x)", str(deal.get("target") or "").strip()):
