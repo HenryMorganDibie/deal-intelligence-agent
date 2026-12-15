@@ -1,0 +1,12 @@
+[Unit]
+Description=Deal and event ingestion, watchlist alerts (daily 04:11 and 15:11 UTC, which is 05:11 and 16:11 in Lagos)
+
+[Timer]
+OnCalendar=*-*-* 04:11:00 UTC
+OnCalendar=*-*-* 15:11:00 UTC
+AccuracySec=30s
+Persistent=true
+Unit=di-market@ingest.service
+
+[Install]
+WantedBy=timers.target

@@ -12,7 +12,7 @@ on:
         required: true
         default: none
         type: choice
-        options: [none, instruments, snapshot, intraday]
+        options: [none, instruments, snapshot, intraday, ingest]
 
 permissions:
   contents: read
@@ -104,12 +104,12 @@ jobs:
             set -eu
             cd /tmp/di-market-install
             sudo install -m 755 market-cron.sh /usr/local/bin/di-market-cron
-            for unit in di-market@.service di-market-snapshot.timer di-market-instruments.timer di-market-intraday.timer; do
+            for unit in di-market@.service di-market-snapshot.timer di-market-instruments.timer di-market-intraday.timer di-market-ingest.timer; do
               sudo install -m 644 "$unit" "/etc/systemd/system/$unit"
             done
             sudo systemd-analyze verify /etc/systemd/system/di-market@.service /etc/systemd/system/di-market-*.timer
             sudo systemctl daemon-reload
-            sudo systemctl enable --now di-market-snapshot.timer di-market-instruments.timer di-market-intraday.timer
+            sudo systemctl enable --now di-market-snapshot.timer di-market-instruments.timer di-market-intraday.timer di-market-ingest.timer
             echo "=== TIMERS ==="
             systemctl list-timers "di-market-*" --no-pager
             rm -rf /tmp/di-market-install
@@ -123,11 +123,16 @@ jobs:
           JOB: ${{ inputs.run_once }}
         run: |
           set -euo pipefail
-          case "$JOB" in snapshot|instruments|intraday) ;; *) echo "::error::Unknown job"; exit 1 ;; esac
-          timeout 700s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 "$HETZNER_USER@$HETZNER_HOST" "
+          case "$JOB" in snapshot|instruments|intraday|ingest) ;; *) echo "::error::Unknown job"; exit 1 ;; esac
+          timeout 1300s ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 "$HETZNER_USER@$HETZNER_HOST" "
             set -eu
             if sudo systemctl start di-market@${JOB}.service; then echo started-ok; else echo start-failed; fi
             echo '=== JOURNAL ==='
             sudo journalctl -u di-market@${JOB}.service -n 25 --no-pager
+            echo '=== API CONTAINER AFTER THE JOB ==='
+            cd /opt/deal-intelligence-agent
+            api_id=\$(sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps -q api)
+            sudo docker inspect --format 'oom_killed={{.State.OOMKilled}} restarts={{.RestartCount}} status={{.State.Status}} started={{.State.StartedAt}}' \"\$api_id\"
+            sudo docker stats --no-stream --format 'memory={{.MemUsage}}' \"\$api_id\"
             sudo systemctl is-failed di-market@${JOB}.service && exit 1 || exit 0
           "
