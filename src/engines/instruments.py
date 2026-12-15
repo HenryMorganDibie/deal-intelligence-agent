@@ -999,12 +999,18 @@ def build_tbills(client: httpx.Client, now: Optional[datetime] = None) -> dict[s
             blocks.append(_safe(f"beac-{code}", lambda r=r, c=code, d=doc: parse_beac_curve(pdf_text(r.content), c, d)))
 
     listing = _safe("umoa", lambda: parse_umoa_list(get(UMOA_LIST).text)) or {}
+    if not listing:                                  # a page that answers but lists nothing is a fault, not a quiet week
+        _ERRORS.append("umoa: auction list was empty or unreadable; no UMOA bill rates stored this run")
     for code, recent in listing.items():
+        found = False
         for auction in recent:                       # an auction that allotted no bills has no rate: try the one before
             block = _safe(f"umoa-{code}", lambda a=auction: parse_umoa_auction(get(a["url"]).text, a))
             if block and block["rows"]:
                 blocks.append(block)
+                found = True
                 break
+        if not found:
+            _ERRORS.append(f"umoa-{code}: none of the last {len(recent)} auctions gave a bill rate")
 
     out: dict[str, dict] = {}
     for b in blocks:
