@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HOME_MARKETS, HOME_MARKET_EVENT, HOME_MARKET_KEY, isHomeMarket, localDay, marketForTimezone } from "../lib/home-strip";
+import { holidayGreeting } from "../lib/national-days";
 
 /** Time-of-day greeting from the visitor's own clock, so it is right in Lagos, Nairobi, Cairo or Johannesburg alike.
  * The server cannot know the visitor's time, so it renders an empty reserved line and the browser fills it in. */
@@ -10,7 +12,7 @@ export function greetingFor(hour: number): string {
   return "Good evening";
 }
 
-type Stamp = { date: string; greeting: string };
+type Stamp = { date: string; greeting: string; day: string };
 
 function now(): Stamp {
   const d = new Date();
@@ -20,7 +22,7 @@ function now(): Stamp {
   } catch {
     date = "";
   }
-  return { date, greeting: greetingFor(d.getHours()) };
+  return { date, greeting: greetingFor(d.getHours()), day: localDay(d) };
 }
 
 /** First name for the signed-in greeting: the display name, else the username. Never an email address. */
@@ -34,6 +36,24 @@ function firstName(profile: { displayName?: string | null; username?: string | n
 export function Greeting() {
   const [stamp, setStamp] = useState<Stamp | null>(null);
   const [name, setName] = useState("");
+  const [market, setMarket] = useState<string | null>(null);
+
+  // The visitor's market, as on the strip and the tiles: the one they chose, else the one for their time zone.
+  useEffect(() => {
+    let saved: string | null = null;
+    try { saved = window.localStorage.getItem(HOME_MARKET_KEY); } catch { saved = null; }
+    let zone: string | null = null;
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { zone = null; }
+    // Browser-only storage can be read only after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMarket(isHomeMarket(saved) ? saved : marketForTimezone(zone));
+    const onChange = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail;
+      if (isHomeMarket(code)) setMarket(code);
+    };
+    window.addEventListener(HOME_MARKET_EVENT, onChange);
+    return () => window.removeEventListener(HOME_MARKET_EVENT, onChange);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,13 +71,16 @@ export function Greeting() {
     return () => window.clearInterval(timer);
   }, []);
 
+  const country = HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? "";
+  const holiday = stamp ? holidayGreeting(market, country, stamp.day) : null;
+
   return (
     <div className="mb-8 min-h-[5rem]" aria-live="off">
       {stamp && (
         <>
           {stamp.date && <p className="eyebrow">{stamp.date}</p>}
           <p className="mt-2 font-display text-[1.75rem] leading-tight tracking-tight sm:text-[2.25rem]">
-            {stamp.greeting}{name ? `, ${name}` : ""}.
+            {holiday ?? `${stamp.greeting}${name ? `, ${name}` : ""}`}.
           </p>
         </>
       )}
