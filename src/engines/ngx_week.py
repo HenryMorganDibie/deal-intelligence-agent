@@ -29,6 +29,7 @@ MAX_AGE_DAYS = 7          # the newest stored close may be this old (a holiday w
 # so its window is calendar based: the base is the last stored close within CAL_TOLERANCE days of seven days before
 # the newest one, and a review that cannot find one is withheld instead of stretched over a longer period.
 CAL_TOLERANCE = 3
+FULL_SHARE = 0.85          # a day with this share of the busiest day's listings can be the base of a calendar week
 MARKETS = {
     "ngx": {"label": "NGX", "name": "Nigerian Exchange", "country": "NG", "adjective": "Nigerian", "index": "All-Share Index",
             "calendar": False},
@@ -97,12 +98,15 @@ def _slim_source(s: dict) -> dict:
     return {"url": s.get("url"), "publisher": s.get("publisher"), "title": s.get("title"), "date": s.get("date")}
 
 
-def _window(days: list[str], calendar: bool) -> Optional[tuple[list[str], Optional[str]]]:
-    """(days in the window, the base day whose close the week is measured from) or None when it cannot be measured."""
+def _window(days: list[str], calendar: bool, full: Optional[set[str]] = None) -> Optional[tuple[list[str], Optional[str]]]:
+    """(days in the window, the base day whose close the week is measured from) or None when it cannot be measured.
+    `full` is the days that carry nearly every listing: a day filled in from another source can lack some listings
+    (Nairobi's Safaricom), and a week measured from such a day would silently leave them out, so it is not a base."""
     if calendar:
         end = date.fromisoformat(days[-1])
         target = end.toordinal() - 7
-        bases = [d for d in days[:-1] if target - CAL_TOLERANCE <= date.fromisoformat(d).toordinal() <= target]
+        bases = [d for d in days[:-1] if target - CAL_TOLERANCE <= date.fromisoformat(d).toordinal() <= target
+                 and (full is None or d in full)]
         if not bases:
             return None
         base = bases[-1]
@@ -123,7 +127,11 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
         return {"available": False, "reason": "Not enough daily closes stored to measure a week.", "note": note}
     if (today - date.fromisoformat(days[-1])).days > MAX_AGE_DAYS:
         return {"available": False, "reason": f"The newest stored close is {days[-1]}, too old for a weekly review.", "note": note}
-    w = _window(days, calendar)
+    counts: dict[str, int] = {}
+    for c in data["closes"]:
+        counts[c["day"]] = counts.get(c["day"], 0) + 1
+    full = {d for d in days if counts[d] >= FULL_SHARE * max(counts.values())}
+    w = _window(days, calendar, full)
     if not w:
         return {"available": False, "reason": "The stored closes do not include a day about a week before the newest one, "
                                               "so a week cannot be measured honestly yet.", "note": note}

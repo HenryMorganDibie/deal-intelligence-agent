@@ -118,3 +118,13 @@ def test_nairobi_week_is_withheld_when_no_close_is_near_a_week_back():
     data, quotes = _nse(["2026-12-11", "2026-12-14"])
     w = ngx_week.build(data, quotes, TODAY, market="nse")
     assert w["available"] is False and "about a week" in w["reason"]
+
+
+def test_nairobi_base_is_a_day_with_nearly_every_listing_not_a_partly_filled_one():
+    data, quotes = _nse(["2026-12-04", "2026-12-11", "2026-12-14"])
+    # 7 Dec was filled from another source and carries 30 of the 40 listings (75%).
+    data["closes"] += [{"symbol": f"K{i}", "day": "2026-12-07", "close": 9.0} for i in range(30)]
+    w = ngx_week.build(data, quotes, TODAY, market="nse")
+    assert w["available"] and w["from"] == "2026-12-04"
+    data["closes"] += [{"symbol": f"K{i}", "day": "2026-12-07", "close": 9.0} for i in range(30, 40)]
+    assert ngx_week.build(data, quotes, TODAY, market="nse")["from"] == "2026-12-07"
