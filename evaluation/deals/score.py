@@ -60,9 +60,9 @@ def _slice(rows: list[dict], key: Callable[[dict], str], metric: Callable[[list[
     return {k: metric(v) for k, v in sorted(groups.items(), key=lambda kv: -len(kv[1]))}
 
 
-def _raw_headlines() -> dict[str, dict]:
+def _raw_headlines(prefix: str = "") -> dict[str, dict]:
     """The stored feed records, so the extractor gets exactly the inputs it gets in production."""
-    root = HERE.parents[1] / "data" / "headlines.jsonl"
+    root = HERE.parents[1] / "data" / ("headlines_fresh.jsonl" if prefix == "fresh_" else "headlines.jsonl")
     out: dict[str, dict] = {}
     for line in root.open():
         r = json.loads(line)
@@ -72,7 +72,7 @@ def _raw_headlines() -> dict[str, dict]:
 
 def extraction(prefix: str = "") -> tuple[dict, list[dict]]:
     items = {i["item_id"]: i for i in _load(f"{prefix}extraction_items.jsonl")}
-    raw = _raw_headlines()
+    raw = _raw_headlines(prefix)
     rows, errors = [], []
     for g in _load(f"{prefix}extraction_labels.jsonl"):
         it = items[g["item_id"]]
@@ -351,7 +351,55 @@ def main() -> dict:
     return results
 
 
+def fresh_main() -> dict:
+    """Score the fresh sample once. Written to results_fresh.json; published results.json is not touched.
+
+    The sample is stratified (extracted vs deal-like rejected), so recall is re-weighted to the population sizes.
+    """
+    res, errs = extraction("fresh_")
+    items = {i["item_id"]: i for i in _load("fresh_extraction_items.jsonl")}
+    raw = _raw_headlines("fresh_")
+    k_pos = n_ext = k_fn = n_rej = 0
+    for g in _load("fresh_extraction_labels.jsonl"):
+        it = items[g["item_id"]]
+        r = raw.get(it["title"], {})
+        d = dl.extract_deal(it["title"], r.get("snippet", ""), published=it.get("date"), publisher=it.get("publisher") or "",
+                            url=r.get("url", ""), country_hint=it.get("country_hint"),
+                            africa_source=r.get("africa_source", False), rates=lambda c, y: None)
+        if d:
+            n_ext += 1
+            k_pos += bool(g["is_transaction"])
+        else:
+            n_rej += 1
+            k_fn += bool(g["is_transaction"])
+    pop_ext, pop_rej = 131, 1288
+    prec = wilson(k_pos, n_ext)
+    miss = wilson(k_fn, n_rej)
+    def recall(p_ok: float, p_miss: float) -> float:
+        tp, fn = p_ok * pop_ext, p_miss * pop_rej
+        return tp / (tp + fn)
+    res["stratified_recall"] = {
+        "population": {"extracted": pop_ext, "deal_like_rejected": pop_rej},
+        "sample": {"extracted": n_ext, "deal_like_rejected": n_rej},
+        "estimate": round(recall(prec["value"], miss["value"]), 3),
+        "interval_95": sorted([round(recall(prec["high"], miss["low"]), 3), round(recall(prec["low"], miss["high"]), 3)]),
+        "note": "Headline-level recall among deal-like headlines. One deal is often reported by several outlets, "
+                "so deal-level recall is higher than this figure.",
+    }
+    res["labels"] = ("Labelled by an AI annotator from headline text, before scoring (labels committed first), "
+                     "not independent human review. Extractor frozen at the commit scored; errors not used to tune.")
+    (HERE / "results_fresh.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    (HERE / "errors_fresh.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False, default=str) + "\n" for e in errs))
+    return res
+
+
 if __name__ == "__main__":
+    import sys
+    if "--fresh" in sys.argv:
+        out = fresh_main()
+        print(json.dumps({"precision": out["detection"]["all"]["precision"], "stratified_recall": out["stratified_recall"],
+                          "complete": out["fields"]["fully_correct_record"]}, indent=1))
+        raise SystemExit(0)
     r = main()
     print(json.dumps({"detection": r["extraction"]["detection"]["all"], "fields": r["extraction"]["fields"]["all"],
                       "complete": r["extraction"]["fields"]["fully_correct_record"],
