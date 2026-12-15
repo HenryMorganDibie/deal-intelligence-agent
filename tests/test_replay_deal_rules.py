@@ -29,3 +29,12 @@ def test_flags_project_spending_record_as_pending_rule_change():
 def test_render_lists_counts():
     text = replay_mod.render({"checked": 3, "pending_rules": [], "extractor_rejects": []})
     assert "3 stored deals checked" in text and "pending rule changes: 0" in text
+
+
+def test_a_correction_already_stored_is_not_pending(monkeypatch):
+    r = _rec(id="x5")
+    monkeypatch.setattr(replay_mod.deal_quality, "review", lambda d: {"sector": "banking", "target": "Paystack"})
+    r["sector"], r["target"] = "banking", "Paystack"
+    assert replay_mod.replay([r])["pending_rules"] == []
+    r["sector"] = "other"
+    assert [p["change"] for p in replay_mod.replay([r])["pending_rules"]] == [["sector"]]

@@ -27,7 +27,9 @@ def replay(records: list[dict]) -> dict:
         if not deals.is_visible(r) or r.get("reviewed_on"):
             continue
         checked += 1
-        change = deal_quality.review(r) or deals.reclassify(r)
+        proposed = deal_quality.review(r) or deals.reclassify(r) or {}
+        # The rules restate a correction already stored; only a value that differs is still pending.
+        change = {k: v for k, v in proposed.items() if r.get(k) != v}
         row = {"id": r.get("id"), "country": r.get("country"), "headline": (r.get("headline") or "")[:120]}
         if change:
             pending.append({**row, "change": change.get("excluded") or sorted(change)})
