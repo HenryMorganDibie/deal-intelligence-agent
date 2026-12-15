@@ -33,3 +33,12 @@ def test_amounts_that_differ_or_reports_weeks_apart_are_not_merged_without_a_sta
     fixed = {**NCLUDE, **deal_quality.review(NCLUDE)}
     assert not deals.same_transaction(DPI, {**fixed, "amount_usd": 95e6})
     assert not deals.same_transaction(DPI, {**fixed, "announced": "2026-12-01"})
+
+
+def test_the_record_that_absorbs_a_duplicate_gains_its_sources():
+    from src import hosted_market as hm
+    keep = {**DPI, "sources": [{"url": "https://a.example/1", "publisher": "A"}]}
+    dupe = {**NCLUDE, "sources": [{"url": "https://b.example/2", "publisher": "B"}, {"url": "https://a.example/1", "publisher": "A"}]}
+    out = hm._reclassify_stored({"a": keep, "b": dupe}, {})
+    assert out["b"]["merged_into"] == "a" and out["b"]["deal_type"] == "fund_raise"
+    assert [s["url"] for s in out["a"]["sources"]] == ["https://a.example/1", "https://b.example/2"]

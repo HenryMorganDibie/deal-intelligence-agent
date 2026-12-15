@@ -3646,6 +3646,16 @@ def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> di
                          and deals_mod.same_transaction(fixed, o)), None)
             if twin:
                 fixed["merged_into"] = twin["id"]
+                # The record that absorbs this one also gains its sources, so its count of reports stays true.
+                have = out.get(twin["id"], twin)
+                known = {s.get("url") for s in have.get("sources") or []}
+                extra = [s for s in fixed.get("sources") or [] if s.get("url") not in known]
+                if extra:
+                    out[twin["id"]] = {**have, "sources": [*(have.get("sources") or []), *extra]}
+        prior = out.get(d["id"])
+        if prior and prior.get("sources") and not change.get("merged_into"):
+            known = {s.get("url") for s in fixed.get("sources") or []}
+            fixed["sources"] = [*(fixed.get("sources") or []), *[s for s in prior["sources"] if s.get("url") not in known]]
         out[d["id"]] = fixed
     _merge_stored_duplicates(visible, out)
     return out
