@@ -38,7 +38,7 @@ export function CountryExchangeDetail({ code }: { code: string }) {
         const idx = v.tile?.index;
         return (
           <div key={v.exchange}>
-            <p className="text-sm font-medium">{v.name}</p>
+            <p className="text-sm font-medium">{v.name}{v.exchange === "ngx" && <Link href="/markets/ngx-week" className="ml-3 text-[0.8125rem] font-normal underline underline-offset-2">NGX week in review</Link>}</p>
             {idx && (
               <p className="mt-1 text-sm">
                 {idx.name} <b>{idx.level.toLocaleString("en-US", { maximumFractionDigits: 2 })}</b>{" "}

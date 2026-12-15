@@ -28,6 +28,7 @@ Hosted API routes for market data (mounted by api/index.py):
   GET  /api/evaluation                 historical backtest and live outcome statistics
   GET  /api/pulse                      live market summary for the site (deal flow, events, measured rates)
   GET  /api/markets/overview           exchange tiles, movers, most traded, sectors, currencies (16 exchanges)
+  GET  /api/markets/ngx/week           NGX week in review: index, movers, sectors, deals on listed companies
   GET  /api/markets/country/{iso2}     one country's exchanges: index, freshness, calculated sector view, movers
   GET  /api/markets/screener           shares across every exchange (exchange, sector, min_mcap_usd, q, sort)
   GET  /api/markets/search             listed shares matching a name or ticker
@@ -4331,6 +4332,38 @@ async def markets_country(iso2: Annotated[str, PathParam(min_length=2, max_lengt
     prices (not an official index) and its movers. An empty list for a country with no exchange we cover."""
     from src.engines import markets
     return markets.country_markets(await run_in_threadpool(_market_snapshot), iso2)
+
+
+_NGX_WEEK_TTL = 600
+_ngx_week_cache: dict[str, tuple[float, dict]] = {}
+
+
+def ngx_week_data() -> dict:
+    """The NGX week in review, built from the stored daily closes, index levels, latest quotes and Nigerian deals."""
+    from src.engines import markets, ngx_week
+    hit = _ngx_week_cache.get("week")
+    if hit and time.monotonic() - hit[0] < _NGX_WEEK_TTL:
+        return hit[1]
+    if not _configured():
+        raise HTTPException(503, "The weekly review is not available here.")
+    since = (datetime.now(timezone.utc).date() - timedelta(days=21)).isoformat()
+    r = _rpc_sync("ngx_week_data", {"p_since": since}, timeout=45)
+    if r.status_code != 200:
+        log.error("ngx_week_data failed: %s %s", r.status_code, r.text[:300])
+        raise HTTPException(503, "The weekly review is temporarily unavailable.")
+    quotes = [q for q in markets.enrich(_market_snapshot()) if q["exchange"] == "ngx"]
+    week = ngx_week.build(r.json() or {}, quotes)
+    week["text"] = ngx_week.summary_text(week)
+    week["generated_at"] = datetime.now(timezone.utc).isoformat()
+    _ngx_week_cache["week"] = (time.monotonic(), week)
+    return week
+
+
+@router.get("/api/markets/ngx/week")
+async def markets_ngx_week() -> dict:
+    """The last five trading days on the Nigerian Exchange: index, movers, what moved the index, sectors (our
+    calculation) and the deals that touched listed companies, each with its sources. Plus a plain-text recap."""
+    return await run_in_threadpool(ngx_week_data)
 
 
 @router.get("/api/markets/stablecoins")

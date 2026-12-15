@@ -1,0 +1,84 @@
+from src.engines import ngx_week
+
+DAYS = ["2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"]
+
+
+def _closes():
+    series = {
+        "JAIZBANK": [6.75, 6.9, 6.6, 6.4, 6.5, 7.15, 7.85],
+        "FCMB": [12.65, 13, 12.7, 12.7, 12.95, 12.65, 12.5],
+        "DANGCEM": [1323, 1323, 1323, 1323, 1190.7, 1190.7, 1190.7],
+        "RECON": [10, 10, 10, 10, 10, 10, 100],                # a ten-for-one reconstruction print
+    }
+    pad = {f"PAD{i}": [1.0] * 7 for i in range(30)}          # enough symbols for a day to count as a full capture
+    rows = []
+    for sym, vals in {**series, **pad}.items():
+        rows += [{"symbol": sym, "day": d, "close": v} for d, v in zip(DAYS, vals)]
+    rows.append({"symbol": "JAIZBANK", "day": "2026-12-03", "close": 6.0})      # a one-symbol partial day
+    return rows
+
+
+def _quotes():
+    q = lambda s, n, sec, cap: {"symbol": s, "name": n, "sector": sec, "mcap": cap, "mcap_usd": cap / 1500,    # noqa: E731
+                                "stale": False, "security": "ordinary"}
+    return [q("JAIZBANK", "Jaiz Bank", "Financials", 2.3e11), q("FCMB", "FCMB Group", "Financials", 2.5e11),
+            q("DANGCEM", "Dangote Cement", "Industrials", 2.0e13), q("DANGSUGAR", "Dangote Sugar Refinery", "Consumer Goods", 5e11),
+            q("RECON", "Reconstructed Co", "Financials", 1e11)] + [q(f"PAD{i}", f"Pad {i}", "Industrials", 1e10) for i in range(30)]
+
+
+def _data():
+    return {"closes": _closes(),
+            "indices": [{"date": d, "level": 230000 - i * 1000} for i, d in enumerate(DAYS)],
+            "deals": [
+                {"id": "a", "announced": "2026-12-11", "deal_type": "acquisition", "headline": "Dangote raises stake in Jaiz Bank",
+                 "target": "Jaiz Bank", "buyer": "Dangote", "seller": None, "sources": [{"url": "https://example.com/a", "publisher": "Nairametrics"}]},
+                {"id": "b", "announced": "2026-12-09", "deal_type": "debt_financing", "headline": "FCMB lands a $40M IFC facility",
+                 "target": "FCMB", "buyer": None, "seller": None, "sources": []},
+                {"id": "c", "announced": "2026-12-10", "deal_type": "acquisition", "headline": "Dangote buys something",
+                 "target": "Dangote", "buyer": None, "seller": None, "sources": []},
+                {"id": "d", "announced": "2026-12-02", "deal_type": "acquisition", "headline": "Old deal before the window",
+                 "target": "Jaiz Bank", "buyer": None, "seller": None, "sources": []}]}
+
+
+def test_normalise_drops_generic_words_only():
+    assert ngx_week.normalise("FCMB Group Plc") == "fcmb" and ngx_week.normalise("Jaiz Bank") == "jaiz bank"
+    assert ngx_week.normalise("Sterling Financial Holdings Co.") != ngx_week.normalise("Sterling Oil")
+
+
+def test_week_uses_the_last_five_full_trading_days_and_ignores_a_partial_day():
+    w = ngx_week.build(_data(), _quotes())
+    assert w["available"] and w["from"] == "2026-12-07" and w["to"] == "2026-12-14" and w["days"] == 5
+    g = {x["symbol"]: x["weekly"] for x in w["gainers"] + w["losers"]}
+    assert g["JAIZBANK"] == round(7.85 / 6.9 - 1, 6) and g["DANGCEM"] == round(1190.7 / 1323 - 1, 6)
+
+
+def test_a_move_beyond_the_daily_limit_is_flagged_not_ranked():
+    w = ngx_week.build(_data(), _quotes())
+    assert [f["symbol"] for f in w["flagged"]] == ["RECON"]
+    assert "RECON" not in {x["symbol"] for x in w["gainers"]}
+
+
+def test_index_week_breadth_and_contribution():
+    w = ngx_week.build(_data(), _quotes())
+    assert w["asi"]["level"] == 224000 and round(w["asi"]["weekly"], 6) == round(224000 / 229000 - 1, 6)
+    assert w["breadth"]["up"] >= 1 and w["breadth"]["down"] >= 1
+    assert w["pulled_index_down"][0]["symbol"] == "DANGCEM"            # the biggest company's 10% fall dominates
+
+
+def test_deals_attach_only_to_an_exact_single_listed_match_inside_the_window():
+    w = ngx_week.build(_data(), _quotes())
+    ids = {d["id"] for d in w["deals"]["listed"]}
+    assert ids == {"a", "b"}                    # "Dangote" fits two listings and the old deal predates the window
+    first = w["deals"]["listed"][0]
+    assert first["id"] == "a" and first["listed"][0]["symbol"] == "JAIZBANK" and first["listed"][0]["role"] == "target"
+    assert w["deals"]["this_week"] == 3
+
+
+def test_summary_text_is_plain_has_sources_and_no_dashes():
+    t = ngx_week.summary_text(ngx_week.build(_data(), _quotes()))
+    assert "Jaiz Bank" in t and "https://example.com/a" in t and "RECON" not in t.split("Check before quoting")[0]
+    assert "—" not in t and "–" not in t
+
+
+def test_too_little_history_gives_an_unavailable_result():
+    assert ngx_week.build({"closes": [{"symbol": "X", "day": "2026-12-14", "close": 1}]}, [])["available"] is False
