@@ -207,8 +207,8 @@ export default async function MethodologyPage() {
               it completed are shown separately; none is a legal signing or closing date.
             </p>
             <p>
-              Accuracy is measured on labelled samples of raw headlines, with a held-out set drawn after all fixes and never used
-              for tuning{quality?.dealComplete ? `: ${ciText(quality.dealPrecision)} of extracted records are genuine transactions, ${ciText(quality.dealRecall)} of deal-like headlines are caught, and ${ciText(quality.dealComplete)} of records have every field right` : ""}.
+              Deal extraction is measured on labelled samples of raw headlines, with a held-out set drawn after all fixes and never
+              used for tuning. Three measures are reported separately{quality?.dealComplete ? `: precision, the share of extracted records that are genuine transactions (${ciText(quality.dealPrecision)}); recall, the share of deal-like headlines that are caught (${ciText(quality.dealRecall)}); and complete records, the share with every field right, where one wrong field fails the record (${ciText(quality.dealComplete)})` : ""}.
               Field-by-field results, by country, source, language and deal type, are on the{" "}
               <a href="/evaluation#data-quality" className="text-verified hover:underline">evaluation page</a>.
             </p>
