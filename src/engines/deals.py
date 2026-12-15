@@ -904,8 +904,8 @@ _PATTERNS: list[tuple[str, re.Pattern]] = [(t, re.compile(p)) for t, p in [
     ("exit", rf"(?P<subj>{NAME}){_AUX}\s+(?:exits?|exited|exiting)\s+(?:its\s+|their\s+)?(?:\S+\s+){{0,2}}?(?:stake|investment|holding|position)s?\s+in\s+(?P<obj>{NAME})"),
     ("fund_raise", rf"(?P<subj>{NAME})(?:'s|’s)?(?:\s+(?i:fund|vehicle)(?:\s+[IVX\d]+)?)?{_AUX}\s+(?:announces?\s+|reaches?\s+|reached\s+|holds?\s+|hits?\s+|achieves?\s+|achieved\s+|attains?\s+)?(?:the\s+|its\s+|a\s+)?(?:\S+\s+){{0,2}}?(?i:first|final|second|third|interim|hard|\d(?:st|nd|rd|th))\s+close\b"),
     ("fund_raise", rf"(?P<subj>{NAME}){_AUX}\s+(?:closes?|closed|raises?|raised|launches?|launched|reaches?|hits?)\s+(?:its\s+|a\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?<!to\s)(?i:fund|vehicle)\b(?!\s+(?:expansion|growth|its|the))"),
-    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:lends?|lent|extends?|extended|provides?|provided|approves?|approved|grants?|granted|arranges?|signs?|signed|disburses?)\s+(?:a\s+|an\s+)?(?:\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|debt|financing|guarantee|bond)s?\s+(?:to|for)\s+(?P<obj>{NAME})"),
-    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:secures?|secured|signs?|signed|obtains?|obtained|gets?|got|receives?|received|lands?|raises?|raised|closes?|closed|issues?|issued|obtient|obtém|lève)\s+(?:a\s+|an\s+|un\s+|une\s+|um\s+)?(?:\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|debt\s+financing|debt|bond|sukuk|notes|eurobond|prêt|financement|emprunt\s+obligataire|obligation|empréstimo|financiamento)s?\b(?:\s+from\s+(?P<obj>{NAME}))?(?:.{{0,30}}?\s+with\s+(?:the\s+)?(?P<with>{NAME}))?"),
+    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:lends?|lent|extends?|extended|provides?|provided|approves?|approved|grants?|granted|arranges?|signs?|signed|disburses?)\s+(?:a\s+|an\s+)?(?:\S+\s+){{0,8}}?(?i:loan|facility|credit\s+line|debt|financing|guarantee|bond)s?\s+(?:to|for)\s+(?P<obj>{NAME})"),
+    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:secures?|secured|signs?|signed|obtains?|obtained|gets?|got|receives?|received|lands?|raises?|raised|closes?|closed|issues?|issued|obtient|obtém|lève)\s+(?:a\s+|an\s+|un\s+|une\s+|um\s+)?(?:\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|(?<!equity\s)(?<!seed\s)(?<!growth\s)(?<!series\s)(?<!venture\s)financing|debt|bond|sukuk|notes|eurobond|prêt|financement|emprunt\s+obligataire|obligation|empréstimo|financiamento)s?\b(?:\s+from\s+(?P<obj>{NAME}))?(?:.{{0,30}}?\s+with\s+(?:the\s+)?(?P<with>{NAME}))?"),
     ("ipo", rf"(?P<subj>{NAME}){_AUX}\s+(?:lists?|listed|debuts?|debuted|files?\s+for|launches?|prices?|priced|plans?)\s+(?:its\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?:on\s+the\s+|(?i:ipo|initial\s+public\s+offering|listing))"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:leads?|led|co-leads?|co-led|anchors?)\s+(?:a\s+|an\s+|the\s+)?(?:\S+\s+){{0,5}}?(?i:round|investment|raise)\s+(?:in|into|for)\s+(?P<obj>{NAME})"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:discloses\s+|makes\s+|announces\s+|completes\s+)?(?:proposed\s+)?(?:(?:a|an|the|its|\S*\d\S*|million|billion|m|bn|equity|strategic|minority|majority|further|follow-on)\s+){{0,4}}(?i:investment|equity\s+investment)\s+in\s+(?P<obj>{NAME})"),
@@ -1008,6 +1008,22 @@ _EQUITY_EVIDENCE = re.compile(r"\b(invest\w*|funding|capital|stake|equity|round|
 _PUBLIC_SECTOR = re.compile(r"(?i)\b(government|ministry|treasury|trésor|state|federal|senate|house|parliament|court|"
                             r"police|army|military|council|municipality|county|dgtcp|gouvernement|minist[eè]re|tinubu|"
                             r"president|governor|minister|air\s+force|navy|defen[cs]e\s+force)\b")
+_AFRICAN_LENDER = re.compile(r"(?i)\b(?:afreximbank|afdb|african\s+development\s+bank|africa\s+finance\s+corporation|"
+                             r"trade\s+and\s+development\s+bank|shelter\s+afrique|boad|bdeac|development\s+bank\s+of\s+southern\s+africa|dbsa)\b")
+_DFI_LENDER = re.compile(r"(?i)\b(?:ifc|ebrd|bii|proparco|deg|fmo|norfund|finnfund|swedfund|dfc|iii?c|"
+                         r"[a-z]+\s+bank|banque\s+\w+|banco\s+\w+)\b")
+
+
+def _debt_placed_by_lender(deal_type: str, title: str, country_hint) -> bool:
+    """A loan names its African market through the lender: Afreximbank and AfDB lend only in Africa, and a named
+    lender with an African search-country hint is enough for debt, where the borrower is rarely a famous company."""
+    if deal_type != "debt_financing":
+        return False
+    if _AFRICAN_LENDER.search(title):
+        return True
+    return bool(country_hint) and bool(_DFI_LENDER.search(title))
+
+
 _EQUITY_WORDS = re.compile(r"(?i)\b(?:equity|stakes?|shares?|shareholding|seed|series|pre-?seed|valuation|round|venture|investors?)\b")
 _LENDER_SUBJECT = re.compile(r"(?i)\b(?:bank|banque|banco|bancorp|microfinance|mortgage\s+(?:bank|company))\b")
 _PROJECT_RAISE = re.compile(r"(?i)\b(?:pour\s+(?:le\s+|la\s+|l['’]\s*)?(?:projet|financement)|for\s+(?:the\s+)?(?:\S+\s+){0,3}?project"
@@ -1755,7 +1771,8 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         countries = countries_of_companies(title)
         primary_country = primary_country or (countries[0] if countries else None)
     if not countries and not (africa_source or publisher_has_african_context
-                              or re.search(r"\bafrica|\bafrique|\báfrica", text, re.IGNORECASE)):
+                              or re.search(r"\bafrica|\bafrique|\báfrica", text, re.IGNORECASE)
+                              or _debt_placed_by_lender(deal_type, title, country_hint)):
         return None
 
     # A final series numeral is not a fund name; recover the named fund from the headline.

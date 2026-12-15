@@ -150,6 +150,7 @@ them. Every error is in `attribution/errors.jsonl` with its source link.
 | `deals/build_sets.py` | Samplers (fixed seeds) |
 | `deals/extraction_items.jsonl`, `extraction_labels.jsonl` | 220 development headlines and labels |
 | `deals/heldout_extraction_items.jsonl`, `heldout_extraction_labels.jsonl` | 160 held-out headlines and labels |
+| `deals/debt_pool_items.jsonl`, `debt_pool_labels.jsonl` | 70 debt-style headlines from 10 Oct to 10 Nov 2026, AI-labelled before scoring. Development material (used to write the debt rules), not a test set. |
 | `deals/fresh_extraction_items.jsonl`, `fresh_extraction_labels.jsonl`, `results_fresh.json` | 130 headlines from the week to 15 Dec 2026, labelled by an AI annotator before scoring (not independent review), scored once with `python -m evaluation.deals.score --fresh`. Not used for tuning. Kept apart from `results.json`; the published page is unchanged. |
 | `deals/dedup_items.jsonl`, `dedup_labels.jsonl` | 100 report pairs; `_system` records what the deduplicator did |
 | `deals/identity_items.jsonl`, `identity_labels.jsonl` | 80 name pairs |

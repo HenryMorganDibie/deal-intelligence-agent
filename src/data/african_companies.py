@@ -17,7 +17,7 @@ AFRICAN_COMPANIES: dict[str, str] = {
     "Old Mutual": "ZA", "Bidvest": "ZA", "MultiChoice": "ZA", "Sibanye-Stillwater": "ZA",
     "Sibanye Stillwater": "ZA", "Impala Platinum": "ZA", "Gold Fields": "ZA", "Harmony Gold": "ZA", "Pick n Pay": "ZA",
     "Remgro": "ZA", "Mr Price": "ZA", "Tiger Brands": "ZA", "Aspen Pharmacare": "ZA", "Growthpoint": "ZA",
-    "Exxaro": "ZA", "Kumba Iron Ore": "ZA",
+    "Exxaro": "ZA", "Kumba Iron Ore": "ZA", "Yoco": "ZA",
     # Nigeria
     "Dangote": "NG", "Access Bank": "NG", "Access Holdings": "NG", "Zenith Bank": "NG", "GTCO": "NG",
     "Guaranty Trust": "NG", "UBA": "NG", "FirstHoldCo": "NG", "First HoldCo": "NG", "Seplat": "NG", "Oando": "NG",

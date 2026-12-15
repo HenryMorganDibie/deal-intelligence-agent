@@ -21,3 +21,19 @@ def test_equity_wording_keeps_equity():
     assert d and d["deal_type"] == "equity_funding"
     d = _x("Moniepoint raises $110 million from investors")
     assert d and d["deal_type"] == "equity_funding"
+
+
+def test_company_loan_headlines_are_found_as_debt():
+    for title, target in [
+        ("Yoco secures R1.6bn credit facility from Victory Park Capital", "Yoco"),
+        ("Horizon Egypt secures EGP 15.5bn financing from NBE, Ajman Bank for SA’ADA New Cairo", "Horizon Egypt"),
+        ("EBRD Provides $265 Million Loan for Nefer Minya Solar", "Nefer Minya Solar"),
+    ]:
+        d = dl.extract_deal(title, "", published="2026-11-05", publisher="x", url="", country_hint="EG",
+                            africa_source=False, rates=lambda c, y: None)
+        assert d and d["deal_type"] == "debt_financing" and d["target"] == target, title
+
+
+def test_seed_financing_is_not_debt():
+    d = _x("Nigerian fintech Paylode secures $2m seed financing")
+    assert not d or d["deal_type"] == "equity_funding"
