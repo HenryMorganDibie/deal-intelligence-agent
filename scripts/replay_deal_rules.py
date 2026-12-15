@@ -11,7 +11,6 @@ Two checks per visible, unreviewed record:
 Exit status: 1 when pending_rules is not empty, otherwise 0. The summary is written to GITHUB_STEP_SUMMARY."""
 from __future__ import annotations
 
-import json
 import os
 import sys
 
