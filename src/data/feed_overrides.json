@@ -1,13 +1,13 @@
 {
+  "Business Daily Africa": {
+    "url": "https://news.google.com/rss/search?q=site%3Abusinessdailyafrica.com%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
+    "since": "2026-12-15",
+    "reason": "preferred feed: HTTPStatusError 404"
+  },
   "Launch Base Africa": {
     "url": "https://news.google.com/rss/search?q=site%3Alaunchbaseafrica.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
     "since": "2026-12-14",
     "reason": "preferred feed: ConnectError"
-  },
-  "The Big Deal": {
-    "url": "https://news.google.com/rss/search?q=site%3Athebigdeal.substack.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
-    "since": "2026-12-11",
-    "reason": "preferred feed: HTTPStatusError 403"
   },
   "The East African": {
     "url": "https://news.google.com/rss/search?q=site%3Atheeastafrican.co.ke%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
@@ -18,6 +18,16 @@
     "url": "https://news.google.com/rss/search?q=site%3Athereporterethiopia.com%20when%3A2d&hl=en-ET&gl=ET&ceid=ET:en",
     "since": "2026-12-14",
     "reason": "preferred feed: HTTPStatusError 304"
+  },
+  "Ventureburn": {
+    "url": "https://news.google.com/rss/search?q=site%3Aventureburn.com%20when%3A2d&hl=en-ZA&gl=ZA&ceid=ZA:en",
+    "since": "2026-12-15",
+    "reason": "preferred feed: no items"
+  },
+  "WeeTracker": {
+    "url": "https://weetracker.com/rss",
+    "since": "2026-12-15",
+    "reason": "preferred feed: ReadTimeout"
   },
   "Zambia Daily Mail": {
     "url": "https://news.google.com/rss/search?q=site%3Adaily-mail.co.zm%20when%3A2d&hl=en-ZM&gl=ZM&ceid=ZM:en",
