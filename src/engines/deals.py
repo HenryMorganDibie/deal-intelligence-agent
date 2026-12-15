@@ -708,7 +708,9 @@ def reclassify(deal: dict) -> Optional[dict]:
     # An investment opportunity is a solicitation, not a transaction: its subject is often a project, a sector or a
     # country ("Uganda woos Dangote to invest in oil refining"), which the company-name rules below would exclude.
     if is_investment_opportunity(deal):
-        return None
+        # Only the not-a-transaction checks of the review apply (commentary, guide, roundup, enthronement).
+        from src.engines import deal_quality
+        return deal_quality.review(deal)
     # Prose caught by a deal verb ("Don't Sell Your Votes", "He Acquires Porsche") is not a transaction; a
     # question word in front of a real party ("Why TGI Sold Chivita") is dropped and the record kept.
     parties_fix: dict = {}
@@ -2885,6 +2887,9 @@ _LEADING_VERB = re.compile(r"(?i)^(?:acquire|acquires|buy|buys|sell|sells|to|ceo
                            r"(?:sell\s+)?stake\s+(?:in|to)|additional\s+shares\s+in|unit\s+of|subsidiary\s+of|"
                            r"(?:last\s+)?tranche\s+of|proportion\s+of)\s+(?=\S)")
 _ASSET_TAIL = re.compile(r"\s+(?:Assets?|Business|Unit|Subsidiary|Shares|Arm|Operations|Portfolio|Division)$")
+# What is left after the tail must name an owner: "Overseas Assets" is not "Overseas".
+_GENERIC_OWNER = {"overseas", "local", "foreign", "domestic", "international", "regional", "other", "offshore",
+                  "onshore", "its", "his", "her", "their", "non-core", "core", "remaining", "african"}
 _CORPORATE_TAIL = re.compile(r"(?i)\b(?:group|holdings?|bank|petroleum|cement|ltd|limited|plc|energy|industries|"
                              r"education|capital|telecom|insurance|airways|mining|resources|foods?|breweries|motors)$")
 # Words that make a phrase a sentence whatever else it holds ("... amid rising demand", "vows investment").
@@ -2957,7 +2962,7 @@ def clean_company_name(name: Optional[str]) -> Optional[str]:
         if words and words[0][:1].isupper() and not _LEGAL.match(words[0]) and words[0].lower() not in ("of", "and") \
                 and is_company_name(tail) and not _is_place(tail):
             n = tail
-    if (cut := _ASSET_TAIL.sub("", n)) != n and is_company_name(cut):
+    if (cut := _ASSET_TAIL.sub("", n)) != n and is_company_name(cut) and cut.strip().lower() not in _GENERIC_OWNER:
         n = cut                                                              # "Africell Uganda Assets"
     return n.strip() or None
 

@@ -358,3 +358,24 @@ def test_stored_real_funding_with_a_named_funder_is_kept():
     from src.engines import deal_quality
     out = deal_quality.review(_stored("Twiga Foods gets $30m to expand", target="Twiga Foods", investors=["Fund A"]))
     assert not out or "excluded" not in out
+
+
+def test_commentary_stored_as_an_opportunity_is_excluded():
+    from src.engines import deals
+    d = {"id": "o1", "record_type": "investment_opportunity", "deal_type": "investment_opportunity",
+         "headline": "Nigeria’s oil and gas licensing round must be judged by wells, not winners",
+         "target": "Nigeria’s oil and gas licensing round must be judged by wells, not winners"}
+    assert "commentary" in (deals.reclassify(d) or {}).get("excluded", "")
+
+
+def test_a_real_opportunity_is_left_alone():
+    from src.engines import deals
+    d = {"id": "o2", "record_type": "investment_opportunity", "deal_type": "investment_opportunity",
+         "headline": "Uganda woos Dangote to invest in oil refining", "target": "Uganda"}
+    assert deals.reclassify(d) is None
+
+
+def test_generic_word_before_assets_is_not_an_owner():
+    from src.engines import deals
+    assert deals.clean_company_name("Overseas Assets") == "Overseas Assets"
+    assert deals.clean_company_name("Africell Uganda Assets") == "Africell Uganda"
