@@ -62,7 +62,7 @@ def _slice(rows: list[dict], key: Callable[[dict], str], metric: Callable[[list[
 
 def _raw_headlines(prefix: str = "") -> dict[str, dict]:
     """The stored feed records, so the extractor gets exactly the inputs it gets in production."""
-    root = HERE.parents[1] / "data" / ("headlines_fresh.jsonl" if prefix == "fresh_" else "headlines.jsonl")
+    root = HERE.parents[1] / "data" / {"fresh_": "headlines_fresh.jsonl", "fresh2_": "headlines_fresh2.jsonl"}.get(prefix, "headlines.jsonl")
     out: dict[str, dict] = {}
     for line in root.open():
         r = json.loads(line)
@@ -351,16 +351,16 @@ def main() -> dict:
     return results
 
 
-def fresh_main() -> dict:
+def fresh_main(prefix: str = "fresh_", pop_ext: int = 131, pop_rej: int = 1288) -> dict:
     """Score the fresh sample once. Written to results_fresh.json; published results.json is not touched.
 
     The sample is stratified (extracted vs deal-like rejected), so recall is re-weighted to the population sizes.
     """
-    res, errs = extraction("fresh_")
-    items = {i["item_id"]: i for i in _load("fresh_extraction_items.jsonl")}
-    raw = _raw_headlines("fresh_")
+    res, errs = extraction(prefix)
+    items = {i["item_id"]: i for i in _load(f"{prefix}extraction_items.jsonl")}
+    raw = _raw_headlines(prefix)
     k_pos = n_ext = k_fn = n_rej = 0
-    for g in _load("fresh_extraction_labels.jsonl"):
+    for g in _load(f"{prefix}extraction_labels.jsonl"):
         it = items[g["item_id"]]
         r = raw.get(it["title"], {})
         d = dl.extract_deal(it["title"], r.get("snippet", ""), published=it.get("date"), publisher=it.get("publisher") or "",
@@ -372,7 +372,6 @@ def fresh_main() -> dict:
         else:
             n_rej += 1
             k_fn += bool(g["is_transaction"])
-    pop_ext, pop_rej = 131, 1288
     prec = wilson(k_pos, n_ext)
     miss = wilson(k_fn, n_rej)
     def recall(p_ok: float, p_miss: float) -> float:
@@ -388,15 +387,15 @@ def fresh_main() -> dict:
     }
     res["labels"] = ("Labelled by an AI annotator from headline text, before scoring (labels committed first), "
                      "not independent human review. Extractor frozen at the commit scored; errors not used to tune.")
-    (HERE / "results_fresh.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
-    (HERE / "errors_fresh.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False, default=str) + "\n" for e in errs))
+    (HERE / f"results_{prefix.rstrip(chr(95))}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
+    (HERE / f"errors_{prefix.rstrip(chr(95))}.jsonl").write_text("".join(json.dumps(e, ensure_ascii=False, default=str) + "\n" for e in errs))
     return res
 
 
 if __name__ == "__main__":
     import sys
-    if "--fresh" in sys.argv:
-        out = fresh_main()
+    if "--fresh" in sys.argv or "--fresh2" in sys.argv:
+        out = fresh_main("fresh2_", 209, 1486) if "--fresh2" in sys.argv else fresh_main()
         print(json.dumps({"precision": out["detection"]["all"]["precision"], "stratified_recall": out["stratified_recall"],
                           "complete": out["fields"]["fully_correct_record"]}, indent=1))
         raise SystemExit(0)

@@ -1,0 +1,655 @@
+{
+ "items": 130,
+ "gold_transactions": 94,
+ "sample": "120 headlines the extractor turned into a deal and 40 it rejected that contain transaction vocabulary, drawn at random (seed 20261015) from stored raw headlines, excluding the development set; built after the development-set fixes and never used to tune.",
+ "note_on_recall": "Recall here is measured on a sample enriched for rejected deal-like headlines; it is a measure of misses among plausible candidates, not of coverage of all deals that happened.",
+ "detection": {
+  "all": {
+   "n": 130,
+   "precision": {
+    "value": 0.89,
+    "low": 0.814,
+    "high": 0.937,
+    "k": 89,
+    "n": 100
+   },
+   "recall": {
+    "value": 0.947,
+    "low": 0.881,
+    "high": 0.977,
+    "k": 89,
+    "n": 94
+   }
+  },
+  "high_confidence_labels": {
+   "n": 85,
+   "precision": {
+    "value": 0.937,
+    "low": 0.848,
+    "high": 0.975,
+    "k": 59,
+    "n": 63
+   },
+   "recall": {
+    "value": 0.967,
+    "low": 0.888,
+    "high": 0.991,
+    "k": 59,
+    "n": 61
+   }
+  },
+  "by_language": {
+   "en": {
+    "n": 113,
+    "precision": {
+     "value": 0.89,
+     "low": 0.809,
+     "high": 0.939,
+     "k": 81,
+     "n": 91
+    },
+    "recall": {
+     "value": 0.942,
+     "low": 0.871,
+     "high": 0.975,
+     "k": 81,
+     "n": 86
+    }
+   },
+   "fr": {
+    "n": 12,
+    "precision": {
+     "value": 0.889,
+     "low": 0.565,
+     "high": 0.98,
+     "k": 8,
+     "n": 9
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.676,
+     "high": 1.0,
+     "k": 8,
+     "n": 8
+    }
+   },
+   "pt": {
+    "n": 5,
+    "precision": null,
+    "recall": null
+   }
+  },
+  "by_country": {
+   "other": {
+    "n": 36,
+    "precision": {
+     "value": 0.773,
+     "low": 0.566,
+     "high": 0.899,
+     "k": 17,
+     "n": 22
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.816,
+     "high": 1.0,
+     "k": 17,
+     "n": 17
+    }
+   },
+   "unknown": {
+    "n": 24,
+    "precision": {
+     "value": 0.773,
+     "low": 0.566,
+     "high": 0.899,
+     "k": 17,
+     "n": 22
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.816,
+     "high": 1.0,
+     "k": 17,
+     "n": 17
+    }
+   },
+   "EG": {
+    "n": 21,
+    "precision": {
+     "value": 1.0,
+     "low": 0.832,
+     "high": 1.0,
+     "k": 19,
+     "n": 19
+    },
+    "recall": {
+     "value": 0.905,
+     "low": 0.711,
+     "high": 0.973,
+     "k": 19,
+     "n": 21
+    }
+   },
+   "NG": {
+    "n": 19,
+    "precision": {
+     "value": 1.0,
+     "low": 0.824,
+     "high": 1.0,
+     "k": 18,
+     "n": 18
+    },
+    "recall": {
+     "value": 0.947,
+     "low": 0.754,
+     "high": 0.991,
+     "k": 18,
+     "n": 19
+    }
+   },
+   "ZA": {
+    "n": 9,
+    "precision": {
+     "value": 1.0,
+     "low": 0.61,
+     "high": 1.0,
+     "k": 6,
+     "n": 6
+    },
+    "recall": {
+     "value": 0.857,
+     "low": 0.487,
+     "high": 0.974,
+     "k": 6,
+     "n": 7
+    }
+   },
+   "GH": {
+    "n": 9,
+    "precision": {
+     "value": 1.0,
+     "low": 0.51,
+     "high": 1.0,
+     "k": 4,
+     "n": 4
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.51,
+     "high": 1.0,
+     "k": 4,
+     "n": 4
+    }
+   },
+   "UG": {
+    "n": 4,
+    "precision": {
+     "value": 0.667,
+     "low": 0.208,
+     "high": 0.939,
+     "k": 2,
+     "n": 3
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.342,
+     "high": 1.0,
+     "k": 2,
+     "n": 2
+    }
+   },
+   "MA": {
+    "n": 4,
+    "precision": {
+     "value": 1.0,
+     "low": 0.51,
+     "high": 1.0,
+     "k": 4,
+     "n": 4
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.51,
+     "high": 1.0,
+     "k": 4,
+     "n": 4
+    }
+   },
+   "KE": {
+    "n": 4,
+    "precision": {
+     "value": 1.0,
+     "low": 0.342,
+     "high": 1.0,
+     "k": 2,
+     "n": 2
+    },
+    "recall": {
+     "value": 0.667,
+     "low": 0.208,
+     "high": 0.939,
+     "k": 2,
+     "n": 3
+    }
+   }
+  },
+  "by_publisher": {
+   "other": {
+    "n": 96,
+    "precision": {
+     "value": 0.855,
+     "low": 0.753,
+     "high": 0.919,
+     "k": 59,
+     "n": 69
+    },
+    "recall": {
+     "value": 0.922,
+     "low": 0.83,
+     "high": 0.966,
+     "k": 59,
+     "n": 64
+    }
+   },
+   "Tech In Africa": {
+    "n": 9,
+    "precision": {
+     "value": 1.0,
+     "low": 0.701,
+     "high": 1.0,
+     "k": 9,
+     "n": 9
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.701,
+     "high": 1.0,
+     "k": 9,
+     "n": 9
+    }
+   },
+   "Launch Base Africa": {
+    "n": 8,
+    "precision": {
+     "value": 1.0,
+     "low": 0.676,
+     "high": 1.0,
+     "k": 8,
+     "n": 8
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.676,
+     "high": 1.0,
+     "k": 8,
+     "n": 8
+    }
+   },
+   "WeeTracker": {
+    "n": 5,
+    "precision": {
+     "value": 1.0,
+     "low": 0.566,
+     "high": 1.0,
+     "k": 5,
+     "n": 5
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.566,
+     "high": 1.0,
+     "k": 5,
+     "n": 5
+    }
+   },
+   "Wamda": {
+    "n": 3,
+    "precision": {
+     "value": 1.0,
+     "low": 0.438,
+     "high": 1.0,
+     "k": 3,
+     "n": 3
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.438,
+     "high": 1.0,
+     "k": 3,
+     "n": 3
+    }
+   },
+   "Business Insider Africa": {
+    "n": 3,
+    "precision": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.793,
+     "k": 0,
+     "n": 1
+    },
+    "recall": null
+   },
+   "Billionaires.Africa": {
+    "n": 2,
+    "precision": {
+     "value": 1.0,
+     "low": 0.207,
+     "high": 1.0,
+     "k": 1,
+     "n": 1
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.207,
+     "high": 1.0,
+     "k": 1,
+     "n": 1
+    }
+   },
+   "We are Tech": {
+    "n": 2,
+    "precision": {
+     "value": 1.0,
+     "low": 0.342,
+     "high": 1.0,
+     "k": 2,
+     "n": 2
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.342,
+     "high": 1.0,
+     "k": 2,
+     "n": 2
+    }
+   },
+   "The Nation Newspaper": {
+    "n": 2,
+    "precision": {
+     "value": 1.0,
+     "low": 0.342,
+     "high": 1.0,
+     "k": 2,
+     "n": 2
+    },
+    "recall": {
+     "value": 1.0,
+     "low": 0.342,
+     "high": 1.0,
+     "k": 2,
+     "n": 2
+    }
+   }
+  }
+ },
+ "fields": {
+  "n_records": 89,
+  "all": {
+   "deal_type": {
+    "value": 0.831,
+    "low": 0.74,
+    "high": 0.895,
+    "k": 74,
+    "n": 89
+   },
+   "stage (announced / completed / rumoured)": {
+    "value": 0.73,
+    "low": 0.63,
+    "high": 0.812,
+    "k": 65,
+    "n": 89
+   },
+   "target": {
+    "value": 0.933,
+    "low": 0.861,
+    "high": 0.969,
+    "k": 83,
+    "n": 89
+   },
+   "buyer, lead investor or lender": {
+    "value": 0.791,
+    "low": 0.648,
+    "high": 0.886,
+    "k": 34,
+    "n": 43
+   },
+   "amount disclosed or not": {
+    "value": 0.989,
+    "low": 0.939,
+    "high": 0.998,
+    "k": 88,
+    "n": 89
+   },
+   "amount and currency (when disclosed)": {
+    "value": 0.984,
+    "low": 0.913,
+    "high": 0.997,
+    "k": 60,
+    "n": 61
+   },
+   "stake %": {
+    "value": 0.857,
+    "low": 0.487,
+    "high": 0.974,
+    "k": 6,
+    "n": 7
+   },
+   "country": {
+    "value": 0.847,
+    "low": 0.747,
+    "high": 0.912,
+    "k": 61,
+    "n": 72
+   }
+  },
+  "high_confidence_labels": {
+   "deal_type": {
+    "value": 0.864,
+    "low": 0.755,
+    "high": 0.93,
+    "k": 51,
+    "n": 59
+   },
+   "stage (announced / completed / rumoured)": {
+    "value": 0.763,
+    "low": 0.64,
+    "high": 0.853,
+    "k": 45,
+    "n": 59
+   },
+   "target": {
+    "value": 0.983,
+    "low": 0.91,
+    "high": 0.997,
+    "k": 58,
+    "n": 59
+   },
+   "buyer, lead investor or lender": {
+    "value": 0.955,
+    "low": 0.782,
+    "high": 0.992,
+    "k": 21,
+    "n": 22
+   },
+   "amount disclosed or not": {
+    "value": 1.0,
+    "low": 0.939,
+    "high": 1.0,
+    "k": 59,
+    "n": 59
+   },
+   "amount and currency (when disclosed)": {
+    "value": 1.0,
+    "low": 0.904,
+    "high": 1.0,
+    "k": 36,
+    "n": 36
+   },
+   "stake %": {
+    "value": 0.8,
+    "low": 0.376,
+    "high": 0.964,
+    "k": 4,
+    "n": 5
+   },
+   "country": {
+    "value": 0.818,
+    "low": 0.68,
+    "high": 0.905,
+    "k": 36,
+    "n": 44
+   }
+  },
+  "fully_correct_record": {
+   "value": 0.472,
+   "low": 0.372,
+   "high": 0.575,
+   "k": 42,
+   "n": 89
+  },
+  "by_deal_type": {
+   "equity_funding": {
+    "value": 0.556,
+    "low": 0.396,
+    "high": 0.705,
+    "k": 20,
+    "n": 36
+   },
+   "debt_financing": {
+    "value": 0.278,
+    "low": 0.125,
+    "high": 0.509,
+    "k": 5,
+    "n": 18
+   },
+   "acquisition": {
+    "value": 0.312,
+    "low": 0.142,
+    "high": 0.556,
+    "k": 5,
+    "n": 16
+   },
+   "fund_raise": {
+    "value": 0.7,
+    "low": 0.397,
+    "high": 0.892,
+    "k": 7,
+    "n": 10
+   },
+   "ipo": {
+    "value": 0.571,
+    "low": 0.25,
+    "high": 0.842,
+    "k": 4,
+    "n": 7
+   },
+   "exit": {
+    "value": 0.5,
+    "low": 0.095,
+    "high": 0.905,
+    "k": 1,
+    "n": 2
+   }
+  },
+  "by_country": {
+   "EG": {
+    "value": 0.579,
+    "low": 0.363,
+    "high": 0.769,
+    "k": 11,
+    "n": 19
+   },
+   "NG": {
+    "value": 0.278,
+    "low": 0.125,
+    "high": 0.509,
+    "k": 5,
+    "n": 18
+   },
+   "unknown": {
+    "value": 0.647,
+    "low": 0.413,
+    "high": 0.827,
+    "k": 11,
+    "n": 17
+   },
+   "other": {
+    "value": 0.529,
+    "low": 0.31,
+    "high": 0.738,
+    "k": 9,
+    "n": 17
+   },
+   "ZA": {
+    "value": 0.5,
+    "low": 0.188,
+    "high": 0.812,
+    "k": 3,
+    "n": 6
+   },
+   "MA": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.49,
+    "k": 0,
+    "n": 4
+   },
+   "GH": {
+    "value": 0.25,
+    "low": 0.046,
+    "high": 0.699,
+    "k": 1,
+    "n": 4
+   },
+   "UG": {
+    "value": 1.0,
+    "low": 0.342,
+    "high": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "KE": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.658,
+    "k": 0,
+    "n": 2
+   }
+  },
+  "by_language": {
+   "en": {
+    "value": 0.469,
+    "low": 0.364,
+    "high": 0.577,
+    "k": 38,
+    "n": 81
+   },
+   "fr": {
+    "value": 0.5,
+    "low": 0.215,
+    "high": 0.785,
+    "k": 4,
+    "n": 8
+   }
+  }
+ },
+ "stratified_recall": {
+  "population": {
+   "extracted": 209,
+   "deal_like_rejected": 1486
+  },
+  "sample": {
+   "extracted": 100,
+   "deal_like_rejected": 30
+  },
+  "estimate": 0.428,
+  "interval_95": [
+   0.254,
+   0.644
+  ],
+  "note": "Headline-level recall among deal-like headlines. One deal is often reported by several outlets, so deal-level recall is higher than this figure."
+ },
+ "labels": "Labelled by an AI annotator from headline text, before scoring (labels committed first), not independent human review. Extractor frozen at the commit scored; errors not used to tune."
+}
