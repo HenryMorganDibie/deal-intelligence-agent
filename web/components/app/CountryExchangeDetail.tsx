@@ -67,7 +67,7 @@ export function CountryExchangeDetail({ code }: { code: string }) {
                     <Link key={s.sector} href={`/markets/screener?exchange=${v.exchange}&sector=${encodeURIComponent(s.sector)}`}
                       className="flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-[0.8125rem] hover:underline"
                       style={{ background: heat(s.chg_1d, 0.05) }}>
-                      <span className="truncate">{s.sector} <span className="text-[color:var(--dim)]">· {s.shares} share{s.shares === 1 ? "" : "s"}{s.share_of_cap != null ? ` · ${Math.round(s.share_of_cap * 100)}% of value` : ""}</span></span>
+                      <span className="truncate">{s.sector} <span className="text-[color:var(--muted)]">· {s.shares} share{s.shares === 1 ? "" : "s"}{s.share_of_cap != null ? ` · ${Math.round(s.share_of_cap * 100)}% of value` : ""}</span></span>
                       <span className="shrink-0 tabular-nums">{pct(s.chg_1d, 2)} <span className="text-[color:var(--muted)]">/ {pct(s.ytd_usd, 0)} · {s.mcap_usd ? `$${compact(s.mcap_usd)}` : "no cap"}</span></span>
                     </Link>
                   ))}

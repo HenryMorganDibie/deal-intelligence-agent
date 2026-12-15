@@ -134,7 +134,7 @@ export default function NgxWeekPage() {
             {w.sectors!.map((s) => (
               <Link key={s.sector} href={`/markets/screener?exchange=ngx&sector=${encodeURIComponent(s.sector)}`}
                 className="flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-[0.8125rem] hover:underline" style={{ background: heat(s.weekly, 0.1) }}>
-                <span>{s.sector} <span className="text-[color:var(--dim)]">· {s.shares} shares{s.share_of_cap != null ? ` · ${Math.round(s.share_of_cap * 100)}% of value` : ""}</span></span>
+                <span>{s.sector} <span className="text-[color:var(--muted)]">· {s.shares} shares{s.share_of_cap != null ? ` · ${Math.round(s.share_of_cap * 100)}% of value` : ""}</span></span>
                 <span className="tabular-nums">{pct(s.weekly, 2)}</span>
               </Link>
             ))}
