@@ -8,7 +8,7 @@
 **Developer documentation:** [deal-intelligence.app/developers](https://deal-intelligence.app/developers)  
 **API:** [api.deal-intelligence.app](https://api.deal-intelligence.app)
 
-At the time of writing the public platform indexes more than 4,300 deals across 53 African countries, scores 54 countries on World Bank-backed macro indicators, and monitors 49 news feeds plus 48 private-equity, development-finance and regulator sources. The live [platform page](https://deal-intelligence.app/platform) carries current counts; treat the figures here as a snapshot.
+At the time of writing the public platform indexes more than 4,300 deals across 53 African countries, scores 54 countries on World Bank-backed macro indicators, and monitors 53 news feeds plus 48 private-equity, development-finance and regulator sources. The live [platform page](https://deal-intelligence.app/platform) carries current counts; treat the figures here as a snapshot.
 
 Built for private-equity and venture-capital firms, development finance institutions, investment and credit analysts, research teams, asset managers, and corporate-finance teams.
 
