@@ -35,7 +35,6 @@ const FALLBACK_SIGNALS = [
 
 type View = {
   date: string;
-  command: string;
   steps: { label: string; detail: string }[];
   signals: {
     type: string;
@@ -54,7 +53,6 @@ function view(b: ShowcaseBrief | null | undefined): View {
   if (!b || !b.signal_count) {
     return {
       date: "1 Nov 2026",
-      command: 'python main.py analyse --company "MTN Nigeria" --ticker MTNN.LG',
       steps: FALLBACK_STEPS,
       signals: FALLBACK_SIGNALS,
       dropped: null, // Static fallback headlines have no live source/date validation.
@@ -64,7 +62,6 @@ function view(b: ShowcaseBrief | null | undefined): View {
   const filings = b.filings ? `${plural(b.filings, "filing")} · ` : "";
   return {
     date: shortDate(b.created_at),
-    command: `python main.py analyse --company "${b.company}"${b.ticker ? ` --ticker ${b.ticker}` : ""}`,
     steps: [
       { label: "Collect", detail: `${filings}${plural(b.news, "news item")}` },
       {
@@ -96,7 +93,7 @@ function view(b: ShowcaseBrief | null | undefined): View {
 }
 
 export function HeroBrief({ brief = null }: { brief?: ShowcaseBrief | null }) {
-  const { date, command, steps: STEPS, signals: SIGNALS, dropped, href } = view(brief);
+  const { date, steps: STEPS, signals: SIGNALS, dropped, href } = view(brief);
   const total = STEPS.length;
   const [step, setStep] = useState(total + 1);
 
@@ -125,16 +122,12 @@ export function HeroBrief({ brief = null }: { brief?: ShowcaseBrief | null }) {
         </div>
         <span className="tag">
           <span aria-hidden className="pulse-dot h-1 w-1 rounded-full bg-verified" />
-          Live run · {date}
+          Latest brief · {date}
         </span>
       </div>
 
       <div className="px-4 pb-5 pt-4 sm:px-5">
-        <p className={`kbd text-[0.8125rem] text-[color:var(--muted)] ${done ? "" : "caret"}`}>
-          <span className="text-verified">$</span> {command}
-        </p>
-
-        <ol className="mt-4 space-y-1.5" aria-label="Pipeline progress">
+        <ol className="space-y-1.5" aria-label="Pipeline progress">
           {STEPS.map((s, i) => {
             const state = step > i ? "done" : step === i ? "active" : "idle";
             return (
