@@ -1113,12 +1113,97 @@ def parse_rbm_policy(page: str) -> Optional[dict]:
 
 def parse_bon_repo(page: str) -> Optional[dict]:
     """Namibia: the latest Monetary Policy Committee announcement on the Bank of Namibia's home page."""
-    m = re.search(r"Repo Rate [A-Za-z0-9 ]*? (?:to|at) ([\d.]+) Percent.{0,40}?On (?:\d{1,2} and )?(\d{1,2}) ([A-Z][a-z]+) (\d{4})",
+    # "Repo Rate Increased by 25 Basis Points to 7.00 Percent On 26 and 27 October 2026" and
+    # "Repo Rate Maintained at 7.00 Percent On the 7th and 8th of December 2026": the last day of the meeting is the decision.
+    day = r"\d{1,2}(?:st|nd|rd|th)?"
+    m = re.search(rf"Repo Rate [A-Za-z0-9 ]*? (?:to|at) ([\d.]+) Percent.{{0,40}}?On (?:the )?(?:{day} and )?(\d{{1,2}})(?:st|nd|rd|th)? (?:of )?([A-Z][a-z]+) (\d{{4}})",
                   _page_text(page))
     if not m:
         return None
     when = datetime.strptime(f"{m.group(2)} {m.group(3)} {m.group(4)}", "%d %B %Y").date().isoformat()
     return _rate("NA", _num(m.group(1)), when, "decision", "Bank of Namibia", BON_HOME)
+
+
+SARB_STATEMENT = ("https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/"
+                  "monetary-policy-statements/{year}/{month}")
+_SARB_MEETINGS = ((11, "november"), (9, "september"), (7, "july"), (5, "may"), (3, "march"), (1, "january"))
+_MONTH_NUMBER = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                              "september", "october", "november", "december"], 1)}
+
+
+def _en_date(day: str, month: str, year: str) -> Optional[str]:
+    num = _MONTH_NUMBER.get(month.lower())
+    try:
+        return date(int(year), num, int(day)).isoformat() if num else None
+    except ValueError:
+        return None
+
+
+def parse_sarb_statement(page: str, previous: Optional[str] = None) -> Optional[dict]:
+    """South Africa: the policy rate on the SARB's latest Monetary Policy Committee statement page. The page does not
+    state the meeting day; the previous statement's "Next due" date is that day, so it is used when it is present."""
+    text = _page_text(page)
+    m = re.search(r"Current SARB Policy Rate \(SPR\)\s*([\d.]+)\s*%", text)
+    if not m:
+        return None
+    when = None
+    if previous:
+        due = re.search(r"Current SARB Policy Rate \(SPR\)\s*[\d.]+\s*%\s*Next due:\s*(\d{1,2}) ([A-Z][a-z]+) (\d{4})", _page_text(previous))
+        if due and due.group(2).lower() in _MONTH_NUMBER:
+            when = _en_date(due.group(1), due.group(2), due.group(3))
+    return _rate("ZA", _num(m.group(1)), when, "decision", "South African Reserve Bank", SARB_PAGE)
+
+
+def _sarb_statement(get, today: date) -> Optional[dict]:
+    """The two newest statement pages (a meeting in January, March, May, July, September or November), newest first."""
+    pages: list[str] = []
+    for year in (today.year, today.year - 1):
+        for number, name in _SARB_MEETINGS:
+            if year == today.year and number > today.month:
+                continue
+            r = get(SARB_STATEMENT.format(year=year, month=name))
+            if r is not None and "Current SARB Policy Rate" in r.text:
+                pages.append(r.text)
+            if len(pages) == 2:
+                break
+        if len(pages) == 2:
+            break
+    if not pages:
+        raise AttributeError("'NoneType' object has no attribute 'text'")        # reported with the reason the fetch gave
+    return parse_sarb_statement(pages[0], pages[1] if len(pages) > 1 else None)
+
+
+BOT_HOME = "https://www.bot.go.tz"
+BOT_MPC_LIST = BOT_HOME + "/Publications/Filter/49"
+_BOT_REPORT = re.compile(r'href="(/Publications/Regular/Monetary policy report/[a-z]{2}/(\d{8})\d+\.pdf)"')
+
+
+def newest_bot_report(page: str) -> Optional[str]:
+    """The path of the newest Monetary Policy Report on the Bank of Tanzania's list (file names start with the date)."""
+    found = _BOT_REPORT.findall(page or "")
+    return max(found, key=lambda x: x[1])[0] if found else None
+
+
+def parse_bot_cbr(text: str) -> Optional[dict]:
+    """Tanzania: the Central Bank Rate the MPC set at its latest meeting, as the Monetary Policy Report states it."""
+    t = re.sub(r"\s+", " ", text or "")
+    m = re.search(r"met on (\d{1,2})(?:st|nd|rd|th)? ([A-Z][a-z]+) (\d{4}) and decided to (?:maintain|keep|retain|raise|increase|"
+                  r"lower|reduce|cut) (?:the )?Central Bank Rate \(CBR\)(?: from [\d.]+ percent)? (?:at|to) ([\d.]+) percent", t)
+    if not m or m.group(2).lower() not in _MONTH_NUMBER:
+        return None
+    return _rate("TZ", _num(m.group(4)), _en_date(m.group(1), m.group(2), m.group(3)), "decision", "Bank of Tanzania", BOT_MPC_LIST)
+
+
+def _bot_cbr(get) -> Optional[dict]:
+    from urllib.parse import quote
+    path = newest_bot_report(get(BOT_MPC_LIST).text)
+    if not path:
+        return None
+    import io
+    from pypdf import PdfReader
+    pdf = get(BOT_HOME + quote(path))
+    reader = PdfReader(io.BytesIO(pdf.content))
+    return parse_bot_cbr(" ".join((reader.pages[i].extract_text() or "") for i in range(min(8, len(reader.pages)))))
 
 
 def _fr_date(day: str, month: str, year: str) -> Optional[str]:
@@ -1186,6 +1271,8 @@ def build_policy_rates(client: httpx.Client, now: Optional[datetime] = None) -> 
     get = lambda url: markets._get(client, url, headers=_UA)                      # noqa: E731
     found = [
         _safe("sarb-policy", lambda: parse_sarb_policy(json_or_refused(get(SARB_RATES)))),
+        _safe("sarb-statement", lambda: _sarb_statement(get, now.date())),
+        _safe("bot-cbr", lambda: _bot_cbr(get)),
         _safe("cbk-cbr", lambda: parse_cbk_cbr((get(CBK_HOME) or get(CBK_CBR)).text)),
         _safe("cbn-mpr", lambda: parse_cbn_mpr(get(CBN_MPR).json(), today)),
         _safe("bog-mpr", lambda: parse_bog_mpr(get(BOG_HOME).text, today)),

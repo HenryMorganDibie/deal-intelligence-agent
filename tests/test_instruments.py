@@ -577,3 +577,33 @@ def test_a_newer_runner_row_replaces_a_stale_primary_row():
     blocks = {"policy_rates": {"rows": [{"country": "MA", "rate": 2.5, "date": "2026-06-01"}]},
               instruments.RUNNER_POLICY: {"rows": [{"country": "MA", "rate": 2.25, "date": "2026-12-08"}]}}
     assert instruments.merge_runner_blocks(blocks)["policy_rates"]["rows"][0]["rate"] == 2.25
+
+
+def test_namibia_reads_both_announcement_wordings():
+    a = instruments.parse_bon_repo("Repo Rate Maintained at 7.00 Percent On the 7th and 8th of December 2026, the Monetary Policy Committee (MPC)")
+    assert (a["rate"], a["date"], a["date_kind"]) == (7.0, "2026-12-08", "decision")
+    b = instruments.parse_bon_repo("Repo Rate Reduced by 25 Basis Points to 6.75 Percent On the 8th of August 2026 the MPC")
+    assert (b["rate"], b["date"]) == (6.75, "2026-08-08")
+
+
+def test_south_africa_reads_the_statement_page_and_dates_it_from_the_previous_one():
+    page = "<p>Current SARB Policy Rate (SPR) 7.25% Next due: 28 January 2027 Current Inflation Rate 5.2%</p>"
+    prev = "<p>Current SARB Policy Rate (SPR) 7.25% Next due: 19 November 2026 Current Inflation Rate 4.4%</p>"
+    za = instruments.parse_sarb_statement(page, prev)
+    assert (za["country"], za["rate"], za["date"], za["date_kind"]) == ("ZA", 7.25, "2026-11-19", "decision")
+    assert instruments.parse_sarb_statement(page)["date"] is None          # no previous page: the date is left out, not guessed
+    assert instruments.parse_sarb_statement("<p>Page not found</p>") is None
+
+
+def test_tanzania_reads_the_decision_from_the_monetary_policy_report():
+    text = ("MPC Decision The Monetary Policy Committee (MPC) met on 7th October 2026 and decided to maintain Central\\nBank Rate (CBR) at 6.25 percent. "
+            "The decision reflects").replace("\\n", "\n")
+    tz = instruments.parse_bot_cbr(text)
+    assert (tz["country"], tz["rate"], tz["date"], tz["date_kind"]) == ("TZ", 6.25, "2026-10-07", "decision")
+    up = instruments.parse_bot_cbr("The MPC met on 9th July 2026 and decided to raise the Central Bank Rate (CBR) from 5.75 percent to 6.25 percent.")
+    assert (up["rate"], up["date"]) == (6.25, "2026-07-09")
+    assert instruments.parse_bot_cbr("no decision here") is None
+    page = ('<a href="/Publications/Regular/Monetary policy report/sw/2026070908295110.pdf">a</a>'
+            '<a href="/Publications/Regular/Monetary policy report/sw/2026101312511942.pdf">b</a>')
+    assert instruments.newest_bot_report(page).endswith("2026101312511942.pdf")
+    assert instruments.newest_bot_report("<p></p>") is None
