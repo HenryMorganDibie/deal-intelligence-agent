@@ -184,15 +184,28 @@ FRESH_SEED = 20261216
 N_FRESH_EXTRACTED, N_FRESH_REJECTED = 100, 30
 
 
-def fresh() -> None:
-    """Headlines collected in the week before the draw (data/headlines_fresh.jsonl), excluding every earlier set."""
-    rng = random.Random(FRESH_SEED)
+FRESH2_SEED = 20261217
+FRESH2_WINDOW = ("2026-11-10", "2026-12-06")     # disjoint from the first fresh week and the debt pool window
+
+
+def fresh(second: bool = False) -> None:
+    """Headlines collected before the draw, excluding every earlier set.
+
+    The first sample reads data/headlines_fresh.jsonl; the second (`--fresh2`) reads data/headlines_fresh2.jsonl, keeps
+    only headlines dated inside FRESH2_WINDOW and also excludes the first fresh sample and the debt pool.
+    """
+    rng = random.Random(FRESH2_SEED if second else FRESH_SEED)
     seen = set()
-    for name in ("extraction_items.jsonl", "heldout_extraction_items.jsonl"):
+    names = ["extraction_items.jsonl", "heldout_extraction_items.jsonl"]
+    if second:
+        names += ["fresh_extraction_items.jsonl", "debt_pool_items.jsonl"]
+    for name in names:
         seen |= {re.sub(r"\W+", " ", json.loads(l)["title"].lower()).strip() for l in (HERE / name).open()}
     rows, keys = [], set()
-    for line in (ROOT / "data" / "headlines_fresh.jsonl").open():
+    for line in (ROOT / "data" / ("headlines_fresh2.jsonl" if second else "headlines_fresh.jsonl")).open():
         r = json.loads(line)
+        if second and not (FRESH2_WINDOW[0] <= (r.get("date") or "")[:10] <= FRESH2_WINDOW[1]):
+            continue
         key = re.sub(r"\W+", " ", r["title"].lower()).strip()
         if key in seen or key in keys:
             continue
@@ -207,14 +220,17 @@ def fresh() -> None:
     rejected = [r for r in rejected if _DEALISH.search(r["title"])]
     picks = rng.sample(extracted, N_FRESH_EXTRACTED) + rng.sample(rejected, N_FRESH_REJECTED)
     rng.shuffle(picks)
-    (HERE / "fresh_extraction_items.jsonl").write_text(
-        "".join(json.dumps(_item(f"f{k:03d}", r), ensure_ascii=False) + "\n" for k, r in enumerate(picks)))
+    tag, letter = ("fresh2", "g") if second else ("fresh", "f")
+    (HERE / f"{tag}_extraction_items.jsonl").write_text(
+        "".join(json.dumps(_item(f"{letter}{k:03d}", r), ensure_ascii=False) + "\n" for k, r in enumerate(picks)))
     print(f"fresh: {len(picks)} headlines drawn from {len(rows)} ({len(extracted)} extracted, {len(rejected)} deal-like rejected)")
 
 
 if __name__ == "__main__":
     import sys
-    if "--fresh" in sys.argv:
+    if "--fresh2" in sys.argv:
+        fresh(second=True)
+    elif "--fresh" in sys.argv:
         fresh()
     elif "--heldout" in sys.argv:
         heldout()
