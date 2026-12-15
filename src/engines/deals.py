@@ -1008,6 +1008,19 @@ _EQUITY_EVIDENCE = re.compile(r"\b(invest\w*|funding|capital|stake|equity|round|
 _PUBLIC_SECTOR = re.compile(r"(?i)\b(government|ministry|treasury|trésor|state|federal|senate|house|parliament|court|"
                             r"police|army|military|council|municipality|county|dgtcp|gouvernement|minist[eè]re|tinubu|"
                             r"president|governor|minister|air\s+force|navy|defen[cs]e\s+force)\b")
+_EQUITY_WORDS = re.compile(r"(?i)\b(?:equity|stakes?|shares?|shareholding|seed|series|pre-?seed|valuation|round|venture|investors?)\b")
+_LENDER_SUBJECT = re.compile(r"(?i)\b(?:bank|banque|banco|bancorp|microfinance|mortgage\s+(?:bank|company))\b")
+_PROJECT_RAISE = re.compile(r"(?i)\b(?:pour\s+(?:le\s+|la\s+|l['’]\s*)?(?:projet|financement)|for\s+(?:the\s+)?(?:\S+\s+){0,3}?project"
+                            r"|to\s+(?:fund|finance)\s+(?:the\s+)?(?:\S+\s+){0,3}?project)\b")
+
+
+def _lender_or_project_raise(subj: str, title: str) -> bool:
+    """A bank or an infrastructure project that "raises" or "secures" money is borrowing unless the headline says equity."""
+    if _EQUITY_WORDS.search(title):
+        return False
+    return bool(_LENDER_SUBJECT.search(subj or "") or _PROJECT_RAISE.search(title))
+
+
 _FUND_FOR = re.compile(r"(?i)\bfor\s+(?:its\s+|a\s+|an\s+|the\s+|new\s+)?(?:\S+\s+){0,4}?fund\b")
 _FUND_PURPOSE = re.compile(r"\bto\s+(?:back|invest\s+in|support|finance)\s+(?:\S+\s+){0,5}?"
                            r"(businesses|startups|start-ups|companies|smes|entrepreneurs|founders|ventures)\b", re.IGNORECASE)
@@ -1449,6 +1462,9 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
     backed = _BACKED.match(m.group("subj")) if m.groupdict().get("subj") else None
     if deal_type == "equity_funding" and _DEBT_WORDS.search(title) and not _ROUND.search(title):
         deal_type = "debt_financing"
+    elif deal_type == "equity_funding" and not m.groupdict().get("obj") and _lender_or_project_raise(
+            m.group("subj") if m.groupdict().get("subj") else "", title):
+        deal_type = "debt_financing"               # a bank, or a project, "raises" money by borrowing
     elif deal_type == "equity_funding" and re.search(
             r"(?i)\b(?:with|via|through|in)\s+(?:an?\s+|its\s+)?(?:\S+\s+){0,2}?(?:ipo|initial\s+public\s+offering|listing|flotation)\b"
             r"|\bahead\s+of\s+(?:an?\s+|its\s+)?(?:\S+\s+)?listing\b(?=.*\braise)", title) and not _ROUND.search(title):
