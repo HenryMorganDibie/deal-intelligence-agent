@@ -27,6 +27,7 @@ type Week = {
 };
 
 export type WeekMarket = "ngx" | "nse";
+export const WEEK_MARKETS: { key: WeekMarket; label: string }[] = [{ key: "ngx", label: "Nigeria (NGX)" }, { key: "nse", label: "Kenya (NSE)" }];
 const CONFIG: Record<WeekMarket, { label: string; exchangeName: string; adjective: string; index: string; official: boolean; calendar: boolean }> = {
   ngx: { label: "NGX", exchangeName: "the Nigerian Exchange", adjective: "Nigerian", index: "All-Share Index", official: true, calendar: false },
   nse: { label: "NSE", exchangeName: "the Nairobi Securities Exchange", adjective: "Kenyan", index: "NSE All Share Index", official: false, calendar: true },
@@ -82,7 +83,7 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
   return (
     <Container className="max-w-5xl py-10 lg:py-14">
       <MarketsTitle title={`${cfg.label} week in review`}
-        actions={w.text ? <button type="button" onClick={copy} className="btn-secondary text-sm">{copied ? "Copied" : "Copy the recap"}</button> : undefined}>
+        actions={w.text ? <button type="button" onClick={copy} className="btn btn-ghost text-sm">{copied ? "Copied" : "Copy the recap"}</button> : undefined}>
         {cfg.calendar ? `Closing prices we hold for ${cfg.exchangeName}, ${asOf(w.from)} to ${asOf(w.to)} (${w.days} closing days). ` : `The last ${w.days} trading days on ${cfg.exchangeName}, ${asOf(w.from)} to ${asOf(w.to)}. `}The routine numbers are done, so you can spend the time on what the deals mean.
       </MarketsTitle>
       {error && <ErrorNote message={error} />}

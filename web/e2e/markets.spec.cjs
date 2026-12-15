@@ -4,8 +4,7 @@ const fs = require("node:fs/promises");
 const routes = [
   "/markets",
   "/markets/screener",
-  "/markets/ngx-week",
-  "/markets/nse-week",
+  "/markets/week",
   "/markets/investments",
   "/markets/valuation",
   "/markets/model",

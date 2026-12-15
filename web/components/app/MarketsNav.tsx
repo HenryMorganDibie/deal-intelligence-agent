@@ -7,8 +7,7 @@ import type { ReactNode } from "react";
 const TABS: [string, string][] = [
   ["/markets", "Overview"],
   ["/markets/screener", "Screener"],
-  ["/markets/ngx-week", "NGX week"],
-  ["/markets/nse-week", "NSE week"],
+  ["/markets/week", "Week in review"],
   ["/markets/investments", "Funds & fixed income"],
   ["/markets/compare", "Compare"],
   ["/markets/valuation", "Valuation"],
