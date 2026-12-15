@@ -41,3 +41,16 @@ def test_listing_only_exchange_is_not_a_failure():
     rows = [{"kind": "quotes", "scope": "esx", "age_days": 0, "latest": "2026-12-15", "listed": 8, "fresh": 0}]
     errors, warnings, _ = cdf.evaluate(rows, {})
     assert errors == [] and warnings == []
+
+
+def test_stored_daily_closes_are_checked_for_age_partial_days_and_the_index_close():
+    rows = [{"kind": "closes", "scope": "nse", "latest": "2026-12-14", "age_days": 1, "listed": 74, "fresh": 74},
+            {"kind": "closes", "scope": "ngx", "latest": "2026-12-08", "age_days": 7, "listed": 148, "fresh": 148},
+            {"kind": "closes", "scope": "zzz", "latest": "2026-12-14", "age_days": 1, "listed": 80, "fresh": 5},
+            {"kind": "close_index", "scope": "nse", "latest": "2026-12-14", "age_days": 1},
+            {"kind": "close_index", "scope": "ngx", "latest": "2026-12-01", "age_days": 14}]
+    errors, _, _ = cdf.evaluate(rows)
+    assert len(errors) == 3
+    assert any(e.startswith("closes/ngx") and "7 days old" in e for e in errors)
+    assert any(e.startswith("closes/zzz") and "only 5 of the 80" in e for e in errors)
+    assert any(e.startswith("close_index/ngx") for e in errors)

@@ -21,7 +21,8 @@ KNOWN_FILE = Path(__file__).resolve().parents[1] / "src" / "data" / "feed_freshn
 
 # Longest age (days) a feed may reach before it is an error. Share quotes are recorded on weekdays, so a weekend
 # gap of up to three days is normal; four leaves room for one public holiday.
-MAX_AGE = {"quotes": 4, "indices": 4, "fx": 4, "intraday": 3}
+# "closes" and "close_index" are the stored daily closes and index closes behind the NGX and NSE week in review.
+MAX_AGE = {"quotes": 4, "indices": 4, "fx": 4, "intraday": 3, "closes": 4, "close_index": 4}
 MAX_AGE_TBILL = 14            # auctions are weekly or monthly
 MAX_AGE_OTHER = 4             # ETFs, funds, deposits
 MAX_AGE_POLICY = 7
@@ -58,7 +59,9 @@ def evaluate(rows: list[dict], known: Optional[dict[str, str]] = None) -> tuple[
         problems = []
         age, limit = row.get("age_days"), limit_for(kind, scope)
         if age is None or age > limit:
-            problems.append(f"newest snapshot is {age} days old (limit {limit}), dated {row.get('latest')}")
+            problems.append(f"newest {'close' if kind.startswith('close') else 'snapshot'} is {age} days old (limit {limit}), dated {row.get('latest')}")
+        if kind == "closes" and (row.get("listed") or 0) >= MIN_LISTED_FOR_SHARE and (row.get("fresh") or 0) < MIN_FRESH_SHARE * row["listed"]:
+            problems.append(f"the newest day, {row.get('latest')}, has closes for only {row.get('fresh')} of the {row['listed']} listings stored on a full day")
         if kind == "quotes" and scope not in LISTING_ONLY and (row.get("listed") or 0) > 0 and (row.get("fresh") or 0) == 0:
             problems.append(f"none of {row['listed']} listed shares priced in the last 7 days")
         if problems:
