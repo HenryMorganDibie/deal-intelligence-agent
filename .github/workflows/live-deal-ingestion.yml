@@ -2,7 +2,7 @@ name: Live deal ingestion
 
 on:
   schedule:
-    # Deals are refreshed twice a day by scheduled-api-jobs.yml (04:11 and 15:11 UTC). This run is the nightly
+    # Deals are refreshed twice a day on the Hetzner host (di-market-ingest.timer, 04:11 and 16:11 UTC). This run is the nightly
     # maintenance pass, run on GitHub's runner rather than as a Vercel function:
     # it re-scans the rolling 7 days as a backstop, records country risk and refreshes Corporate
     # of the Week. GitHub often starts scheduled runs hours late, so nothing time-critical rests on it.
