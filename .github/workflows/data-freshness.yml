@@ -1,0 +1,40 @@
+name: Market data freshness
+
+# Daily: reads the age of every stored market feed (share quotes, indices, dollar rates, Treasury bills, policy
+# rates, intraday) and fails when one is past its limit, so GitHub emails the owner instead of a dead source sitting
+# unnoticed. Feeds with a known, explained outage are listed in src/data/feed_freshness_known.json and show as
+# warnings; a feed that recovers is flagged so it can be removed. Run it by hand from the Actions tab at any time.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/check_data_freshness.py"
+      - "src/data/feed_freshness_known.json"
+      - ".github/workflows/data-freshness.yml"
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+      DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install httpx
+      - run: python scripts/check_data_freshness.py

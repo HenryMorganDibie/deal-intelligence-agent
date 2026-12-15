@@ -28,6 +28,7 @@ Hosted API routes for market data (mounted by api/index.py):
   GET  /api/evaluation                 historical backtest and live outcome statistics
   GET  /api/pulse                      live market summary for the site (deal flow, events, measured rates)
   GET  /api/markets/overview           exchange tiles, movers, most traded, sectors, currencies (16 exchanges)
+  GET  /api/markets/country/{iso2}     one country's exchanges: index, freshness, calculated sector view, movers
   GET  /api/markets/screener           shares across every exchange (exchange, sector, min_mcap_usd, q, sort)
   GET  /api/markets/search             listed shares matching a name or ticker
   GET  /api/markets/quote              one listing's latest quote (exchange, symbol)
@@ -51,11 +52,12 @@ import time
 import uuid
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Annotated, Literal, Optional
 from urllib.parse import urlparse
 
 import httpx
 from fastapi import APIRouter, Body, HTTPException, Query, Request
+from fastapi import Path as PathParam
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, field_validator
@@ -4321,6 +4323,14 @@ async def markets_overview() -> dict:
     """Exchange tiles, movers, most traded, sector moves and currency moves across 16 African exchanges."""
     from src.engines import markets
     return markets.overview(await run_in_threadpool(_market_snapshot))
+
+
+@router.get("/api/markets/country/{iso2}")
+async def markets_country(iso2: Annotated[str, PathParam(min_length=2, max_length=2, pattern="^[A-Za-z]{2}$")]) -> dict:
+    """The exchanges of one country: index tile, freshness counts, a sector view calculated from the exchange's own
+    prices (not an official index) and its movers. An empty list for a country with no exchange we cover."""
+    from src.engines import markets
+    return markets.country_markets(await run_in_threadpool(_market_snapshot), iso2)
 
 
 @router.get("/api/markets/stablecoins")

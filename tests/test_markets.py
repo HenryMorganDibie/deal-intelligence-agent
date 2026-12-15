@@ -627,3 +627,26 @@ def test_rwanda_index_is_estimated_from_its_constituents_and_flagged_as_an_estim
     (row,) = snap["indices"]
     assert row["estimated"] and row["base_date"] == "2026-10-28" and row["date"] == "2026-12-10"
     assert row["level"] > 269.94 and row["source"] == "Estimated from constituent prices"
+
+
+def test_country_markets_gives_a_calculated_sector_view_and_freshness_counts():
+    out = markets.country_markets(_snapshot(), "ng", TODAY)
+    ngx = out["exchanges"][0]
+    assert out["country"] == "NG" and ngx["exchange"] == "ngx"
+    assert ngx["freshness"]["listed"] == 3 and ngx["freshness"]["fresh"] == 2 and ngx["freshness"]["stale"] == 1
+    by = {x["sector"]: x for x in ngx["sectors"]}
+    assert set(by) == {"Industrials", "Telecom"}                     # the stale Old Co is left out
+    assert round(sum(x["share_of_cap"] for x in ngx["sectors"]), 3) == 1.0
+    assert by["Industrials"]["chg_1d"] == 0.098 and by["Telecom"]["chg_1d"] == 0.0
+    assert "not official sector indices" in ngx["sector_note"].lower()
+    assert [g["symbol"] for g in ngx["gainers"]] == ["DANGCEM"]
+
+
+def test_country_markets_is_empty_for_a_country_without_an_exchange_and_lists_every_exchange_of_a_country():
+    assert markets.country_markets(_snapshot(), "XX", TODAY)["exchanges"] == []
+    snap = _snapshot()
+    snap["quotes"]["vfex"] = [{"symbol": "ZB", "name": "ZB", "sector": "Financials", "price": 1.0, "chg_1d": 0.01,
+                               "mcap": 1e9, "date": "2026-10-27"}]
+    snap["quotes"]["zse"] = [{"symbol": "DELTA", "name": "Delta", "sector": "Consumer Goods", "price": 1.0,
+                              "chg_1d": 0.02, "mcap": 1e9, "date": "2026-10-27"}]
+    assert {e["exchange"] for e in markets.country_markets(snap, "ZW", TODAY)["exchanges"]} == {"vfex", "zse"}

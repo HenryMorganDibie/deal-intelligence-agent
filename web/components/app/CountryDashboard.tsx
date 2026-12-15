@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { get } from "../../lib/market";
+import { CountryExchangeDetail } from "./CountryExchangeDetail";
 import { CountryIntelligencePanel, type CountryIntelligenceData } from "./CountryIntelligencePanel";
 
 type Exchange = { exchange: string; name: string; currency: string; ytd_usd: number | null; ytd_local: number | null;
@@ -92,6 +93,7 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
                 </tbody>
               </table>
             )}
+            <CountryExchangeDetail code={code} />
             <Link href={`/markets/screener?exchange=${market.exchanges[0]?.exchange}`} className="mt-3 inline-block text-[0.8125rem] underline underline-offset-2">Screen every listing</Link>
           </Block>
         )}

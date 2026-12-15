@@ -1358,6 +1358,51 @@ def overview(snapshot: dict, today: Optional[date] = None, movers: int = 8) -> d
                       "dollar returns apply the change in the currency's dollar rate since 1 January."}
 
 
+SECTOR_VIEW_NOTE = ("Calculated from this exchange's own share prices and weighted by market cap. These are not "
+                    "official sector indices. Shares last priced more than {days} days ago are left out and counted as stale.")
+
+
+def country_markets(snapshot: dict, iso2: str, today: Optional[date] = None, movers: int = 5) -> dict:
+    """Every exchange in a country: its overview tile, a sector view calculated from its own prices, how many of its
+    shares are fresh or stale, and its biggest movers. The sector figures are ours, not an official index."""
+    today = today or date.today()
+    iso2 = (iso2 or "").upper()
+    overall = overview(snapshot, today)
+    tiles = {t["exchange"]: t for t in overall["exchanges"]}
+    rates = (snapshot.get("fx") or {}).get("rates") or {}
+    rows = enrich(snapshot, today)
+    out = []
+    for ex in EXCHANGES.values():
+        if ex.country != iso2:
+            continue
+        own = [r for r in rows if r["exchange"] == ex.key]
+        tile = tiles.get(ex.key)
+        if not own and not tile:
+            continue
+        fresh = [r for r in own if not r["stale"]]
+        dated = [r["date"] for r in own if r.get("date")]
+        sector_rows = sectors(own)
+        total_cap = sum(x["mcap_usd"] or 0 for x in sector_rows)
+        for x in sector_rows:
+            x["share_of_cap"] = round(x["mcap_usd"] / total_cap, 4) if x["mcap_usd"] and total_cap else None
+        tradable = [r for r in fresh if r.get("chg_1d") is not None and plausible_day_move(r) and not r.get("secondary_of")
+                    and r.get("security") in (None, "ordinary", "share_class")
+                    and ((r.get("mcap_usd") or 0) >= 1e7 or r.get("mcap_usd") is None) and _liquid(r, rates)]
+        keys = ("symbol", "name", "sector", "price", "currency", "chg_1d", "mcap_usd", "date")
+        slim = lambda r: {k: r.get(k) for k in keys}                                                  # noqa: E731
+        out.append({
+            "exchange": ex.key, "name": ex.name, "currency": ex.currency, "tile": tile,
+            "freshness": {"listed": len(own), "fresh": len(fresh), "stale": len(own) - len(fresh),
+                          "latest_quote": max(dated) if dated else None,
+                          "stale_after_days": STALE_DAYS},
+            "sectors": sector_rows,
+            "sector_note": SECTOR_VIEW_NOTE.format(days=STALE_DAYS),
+            "gainers": [slim(r) for r in _one_per_company(sorted((r for r in tradable if r["chg_1d"] > 0), key=lambda r: -r["chg_1d"]))[:movers]],
+            "losers": [slim(r) for r in _one_per_company(sorted((r for r in tradable if r["chg_1d"] < 0), key=lambda r: r["chg_1d"]))[:movers]],
+        })
+    return {"country": iso2, "exchanges": out, "captured_at": snapshot.get("captured_at")}
+
+
 # The sources label sectors differently (ICB groups, JSE sub-sectors, myStocks' NSE segments); each label is
 # mapped to one of twelve groups by its first matching keyword. Funds and unlabelled rows have no sector.
 _SECTOR_RULES = (
