@@ -4202,6 +4202,29 @@ async def cron_market_snapshot(request: Request) -> dict:
             "failed": snap["errors"], "fallback_sources": snap.get("fallback_sources") or {}}
 
 
+@router.get("/api/cron/capture-prices")
+async def cron_capture_prices(request: Request) -> dict:
+    """Store the NGX and NSE daily closes the exchanges' price lists show now (and the NGX index). Idempotent per
+    listing and day, so it runs several times a day: a run GitHub drops or starts early no longer loses a day."""
+    if not _authorized_cron(request):
+        raise HTTPException(401, "Unauthorized")
+    if not _configured():
+        raise HTTPException(503, "The API is not configured.")
+    from src.tools.african_prices import snapshot_rows
+    rows = await run_in_threadpool(snapshot_rows)
+    if not rows:
+        raise HTTPException(502, "No price list answered; nothing was stored.")
+    saved = 0
+    for i in range(0, len(rows), 500):
+        r = await run_in_threadpool(_rpc_sync, "save_prices", {"p_rows": rows[i:i + 500]}, 60)
+        if r.status_code != 200:
+            log.error("save_prices failed: %s %s", r.status_code, r.text[:300])
+            raise HTTPException(502, "Could not store the closes.")
+        saved += int(r.json() or 0)
+    days = sorted({(x["market"], x["day"]) for x in rows if not str(x["symbol"]).startswith("^")})
+    return {"status": "ok", "rows_saved": saved, "days": [f"{m} {d}" for m, d in days]}
+
+
 @router.get("/api/cron/market-instruments")
 async def cron_market_instruments(request: Request) -> dict:
     """ETFs, Treasury bills, bonds, policy rates, deposit rates and unlisted funds: run apart from the quote
