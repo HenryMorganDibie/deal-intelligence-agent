@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import * as assert from "node:assert/strict";
+import { HOME_MARKETS } from "../lib/home-strip";
 import { NATIONAL_DAYS, holidayGreeting, nationalDayFor } from "../lib/national-days";
 
 test("a market's national day is greeted by name, in that market only", () => {
@@ -32,4 +33,12 @@ test("the list is well formed: valid month-days, no duplicates, no moveable holi
       assert.ok(!/eid|easter|good friday|ramadan|christmas/i.test(d.name), `${iso} ${d.name} is moveable or religious`);
     }
   }
+});
+
+test("every home market has national days, and Tunisia's revolution day is the current 17 December", () => {
+  for (const m of HOME_MARKETS) assert.ok((NATIONAL_DAYS[m.iso2] ?? []).length > 0, `${m.name} has no national days`);
+  assert.equal(nationalDayFor("TN", "2026-12-17")?.name, "Revolution and Youth Day");
+  assert.equal(nationalDayFor("TN", "2026-01-14"), null);
+  assert.equal(holidayGreeting("DZ", "Algeria", "2027-07-05"), "Happy Independence Day, Algeria");
+  assert.equal(holidayGreeting("TN", "Tunisia", "2026-12-17"), "Today is Revolution and Youth Day in Tunisia");
 });

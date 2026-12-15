@@ -66,6 +66,53 @@ export const NATIONAL_DAYS: Record<string, NationalDay[]> = {
     { md: "05-01", name: "Labour Day", kind: "celebrate" },
     { md: "10-24", name: "Independence Day", kind: "celebrate" },
   ],
+  ZW: [
+    { md: "04-18", name: "Independence Day", kind: "celebrate" },
+    { md: "05-01", name: "Workers' Day", kind: "celebrate" },
+    { md: "05-25", name: "Africa Day", kind: "celebrate" },
+    { md: "12-22", name: "Unity Day", kind: "celebrate" },
+  ],
+  MW: [
+    { md: "03-03", name: "Martyrs' Day", kind: "observe" },
+    { md: "05-01", name: "Labour Day", kind: "celebrate" },
+    { md: "07-06", name: "Independence Day", kind: "celebrate" },
+  ],
+  RW: [
+    { md: "02-01", name: "Heroes' Day", kind: "observe" },
+    { md: "05-01", name: "Labour Day", kind: "celebrate" },
+    { md: "07-01", name: "Independence Day", kind: "celebrate" },
+    { md: "07-04", name: "Liberation Day", kind: "celebrate" },
+  ],
+  NA: [
+    { md: "03-21", name: "Independence Day", kind: "celebrate" },
+    { md: "05-01", name: "Workers' Day", kind: "celebrate" },
+    { md: "05-04", name: "Cassinga Day", kind: "observe" },
+    { md: "05-25", name: "Africa Day", kind: "celebrate" },
+    { md: "08-26", name: "Heroes' Day", kind: "observe" },
+  ],
+  BW: [
+    { md: "05-01", name: "Labour Day", kind: "celebrate" },
+    { md: "09-30", name: "Botswana Day", kind: "celebrate" },
+  ],
+  TN: [
+    { md: "03-20", name: "Independence Day", kind: "celebrate" },
+    { md: "04-09", name: "Martyrs' Day", kind: "observe" },
+    { md: "05-01", name: "Labour Day", kind: "celebrate" },
+    { md: "07-25", name: "Republic Day", kind: "celebrate" },
+    { md: "08-13", name: "Women's Day", kind: "celebrate" },
+    { md: "12-17", name: "Revolution and Youth Day", kind: "observe" },
+  ],
+  DZ: [
+    { md: "01-12", name: "Yennayer", kind: "celebrate" },
+    { md: "05-01", name: "Labour Day", kind: "celebrate" },
+    { md: "07-05", name: "Independence Day", kind: "celebrate" },
+    { md: "11-01", name: "Revolution Day", kind: "celebrate" },
+  ],
+  MU: [
+    { md: "02-01", name: "Abolition of Slavery", kind: "observe" },
+    { md: "03-12", name: "National Day", kind: "celebrate" },
+    { md: "05-01", name: "Labour Day", kind: "celebrate" },
+  ],
 };
 
 /** The national day for a market on a given local calendar day (YYYY-MM-DD), or null. */
