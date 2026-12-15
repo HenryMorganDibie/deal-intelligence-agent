@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { UPCOMING_AFRICA } from "../lib/elections";
 import { apiUrl } from "../lib/api-base";
 import {
-  HOME_MARKETS, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
-  HOME_MARKET_EVENT, HOME_MARKET_KEY, indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
+  HOME_MARKETS, addDays, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
+  HOME_MARKET_EVENT, HOME_MARKET_KEY, indexMovesText, storyText, topStory, type NewsEvent, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
   clip, followedItems, followedMoves, followedMovesText, policyText, readHoldings, readWatchlistIds, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
   type Currency, type Fact, type SincePlace, type SinceWindow, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
 } from "../lib/home-strip";
@@ -62,6 +62,7 @@ export function HomeStrip() {
   const [overview, setOverview] = useState<Overview | null>(null);
   const [policy, setPolicy] = useState<PolicyRate[] | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [local, setLocal] = useState<{ market: string; rows: Row[] } | null>(null);
   const [mine, setMine] = useState<Row | null>(null);
   // The counts behind the "Lately" line: the continent's, and the chosen market's own.
   const [since, setSince] = useState<{ window: SinceWindow; deals: number | null; events: number | null } | null>(null);
@@ -177,6 +178,26 @@ export function HomeStrip() {
     return () => ctl.abort();
   }, [market, since]);
 
+  // The chosen market's own news and next election. Once a market is chosen, nothing on the strip is about another
+  // country: the continental rows give way to these.
+  useEffect(() => {
+    if (!market) return;
+    const ctl = new AbortController();
+    const name = HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? market;
+    const today = localDay(new Date());
+    (async () => {
+      const feed = await getJson<{ events?: NewsEvent[] }>(`/api/events?country=${market}&since=${addDays(today, -7)}&limit=60`, ctl.signal);
+      if (ctl.signal.aborted) return;
+      const rows: Row[] = [];
+      const story = topStory(feed?.events, today);
+      if (story) rows.push({ key: "news", label: "In the news", body: storyText(story) });
+      const vote = nextElection(today, UPCOMING_AFRICA.filter((e) => e.country === name));
+      if (vote) rows.push({ key: "election", label: "Next election", body: countdownText(vote) });
+      setLocal({ market, rows });
+    })();
+    return () => ctl.abort();
+  }, [market]);
+
   // Home market row: rebuilt when the visitor picks another market.
   useEffect(() => {
     if (!market || !overview?.exchanges) return;
@@ -244,7 +265,11 @@ export function HomeStrip() {
   const sinceText = since ? sinceLine(since.window, since.deals, since.events, sincePlace) : null;
   const sinceRow: Row | null = since && sinceText
     ? { key: "since", label: since.window.kind === "visit" ? "Since you were last here" : "Lately", body: sinceText } : null;
-  const all = [...(mine ? [mine] : []), ...(marketRow ? [marketRow] : []), ...(sinceRow ? [sinceRow] : []), ...rows];
+  // A chosen market sees only its own rows; the continental ones stay for a visitor with no market.
+  const own_rows = market && local && local.market === market ? local.rows : [];
+  const all = market
+    ? [...(mine ? [mine] : []), ...(marketRow ? [marketRow] : []), ...(sinceRow ? [sinceRow] : []), ...own_rows]
+    : [...(mine ? [mine] : []), ...(sinceRow ? [sinceRow] : []), ...rows];
   // Two rows by default; everything else, and the longer details of a row, sit behind one quiet link.
   const LIMIT = 2;
   const shown = expanded ? all : all.slice(0, LIMIT);

@@ -126,8 +126,28 @@ export function sinceLine(w: SinceWindow, deals: number | null, events: number |
   const own = place && place.deals != null && place.events != null
     ? `${place.name}: ${text(place.deals, place.events) ?? "none"} ${tail}.`
     : null;
-  if (!africa) return own;
-  return `${own ? `${own} ` : ""}Across Africa: ${africa} ${tail}.`;
+  if (own) return own;                         // a chosen market sees its own counts only
+  return africa ? `Across Africa: ${africa} ${tail}.` : null;
+}
+
+/* ---------- The market's own news ---------- */
+
+export type NewsEvent = { headline?: string | null; publisher?: string | null; day?: string | null; rule_score?: number | null; credibility?: number | null };
+
+/** The most prominent recent report for a market: within the last week, ranked by how strongly the rules flagged it plus
+ * half its source's credibility, the newest first on a tie. Null when nothing qualifies. */
+export function topStory(events: NewsEvent[] | null | undefined, today: string): NewsEvent | null {
+  if (!validDay(today)) return null;
+  const score = (e: NewsEvent) => (finite(e.rule_score) ? e.rule_score : 0) + 0.5 * (finite(e.credibility) ? e.credibility : 0);
+  const recent = (events ?? []).filter((e) => typeof e.headline === "string" && e.headline.trim() && validDay(e.day)
+    && daysBetween(e.day as string, today) >= 0 && daysBetween(e.day as string, today) <= 7);
+  recent.sort((a, b) => score(b) - score(a) || (b.day as string).localeCompare(a.day as string));
+  return recent[0] ?? null;
+}
+
+export function storyText(e: NewsEvent): string {
+  const tail = [e.publisher?.trim(), validDay(e.day) ? shortDay(e.day as string) : null].filter(Boolean).join(", ");
+  return `${clip((e.headline ?? "").trim(), 110)}${tail ? ` (${tail})` : ""}.`;
 }
 
 /* ---------- Home market ---------- */

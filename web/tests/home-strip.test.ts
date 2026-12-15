@@ -4,7 +4,7 @@ import {
   addDays, buildFacts, countdownText, currencyLine, daysBetween, factOfTheDay, isHomeMarket, latestPricing,
   localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, pinTile, shortDay, sinceLine, sinceWindow, usdText,
   validDay, weekdayDay, indexMoves, indexMovesText, shareMovers, shareMoversText, currencyExtremes, currencyExtremesText,
-  sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
+  sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, topStory, storyText, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
 } from "../lib/home-strip";
 
 const tile = (over: Partial<Tile>): Tile => ({
@@ -56,10 +56,8 @@ test("since line says only what was counted, and names where", () => {
   assert.equal(sinceLine(visit, null, null), null);
   const period = sinceWindow(null, "2026-12-14");
   assert.equal(sinceLine(period, 1234, 5), "Across Africa: 1,234 deals and 5 corporate events in the last 7 days.");
-  assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: 12, events: 20 }),
-    "Kenya: 12 deals and 20 corporate events in the last 7 days. Across Africa: 90 deals and 109 corporate events in the last 7 days.");
-  assert.equal(sinceLine(period, 90, 109, { name: "Malawi", deals: 0, events: 0 }),
-    "Malawi: none in the last 7 days. Across Africa: 90 deals and 109 corporate events in the last 7 days.");
+  assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: 12, events: 20 }), "Kenya: 12 deals and 20 corporate events in the last 7 days.");
+  assert.equal(sinceLine(period, 90, 109, { name: "Malawi", deals: 0, events: 0 }), "Malawi: none in the last 7 days.");
   assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: null, events: 3 }),
     "Across Africa: 90 deals and 109 corporate events in the last 7 days.");
 });
@@ -327,4 +325,21 @@ test("pinTile moves the visitor's market first and keeps the rest in order", () 
   assert.deepEqual(pinTile(tiles, null, 2).tiles.map((t) => t.exchange), ["jse", "ngx"]);
   assert.equal(pinTile(tiles, "EG", 2).pinned, null);
   assert.equal(pinTile([mk("nse", "KE", true), mk("jse", "ZA")], "KE", 2).pinned, null);
+});
+
+test("the market's top story: recent, strongest flag and credibility first, newest on a tie", () => {
+  const today = "2026-12-15";
+  const ev = [
+    { headline: "Old but strong", publisher: "A", day: "2026-12-01", rule_score: 0.99, credibility: 0.9 },
+    { headline: "Minor", publisher: "B", day: "2026-12-14", rule_score: 0.4, credibility: 0.4 },
+    { headline: "CBK Places ABC Bank Under Receivership", publisher: "Nairobi Leo", day: "2026-12-14", rule_score: 0.95, credibility: 0.4 },
+    { headline: "Same score, older", publisher: "C", day: "2026-12-12", rule_score: 0.95, credibility: 0.4 },
+    { headline: "", publisher: "D", day: "2026-12-14", rule_score: 1, credibility: 1 },
+  ];
+  const top = topStory(ev, today);
+  assert.equal(top?.headline, "CBK Places ABC Bank Under Receivership");
+  assert.equal(storyText(top!), "CBK Places ABC Bank Under Receivership (Nairobi Leo, 14 Dec).");
+  assert.equal(topStory([], today), null);
+  assert.equal(topStory(null, today), null);
+  assert.equal(topStory(ev.slice(0, 1), today), null);
 });
