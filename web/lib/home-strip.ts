@@ -140,6 +140,18 @@ export function pickTile(tiles: Tile[], iso2: string): Tile | null {
   return [...own].sort((a, b) => rank(b) - rank(a) || (b.mcap_usd ?? 0) - (a.mcap_usd ?? 0))[0];
 }
 
+/** Where a visitor's chosen market is kept in the browser, and the event the strip raises when it changes. */
+export const HOME_MARKET_KEY = "di:home-market";
+export const HOME_MARKET_EVENT = "di:home-market-changed";
+
+/** The first `limit` tiles with the visitor's market first. A market with no current tile, or none chosen, leaves
+ * the order as given. Returns the tile list and the pinned tile (null when nothing was moved). */
+export function pinTile<T extends Tile>(tiles: T[], iso2: string | null | undefined, limit: number): { tiles: T[]; pinned: T | null } {
+  const pinned = iso2 ? (pickTile(tiles, iso2) as T | null) : null;
+  if (!pinned || pinned.stale) return { tiles: tiles.slice(0, limit), pinned: null };
+  return { tiles: [pinned, ...tiles.filter((t) => t !== pinned)].slice(0, limit), pinned };
+}
+
 export type Move = { label: string; change: number; basis: string };
 
 /** The day's move: the index when it has one, otherwise the exchange's share-price move, named for what it is. */

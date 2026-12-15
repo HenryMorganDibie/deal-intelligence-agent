@@ -2,7 +2,7 @@ import { test } from "node:test";
 import * as assert from "node:assert/strict";
 import {
   addDays, buildFacts, countdownText, currencyLine, daysBetween, factOfTheDay, isHomeMarket, latestPricing,
-  localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, shortDay, sinceLine, sinceWindow, usdText,
+  localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, pinTile, shortDay, sinceLine, sinceWindow, usdText,
   validDay, weekdayDay, indexMoves, indexMovesText, shareMovers, shareMoversText, currencyExtremes, currencyExtremesText,
   sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
 } from "../lib/home-strip";
@@ -309,4 +309,15 @@ test("an old price is not shown as the market's move, and long headlines are cli
   assert.equal(c.length <= 93, true);
   assert.equal(c.includes(" ..."), false);
   assert.equal(/[–—]/.test(c), false);
+});
+
+test("pinTile moves the visitor's market first and keeps the rest in order", () => {
+  const mk = (exchange: string, country: string, stale = false) => ({ exchange, country, stale, index: null, market_chg_1d: 0.01, as_of: "2026-12-14", mcap_usd: 1 } as unknown as Tile & { exchange: string });
+  const tiles = [mk("jse", "ZA"), mk("ngx", "NG"), mk("nse", "KE"), mk("gse", "GH")];
+  const out = pinTile(tiles, "KE", 3);
+  assert.deepEqual(out.tiles.map((t) => t.exchange), ["nse", "jse", "ngx"]);
+  assert.equal(out.pinned?.exchange, "nse");
+  assert.deepEqual(pinTile(tiles, null, 2).tiles.map((t) => t.exchange), ["jse", "ngx"]);
+  assert.equal(pinTile(tiles, "EG", 2).pinned, null);
+  assert.equal(pinTile([mk("nse", "KE", true), mk("jse", "ZA")], "KE", 2).pinned, null);
 });

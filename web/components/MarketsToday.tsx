@@ -1,13 +1,8 @@
 import type { Overview } from "../lib/markets-data";
+import { pct, tone } from "../lib/market-format";
+import { MarketTiles } from "./MarketTiles";
 import { ArrowRight, Container } from "./primitives";
 
-function pct(v: number | null | undefined, digits = 1): string {
-  if (v == null || !Number.isFinite(v)) return "n/a";
-  return `${v > 0 ? "+" : ""}${(v * 100).toFixed(digits)}%`;
-}
-function tone(v: number | null | undefined): string {
-  return v == null || v === 0 ? "text-[color:var(--muted)]" : v > 0 ? "text-verified" : "text-risk";
-}
 function usd(v: number | null | undefined): string {
   if (!v) return "n/a";
   return v >= 1e12 ? `$${(v / 1e12).toFixed(2)}tn` : v >= 1e9 ? `$${(v / 1e9).toFixed(v >= 1e10 ? 0 : 1)}bn` : `$${(v / 1e6).toFixed(0)}m`;
@@ -17,7 +12,7 @@ function usd(v: number | null | undefined): string {
 export function MarketsToday({ data }: { data: { overview: Overview; companies: { listed: number; private: number } | null } | null }) {
   if (!data || !data.overview.exchanges.length) return null;
   const { overview, companies } = data;
-  const tiles = overview.exchanges.filter((t) => !t.stale).slice(0, 8);
+  const tiles = overview.exchanges.filter((t) => !t.stale);
   const cap = overview.exchanges.reduce((s, t) => s + (t.mcap_usd ?? 0), 0);
   const day = overview.captured_at ? new Date(overview.captured_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : null;
   const stats = [
@@ -53,32 +48,7 @@ export function MarketsToday({ data }: { data: { overview: Overview; companies: 
             </div>
           ))}
         </dl>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {tiles.map((t, i) => {
-            const ytd = t.ytd_usd ?? t.ytd_median_usd;
-            // The index's day move when it is current; otherwise the move in the exchange's own share prices
-            // (marked *), as on the Markets page, rather than n/a.
-            const indexMove = t.index && !t.index.stale && t.index.chg_1d != null ? t.index.chg_1d : null;
-            const today = indexMove ?? t.market_chg_1d ?? null;
-            const fromPrices = indexMove == null && today != null;
-            return (
-              <a key={t.exchange} href={`/markets/screener?exchange=${t.exchange}`} className={`panel p-4 transition hover:bg-white/[0.03] ${i >= 4 ? "hidden sm:block" : ""}`}>
-                <p className="truncate text-sm font-medium">{t.name}</p>
-                <div className="mt-2 flex items-baseline justify-between gap-2">
-                  <span className="text-xs text-[color:var(--dim)]">{t.index?.name ?? t.exchange.toUpperCase()}</span>
-                  <span className={`kbd text-sm ${tone(today)}`}
-                    title={fromPrices ? `From share prices (${t.market_chg_basis ?? "today's closes"}); the index has no current daily move` : undefined}>
-                    {pct(today, 2)}{fromPrices ? "*" : ""}
-                  </span>
-                </div>
-                <div className="mt-1 flex items-baseline justify-between gap-2 text-xs">
-                  <span className="text-[color:var(--dim)]">YTD in USD</span>
-                  <span className={`kbd ${tone(ytd)}`}>{pct(ytd)}</span>
-                </div>
-              </a>
-            );
-          })}
-        </div>
+        <MarketTiles tiles={tiles} />
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {([["Top gainers today", overview.gainers], ["Top losers today", overview.losers]] as const).map(([title, rows]) => (
             <div key={title} className="panel min-w-0 p-5">

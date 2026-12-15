@@ -5,7 +5,7 @@ import { UPCOMING_AFRICA } from "../lib/elections";
 import { apiUrl } from "../lib/api-base";
 import {
   HOME_MARKETS, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
-  indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
+  HOME_MARKET_EVENT, HOME_MARKET_KEY, indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
   clip, followedItems, followedMoves, followedMovesText, policyText, readHoldings, readWatchlistIds, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
   type Currency, type Fact, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
 } from "../lib/home-strip";
@@ -16,7 +16,7 @@ import {
  * that cannot be built from real data is left out, never filled in. */
 
 const VISIT_KEY = "di:visit";
-const MARKET_KEY = "di:home-market";
+const MARKET_KEY = HOME_MARKET_KEY;
 const PORTFOLIO_KEY = "deal-intelligence-markets-portfolio-v1";   // the saved portfolio (read here for names only)
 const WATCHLISTS_KEY = "deal-intel:watchlists";                     // the watchlists saved in this browser
 
@@ -217,6 +217,7 @@ export function HomeStrip() {
   function choose(code: string) {
     if (!isHomeMarket(code)) return;
     remember(MARKET_KEY, code);
+    try { window.dispatchEvent(new CustomEvent(HOME_MARKET_EVENT, { detail: code })); } catch { /* nothing else listens */ }
     setMarket(code);
     setPicking(false);
   }
