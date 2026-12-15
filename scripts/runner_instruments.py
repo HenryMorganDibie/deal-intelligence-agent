@@ -6,7 +6,7 @@ source failed, so a single blocked page does not hide the others.
 Run it by hand from a network the sources answer (for example a home connection in Lagos), because the GitHub runners
 and the Hetzner server are refused by UMOA-Titres, the Central Bank of Kenya and Bank Al-Maghrib:
 
-    python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
+    python -m venv .venv && source .venv/bin/activate        # on Windows use .venv/Scripts/activate in Git Bash
     pip install -r requirements.txt
     python scripts/runner_instruments.py --dry-run           # reads and prints, writes nothing
     python scripts/runner_instruments.py                     # reads and stores
