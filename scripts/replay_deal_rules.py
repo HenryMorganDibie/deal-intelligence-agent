@@ -4,7 +4,7 @@
 Two checks per visible, unreviewed record:
   pending_rules      deal_quality.review or deals.reclassify would still change the record. Every ingest applies
                      these, so a record listed here after an ingest means the ingest did not reach it.
-  extractor_rejects  no source headline of the record passes deals.extract_deal any more (tried with and without
+  extractor_rejects  (transactions only, not investment opportunities) no source headline of the record passes deals.extract_deal any more (tried with and without
                      African context). Headlines are stored without their snippets, so a few listed records are
                      real deals the extractor reads only with the snippet; the list is a review queue, not a verdict.
 
@@ -33,6 +33,8 @@ def replay(records: list[dict]) -> dict:
         row = {"id": r.get("id"), "country": r.get("country"), "headline": (r.get("headline") or "")[:120]}
         if change:
             pending.append({**row, "change": change.get("excluded") or sorted(change)})
+        if deals.is_investment_opportunity(r):
+            continue                      # a solicitation is not read by the deal extractor, so it cannot drift from it
         sources = r.get("sources") or [{}]
         accepted = False
         for s in sources:

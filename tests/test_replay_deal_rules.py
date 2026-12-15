@@ -38,3 +38,11 @@ def test_a_correction_already_stored_is_not_pending(monkeypatch):
     assert replay_mod.replay([r])["pending_rules"] == []
     r["sector"] = "other"
     assert [p["change"] for p in replay_mod.replay([r])["pending_rules"]] == [["sector"]]
+
+
+def test_investment_opportunities_are_not_extractor_rejects():
+    opp = _rec(id="o1", record_type="investment_opportunity", deal_type="investment_opportunity",
+               headline="Nigeria seeks partners for $1.6bn fibre-network expansion", target="Nigeria",
+               sources=[{"title": "Nigeria seeks partners for $1.6bn fibre-network expansion", "publisher": "X"}])
+    out = replay_mod.replay([opp])
+    assert out["checked"] == 1 and out["extractor_rejects"] == []
