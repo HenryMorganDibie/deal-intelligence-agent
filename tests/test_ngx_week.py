@@ -161,3 +161,21 @@ def test_percent_text_never_shows_a_negative_zero_and_deal_sources_prefer_the_pu
     w = ngx_week.build(data, _quotes(), TODAY)
     fcmb = next(d for d in w["deals"]["listed"] if d["id"] == "b")
     assert fcmb["sources"][0]["url"] == "https://example.com/fcmb"
+
+
+def test_official_index_closes_beat_snapshot_levels_filed_under_the_capture_day():
+    days = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"]
+    data, quotes = _nse(days)
+    data["indices"] = [{"date": "2026-12-04", "level": 100.0}, {"date": "2026-12-14", "level": 232.96}]      # a stale start level
+    closes = {"2026-12-07": 233.37, "2026-12-08": 234.3, "2026-12-09": 234.05, "2026-12-10": 233.77, "2026-12-11": 234.52, "2026-12-14": 232.96}
+    data["closes"] += [{"symbol": "^NASI", "day": d, "close": v} for d, v in closes.items()]
+    w = ngx_week.build(data, quotes, TODAY, market="nse")
+    assert round(w["asi"]["weekly"], 6) == round(232.96 / 233.37 - 1, 6)
+    assert w["asi"]["best_day"][0] == "2026-12-08" and w["asi"]["worst_day"][0] == "2026-12-14"
+
+
+def test_ngx_uses_its_official_index_closes_when_stored():
+    data = _data()
+    data["closes"] += [{"symbol": "^ASI", "day": d, "close": 200000.0 - 1000 * i} for i, d in enumerate(DAYS)]
+    w = ngx_week.build(data, _quotes(), TODAY)
+    assert round(w["asi"]["weekly"], 6) == round(194000 / 199000 - 1, 6)

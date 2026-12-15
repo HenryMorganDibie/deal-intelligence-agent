@@ -32,7 +32,7 @@ CAL_TOLERANCE = 3
 FULL_SHARE = 0.85          # a day with this share of the busiest day's listings can be the base of a calendar week
 MARKETS = {
     "ngx": {"label": "NGX", "name": "Nigerian Exchange", "country": "NG", "adjective": "Nigerian", "index": "All-Share Index",
-            "calendar": False, "index_symbol": None},
+            "calendar": False, "index_symbol": "^ASI"},
     "nse": {"label": "NSE", "name": "Nairobi Securities Exchange", "country": "KE", "adjective": "Kenyan",
             "index": "NSE All Share Index", "calendar": True, "index_symbol": "^NASI"},
 }
@@ -199,6 +199,12 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
     sector_rows.sort(key=lambda x: -x["weekly"])
 
     levels = sorted((str(i["date"])[:10], float(i["level"])) for i in data.get("indices") or [] if i.get("level"))
+    # The exchange's own index closes, stored under the day they were set, beat the snapshot levels: those are filed
+    # under the day they were captured (Nairobi's list is read the next morning) and some are estimates.
+    isym = cfg.get("index_symbol")
+    official = {c["day"]: float(c["close"]) for c in data["closes"] if isym and c.get("symbol") == isym and c.get("close")}
+    if official and end in official and start in official:
+        levels = sorted(official.items())
     asi = None
     if levels:
         end_level, start_level = _level_on(levels, end), _level_on(levels, start)
