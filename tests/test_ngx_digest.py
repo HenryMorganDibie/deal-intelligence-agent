@@ -17,7 +17,7 @@ def test_digest_carries_the_recap_official_sectors_and_link_without_dashes():
     subject, page, text = ngx_digest.render(_week(), OFFICIAL)
     assert subject.startswith("NGX week in review, 2026-12-07 to 2026-12-14, All Share Index ")
     assert "Banking 2,174.51, +0.10% on the day, -3.00% over five days" in text
-    assert "https://deal-intelligence.app/markets/ngx-week" in text and "Jaiz Bank" in text
+    assert "https://deal-intelligence.app/markets/week?market=ngx" in text and "Jaiz Bank" in text
     assert "—" not in text and "–" not in text and "—" not in page and "–" not in page
 
 

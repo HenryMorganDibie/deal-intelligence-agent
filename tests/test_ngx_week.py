@@ -151,3 +151,13 @@ def test_nairobi_best_and_worst_day_stay_blank_when_an_index_close_is_missing():
     data, quotes = _nse(days)
     w = ngx_week.build(_with_index(data, days, skip={"2026-12-10"}), quotes, TODAY, market="nse")
     assert w["available"] and w["asi"]["best_day"] is None and w["asi"]["worst_day"] is None
+
+
+def test_percent_text_never_shows_a_negative_zero_and_deal_sources_prefer_the_publisher():
+    assert ngx_week._p(-0.0003) == "0.0%" and ngx_week._p(0.000004, 2) == "0.00%" and ngx_week._p(0.0004, 2) == "+0.04%" and ngx_week._p(-0.0123) == "-1.2%"
+    data = _data()
+    data["deals"][1]["sources"] = [{"url": "https://news.google.com/rss/articles/abc", "publisher": "Google News"},
+                                   {"url": "https://example.com/fcmb", "publisher": "Example"}]
+    w = ngx_week.build(data, _quotes(), TODAY)
+    fcmb = next(d for d in w["deals"]["listed"] if d["id"] == "b")
+    assert fcmb["sources"][0]["url"] == "https://example.com/fcmb"

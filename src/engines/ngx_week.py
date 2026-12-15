@@ -215,7 +215,9 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
 
     week_deals = [d for d in data.get("deals") or [] if str(d.get("announced"))[:10] >= window[0]]
     for d in week_deals:
-        d["sources"] = [_slim_source(s) for s in (d.get("sources") or [])[:2]]
+        # A publisher's own link before a news aggregator's redirect, which is long and opaque in a pasted recap.
+        ranked = sorted(d.get("sources") or [], key=lambda x: "news.google." in str(x.get("url") or ""))
+        d["sources"] = [_slim_source(s) for s in ranked[:2]]
     weekly = {r["symbol"]: r["weekly"] for r in rows}
     linked = link_deals(week_deals, [info[s] for s in by_symbol if s in info])
     for d in linked:
@@ -237,7 +239,10 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
 
 
 def _p(v: Optional[float], digits: int = 1) -> str:
-    return "n/a" if v is None else f"{'+' if v > 0 else ''}{v * 100:.{digits}f}%"
+    if v is None:
+        return "n/a"
+    r = round(v * 100, digits)
+    return f"{'+' if r > 0 else ''}{r:.{digits}f}%" if r else f"{0:.{digits}f}%"
 
 
 def summary_text(week: dict) -> str:

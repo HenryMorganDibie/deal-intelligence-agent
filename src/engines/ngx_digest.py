@@ -30,7 +30,7 @@ def render(week: dict, official: Optional[dict]) -> tuple[str, str, str]:
     a = week.get("asi") or {}
     move = f", All Share Index {a['weekly'] * 100:+.2f}%" if a.get("weekly") is not None else ""
     subject = f"NGX week in review, {week['from']} to {week['to']}{move}"
-    link = f"{APP}/markets/ngx-week"
+    link = f"{APP}/markets/week?market=ngx"
     lines = week["text"].split("\n")
     body_lines = lines + ["", *official_lines(official), "", f"Full page with sources: {link}",
                           "Check any figure before you post it. Nothing here was written by a model."]
