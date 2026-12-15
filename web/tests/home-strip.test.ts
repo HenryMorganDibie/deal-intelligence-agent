@@ -47,14 +47,21 @@ test("since window: returning visitors count after their last visit day, others 
   assert.deepEqual(sinceWindow("2026-11-14", "2026-12-14"), { kind: "visit", since: "2026-11-15", lastVisit: "2026-11-14" });
 });
 
-test("since line says only what was counted", () => {
+test("since line says only what was counted, and names where", () => {
   const visit = sinceWindow("2026-12-11", "2026-12-14");
-  assert.equal(sinceLine(visit, 12, 4), "12 deals and 4 corporate events announced since your last visit on Fri 11 Dec.");
-  assert.equal(sinceLine(visit, 1, 0), "1 deal announced since your last visit on Fri 11 Dec.");
-  assert.equal(sinceLine(visit, 0, 3), "3 corporate events announced since your last visit on Fri 11 Dec.");
+  assert.equal(sinceLine(visit, 12, 4), "Across Africa: 12 deals and 4 corporate events announced since your last visit on Fri 11 Dec.");
+  assert.equal(sinceLine(visit, 1, 0), "Across Africa: 1 deal announced since your last visit on Fri 11 Dec.");
+  assert.equal(sinceLine(visit, 0, 3), "Across Africa: 3 corporate events announced since your last visit on Fri 11 Dec.");
   assert.equal(sinceLine(visit, 0, 0), null);
   assert.equal(sinceLine(visit, null, null), null);
-  assert.equal(sinceLine(sinceWindow(null, "2026-12-14"), 1234, 5), "1,234 deals and 5 corporate events in the last 7 days.");
+  const period = sinceWindow(null, "2026-12-14");
+  assert.equal(sinceLine(period, 1234, 5), "Across Africa: 1,234 deals and 5 corporate events in the last 7 days.");
+  assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: 12, events: 20 }),
+    "Kenya: 12 deals and 20 corporate events in the last 7 days. Across Africa: 90 deals and 109 corporate events in the last 7 days.");
+  assert.equal(sinceLine(period, 90, 109, { name: "Malawi", deals: 0, events: 0 }),
+    "Malawi: none in the last 7 days. Across Africa: 90 deals and 109 corporate events in the last 7 days.");
+  assert.equal(sinceLine(period, 90, 109, { name: "Kenya", deals: null, events: 3 }),
+    "Across Africa: 90 deals and 109 corporate events in the last 7 days.");
 });
 
 test("tiles: the index when it has a move, else the share move named for its basis", () => {

@@ -109,16 +109,25 @@ function plural(n: number, one: string, many = `${one}s`): string {
   return `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 }
 
+/** What the counts cover: a place's own counts and the continent's, both named, so a line is never read as local when it
+ * is continental. */
+export type SincePlace = { name: string; deals: number | null; events: number | null };
+
 /** The line shown for the counts, or null when there is nothing to report. */
-export function sinceLine(w: SinceWindow, deals: number | null, events: number | null): string | null {
-  const parts: string[] = [];
-  if (deals != null && deals > 0) parts.push(plural(deals, "deal"));
-  if (events != null && events > 0) parts.push(plural(events, "corporate event"));
-  if (!parts.length) return null;
-  const what = parts.join(" and ");
-  return w.kind === "visit"
-    ? `${what} announced since your last visit on ${weekdayDay(w.lastVisit)}.`
-    : `${what} in the last ${w.days} days.`;
+export function sinceLine(w: SinceWindow, deals: number | null, events: number | null, place?: SincePlace | null): string | null {
+  const text = (d: number | null, e: number | null): string | null => {
+    const parts: string[] = [];
+    if (d != null && d > 0) parts.push(plural(d, "deal"));
+    if (e != null && e > 0) parts.push(plural(e, "corporate event"));
+    return parts.length ? parts.join(" and ") : null;
+  };
+  const tail = w.kind === "visit" ? `announced since your last visit on ${weekdayDay(w.lastVisit)}` : `in the last ${w.days} days`;
+  const africa = text(deals, events);
+  const own = place && place.deals != null && place.events != null
+    ? `${place.name}: ${text(place.deals, place.events) ?? "none"} ${tail}.`
+    : null;
+  if (!africa) return own;
+  return `${own ? `${own} ` : ""}Across Africa: ${africa} ${tail}.`;
 }
 
 /* ---------- Home market ---------- */

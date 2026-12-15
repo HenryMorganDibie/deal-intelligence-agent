@@ -7,7 +7,7 @@ import {
   HOME_MARKETS, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
   HOME_MARKET_EVENT, HOME_MARKET_KEY, indexMovesText, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
   clip, followedItems, followedMoves, followedMovesText, policyText, readHoldings, readWatchlistIds, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
-  type Currency, type Fact, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
+  type Currency, type Fact, type SincePlace, type SinceWindow, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
 } from "../lib/home-strip";
 
 /* The strip under the home greeting. The page is edge cached for everyone, so everything personal (last visit, home
@@ -63,6 +63,9 @@ export function HomeStrip() {
   const [policy, setPolicy] = useState<PolicyRate[] | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [mine, setMine] = useState<Row | null>(null);
+  // The counts behind the "Lately" line: the continent's, and the chosen market's own.
+  const [since, setSince] = useState<{ window: SinceWindow; deals: number | null; events: number | null } | null>(null);
+  const [own, setOwn] = useState<{ market: string; deals: number | null; events: number | null } | null>(null);
   const [picking, setPicking] = useState(false);
   const [place, setPlace] = useState<{ up: boolean; shift: number }>({ up: false, shift: 0 });
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -107,8 +110,7 @@ export function HomeStrip() {
         : null;
 
       const next: Row[] = [];
-      const line = sinceLine(window_, deals?.total_matching ?? null, events?.count ?? null);
-      if (line) next.push({ key: "since", label: window_.kind === "visit" ? "Since you were last here" : "Lately", body: line });
+      setSince({ window: window_, deals: deals?.total_matching ?? null, events: events?.count ?? null });
 
       const ix = ov?.exchanges ? indexMoves(ov.exchanges) : null;
       if (ix) next.push({ key: "indices", label: "Indices", body: indexMovesText(ix) });
@@ -160,6 +162,20 @@ export function HomeStrip() {
     })();
     return () => { window.clearTimeout(timer); ctl.abort(); };
   }, []);
+
+  // The chosen market's own deal and event counts for the same window, so the "Lately" line changes with the market.
+  useEffect(() => {
+    if (!market || !since) return;
+    const ctl = new AbortController();
+    (async () => {
+      const [d, e] = await Promise.all([
+        getJson<Deals>(`/api/deals?country=${market}&since=${since.window.since}&limit=1`, ctl.signal),
+        getJson<Events>(`/api/events?country=${market}&since=${since.window.since}&limit=1`, ctl.signal),
+      ]);
+      if (!ctl.signal.aborted) setOwn({ market, deals: d?.total_matching ?? null, events: e?.count ?? null });
+    })();
+    return () => ctl.abort();
+  }, [market, since]);
 
   // Home market row: rebuilt when the visitor picks another market.
   useEffect(() => {
@@ -223,7 +239,12 @@ export function HomeStrip() {
   }
 
   const marketRow = built && built.market === market ? built.row : null;
-  const all = [...(mine ? [mine] : []), ...(marketRow ? [marketRow] : []), ...rows];
+  const sincePlace: SincePlace | null = market && own && own.market === market
+    ? { name: HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? market, deals: own.deals, events: own.events } : null;
+  const sinceText = since ? sinceLine(since.window, since.deals, since.events, sincePlace) : null;
+  const sinceRow: Row | null = since && sinceText
+    ? { key: "since", label: since.window.kind === "visit" ? "Since you were last here" : "Lately", body: sinceText } : null;
+  const all = [...(mine ? [mine] : []), ...(marketRow ? [marketRow] : []), ...(sinceRow ? [sinceRow] : []), ...rows];
   // Two rows by default; everything else, and the longer details of a row, sit behind one quiet link.
   const LIMIT = 2;
   const shown = expanded ? all : all.slice(0, LIMIT);
