@@ -1,9 +1,10 @@
 [Unit]
-Description=Deal and event ingestion, watchlist alerts (daily 04:11 and 15:11 UTC, which is 05:11 and 16:11 in Lagos)
+Description=Deal and event ingestion, watchlist alerts (daily 04:11 and 16:11 UTC, which is 05:11 and 17:11 in Lagos)
 
 [Timer]
+# 16:11 sits after the last intraday refresh (15:12) and the African closes, and ahead of the 17:23 snapshot.
 OnCalendar=*-*-* 04:11:00 UTC
-OnCalendar=*-*-* 15:11:00 UTC
+OnCalendar=*-*-* 16:11:00 UTC
 AccuracySec=30s
 Persistent=true
 Unit=di-market@ingest.service

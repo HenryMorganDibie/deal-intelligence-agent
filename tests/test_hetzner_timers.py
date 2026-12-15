@@ -17,9 +17,9 @@ def test_every_timer_targets_a_job_the_runner_script_knows():
         assert f"di-market-{job}.timer" == timer.name
 
 
-def test_ingest_runs_at_the_two_daily_slots_in_utc():
+def test_ingest_runs_at_the_two_daily_slots_in_utc_clear_of_intraday():
     text = (DEPLOY / "systemd" / "di-market-ingest.timer").read_text()
-    assert re.findall(r"^OnCalendar=(.+)$", text, re.M) == ["*-*-* 04:11:00 UTC", "*-*-* 15:11:00 UTC"]
+    assert re.findall(r"^OnCalendar=(.+)$", text, re.M) == ["*-*-* 04:11:00 UTC", "*-*-* 16:11:00 UTC"]
     assert "Persistent=true" in text            # a reboot at 04:10 still runs the missed job
 
 
