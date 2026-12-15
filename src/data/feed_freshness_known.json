@@ -1,13 +1,11 @@
 {
-  "instruments/tbill_bf": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_bj": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_ci": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_gw": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_ml": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_ne": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_sn": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_tg": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
-  "instruments/tbill_ug": "Bank of Uganda bills missing from recent runs; cause not yet found",
-  "intraday/nse": "Nairobi intraday has not updated since 9 Dec; cause not yet found",
-  "quotes/esx": "Ethiopian exchange rows carry no dates, so none count as priced; source needs repair"
+  "instruments/tbill_bf": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_bj": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_ci": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_gw": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_ml": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_ne": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_sn": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_tg": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "intraday/nse": "Nairobi intraday has not updated since 9 Dec; cause not yet found"
 }

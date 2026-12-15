@@ -607,3 +607,10 @@ def test_tanzania_reads_the_decision_from_the_monetary_policy_report():
             '<a href="/Publications/Regular/Monetary policy report/sw/2026101312511942.pdf">b</a>')
     assert instruments.newest_bot_report(page).endswith("2026101312511942.pdf")
     assert instruments.newest_bot_report("<p></p>") is None
+
+
+def test_uganda_pdf_with_tenors_written_as_days():
+    text = ("AUCTION DATE: WEDNESDAY 02-DEC-2026\nMATURITIES  91-DAYS 182-DAYS 364-DAYS\nMATURITY DATE 04-Mar-27 03-Jun-27 02-Dec-27\n"
+            "CUT OFF PRICE 97.364 93.912 86.995\nANN. DISC RATE 10.573 12.209 13.041\nMONEY MKT YIELD 10.859 13.001 14.990\n")
+    ug = instruments.parse_bou_pdf(text, {"url": "u", "date": "2026-12-02"})
+    assert [(r["tenor_days"], r["rate"]) for r in ug["rows"]] == [(91, 10.573), (182, 12.209), (364, 13.041)]

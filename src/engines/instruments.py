@@ -591,7 +591,9 @@ def parse_bou_pdf(text: str, doc: dict) -> dict:
     t = re.sub(r"[ \t]+", " ", text or "")
     m = re.search(r"AUCTION DATE:\s*\w*\s*(\d{1,2})-([A-Z]{3})-(\d{4})", t)
     auction = datetime.strptime(f"{m.group(1)} {m.group(2).title()} {m.group(3)}", "%d %b %Y").date().isoformat() if m else doc.get("date")
-    tenors = [int(v) for v in _line_numbers(t, "MATURITIES")]
+    # The tenor line reads "MATURITIES 91-DAYS 182-DAYS 364-DAYS" (older files gave bare numbers).
+    line = re.search(r"MATURITIES\s+([^\n]*)", t)
+    tenors = [int(v) for v in re.findall(r"(\d+)(?:\s*-?\s*DAYS?)?", line.group(1))] if line else []
     prices, discs, mmy = _line_numbers(t, "CUT OFF PRICE"), _line_numbers(t, "ANN. DISC RATE"), _line_numbers(t, "MONEY MKT YIELD")
     rows = []
     for i, days in enumerate(tenors):

@@ -24,7 +24,7 @@ def test_a_stale_feed_is_an_error_unless_it_is_known():
 
 
 def test_quotes_with_no_priced_share_are_an_error_and_a_thin_market_is_only_a_warning():
-    errors, _, _ = cdf.evaluate([row("quotes", "esx", 1, 8, 0)])
+    errors, _, _ = cdf.evaluate([row("quotes", "zse", 1, 8, 0)])
     assert errors and "none of 8" in errors[0]
     errors, warnings, _ = cdf.evaluate([row("quotes", "sem", 1, 90, 37)])
     assert errors == [] and "37 of 90" in warnings[0]
@@ -35,3 +35,9 @@ def test_a_recovered_known_feed_is_flagged_and_a_missing_known_feed_is_an_error(
     assert "recovered" in notices[0]
     errors, _, _ = cdf.evaluate([], {"instruments/tbill_zz": "x"})
     assert "no snapshot has ever been stored" in errors[0]
+
+
+def test_listing_only_exchange_is_not_a_failure():
+    rows = [{"kind": "quotes", "scope": "esx", "age_days": 0, "latest": "2026-12-15", "listed": 8, "fresh": 0}]
+    errors, warnings, _ = cdf.evaluate(rows, {})
+    assert errors == [] and warnings == []

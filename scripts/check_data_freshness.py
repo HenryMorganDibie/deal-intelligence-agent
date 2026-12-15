@@ -28,6 +28,8 @@ MAX_AGE_POLICY = 7
 MAX_AGE_RUNNER = 10           # fallback scopes written only when the main source is refused
 MIN_FRESH_SHARE = 0.5         # below this, many shares have not traded: shown as a warning, not an error
 MIN_LISTED_FOR_SHARE = 10
+# Exchanges that publish a list of companies but no daily prices: their rows carry no price or date by design.
+LISTING_ONLY = {"esx"}
 
 
 def limit_for(kind: str, scope: str) -> int:
@@ -57,7 +59,7 @@ def evaluate(rows: list[dict], known: Optional[dict[str, str]] = None) -> tuple[
         age, limit = row.get("age_days"), limit_for(kind, scope)
         if age is None or age > limit:
             problems.append(f"newest snapshot is {age} days old (limit {limit}), dated {row.get('latest')}")
-        if kind == "quotes" and (row.get("listed") or 0) > 0 and (row.get("fresh") or 0) == 0:
+        if kind == "quotes" and scope not in LISTING_ONLY and (row.get("listed") or 0) > 0 and (row.get("fresh") or 0) == 0:
             problems.append(f"none of {row['listed']} listed shares priced in the last 7 days")
         if problems:
             text = f"{key}: " + "; ".join(problems)
@@ -69,7 +71,7 @@ def evaluate(rows: list[dict], known: Optional[dict[str, str]] = None) -> tuple[
         if key in known:
             notices.append(f"{key} has recovered; remove it from src/data/feed_freshness_known.json")
         listed, fresh = row.get("listed") or 0, row.get("fresh") or 0
-        if kind == "quotes" and listed >= MIN_LISTED_FOR_SHARE and fresh / listed < MIN_FRESH_SHARE:
+        if kind == "quotes" and scope not in LISTING_ONLY and listed >= MIN_LISTED_FOR_SHARE and fresh / listed < MIN_FRESH_SHARE:
             warnings.append(f"{key}: only {fresh} of {listed} listed shares priced in the last 7 days (illiquid names or a partial source)")
     for key, reason in known.items():
         if key not in seen:

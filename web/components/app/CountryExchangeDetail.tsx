@@ -11,6 +11,7 @@ type Mover = { symbol: string; name: string; chg_1d: number | null };
 type ExchangeView = {
   exchange: string;
   name: string;
+  listing_only?: boolean;
   tile: { index: { name: string; level: number; chg_1d: number | null; date: string | null; stale?: boolean } | null } | null;
   freshness: { listed: number; fresh: number; stale: number; latest_quote: string | null; stale_after_days: number };
   sectors: Sector[];
@@ -47,10 +48,16 @@ export function CountryExchangeDetail({ code }: { code: string }) {
                 <span className="ml-2 text-[0.75rem] text-[color:var(--dim)]">{idx.stale ? "older than today's prices, " : ""}as of {asOf(idx.date)}</span>
               </p>
             )}
+            {v.listing_only ? (
+              <p className="mt-1 text-[0.75rem] text-[color:var(--muted)]">
+                {v.name} publishes its list of {f.listed} listed companies but no daily share prices, so none are shown.
+              </p>
+            ) : (
             <p className="mt-1 text-[0.75rem] text-[color:var(--muted)]">
               {f.fresh} of {f.listed} listed shares priced in the last {f.stale_after_days} days
               {f.stale > 0 ? `; ${f.stale} not traded since, left out of the figures below` : ""}. Latest quote {asOf(f.latest_quote)}.
             </p>
+            )}
             {v.exchange === "ngx" && <NgxOfficialIndices compact />}
             {v.sectors.length > 0 && (
               <div className="mt-3">

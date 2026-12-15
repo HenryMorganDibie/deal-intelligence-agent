@@ -1390,8 +1390,9 @@ def country_markets(snapshot: dict, iso2: str, today: Optional[date] = None, mov
                     and ((r.get("mcap_usd") or 0) >= 1e7 or r.get("mcap_usd") is None) and _liquid(r, rates)]
         keys = ("symbol", "name", "sector", "price", "currency", "chg_1d", "mcap_usd", "date")
         slim = lambda r: {k: r.get(k) for k in keys}                                                  # noqa: E731
+        listing_only = bool(own) and not any(r.get("price") is not None for r in own)
         out.append({
-            "exchange": ex.key, "name": ex.name, "currency": ex.currency, "tile": tile,
+            "exchange": ex.key, "name": ex.name, "currency": ex.currency, "tile": tile, "listing_only": listing_only,
             "freshness": {"listed": len(own), "fresh": len(fresh), "stale": len(own) - len(fresh),
                           "latest_quote": max(dated) if dated else None,
                           "stale_after_days": STALE_DAYS},
