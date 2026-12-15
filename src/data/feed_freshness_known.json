@@ -8,11 +8,6 @@
   "instruments/tbill_sn": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
   "instruments/tbill_tg": "UMOA bill source gives no rates since 6 Nov; cause not yet found",
   "instruments/tbill_ug": "Bank of Uganda bills missing from recent runs; cause not yet found",
-  "instruments/tbill_ke": "Central Bank of Kenya refuses the Hetzner address; read from a GitHub runner when it answers",
-  "instruments/tbill_ma": "Bank Al-Maghrib did not answer the runner",
-  "instruments/tbill_za": "SARB answered with a block page",
-  "instruments/policy_rates_runner": "Runner fallback for Kenya and Morocco rates; blocked sources",
-  "instruments/deposits_runner": "Runner fallback for deposit rates; blocked sources",
   "intraday/nse": "Nairobi intraday has not updated since 9 Dec; cause not yet found",
   "quotes/esx": "Ethiopian exchange rows carry no dates, so none count as priced; source needs repair"
 }
