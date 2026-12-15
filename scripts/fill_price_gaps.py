@@ -55,6 +55,8 @@ def main() -> int:
     if not result["ok"]:
         print(f"::warning::nothing filled: {result['reason']}")
         return 0
+    if result.get("rejected"):
+        print(f"left out, because their history does not match our stored closes: {', '.join(result['rejected'])}")
     print(f"{len(result['rows'])} closes to fill on {', '.join(result['days']) or 'no day'}")
     if args.dry_run or not result["rows"]:
         return 0
