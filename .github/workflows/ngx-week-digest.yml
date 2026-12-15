@@ -1,0 +1,47 @@
+name: NGX week digest
+
+# Emails the owner the NGX week in review (last five trading days) with the exchange's own sector index closes, ready
+# to check and post. Runs Monday morning Lagos time, after Friday's closes are stored. Nothing goes to subscribers.
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the digest without emailing it"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ngx-week-digest
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+  SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+  DEAL_INTEL_APP_URL: https://deal-intelligence.app
+  DEAL_INTEL_API_PUBLIC_URL: https://api.deal-intelligence.app
+  DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+  SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - run: pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Build and email the digest
+        env:
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: python scripts/run_cron.py "/api/cron/ngx-week-digest?dry_run=${DRY}"

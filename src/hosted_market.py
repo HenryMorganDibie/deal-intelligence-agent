@@ -28,7 +28,8 @@ Hosted API routes for market data (mounted by api/index.py):
   GET  /api/evaluation                 historical backtest and live outcome statistics
   GET  /api/pulse                      live market summary for the site (deal flow, events, measured rates)
   GET  /api/markets/overview           exchange tiles, movers, most traded, sectors, currencies (16 exchanges)
-  GET  /api/markets/ngx/week           NGX week in review: index, movers, sectors, deals on listed companies
+  GET  /api/markets/{ngx|nse}/week     week in review (NGX or Nairobi): index, movers, sectors, deals on listed companies
+  GET  /api/cron/ngx-week-digest       emails the owner the NGX week in review and official sector closes (Mondays)
   GET  /api/markets/ngx/indices        NGX's official index closes (five sector indices and others), from its Daily Official List
   GET  /api/markets/country/{iso2}     one country's exchanges: index, freshness, calculated sector view, movers
   GET  /api/markets/screener           shares across every exchange (exchange, sector, min_mcap_usd, q, sort)
@@ -4381,32 +4382,63 @@ async def markets_ngx_indices() -> dict:
     return await run_in_threadpool(ngx_official_indices)
 
 
-def ngx_week_data() -> dict:
-    """The NGX week in review, built from the stored daily closes, index levels, latest quotes and Nigerian deals."""
+def market_week_data(market: str = "ngx") -> dict:
+    """The week in review of one exchange (ngx or nse), built from its stored daily closes, index levels, latest quotes
+    and the live deal records of its country."""
     from src.engines import markets, ngx_week
-    hit = _ngx_week_cache.get("week")
+    cfg = ngx_week.MARKETS[market]
+    hit = _ngx_week_cache.get(market)
     if hit and time.monotonic() - hit[0] < _NGX_WEEK_TTL:
         return hit[1]
     if not _configured():
         raise HTTPException(503, "The weekly review is not available here.")
     since = (datetime.now(timezone.utc).date() - timedelta(days=21)).isoformat()
-    r = _rpc_sync("ngx_week_data", {"p_since": since}, timeout=45)
+    r = _rpc_sync("market_week_data", {"p_market": market, "p_country": cfg["country"], "p_since": since}, timeout=45)
     if r.status_code != 200:
-        log.error("ngx_week_data failed: %s %s", r.status_code, r.text[:300])
+        log.error("market_week_data failed: %s %s", r.status_code, r.text[:300])
         raise HTTPException(503, "The weekly review is temporarily unavailable.")
-    quotes = [q for q in markets.enrich(_market_snapshot()) if q["exchange"] == "ngx"]
-    week = ngx_week.build(r.json() or {}, quotes)
+    quotes = [q for q in markets.enrich(_market_snapshot()) if q["exchange"] == market]
+    week = ngx_week.build(r.json() or {}, quotes, datetime.now(timezone.utc).date(), market)
     week["text"] = ngx_week.summary_text(week)
     week["generated_at"] = datetime.now(timezone.utc).isoformat()
-    _ngx_week_cache["week"] = (time.monotonic(), week)
+    _ngx_week_cache[market] = (time.monotonic(), week)
     return week
 
 
-@router.get("/api/markets/ngx/week")
-async def markets_ngx_week() -> dict:
-    """The last five trading days on the Nigerian Exchange: index, movers, what moved the index, sectors (our
-    calculation) and the deals that touched listed companies, each with its sources. Plus a plain-text recap."""
-    return await run_in_threadpool(ngx_week_data)
+def ngx_week_data() -> dict:
+    return market_week_data("ngx")
+
+
+@router.get("/api/markets/{market}/week")
+async def markets_week(market: Annotated[str, PathParam(pattern="^(ngx|nse)$")]) -> dict:
+    """The last five trading days on the Nigerian Exchange or the Nairobi Securities Exchange: index, movers, what moved
+    the index, sectors (our calculation) and the deals that touched listed companies, each with its sources. Plus a
+    plain-text recap. Nairobi's window is calendar based because its stored history has gaps."""
+    return await run_in_threadpool(market_week_data, market)
+
+
+@router.get("/api/cron/ngx-week-digest")
+async def cron_ngx_week_digest(request: Request, dry_run: bool = False) -> dict:
+    """Email the owner the NGX week in review and the exchange's own sector closes (Monday morning). Nothing goes to
+    subscribers: it is a draft of the numbers for the owner to check and post."""
+    from src.engines import ngx_digest
+    if not _authorized_cron(request):
+        raise HTTPException(401, "Unauthorized")
+    _ngx_week_cache.pop("ngx", None)
+    week = await run_in_threadpool(market_week_data, "ngx")
+    if not week.get("available"):
+        raise HTTPException(503, f"No digest sent: {week.get('reason') or 'the week could not be built'}")
+    _ngx_indices_cache.pop("t", None)
+    official = await run_in_threadpool(ngx_official_indices)
+    subject, page, text = ngx_digest.render(week, official)
+    if dry_run:
+        return {"dry_run": True, "subject": subject, "text": text}
+    async with httpx.AsyncClient() as client:
+        sent = await email_alerts.send(client, email_alerts.reply_to(), subject, page, text, None,
+                                       f"ngx-week-digest-{week['to']}", tags=["ngx-week-digest"])
+    if not sent.get("sent"):
+        raise HTTPException(502, f"The digest could not be sent: {sent.get('error')}")
+    return {"sent": True, "to": "owner inbox", "subject": subject}
 
 
 @router.get("/api/markets/stablecoins")

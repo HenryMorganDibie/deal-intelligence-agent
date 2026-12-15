@@ -1,4 +1,8 @@
+from datetime import date
+
 from src.engines import ngx_week
+
+TODAY = date(2026, 12, 15)
 
 DAYS = ["2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"]
 
@@ -46,27 +50,27 @@ def test_normalise_drops_generic_words_only():
 
 
 def test_week_uses_the_last_five_full_trading_days_and_ignores_a_partial_day():
-    w = ngx_week.build(_data(), _quotes())
+    w = ngx_week.build(_data(), _quotes(), TODAY)
     assert w["available"] and w["from"] == "2026-12-07" and w["to"] == "2026-12-14" and w["days"] == 5
     g = {x["symbol"]: x["weekly"] for x in w["gainers"] + w["losers"]}
     assert g["JAIZBANK"] == round(7.85 / 6.9 - 1, 6) and g["DANGCEM"] == round(1190.7 / 1323 - 1, 6)
 
 
 def test_a_move_beyond_the_daily_limit_is_flagged_not_ranked():
-    w = ngx_week.build(_data(), _quotes())
+    w = ngx_week.build(_data(), _quotes(), TODAY)
     assert [f["symbol"] for f in w["flagged"]] == ["RECON"]
     assert "RECON" not in {x["symbol"] for x in w["gainers"]}
 
 
 def test_index_week_breadth_and_contribution():
-    w = ngx_week.build(_data(), _quotes())
+    w = ngx_week.build(_data(), _quotes(), TODAY)
     assert w["asi"]["level"] == 224000 and round(w["asi"]["weekly"], 6) == round(224000 / 229000 - 1, 6)
     assert w["breadth"]["up"] >= 1 and w["breadth"]["down"] >= 1
     assert w["pulled_index_down"][0]["symbol"] == "DANGCEM"            # the biggest company's 10% fall dominates
 
 
 def test_deals_attach_only_to_an_exact_single_listed_match_inside_the_window():
-    w = ngx_week.build(_data(), _quotes())
+    w = ngx_week.build(_data(), _quotes(), TODAY)
     ids = {d["id"] for d in w["deals"]["listed"]}
     assert ids == {"a", "b"}                    # "Dangote" fits two listings and the old deal predates the window
     first = w["deals"]["listed"][0]
@@ -75,10 +79,42 @@ def test_deals_attach_only_to_an_exact_single_listed_match_inside_the_window():
 
 
 def test_summary_text_is_plain_has_sources_and_no_dashes():
-    t = ngx_week.summary_text(ngx_week.build(_data(), _quotes()))
+    t = ngx_week.summary_text(ngx_week.build(_data(), _quotes(), TODAY))
     assert "Jaiz Bank" in t and "https://example.com/a" in t and "RECON" not in t.split("Check before quoting")[0]
     assert "—" not in t and "–" not in t
 
 
 def test_too_little_history_gives_an_unavailable_result():
-    assert ngx_week.build({"closes": [{"symbol": "X", "day": "2026-12-14", "close": 1}]}, [])["available"] is False
+    assert ngx_week.build({"closes": [{"symbol": "X", "day": "2026-12-14", "close": 1}]}, [], TODAY)["available"] is False
+
+
+def test_newest_close_too_old_withholds_the_review():
+    w = ngx_week.build(_data(), _quotes(), date(2026, 12, 30))
+    assert w["available"] is False and "too old" in w["reason"]
+
+
+NSE_DAYS = ["2026-12-04", "2026-12-09", "2026-12-11", "2026-12-14"]            # the stored December history has gaps
+
+
+def _nse(days):
+    rows = []
+    for i in range(40):
+        rows += [{"symbol": f"K{i}", "day": d, "close": 10.0 + j} for j, d in enumerate(days)]
+    quotes = [{"symbol": f"K{i}", "name": f"Kenya Co {i}", "sector": "Banking", "mcap": 1e10, "mcap_usd": 7.7e7,
+               "stale": False, "security": "ordinary"} for i in range(40)]
+    return {"closes": rows, "indices": [{"date": d, "level": 230 + j} for j, d in enumerate(days)], "deals": []}, quotes
+
+
+def test_nairobi_week_uses_a_calendar_base_when_days_are_missing():
+    data, quotes = _nse(NSE_DAYS)
+    w = ngx_week.build(data, quotes, TODAY, market="nse")
+    assert w["available"] and w["market"] == "nse" and w["from"] == "2026-12-04" and w["to"] == "2026-12-14" and w["days"] == 3
+    assert w["asi"]["best_day"] is None             # a gap would make a "day" span several, so none is named
+    t = ngx_week.summary_text(w)
+    assert t.startswith("NSE week in review") and "NSE All Share Index" in t and "—" not in t
+
+
+def test_nairobi_week_is_withheld_when_no_close_is_near_a_week_back():
+    data, quotes = _nse(["2026-12-11", "2026-12-14"])
+    w = ngx_week.build(data, quotes, TODAY, market="nse")
+    assert w["available"] is False and "about a week" in w["reason"]

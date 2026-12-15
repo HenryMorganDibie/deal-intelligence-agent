@@ -1,6 +1,6 @@
 """
-The NGX week in review: what the Nigerian Exchange did over the last five trading days and which deals touched the
-companies that moved. Built only from stored figures (the exchange's daily closes, All-Share Index levels, the latest
+The week in review: what the Nigerian Exchange (NGX) or the Nairobi Securities Exchange (NSE) did over the last five
+trading days and which deals touched the companies that moved. Built only from stored figures (the exchange's daily closes, All-Share Index levels, the latest
 quotes and the deal records); nothing is written by a language model.
 
 Weekly moves come from the exchange's own closing prices. NGX limits a share to 10% a day, so a week's move beyond
@@ -8,7 +8,7 @@ Weekly moves come from the exchange's own closing prices. NGX limits a share to 
 instead of in the movers.
 
 A deal is attached to a listed company only when its target, buyer or seller has the same name as the company once
-generic words (plc, group, holdings, nigeria) are dropped. A group name that fits several listings, such as "Dangote",
+generic words (plc, group, holdings, nigeria, kenya) are dropped. A group name that fits several listings, such as "Dangote",
 attaches to none: a missed link is better than a wrong one.
 """
 from __future__ import annotations
@@ -22,11 +22,27 @@ MIN_MCAP_USD = 5e6
 SUSPECT_UP = 0.65
 SUSPECT_DOWN = -0.45
 TOP = 5
-GENERIC = {"plc", "group", "holdings", "holding", "company", "co", "limited", "ltd", "nigeria", "nig", "the", "of", "and"}
+GENERIC = {"plc", "group", "holdings", "holding", "company", "co", "limited", "ltd", "nigeria", "nig", "kenya", "the", "of", "and"}
 ORDINARY = (None, "ordinary", "share_class")
+MAX_AGE_DAYS = 7          # the newest stored close may be this old (a holiday week) before the review is withheld
+# NGX stores a close for every trading day, so its window is the last five stored days. NSE's stored history has gaps,
+# so its window is calendar based: the base is the last stored close within CAL_TOLERANCE days of seven days before
+# the newest one, and a review that cannot find one is withheld instead of stretched over a longer period.
+CAL_TOLERANCE = 3
+MARKETS = {
+    "ngx": {"label": "NGX", "name": "Nigerian Exchange", "country": "NG", "adjective": "Nigerian", "index": "All-Share Index",
+            "calendar": False},
+    "nse": {"label": "NSE", "name": "Nairobi Securities Exchange", "country": "KE", "adjective": "Kenyan",
+            "index": "NSE All Share Index", "calendar": True},
+}
 NOTE = ("Weekly moves are calculated from the exchange's closing prices over the last five trading days. Sector "
         "figures are weighted by market value and are our calculation, not official sector indices. Contribution "
         "is a company's share of listed value times its weekly move.")
+NOTE_CALENDAR = ("Weekly moves are calculated from the exchange's closing prices we have stored, from the last close at "
+                 "least a week before the newest one to the newest close. Sector figures are weighted by market value and "
+                 "are our calculation, not official sector indices. The index level is the published one where we have "
+                 "it and otherwise carried forward from the last official close by the value of its shares. Contribution "
+                 "is a company's share of listed value times its weekly move.")
 
 
 def normalise(name: Optional[str]) -> str:
@@ -81,14 +97,37 @@ def _slim_source(s: dict) -> dict:
     return {"url": s.get("url"), "publisher": s.get("publisher"), "title": s.get("title"), "date": s.get("date")}
 
 
-def build(data: dict, quotes: list[dict], today: Optional[date] = None) -> dict:
+def _window(days: list[str], calendar: bool) -> Optional[tuple[list[str], Optional[str]]]:
+    """(days in the window, the base day whose close the week is measured from) or None when it cannot be measured."""
+    if calendar:
+        end = date.fromisoformat(days[-1])
+        target = end.toordinal() - 7
+        bases = [d for d in days[:-1] if target - CAL_TOLERANCE <= date.fromisoformat(d).toordinal() <= target]
+        if not bases:
+            return None
+        base = bases[-1]
+        return [d for d in days if d > base], base
+    window = days[-WINDOW_DAYS:]
+    return window, (days[-WINDOW_DAYS - 1] if len(days) > WINDOW_DAYS else None)
+
+
+def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: str = "ngx") -> dict:
     """data: {"closes": [{symbol, day, close}], "indices": [{date, level}], "deals": [...]};
-    quotes: the enriched NGX quote rows (name, sector, mcap, mcap_usd, stale, security...)."""
+    quotes: the enriched quote rows of that exchange (name, sector, mcap, mcap_usd, stale, security...)."""
+    cfg = MARKETS[market]
+    calendar = cfg["calendar"]
+    note = NOTE_CALENDAR if calendar else NOTE
+    today = today or date.today()
     days = _trading_days(data.get("closes") or [])
     if len(days) < 2:
-        return {"available": False, "reason": "Not enough daily closes stored to measure a week.", "note": NOTE}
-    window = days[-WINDOW_DAYS:]
-    base = days[-WINDOW_DAYS - 1] if len(days) > WINDOW_DAYS else None
+        return {"available": False, "reason": "Not enough daily closes stored to measure a week.", "note": note}
+    if (today - date.fromisoformat(days[-1])).days > MAX_AGE_DAYS:
+        return {"available": False, "reason": f"The newest stored close is {days[-1]}, too old for a weekly review.", "note": note}
+    w = _window(days, calendar)
+    if not w:
+        return {"available": False, "reason": "The stored closes do not include a day about a week before the newest one, "
+                                              "so a week cannot be measured honestly yet.", "note": note}
+    window, base = w
     start = base or window[0]
     end = window[-1]
 
@@ -147,6 +186,8 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None) -> dict:
         prev_level = _level_on(levels, prev_base) if prev_base else None
         daily = [(d, _ret(_level_on(levels, days[i - 1]), _level_on(levels, d))) for i, d in enumerate(days) if d in window and i > 0]
         daily = [(d, v) for d, v in daily if v is not None]
+        if calendar:                       # gaps in the stored days would make a "day" span several, so none is named
+            daily = []
         asi = {"level": end_level, "weekly": _ret(start_level, end_level),
                "previous_week": _ret(prev_level, start_level) if prev_level else None,
                "best_day": max(daily, key=lambda x: x[1]) if daily else None,
@@ -163,7 +204,7 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None) -> dict:
     linked.sort(key=lambda d: -max(abs(h.get("weekly") or 0) for h in d["listed"]))
 
     return {
-        "available": True, "from": start, "to": end, "days": len(window), "has_prior_close": base is not None,
+        "available": True, "market": market, "from": start, "to": end, "days": len(window), "has_prior_close": base is not None,
         "asi": asi,
         "breadth": {"up": sum(1 for r in rows if r["weekly"] > 0), "down": sum(1 for r in rows if r["weekly"] < 0),
                     "flat": sum(1 for r in rows if r["weekly"] == 0)},
@@ -171,7 +212,7 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None) -> dict:
         "pushed_index_up": [contribution(r) for r in pushed], "pulled_index_down": [contribution(r) for r in pulled],
         "sectors": sector_rows, "flagged": flagged,
         "deals": {"listed": linked[:12], "this_week": len(week_deals), "linked_count": len(linked)},
-        "note": NOTE,
+        "note": note,
     }
 
 
@@ -183,10 +224,11 @@ def summary_text(week: dict) -> str:
     """A plain-text recap to paste into a post or note. Facts only; the reader adds the view."""
     if not week.get("available"):
         return ""
-    lines = [f"NGX week in review, {week['from']} to {week['to']} ({week['days']} trading days)"]
+    cfg = MARKETS[week.get("market", "ngx")]
+    lines = [f"{cfg['label']} week in review, {week['from']} to {week['to']} ({week['days']} closing days)"]
     a = week.get("asi")
     if a and a.get("weekly") is not None:
-        lines.append(f"All-Share Index {a['level']:,.2f}, {_p(a['weekly'], 2)} on the week"
+        lines.append(f"{cfg['index']} {a['level']:,.2f}, {_p(a['weekly'], 2)} on the week"
                      + (f" (previous week {_p(a['previous_week'], 2)})" if a.get("previous_week") is not None else "") + ".")
     b = week["breadth"]
     lines.append(f"Breadth: {b['up']} up, {b['down']} down, {b['flat']} unchanged.")
@@ -206,5 +248,5 @@ def summary_text(week: dict) -> str:
     if week["flagged"]:
         lines.append("Check before quoting (price moved more than the daily limit allows, possible corporate action): "
                      + "; ".join(f"{f['name']} {_p(f['weekly'], 0)}" for f in week["flagged"]) + ".")
-    lines.append("Source: Deal Intelligence, calculated from NGX closing prices. deal-intelligence.app")
+    lines.append(f"Source: Deal Intelligence, calculated from {cfg['label']} closing prices. deal-intelligence.app")
     return "\n".join(lines)

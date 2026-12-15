@@ -5,6 +5,7 @@ const routes = [
   "/markets",
   "/markets/screener",
   "/markets/ngx-week",
+  "/markets/nse-week",
   "/markets/investments",
   "/markets/valuation",
   "/markets/model",
