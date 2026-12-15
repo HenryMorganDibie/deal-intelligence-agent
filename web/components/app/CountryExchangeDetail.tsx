@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { get } from "../../lib/market";
 import { asOf, compact, heat, pct, tone } from "../../lib/markets-data";
+import { NgxOfficialIndices } from "./NgxOfficialIndices";
 
 type Sector = { sector: string; shares: number; mcap_usd: number | null; chg_1d: number | null; ytd_usd: number | null; share_of_cap: number | null };
 type Mover = { symbol: string; name: string; chg_1d: number | null };
@@ -50,9 +51,10 @@ export function CountryExchangeDetail({ code }: { code: string }) {
               {f.fresh} of {f.listed} listed shares priced in the last {f.stale_after_days} days
               {f.stale > 0 ? `; ${f.stale} not traded since, left out of the figures below` : ""}. Latest quote {asOf(f.latest_quote)}.
             </p>
+            {v.exchange === "ngx" && <NgxOfficialIndices compact />}
             {v.sectors.length > 0 && (
               <div className="mt-3">
-                <p className="text-[0.75rem] text-[color:var(--muted)]">Sectors, today and this year in dollars</p>
+                <p className="text-[0.75rem] text-[color:var(--muted)]">{v.exchange === "ngx" ? "Calculated from our prices: sectors" : "Sectors"}, today and this year in dollars</p>
                 <div className="mt-1 grid gap-1.5">
                   {v.sectors.map((s) => (
                     <Link key={s.sector} href={`/markets/screener?exchange=${v.exchange}&sector=${encodeURIComponent(s.sector)}`}

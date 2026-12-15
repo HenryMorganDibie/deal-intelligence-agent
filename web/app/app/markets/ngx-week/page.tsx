@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MarketsTitle } from "../../../../components/app/MarketsNav";
+import { NgxOfficialIndices } from "../../../../components/app/NgxOfficialIndices";
 import { Container } from "../../../../components/primitives";
 import { ErrorNote, Loading } from "../../../../components/app/ui";
 import { ApiError } from "../../../../lib/api";
@@ -124,9 +125,11 @@ export default function NgxWeekPage() {
         <MoverList title="Took most from it" rows={w.pulled_index_down ?? []} value={(m) => pct(m.contribution, 2)} />
       </div>
 
+      <NgxOfficialIndices />
+
       {(w.sectors?.length ?? 0) > 0 && (
         <section className="mt-10">
-          <h2 className="eyebrow">Sectors this week</h2>
+          <h2 className="eyebrow">Sectors this week, calculated from our NGX prices</h2>
           <div className="mt-2 grid gap-1.5">
             {w.sectors!.map((s) => (
               <Link key={s.sector} href={`/markets/screener?exchange=ngx&sector=${encodeURIComponent(s.sector)}`}

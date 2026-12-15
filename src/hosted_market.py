@@ -29,6 +29,7 @@ Hosted API routes for market data (mounted by api/index.py):
   GET  /api/pulse                      live market summary for the site (deal flow, events, measured rates)
   GET  /api/markets/overview           exchange tiles, movers, most traded, sectors, currencies (16 exchanges)
   GET  /api/markets/ngx/week           NGX week in review: index, movers, sectors, deals on listed companies
+  GET  /api/markets/ngx/indices        NGX's official index closes (five sector indices and others), from its Daily Official List
   GET  /api/markets/country/{iso2}     one country's exchanges: index, freshness, calculated sector view, movers
   GET  /api/markets/screener           shares across every exchange (exchange, sector, min_mcap_usd, q, sort)
   GET  /api/markets/search             listed shares matching a name or ticker
@@ -4336,6 +4337,38 @@ async def markets_country(iso2: Annotated[str, PathParam(min_length=2, max_lengt
 
 _NGX_WEEK_TTL = 600
 _ngx_week_cache: dict[str, tuple[float, dict]] = {}
+_ngx_indices_cache: dict[str, tuple[float, dict]] = {}
+
+
+def ngx_official_indices() -> dict:
+    """NGX's official index table, read from its Daily Official List PDFs (cached ten minutes; a failure is kept one
+    minute and returned as unavailable, never as old numbers presented as current)."""
+    import httpx
+    from src.engines import instruments, ngx_indices
+    hit = _ngx_indices_cache.get("t")
+    if hit and time.monotonic() - hit[0] < (_NGX_WEEK_TTL if hit[1].get("available") else 60):
+        return hit[1]
+
+    def get(url: str) -> Optional[bytes]:
+        r = client.get(url)
+        return r.content if r.status_code == 200 and "pdf" in r.headers.get("content-type", "") else None
+
+    try:
+        with httpx.Client(timeout=20, follow_redirects=True, headers={"User-Agent": "DealIntelligence/1.0"}) as client:
+            series = ngx_indices.fetch(get, instruments.pdf_text, datetime.now(timezone.utc).date())
+        out = ngx_indices.table(series, datetime.now(timezone.utc).date())
+    except Exception as e:
+        log.warning("NGX official indices failed: %r", e)
+        out = {"available": False, "note": "NGX's official index list could not be read just now."}
+    _ngx_indices_cache["t"] = (time.monotonic(), out)
+    return out
+
+
+@router.get("/api/markets/ngx/indices")
+async def markets_ngx_indices() -> dict:
+    """The exchange's own index closes: All Share, the five sector indices (Banking, Insurance, Consumer goods, Oil and
+    gas, Industrial) and the other NGX indices, with day and five-day change, from the Daily Official List."""
+    return await run_in_threadpool(ngx_official_indices)
 
 
 def ngx_week_data() -> dict:
