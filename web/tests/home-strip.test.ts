@@ -4,7 +4,7 @@ import {
   addDays, buildFacts, countdownText, currencyLine, daysBetween, factOfTheDay, isHomeMarket, latestPricing,
   localDay, marketForTimezone, move, rollVisit, nextElection, pctText, pickTile, pinTile, shortDay, sinceLine, sinceWindow, usdText,
   validDay, weekdayDay, indexMoves, indexMovesText, shareMovers, shareMoversText, currencyExtremes, currencyExtremesText,
-  sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, topStory, storyText, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
+  sectorMoves, sectorMovesText, policyText, tileIsRecent, clip, countryFacts, topStory, storyText, readHoldings, readWatchlistIds, followedItems, followedMoves, followedMovesText, type Tile,
 } from "../lib/home-strip";
 
 const tile = (over: Partial<Tile>): Tile => ({
@@ -342,4 +342,17 @@ test("the market's top story: recent, strongest flag and credibility first, newe
   assert.equal(topStory([], today), null);
   assert.equal(topStory(null, today), null);
   assert.equal(topStory(ev.slice(0, 1), today), null);
+});
+
+test("country facts: only what the country's data supports", () => {
+  const all = countryFacts({
+    largest: { headline: "KCB Secures $100 Million From EBRD to Boost Kenya's Cross-Border Trade", amount_usd: 1e8, country: "KE" },
+    investors: [{ name: "Ally Awadh", type_inferred: true, deal_count: 3 }, { name: "EBRD", type_inferred: false, deal_count: 1 }, { name: "Norfund", type_inferred: false, deal_count: 2 }],
+    risk: { score: 34.5, tier: "moderate", partial: false, coverage: 1 }, windowDays: 30,
+  });
+  assert.deepEqual(all.map((f) => f.label), ["Largest disclosed deal, last 30 days", "Most active investor, last 30 days", "Country risk"]);
+  assert.equal(all[1].text, "Norfund, 2 deals.");
+  assert.equal(all[2].text, "35 out of 100, moderate (higher is riskier).");
+  assert.deepEqual(countryFacts({ largest: null, investors: [], risk: { score: 40, tier: "moderate", partial: true, coverage: 0.8 }, windowDays: 30 }), []);
+  assert.equal(countryFacts({ largest: { headline: "No amount", amount_usd: null }, investors: null, risk: null, windowDays: 30 }).length, 0);
 });

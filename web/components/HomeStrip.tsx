@@ -5,9 +5,9 @@ import { UPCOMING_AFRICA } from "../lib/elections";
 import { apiUrl } from "../lib/api-base";
 import {
   HOME_MARKETS, addDays, buildFacts, countdownText, currencyExtremes, currencyExtremesText, currencyLine, factOfTheDay, indexMoves,
-  HOME_MARKET_EVENT, HOME_MARKET_KEY, indexMovesText, storyText, topStory, type NewsEvent, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
+  HOME_MARKET_EVENT, HOME_MARKET_KEY, countryFacts, indexMovesText, storyText, topStory, type NewsEvent, isHomeMarket, latestPricing, localDay, marketForTimezone, move, nextElection, pctText, pickTile, tileIsRecent,
   clip, followedItems, followedMoves, followedMovesText, policyText, readHoldings, readWatchlistIds, rollVisit, sectorMoves, sectorMovesText, shareMovers, shareMoversText, shortDay, sinceLine, sinceWindow,
-  type Currency, type Fact, type SincePlace, type SinceWindow, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
+  type Currency, type Fact, type InvestorLike, type RiskLike, type SincePlace, type SinceWindow, type PricedQuote, type Mover, type PolicyRate, type Sector, type Tile,
 } from "../lib/home-strip";
 
 /* The strip under the home greeting. The page is edge cached for everyone, so everything personal (last visit, home
@@ -186,13 +186,22 @@ export function HomeStrip() {
     const name = HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? market;
     const today = localDay(new Date());
     (async () => {
-      const feed = await getJson<{ events?: NewsEvent[] }>(`/api/events?country=${market}&since=${addDays(today, -7)}&limit=60`, ctl.signal);
+      const FACT_DAYS = 30;
+      const from = addDays(today, -FACT_DAYS);
+      const [feed, big, board, country] = await Promise.all([
+        getJson<{ events?: NewsEvent[] }>(`/api/events?country=${market}&since=${addDays(today, -7)}&limit=60`, ctl.signal),
+        getJson<Deals>(`/api/deals?country=${market}&since=${from}&sort_by=largest&limit=1`, ctl.signal),
+        getJson<{ investors?: InvestorLike[] }>(`/api/investors?country=${market}&since=${from}&limit=10`, ctl.signal),
+        getJson<{ risk?: RiskLike }>(`/api/countries/${market}`, ctl.signal),
+      ]);
       if (ctl.signal.aborted) return;
       const rows: Row[] = [];
       const story = topStory(feed?.events, today);
       if (story) rows.push({ key: "news", label: "In the news", body: storyText(story) });
       const vote = nextElection(today, UPCOMING_AFRICA.filter((e) => e.country === name));
       if (vote) rows.push({ key: "election", label: "Next election", body: countdownText(vote) });
+      const fact = factOfTheDay(today, countryFacts({ largest: big?.deals?.[0], investors: board?.investors, risk: country?.risk, windowDays: FACT_DAYS }));
+      if (fact) rows.push({ key: "fact", label: fact.label, body: fact.text });
       setLocal({ market, rows });
     })();
     return () => ctl.abort();

@@ -473,6 +473,30 @@ export function buildFacts(pulse: PulseLike, largestDeals: DealLike[] | null | u
   return facts;
 }
 
+export type InvestorLike = { name?: string | null; type_inferred?: boolean | null; deal_count?: number | null };
+export type RiskLike = { score?: number | null; tier?: string | null; partial?: boolean | null; coverage?: number | null };
+
+/** The facts we can state about one country: its largest disclosed deal in the window, its most active investor (a
+ * named institution with at least two deals, not an inferred type) and its country risk score when all seven components
+ * are present. Each is left out when the data does not support it. */
+export function countryFacts(input: {
+  largest: DealLike | null | undefined; investors: InvestorLike[] | null | undefined; risk: RiskLike | null | undefined; windowDays: number;
+}): Fact[] {
+  const facts: Fact[] = [];
+  const { largest, investors, risk, windowDays } = input;
+  if (largest?.headline && usdText(largest.amount_usd)) {
+    facts.push({ label: `Largest disclosed deal, last ${windowDays} days`, text: `${clip(largest.headline, 110)} (${usdText(largest.amount_usd)}).` });
+  }
+  const top = (investors ?? [])
+    .filter((i) => i.name && !i.type_inferred && finite(i.deal_count) && i.deal_count >= 2)
+    .sort((a, b) => (b.deal_count as number) - (a.deal_count as number))[0];
+  if (top?.name) facts.push({ label: `Most active investor, last ${windowDays} days`, text: `${top.name}, ${plural(top.deal_count as number, "deal")}.` });
+  if (risk && finite(risk.score) && risk.tier && !risk.partial && risk.coverage === 1) {
+    facts.push({ label: "Country risk", text: `${Math.round(risk.score)} out of 100, ${risk.tier} (higher is riskier).` });
+  }
+  return facts;
+}
+
 /** One fact for the day, the same all day for everyone so the page reads the same on a refresh. */
 export function factOfTheDay(today: string, facts: Fact[]): Fact | null {
   if (!facts.length || !validDay(today)) return null;
