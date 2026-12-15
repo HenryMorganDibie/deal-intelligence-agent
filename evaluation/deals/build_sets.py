@@ -178,6 +178,45 @@ def heldout() -> None:
     print(f"held-out: {N_HO_EXTRACTED + N_HO_REJECTED} headlines, {len(picks)} names")
 
 
+# ── Fresh held-out set (drawn after the 16 Dec 2026 extractor changes, never used to tune) ──
+
+FRESH_SEED = 20261216
+N_FRESH_EXTRACTED, N_FRESH_REJECTED = 100, 30
+
+
+def fresh() -> None:
+    """Headlines collected in the week before the draw (data/headlines_fresh.jsonl), excluding every earlier set."""
+    rng = random.Random(FRESH_SEED)
+    seen = set()
+    for name in ("extraction_items.jsonl", "heldout_extraction_items.jsonl"):
+        seen |= {re.sub(r"\W+", " ", json.loads(l)["title"].lower()).strip() for l in (HERE / name).open()}
+    rows, keys = [], set()
+    for line in (ROOT / "data" / "headlines_fresh.jsonl").open():
+        r = json.loads(line)
+        key = re.sub(r"\W+", " ", r["title"].lower()).strip()
+        if key in seen or key in keys:
+            continue
+        keys.add(key)
+        rows.append(r)
+    extracted, rejected = [], []
+    for r in rows:
+        d = dl.extract_deal(r["title"], r.get("snippet", ""), published=r.get("date"), publisher=r.get("publisher", ""),
+                            url=r.get("url", ""), country_hint=r.get("country_hint"),
+                            africa_source=r.get("africa_source", False), rates=lambda c, y: None)
+        (extracted if d else rejected).append(r)
+    rejected = [r for r in rejected if _DEALISH.search(r["title"])]
+    picks = rng.sample(extracted, N_FRESH_EXTRACTED) + rng.sample(rejected, N_FRESH_REJECTED)
+    rng.shuffle(picks)
+    (HERE / "fresh_extraction_items.jsonl").write_text(
+        "".join(json.dumps(_item(f"f{k:03d}", r), ensure_ascii=False) + "\n" for k, r in enumerate(picks)))
+    print(f"fresh: {len(picks)} headlines drawn from {len(rows)} ({len(extracted)} extracted, {len(rejected)} deal-like rejected)")
+
+
 if __name__ == "__main__":
     import sys
-    heldout() if "--heldout" in sys.argv else main()
+    if "--fresh" in sys.argv:
+        fresh()
+    elif "--heldout" in sys.argv:
+        heldout()
+    else:
+        main()
