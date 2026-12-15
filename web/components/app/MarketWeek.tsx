@@ -95,7 +95,7 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Previous week</p>
           <p className={`text-xl font-semibold ${tone(a?.previous_week)}`}>{pct(a?.previous_week, 2)}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Best and worst day</p>
-          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : cfg.calendar ? "Not named: some days are missing from our history" : "n/a"}</p>
+          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : cfg.calendar ? "Not named yet: our Nairobi history is still being completed" : "n/a"}</p>
           <p className="text-sm">{a?.worst_day ? <span className={tone(a.worst_day[1])}>{asOf(a.worst_day[0])} {pct(a.worst_day[1], 2)}</span> : ""}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Breadth</p>
           <p className="text-sm"><span className="text-verified">{w.breadth?.up} up</span> · <span className="text-risk">{w.breadth?.down} down</span> · {w.breadth?.flat} flat</p></div>
@@ -142,7 +142,7 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
             {w.sectors!.map((s) => (
               <Link key={s.sector} href={`/markets/screener?exchange=${market}&sector=${encodeURIComponent(s.sector)}`}
                 className="flex items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-[0.8125rem] hover:underline" style={{ background: heat(s.weekly, 0.1) }}>
-                <span>{s.sector} <span className="text-[color:var(--muted)]">· {s.shares} shares{s.share_of_cap != null ? ` · ${Math.round(s.share_of_cap * 100)}% of value` : ""}</span></span>
+                <span>{s.sector} <span className="text-[color:var(--muted)]">· {s.shares} {s.shares === 1 ? "share" : "shares"}{s.share_of_cap != null ? ` · ${Math.round(s.share_of_cap * 100)}% of value` : ""}</span></span>
                 <span className="tabular-nums">{pct(s.weekly, 2)}</span>
               </Link>
             ))}
