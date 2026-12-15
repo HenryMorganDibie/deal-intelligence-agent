@@ -95,7 +95,7 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Previous week</p>
           <p className={`text-xl font-semibold ${tone(a?.previous_week)}`}>{pct(a?.previous_week, 2)}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Best and worst day</p>
-          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : cfg.calendar ? "Not named yet: our Nairobi history is still being completed" : "n/a"}</p>
+          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : cfg.calendar ? "Not named yet: needs the index's official close for every day of the week" : "n/a"}</p>
           <p className="text-sm">{a?.worst_day ? <span className={tone(a.worst_day[1])}>{asOf(a.worst_day[0])} {pct(a.worst_day[1], 2)}</span> : ""}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Breadth</p>
           <p className="text-sm"><span className="text-verified">{w.breadth?.up} up</span> · <span className="text-risk">{w.breadth?.down} down</span> · {w.breadth?.flat} flat</p></div>

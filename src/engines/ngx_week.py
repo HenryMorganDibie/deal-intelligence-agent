@@ -32,9 +32,9 @@ CAL_TOLERANCE = 3
 FULL_SHARE = 0.85          # a day with this share of the busiest day's listings can be the base of a calendar week
 MARKETS = {
     "ngx": {"label": "NGX", "name": "Nigerian Exchange", "country": "NG", "adjective": "Nigerian", "index": "All-Share Index",
-            "calendar": False},
+            "calendar": False, "index_symbol": None},
     "nse": {"label": "NSE", "name": "Nairobi Securities Exchange", "country": "KE", "adjective": "Kenyan",
-            "index": "NSE All Share Index", "calendar": True},
+            "index": "NSE All Share Index", "calendar": True, "index_symbol": "^NASI"},
 }
 NOTE = ("Weekly moves are calculated from the exchange's closing prices over the last five trading days. Sector "
         "figures are weighted by market value and are our calculation, not official sector indices. Contribution "
@@ -113,6 +113,18 @@ def _window(days: list[str], calendar: bool, full: Optional[set[str]] = None) ->
         return [d for d in days if d > base], base
     window = days[-WINDOW_DAYS:]
     return window, (days[-WINDOW_DAYS - 1] if len(days) > WINDOW_DAYS else None)
+
+
+def _official_daily(closes: list[dict], symbol: Optional[str], days: list[str]) -> list[tuple[str, float]]:
+    """Day-on-day moves of the exchange's own index close, from stored closes, and only when the index has a stored
+    close for every day of the span: with a day missing, a "day" would span several and the best and worst day would be
+    wrong. Empty otherwise."""
+    if not symbol:
+        return []
+    idx = {c["day"]: float(c["close"]) for c in closes if c.get("symbol") == symbol and c.get("close")}
+    if len(days) < 2 or any(d not in idx for d in days):
+        return []
+    return [(d, round(idx[d] / idx[days[i - 1]] - 1, 6)) for i, d in enumerate(days) if i > 0]
 
 
 def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: str = "ngx") -> dict:
@@ -194,8 +206,8 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
         prev_level = _level_on(levels, prev_base) if prev_base else None
         daily = [(d, _ret(_level_on(levels, days[i - 1]), _level_on(levels, d))) for i, d in enumerate(days) if d in window and i > 0]
         daily = [(d, v) for d, v in daily if v is not None]
-        if calendar:                       # gaps in the stored days would make a "day" span several, so none is named
-            daily = []
+        if calendar:
+            daily = _official_daily(data["closes"], cfg.get("index_symbol"), ([start] if base else []) + window)
         asi = {"level": end_level, "weekly": _ret(start_level, end_level),
                "previous_week": _ret(prev_level, start_level) if prev_level else None,
                "best_day": max(daily, key=lambda x: x[1]) if daily else None,

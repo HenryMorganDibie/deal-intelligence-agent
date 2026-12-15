@@ -128,3 +128,26 @@ def test_nairobi_base_is_a_day_with_nearly_every_listing_not_a_partly_filled_one
     assert w["available"] and w["from"] == "2026-12-04"
     data["closes"] += [{"symbol": f"K{i}", "day": "2026-12-07", "close": 9.0} for i in range(30, 40)]
     assert ngx_week.build(data, quotes, TODAY, market="nse")["from"] == "2026-12-07"
+
+
+def _with_index(data, days, skip=()):
+    for j, d in enumerate(days):
+        if d not in skip:
+            data["closes"].append({"symbol": "^NASI", "day": d, "close": 230.0 + [0, 1, -2, 3][j % 4]})
+    return data
+
+
+def test_nairobi_best_and_worst_day_use_the_official_index_close_when_every_day_has_one():
+    days = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"]
+    data, quotes = _nse(days)
+    w = ngx_week.build(_with_index(data, days), quotes, TODAY, market="nse")
+    assert w["available"] and w["from"] == "2026-12-07"
+    a = w["asi"]
+    assert a["best_day"] and a["worst_day"] and a["best_day"][1] > 0 > a["worst_day"][1]
+
+
+def test_nairobi_best_and_worst_day_stay_blank_when_an_index_close_is_missing():
+    days = ["2026-12-04", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14"]
+    data, quotes = _nse(days)
+    w = ngx_week.build(_with_index(data, days, skip={"2026-12-10"}), quotes, TODAY, market="nse")
+    assert w["available"] and w["asi"]["best_day"] is None and w["asi"]["worst_day"] is None
