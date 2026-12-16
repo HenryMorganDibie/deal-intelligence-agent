@@ -519,7 +519,11 @@ _NOT_A_ROUND = (
     ("public", _DFI_OWN_FUNDING),
     ("debt_financing", re.compile(r"(?i)\bl[eè]ve\b.{0,50}\bsur les march[ée]s\b|\b(bonds?|eurobond|sukuk|commercial paper|obligat\w*|emprunt|notes? issu\w*|"
                                   r"securiti[sz]ation|loan|credit (?:facility|line)|term facility|debt (?:financing|capital|"
-                                  r"facility|funding)|private debt|non-recourse financing|project finance|auprès de (?:\w+ )?banques)\b")),
+                                  r"facility|funding)|private debt|non-recourse financing|project finance|auprès de (?:\w+ )?banques)\b"
+                                  # "Allied Chemicals secures US$17M financing": a company that secures or gets
+                                  # financing borrows it; a round is named as equity, seed, growth or series.
+                                  r"|\b(?:secures?|gets?|lands?|obtains?|receives?)\b[^.;:]{0,50}?"
+                                  r"(?<!equity )(?<!seed )(?<!growth )(?<!venture )(?<!series )(?<!pre-seed )\bfinancing\b(?!\s+round)")),
     ("public", re.compile(r"(?i)\b(tr[ée]sor public|treasury bills?|t-bills?|government of|republic of|ministry|"
                           r"march[ée] financier de l['’]?(?:umoa|uemoa)|l['’][ée]tat du|world bank invests .{0,60}\b(?:project|"
                           r"intervention|programme|program)|unicef|rotary|charity|donat(?:es|ion)|grant funding|"

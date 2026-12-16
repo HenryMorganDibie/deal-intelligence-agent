@@ -55,7 +55,7 @@ export function Example({ brief = null, compact = false }: { brief?: ShowcaseBri
               <span className="kbd text-[0.75rem] text-[color:var(--muted)]">{file}</span>
               <span className="tag">
                 <span aria-hidden className="h-1 w-1 rounded-full bg-verified" />
-                Live run · {date} · excerpt
+                Brief run · {date} · excerpt
               </span>
             </div>
             <div className="grid lg:grid-cols-[1fr_1.15fr]">

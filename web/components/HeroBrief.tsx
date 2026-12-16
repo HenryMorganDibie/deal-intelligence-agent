@@ -122,7 +122,7 @@ export function HeroBrief({ brief = null }: { brief?: ShowcaseBrief | null }) {
         </div>
         <span className="tag">
           <span aria-hidden className="pulse-dot h-1 w-1 rounded-full bg-verified" />
-          Latest brief · {date}
+          Brief run · {date}
         </span>
       </div>
 

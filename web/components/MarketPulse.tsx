@@ -1,4 +1,4 @@
-import { DEAL_TYPE, SIGNAL_TYPE, count, label, shortDate, usd, type Pulse } from "../lib/pulse";
+import { DEAL_TYPE, SIGNAL_TYPE, cleanHeadline, count, label, shortDate, usd, type Pulse } from "../lib/pulse";
 import type { Deal } from "../lib/market";
 import { ArrowRight, Container, Heading, Reveal, Section } from "./primitives";
 
@@ -60,7 +60,7 @@ export function MarketPulse({ pulse, latestDeals, compact = false }: {
                 <li key={d.id} className={i ? "border-t hairline" : ""}>
                   <a href={`/deals/${d.id}`} className="grid gap-2 px-5 py-4 transition-colors hover:bg-white/[0.02] sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6">
                     <div className="min-w-0">
-                      <p className="text-[0.9375rem] font-medium">{d.headline}</p>
+                      <p className="text-[0.9375rem] font-medium">{cleanHeadline(d.headline)}</p>
                       <p className="mt-1 text-[0.8125rem] text-[color:var(--muted)]">
                         {label(DEAL_TYPE, d.deal_type)}{dealCountry(d.country) ? ` · ${dealCountry(d.country)}` : ""}{d.sources?.[0]?.publisher ? ` · ${d.sources[0].publisher}` : ""}{d.announced ? ` · ${shortDate(d.announced)}` : ""}
                       </p>
@@ -133,7 +133,7 @@ export function MarketPulse({ pulse, latestDeals, compact = false }: {
                   <li key={d.id} className={i ? "border-t hairline" : ""}>
                     <a href={`/deals/${d.id}`} className="grid gap-1 px-6 py-4 transition-colors hover:bg-white/[0.02] sm:grid-cols-[1fr_auto] sm:gap-6">
                       <div className="min-w-0">
-                        <p className="truncate text-[0.9375rem] font-medium">{d.headline}</p>
+                        <p className="truncate text-[0.9375rem] font-medium">{cleanHeadline(d.headline)}</p>
                         <p className="mt-1 text-[0.8125rem] text-[color:var(--muted)]">
                           {label(DEAL_TYPE, d.deal_type)}
                           {dealCountry(d.country) ? ` · ${dealCountry(d.country)}` : ""}

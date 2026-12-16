@@ -109,14 +109,25 @@ def summarise(brief: dict, *, brief_id: Optional[str] = None, created_at: Option
         "off_target": trace.get("off_target"), "unattributed": trace.get("unattributed"),
         "unattributed_title": None,  # Do not publish unattributed headlines without verifiable source dates.
         "review_reasons": (brief.get("human_review_reasons") or [])[:3],
+        # The engine itself doubted that a signal is about this company: not a brief to showcase.
+        "attribution_doubt": any("attribution doubt" in str(r).casefold()
+                                 for r in (brief.get("human_review_reasons") or [])),
         "signal_count": len(brief.get("detected_signals") or []),
         "signals": signals,
     }
 
 
+def has_attribution_doubt(summary: dict) -> bool:
+    if "attribution_doubt" in summary:
+        return bool(summary["attribution_doubt"])
+    return any("attribution doubt" in str(r).casefold() for r in summary.get("review_reasons") or [])
+
+
 def strength(summary: dict) -> tuple:
-    """Order for choosing the brief to show: more severe, then higher alpha, then newer."""
-    return (_SEVERITY_RANK.get(summary.get("severity") or "", 0) if summary.get("signal_count") else 0,
+    """Order for choosing the brief to show: one whose signals are attributed with confidence, then more
+    severe, then higher alpha, then newer."""
+    return (not has_attribution_doubt(summary),
+            _SEVERITY_RANK.get(summary.get("severity") or "", 0) if summary.get("signal_count") else 0,
             summary.get("top_alpha") or 0, summary.get("created_at") or "")
 
 

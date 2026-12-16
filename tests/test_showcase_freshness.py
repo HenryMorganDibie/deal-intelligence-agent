@@ -33,3 +33,15 @@ def test_unparseable_dates_leave_the_list_unchanged():
 def test_companies_taken_off_the_list_stop_appearing():
     runs = [{"company": "Intel"}, {"company": "MTN Nigeria"}, {"company": "Jumia"}]
     assert [r["company"] for r in showcase.current_only(runs)] == ["MTN Nigeria", "Jumia"]
+
+
+def test_a_brief_whose_signal_is_doubted_is_not_showcased_over_a_clean_one():
+    from src.engines import showcase
+    doubted = {"company": "Equity Group", "signal_count": 1, "severity": "high", "top_alpha": 77.4,
+               "created_at": "2026-12-15T02:57:00+00:00",
+               "review_reasons": ["M And A Activity: attribution doubt: the evidence is about HRTG and EIG"]}
+    clean = {"company": "Naspers", "signal_count": 1, "severity": "low", "top_alpha": 74.2,
+             "created_at": "2026-12-15T02:56:00+00:00", "review_reasons": []}
+    assert showcase.pick([doubted, clean])["company"] == "Naspers"
+    # With nothing clean to show, the doubted brief is still better than none.
+    assert showcase.pick([doubted])["company"] == "Equity Group"

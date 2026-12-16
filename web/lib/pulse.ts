@@ -281,3 +281,13 @@ export async function getMarkets(): Promise<{ overview: import("./markets-data")
     return null;
   }
 }
+
+/** A headline a publisher cut off mid-word ("... fertilizer blen ...") is shown up to its last whole word. */
+export function cleanHeadline(headline: string | null | undefined): string {
+  const text = (headline ?? "").replace(/\s+/g, " ").trim();
+  const cut = /(?:\s*\.{3}|\u2026)$/.test(text);
+  if (!cut) return text;
+  const body = text.replace(/(?:\s*\.{3}|\u2026)$/, "").trim();
+  const words = body.split(" ");
+  return (words.length > 3 ? words.slice(0, -1).join(" ") : body).replace(/[,;:\-]+$/, "") + "\u2026";
+}

@@ -45,3 +45,17 @@ def test_exploration_raise_stays_equity():
         d = dl.extract_deal(title, "", published="2026-12-14", publisher="x", url="", country_hint="BW",
                             africa_source=True, rates=lambda c, y: None)
         assert d and d["deal_type"] == "equity_funding", title
+
+
+def test_a_stored_equity_record_that_reports_secured_financing_is_retyped_as_debt():
+    from src.engines import deals
+    stored = {"headline": "Allied Chemicals secures US$17M financing for fertilizer blen ...",
+              "deal_type": "equity_funding", "target": "Allied Chemicals", "country": "ET", "amount_usd": 17e6, "sources": []}
+    assert deals.reclassify(stored) == {"deal_type": "debt_financing", "round": None}
+
+
+def test_secured_financing_that_is_a_named_equity_round_stays_equity():
+    from src.engines import deals
+    for headline in ("PowerGen secures $55 million for its new financing round",
+                     "Acme secures seed financing of $2M", "Zed secures growth financing from Partech"):
+        assert deals.round_kind(headline) != "debt_financing", headline
