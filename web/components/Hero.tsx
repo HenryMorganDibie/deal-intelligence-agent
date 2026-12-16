@@ -26,8 +26,18 @@ function facts(pulse: Pulse | null) {
   ];
 }
 
+// The "New" pill names one thing that really shipped and leaves on its own after NEW_DAYS, so it is never stale.
+const WHATS_NEW = { since: "2026-12-15", text: "Week in review for the NGX and NSE", href: "/markets/week" };
+const NEW_DAYS = 30;
+
+function whatsNew(now: Date = new Date()) {
+  const age = (now.getTime() - Date.parse(`${WHATS_NEW.since}T00:00:00Z`)) / 86_400_000;
+  return age >= 0 && age <= NEW_DAYS ? WHATS_NEW : null;
+}
+
 export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; brief?: ShowcaseBrief | null }) {
   const FACTS = facts(pulse);
+  const fresh = whatsNew();
   return (
     <section id="top" aria-labelledby="hero-title" className="noise relative overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-28">
       <div aria-hidden className="grid-bg absolute inset-0" />
@@ -40,8 +50,21 @@ export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; bri
       <Container className="relative grid items-start gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="min-w-0">
           <Greeting />
+          {fresh && (
+            <Reveal>
+              <a
+                href={fresh.href}
+                className="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] py-1 pl-1 pr-3 text-[0.8125rem] text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)]"
+              >
+                <span className="rounded-full bg-verified/15 px-2 py-0.5 kbd text-[0.6875rem] text-verified">New</span>
+                {fresh.text}
+                <ArrowRight />
+              </a>
+            </Reveal>
+          )}
+
           <Reveal delay={60}>
-            <h1 id="hero-title" className="h1 mt-6 text-gradient">
+            <h1 id="hero-title" className={`h1 ${fresh ? "mt-7" : "mt-6"} text-gradient`}>
               Deal signals you can audit.
             </h1>
           </Reveal>
