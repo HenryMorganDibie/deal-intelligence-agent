@@ -40,19 +40,8 @@ export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; bri
       <Container className="relative grid items-start gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="min-w-0">
           <Greeting />
-          <Reveal>
-            <a
-              href="/platform"
-              className="inline-flex items-center gap-2 rounded-full border hairline bg-white/[0.03] py-1 pl-1 pr-3 text-[0.8125rem] text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)]"
-            >
-              <span className="rounded-full bg-verified/15 px-2 py-0.5 kbd text-[0.6875rem] text-verified">New</span>
-              Deals, investors, financials and risk for all 54 African countries
-              <ArrowRight />
-            </a>
-          </Reveal>
-
           <Reveal delay={60}>
-            <h1 id="hero-title" className="h1 mt-7 text-gradient">
+            <h1 id="hero-title" className="h1 mt-6 text-gradient">
               Deal signals you can audit.
             </h1>
           </Reveal>
