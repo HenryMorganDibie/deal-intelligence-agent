@@ -25,8 +25,10 @@ import httpx
 
 from src.engines import deals as deals_mod
 
-CONFIRM_VERSION = 4
+CONFIRM_VERSION = 5
 AMOUNT_TOLERANCE = 0.05             # a headline's $12M and an article's $11.75M are the same round
+LOOSE_TOLERANCE = 0.10              # "over $200,000" and an article's $217,000
+_APPROX = re.compile(r"(?i)\b(?:over|more\s+than|about|around|nearly|almost|approximately|roughly|some|up\s+to|close\s+to)\b")
 
 _DEBT = re.compile(r"(?i)\b(?:loans?|debt|credit\s+(?:facility|line)|term\s+(?:loan|facility)|bonds?|commercial\s+paper|notes?\s+issu\w*|"
                    r"borrow\w*|lend\w*|financing\s+facility)\b")
@@ -40,8 +42,8 @@ def _sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if len(p.strip()) > 20]
 
 
-def _same_amount(a: float, b: float) -> bool:
-    return bool(a) and bool(b) and abs(a - b) / max(a, b) <= AMOUNT_TOLERANCE
+def _same_amount(a: float, b: float, tolerance: float = AMOUNT_TOLERANCE) -> bool:
+    return bool(a) and bool(b) and abs(a - b) / max(a, b) <= tolerance
 
 
 _DESCRIPTOR = re.compile(r"(?i)^(?:[\w]+-(?:backed|based|owned|led)\s+)+")
@@ -88,8 +90,15 @@ def confirm(deal: dict, text: str) -> dict:
             except Exception:
                 return False
             return bool(stored_usd and usd) and abs(usd - float(stored_usd)) / max(usd, float(stored_usd)) <= AMOUNT_TOLERANCE
-        amount_ok = any((c == cur and _same_amount(v, float(stored))) or (stored_usd and c == "USD" and _same_amount(v, float(stored_usd)))
+        tol = LOOSE_TOLERANCE if _APPROX.search(str(deal.get("headline") or "")) else AMOUNT_TOLERANCE
+        amount_ok = any((c == cur and _same_amount(v, float(stored), tol)) or (stored_usd and c == "USD" and _same_amount(v, float(stored_usd), tol))
                         or converted(v, c) for v, c in article)
+        if not amount_ok:
+            # A round reported in two tranches ("$2.0M and $1.5M") adds up to the headline's total.
+            for i, (a, ca) in enumerate(article):
+                for b, cb in article[i + 1:]:
+                    if ca == cb and ca in (cur, "USD") and _same_amount(a + b, float(stored if ca == cur else (stored_usd or 0)), tol):
+                        amount_ok = True
         if not amount_ok:
             shown = ", ".join(f"{v:,.0f} {c}" for v, c in article[:4])
             flags.append({"check": "amount_not_in_article",

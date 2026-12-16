@@ -109,3 +109,27 @@ def test_same_sum_in_another_currency_confirms():
             "announced": "2026-03-01"}
     text = "Hysacam has obtained a loan of EUR 37.35 million from a pool of banks in Cameroon. Hysacam collects waste."
     assert dc.confirm(deal, text)["status"] == "confirmed"
+
+
+def test_two_tranches_that_add_up_to_the_headline_total_confirm():
+    deal = _deal(target="Enzi Mobility", amount=3.5e6, amount_usd=3.5e6, headline="Enzi Mobility secures $3.5m deal")
+    text = "Enzi Mobility will receive $2.0 million now and a further $1.5 million on delivery of its fleet."
+    assert deal_confirm.confirm(deal, text)["status"] == "confirmed"
+
+
+def test_over_in_the_headline_allows_a_ten_percent_gap():
+    deal = _deal(target="Lagare.ma", amount=200000.0, amount_usd=200000.0, headline="Lagare.ma raises over $200,000")
+    text = "Lagare.ma closed a seed round of $217,000 from angel investors."
+    assert deal_confirm.confirm(deal, text)["status"] == "confirmed"
+
+
+def test_the_same_gap_without_over_is_still_a_conflict():
+    deal = _deal(target="Lagare.ma", amount=200000.0, amount_usd=200000.0, headline="Lagare.ma raises $200,000")
+    text = "Lagare.ma closed a seed round of $217,000 from angel investors."
+    assert deal_confirm.confirm(deal, text)["status"] == "conflict"
+
+
+def test_two_unrelated_figures_do_not_confirm_by_chance():
+    deal = _deal(amount=12e6, amount_usd=12e6)
+    text = "Remedial Health raised $3 million. A separate fund closed at $5 million."
+    assert deal_confirm.confirm(deal, text)["status"] == "conflict"
