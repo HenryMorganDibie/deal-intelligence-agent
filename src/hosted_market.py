@@ -3659,6 +3659,14 @@ def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> di
             fixed["sources"] = [*(fixed.get("sources") or []), *[s for s in prior["sources"] if s.get("url") not in known]]
         out[d["id"]] = fixed
     _merge_stored_duplicates(visible, out)
+    # A record folded into another keeps its own type; when the rules now read it differently, it follows, so a hidden
+    # duplicate never carries a stale type ("Terra raises $18M, opens ... facility in Ghana" as debt).
+    for d in existing.values():
+        if d["id"] in out or not d.get("merged_into") or d.get("excluded") or d.get("reviewed_on"):
+            continue
+        change = deals_mod.reclassify(d)
+        if change and "excluded" not in change and change.get("deal_type") not in (None, d.get("deal_type")):
+            out[d["id"]] = {**d, "deal_type": change["deal_type"], **({"round": None} if "round" in change else {})}
     return out
 
 

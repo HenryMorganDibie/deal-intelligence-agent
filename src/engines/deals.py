@@ -554,6 +554,7 @@ _NOT_A_ROUND = (
                                   r"facility|funding)|private debt|non-recourse financing|project finance|auprès de (?:\w+ )?banques)\b"
                                   # "Allied Chemicals secures US$17M financing": a company that secures or gets
                                   # financing borrows it; a round is named as equity, seed, growth or series.
+                                  r"|\b(?:secures?|raises?|gets?|lands?|obtains?|receives?|closes?)\b[^.;:]{0,60}?\bin (?:fresh |new )?(?:credit|loans?|debt)\b(?!\s+(?:scor|bureau|card|rating|infra|platform|market|app|start|tech))"
                                   r"|\b(?:secures?|gets?|lands?|obtains?|receives?)\b[^.;:]{0,50}?"
                                   r"(?<!equity )(?<!seed )(?<!growth )(?<!venture )(?<!series )(?<!pre-seed )\bfinancing\b(?!\s+round)")),
     ("public", re.compile(r"(?i)\b(tr[ée]sor public|treasury bills?|t-bills?|government of|republic of|ministry|"
@@ -871,7 +872,8 @@ def reclassify(deal: dict) -> Optional[dict]:
 
 # "raises $18M, opens an office in London and facility in Ghana": a building, not a loan.
 _PHYSICAL_FACILITY = re.compile(r"(?i)\b(?:and|in|a|an|its|new|manufacturing|production|assembly|processing|storage|"
-                                r"office|factory|plant)\s+(?:[\w-]+\s+){0,2}?(?:facility|facilities)\b")
+                                r"office|factory|plant)\s+(?:(?!(?:credit|loan|term|revolving|debt|bridge|overdraft|working|trade|financing|lending|"
+                                r"guarantee|syndicated|standby|senior|mezzanine|green|ifc|afdb|eib)\b)[\w-]+\s+){0,2}?(?:facility|facilities)\b")
 _ROUND_WORDS = re.compile(r"(?i)\b(?:seed|pre-?seed|series\s+[a-z]|pre-?series|equity|venture|funding\s+round|round)\b")
 
 

@@ -176,3 +176,30 @@ def test_terrahaptix_is_terra_industries_under_its_old_name():
     new = {**old, "id": "2", "target": "Terra Industries", "amount_usd": 12e6, "round": "seed",
            "headline": "Terra Industries raises $12M to become 'Africa's first neo-prime'"}
     assert deals.strong_same_report(old, new)
+
+
+def test_credit_facility_headline_is_not_a_physical_facility():
+    from src.engines import deals
+    stored = {"deal_type": "equity_funding", "target": "Five Banks", "country": "ET",
+              "headline": "Five Banks Secure 450 Million Dollars In Credit Facility"}
+    assert deals.reclassify(stored)["deal_type"] == "debt_financing"
+    # and the debt type is stable: it is not read back as an equity round on the next pass
+    assert deals.reclassify({**stored, "deal_type": "debt_financing"}) is None
+
+
+def test_secures_money_in_credit_is_debt_but_a_credit_product_round_is_not():
+    from src.engines import deals
+    assert deals.round_kind("Uganda-based SolarNow secures $9 million in credit to expand across the country") == "debt_financing"
+    assert deals.round_kind("Acme raises $5M in debt to expand") == "debt_financing"
+    assert deals.round_kind("Acme raises $5M seed round in new credit scoring push") is None
+
+
+def test_merged_duplicate_follows_the_rules_for_its_type():
+    from src import hosted_market
+    kept = {"id": "k1", "deal_type": "equity_funding", "target": "Terra Industries", "country": "NG", "announced": "2026-08-17",
+            "headline": "Terra raises $18M seed", "amount_usd": 18000000, "sources": []}
+    dup = {"id": "d1", "deal_type": "debt_financing", "target": "Terra", "country": "NG", "announced": "2026-08-17",
+           "merged_into": "k1", "amount_usd": 18000000, "sources": [],
+           "headline": "Nigeria’s Terra raises $18M, opens an office in London and facility in Ghana"}
+    out = hosted_market._reclassify_stored({"k1": kept, "d1": dup}, {})
+    assert out["d1"]["deal_type"] == "equity_funding" and out["d1"]["merged_into"] == "k1"
