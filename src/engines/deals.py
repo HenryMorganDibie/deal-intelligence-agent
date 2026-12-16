@@ -820,11 +820,35 @@ def reclassify(deal: dict) -> Optional[dict]:
     return combined or None
 
 
+_BACKING_VERB = re.compile(r"(?i)\b(?:backs?|backed|backing|commits?|committed|invests?|invested)\b")
+_ACQUISITION_WORDS = re.compile(r"(?i)\b(?:acquir\w+|buys?|bought|takeover|stake|majority|minority|merger|merges)\b")
+
+
+def _lp_backs_a_fund_manager(deal: dict, headline: str) -> bool:
+    """A development lender, multilateral, pension or sovereign fund that "backs" a private-equity or venture
+    manager from the registry ("EBRD backs Helios with $75 million") commits capital to the manager's fund; it
+    does not fund an operating company's round. The manager is the target only because the headline names no fund."""
+    if not _BACKING_VERB.search(headline) or _ACQUISITION_WORDS.search(headline):
+        return False
+    from src.engines import investors
+    manager = investors.registry_entry(str(deal.get("target") or ""))
+    if not manager or manager.kind not in ("private_equity", "venture_capital"):
+        return False
+    backers = [deal.get("buyer"), *(deal.get("investors") or [])]
+    for name in backers:
+        entry = investors.registry_entry(str(name or ""))
+        if entry and entry.kind in ("dfi", "multilateral", "pension", "sovereign") and entry.name != manager.name:
+            return True
+    return False
+
+
 def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
     if reason := not_a_deal(headline, deal.get("target"), deal.get("deal_type")):
         return {"excluded": f"reclassified: {reason}"}
     if deal.get("deal_type") == "debt_financing" and _DFI_OWN_FUNDING.search(headline):
         return {"excluded": "reclassified: public or institutional finance, not a company transaction"}
+    if deal.get("deal_type") == "equity_funding" and _lp_backs_a_fund_manager(deal, headline):
+        return {"deal_type": "fund_raise", "round": None}
     if deal.get("deal_type") == "equity_funding" and (kind := round_kind(headline)):
         if kind == "public":
             return {"excluded": "reclassified: public or institutional finance, not a company transaction"}

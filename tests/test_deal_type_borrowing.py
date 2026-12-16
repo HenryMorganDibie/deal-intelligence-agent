@@ -59,3 +59,20 @@ def test_secured_financing_that_is_a_named_equity_round_stays_equity():
     for headline in ("PowerGen secures $55 million for its new financing round",
                      "Acme secures seed financing of $2M", "Zed secures growth financing from Partech"):
         assert deals.round_kind(headline) != "debt_financing", headline
+
+
+def test_a_development_lender_backing_a_private_equity_manager_is_a_fund_commitment():
+    from src.engines import deals
+    stored = {"headline": "EBRD Backs Helios With $75 Million to Fuel African Growth", "deal_type": "equity_funding",
+              "target": "Helios", "buyer": "EBRD", "investors": ["EBRD"], "amount_usd": 75e6, "sources": []}
+    assert deals.reclassify(stored) == {"deal_type": "fund_raise", "round": None}
+
+
+def test_backing_an_operating_company_or_buying_a_stake_in_a_manager_portfolio_stays_equity():
+    from src.engines import deals
+    base = {"deal_type": "equity_funding", "buyer": "EBRD", "investors": ["EBRD"], "amount_usd": 75e6, "sources": []}
+    assert deals.reclassify({**base, "headline": "EBRD backs Jumia with $75 million", "target": "Jumia"}) is None
+    assert deals.reclassify({**base, "headline": "Helios acquires 49% stake in Merec", "target": "Merec"}) is None
+    # A private-equity manager backing a company is an investment, not a commitment to the manager.
+    assert deals.reclassify({**base, "headline": "Helios backs Zed with $5 million", "target": "Zed",
+                             "buyer": "Helios", "investors": ["Helios"]}) is None
