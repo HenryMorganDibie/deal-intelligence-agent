@@ -262,3 +262,24 @@ def test_sovereign_and_person_targets_are_not_companies():
 def test_ordinary_company_targets_are_kept():
     for t in ("Rutopia Farms", "Bondi Capital", "Kuda", "Republic Bank", "Notes Africa"):
         assert dl.not_a_deal("Acme raises $5m", t, "equity_funding") is None, t
+
+
+def test_lender_needs_a_facility_word_to_make_a_record_debt():
+    assert _re("AfDB backs Hyphen with $10M green hydrogen project") is None
+    r = _re("Veenocks Gets $117m from Afreximbank for Porcelain Tiles Production")
+    assert r and r["deal_type"] == "debt_financing"
+
+
+def test_lender_backing_a_vc_house_is_a_fund_close_not_a_loan():
+    d = {"deal_type": "debt_financing", "target": "Breega", "investors": ["AfDB"]}
+    r = dl._reclassify_type(d, "Breega Nets $8.5m From AfDB as Development Bank Ramps Up VC Appetite")
+    assert r and r["deal_type"] == "fund_raise"
+    d = {"deal_type": "debt_financing", "target": "Acme", "investors": ["AfDB"]}
+    assert dl._reclassify_type(d, "AfDB approves $20m loan for Acme venture") is None
+
+
+def test_lender_bloc_and_asset_targets_are_not_borrowing_companies():
+    for t in ("Afreximbank", "AFC and Afreximbank", "AfDB", "Guyana", "CARICOM", "Port of Cotonou"):
+        assert dl.not_a_deal("Some headline", t, "debt_financing"), t
+    for t in ("Afrimax", "Guyana Gold Holdings", "Portfolio Capital", "AFC Holdings Nigeria", "Boadicea Foods"):
+        assert dl.not_a_deal("Acme gets $5m loan", t, "debt_financing") is None, t

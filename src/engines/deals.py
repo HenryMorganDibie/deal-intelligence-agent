@@ -614,6 +614,15 @@ _SOVEREIGN_TARGET = re.compile(
 _INSTRUMENT_TARGET = re.compile(
     r"(?i)^(?:(?:\d{4}\s+)?(?:eurobonds?|bonds?|sukuk|treasury\s+bills?|t-bills?|notes?|bills?)|"
     r"pourquoi\b.*)$")
+# A development lender or a regional bloc named as the "target" is the financier or a public body, never the borrower
+# company: "Afreximbank" in "Shareholders to inject $500 million into Afreximbank", "AFC and Afreximbank close a deal".
+_LENDER_NAMES = ("afreximbank", "afdb", "african development bank", "afc", "africa finance corporation", "ifc", "ebrd",
+                 "eib", "european investment bank", "world bank", "imf", "badea", "isdb", "islamic development bank",
+                 "opic", "dfc", "bii", "proparco", "fmo", "deg", "kfw")
+_LENDER_TARGET = re.compile(r"(?i)^(?:(?:the|and|&|,|\s)*(?:" + "|".join(re.escape(n) for n in _LENDER_NAMES)
+                            + r")(?:group)?)+$")
+_BLOC_TARGET = {"caricom", "caribbean", "guyana", "jamaica", "barbados", "bahamas", "haiti", "trinidad and tobago",
+                "suriname", "belize", "ecowas", "comesa", "sadc", "eac", "uemoa", "waemu", "afcfta", "african union"}
 _STATE_TARGET = re.compile(r"^(?:" + "|".join(re.escape(s) for s in ng_elections.STATES if s != "FCT") + r")\s+State$")
 _WORLD_COUNTRIES = {"italy", "france", "germany", "spain", "portugal", "united kingdom", "uk", "britain", "united states",
                     "usa", "us", "china", "japan", "india", "turkey", "saudi arabia", "uae", "united arab emirates",
@@ -675,6 +684,10 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
     if t and (_GOVERNMENT_TARGET.search(t) or _STATE_TARGET.match(t) or t.lower() in _WORLD_COUNTRIES
               or t.lower() in {c.name.lower() for c in COUNTRIES}):
         return "the target is a government, a state or a country: public finance or spending, not a company deal"
+    if t and (_LENDER_TARGET.match(t) or normalise_name(t) in _BLOC_TARGET or t.lower() in _BLOC_TARGET):
+        return "the target is a development lender, a foreign state or a regional bloc, not a borrowing company"
+    if t and re.match(r"(?i)^(?:the\s+)?(?:port|airport|bridge|road|railway|corridor)\s+of\s+\w", t):
+        return "the target is an asset or a place, not a company"
     if t and _SOVEREIGN_TARGET.search(t):
         return "the target is a sovereign, a head of state or a minister: public finance, not a company deal"
     if t and _INSTRUMENT_TARGET.search(t):
@@ -924,13 +937,30 @@ def _debt_only_lender_backs(deal: dict, headline: str) -> bool:
 _LENDING_INSTITUTION = re.compile(r"(?i)\b(?:afreximbank|african\s+export[- ]import\s+bank|badea|opic|"
                                   r"islamic\s+development\s+bank|isdb|african\s+development\s+bank|afdb|"
                                   r"european\s+investment\s+bank|eib)\b")
-_NOT_LENDING_VERB = re.compile(r"(?i)\b(?:invest\w*|fund\b|funds\b|fundraise|acquir\w+|buys?|bought|takes?\s+over)\b")
+_NOT_LENDING_VERB = re.compile(r"(?i)\b(?:invest\w*|fund\b|funds\b|fundraise|acquir\w+|buys?|bought|takes?\s+over|"
+                               r"vc|venture|start-?ups?|pre-?seed)\b")
+# The headline must also say how the money arrives: "from", a loan, a facility, an injection, trade or export finance.
+# "AfDB backs Hyphen with $10M" is left as the extractor typed it, because it may be a grant or an equity ticket.
+_LENDING_FACILITY_WORDS = re.compile(r"(?i)\b(?:from|loans?|facility|facilities|credit|financing|finance|inject\w*|"
+                                     r"trade|export|pre-?export|guarantee|line)\b")
+_VC_BACKED_BY_LENDER = re.compile(r"(?i)\b(?:vc|venture(?:\s+capital)?|start-?ups?)\b")
 
 
 def _lending_institution_funds(headline: str) -> bool:
-    """An "equity" record whose headline names a lending institution and no equity wording is a loan."""
+    """An "equity" record whose headline names a lending institution, says how the money arrives and names no equity
+    wording is a loan."""
     h = headline or ""
-    return bool(_LENDING_INSTITUTION.search(h)) and not _EQUITY_WORDS.search(h) and not _NOT_LENDING_VERB.search(h)
+    return (bool(_LENDING_INSTITUTION.search(h)) and bool(_LENDING_FACILITY_WORDS.search(h))
+            and not _EQUITY_WORDS.search(h) and not _NOT_LENDING_VERB.search(h))
+
+
+def _lender_commits_to_a_vc_fund(deal: dict, headline: str) -> bool:
+    """A lending institution that "nets" or "backs" a venture capital house with no loan wording commits to its fund:
+    "Breega nets $8.5m from AfDB as the bank ramps up its VC appetite" is a fund close, not a loan."""
+    h = headline or ""
+    return (deal.get("deal_type") == "debt_financing" and bool(_LENDING_INSTITUTION.search(h))
+            and bool(_VC_BACKED_BY_LENDER.search(h)) and not _DEBT_WORDS.search(h)
+            and not re.search(r"(?i)\b(?:loans?|credit|debt|facility|bond|notes?|borrow\w*)\b", h))
 
 
 _BACKING_VERB = re.compile(r"(?i)\b(?:backs?|backed|backing|commits?|committed|invests?|invested)\b")
@@ -975,6 +1005,8 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
         return {"deal_type": "debt_financing", "round": None, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and _lp_backs_a_fund_manager(deal, headline):
         return {"deal_type": "fund_raise", "round": None}
+    if _lender_commits_to_a_vc_fund(deal, headline):
+        return {"deal_type": "fund_raise", "round": None, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and _lending_institution_funds(headline):
         return {"deal_type": "debt_financing", "round": None, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and (kind := round_kind(headline)):
