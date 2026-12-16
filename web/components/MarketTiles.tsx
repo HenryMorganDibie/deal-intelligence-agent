@@ -29,7 +29,10 @@ export function MarketTiles({ tiles }: { tiles: ExchangeTile[] }) {
   }, []);
 
   const { tiles: shown, pinned } = pinTile(tiles, market, SHOWN);
+  const anyFromPrices = shown.some((t) => !(t.index && !t.index.stale && t.index.chg_1d != null) && t.market_chg_1d != null);
+  const anyNoYtd = shown.some((t) => (t.ytd_usd ?? t.ytd_median_usd) == null);
   return (
+    <>
     <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {shown.map((t, i) => {
         const ytd = t.ytd_usd ?? t.ytd_median_usd;
@@ -61,5 +64,12 @@ export function MarketTiles({ tiles }: { tiles: ExchangeTile[] }) {
         );
       })}
     </div>
+    {(anyFromPrices || anyNoYtd) && (
+      <p className="mt-2 text-[0.75rem] leading-snug text-[color:var(--dim)]">
+        {anyFromPrices && "* The index has no current daily move, so the figure is the move in the exchange's own share prices. "}
+        {anyNoYtd && "n/a: the year-to-date dollar return is not available yet for this exchange."}
+      </p>
+    )}
+    </>
   );
 }

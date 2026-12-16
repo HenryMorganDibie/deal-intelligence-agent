@@ -7,17 +7,22 @@ import { ArrowRight, Container, Reveal } from "./primitives";
 
 function facts(pulse: Pulse | null) {
   return [
-    { k: "54", v: "African countries, in their own languages" },
+    { k: "54", v: "African countries, in their own languages", sub: undefined as string | undefined },
     pulse?.deals.total
-      ? { k: count(pulse.deals.total), v: `deals: PE, VC, debt and M&A, ${pulse.deals.recent} in the last ${pulse.deals.window_days} days` }
-      : { k: "Daily", v: "deal extraction: PE, VC, debt and M&A" },
-    { k: "8", v: "signal types, 17 compound-event rules" },
+      ? {
+          k: count(pulse.deals.total),
+          v: "reported deals: PE, VC, debt and M&A",
+          sub: `${pulse.deals.recent} in the last ${pulse.deals.window_days} days`,
+        }
+      : { k: "Daily", v: "deal extraction: PE, VC, debt and M&A", sub: undefined as string | undefined },
+    { k: "8", v: "signal types, 17 compound-event rules", sub: undefined as string | undefined },
     pulse?.measured.backtest_observations
       ? {
           k: count(pulse.measured.backtest_observations + pulse.measured.live_observations),
           v: "past signals behind every confidence figure",
+          sub: undefined as string | undefined,
         }
-      : { k: "546", v: "automated tests behind every release" },
+      : { k: "546", v: "automated tests behind every release", sub: undefined as string | undefined },
   ];
 }
 
@@ -54,7 +59,7 @@ export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; bri
 
           <Reveal delay={120}>
             <p className="lede mt-7 max-w-xl">
-              Track private-market deals, companies, investors, financials and country risk across all 54 African countries. Analyse shares and supported investment products, compare companies, assess valuations, analyse portfolios, monitor market events, and generate AI-powered research backed by traceable evidence.
+              Private-market deals, companies, investors, listed markets and country risk across all 54 African countries. Every record links to its sources, and every gap is shown.
             </p>
           </Reveal>
 
@@ -78,6 +83,7 @@ export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; bri
                   <dd>
                     <span className="block font-display text-xl font-semibold tracking-tight">{f.k}</span>
                     <span className="mt-1 block text-[0.8125rem] leading-snug text-[color:var(--muted)]">{f.v}</span>
+                    {f.sub && <span className="block text-[0.75rem] leading-snug text-[color:var(--dim)]">{f.sub}</span>}
                   </dd>
                 </div>
               ))}

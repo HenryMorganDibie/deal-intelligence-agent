@@ -120,13 +120,13 @@ export function SiteFooter() {
         {cols.map((c) => (
           <nav key={c.title} aria-label={c.title}>
             <p className="eyebrow">{c.title}</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3">
               {c.links.map((l) => (
                 <li key={l.label}>
                   <a
                       href={l.href}
                       {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                      className="break-all text-[0.875rem] text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)]"
+                      className="block break-words py-2 text-[0.875rem] text-[color:var(--muted)] transition-colors hover:text-[color:var(--text)]"
                     >
                       {l.label}
                     </a>

@@ -109,7 +109,7 @@ export default async function LandingPage() {
                 </p>
               </div>
               {corporateSelection && (
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="eyebrow">Week ending {displayDate(corporateSelection.period_end)}</p>
                   <p className="mt-2 text-xs text-[color:var(--muted)]">Updated {displayDate(corporateSelection.selected_at)}</p>
                 </div>
@@ -167,7 +167,7 @@ export default async function LandingPage() {
                         <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                           {company.sources.slice(0, 2).map((source) => (
                             <li key={source.url} className="min-w-0">
-                              <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-xs hover:text-verified hover:underline">
+                              <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-xs hover:text-verified hover:underline">
                                 {source.title}
                               </a>
                               <p className="mt-1 text-xs text-[color:var(--dim)]">{source.publisher}{source.date ? " · " + displayDate(source.date) : ""}</p>
@@ -210,7 +210,7 @@ export default async function LandingPage() {
                   <article className="panel flex h-full flex-col p-6">
                     <h3 className="h3">{item.title}</h3>
                     <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-[color:var(--muted)]">{item.body}</p>
-                    <a href={item.href} className="mt-6 inline-flex items-center gap-2 text-[0.875rem] text-verified hover:underline">
+                    <a href={item.href} className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-[0.875rem] text-verified hover:underline">
                       {item.label}<ArrowRight />
                     </a>
                   </article>

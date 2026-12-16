@@ -133,7 +133,7 @@ export function HeroBrief({ brief = null }: { brief?: ShowcaseBrief | null }) {
             return (
               <li
                 key={s.label}
-                className={`flex items-center gap-3 kbd text-[0.75rem] transition-opacity duration-300 ${
+                className={`flex items-start gap-3 kbd text-[0.75rem] transition-opacity duration-300 sm:items-center ${
                   state === "idle" ? "opacity-25" : "opacity-100"
                 }`}
               >
@@ -156,7 +156,7 @@ export function HeroBrief({ brief = null }: { brief?: ShowcaseBrief | null }) {
                   )}
                 </span>
                 <span className="w-24 shrink-0 text-[color:var(--text)]">{s.label}</span>
-                <span className="truncate text-[color:var(--muted)]">{s.detail}</span>
+                <span className="min-w-0 break-words text-[color:var(--muted)] sm:truncate">{s.detail}</span>
               </li>
             );
           })}
@@ -193,7 +193,7 @@ export function HeroBrief({ brief = null }: { brief?: ShowcaseBrief | null }) {
             </div>
           )}
           {href && (
-            <a href={href} className="kbd block pt-1 text-right text-[0.75rem] text-verified hover:underline">
+            <a href={href} className="kbd block py-2 text-right text-[0.75rem] text-verified hover:underline">
               Open the full brief →
             </a>
           )}

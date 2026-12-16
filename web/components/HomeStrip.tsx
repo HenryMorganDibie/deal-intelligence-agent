@@ -300,7 +300,7 @@ export function HomeStrip() {
       </ul>
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.75rem] text-[color:var(--dim)]">
         {hidden > 0 && (
-          <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className="underline-offset-2 hover:text-[color:var(--text)] hover:underline">
+          <button type="button" onClick={() => setExpanded((v) => !v)} aria-expanded={expanded} className="py-2 underline-offset-2 hover:text-[color:var(--text)] hover:underline">
             {expanded ? "Less" : "More today"}
           </button>
         )}
@@ -311,10 +311,10 @@ export function HomeStrip() {
             onClick={togglePicker}
             aria-haspopup="listbox"
             aria-expanded={picking}
-            className="inline-flex items-center gap-1.5 hover:text-[color:var(--text)]"
+            className="inline-flex items-center gap-1.5 py-2 hover:text-[color:var(--text)]"
           >
-            <span>Market</span>
-            <span className="text-[color:var(--muted)]">{HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? "Choose"}</span>
+            <span>Your market</span>
+            <span className="text-[color:var(--muted)]">{HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? "Choose a country"}</span>
             <svg aria-hidden width="10" height="10" viewBox="0 0 10 10" className={`transition-transform ${picking ? "rotate-180" : ""}`}><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           {picking && (

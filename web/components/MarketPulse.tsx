@@ -53,7 +53,7 @@ export function MarketPulse({ pulse, latestDeals, compact = false }: {
                 <h3 className="h3">Latest deals</h3>
                 <p className="mt-1 text-xs text-[color:var(--muted)]">Newest first, with a small adjustment for what readers open most.</p>
               </div>
-              <a href="/deals" className="eyebrow inline-flex items-center gap-2 hover:text-verified">Full feed <ArrowRight /></a>
+              <a href="/deals" className="eyebrow inline-flex shrink-0 items-center gap-2 whitespace-nowrap py-2 hover:text-verified">Full feed <ArrowRight /></a>
             </div>
             <ul>
               {latestDeals.slice(0, 4).map((d, i) => (
