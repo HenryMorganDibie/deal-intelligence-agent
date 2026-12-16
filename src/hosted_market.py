@@ -28,7 +28,7 @@ Hosted API routes for market data (mounted by api/index.py):
   GET  /api/evaluation                 historical backtest and live outcome statistics
   GET  /api/pulse                      live market summary for the site (deal flow, events, measured rates)
   GET  /api/markets/overview           exchange tiles, movers, most traded, sectors, currencies (16 exchanges)
-  GET  /api/markets/{ngx|nse}/week     week in review (NGX or Nairobi): index, movers, sectors, deals on listed companies
+  GET  /api/markets/{ngx|nse|jse|egx|bvc|brvm|bvmt|sem|gse}/week     week in review: index, movers, sectors, deals on listed companies
   GET  /api/cron/ngx-week-digest       emails the owner the NGX week in review and official sector closes (Mondays)
   GET  /api/markets/ngx/indices        NGX's official index closes (five sector indices and others), from its Daily Official List
   GET  /api/markets/country/{iso2}     one country's exchanges: index, freshness, calculated sector view, movers
@@ -4406,7 +4406,7 @@ async def markets_ngx_indices() -> dict:
 
 
 def market_week_data(market: str = "ngx") -> dict:
-    """The week in review of one exchange (ngx or nse), built from its stored daily closes, index levels, latest quotes
+    """The week in review of one exchange (see ngx_week.MARKETS), built from its stored daily closes, index levels, latest quotes
     and the live deal records of its country."""
     from src.engines import markets, ngx_week
     cfg = ngx_week.MARKETS[market]
@@ -4433,8 +4433,8 @@ def ngx_week_data() -> dict:
 
 
 @router.get("/api/markets/{market}/week")
-async def markets_week(market: Annotated[str, PathParam(pattern="^(ngx|nse)$")]) -> dict:
-    """The last five trading days on the Nigerian Exchange or the Nairobi Securities Exchange: index, movers, what moved
+async def markets_week(market: Annotated[str, PathParam(pattern="^(ngx|nse|jse|egx|bvc|brvm|bvmt|sem|gse)$")]) -> dict:
+    """The last five trading days on a covered exchange (NGX, NSE Kenya, JSE, EGX, BVC, BRVM, BVMT, SEM, GSE): index, movers, what moved
     the index, sectors (our calculation) and the deals that touched listed companies, each with its sources. Plus a
     plain-text recap. Nairobi's window is calendar based because its stored history has gaps."""
     return await run_in_threadpool(market_week_data, market)

@@ -179,3 +179,35 @@ def test_ngx_uses_its_official_index_closes_when_stored():
     data["closes"] += [{"symbol": "^ASI", "day": d, "close": 200000.0 - 1000 * i} for i, d in enumerate(DAYS)]
     w = ngx_week.build(data, _quotes(), TODAY)
     assert round(w["asi"]["weekly"], 6) == round(194000 / 199000 - 1, 6)
+
+
+def test_every_exchange_has_the_fields_the_builder_and_route_need():
+    for key, cfg in ngx_week.MARKETS.items():
+        assert {"label", "name", "country", "adjective", "index", "calendar"} <= set(cfg), key
+    assert {"ngx", "nse", "jse", "egx", "bvc", "brvm", "bvmt", "sem", "gse"} == set(ngx_week.MARKETS)
+
+
+def test_quote_based_exchange_measures_a_calendar_week_and_says_where_its_prices_come_from():
+    days = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]
+    rows = []
+    for i in range(30):
+        rows += [{"symbol": f"E{i}", "day": d, "close": 10.0 + i * 0.1 + j * (0.1 if i % 2 else -0.1)} for j, d in enumerate(days)]
+    quotes = [{"symbol": f"E{i}", "name": f"Egypt Co {i}", "sector": "Financials", "mcap": 1e9, "mcap_usd": 2e7,
+               "stale": False, "security": "ordinary"} for i in range(30)]
+    data = {"closes": rows, "indices": [{"date": d, "level": 50000 + j * 10} for j, d in enumerate(days)], "deals": []}
+    w = ngx_week.build(data, quotes, date(2026, 12, 16), market="egx")
+    assert w["available"] and w["market"] == "egx" and w["from"] == "2026-12-08" and w["to"] == "2026-12-15"
+    assert "last traded price" in w["note"] and w["breadth"]["up"] == 15 and w["breadth"]["down"] == 15
+    assert ngx_week.summary_text(w).startswith("EGX week in review") and "EGX 30" in ngx_week.summary_text(w)
+
+
+def test_quote_based_exchange_leaves_out_a_symbol_with_no_close_on_the_newest_day():
+    days = ["2026-12-08", "2026-12-15"]
+    rows = [{"symbol": f"E{i}", "day": d, "close": 10.0 + j} for i in range(30) for j, d in enumerate(days)]
+    rows.append({"symbol": "STALE", "day": "2026-12-08", "close": 5.0})
+    quotes = [{"symbol": f"E{i}", "name": f"Co {i}", "sector": "Financials", "mcap": 1e9, "mcap_usd": 2e7, "stale": False,
+               "security": "ordinary"} for i in range(30)]
+    quotes.append({"symbol": "STALE", "name": "Stale Co", "sector": "Financials", "mcap": 1e9, "mcap_usd": 2e7, "stale": False,
+                   "security": "ordinary"})
+    w = ngx_week.build({"closes": rows, "indices": [], "deals": []}, quotes, date(2026, 12, 16), market="gse")
+    assert w["available"] and w["breadth"]["up"] + w["breadth"]["down"] + w["breadth"]["flat"] == 30

@@ -32,6 +32,13 @@ export const WEEK_MARKETS = WEEK_MARKET_LIST;
 const CONFIG: Record<WeekMarket, { label: string; exchangeName: string; adjective: string; index: string; official: boolean; calendar: boolean }> = {
   ngx: { label: "NGX", exchangeName: "the Nigerian Exchange", adjective: "Nigerian", index: "All-Share Index", official: true, calendar: false },
   nse: { label: "NSE", exchangeName: "the Nairobi Securities Exchange", adjective: "Kenyan", index: "NSE All Share Index", official: false, calendar: true },
+  jse: { label: "JSE", exchangeName: "the Johannesburg Stock Exchange", adjective: "South African", index: "JSE All Share Index", official: false, calendar: true },
+  egx: { label: "EGX", exchangeName: "the Egyptian Exchange", adjective: "Egyptian", index: "EGX 30", official: false, calendar: true },
+  bvc: { label: "BVC", exchangeName: "the Casablanca Stock Exchange", adjective: "Moroccan", index: "MASI", official: false, calendar: true },
+  brvm: { label: "BRVM", exchangeName: "the BRVM regional exchange", adjective: "Ivorian", index: "BRVM Composite", official: false, calendar: true },
+  bvmt: { label: "BVMT", exchangeName: "the Bourse de Tunis", adjective: "Tunisian", index: "TUNINDEX", official: false, calendar: true },
+  sem: { label: "SEM", exchangeName: "the Stock Exchange of Mauritius", adjective: "Mauritian", index: "SEM ASI", official: false, calendar: true },
+  gse: { label: "GSE", exchangeName: "the Ghana Stock Exchange", adjective: "Ghanaian", index: "GSE Composite Index", official: false, calendar: true },
 };
 
 const dealType = (t: string | null) => (t ? t.replace(/_/g, " ") : "deal");
@@ -86,7 +93,7 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
     <Container className="max-w-5xl py-10 lg:py-14">
       <MarketsTitle title={`${cfg.label} week in review`}
         actions={w.text ? <button type="button" onClick={copy} className="btn btn-ghost text-sm">{copied ? "Copied" : "Copy the recap"}</button> : undefined}>
-        {cfg.calendar ? `Closing prices we hold for ${cfg.exchangeName}, ${asOf(w.from)} to ${asOf(w.to)} (${w.days} closing days). ` : `The last ${w.days} trading days on ${cfg.exchangeName}, ${asOf(w.from)} to ${asOf(w.to)}. `}The routine numbers are done, so you can spend the time on what the deals mean.
+        {cfg.calendar ? `${market === "nse" ? "Closing" : "Last traded"} prices we hold for ${cfg.exchangeName}, ${asOf(w.from)} to ${asOf(w.to)} (${w.days} closing days). ` : `The last ${w.days} trading days on ${cfg.exchangeName}, ${asOf(w.from)} to ${asOf(w.to)}. `}The routine numbers are done, so you can spend the time on what the deals mean.
       </MarketsTitle>
       {error && <ErrorNote message={error} />}
 
@@ -97,7 +104,7 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Previous week</p>
           <p className={`text-xl font-semibold ${tone(a?.previous_week)}`}>{pct(a?.previous_week, 2)}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Best and worst day</p>
-          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : cfg.calendar ? "Not named yet: needs the index's official close for every day of the week" : "n/a"}</p>
+          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : market === "nse" ? "Not named yet: needs the index's official close for every day of the week" : cfg.calendar ? "Not named: we do not store this index's daily closes" : "n/a"}</p>
           <p className="text-sm">{a?.worst_day ? <span className={tone(a.worst_day[1])}>{asOf(a.worst_day[0])} {pct(a.worst_day[1], 2)}</span> : ""}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Breadth</p>
           <p className="text-sm"><span className="text-verified">{w.breadth?.up} up</span> · <span className="text-risk">{w.breadth?.down} down</span> · {w.breadth?.flat} flat</p></div>

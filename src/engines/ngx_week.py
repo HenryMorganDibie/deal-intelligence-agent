@@ -36,9 +36,26 @@ MARKETS = {
     "nse": {"label": "NSE", "name": "Nairobi Securities Exchange", "country": "KE", "adjective": "Kenyan",
             "index": "NSE All Share Index", "calendar": True, "index_symbol": "^NASI"},
 }
+# Exchanges with no stored daily-close table: their closes are read from the quote snapshots, one per symbol per market
+# date (see the market_week_data function), so the window is calendar based and the index is the snapshot level.
+for _key, _label, _name, _country, _adj, _index in (
+        ("jse", "JSE", "Johannesburg Stock Exchange", "ZA", "South African", "JSE All Share Index"),
+        ("egx", "EGX", "Egyptian Exchange", "EG", "Egyptian", "EGX 30"),
+        ("bvc", "BVC", "Casablanca Stock Exchange", "MA", "Moroccan", "MASI"),
+        ("brvm", "BRVM", "BRVM regional exchange", "CI", "Ivorian", "BRVM Composite"),
+        ("bvmt", "BVMT", "Bourse de Tunis", "TN", "Tunisian", "TUNINDEX"),
+        ("sem", "SEM", "Stock Exchange of Mauritius", "MU", "Mauritian", "SEM ASI"),
+        ("gse", "GSE", "Ghana Stock Exchange", "GH", "Ghanaian", "GSE Composite Index")):
+    MARKETS[_key] = {"label": _label, "name": _name, "country": _country, "adjective": _adj, "index": _index,
+                     "calendar": True, "index_symbol": None, "from_quotes": True}
 NOTE = ("Weekly moves are calculated from the exchange's closing prices over the last five trading days. Sector "
         "figures are weighted by market value and are our calculation, not official sector indices. Contribution "
         "is a company's share of listed value times its weekly move.")
+NOTE_QUOTES = ("Weekly moves are calculated from each listing's last traded price on the market dates we hold, from the last "
+              "date at least a week before the newest one to the newest. A listing that has not traded on the newest date is left "
+              "out rather than carried forward. Sector figures are weighted by market value and are our calculation, not official "
+              "sector indices. The index level is the one in our daily snapshot and may be estimated from constituent prices. "
+              "Contribution is a company's share of listed value times its weekly move.")
 NOTE_CALENDAR = ("Weekly moves are calculated from the exchange's closing prices we have stored, from the last close at "
                  "least a week before the newest one to the newest close. Sector figures are weighted by market value and "
                  "are our calculation, not official sector indices. The index level is the published one where we have "
@@ -132,7 +149,7 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
     quotes: the enriched quote rows of that exchange (name, sector, mcap, mcap_usd, stale, security...)."""
     cfg = MARKETS[market]
     calendar = cfg["calendar"]
-    note = NOTE_CALENDAR if calendar else NOTE
+    note = NOTE_QUOTES if cfg.get("from_quotes") else (NOTE_CALENDAR if calendar else NOTE)
     today = today or date.today()
     days = _trading_days(data.get("closes") or [])
     if len(days) < 2:
