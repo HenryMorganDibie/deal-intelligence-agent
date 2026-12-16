@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T11:39:20.034648+00:00",
+  "updated_at": "2026-12-16T00:40:01.687649+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 0,
+      "new_review_items_today": 1,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 539,
-      "entities": 832,
+      "relationships": 547,
+      "entities": 842,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,33 +180,33 @@
     "collected_tickers": 442,
     "new_rows": 0,
     "failures": [
-      "BICB.BV",
-      "BICC.BV",
-      "BIGP.CA",
-      "BIOC.CA",
-      "BK1P.JO",
-      "BKG.NR",
-      "BNBC.BV",
-      "BNT.JO",
-      "BOA.CS",
-      "BOAB.BV",
-      "BOABF.BV",
-      "BOAC.BV"
+      "BOAM.BV",
+      "BOAN.BV",
+      "BOAS.BV",
+      "BOC.NR",
+      "BONY.CA",
+      "BOPP.GH",
+      "BSFR.CA",
+      "BSR.JO",
+      "BSS.JO",
+      "BUC.JO",
+      "BWZ.JO",
+      "CABC.BV"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 832,
-    "relationships": 539,
-    "source_links": 770,
+    "nodes": 842,
+    "relationships": 547,
+    "source_links": 778,
     "most_connected": [
       {
-        "name": "Afreximbank",
+        "name": "EBRD",
         "degree": 19
       },
       {
-        "name": "EBRD",
-        "degree": 18
+        "name": "Afreximbank",
+        "degree": 19
       },
       {
         "name": "QatarEnergy",

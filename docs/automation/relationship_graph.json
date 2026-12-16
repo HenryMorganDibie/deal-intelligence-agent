@@ -3327,6 +3327,46 @@
     "cape grace hotel": {
       "name": "Cape Grace Hotel",
       "kind": "organization"
+    },
+    "alchemist": {
+      "name": "Alchemist",
+      "kind": "organization"
+    },
+    "tuner": {
+      "name": "Tuner",
+      "kind": "organization"
+    },
+    "catalyst fund": {
+      "name": "Catalyst Fund",
+      "kind": "organization"
+    },
+    "texula": {
+      "name": "Texula",
+      "kind": "organization"
+    },
+    "axis": {
+      "name": "Axis",
+      "kind": "organization"
+    },
+    "ecg": {
+      "name": "ECG",
+      "kind": "organization"
+    },
+    "accra west electricity network": {
+      "name": "Accra West Electricity Network",
+      "kind": "organization"
+    },
+    "manufacturers": {
+      "name": "Manufacturers",
+      "kind": "organization"
+    },
+    "ecowas business council drive": {
+      "name": "ECOWAS Business Council Drive",
+      "kind": "organization"
+    },
+    "mon remit": {
+      "name": "Mon Remit",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -12030,7 +12070,119 @@
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbDV1SXRrNElWMWN1NWpYU3l0S3FrcFVZT2hsWGZka2RkNzg3b3FmZGl3WE1Qd1luNFZDbHR5emFKWUtUNVk2TXhoVkstdW5OS2pTMTFKSHN1TUFhaFdLQTkwN2ZoNnAybGFkUE9yOUk5SWptWEowVXhQUnllRmZtMGJuWkZoNFVuSTAxQWE0YVV2QTJiVjEwQkJpSjF5b3Vxd3Y0RVY3MjE?oc=5"
         }
       ]
+    },
+    "95020f924998f1fba8e0": {
+      "id": "95020f924998f1fba8e0",
+      "from": "alchemist",
+      "to": "tuner",
+      "type": "equity_funding",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "Egypt’s Tuner Raises $1.5 Million to Build Testing Infrastructure for AI Voice Agents",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/15/egypts-tuner-raises-1-5-million-to-build-testing-infrastructure-for-ai-voice-agents/"
+        }
+      ]
+    },
+    "f4858a9d2044f4729d7d": {
+      "id": "f4858a9d2044f4729d7d",
+      "from": "sahel capital",
+      "to": "winich farms",
+      "type": "equity_funding",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "Nigeria’s Winich Farms Secures $500,000 From Sahel Capital to Expand Farmer Financing Platform",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/15/nigerias-winich-farms-secures-500000-from-sahel-capital-to-expand-farmer-financing-platform/"
+        }
+      ]
+    },
+    "770211310bd3d5f8e57d": {
+      "id": "770211310bd3d5f8e57d",
+      "from": "british international investment",
+      "to": "etg",
+      "type": "debt_financing",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "British International Investment Extends $100 Million Loan to African Agribusiness ETG",
+          "publisher": "Tech In Africa",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQUNBdDVwcF9OSHFIWkdLNHgwUVZzNVNPSEtfME9CSTliYVFuNTN6czQ2QmNkd2VqUHVIc2ZMaE9tQjJ0TGVoVFlWSEZJOG5paEpuVjJpejZ0NG45ektzREpldlRKY2k5WGh0Z3NPUzV4WG4zeWpLX1hPeDFyTG44dXUxVzIySWdRSG9NdDdNckkydWJ0cktfRDktOUdBVV9hQV9YRk8zWHBTU3kzMmpqaHQ1U1pnZw?oc=5"
+        }
+      ]
+    },
+    "878989cfea0226fc29b7": {
+      "id": "878989cfea0226fc29b7",
+      "from": "catalyst fund",
+      "to": "texula",
+      "type": "equity_funding",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "Catalyst Fund invests in Egyptian banana fibre producer Texula",
+          "publisher": "Africa Private Equity News",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMV9WOVFXN3hJelRPaXJKTzNOZjJ5OWt6SXpNNHQzWHZDSzBGZC1xVnQwWnVHZlU5UHVoeEt6UUlPNkEtazZTc2hlaDlvMmgzZFdIMnhzNFFkNi1ZN2oyRnNqbmNKTmxjSjVGRXdPRVdjZ2hoODdBZGhjanhWSXhobQ?oc=5"
+        }
+      ]
+    },
+    "94dbc10e801f27801825": {
+      "id": "94dbc10e801f27801825",
+      "from": "ebrd",
+      "to": "axis",
+      "type": "equity_funding",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "Egypt’s Axis Raises $34.5M Series A Led by EBRD to Scale Its Mobile Wallet Ecosystem",
+          "publisher": "أراجيك - Arageek",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUF9lNDBmNGdrOVZseHUzQWhxVFBnNk0tT1p4S3JhRTIzbG1nUzdoOEIxcFZ1YnAtWVFVSXVPOEptd2NsWWhnejV0ZF84UWJTU0x1eVBmT2t5M3A4VlZCeGp5Q3VhSS13cEtLekRsT2U2S1UxRHJJWkZhUUF4SVlMMTBKWTV2VElkRmZ5TzB3YlBFa0VvVVgtSGxLQzdqakpSSmNLYnFhQWhna3dyY2c?oc=5"
+        }
+      ]
+    },
+    "801a3d376168fc5dcb11": {
+      "id": "801a3d376168fc5dcb11",
+      "from": "ecg",
+      "to": "accra west electricity network",
+      "type": "equity_funding",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "ECG Invests GH¢84 Million in Accra West Electricity Network",
+          "publisher": "Modern Ghana",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBNdWRpdnV0YU5tRHU0Z0NESEFfZjVGSTNhblhkWFRvdE9vdHJ1SEpNNVR4R2RUZlJGTDdzbmNidzB3T2RTTm5vR0NyVE1OOTNNNDJscU1YbHJfc3JyZzFINk9GVdIBXEFVX3lxTE5qeEtnOTVGVldEeWxwSXQ1NEFMYm9mR19YTHlfOXdwYTFoODVob2tUTWtXNmlucW15TEJWYnJ4MmpPQVNKdDFGdjk5amgtRkdwR211UkIyV0tqUDEx?oc=5"
+        }
+      ]
+    },
+    "5e7fac72bb5893509536": {
+      "id": "5e7fac72bb5893509536",
+      "from": "manufacturers",
+      "to": "ecowas business council drive",
+      "type": "equity_funding",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "Manufacturers Backs ECOWAS Business Council Drive For Regional Power Investment To Boost West African Manufacturing",
+          "publisher": "Head Topics",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNdzJyX2U3ZUJoTnRsRGdtVDZmVjAzTDRMemN0VmRJbFBGclY4NC10RVF6LThWblR6NDVDZWViZllhbXo5ZTFCR1l3QjBTdHZIUFc4aTNHa3dWZ3p6SWFldlVZckJUTk5XSkZ3Y3JNV2lqNy1qYXRfYUF0akNXVnBmTjlOdEJwYnU1cHdLZS1XWkduLVNaV3ZaSw?oc=5"
+        }
+      ]
+    },
+    "4d59f584afff32557498": {
+      "id": "4d59f584afff32557498",
+      "from": "nala",
+      "to": "mon remit",
+      "type": "acquisition",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "Tanzanian Fintech NALA Acquires UK Payment Firm Mon Remit",
+          "publisher": "We are Tech",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWE91OWJ5MHdMaWRpLUh3aGZUMXd3ajBJU0V5cUI3NzBuR1pNVzFMSWhGeUFvMTFMMmJlanZPd1AwdDEybm5lNE1Ud2tkQVdoOGhaaTBHaUVWbXd6Rl9Sd1kxa0ZwbVo5TkNsTFBxV1M2eTNoOUhwMHJrVkg3VEhFQkwtT2o2ZXhHcGVWWkJGYVlSVWZqZ3pVTzJfNExEelFnRUxZQXJTcEIxVElOd29BRVhWWW45RFE?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-15T11:39:16.355127+00:00"
+  "updated_at": "2026-12-16T00:39:57.803612+00:00"
 }
