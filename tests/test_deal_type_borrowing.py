@@ -301,3 +301,50 @@ def test_exclusion_written_by_the_lender_target_rule_is_lifted():
     out = {}
     hm._restore_wrongly_excluded({"a2": reviewed, "a3": other, "a4": bloc}, out)
     assert out == {}
+
+
+def _fix(target, headline):
+    return dl.lender_target_fix({"deal_type": "debt_financing", "target": target, "headline": headline})
+
+
+def test_borrower_replaces_the_lender_as_target():
+    cases = [
+        ("Afreximbank", "Parallex Bank secures $10m trade finance facility from Afreximbank", "Parallex Bank"),
+        ("Afreximbank", "UBA Gets $150m Trade Finance Facility From Afreximbank", "UBA"),
+        ("Afreximbank", "Ecobank Signs $250m Loan Facility With Afreximbank, AFC", "Ecobank"),
+        ("DEG", "UBA, DEG sign $50m term loan to support SMEs in Nigeria", "UBA"),
+        ("Proparco", "Sterling Bank, Proparco Sign $30m Facility to Boost Renewable Energy, Agricultural SMEs", "Sterling Bank"),
+        ("AfDB", "AfDB and CRDB Bank of Tanzania sign US$120 million loan agreement to finance infrastructure and SMEs", "CRDB Bank of Tanzania"),
+        ("EIB", "EIB and ECOWAS Bank sign €100m loan agreement", "ECOWAS Bank"),
+        ("FMO", "FMO and TDB extend US$394mn loan to ETG for African agriculture", "ETG"),
+        ("AFC", "FG Gold, AFC and Afreximbank Achieve Financial Close on US$330 Million Senior Debt Financing for Baomahun Gold Project", "FG Gold"),
+        ("Afreximbank", "Afreximbank signs term sheet for US$3million facility for Mediwood Studios’ expansion", "Mediwood Studios"),
+        ("IFC", "IFC and ALCB Fund Invest in West Africa’s First Gender Bond, Issued by Ecobank Côte d’Ivoire", "Ecobank Côte d’Ivoire"),
+        ("DEG and Proparco", "Africa Finance Corporation closes EUR 150 million syndicated loan with DEG and Proparco", "Africa Finance Corporation"),
+        ("KfW", "Afreximbank signs EUR250 million loan agreement with KfW, acting on behalf of German Federal Ministry", "Afreximbank"),
+    ]
+    for target, headline, expected in cases:
+        assert _fix(target, headline) == {"target": expected}, headline
+
+
+def test_government_borrower_is_excluded_and_lender_borrowers_stay():
+    for target, headline in (("BADEA", "Rwanda, BADEA sign $11m loan agreement | The New Times"),
+                             ("AfDB", "Ghana, AfDB sign $81.67m loan agreement to finance Eastern corridor road phase 1"),
+                             ("European Investment Bank", "Ethiopia, European Investment Bank Sign 110 Million Euro Loan")):
+        assert "excluded" in (_fix(target, headline) or {}), headline
+    for target, headline in (("Africa Finance Corporation", "Africa Finance Corp raises record $2 billion syndicated loan"),
+                             ("Afreximbank", "Afreximbank backs Tanzanian SMEs with $10m export finance facility"),
+                             ("Afreximbank", "China Development Bank Provides $400 Million Loan Facility to Afreximbank for African SMEs"),
+                             ("AfDB", "AfDB signs R82bn loan to ease Africa’s fertiliser and energy crisis"),
+                             ("Afreximbank", "RBZ Working With Afreximbank To Get US$500 million Nostro Stabilisation")):
+        assert _fix(target, headline) is None, headline
+
+
+def test_company_targets_are_never_retargeted():
+    assert _fix("UBA", "UBA Gets $150m Trade Finance Facility From Afreximbank") is None
+    assert dl.lender_target_fix({"deal_type": "equity_funding", "target": "Afreximbank", "headline": "UBA Gets $150m from Afreximbank"}) is None
+
+
+def test_purpose_phrases_and_countries_are_not_borrowers_after_to_or_for():
+    assert _fix("Afreximbank", "Afreximbank signs US$1.45B financing for Angola’s first large fertilizer plant") is None
+    assert _fix("Proparco", "Sterling Bank, Proparco Sign $30m Facility to Boost Renewable Energy, Agricultural SMEs") == {"target": "Sterling Bank"}

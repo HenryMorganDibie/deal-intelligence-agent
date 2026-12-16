@@ -884,6 +884,11 @@ def reclassify(deal: dict) -> Optional[dict]:
     if (fix := facility_not_fund(deal)):
         parties_fix.update(fix)
         deal = {**deal, **fix}
+    if (fix := lender_target_fix(deal)):
+        if "excluded" in fix:
+            return fix
+        parties_fix.update(fix)
+        deal = {**deal, **fix}
     change = _reclassify_type(deal, headline)
     from src.engines import deal_quality
     q = deal_quality.review({**deal, **parties_fix, **(change or {})})
@@ -891,6 +896,71 @@ def reclassify(deal: dict) -> Optional[dict]:
         return q
     combined = {**parties_fix, **(change or {}), **(q or {})}
     return combined or None
+
+
+# The extractor sometimes captures the lender as the target of a loan ("UBA Gets $150m Trade Finance Facility From
+# Afreximbank" stored with target "Afreximbank"). The borrower is named in the headline, in one of a few fixed shapes.
+_LENDER_NAMES_RAW = ("Afreximbank", "AfDB", "African Development Bank", "AFC", "Africa Finance Corporation",
+                                          "Africa Finance Corp", "IFC", "EBRD", "EIB", "European Investment Bank", "World Bank",
+                                          "IMF", "BADEA", "IsDB", "Islamic Development Bank", "OPIC", "DFC", "BII", "Proparco",
+                                          "FMO", "DEG", "KfW", "TDB", "Trade and Development Bank", "ALCB Fund")
+_LOAN_VERB = re.compile(r"(?i)\b(?:gets?|secures?|signs?|closes?|obtains?|lands?|nets?|receives?|achieves?|extends?|"
+                        r"provides?|agrees?|wins?)\b")
+_INFINITIVE_VERBS = {"boost", "support", "fund", "finance", "expand", "enable", "help", "build", "drive", "promote",
+                     "strengthen", "bolster", "back", "power", "accelerate", "scale", "unlock", "improve", "develop",
+                     "empower", "increase", "advance", "bridge", "complete", "upgrade", "refinance", "purchase", "acquire"}
+_PREFIX_STOP = {"with", "to", "working", "for", "from", "by", "in", "on", "as", "at"}
+_BORROWER_AFTER = (
+    re.compile(rf"\b(?i:loan|facility|financing|credit|guarantee)(?i:\s+agreement)?\s+(?i:to)\s+(?P<b>{NAME})(?=\s+(?:for|to|in|on)\b|[,.|]|$)"),
+    re.compile(rf"\b(?i:loan|facility|financing|credit)\s+(?i:for)\s+(?P<b>{NAME})['’]s?(?=\s)"),
+    re.compile(rf"\b(?i:issued|raised)\s+(?i:by)\s+(?P<b>{NAME})"),
+)
+
+
+def _is_named_lender(name: str) -> bool:
+    lenders = {normalise_name(n) for n in _LENDER_NAMES_RAW}
+    n = normalise_name(re.sub(r"(?i)^(?:the\s+|l['’]\s*|le\s+|la\s+)", "", name.strip()))
+    return n in lenders
+
+
+def lender_target_fix(deal: dict) -> Optional[dict]:
+    """A debt record whose target is only lenders gets the borrower the headline names: the party in front of the
+    verb that is not a lender ("UBA, DEG sign a $50m term loan" is UBA's), the party after "loan to", "facility for"
+    or "issued by". A government borrower ("Rwanda, BADEA sign") is public finance and is excluded. A lender that is
+    itself the borrower ("Africa Finance Corp raises a $2bn loan") keeps its place, and nothing changes when the
+    headline names no borrower."""
+    target = deal.get("target")
+    headline = deal.get("headline") or ""
+    if deal.get("deal_type") != "debt_financing" or not isinstance(target, str) or not target.strip():
+        return None
+    parts = [p for p in re.split(r"\s*(?:,|&|\band\b)\s*", target.strip()) if p]
+    if not parts or not all(_is_named_lender(p) for p in parts):
+        return None
+    borrower: Optional[str] = None
+    for pattern in _BORROWER_AFTER:
+        m = pattern.search(headline)
+        if m:
+            b = re.split(r"\s+(?:for|to|in|on|of)\s+", m.group("b"))[0]
+            if b.split()[0].lower() in _INFINITIVE_VERBS or b.lower() in {c.name.lower() for c in COUNTRIES}:
+                continue                         # "a facility to Boost Renewable Energy": a purpose, not a borrower
+            if _is_named_lender(b):
+                return None                     # a lender is the borrower ("a loan to Afreximbank"): nothing to correct
+            borrower = b.strip()
+            break
+    if borrower is None and (verb := _LOAN_VERB.search(headline)):
+        prefix = headline[:verb.start()].strip()
+        names = [n for n in re.split(r"\s*(?:,|&|\band\b)\s*", prefix) if n]
+        if names and all(0 < len(n.split()) <= 5 and not (set(n.lower().split()) & _PREFIX_STOP) for n in names):
+            others = [n for n in names if not _is_named_lender(n)]
+            if len(others) == 1:
+                borrower = others[0]
+            elif not others and len(names) == 1 and normalise_name(names[0]) not in {normalise_name(p) for p in parts}:
+                borrower = names[0]          # the lender is the borrower: "Afreximbank signs a loan with KfW"
+    if not borrower:
+        return None
+    if borrower.lower() in {c.name.lower() for c in COUNTRIES} or borrower.lower() in _WORLD_COUNTRIES:
+        return {"excluded": "reclassified: the borrower is a government, not a company: public finance"}
+    return {"target": borrower}
 
 
 # "raises $18M, opens an office in London and facility in Ghana": a building, not a loan.
