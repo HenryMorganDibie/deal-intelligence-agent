@@ -222,3 +222,12 @@ def test_equity_investors_from_other_coverage_do_not_stay_on_a_commercial_paper_
     # investors read from the record's own article are kept
     own = {**stored, "parties_checked": {"v": 2, "status": "investors_found"}}
     assert "investors" not in deals.reclassify(own)
+
+
+def test_borrowed_investors_are_cleared_from_a_record_already_stored_as_debt():
+    from src.engines import deals
+    stored = {"deal_type": "debt_financing", "target": "Sycamore", "country": "NG",
+              "headline": "Sycamore Raises N6.89bn via CP, Offer Oversubscribed by 230%",
+              "investors": ["Coatue"], "parties_checked": {"v": 2, "status": "investors_found", "via": "other_coverage"}}
+    assert deals.reclassify(stored) == {"investors": [], "lead_investors": [], "investor_evidence": []}
+    assert deals.reclassify({**stored, "investors": []}) is None

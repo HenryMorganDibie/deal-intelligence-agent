@@ -951,6 +951,8 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
         if kind == "public":
             return {"excluded": "reclassified: public or institutional finance, not a company transaction"}
         return {"deal_type": kind, "round": None, **(_without_borrowed_investors(deal) if kind == "debt_financing" else {})}
+    if deal.get("deal_type") == "debt_financing" and round_kind(headline) == "debt_financing":
+        return _without_borrowed_investors(deal) or None        # retyped earlier, with its borrowed investors left on
     return None
 
 
