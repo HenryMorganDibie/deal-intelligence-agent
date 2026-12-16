@@ -354,3 +354,62 @@ def test_fg_is_a_government_only_on_its_own():
     assert dl.not_a_deal("FG Gold gets a loan", "FG Gold", "debt_financing") is None
     assert dl.not_a_deal("FG secures $500m loan", "FG", "debt_financing")
     assert dl.not_a_deal("Tinubu Govt secures $500m loan from World Bank", "Tinubu Govt", "debt_financing")
+
+
+def test_valuation_is_not_the_amount_raised():
+    h = "Nigerian founder Dozy Mmobuosi’s Tingo moves to raise $500 million, market cap soars above $7.6 billion"
+    assert dl.deal_amount(h) == (500e6, "USD")
+
+
+def test_a_thousand_or_million_out_is_corrected_from_the_headline():
+    d = {"deal_type": "debt_financing", "target": "Intravenous Infusions", "amount": 3.2e6, "currency": "USD",
+         "amount_usd": 3.2e6, "announced": "2026-03-01", "headline": "Intravenous Infusions secures $ 3.2 billion facility for expansion drive"}
+    r = dl.reclassify(d)
+    assert r and r["amount"] == 3.2e9 and r["amount_usd"] == 3.2e9
+    other = {**d, "amount": 2.0e6, "amount_usd": 2.0e6}
+    assert not (dl.reclassify(other) or {}).get("amount")
+
+
+def test_plans_spending_donations_and_state_loans_are_not_deals():
+    for h, t in (("Aliko Dangote raises Africa investment plan to USD 70 billion by 2030", "Aliko Dangote"),
+                 ("MTN invests N1.8bn in CSI programmes in 2022", "MTN"),
+                 ("Cabinet approves UGX 41 Billion loan for Karamoja health facilities", "Karamoja")):
+        assert dl.not_a_deal(h, t, "equity_funding"), h
+    assert dl.round_kind("Ethiopian Diaspora In U.S. Raises Over $1.7mln For GERD") == "public"
+    assert dl.not_a_deal("Kuda raises $25m to expand its investment programme", "Kuda", "equity_funding") is None
+
+
+def test_backer_committing_to_a_fund_is_a_fund_raise():
+    r = _re("British International Investment backs Allianz $1bn blended finance fund", target="Allianz")
+    assert r and r["deal_type"] == "fund_raise"
+    assert _re("Acme raises $5m seed funding to build a fund-raising platform") is None
+    assert _re("Investors back Acme with $5m Series A") is None
+
+
+def _conf(quote, **kw):
+    return {"status": "conflict", "flags": [{"check": "article_describes_debt", "quote": quote}], **kw}
+
+
+def test_article_evidence_retypes_equity_to_debt_only_when_it_is_about_this_deal():
+    debt = {"deal_type": "equity_funding", "target": "Renaissance Energy", "round": None,
+            "confirmation": _conf("Renaissance Africa Energy Company Ltd. says it has secured a $4.3-billion financing facility")}
+    r = dl._reclassify_type(debt, "Renaissance Energy secures $4.3bn to empower local oil contractors")
+    assert r and r["deal_type"] == "debt_financing" and r["confirmation"] == {}
+    cases = [
+        ("Access Bank", "Access Bank Raises N351bn Via Rights Issue From Capital Market", "Access Bank will invest to grow its loan book"),
+        ("Moove", "Mobility fintech Moove raises $8 million to expand its fleet in Ghana", "This follows Moove’s $20M financing facility from Absa announced in June 2022."),
+        ("Caledonia", "Caledonia raises $150m for Zimbabwe gold project", "CALEDONIA Mining secured $150m through a seven-year convertible bond offering"),
+        ("JUMO", "JUMO raises $120m led by Fidelity, Visa and Kingsway", "JUMO’s lending platform is highly attractive in access to credit"),
+        ("WIOCC", "WIOCC raises $65m from investors", "This new lending follows on from a $100m debt package for WIOCC"),
+        ("Acme", "Acme raises $5m", "Another company signed a loan"),
+    ]
+    for target, headline, quote in cases:
+        d = {"deal_type": "equity_funding", "target": target, "confirmation": _conf(quote)}
+        assert dl._reclassify_type(d, headline) is None, target
+
+
+def test_split_or_mixed_confirmation_never_retypes():
+    d = {"deal_type": "equity_funding", "target": "Acme",
+         "confirmation": {"status": "conflict", "flags": [{"check": "article_describes_debt", "quote": "Acme secured a loan"},
+                                                           {"check": "split_round", "quote": "x"}]}}
+    assert dl._reclassify_type(d, "Acme raises $5m") is None

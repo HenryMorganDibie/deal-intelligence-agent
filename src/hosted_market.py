@@ -3655,6 +3655,8 @@ def _needs_confirmation(d: dict, names: Optional[re.Pattern]) -> bool:
     if seen.get("v", 0) >= deal_confirm.CONFIRM_VERSION and not (
             seen.get("status") == "unreadable" and seen.get("on") != date.today().isoformat()):
         return False                            # an unreadable page is tried again on a later day
+    if seen.get("status") == "confirmed" and seen.get("v", 0) >= 3:
+        return False                            # version 4 only reads currency conversions more kindly: never un-confirms
     return not names or bool(names.search(str(d.get("target") or "")))
 
 

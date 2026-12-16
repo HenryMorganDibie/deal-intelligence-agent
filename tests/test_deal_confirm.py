@@ -101,3 +101,11 @@ def test_an_unreadable_record_is_tried_again_on_a_later_day_only():
     stale = {**base, "confirmation": {"v": deal_confirm.CONFIRM_VERSION, "on": "2026-01-01", "status": "unreadable"}}
     fresh = {**base, "confirmation": {"v": deal_confirm.CONFIRM_VERSION, "on": today, "status": "unreadable"}}
     assert hm._needs_confirmation(stale, None) and not hm._needs_confirmation(fresh, None)
+
+
+def test_same_sum_in_another_currency_confirms():
+    from src.engines import deal_confirm as dc
+    deal = {"deal_type": "debt_financing", "target": "Hysacam", "amount": 24.5e9, "currency": "XOF", "amount_usd": 42.2e6,
+            "announced": "2026-03-01"}
+    text = "Hysacam has obtained a loan of EUR 37.35 million from a pool of banks in Cameroon. Hysacam collects waste."
+    assert dc.confirm(deal, text)["status"] == "confirmed"

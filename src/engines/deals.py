@@ -83,6 +83,8 @@ _FRENCH_CONTEXT = re.compile(r"(?i)\b(milliards?|millions?\s+de|milliards?\s+de)
 
 _INSTRUMENT_AFTER = re.compile(r"(?i)^\W{0,3}(?:\S+\s+){0,2}?(loan|facility|financing|funding|round|investment|equity|"
                                r"stake|deal|bond|notes|raise|seed|series|debt|credit|acquisition|buyout|fund|prêt|financement)\b")
+# "Tingo moves to raise $500 million, market cap soars above $7.6 billion": a valuation is not the amount raised.
+_VALUATION_BEFORE = re.compile(r"(?i)\b(?:market\s+(?:cap|capitali[sz]ation)|valuation|valued\s+at|worth)\b[^.$]{0,30}$")
 _PLEDGE_BEFORE = re.compile(r"(?i)\b(promet|promises?|pledges?|vows?|plans?\s+to\s+invest|to\s+invest|commits?\s+to\s+invest)"
                             r"\s+(?:\S+\s+){0,2}$")
 # "After channelling $397 million to 40,000 businesses, Yoco secures $100 million": money already lent or paid out
@@ -94,7 +96,7 @@ _LEADING_CLAUSE = re.compile(r"(?i)^\s*(?:after|having|since|with\s+over|with\s+
 _PROJECT_AFTER = re.compile(r"(?i)^\W{0,3}(?:\S+\s+){0,2}?(expansion|project|programme|plan|refinery|port|airport|plant|"
                             r"factory|complex|corridor|pipeline|railway)\b")
 # "Africa's $1.7 trillion trade market", "$55 billion financing gap": a market size or a need, never a deal.
-_MARKET_AFTER = re.compile(r"(?i)^\W{0,3}(?:\S+\s+){0,2}?(market|economy|industry|sector|opportunity|gap|deficit|"
+_MARKET_AFTER = re.compile(r"(?i)^(?![,;])\W{0,3}(?:\S+\s+){0,2}?(market|economy|industry|sector|opportunity|gap|deficit|"
                            r"shortfall|needs?)\b")
 # Larger than any transaction in the region; a figure above it is a misread market size or programme.
 _MAX_DEAL_USD = 20e9
@@ -124,6 +126,7 @@ def deal_amount(text: str) -> Optional[tuple[float, str]]:
         fresh = [(m, a) for m, a in found if not _CUMULATIVE_BEFORE.search(text[max(0, m.start() - 40): m.start()])]
         found = fresh or found
     usable = [(m, a) for m, a in found if not _PLEDGE_BEFORE.search(text[max(0, m.start() - 40): m.start()])
+              and not (len(found) > 1 and _VALUATION_BEFORE.search(text[max(0, m.start() - 45): m.start()]))
               and not _MARKET_AFTER.match(text[m.end():])
               and not (len(found) > 1 and _PROJECT_AFTER.match(text[m.end():]))]
     tied = [(m, a) for m, a in usable if _INSTRUMENT_AFTER.match(text[m.end():])]
@@ -561,7 +564,7 @@ _NOT_A_ROUND = (
     ("public", re.compile(r"(?i)\b(tr[ée]sor public|treasury bills?|t-bills?|government of|republic of|ministry|"
                           r"march[ée] financier de l['’]?(?:umoa|uemoa)|l['’][ée]tat du|world bank invests .{0,60}\b(?:project|"
                           r"intervention|programme|program)|unicef|rotary|charity|donat(?:es|ion)|grant funding|"
-                          r"raises? .{0,40}\bfor (?:badly needed )?hospital)\b")),
+                          r"raises? .{0,40}\bfor (?:badly needed )?hospital|raises? .{0,40}\bfor (?:the )?(?:gerd|grand ethiopian renaissance dam))\b")),
     ("ipo", re.compile(r"(?i)(?<!ahead of )(?<!prepare for )(?<!before )(?<!plans )(?<!plans for )(?<!toward )"
                        r"\b(ipo|initial public offering|introduction en bourse|lists? on the|debuts? on the)\b(?! plans)")),
     ("fund_raise", re.compile(r"(?i)(?<!to )(?<!from )\b(first close|final close|(?:debut|maiden|nature-impact|clean infrastructure|"
@@ -668,6 +671,10 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
     # receives a specific financing instrument. These headlines only announce a programme.
     if re.search(r"(?i)\b(?:launch(?:es|ed)?|at\s+launch\s+of)\b.{0,100}\b(?:initiative|investment\s+drive|programme|program)\b", h):
         return "public initiative or programme, not a transaction"
+    if re.search(r"(?i)\binvestment\s+plan\s+to\b|\b(?:CSI|corporate\s+social\s+(?:investment|responsibility))\s+(?:programmes?|projects?|initiatives?)\b", h):
+        return "an investment plan or social-spending programme, not a transaction"
+    if re.search(r"(?i)\bcabinet\s+approves\b[^.]{0,60}\bloan\b|\bobtient\s+de\s+l['’]\s*[ée]tat\b", h):
+        return "a state loan approval, not a private-market transaction"
     if re.search(r"(?i)\b(?:investment\s+ambition|prize\s+pool|plans?\s+\d[\d,]*\s?mw\s+power\s+intervention)\b", h):
         return "investment ambition, prize or spending plan, not a transaction"
     if re.search(r"(?i)\bcommit\w*\b.{0,70}\bto\s+boost\s+investment\s+in\b", h):
@@ -847,6 +854,12 @@ def reclassify(deal: dict) -> Optional[dict]:
             and any(abs(v - deal["amount"]) < 1 and c == deal.get("currency") for v, c in parse_amounts(headline)):
         year = int(str(deal.get("announced") or "")[:4]) if str(deal.get("announced") or "")[:4].isdigit() else None
         parties_fix.update({"amount": picked[0], "amount_usd": to_usd(picked[0], picked[1], year)})
+    # A thousand or a million out: "secures $ 3.2 billion facility" stored as 3.2 million. The headline's own figure,
+    # in the same currency, decides; any other disagreement is left for a person.
+    if deal.get("amount") and (picked := deal_amount(headline)) and picked[1] == deal.get("currency") \
+            and picked[0] != deal["amount"] and any(abs(deal["amount"] * k - picked[0]) < 1 for k in (1e3, 1e6)):
+        year = int(str(deal.get("announced") or "")[:4]) if str(deal.get("announced") or "")[:4].isdigit() else None
+        parties_fix.update({"amount": picked[0], "amount_usd": to_usd(picked[0], picked[1], year)})
     # "TPG-backed Yoco secures ...": an existing shareholder stored as a participant. Funds keep their backers (LPs).
     if (bm := _BACKED_IN_HEADLINE.search(headline)) and isinstance(deal.get("investors"), list) \
             and deal.get("deal_type") != "fund_raise" and not _INVESTMENT_FIRM.search(deal.get("target") or ""):
@@ -1020,6 +1033,43 @@ def _lending_institution_funds(headline: str) -> bool:
             and not _EQUITY_WORDS.search(h) and not _NOT_LENDING_VERB.search(h))
 
 
+_FUND_BACKING = re.compile(r"(?i)\b(?:backs?|anchors?|commits?|invests?|invested)\b[^.;:]{0,70}?(?:\$|us\$|€|£)?\s?\d[\d.,]*\s?"
+                           r"(?:bn|m|mn|billion|million)\s+(?:[\w-]+\s+){0,3}?fund\b(?!-)")
+
+
+def _backer_commits_to_a_fund(headline: str) -> bool:
+    """"BII backs Allianz $1bn blended finance fund": money committed to a fund, not an operating company's round."""
+    return bool(_FUND_BACKING.search(headline or ""))
+
+
+_DEBT_INSTRUMENT_QUOTE = re.compile(r"(?i)\b(?:loans?|bond|facility|commercial\s+paper|debt\s+(?:financing|facility|package|issue))\b")
+_STALE_QUOTE = re.compile(r"(?i)\b(?:follows?|following|previously|earlier|last\s+year|announced\s+in|convertible|"
+                          r"in\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+20\d\d)\b")
+_ROUND_WORDING = re.compile(r"(?i)\b(?:rights\s+issue|share\s+offer\w*|public\s+offer\w*|placement|tier\s+i\b|investors|"
+                            r"led\s+by|backed\s+by|series)\b")
+
+
+def _article_shows_debt(deal: dict, headline: str) -> bool:
+    """An equity record whose own article describes a loan, bond or facility for this company, with no equity round
+    and no round wording in the headline. The evidence is the confirmation pass's quoted sentence, which must name the
+    company, use an instrument word and not describe an earlier or convertible deal."""
+    if deal.get("deal_type") != "equity_funding":
+        return False
+    seen = deal.get("confirmation") or {}
+    if seen.get("status") != "conflict":
+        return False
+    flags = seen.get("flags") or []
+    if any(f.get("check") in ("split_round", "mixed_round") for f in flags):
+        return False
+    quote = next((f.get("quote") or "" for f in flags if f.get("check") == "article_describes_debt"), "")
+    if not quote or not _DEBT_INSTRUMENT_QUOTE.search(quote) or _STALE_QUOTE.search(quote):
+        return False
+    if _EQUITY_WORDS.search(headline or "") or _ROUND_WORDING.search(headline or ""):
+        return False
+    words = [w for w in normalise_name(deal.get("target")).split() if len(w) >= 3]
+    return bool(words) and re.search(rf"(?<![a-z0-9]){re.escape(words[0])}", quote.lower()) is not None
+
+
 def _lender_commits_to_a_vc_fund(deal: dict, headline: str) -> bool:
     """A lending institution that "nets" or "backs" a venture capital house with no loan wording commits to its fund:
     "Breega nets $8.5m from AfDB as the bank ramps up its VC appetite" is a fund close, not a loan."""
@@ -1073,6 +1123,10 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
         return {"deal_type": "fund_raise", "round": None}
     if _lender_commits_to_a_vc_fund(deal, headline):
         return {"deal_type": "fund_raise", "round": None, **_without_borrowed_investors(deal)}
+    if deal.get("deal_type") == "equity_funding" and _backer_commits_to_a_fund(headline):
+        return {"deal_type": "fund_raise", "round": None}
+    if _article_shows_debt(deal, headline):
+        return {"deal_type": "debt_financing", "round": None, "confirmation": {}, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and _lending_institution_funds(headline):
         return {"deal_type": "debt_financing", "round": None, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and (kind := round_kind(headline)):

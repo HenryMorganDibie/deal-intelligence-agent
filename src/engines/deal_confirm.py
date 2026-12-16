@@ -25,7 +25,7 @@ import httpx
 
 from src.engines import deals as deals_mod
 
-CONFIRM_VERSION = 3
+CONFIRM_VERSION = 4
 AMOUNT_TOLERANCE = 0.05             # a headline's $12M and an article's $11.75M are the same round
 
 _DEBT = re.compile(r"(?i)\b(?:loans?|debt|credit\s+(?:facility|line)|term\s+(?:loan|facility)|bonds?|commercial\s+paper|notes?\s+issu\w*|"
@@ -79,8 +79,17 @@ def confirm(deal: dict, text: str) -> dict:
     article = deals_mod.parse_amounts(text or "")
     amount_ok: Optional[bool] = None
     if stored and article:
+        year = int(str(deal.get("announced") or "")[:4]) if str(deal.get("announced") or "")[:4].isdigit() else None
+
+        def converted(v: float, c: str) -> bool:
+            # The same sum in another currency ("24.5bn FCFA" and "EUR 37.35m"): compare in dollars.
+            try:
+                usd = deals_mod.to_usd(v, c, year)
+            except Exception:
+                return False
+            return bool(stored_usd and usd) and abs(usd - float(stored_usd)) / max(usd, float(stored_usd)) <= AMOUNT_TOLERANCE
         amount_ok = any((c == cur and _same_amount(v, float(stored))) or (stored_usd and c == "USD" and _same_amount(v, float(stored_usd)))
-                        for v, c in article)
+                        or converted(v, c) for v, c in article)
         if not amount_ok:
             shown = ", ".join(f"{v:,.0f} {c}" for v, c in article[:4])
             flags.append({"check": "amount_not_in_article",
