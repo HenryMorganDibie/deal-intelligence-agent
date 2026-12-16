@@ -209,3 +209,16 @@ def test_commercial_paper_abbreviation_is_debt():
     from src.engines import deals
     assert deals.round_kind("Sycamore Raises N6.89bn via CP, Offer Oversubscribed by 230%") == "debt_financing"
     assert deals.round_kind("Acme raises $4M seed from CP Ventures") is None
+
+
+def test_equity_investors_from_other_coverage_do_not_stay_on_a_commercial_paper_issue():
+    from src.engines import deals
+    stored = {"deal_type": "equity_funding", "target": "Sycamore", "country": "NG", "round": "seed",
+              "headline": "Sycamore Raises N6.89bn via CP, Offer Oversubscribed by 230%",
+              "investors": ["Coatue"], "lead_investors": ["Coatue"], "investor_evidence": [{"name": "Coatue"}],
+              "parties_checked": {"v": 2, "status": "investors_found", "via": "other_coverage"}}
+    change = deals.reclassify(stored)
+    assert change["deal_type"] == "debt_financing" and change["investors"] == []
+    # investors read from the record's own article are kept
+    own = {**stored, "parties_checked": {"v": 2, "status": "investors_found"}}
+    assert "investors" not in deals.reclassify(own)

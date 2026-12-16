@@ -927,6 +927,15 @@ def _lp_backs_a_fund_manager(deal: dict, headline: str) -> bool:
     return False
 
 
+def _without_borrowed_investors(deal: dict) -> dict:
+    """Investors that another report of the round supplied describe an equity round. A record the rules now read as
+    debt does not keep them ("Sycamore Raises N6.89bn via CP" listed Coatue, who backed an earlier equity round)."""
+    checked = deal.get("parties_checked") or {}
+    if checked.get("via") != "other_coverage" or not (deal.get("investors") or deal.get("lead_investors")):
+        return {}
+    return {"investors": [], "lead_investors": [], "investor_evidence": []}
+
+
 def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
     if reason := not_a_deal(headline, deal.get("target"), deal.get("deal_type")):
         return {"excluded": f"reclassified: {reason}"}
@@ -935,13 +944,13 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
     if deal.get("deal_type") == "debt_financing" and _equity_round_typed_as_debt(deal, headline):
         return {"deal_type": "equity_funding"}
     if deal.get("deal_type") == "equity_funding" and _debt_only_lender_backs(deal, headline):
-        return {"deal_type": "debt_financing", "round": None}
+        return {"deal_type": "debt_financing", "round": None, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and _lp_backs_a_fund_manager(deal, headline):
         return {"deal_type": "fund_raise", "round": None}
     if deal.get("deal_type") == "equity_funding" and (kind := round_kind(headline)):
         if kind == "public":
             return {"excluded": "reclassified: public or institutional finance, not a company transaction"}
-        return {"deal_type": kind, "round": None}
+        return {"deal_type": kind, "round": None, **(_without_borrowed_investors(deal) if kind == "debt_financing" else {})}
     return None
 
 
