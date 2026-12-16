@@ -579,7 +579,8 @@ _PRE_IPO = re.compile(r"(?i)\b(?:ahead of|before|prepare for|plans? for)\b.{0,40
 # target ("Dangote, Djibouti and Ethiopia commit USD 660m to...", "MIDYAN invests EGP 12bn across three sectors").
 _ROUNDUP = re.compile(r"(?i)\b(?:overtak\w+|lead(?:s|ing)? africa with|continent raises|startups? (?:raised|attracted|"
                       r"funding (?:in|for) (?:q[1-4]|h[12]|20\d\d))|african startup funding|funding tally|"
-                      r"across (?:\w+ )?sectors)\b")
+                      r"across (?:\w+ )?sectors|leads? african start-?up funding|"
+                      r"\d+\s+(?:ventures|start-?ups|companies|deals)\s+(?:raise|raised|secure|secured)\b)")
 _GENERIC_TARGET = re.compile(
     r"(?i)^(?!undisclosed\b)(?:(?:african|nigerian|kenyan|ghanaian|egyptian|south african|moroccan|local)\s+)?"
     r"(?:[\w-]+\s+)?(?:industry|sector|ecosystem|value chain|continent|startups)$"
@@ -650,6 +651,13 @@ _ASSET_OR_PLACE_TARGET = re.compile(
     r"|\b(?:islands?|territory|archipelago)$")
 
 
+_MULTILATERAL_TO_COUNTRY = re.compile(
+    r"(?i)\b(?:world\s+bank|imf|afdb|african\s+development\s+bank|ida|islamic\s+development\s+bank|isdb|eib|"
+    r"european\s+investment\s+bank)\s+(?:approves?|grants?|extends?|disburses?|releases?|okays?)\s+"
+    r"(?:a\s+)?(?:us\s?\$|\$|€|£|usd\s?)\s?\d[\d.,]*\s?(?:m|bn|b|mn|million|billion)?\s+"
+    r"(?:" + "|".join(re.escape(c.name) for c in COUNTRIES) + r")(?:'s|’s|n)?\s+(?:loan|credit|financing|grant)\b")
+
+
 def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = None) -> Optional[str]:
     """Why a headline the deal patterns matched is not a company transaction, or None."""
     h = headline or ""
@@ -673,6 +681,10 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
         return "public initiative or programme, not a transaction"
     if re.search(r"(?i)\binvestment\s+plan\s+to\b|\b(?:CSI|corporate\s+social\s+(?:investment|responsibility))\s+(?:programmes?|projects?|initiatives?)\b", h):
         return "an investment plan or social-spending programme, not a transaction"
+    # A multilateral lending to a country ("World Bank approves $500m Nigeria loan to Tackle Flood, Others") is public
+    # finance whatever purpose or programme the headline goes on to name.
+    if _MULTILATERAL_TO_COUNTRY.search(h):
+        return "a multilateral loan to a country, not a company transaction"
     if re.search(r"(?i)\bcabinet\s+approves\b[^.]{0,60}\bloan\b|\bobtient\s+de\s+l['’]\s*[ée]tat\b", h):
         return "a state loan approval, not a private-market transaction"
     if re.search(r"(?i)\b(?:investment\s+ambition|prize\s+pool|plans?\s+\d[\d,]*\s?mw\s+power\s+intervention)\b", h):
@@ -916,7 +928,9 @@ def reclassify(deal: dict) -> Optional[dict]:
 _LENDER_NAMES_RAW = ("Afreximbank", "AfDB", "African Development Bank", "AFC", "Africa Finance Corporation",
                                           "Africa Finance Corp", "IFC", "EBRD", "EIB", "European Investment Bank", "World Bank",
                                           "IMF", "BADEA", "IsDB", "Islamic Development Bank", "OPIC", "DFC", "BII", "Proparco",
-                                          "FMO", "DEG", "KfW", "TDB", "Trade and Development Bank", "ALCB Fund")
+                                          "FMO", "DEG", "KfW", "TDB", "Trade and Development Bank", "ALCB Fund",
+                                          "IFC Africa", "AFD", "Agence Francaise de Developpement",
+                                          "French Development Agency")
 _LOAN_VERB = re.compile(r"(?i)\b(?:gets?|secures?|signs?|closes?|obtains?|lands?|nets?|receives?|achieves?|extends?|"
                         r"provides?|agrees?|wins?)\b")
 _INFINITIVE_VERBS = {"boost", "support", "fund", "finance", "expand", "enable", "help", "build", "drive", "promote",
