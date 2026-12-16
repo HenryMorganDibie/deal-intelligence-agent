@@ -57,6 +57,12 @@ jobs:
             ps -eo pid,comm,%mem,%cpu,rss --sort=-rss | head -n 15
             echo "=== DOCKER CONTAINERS ==="
             timeout 8s sudo docker ps --format "table {{.Names}}\t{{.Status}}" || echo "Docker daemon did not answer within 8 seconds."
+            echo "=== MARKET TIMERS (next and last run) ==="
+            systemctl list-timers "di-market-*" --all --no-pager || true
+            echo "=== INGEST SERVICE RESULT ==="
+            systemctl show di-market@ingest.service -p ActiveState -p Result -p ExecMainStatus -p ExecMainStartTimestamp -p ExecMainExitTimestamp --no-pager || true
+            echo "=== INGEST JOURNAL (last 3 days, tail) ==="
+            sudo journalctl -u di-market@ingest.service --since "3 days ago" --no-pager -o short-iso | tail -n 60 || true
             echo "=== RECENT OOM EVENTS ==="
             sudo journalctl -k -n 80 --no-pager | grep -Ei "oom|killed process|out of memory" | tail -n 20 || true
           '
