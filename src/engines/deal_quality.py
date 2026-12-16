@@ -130,7 +130,11 @@ def asset_fix(deal: dict) -> Optional[dict]:
     if not a:
         return None
     h = str(deal.get("headline") or "")
-    fix: dict = {**a, "target": a["asset"]}
+    from src.engines.deals import fix_target          # a subject cut at "&" leaves "Gas Acquires Liberia Deepwater Prospect"
+    name, drop = fix_target(a["asset"])
+    if drop or not name:
+        return None
+    fix: dict = {**a, "asset": name, "target": name}
     if (m := _SELLER_SUBJECT.match(h)) and not deal.get("seller"):
         fix["seller"] = m.group("s")
         if deal.get("buyer") == m.group("s"):

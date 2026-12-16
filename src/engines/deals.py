@@ -341,10 +341,35 @@ _FRENCH_NATIONAL_NAME = re.compile(
     r"Mauritanienne?s?|Guin[ée]enne?s?|Burkinab[èe]|Fran[çc]aise?s?)\s+\S")
 
 
+# A target that is a clause or a programme, not a company: "After It Faced Cash Shortage", "Empowering Nigerian
+# Entrepreneurs", "Ghanaian Entrepreneurs Through Business Pitch Competition".
+_CLAUSE_TARGET = re.compile(r"^(?:After|Before|Following|Amid|Despite|Through|Empowering|Supporting|Helping|Boosting|Enabling|"
+                            r"Strengthening|Promoting)\b|\sThrough\s")
+# A deal verb inside the target means the name was read from the middle of the headline: "Gas Acquires Liberia Deepwater
+# Prospect" (the buyer was "Bounty Oil & Gas"), "Kavango Resources Completes Nara Gold Project". The asset is what follows.
+_VERB_IN_TARGET = re.compile(r"^.+?\s+(?:Acquires?|Acquired|Completes?|Completed|Buys?|Bought|Sells?|Sold|Purchases?|Takes\s+Over)\s+(?=[A-Z])")
+_SPA = re.compile(r"\bS\.P\.a\b")
+
+
+def fix_target(target: Optional[str]) -> tuple[Optional[str], bool]:
+    """(the target as it should be recorded, True when it names no company and the record should not stand)."""
+    if not isinstance(target, str) or not target.strip():
+        return target, False
+    t = _SPA.sub("S.P.A", target.strip())
+    if _CLAUSE_TARGET.search(t):
+        return None, True
+    m = _VERB_IN_TARGET.match(t)
+    if m:
+        rest = t[m.end():].strip()
+        return (rest, False) if rest else (None, True)
+    return t, False
+
+
 def _clean_name(name: Optional[str]) -> Optional[str]:
     if not name:
         return None
     n = name.strip(" ,.;:'’\"-")
+    n = _SPA.sub("S.P.A", n)
     n = _BACKED.sub("", n)
     n = re.sub(r"(?i)^(?:[A-Z][\w.]*[\s-]){0,2}?[A-Za-z]+-(?:based|founded|first|focus+ed|headquartered|owned|listed)\s+", "", n)
     n = re.sub(r"^.*?-managed\s+", "", n)
@@ -731,6 +756,17 @@ def reclassify(deal: dict) -> Optional[dict]:
         if cut and (not deal["target"].strip()[:max(cut.start() - 1, 0)].strip()
                     or set(normalise_name(deal["target"][:max(cut.start() - 1, 0)]).split()) <= _DESCRIPTIVE_WORDS):
             return {"excluded": "reclassified: a status phrase, not a named party"}
+    for role in ("buyer", "seller"):
+        if isinstance(deal.get(role), str) and _SPA.search(deal[role]):
+            deal = {**deal, role: _SPA.sub("S.P.A", deal[role])}
+            parties_fix[role] = deal[role]
+    if isinstance(deal.get("target"), str):
+        fixed_target, drop = fix_target(deal["target"])
+        if drop:
+            return {"excluded": "reclassified: a clause or programme, not a named company"}
+        if fixed_target != deal["target"]:
+            deal = {**deal, "target": fixed_target}
+            parties_fix["target"] = fixed_target
     # A figure stored as the company ("USD 180m"): a fund raise takes the manager the headline opens with
     # ("Kuramo Capital lands NGN 48B first close"); anything else cannot be recovered and is excluded.
     if isinstance(deal.get("target"), str) and _AMOUNT_AS_NAME.match(deal["target"].strip()):
@@ -1606,6 +1642,10 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
             target = target[:cut.start()].strip(" ,;:-") or None
             if not target or set(normalise_name(target).split()) <= _DESCRIPTIVE_WORDS:
                 return None
+    if target:
+        target, drop = fix_target(target)
+        if drop:
+            return None
     if target and _ASSET_TARGET.match(target.strip()):
         return None
     # Neither side identified: a generic noun as the company and no named counterparty.
@@ -1906,6 +1946,13 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
             return None
     if _DESCRIPTIVE_TARGET.match(str(deal.get("target") or "").strip()):
         return None
+    if isinstance(deal.get("target"), str):               # last look at the finished record: a clause or a cut subject
+        fixed, drop = fix_target(deal["target"])
+        if drop:
+            return None
+        if fixed != deal["target"]:
+            deal["target"] = fixed
+            deal["id"] = deal_id(deal)
     return deal
 
 

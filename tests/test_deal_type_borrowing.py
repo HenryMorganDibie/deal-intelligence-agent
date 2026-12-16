@@ -94,3 +94,31 @@ def test_a_stored_status_phrase_target_is_excluded_but_a_named_company_is_kept()
     assert "status phrase" in deals.reclassify(stored)["excluded"]
     kept = {**stored, "target": "Jubilee", "headline": "Absa Acquires Jubilee"}
     assert "excluded" not in (deals.reclassify(kept) or {})
+
+
+def test_clause_and_programme_targets_are_not_recorded_as_companies():
+    from src.engines import deals
+    for title, country in [("CBK Takes Over Popular Kenyan Bank After It Faced Cash Shortage", "KE"),
+                           ("MTN Ghana Invests In Ghanaian Entrepreneurs Through Business Pitch Competition", "GH")]:
+        assert deals.extract_deal(title, "", published="2026-12-10", publisher="x", country_hint=country, africa_source=True) is None
+    stored = {"id": "1", "target": "After It Faced Cash Shortage", "buyer": "CBK", "deal_type": "acquisition",
+              "headline": "CBK Takes Over Popular Kenyan Bank After It Faced Cash Shortage"}
+    assert "clause or programme" in deals.reclassify(stored)["excluded"]
+
+
+def test_a_target_cut_from_the_middle_of_the_headline_is_the_asset_after_the_verb():
+    from src.engines import deals
+    assert deals.fix_target("Gas Acquires Liberia Deepwater Prospect") == ("Liberia Deepwater Prospect", False)
+    stored = {"id": "2", "target": "Gas Acquires Liberia Deepwater Prospect", "buyer": "Bounty Oil & Gas", "deal_type": "acquisition",
+              "headline": "Bounty Oil & Gas Acquires Liberia Deepwater Prospect, Secures $3.5 Million Placement"}
+    assert deals.reclassify(stored)["target"] == "Liberia Deepwater Prospect"
+    kept = {"id": "3", "target": "Kavango Resources Completes Nara Gold Project", "buyer": "Kavango Resources", "deal_type": "acquisition",
+            "headline": "Kavango Resources Completes Nara Gold Project Acquisition in Zimbabwe"}
+    assert deals.reclassify(kept)["target"] == "Nara Gold Project"
+
+
+def test_italian_company_suffix_keeps_its_capitals():
+    from src.engines import deals
+    fixed = deals.reclassify({"id": "4", "target": "B.F S.P.a", "buyer": "ARUM S.P.a", "deal_type": "acquisition",
+                              "headline": "ARUM S.P.A acquires B.F S.P.A, Competition Authority of Kenya approves"})
+    assert fixed["target"] == "B.F S.P.A" and fixed["buyer"] == "ARUM S.P.A"
