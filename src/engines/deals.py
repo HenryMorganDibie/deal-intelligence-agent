@@ -869,6 +869,24 @@ def reclassify(deal: dict) -> Optional[dict]:
     return combined or None
 
 
+# "raises $18M, opens an office in London and facility in Ghana": a building, not a loan.
+_PHYSICAL_FACILITY = re.compile(r"(?i)\b(?:and|in|a|an|its|new|manufacturing|production|assembly|processing|storage|"
+                                r"office|factory|plant)\s+(?:[\w-]+\s+){0,2}?(?:facility|facilities)\b")
+_ROUND_WORDS = re.compile(r"(?i)\b(?:seed|pre-?seed|series\s+[a-z]|pre-?series|equity|venture|funding\s+round|round)\b")
+
+
+def _equity_round_typed_as_debt(deal: dict, headline: str) -> bool:
+    """A record stored as debt whose headline reports a round and names no loan, bond or credit: the only debt word was a
+    physical facility ("opens an office in London and facility in Ghana"), or the round label says equity."""
+    if deal.get("deal_type") != "debt_financing" or not headline:
+        return False
+    stripped = _PHYSICAL_FACILITY.sub(" ", headline)
+    if _DEBT_WORDS.search(stripped) or re.search(r"(?i)\b(?:credit|lend\w*|borrow\w*|debt|loan|notes?|bond)\b", stripped):
+        return False
+    return bool(_ROUND_WORDS.search(stripped) or (deal.get("round") and _ROUND_WORDS.search(str(deal.get("round"))))
+                or stripped != headline)
+
+
 _DEBT_ONLY_LENDERS = {"symbiotics", "africa go green fund", "african local currency bond fund"}
 _EQUITY_WORDS = re.compile(r"(?i)\b(?:equity|stakes?|shares?|seed|pre-?seed|series\s+[a-z]|pre-?series|valuation|acquir\w+|"
                            r"convertible|ipo|listing|co-?invest\w*)\b")
@@ -911,6 +929,8 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
         return {"excluded": f"reclassified: {reason}"}
     if deal.get("deal_type") == "debt_financing" and _DFI_OWN_FUNDING.search(headline):
         return {"excluded": "reclassified: public or institutional finance, not a company transaction"}
+    if deal.get("deal_type") == "debt_financing" and _equity_round_typed_as_debt(deal, headline):
+        return {"deal_type": "equity_funding"}
     if deal.get("deal_type") == "equity_funding" and _debt_only_lender_backs(deal, headline):
         return {"deal_type": "debt_financing", "round": None}
     if deal.get("deal_type") == "equity_funding" and _lp_backs_a_fund_manager(deal, headline):
@@ -999,7 +1019,7 @@ _PATTERNS: list[tuple[str, re.Pattern]] = [(t, re.compile(p)) for t, p in [
     ("fund_raise", rf"(?P<subj>{NAME})(?:'s|’s)?(?:\s+(?i:fund|vehicle)(?:\s+[IVX\d]+)?)?{_AUX}\s+(?:announces?\s+|reaches?\s+|reached\s+|holds?\s+|hits?\s+|achieves?\s+|achieved\s+|attains?\s+)?(?:the\s+|its\s+|a\s+)?(?:\S+\s+){{0,2}}?(?i:first|final|second|third|interim|hard|\d(?:st|nd|rd|th))\s+close\b"),
     ("fund_raise", rf"(?P<subj>{NAME}){_AUX}\s+(?:closes?|closed|raises?|raised|launches?|launched|reaches?|hits?)\s+(?:its\s+|a\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?<!to\s)(?i:fund|vehicle)\b(?!\s+(?:expansion|growth|its|the))"),
     ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:lends?|lent|extends?|extended|provides?|provided|approves?|approved|grants?|granted|arranges?|signs?|signed|disburses?)\s+(?:a\s+|an\s+)?(?:\S+\s+){{0,8}}?(?i:loan|facility|credit\s+line|debt|financing|guarantee|bond)s?\s+(?:to|for)\s+(?P<obj>{NAME})"),
-    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:secures?|secured|signs?|signed|obtains?|obtained|gets?|got|receives?|received|lands?|raises?|raised|closes?|closed|issues?|issued|obtient|obtém|lève)\s+(?:a\s+|an\s+|un\s+|une\s+|um\s+)?(?:\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|(?<!equity\s)(?<!seed\s)(?<!growth\s)(?<!series\s)(?<!venture\s)financing|debt|bond|sukuk|notes|eurobond|prêt|financement|emprunt\s+obligataire|obligation|empréstimo|financiamento)s?\b(?:\s+from\s+(?P<obj>{NAME}))?(?:.{{0,30}}?\s+with\s+(?:the\s+)?(?P<with>{NAME}))?"),
+    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:secures?|secured|signs?|signed|obtains?|obtained|gets?|got|receives?|received|lands?|raises?|raised|closes?|closed|issues?|issued|obtient|obtém|lève)\s+(?:a\s+|an\s+|un\s+|une\s+|um\s+)?(?:(?!(?i:opens?|opening|offices?|factory|plant|hub|and|in|at)\b)\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|(?<!equity\s)(?<!seed\s)(?<!growth\s)(?<!series\s)(?<!venture\s)financing|debt|bond|sukuk|notes|eurobond|prêt|financement|emprunt\s+obligataire|obligation|empréstimo|financiamento)s?\b(?:\s+from\s+(?P<obj>{NAME}))?(?:.{{0,30}}?\s+with\s+(?:the\s+)?(?P<with>{NAME}))?"),
     ("ipo", rf"(?P<subj>{NAME}){_AUX}\s+(?:lists?|listed|debuts?|debuted|files?\s+for|launches?|prices?|priced|plans?)\s+(?:its\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?:on\s+the\s+|(?i:ipo|initial\s+public\s+offering|listing))"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:leads?|led|co-leads?|co-led|anchors?)\s+(?:a\s+|an\s+|the\s+)?(?:\S+\s+){{0,5}}?(?i:round|investment|raise)\s+(?:in|into|for)\s+(?P<obj>{NAME})"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:discloses\s+|makes\s+|announces\s+|completes\s+)?(?:proposed\s+)?(?:(?:a|an|the|its|\S*\d\S*|million|billion|m|bn|equity|strategic|minority|majority|further|follow-on)\s+){{0,4}}(?i:investment|equity\s+investment)\s+in\s+(?P<obj>{NAME})"),
@@ -1582,7 +1602,7 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
 
     # Funding wording that is really debt or a fund close.
     backed = _BACKED.match(m.group("subj")) if m.groupdict().get("subj") else None
-    if deal_type == "equity_funding" and _DEBT_WORDS.search(title) and not _ROUND.search(title):
+    if deal_type == "equity_funding" and _DEBT_WORDS.search(_PHYSICAL_FACILITY.sub(" ", title)) and not _ROUND.search(title):
         deal_type = "debt_financing"
     elif deal_type == "equity_funding" and not m.groupdict().get("obj") and _lender_or_project_raise(
             m.group("subj") if m.groupdict().get("subj") else "", title):
@@ -2087,6 +2107,9 @@ def _name_tokens(name: Optional[str]) -> set[str]:
         "bad": "__african_development_bank__",
         "african development bank": "__african_development_bank__",
         "banque africaine de developpement": "__african_development_bank__",
+        "terrahaptix": "__terra_industries__",       # renamed Terra Industries
+        "terra": "__terra_industries__",
+        "terra industries": "__terra_industries__",
         "frasers": "__frasers_group__",
         "sports direct parent": "__frasers_group__",
     }

@@ -153,3 +153,26 @@ def test_one_series_a_reported_again_months_later_under_a_longer_name_is_one_dea
     assert deals.strong_same_report(first, later)
     other_round = {**later, "round": "series b", "amount_usd": 20e6}
     assert not deals.strong_same_report(first, other_round)
+
+
+def test_a_physical_facility_in_a_raise_headline_is_not_a_loan():
+    from src.engines import deals
+    h = "Nigeria's Terra raises $18M, opens an office in London and facility in Ghana"
+    got = deals.extract_deal(h, "", published="2026-08-17", publisher="x", country_hint="NG", africa_source=True)
+    assert got and got["deal_type"] == "equity_funding"
+    stored = {"id": "a", "target": "Terra", "deal_type": "debt_financing", "amount_usd": 18e6, "headline": h}
+    assert deals.reclassify(stored) == {"deal_type": "equity_funding"}
+    seed = {"id": "b", "target": "Terra Industries", "deal_type": "debt_financing", "round": "seed", "amount_usd": 18e6,
+            "headline": "Terra Industries raises $18M, closing its $52 million seed round"}
+    assert deals.reclassify(seed) == {"deal_type": "equity_funding"}
+    real = {"id": "c", "target": "Dangote", "deal_type": "debt_financing", "amount_usd": 5e7, "headline": "Dangote secures $50M loan facility"}
+    assert not deals.reclassify(real)
+
+
+def test_terrahaptix_is_terra_industries_under_its_old_name():
+    from src.engines import deals
+    old = {"id": "1", "announced": "2026-01-12", "deal_type": "equity_funding", "target": "Terrahaptix", "amount_usd": 11.75e6,
+           "country": "NG", "headline": "Terrahaptix Raises $11.75m for Cross-Border Security, Counter-Terrorism"}
+    new = {**old, "id": "2", "target": "Terra Industries", "amount_usd": 12e6, "round": "seed",
+           "headline": "Terra Industries raises $12M to become 'Africa's first neo-prime'"}
+    assert deals.strong_same_report(old, new)
