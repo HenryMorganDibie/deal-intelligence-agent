@@ -203,3 +203,9 @@ def test_merged_duplicate_follows_the_rules_for_its_type():
            "headline": "Nigeria’s Terra raises $18M, opens an office in London and facility in Ghana"}
     out = hosted_market._reclassify_stored({"k1": kept, "d1": dup}, {})
     assert out["d1"]["deal_type"] == "equity_funding" and out["d1"]["merged_into"] == "k1"
+
+
+def test_commercial_paper_abbreviation_is_debt():
+    from src.engines import deals
+    assert deals.round_kind("Sycamore Raises N6.89bn via CP, Offer Oversubscribed by 230%") == "debt_financing"
+    assert deals.round_kind("Acme raises $4M seed from CP Ventures") is None

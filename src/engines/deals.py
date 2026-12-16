@@ -554,6 +554,7 @@ _NOT_A_ROUND = (
                                   r"facility|funding)|private debt|non-recourse financing|project finance|auprès de (?:\w+ )?banques)\b"
                                   # "Allied Chemicals secures US$17M financing": a company that secures or gets
                                   # financing borrows it; a round is named as equity, seed, growth or series.
+                                  r"|\b(?:via|through|from|on)\s+(?:its\s+|a\s+|an\s+)?(?:\w+\s+)?(?:(?-i:CP(?![\s\w]*[A-Z]\w*\b(?<!CP)))|commercial\s+paper)\b(?:\s+(?:issu\w+|programme|program|offer\w*|note\w*))?"
                                   r"|\b(?:secures?|raises?|gets?|lands?|obtains?|receives?|closes?)\b[^.;:]{0,60}?\bin (?:fresh |new )?(?:credit|loans?|debt)\b(?!\s+(?:scor|bureau|card|rating|infra|platform|market|app|start|tech))"
                                   r"|\b(?:secures?|gets?|lands?|obtains?|receives?)\b[^.;:]{0,50}?"
                                   r"(?<!equity )(?<!seed )(?<!growth )(?<!venture )(?<!series )(?<!pre-seed )\bfinancing\b(?!\s+round)")),
