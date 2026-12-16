@@ -266,22 +266,22 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "CKS.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "CLH.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "CLHO.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "CLI.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "CLR.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CLI.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CLR.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "CLS.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "CLYD.GH"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMA.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-29", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMAMA.CS"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMG.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CLYD.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMA.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMAMA.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMG.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "CMH.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "CML.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMLT.GH"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMO.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMT.CS"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "CND.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMLT.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMO.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CMT.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "CND.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "CNFN.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "COH.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "COL.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "COH.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "COL.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "status": "no_annual_data_returned", "ticker": "COM.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-10-30", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "COMI.CA"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-10-30", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46533_CONSOLIDATED_HALLMARK_HOLDINGS_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "CONHALLPLC.LG"}
