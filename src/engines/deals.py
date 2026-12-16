@@ -100,6 +100,10 @@ _MARKET_AFTER = re.compile(r"(?i)^\W{0,3}(?:\S+\s+){0,2}?(market|economy|industr
 _MAX_DEAL_USD = 20e9
 
 
+_CUMULATIVE_BEFORE = re.compile(r"(?i)\b(?:closing|closes|closed|completing|completes|bringing(?:\s+(?:its|the))?(?:\s+total)?(?:\s+to)?|"
+                                r"taking(?:\s+(?:its|the))?(?:\s+total)?(?:\s+to)?|total(?:l?ing)?(?:\s+to)?)\s+(?:its|the|a|an|total)?\s*(?:total\s+)?[^\w$€£]*$")
+
+
 def deal_amount(text: str) -> Optional[tuple[float, str]]:
     """The transaction's amount when a headline has several: the one tied to an instrument word
     ("with $600m loan"), never a pledge or a project's total cost."""
@@ -116,6 +120,9 @@ def deal_amount(text: str) -> Optional[tuple[float, str]]:
         rest = [(m, a) for m, a in found if not _DEPLOYED_BEFORE.search(text[max(0, m.start() - 40): m.start()])
                 and not (lead and m.start() < lead.end())]
         found = rest or found
+    if len(found) > 1:       # "raises $18M, closing its $52 million seed round": the second figure is the running total
+        fresh = [(m, a) for m, a in found if not _CUMULATIVE_BEFORE.search(text[max(0, m.start() - 40): m.start()])]
+        found = fresh or found
     usable = [(m, a) for m, a in found if not _PLEDGE_BEFORE.search(text[max(0, m.start() - 40): m.start()])
               and not _MARKET_AFTER.match(text[m.end():])
               and not (len(found) > 1 and _PROJECT_AFTER.match(text[m.end():]))]
@@ -862,6 +869,21 @@ def reclassify(deal: dict) -> Optional[dict]:
     return combined or None
 
 
+_DEBT_ONLY_LENDERS = {"symbiotics", "africa go green fund", "african local currency bond fund"}
+_EQUITY_WORDS = re.compile(r"(?i)\b(?:equity|stakes?|shares?|seed|pre-?seed|series\s+[a-z]|pre-?series|valuation|acquir\w+|"
+                           r"convertible|ipo|listing|co-?invest\w*)\b")
+
+
+def _debt_only_lender_backs(deal: dict, headline: str) -> bool:
+    """A lender that only lends (Symbiotics, the Africa Go Green Fund) "backs" a company with a figure: that is a debt
+    facility, not an equity round, unless the headline names equity, a stake or a round."""
+    if _EQUITY_WORDS.search(headline or ""):
+        return False
+    backers = [deal.get("buyer"), *(deal.get("investors") or [])]
+    names = {normalise_name(n) for n in backers if isinstance(n, str) and n.strip()}
+    return bool(names) and names <= _DEBT_ONLY_LENDERS
+
+
 _BACKING_VERB = re.compile(r"(?i)\b(?:backs?|backed|backing|commits?|committed|invests?|invested)\b")
 _ACQUISITION_WORDS = re.compile(r"(?i)\b(?:acquir\w+|buys?|bought|takeover|stake|majority|minority|merger|merges)\b")
 
@@ -889,6 +911,8 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
         return {"excluded": f"reclassified: {reason}"}
     if deal.get("deal_type") == "debt_financing" and _DFI_OWN_FUNDING.search(headline):
         return {"excluded": "reclassified: public or institutional finance, not a company transaction"}
+    if deal.get("deal_type") == "equity_funding" and _debt_only_lender_backs(deal, headline):
+        return {"deal_type": "debt_financing", "round": None}
     if deal.get("deal_type") == "equity_funding" and _lp_backs_a_fund_manager(deal, headline):
         return {"deal_type": "fund_raise", "round": None}
     if deal.get("deal_type") == "equity_funding" and (kind := round_kind(headline)):
@@ -2869,7 +2893,8 @@ def _late_re_report(a: dict, b: dict, gap: int) -> bool:
     if not (ua and ub) or max(ua, ub) / min(ua, ub) > 1.02:
         return False
     ca, cb = _report_core(a.get("target")), _report_core(b.get("target"))
-    if not ca or ca != cb or not _distinctive(ca):
+    # "Jem" and "Jem HR": one name inside the other, the same round and figure, is the same company.
+    if not ca or not cb or not (ca <= cb or cb <= ca) or not _distinctive(ca & cb):
         return False
     if _REPEAT_ISSUE.search(a.get("headline") or "") or _REPEAT_ISSUE.search(b.get("headline") or ""):
         return False

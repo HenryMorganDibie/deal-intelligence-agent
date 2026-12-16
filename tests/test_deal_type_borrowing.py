@@ -122,3 +122,34 @@ def test_italian_company_suffix_keeps_its_capitals():
     fixed = deals.reclassify({"id": "4", "target": "B.F S.P.a", "buyer": "ARUM S.P.a", "deal_type": "acquisition",
                               "headline": "ARUM S.P.A acquires B.F S.P.A, Competition Authority of Kenya approves"})
     assert fixed["target"] == "B.F S.P.A" and fixed["buyer"] == "ARUM S.P.A"
+
+
+def test_a_running_total_is_not_the_size_of_the_round():
+    from src.engines import deals
+    assert deals.deal_amount("Terra Industries raises $18M, closing its $52 million seed round") == (18000000.0, "USD")
+    assert deals.deal_amount("Acme raises $5M") == (5000000.0, "USD")
+    stored = {"id": "t", "target": "Terra Industries", "deal_type": "equity_funding", "round": "seed", "amount": 52e6,
+              "amount_usd": 52e6, "currency": "USD", "announced": "2026-08-17",
+              "headline": "Terra Industries raises $18M, closing its $52 million seed round"}
+    assert deals.reclassify(stored)["amount_usd"] == 18000000.0
+
+
+def test_a_lender_that_only_lends_backing_a_company_is_a_debt_facility_not_an_equity_round():
+    from src.engines import deals
+    stored = {"id": "c", "target": "Complete Farmer", "buyer": "Symbiotics", "deal_type": "equity_funding", "amount_usd": 5e6,
+              "headline": "Symbiotics Backs Ghana's Agritech Complete Farmer with $5M to Boost Smallholder Farmer Connectivity"}
+    assert deals.reclassify(stored)["deal_type"] == "debt_financing"
+    equity = {**stored, "headline": "Symbiotics takes an equity stake in Complete Farmer"}
+    assert "deal_type" not in (deals.reclassify(equity) or {})
+
+
+def test_one_series_a_reported_again_months_later_under_a_longer_name_is_one_deal():
+    from src.engines import deals
+    first = {"id": "1", "announced": "2026-08-18", "deal_type": "equity_funding", "target": "Jem", "round": "series a",
+             "amount_usd": 8.4e6, "buyer": None, "country": "ZA",
+             "headline": "SA HR startup Jem raises $8.4m Series A funding round to support product expansion"}
+    later = {**first, "id": "2", "announced": "2026-11-23", "target": "Jem HR",
+             "headline": "Jem HR Closes $8.4M Series A To Scale Deskless Workforce Platform Across Africa"}
+    assert deals.strong_same_report(first, later)
+    other_round = {**later, "round": "series b", "amount_usd": 20e6}
+    assert not deals.strong_same_report(first, other_round)
