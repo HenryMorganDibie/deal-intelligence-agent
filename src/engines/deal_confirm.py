@@ -25,7 +25,7 @@ import httpx
 
 from src.engines import deals as deals_mod
 
-CONFIRM_VERSION = 2
+CONFIRM_VERSION = 3
 AMOUNT_TOLERANCE = 0.05             # a headline's $12M and an article's $11.75M are the same round
 
 _DEBT = re.compile(r"(?i)\b(?:loans?|debt|credit\s+(?:facility|line)|term\s+(?:loan|facility)|bonds?|commercial\s+paper|notes?\s+issu\w*|"
