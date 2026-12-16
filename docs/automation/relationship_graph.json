@@ -3391,6 +3391,26 @@
     "proposed us 94 million textile industry investment": {
       "name": "Proposed US$94 Million Textile Industry Investment",
       "kind": "organization"
+    },
+    "beltone venture capital and verod kepple africa ventures": {
+      "name": "Beltone Venture Capital and Verod-Kepple Africa Ventures",
+      "kind": "organization"
+    },
+    "sawari ventures egyptian": {
+      "name": "Sawari Ventures. Egyptian",
+      "kind": "organization"
+    },
+    "uk regulated": {
+      "name": "UK-regulated",
+      "kind": "organization"
+    },
+    "globex investissement": {
+      "name": "Globex Investissement",
+      "kind": "organization"
+    },
+    "axis pay": {
+      "name": "Axis Pay",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -12177,6 +12197,16 @@
           "title": "Egypt’s Axis Raises $34.5M Series A Led by EBRD to Scale Its Mobile Wallet Ecosystem",
           "publisher": "أراجيك - Arageek",
           "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUF9lNDBmNGdrOVZseHUzQWhxVFBnNk0tT1p4S3JhRTIzbG1nUzdoOEIxcFZ1YnAtWVFVSXVPOEptd2NsWWhnejV0ZF84UWJTU0x1eVBmT2t5M3A4VlZCeGp5Q3VhSS13cEtLekRsT2U2S1UxRHJJWkZhUUF4SVlMMTBKWTV2VElkRmZ5TzB3YlBFa0VvVVgtSGxLQzdqakpSSmNLYnFhQWhna3dyY2c?oc=5"
+        },
+        {
+          "title": "Egyptian fintech Axis raises $34.5 million Series A to take on telecom wallets",
+          "publisher": "Benjamindada",
+          "url": "https://thecondia.com/axis-34-5m-series-a-egypt/"
+        },
+        {
+          "title": "EBRD invests US$ 12 million in Egyptian fintech Axis",
+          "publisher": "EBRD",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQWpldWFkNVFHUXRaQ1FuaV9mbHFSeXFYbGZUZXlFVlFTTW1UNEFZdEc3cERkWDc2RjFDT0d4UndyeG5YOWlJRmh5MHNsVU5DRnVUMnRiVng1VnNWMlItRVBCb1N5RHVfMXVJMlhjTGRtcEtWYzZua2tZdmQ2MzNmc1ZiTng5Qkkzc2VQVEFsNmhFQm1tQ0VYdXNkbVlHdFBKWGN5LVpQcWRzVkhSVnc?oc=5"
         }
       ]
     },
@@ -12263,7 +12293,77 @@
           "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPclR3OUxnYW93TGhzOTRmWk05NWl1aGJ5T1h4R3Y2bnVPakQwRHBUSHRSOE9JWWtjd21Gb21GUG8zRTExT1BVWnhGaEhnanNDV2dpbGkyamFhUWFYdnItTm1fMDZ4ZHZGWG1vY05jSl9UYUFjMDlpWlh3MHV6OE9ydFZTU0lpWW9yTUJ4Vk44UlNUM1VRbnFRUzQ3Vzl6a0JpSHFwQWdB?oc=5"
         }
       ]
+    },
+    "fc4d74b41aabe890fef7": {
+      "id": "fc4d74b41aabe890fef7",
+      "from": "beltone venture capital and verod kepple africa ventures",
+      "to": "trella",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Egypt’s Trella Raises $22 Million to Expand Logistics Operations Across Africa and the Middle East",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/16/egypts-trella-raises-22-million-to-expand-logistics-operations-across-africa-and-the-middle-east/"
+        }
+      ]
+    },
+    "fe6aefe7cdb145307911": {
+      "id": "fe6aefe7cdb145307911",
+      "from": "sawari ventures egyptian",
+      "to": "bokra",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Egyptian fintech Bokra secures $7.4 million led by Sawari Ventures",
+          "publisher": "Wamda",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSGx0V2xqSzduM2p0eFU5b3ZRS0E5ZVVEVWtnWUh1bXMyY2t2RGxid2hfdXBSdzNTMUhYOEJpTFlMQm1BWFdDMGRUWE5aQmNjNDFmY1c4XzRwSUlyV2pxWkFoX19rNXNTOWZTZ1pYckQ2SDIxaU9YRlplemtGUVI0SVZ4RXBqWnRMY0w3MTBpa3R0d1I1REw4?oc=5"
+        }
+      ]
+    },
+    "faf9fdc3998d0e42694d": {
+      "id": "faf9fdc3998d0e42694d",
+      "from": "nala",
+      "to": "uk regulated",
+      "type": "acquisition",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Tanzanian-founded fintech NALA acquires UK-regulated payments company Mon Remit",
+          "publisher": "IntelliNews",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNa2hNYXk3VGNRZXZGbG9XOHhjQkJ0aHpscHlPR1dQMkVOWGlyODB4RVBtcndxZVQxREpQZ3E4bkhjRXE0c0tWYkh0MjhCcndnbU5GRFhCWGVWT0pkRmEwOS1kTUJ3LUVwU1p6cjFnZkJzTWNqS3FJY0tVQ0dIZHlLNTlvcGc1RHE3Rkc3eVJZVnFCQnBaN2xGSVN5a2hCRlNNYklNY01pQlhqMXN3?oc=5"
+        }
+      ]
+    },
+    "0a32c71536ed199569b5": {
+      "id": "0a32c71536ed199569b5",
+      "from": "a p moller capital",
+      "to": "globex investissement",
+      "type": "acquisition",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "A.P. Moller Capital completes acquisition of majority stake in Moroccan logistics company Globex Investissement",
+          "publisher": "The Manila Times",
+          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPbGY2VDlycUlxR05nbXNRSXVCQTRENElTUEU5TlhFQjc0SEFHekx6NDBIRE91WjVDaWpVbUZpMDNpWlgzaV9OVEdMeGlfeUdhWFJRU3BoS2tMTzJKQ21qSVlIb1UzWS1pMm81cmNVVlNWaEpUMXNyMkFNcWhXR01nZU12SVRJVFJ3VF9KdVFhTklGd0NvNlcxbUZCNm5nVW1ZelVPVWxiMVFZVTBVcHphOHBjcW5hWkdMTGI5c2I5a2pfX2dLRkp0TXFTTEJEbm1odVdZdW82dElmNHAxRVlieXJ4Ny1fUWtmdlZGaUFjU0RpNkxIY2xBcVpEVkNXc3NlcE1DTlRvcmQ3U2E4U1ZQT9IBlgJBVV95cUxQZ2VlTFVwQjMydEw1T3NDOXIzOWRsNGNob3Bic1NuV0dTbVdLbk8yQmJ3YVRsdm1kWkZHQ0ZvdWVKY2pnWW0yTEhwOEt2V2QxNFJEREdta3Y5Vk1YV2xMZ1c0ZlgxS1RnNEFna3NWdUZPRk1GVXRYQ29fZFlYcGxFYU5SMzRaaHREMXlBV053dlpVNjBZR3ZfVUE2WlZmOTJfbDRTZkRFT3hnaGRnbzExNUJ0Tk9xWWJrblowZU0xWnFGNGowV05vQndzbHJoTGhuVTFaLXd1Z09PWGpkeTV4Um5FV2lOdmtHVThuR0pQdDZUZVY4RGZhZWtmYnNic2JqMkNQOVBUbTNmSE9VZkNFVGhGLWZ0QQ?oc=5"
+        }
+      ]
+    },
+    "84107e66932e0d67b6b9": {
+      "id": "84107e66932e0d67b6b9",
+      "from": "ebrd",
+      "to": "axis pay",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "EBRD invests U.S.$12 million in Egyptian fintech Axis Pay",
+          "publisher": "Traders Union",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQb2d0YXc4QUdwQ3E3ZmkwWGJ4TTlZZ18zTHNCV281aUVmcmxOdjR6MmtpM0FjZ1dMeE95a0Z2UUR1aTNPVW5zZ0trcUFPUzFSOHo1MWdKUUROaDc5Qi1uNjZCZXk1QWR2TXU3NjRCQVUxNENNRS1GLWVuTHY0VWxlanJlVm5HTHZWUkswaFNMTlBHRzNWYlYxRTNMSQ?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-16T07:08:55.063681+00:00"
+  "updated_at": "2026-12-16T15:37:49.413800+00:00"
 }
