@@ -56,6 +56,21 @@ _INSTITUTIONAL_NOUNS = {"stock exchange", "exchange", "central bank", "securitie
 _PLACE_WORDS = {"south", "north", "east", "west", "central", "southern", "northern", "eastern", "western",
                 "africa", "african", "sub", "saharan", "sahel", "maghreb"}
 
+# A company named only as a comparison ("Ten years after Chase Bank, another bank was placed under
+# receivership") is background in the story, not its subject.
+_COMPARISON_LEAD = re.compile(
+    r"(?i)\b(?:after|like|unlike|than|since|versus|vs\.?|following|remember(?:ing)?|recall(?:s|ing)?|"
+    r"echoes?|echoing|reminiscent of|similar to|compared (?:with|to))\s+(?:[\w'’-]+\s+){0,2}$")
+# Words that make a "name" a headline fragment ("CBK Places Kenyan Bank") rather than a company.
+_FRAGMENT_VERBS = {"places", "placed", "puts", "put", "orders", "ordered", "bans", "banned", "shuts", "closes",
+                   "seizes", "freezes", "takes", "grants", "slaps", "hits", "faces", "wins", "loses", "cuts"}
+_GENERIC_ORG_NOUNS = {"bank", "banks", "lender", "lenders", "insurer", "insurers", "firm", "firms", "company",
+                      "companies", "group", "operator", "operators", "telco", "airline", "utility", "miner"}
+_COUNTRY_ADJECTIVES = {"kenyan", "nigerian", "ghanaian", "ugandan", "tanzanian", "ethiopian", "egyptian", "moroccan",
+                       "south", "african", "zambian", "zimbabwean", "rwandan", "senegalese", "ivorian", "malawian",
+                       "namibian", "botswana", "algerian", "tunisian", "angolan", "mozambican", "sudanese", "local"}
+SOCIAL_PUBLISHERS = {"linkedin", "facebook", "twitter", "x", "instagram", "tiktok", "youtube", "reddit", "threads"}
+
 # News stories dominated by transactions, politics, or sports are not corporate
 # operating signals for this section, even when a parser labels them as leadership.
 NON_CORPORATE_HEADLINE = re.compile(
@@ -132,7 +147,25 @@ def matched_events(company: str, events: list[dict]) -> list[dict]:
     # A name the headline itself establishes as a company ("Court dismisses Intels' bid") matches anywhere.
     return [event for event in events
             if plain in str(event.get("headline") or "") and (pattern.search(str(event.get("headline") or ""))
-                                                              or named_company(str(event.get("headline") or "")) == plain)]
+                                                              or named_company(str(event.get("headline") or "")) == plain)
+            and not _named_only_as_comparison(plain, str(event.get("headline") or ""))]
+
+
+def _named_only_as_comparison(company: str, headline: str) -> bool:
+    """True when every mention of the company follows a comparison cue ("Ten years after Chase Bank, ...")."""
+    mentions = [m.start() for m in re.finditer(r"(?<![\w-])" + re.escape(company) + r"(?![\w-])", headline)]
+    return bool(mentions) and all(_COMPARISON_LEAD.search(headline[:start]) for start in mentions)
+
+
+def is_fragment_name(company: str) -> bool:
+    """A headline fragment or bare descriptor, not a company: "CBK Places Kenyan Bank", "Kenyan Bank"."""
+    words = [w.strip(".,'’").casefold() for w in re.split(r"\s+", company.strip()) if w.strip(".,'’")]
+    if not words:
+        return True
+    if any(w in _FRAGMENT_VERBS for w in words[1:]):
+        return True
+    rest = [w[:-2] if w.endswith(("'s", "’s")) else w for w in words]
+    return all(w in _GENERIC_ORG_NOUNS or w in _COUNTRY_ADJECTIVES or w in _PLACE_WORDS for w in rest)
 
 
 def is_african_event(event: dict) -> bool:
@@ -281,6 +314,69 @@ def _headline_overlap(left: str, right: str) -> bool:
     return bool(left_tokens and right_tokens) and len(left_tokens & right_tokens) / max(1, len(left_tokens | right_tokens)) >= 0.65
 
 
+def _name_tokens(company: str) -> set[str]:
+    """The distinctive words of a company name ("ABC" in "Kenya's ABC First Bank"), without generic nouns."""
+    out = set()
+    for raw in normalise(company).split():
+        token = raw[:-1] if raw.endswith("s") and raw[:-1] in _COUNTRY_ADJECTIVES | _PLACE_WORDS else raw
+        if len(token) >= 3 and token not in _STOPWORDS and token not in _GENERIC_ORG_NOUNS \
+                and token not in _COUNTRY_ADJECTIVES and token not in _PLACE_WORDS \
+                and token not in {"kenya", "nigeria", "ghana", "uganda", "egypt", "morocco", "tanzania", "first", "national",
+                                  "international", "holdings", "limited", "plc", "ltd"}:
+            out.add(token)
+    return out
+
+
+def _same_story(a: dict, b: dict) -> bool:
+    """Two cards that report one event under variant names: same country, sector and signal, dated within a
+    day, and either sharing a distinctive word of the company name ("ABC Bank" and "Kenya's ABC First Bank")
+    or with a source title that names the other company. Similar wording alone is not enough: two banks
+    appointing a chief executive on one day are two events."""
+    if (a.get("country"), a.get("sector"), a.get("deal_type")) != (b.get("country"), b.get("sector"), b.get("deal_type")):
+        return False
+    try:
+        gap = abs((date.fromisoformat(str(a["announced"])[:10]) - date.fromisoformat(str(b["announced"])[:10])).days)
+    except (KeyError, TypeError, ValueError):
+        return False
+    if gap > 1:
+        return False
+    titles_a = [str(x.get("title") or "") for x in a["sources"]]
+    titles_b = [str(x.get("title") or "") for x in b["sources"]]
+    if _name_tokens(a["company"]) & _name_tokens(b["company"]):
+        return True
+    return any(re.search(r"(?<![\w-])" + re.escape(a["company"]) + r"(?![\w-])", t) for t in titles_b) \
+        or any(re.search(r"(?<![\w-])" + re.escape(b["company"]) + r"(?![\w-])", t) for t in titles_a)
+
+
+def merge_same_story(rows: list[dict]) -> list[dict]:
+    """Keep one card per story. The card with the most independent coverage wins and absorbs the others'
+    source links, so corroboration is kept rather than shown as several companies."""
+    ordered = sorted(rows, key=lambda r: (r["independent_stories"], r["related_events"], r["score"]), reverse=True)
+    kept: list[dict] = []
+    for row in ordered:
+        home = next((k for k in kept if _same_story(k, row)), None)
+        if home is None:
+            kept.append({**row, "sources": list(row["sources"])})
+            continue
+        seen = {x.get("url") for x in home["sources"]}
+        for src in row["sources"]:
+            if src.get("url") not in seen:
+                home["sources"].append(src)
+                seen.add(src.get("url"))
+    kept.sort(key=lambda r: (str(r.get("announced") or "")[:10], r["score"], r["independent_stories"],
+                             r["company"].casefold()), reverse=True)
+    return kept
+
+
+def tidy_title(title: str, limit: int = 150) -> str:
+    """A source title short enough to read; a long post body is cut at a word, never mid-word."""
+    text = " ".join(str(title or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+    return cut + "..."
+
+
 def select_company(deals: list[dict], events: list[dict], start: date, end: date) -> dict:
     """Select companies with notable non-transaction events, not another copy of the deal feed."""
     corpus = [str(d.get("headline") or "") for d in deals] + [str(e.get("headline") or "") for e in events]
@@ -302,6 +398,8 @@ def select_company(deals: list[dict], events: list[dict], start: date, end: date
     ]
     ranked = []
     for key, company in company_names.items():
+        if is_fragment_name(company):
+            continue
         relevant = [
             event for event in matched_events(company, period_events)
             if not any(_headline_overlap(str(event.get("headline") or ""), str(deal.get("headline") or ""))
@@ -311,6 +409,7 @@ def select_company(deals: list[dict], events: list[dict], start: date, end: date
             continue
         relevant.sort(
             key=lambda event: (
+                str(event.get("publisher") or "").casefold() not in SOCIAL_PUBLISHERS,
                 str(event.get("day") or "")[:10],
                 float(event.get("rule_score") or 0),
                 float(event.get("credibility") or 0),
@@ -339,7 +438,7 @@ def select_company(deals: list[dict], events: list[dict], start: date, end: date
             seen_urls.add(url)
             sources.append({
                 "publisher": event.get("publisher") or "Source",
-                "title": event.get("headline") or company,
+                "title": tidy_title(event.get("headline") or company),
                 "url": url,
                 "date": event.get("day"),
                 "kind": "corporate_event",
@@ -347,7 +446,7 @@ def select_company(deals: list[dict], events: list[dict], start: date, end: date
         ranked.append({
             "company": company,
             "company_url": "/companies?name=" + quote(company),
-            "headline": featured.get("headline") or f"{company}: corporate event",
+            "headline": tidy_title(featured.get("headline") or f"{company}: corporate event"),
             "deal_type": signal,
             "amount_usd": None,
             "country": featured.get("country"),
@@ -396,6 +495,7 @@ def select_company(deals: list[dict], events: list[dict], start: date, end: date
         ):
             continue
         unique_ranked.append(row)
+    unique_ranked = merge_same_story(unique_ranked)
     if not unique_ranked:
         raise RuntimeError(
             f"No distinct, source-linked non-transaction corporate event found between {start} and {end}; "
@@ -408,7 +508,7 @@ def select_company(deals: list[dict], events: list[dict], start: date, end: date
             "period_start": start.isoformat(),
             "period_end": end.isoformat(),
             "selected_at": selected_at,
-            "selection_version": 5,
+            "selection_version": 6,
         }
         for row in unique_ranked[:5]
     ]
@@ -419,7 +519,7 @@ def select_company(deals: list[dict], events: list[dict], start: date, end: date
         "period_start": start.isoformat(),
         "period_end": end.isoformat(),
         "selected_at": selected_at,
-        "selection_version": 5,
+        "selection_version": 6,
         "runner_ups": [
             {"company": row["company"], "score": row["score"], "reasons": row["reasons"][:3]}
             for row in unique_ranked[5:8]

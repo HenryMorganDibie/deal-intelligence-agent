@@ -226,3 +226,69 @@ def test_universe_takes_the_company_not_the_headline_and_skips_misspelt_institut
     assert "Solad Power Group" in names
     assert not any("Olagbende" in n for n in names)
     assert "Word Bank" not in names
+
+
+def _card(company, titles, *, country="KE", sector="banking", signal="distressed_asset", day="2026-12-14",
+          stories=1, score=50.0):
+    return {"company": company, "country": country, "sector": sector, "deal_type": signal, "announced": day,
+            "independent_stories": stories, "related_events": stories, "score": score,
+            "sources": [{"title": t, "url": f"https://example.com/{company}/{i}"} for i, t in enumerate(titles)]}
+
+
+def test_company_named_only_as_a_comparison_is_not_the_subject():
+    from scripts.corporate_of_week import matched_events
+    events = [{"headline": "Ten years after Chase Bank, another bank placed under receivership"}]
+    assert matched_events("Chase Bank", events) == []
+    assert len(matched_events("Chase Bank", [{"headline": "Chase Bank creditors approve payout plan"}])) == 1
+
+
+def test_headline_fragments_and_bare_descriptors_are_not_companies():
+    from scripts.corporate_of_week import is_fragment_name
+    assert is_fragment_name("CBK Places Kenyan Bank")
+    assert is_fragment_name("Kenyan Bank")
+    assert not is_fragment_name("ABC Bank")
+    assert not is_fragment_name("Kenya Power")
+
+
+def test_one_event_reported_under_several_names_becomes_one_card():
+    from scripts.corporate_of_week import merge_same_story
+    rows = [
+        _card("ABC Bank", ["CBK Places ABC Bank Under Receivership", "Kenya's ABC Bank placed in receivership"], stories=7),
+        _card("Kenya's ABC First Bank", ["Kenya's ABC First Bank to Be Put Into Receivership in a Decade"]),
+        _card("Kenya Power", ["Advocate asks CAK to probe Kenya Power's electricity credit plan"],
+              sector="energy", signal="regulatory_action", stories=1, score=58.0),
+    ]
+    out = merge_same_story(rows)
+    assert [r["company"] for r in out] == ["Kenya Power", "ABC Bank"] or [r["company"] for r in out] == ["ABC Bank", "Kenya Power"]
+    abc = next(r for r in out if r["company"] == "ABC Bank")
+    assert len(abc["sources"]) == 3               # the absorbed card's source link is kept
+
+
+def test_different_events_in_one_sector_stay_separate():
+    from scripts.corporate_of_week import merge_same_story
+    rows = [
+        _card("Alpha Bank", ["Alpha Bank fined over anti-money laundering failures"], signal="regulatory_action"),
+        _card("Beta Bank", ["Beta Bank names new chief executive"], signal="regulatory_action"),
+    ]
+    assert len(merge_same_story(rows)) == 2
+
+
+def test_long_source_titles_are_cut_at_a_word():
+    from scripts.corporate_of_week import tidy_title
+    long = "Inside ABC Bank's Collapse: " + "word " * 60
+    out = tidy_title(long)
+    assert out.endswith("...") and len(out) <= 154 and not out[:-3].endswith("wor")
+    assert tidy_title("Short title") == "Short title"
+
+
+def test_a_news_publisher_is_preferred_over_a_social_post_as_the_featured_story():
+    events = [
+        {"headline": "Acme Holdings: long social post about the receivership", "day": "2026-10-16", "rule_score": 0.95,
+         "credibility": 0.9, "url": "https://linkedin.example/p", "publisher": "LinkedIn", "signal_type": "regulatory_action"},
+        {"headline": "Acme Holdings fined by regulator", "day": "2026-10-15", "rule_score": 0.8,
+         "credibility": 0.7, "url": "https://news.example/a", "publisher": "News A", "signal_type": "regulatory_action"},
+    ]
+    deals = [{"target": "Acme Holdings", "deal_type": "equity_funding", "announced": "2026-01-01", "headline": "x",
+              "sources": []}]
+    out = select_company(deals, events, date(2026, 10, 12), date(2026, 10, 18))
+    assert out["headline"] == "Acme Holdings fined by regulator"
