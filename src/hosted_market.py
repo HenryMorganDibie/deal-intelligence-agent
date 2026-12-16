@@ -3625,8 +3625,10 @@ def _needs_confirmation(d: dict, names: Optional[re.Pattern]) -> bool:
     from src.engines import deal_confirm
     if d.get("deal_type") not in ("equity_funding", "debt_financing") or not deals_mod.is_visible(d) or d.get("reviewed_on"):
         return False
-    if (d.get("confirmation") or {}).get("v", 0) >= deal_confirm.CONFIRM_VERSION:
-        return False
+    seen = d.get("confirmation") or {}
+    if seen.get("v", 0) >= deal_confirm.CONFIRM_VERSION and not (
+            seen.get("status") == "unreadable" and seen.get("on") != date.today().isoformat()):
+        return False                            # an unreadable page is tried again on a later day
     return not names or bool(names.search(str(d.get("target") or "")))
 
 

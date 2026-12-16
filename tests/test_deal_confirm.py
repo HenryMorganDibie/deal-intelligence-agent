@@ -91,3 +91,13 @@ def test_an_unreadable_page_does_not_erase_an_earlier_verdict():
     out = deal_confirm.check_deal(deal, client=None, fetch=lambda item: {"content_status": "blocked"},
                                   resolve=lambda url, client: url)
     assert out["confirmation"] == earlier
+
+
+def test_an_unreadable_record_is_tried_again_on_a_later_day_only():
+    from datetime import date
+    from src import hosted_market as hm
+    today = date.today().isoformat()
+    base = _deal(announced="2026-08-01")
+    stale = {**base, "confirmation": {"v": deal_confirm.CONFIRM_VERSION, "on": "2026-01-01", "status": "unreadable"}}
+    fresh = {**base, "confirmation": {"v": deal_confirm.CONFIRM_VERSION, "on": today, "status": "unreadable"}}
+    assert hm._needs_confirmation(stale, None) and not hm._needs_confirmation(fresh, None)
