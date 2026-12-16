@@ -605,6 +605,15 @@ _FLEET_WORDS = re.compile(r"(?i)\b(?:fleet|aircraft|plane|jet|helicopter|vessel|
 _GOVERNMENT_TARGET = re.compile(
     r"(?i)\b(?:govt|government|federal\s+government|fg|presidency|ministry|state\s+government)\b"
     r"(?!\s+(?:employees|pension|securities|bonds?))")
+# A head of state, a minister or a sovereign is not a company: "Ruto" and "Musawa" were captured from headlines about
+# public borrowing, and "Eurobond" is an instrument, not a borrower.
+_SOVEREIGN_TARGET = re.compile(
+    r"(?i)^(?:the\s+)?(?:(?:arab\s+|federal\s+|democratic\s+)?republic\s+of\b|kingdom\s+of\b|[ée]tat\s+d[eu]\b|"
+    r"(?:william\s+)?ruto$|(?:hannatu\s+)?musawa$|tinubu$|ramaphosa$|mahama$|ouattara$|museveni$|kagame$|"
+    r"(?:abdel\s+fattah\s+(?:el[- ])?)?sisi$|tshisekedi$|akufo-addo$|mnangagwa$|hichilema$)")
+_INSTRUMENT_TARGET = re.compile(
+    r"(?i)^(?:(?:\d{4}\s+)?(?:eurobonds?|bonds?|sukuk|treasury\s+bills?|t-bills?|notes?|bills?)|"
+    r"pourquoi\b.*)$")
 _STATE_TARGET = re.compile(r"^(?:" + "|".join(re.escape(s) for s in ng_elections.STATES if s != "FCT") + r")\s+State$")
 _WORLD_COUNTRIES = {"italy", "france", "germany", "spain", "portugal", "united kingdom", "uk", "britain", "united states",
                     "usa", "us", "china", "japan", "india", "turkey", "saudi arabia", "uae", "united arab emirates",
@@ -666,6 +675,10 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
     if t and (_GOVERNMENT_TARGET.search(t) or _STATE_TARGET.match(t) or t.lower() in _WORLD_COUNTRIES
               or t.lower() in {c.name.lower() for c in COUNTRIES}):
         return "the target is a government, a state or a country: public finance or spending, not a company deal"
+    if t and _SOVEREIGN_TARGET.search(t):
+        return "the target is a sovereign, a head of state or a minister: public finance, not a company deal"
+    if t and _INSTRUMENT_TARGET.search(t):
+        return "the target is a financial instrument or a headline fragment, not a company"
     if t and _ASSET_OR_PLACE_TARGET.search(t):
         return "the target is an asset or a place, not a company"
     if deal_type in ("acquisition", "merger") and _EQUIPMENT_MODEL.search(headline or "") \
@@ -905,6 +918,21 @@ def _debt_only_lender_backs(deal: dict, headline: str) -> bool:
     return bool(names) and names <= _DEBT_ONLY_LENDERS
 
 
+# Institutions that lend almost without exception: a figure "from" or "by" one of them with no equity wording is a
+# loan or a trade facility (NNPC "gets $1bn from Afreximbank", "OPIC injects $200M"). IFC, BII and Proparco are left
+# out because they often take equity.
+_LENDING_INSTITUTION = re.compile(r"(?i)\b(?:afreximbank|african\s+export[- ]import\s+bank|badea|opic|"
+                                  r"islamic\s+development\s+bank|isdb|african\s+development\s+bank|afdb|"
+                                  r"european\s+investment\s+bank|eib)\b")
+_NOT_LENDING_VERB = re.compile(r"(?i)\b(?:invest\w*|fund\b|funds\b|fundraise|acquir\w+|buys?|bought|takes?\s+over)\b")
+
+
+def _lending_institution_funds(headline: str) -> bool:
+    """An "equity" record whose headline names a lending institution and no equity wording is a loan."""
+    h = headline or ""
+    return bool(_LENDING_INSTITUTION.search(h)) and not _EQUITY_WORDS.search(h) and not _NOT_LENDING_VERB.search(h)
+
+
 _BACKING_VERB = re.compile(r"(?i)\b(?:backs?|backed|backing|commits?|committed|invests?|invested)\b")
 _ACQUISITION_WORDS = re.compile(r"(?i)\b(?:acquir\w+|buys?|bought|takeover|stake|majority|minority|merger|merges)\b")
 
@@ -947,6 +975,8 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
         return {"deal_type": "debt_financing", "round": None, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and _lp_backs_a_fund_manager(deal, headline):
         return {"deal_type": "fund_raise", "round": None}
+    if deal.get("deal_type") == "equity_funding" and _lending_institution_funds(headline):
+        return {"deal_type": "debt_financing", "round": None, **_without_borrowed_investors(deal)}
     if deal.get("deal_type") == "equity_funding" and (kind := round_kind(headline)):
         if kind == "public":
             return {"excluded": "reclassified: public or institutional finance, not a company transaction"}

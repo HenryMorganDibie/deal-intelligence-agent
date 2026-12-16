@@ -231,3 +231,34 @@ def test_borrowed_investors_are_cleared_from_a_record_already_stored_as_debt():
               "investors": ["Coatue"], "parties_checked": {"v": 2, "status": "investors_found", "via": "other_coverage"}}
     assert deals.reclassify(stored) == {"investors": [], "lead_investors": [], "investor_evidence": []}
     assert deals.reclassify({**stored, "investors": []}) is None
+
+
+def _re(headline, **fields):
+    deal = {"deal_type": "equity_funding", "target": "Acme", **fields}
+    return dl._reclassify_type(deal, headline)
+
+
+def test_lending_institution_figure_is_debt_not_equity():
+    r = _re("NNPC gets $1bn from Afreximbank")
+    assert r and r["deal_type"] == "debt_financing"
+    r = _re("OPIC injects $200M into Union Bank")
+    assert r and r["deal_type"] == "debt_financing"
+
+
+def test_lending_institution_with_equity_or_investment_wording_is_left_alone():
+    assert _re("Afreximbank takes equity stake in Acme") is None
+    assert _re("Afreximbank invests $50m in Acme") is None
+    assert _re("Acme raises Series A led by AfDB") is None
+    assert _re("IFC invests $30m in Acme") is None
+
+
+def test_sovereign_and_person_targets_are_not_companies():
+    for t in ("Ruto", "Musawa", "The Arab Republic of Egypt", "État du Niger", "Republic of Kenya"):
+        assert dl.not_a_deal("Some headline", t, "debt_financing"), t
+    for t in ("Eurobond", "Pourquoi TGCC", "2036 Eurobond"):
+        assert dl.not_a_deal("Some headline", t, "debt_financing"), t
+
+
+def test_ordinary_company_targets_are_kept():
+    for t in ("Rutopia Farms", "Bondi Capital", "Kuda", "Republic Bank", "Notes Africa"):
+        assert dl.not_a_deal("Acme raises $5m", t, "equity_funding") is None, t
