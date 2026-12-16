@@ -70,3 +70,16 @@ def test_only_live_unreviewed_equity_or_debt_records_need_a_confirmation():
     assert not hm._needs_confirmation({**live, "confirmation": {"v": deal_confirm.CONFIRM_VERSION}}, None)
     assert hm._needs_confirmation(live, re.compile("remedial", re.I))
     assert not hm._needs_confirmation(live, re.compile("sycamore", re.I))
+
+
+def test_a_round_described_as_a_mix_of_debt_and_equity_is_flagged():
+    text = ("The health tech startup has raised $12 million in Series A funding, a mix of debt and equity, led by "
+            "QED Investors. Remedial Health will use it to expand.")
+    out = deal_confirm.confirm(_deal(), text)
+    assert out["status"] == "conflict" and [f["check"] for f in out["flags"]] == ["mixed_round"]
+
+
+def test_a_descriptor_in_front_of_the_company_name_is_not_part_of_the_name():
+    text = "Remedial Health, a pharmacy startup, has raised $1 million in pre-seed funding."
+    deal = _deal(target="YC-backed Remedial Health", amount=1000000.0, amount_usd=1000000.0)
+    assert deal_confirm.confirm(deal, text)["status"] == "confirmed"

@@ -10,6 +10,7 @@ Checks (each a flag when it fails):
   article_describes_debt  a record stored as equity whose article speaks of a loan, bond or paper and no equity round
   article_describes_equity a record stored as debt whose article speaks of an equity round and no loan
   split_round             one sentence gives both an equity part and a debt part ("$8 million in equity and $4 million in debt")
+  mixed_round             the article calls the round a mix of equity and debt, without the parts
 
 Status: "confirmed" (the amount and the target are in the article and nothing conflicts), "conflict" (at least one
 flag), or "unconfirmed" (the article states no amount, so nothing could be compared).
@@ -24,7 +25,7 @@ import httpx
 
 from src.engines import deals as deals_mod
 
-CONFIRM_VERSION = 1
+CONFIRM_VERSION = 2
 AMOUNT_TOLERANCE = 0.05             # a headline's $12M and an article's $11.75M are the same round
 
 _DEBT = re.compile(r"(?i)\b(?:loans?|debt|credit\s+(?:facility|line)|term\s+(?:loan|facility)|bonds?|commercial\s+paper|notes?\s+issu\w*|"
@@ -43,8 +44,11 @@ def _same_amount(a: float, b: float) -> bool:
     return bool(a) and bool(b) and abs(a - b) / max(a, b) <= AMOUNT_TOLERANCE
 
 
+_DESCRIPTOR = re.compile(r"(?i)^(?:[\w]+-(?:backed|based|owned|led)\s+)+")
+
+
 def _named(target: str, text: str) -> bool:
-    name = deals_mod.normalise_name(target)
+    name = deals_mod.normalise_name(_DESCRIPTOR.sub("", target.strip()))
     if not name:
         return True                             # nothing to check
     body = re.sub(r"[^a-z0-9]+", " ", text.lower())
@@ -105,6 +109,12 @@ def confirm(deal: dict, text: str) -> dict:
             flags.append({"check": "split_round", "detail": "One sentence gives an equity part and a debt part of the round.",
                           "quote": _quote(s)})
             break
+
+    if not any(f["check"] == "split_round" for f in flags):
+        for s in about:
+            if re.search(r"(?i)\b(?:mix|combination|blend|mixture)\s+of\s+(?:\w+\s+){0,2}?(?:debt|equity)\s+and\s+(?:\w+\s+){0,2}?(?:debt|equity)\b", s):
+                flags.append({"check": "mixed_round", "detail": "The article calls the round a mix of equity and debt.", "quote": _quote(s)})
+                break
 
     if flags:
         status = "conflict"
