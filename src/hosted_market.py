@@ -3620,6 +3620,65 @@ async def cron_enrich_rounds(request: Request, limit: int = Query(40, ge=1, le=8
     return {"processed": len(results), "statuses": statuses, "remaining": len(pending) - len(results)}
 
 
+def _needs_confirmation(d: dict, names: Optional[re.Pattern]) -> bool:
+    """A live equity or debt record whose article has not been checked by this version of the confirmation pass."""
+    from src.engines import deal_confirm
+    if d.get("deal_type") not in ("equity_funding", "debt_financing") or not deals_mod.is_visible(d) or d.get("reviewed_on"):
+        return False
+    if (d.get("confirmation") or {}).get("v", 0) >= deal_confirm.CONFIRM_VERSION:
+        return False
+    return not names or bool(names.search(str(d.get("target") or "")))
+
+
+@router.get("/api/cron/confirm-deals")
+async def cron_confirm_deals(request: Request, limit: int = Query(30, ge=1, le=60),
+                             names: Optional[str] = Query(default=None, max_length=400, pattern=r"^[\w ,.&'-]+$")) -> dict:
+    """Read each record's article and record whether it confirms the stored amount, company and instrument. Only a
+    `confirmation` block is written; types, amounts and targets are never changed here. `names` (comma separated)
+    limits the pass to those companies; otherwise the largest and most recent records go first."""
+    if not _authorized_cron(request):
+        raise HTTPException(401, "Unauthorized")
+    if not _configured():
+        raise HTTPException(503, "The API is not configured.")
+    import asyncio
+    from src.engines import deal_confirm
+    wanted = [n.strip() for n in (names or "").split(",") if n.strip()]
+    pattern = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(n) for n in wanted) + r")(?!\w)", re.I) if wanted else None
+    _cache.clear()
+    pending = [d for d in await run_in_threadpool(_load, "deals") if _needs_confirmation(d, pattern)]
+    pending.sort(key=lambda d: (float(d.get("amount_usd") or 0), d.get("announced") or ""), reverse=True)
+    batch = pending[:limit]
+    deadline = time.monotonic() + 200
+    sem = asyncio.Semaphore(4)
+
+    def work(deal: dict) -> dict:
+        with httpx.Client(timeout=20, follow_redirects=True) as client:
+            return deal_confirm.check_deal(deal, client)
+
+    async def one(deal: dict) -> Optional[dict]:
+        async with sem:
+            if time.monotonic() > deadline:
+                return None                     # left for the next call
+            try:
+                return await asyncio.wait_for(run_in_threadpool(work, deal), timeout=80)
+            except Exception as e:
+                log.info("deal confirmation failed for %s: %r", deal.get("id"), e)
+                return None
+    results = [r for r in await asyncio.gather(*(one(d) for d in batch)) if r]
+    if results:
+        async with httpx.AsyncClient(timeout=60) as client:
+            r = await _rpc(client, "upsert_deals", {"p_rows": results})
+        if r.status_code != 200:
+            log.error("deal confirmation write failed: status=%s body=%s", r.status_code, r.text[:300])
+            raise HTTPException(502, "Deal confirmations could not be saved; the run can be retried.")
+        _cache.clear()
+    statuses: dict[str, int] = {}
+    for deal in results:
+        status = deal["confirmation"]["status"]
+        statuses[status] = statuses.get(status, 0) + 1
+    return {"processed": len(results), "statuses": statuses, "remaining": len(pending) - len(results)}
+
+
 def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> dict[str, dict]:
     """Stored records the current rules correct (deals.reclassify): a roundup or a non-company target is
     excluded, a bond or loan stored as an equity round gets its type, and a record whose new type matches another

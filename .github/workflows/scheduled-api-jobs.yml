@@ -23,9 +23,13 @@ on:
         required: true
         default: ingest
         type: choice
-        options: [ingest, label, showcase, election-news, company-backfill]
+        options: [ingest, label, showcase, election-news, company-backfill, confirm-deals]
       company:
         description: "company-backfill only: the company's name as the press prints it"
+        required: false
+        type: string
+      names:
+        description: "confirm-deals only: company names to check, comma separated (empty: the largest and newest records)"
         required: false
         type: string
       country:
@@ -96,6 +100,7 @@ jobs:
           JOB: ${{ steps.pick.outputs.job }}
           COMPANY: ${{ inputs.company }}
           COUNTRY: ${{ inputs.country }}
+          NAMES: ${{ inputs.names }}
           SINCE: ${{ inputs.since }}
           UNTIL: ${{ inputs.until }}
         run: |
@@ -103,6 +108,9 @@ jobs:
           if [ "$JOB" = "company-backfill" ]; then
             ROUTE=$(python -c 'import os, urllib.parse as u; print("/api/cron/ingest?" + u.urlencode({"company": os.environ["COMPANY"], "country": os.environ["COUNTRY"], "since": os.environ["SINCE"], "until": os.environ["UNTIL"]}))')
             python scripts/run_cron.py "$ROUTE"
+          elif [ "$JOB" = "confirm-deals" ]; then
+            ROUTE=$(python -c 'import os, urllib.parse as u; q = {"limit": "30"}; n = os.environ.get("NAMES", "").strip(); q.update({"names": n} if n else {}); print("/api/cron/confirm-deals?" + u.urlencode(q))')
+            python scripts/run_cron.py --until-empty 15 "$ROUTE"
           else
             python scripts/run_cron.py "/api/cron/${JOB}"
           fi
