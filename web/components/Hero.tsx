@@ -3,6 +3,7 @@ import { LINKS } from "../lib/site";
 import { Greeting } from "./Greeting";
 import { HomeStrip } from "./HomeStrip";
 import { HeroBrief } from "./HeroBrief";
+import { weekCoverageText } from "../lib/weekMarkets";
 import { ArrowRight, Container, Reveal } from "./primitives";
 
 function facts(pulse: Pulse | null) {
@@ -27,7 +28,7 @@ function facts(pulse: Pulse | null) {
 }
 
 // The "New" pill names one thing that really shipped and leaves on its own after NEW_DAYS, so it is never stale.
-const WHATS_NEW = { since: "2026-12-15", text: "Week in review for the NGX and NSE", href: "/markets/week" };
+const WHATS_NEW = { since: "2026-12-15", text: weekCoverageText(), href: "/markets/week" };
 const NEW_DAYS = 30;
 
 function whatsNew(now: Date = new Date()) {

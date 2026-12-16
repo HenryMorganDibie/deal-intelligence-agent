@@ -8,6 +8,7 @@ import { Container } from "../primitives";
 import { ErrorNote, Loading } from "./ui";
 import { ApiError } from "../../lib/api";
 import { get } from "../../lib/market";
+import { WEEK_MARKET_LIST, type WeekMarket } from "../../lib/weekMarkets";
 import { asOf, compact, heat, pct, tone } from "../../lib/markets-data";
 
 type Mover = { symbol: string; name: string; sector: string | null; weekly: number; close: number; mcap_usd: number | null; contribution?: number };
@@ -26,8 +27,8 @@ type Week = {
   deals?: { listed: LinkedDeal[]; this_week: number; linked_count: number };
 };
 
-export type WeekMarket = "ngx" | "nse";
-export const WEEK_MARKETS: { key: WeekMarket; label: string }[] = [{ key: "ngx", label: "Nigeria (NGX)" }, { key: "nse", label: "Kenya (NSE)" }];
+export type { WeekMarket };
+export const WEEK_MARKETS = WEEK_MARKET_LIST;
 const CONFIG: Record<WeekMarket, { label: string; exchangeName: string; adjective: string; index: string; official: boolean; calendar: boolean }> = {
   ngx: { label: "NGX", exchangeName: "the Nigerian Exchange", adjective: "Nigerian", index: "All-Share Index", official: true, calendar: false },
   nse: { label: "NSE", exchangeName: "the Nairobi Securities Exchange", adjective: "Kenyan", index: "NSE All Share Index", official: false, calendar: true },
