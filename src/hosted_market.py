@@ -3681,6 +3681,22 @@ async def cron_confirm_deals(request: Request, limit: int = Query(30, ge=1, le=6
     return {"processed": len(results), "statuses": statuses, "remaining": len(pending) - len(results)}
 
 
+_RESTORABLE_EXCLUSIONS = ("reclassified: the target is a development lender",)
+
+
+def _restore_wrongly_excluded(existing: dict[str, dict], out: dict[str, dict]) -> None:
+    """Records an earlier rule excluded that the current rules keep: a lender named as the target was dropped as "not a
+    borrowing company", which hid genuine loans whose borrower the extractor had missed. The exclusion is lifted, and
+    only when the stored reason is one this rule wrote, the record was never reviewed, and no rule excludes it now."""
+    for d in existing.values():
+        reason = d.get("excluded")
+        if not isinstance(reason, str) or not reason.startswith(_RESTORABLE_EXCLUSIONS) or d.get("reviewed_on"):
+            continue
+        if d["id"] in out or deals_mod.not_a_deal(d.get("headline") or "", d.get("target"), d.get("deal_type")):
+            continue
+        out[d["id"]] = {k: v for k, v in d.items() if k != "excluded"}
+
+
 def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> dict[str, dict]:
     """Stored records the current rules correct (deals.reclassify): a roundup or a non-company target is
     excluded, a bond or loan stored as an equity round gets its type, and a record whose new type matches another
@@ -3719,6 +3735,7 @@ def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> di
             known = {s.get("url") for s in fixed.get("sources") or []}
             fixed["sources"] = [*(fixed.get("sources") or []), *[s for s in prior["sources"] if s.get("url") not in known]]
         out[d["id"]] = fixed
+    _restore_wrongly_excluded(existing, out)
     _merge_stored_duplicates(visible, out)
     # A record folded into another keeps its own type; when the rules now read it differently, it follows, so a hidden
     # duplicate never carries a stale type ("Terra raises $18M, opens ... facility in Ghana" as debt).

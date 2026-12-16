@@ -614,13 +614,9 @@ _SOVEREIGN_TARGET = re.compile(
 _INSTRUMENT_TARGET = re.compile(
     r"(?i)^(?:(?:\d{4}\s+)?(?:eurobonds?|bonds?|sukuk|treasury\s+bills?|t-bills?|notes?|bills?)|"
     r"pourquoi\b.*)$")
-# A development lender or a regional bloc named as the "target" is the financier or a public body, never the borrower
-# company: "Afreximbank" in "Shareholders to inject $500 million into Afreximbank", "AFC and Afreximbank close a deal".
-_LENDER_NAMES = ("afreximbank", "afdb", "african development bank", "afc", "africa finance corporation", "ifc", "ebrd",
-                 "eib", "european investment bank", "world bank", "imf", "badea", "isdb", "islamic development bank",
-                 "opic", "dfc", "bii", "proparco", "fmo", "deg", "kfw")
-_LENDER_TARGET = re.compile(r"(?i)^(?:(?:the|and|&|,|\s)*(?:" + "|".join(re.escape(n) for n in _LENDER_NAMES)
-                            + r")(?:group)?)+$")
+# A foreign state or a regional bloc named as the "target" is public finance, not a borrowing company. A lender named as
+# the target is NOT excluded: the extractor often captures the lender where the borrower belongs ("UBA gets $150m
+# facility from Afreximbank"), and Africa Finance Corporation is itself a genuine borrower; those need a retarget, not a drop.
 _BLOC_TARGET = {"caricom", "caribbean", "guyana", "jamaica", "barbados", "bahamas", "haiti", "trinidad and tobago",
                 "suriname", "belize", "ecowas", "comesa", "sadc", "eac", "uemoa", "waemu", "afcfta", "african union"}
 _STATE_TARGET = re.compile(r"^(?:" + "|".join(re.escape(s) for s in ng_elections.STATES if s != "FCT") + r")\s+State$")
@@ -684,8 +680,8 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
     if t and (_GOVERNMENT_TARGET.search(t) or _STATE_TARGET.match(t) or t.lower() in _WORLD_COUNTRIES
               or t.lower() in {c.name.lower() for c in COUNTRIES}):
         return "the target is a government, a state or a country: public finance or spending, not a company deal"
-    if t and (_LENDER_TARGET.match(t) or normalise_name(t) in _BLOC_TARGET or t.lower() in _BLOC_TARGET):
-        return "the target is a development lender, a foreign state or a regional bloc, not a borrowing company"
+    if t and (normalise_name(t) in _BLOC_TARGET or t.lower() in _BLOC_TARGET):
+        return "the target is a foreign state or a regional bloc, not a borrowing company"
     if t and re.match(r"(?i)^(?:the\s+)?(?:port|airport|bridge|road|railway|corridor)\s+of\s+\w", t):
         return "the target is an asset or a place, not a company"
     if t and _SOVEREIGN_TARGET.search(t):

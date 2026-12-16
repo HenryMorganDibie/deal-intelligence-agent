@@ -279,7 +279,25 @@ def test_lender_backing_a_vc_house_is_a_fund_close_not_a_loan():
 
 
 def test_lender_bloc_and_asset_targets_are_not_borrowing_companies():
-    for t in ("Afreximbank", "AFC and Afreximbank", "AfDB", "Guyana", "CARICOM", "Port of Cotonou"):
+    for t in ("Guyana", "CARICOM", "Port of Cotonou"):
         assert dl.not_a_deal("Some headline", t, "debt_financing"), t
+    # A lender captured as the target hides a real borrower: it is not dropped.
+    for t in ("Afreximbank", "AFC and Afreximbank", "AfDB", "Africa Finance Corporation"):
+        assert dl.not_a_deal("UBA gets $150m trade finance facility from Afreximbank", t, "debt_financing") is None, t
     for t in ("Afrimax", "Guyana Gold Holdings", "Portfolio Capital", "AFC Holdings Nigeria", "Boadicea Foods"):
         assert dl.not_a_deal("Acme gets $5m loan", t, "debt_financing") is None, t
+
+
+def test_exclusion_written_by_the_lender_target_rule_is_lifted():
+    from src import hosted_market as hm
+    stored = {"id": "a1", "deal_type": "debt_financing", "target": "Afreximbank", "headline": "UBA gets $150m trade finance facility from Afreximbank",
+              "excluded": "reclassified: the target is a development lender, a foreign state or a regional bloc, not a borrowing company"}
+    out: dict = {}
+    hm._restore_wrongly_excluded({"a1": stored}, out)
+    assert "a1" in out and "excluded" not in out["a1"]
+    reviewed = {**stored, "id": "a2", "reviewed_on": "2026-12-01"}
+    other = {**stored, "id": "a3", "excluded": "reclassified: something else"}
+    bloc = {**stored, "id": "a4", "target": "CARICOM", "headline": "Afreximbank backs CARICOM partners with US$1.5B"}
+    out = {}
+    hm._restore_wrongly_excluded({"a2": reviewed, "a3": other, "a4": bloc}, out)
+    assert out == {}
