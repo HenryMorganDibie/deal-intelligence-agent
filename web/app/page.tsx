@@ -141,11 +141,6 @@ export default async function LandingPage() {
                           </div>
                           <div className="mt-4 flex flex-wrap gap-3">
                             <a href={company.company_url} className="btn btn-primary">Explore company <ArrowRight /></a>
-                            {company.sources[0] && (
-                              <a href={company.sources[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                                Read source <ArrowRight />
-                              </a>
-                            )}
                           </div>
                         </div>
                         <div className="border-t hairline pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
@@ -163,9 +158,11 @@ export default async function LandingPage() {
                         </div>
                       </div>
                       <div className="border-t hairline px-5 py-4 sm:px-6">
-                        <p className="text-xs font-medium text-[color:var(--muted)]">Source trail</p>
-                        <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-                          {company.sources.slice(0, 2).map((source) => (
+                        <p className="text-xs font-medium text-[color:var(--muted)]">
+                          Source trail ({company.sources.length} {company.sources.length === 1 ? "link" : "links"})
+                        </p>
+                        <ul className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                          {company.sources.slice(0, 3).map((source) => (
                             <li key={source.url} className="min-w-0">
                               <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-xs hover:text-verified hover:underline">
                                 {source.title}
@@ -174,6 +171,11 @@ export default async function LandingPage() {
                             </li>
                           ))}
                         </ul>
+                        {company.sources.length > 3 && (
+                          <p className="mt-2 text-xs text-[color:var(--dim)]">
+                            and {company.sources.length - 3} more matching {company.sources.length - 3 === 1 ? "source" : "sources"}
+                          </p>
+                        )}
                       </div>
                     </article>
                   ))}
