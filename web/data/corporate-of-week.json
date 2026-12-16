@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T01:32:54.230803+00:00",
+  "updated_at": "2026-12-16T03:05:09.500556+00:00",
   "current": {
     "company": "ABC Capital Bank",
     "company_url": "/companies?name=ABC%20Capital%20Bank",
@@ -39,7 +39,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-12-09",
     "period_end": "2026-12-15",
-    "selected_at": "2026-12-16T01:32:54.228012+00:00",
+    "selected_at": "2026-12-16T03:05:09.498070+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -80,7 +80,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-09",
         "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T01:32:54.228012+00:00",
+        "selected_at": "2026-12-16T03:05:09.498070+00:00",
         "selection_version": 6
       },
       {
@@ -114,7 +114,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-09",
         "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T01:32:54.228012+00:00",
+        "selected_at": "2026-12-16T03:05:09.498070+00:00",
         "selection_version": 6
       },
       {
@@ -148,7 +148,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-09",
         "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T01:32:54.228012+00:00",
+        "selected_at": "2026-12-16T03:05:09.498070+00:00",
         "selection_version": 6
       },
       {
@@ -161,13 +161,13 @@
         "sector": "banking",
         "announced": "2026-12-14",
         "score": 63.07,
-        "independent_stories": 7,
+        "independent_stories": 8,
         "transaction_records": 0,
-        "related_events": 7,
+        "related_events": 8,
         "reasons": [
           "Corporate signal: distressed asset",
           "Event rule confidence: 0.95",
-          "7 distinct source-linked corporate event(s) found in the period",
+          "8 distinct source-linked corporate event(s) found in the period",
           "Selected from corporate-event monitoring, not the transaction headline feed"
         ],
         "sources": [
@@ -175,6 +175,13 @@
             "publisher": "Nairobi Leo",
             "title": "CBK Places ABC Bank Under Receivership",
             "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeVhseVB6WUlicmtTOTBFTzRpR3hyYmxXZXZpb0c5RnpzcUFWbDZZVVR4T3hXaXpNMEY3T1F6ZUVIMy1sNW1nQ202YndUSnRkTmVYTTdISGV1ZEdBZmhVSWdYcnV5bzJ2U2FIMjVxMlZIUGZfcTBqMEdPRFFDQlhPWXo4MUVUX1pQTEtIYnExZw?oc=5",
+            "date": "2026-12-14",
+            "kind": "corporate_event"
+          },
+          {
+            "publisher": "Watchdog Uganda",
+            "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
+            "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
             "date": "2026-12-14",
             "kind": "corporate_event"
           },
@@ -231,7 +238,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-09",
         "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T01:32:54.228012+00:00",
+        "selected_at": "2026-12-16T03:05:09.498070+00:00",
         "selection_version": 6
       },
       {
@@ -265,7 +272,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-09",
         "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T01:32:54.228012+00:00",
+        "selected_at": "2026-12-16T03:05:09.498070+00:00",
         "selection_version": 6
       }
     ],
@@ -11468,7 +11475,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-12-09",
       "period_end": "2026-12-15",
-      "selected_at": "2026-12-16T01:32:54.228012+00:00",
+      "selected_at": "2026-12-16T03:05:09.498070+00:00",
       "selection_version": 6,
       "companies": [
         {
@@ -11509,7 +11516,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-09",
           "period_end": "2026-12-15",
-          "selected_at": "2026-12-16T01:32:54.228012+00:00",
+          "selected_at": "2026-12-16T03:05:09.498070+00:00",
           "selection_version": 6
         },
         {
@@ -11543,7 +11550,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-09",
           "period_end": "2026-12-15",
-          "selected_at": "2026-12-16T01:32:54.228012+00:00",
+          "selected_at": "2026-12-16T03:05:09.498070+00:00",
           "selection_version": 6
         },
         {
@@ -11577,7 +11584,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-09",
           "period_end": "2026-12-15",
-          "selected_at": "2026-12-16T01:32:54.228012+00:00",
+          "selected_at": "2026-12-16T03:05:09.498070+00:00",
           "selection_version": 6
         },
         {
@@ -11590,13 +11597,13 @@
           "sector": "banking",
           "announced": "2026-12-14",
           "score": 63.07,
-          "independent_stories": 7,
+          "independent_stories": 8,
           "transaction_records": 0,
-          "related_events": 7,
+          "related_events": 8,
           "reasons": [
             "Corporate signal: distressed asset",
             "Event rule confidence: 0.95",
-            "7 distinct source-linked corporate event(s) found in the period",
+            "8 distinct source-linked corporate event(s) found in the period",
             "Selected from corporate-event monitoring, not the transaction headline feed"
           ],
           "sources": [
@@ -11604,6 +11611,13 @@
               "publisher": "Nairobi Leo",
               "title": "CBK Places ABC Bank Under Receivership",
               "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeVhseVB6WUlicmtTOTBFTzRpR3hyYmxXZXZpb0c5RnpzcUFWbDZZVVR4T3hXaXpNMEY3T1F6ZUVIMy1sNW1nQ202YndUSnRkTmVYTTdISGV1ZEdBZmhVSWdYcnV5bzJ2U2FIMjVxMlZIUGZfcTBqMEdPRFFDQlhPWXo4MUVUX1pQTEtIYnExZw?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Watchdog Uganda",
+              "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
+              "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
               "date": "2026-12-14",
               "kind": "corporate_event"
             },
@@ -11660,7 +11674,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-09",
           "period_end": "2026-12-15",
-          "selected_at": "2026-12-16T01:32:54.228012+00:00",
+          "selected_at": "2026-12-16T03:05:09.498070+00:00",
           "selection_version": 6
         },
         {
@@ -11694,7 +11708,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-09",
           "period_end": "2026-12-15",
-          "selected_at": "2026-12-16T01:32:54.228012+00:00",
+          "selected_at": "2026-12-16T03:05:09.498070+00:00",
           "selection_version": 6
         }
       ],
