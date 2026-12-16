@@ -18,7 +18,7 @@ import html
 import json
 import logging
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -105,7 +105,18 @@ def parse_feed(text: str) -> list[dict]:
     return sorted(out, key=lambda e: (e["date"], e["time"], int(e["id"].split("-")[1])))
 
 
-def capture(path: Optional[Path] = None, client: Optional[httpx.Client] = None) -> dict:
+_SAST = timezone(timedelta(hours=2))               # South Africa has no daylight saving
+
+
+def _jse_publishing(now: Optional[datetime] = None) -> bool:
+    """Whether the page should list announcements: a weekday from 08:00 SAST. Overnight and at weekends the free
+    page shows the new, empty day, so an empty page then is a quiet source, not a changed layout."""
+    local = (now or datetime.now(timezone.utc)).astimezone(_SAST)
+    return local.weekday() < 5 and local.hour >= 8
+
+
+def capture(path: Optional[Path] = None, client: Optional[httpx.Client] = None,
+            now: Optional[datetime] = None) -> dict:
     """Append announcements not yet in the log. Raises if the page cannot be read or parsed, so a broken
     source shows as a failed run instead of a silent gap."""
     path = path or LOG_PATH
@@ -118,6 +129,8 @@ def capture(path: Optional[Path] = None, client: Optional[httpx.Client] = None) 
     finally:
         if own:
             client.close()
+    if not entries and not _jse_publishing(now):
+        return {"added": 0, "total": len(_read(path)), "note": "page empty outside JSE publishing hours"}
     if not entries:
         raise RuntimeError("SENS page returned no announcements; the page layout may have changed")
     known = {e["id"] for e in _read(path)}
