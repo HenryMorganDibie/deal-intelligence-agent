@@ -3367,6 +3367,30 @@
     "mon remit": {
       "name": "Mon Remit",
       "kind": "organization"
+    },
+    "man": {
+      "name": "MAN",
+      "kind": "organization"
+    },
+    "dangote plan for west africa power corridor": {
+      "name": "Dangote plan For West Africa power corridor",
+      "kind": "organization"
+    },
+    "egyptian modern education systems": {
+      "name": "Egyptian Modern Education Systems",
+      "kind": "organization"
+    },
+    "al arafa": {
+      "name": "Al-Arafa",
+      "kind": "organization"
+    },
+    "buy zimbabwe": {
+      "name": "Buy Zimbabwe",
+      "kind": "organization"
+    },
+    "proposed us 94 million textile industry investment": {
+      "name": "Proposed US$94 Million Textile Industry Investment",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -10975,6 +10999,11 @@
           "title": "Nigeria: Sahel Capital provides loan to Winich Farms",
           "publisher": "Africa Private Equity News",
           "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPdUY0Z0tnYlgwLVQyRXRNbHB5UEcteFNoemtWQzNtc0ZNYVFjcmw5eVh0S2UxR3YyYjRRRGplUTNHVTRZSENpOUF2cGpKTHZlaUJsUkRYb3BMQ09POGN0ZzNwOFdYTEY3Q1F0UHNJSGdBYUttb2dtdjJFM1dVR3NGaC1qQQ?oc=5"
+        },
+        {
+          "title": "Nigeria’s Winich Farms Secures $500,000 From Sahel Capital to Expand Farmer Financing Platform",
+          "publisher": "TechMoran",
+          "url": "https://techmoran.com/2026/12/15/nigerias-winich-farms-secures-500000-from-sahel-capital-to-expand-farmer-financing-platform/"
         }
       ]
     },
@@ -11722,6 +11751,11 @@
           "title": "S&P Global acquires majority stake in Agusto & Co, deepens Africa ratings presence",
           "publisher": "Tribune Online",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQbWVOOXJneGlSUGJKYWY1czRWS3A5QS1DV2gtR0hOWkwwTjFSbTkxZHJiT005Um5LOGNQTWZDdVRFLVVCMl9lVEhmX29CN2hPUVVJalEyaWRJb1o0dW9QV2hNNnA0VnZZY0pvSTJkQ09CU2tfWXQ4Uzl4TmRVd1RRMlVzUVFqNXRtbWlrUUoxQWdURVdyRkNpNjhMMHFHdjcyWUxDSmFNMkFUcm8?oc=5"
+        },
+        {
+          "title": "S&P Global completes acquisition of majority stake in Agusto & Co.",
+          "publisher": "The Guardian Nigeria News",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMVdTakhXeFBmSFZVZDlJUF9DR0hRNVJQU3Znc0NPNHJaZlc5YjBndWpLU3VnODFJU2oyb3EzbFAzMTF5QXkyeGFtU0NJaHlQR2FvVlRPWFBaQUNUZmJSRzdacUVDWHVBRXJOcF84LVpqWEUzRUU1bVFjQWFpX0xWZzl4TEtPTU5PbGZZa3hNTVpZb1lXMnZ6NDNwNVlvZVJqSlVv?oc=5"
         }
       ]
     },
@@ -11811,6 +11845,11 @@
           "title": "Genel Energy Completes Capricorn Acquisition",
           "publisher": "Egypt Oil & Gas",
           "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPS21hTy1OZ3hzTDJacHZCbERFMkl4VFFqbFU0TUNPVk1qdmIwdzJWV2VmYmYxVUp4WmxMc2l2Nm1xUEg4cGpWUHMwbk4wWnRFSm1jWUF4UERPUFN0OFA3Q0N1Mk9BYzRRVzQ4VGVLQ2RiR0p6cHZlV0x4RTBpUzMtSw?oc=5"
+        },
+        {
+          "title": "Genel Energy completes Capricorn takeover, adding Egypt’s Western Desert to Kurdistan output",
+          "publisher": "Oil & Gas Middle East",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE94MTBnV0FjVDBLazMzaVVFZ3ZnWnVPalNqYUpjV2MyXzJhZlpJb0pIMy1UNVBVaUhBSDQ0aFBCLWZCWEFzZXlQbTNaNzhWSFlCY29scmE0a19GZHRua2wzTmtLeTZWd0dOR0JpREFxZ0RqWEw3dWdUT0tVeHljZVk?oc=5"
         }
       ]
     },
@@ -12182,7 +12221,49 @@
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWE91OWJ5MHdMaWRpLUh3aGZUMXd3ajBJU0V5cUI3NzBuR1pNVzFMSWhGeUFvMTFMMmJlanZPd1AwdDEybm5lNE1Ud2tkQVdoOGhaaTBHaUVWbXd6Rl9Sd1kxa0ZwbVo5TkNsTFBxV1M2eTNoOUhwMHJrVkg3VEhFQkwtT2o2ZXhHcGVWWkJGYVlSVWZqZ3pVTzJfNExEelFnRUxZQXJTcEIxVElOd29BRVhWWW45RFE?oc=5"
         }
       ]
+    },
+    "1305f274e84f12349702": {
+      "id": "1305f274e84f12349702",
+      "from": "man",
+      "to": "dangote plan for west africa power corridor",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "MAN backs Dangote plan For West Africa power corridor",
+          "publisher": "BusinessDay Nigeria",
+          "url": "https://businessday.ng/real-sector/article/man-backs-dangote-plan-for-west-africa-power-corridor/"
+        }
+      ]
+    },
+    "c5d4952527442063a80c": {
+      "id": "c5d4952527442063a80c",
+      "from": "egyptian modern education systems",
+      "to": "al arafa",
+      "type": "acquisition",
+      "first_seen": "2026-12-15",
+      "sources": [
+        {
+          "title": "Egyptian Modern Education Systems buys 90% of Al-Arafa in a share swap that hands Al-Arafa’s owners 93.64% of the listed school operator",
+          "publisher": "EnterpriseAM",
+          "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOUVBldkJZMnhmS2x1ZU5nSUY1REh1ZFBMRzk3bVEyM2xRQ001a2M0dE5TcjBKNUlKenpSQ2NGd3N4T0dkYnRGazVQZTVPb3ZHbXpvbml5aFljRGc3N0xDN0xaNnVYNExodGhaUDZsRnNIRW9TTnZLMVZZNDVlOGxMbUdoMTJITmdaNTNobG1hVlI3MDdhNFFBQmdEanVYc25YVnVZZS1VU1VmVlJMemR4US1UZ29BUnBEaFEyZW43MENMR2h4TVNBd2g1QzJES2xFcEpLZHh3TGV2MzIxMUZIOG1KSGJ1dWNZOU9CZE1QNE5VWnhDNmJubUdTM2dMc2V2ZXdTWHAwdw?oc=5"
+        }
+      ]
+    },
+    "84597305f2c6ca2231b1": {
+      "id": "84597305f2c6ca2231b1",
+      "from": "buy zimbabwe",
+      "to": "proposed us 94 million textile industry investment",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Buy Zimbabwe Backs Proposed US$94 Million Textile Industry Investment",
+          "publisher": "ZimEye",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPclR3OUxnYW93TGhzOTRmWk05NWl1aGJ5T1h4R3Y2bnVPakQwRHBUSHRSOE9JWWtjd21Gb21GUG8zRTExT1BVWnhGaEhnanNDV2dpbGkyamFhUWFYdnItTm1fMDZ4ZHZGWG1vY05jSl9UYUFjMDlpWlh3MHV6OE9ydFZTU0lpWW9yTUJ4Vk44UlNUM1VRbnFRUzQ3Vzl6a0JpSHFwQWdB?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-16T00:39:57.803612+00:00"
+  "updated_at": "2026-12-16T07:08:55.063681+00:00"
 }
