@@ -317,11 +317,11 @@ async def collect_company_history(company: str, since: date, until: date, countr
     if len(failures) == len(jobs):
         raise RuntimeError(f"All company-history feeds failed for {name}.")
     seen, out = set(), []
-    needle = name.lower()
+    needle = re.compile(r"(?<![\w])" + re.escape(name) + r"(?![\w])", re.IGNORECASE)   # whole words: "Oye" is not "employee"
     for batch in batches:
         for it in batch:
             if (it.get("date") and since.isoformat() <= it["date"] <= until.isoformat()
-                    and needle in str(it.get("title", "")).lower() and it["title"] not in seen):
+                    and needle.search(str(it.get("title", ""))) and it["title"] not in seen):
                 seen.add(it["title"])
                 # The operator names the company and its country, so the headline need not name an African place.
                 it["africa_source"] = True

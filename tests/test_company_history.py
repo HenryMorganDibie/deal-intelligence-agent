@@ -13,6 +13,7 @@ def _items():
         {"title": "Some other startup raises $5M", "date": "2023-08-11"},               # does not name the company
         {"title": "Remedial Health opens a clinic", "date": "2024-05-01"},              # outside the window
         {"title": "Remedial Health appoints a CEO", "date": None},                      # undated
+        {"title": "Remedial Healthcare group raises $2M", "date": "2023-08-12"},        # a longer name
     ]
 
 
