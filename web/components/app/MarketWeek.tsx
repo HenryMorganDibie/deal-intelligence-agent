@@ -19,8 +19,9 @@ type LinkedDeal = {
 };
 type Week = {
   available: boolean; market?: string; reason?: string; from?: string; to?: string; days?: number; text?: string; note: string; generated_at?: string;
-  asi?: { level: number | null; weekly: number | null; previous_week: number | null; best_day: [string, number] | null; worst_day: [string, number] | null } | null;
+  asi?: { source?: string | null; estimated?: boolean; level: number | null; weekly: number | null; previous_week: number | null; best_day: [string, number] | null; worst_day: [string, number] | null } | null;
   breadth?: { up: number; down: number; flat: number };
+  coverage?: { measured: number; listed: number };
   gainers?: Mover[]; losers?: Mover[]; pushed_index_up?: Mover[]; pulled_index_down?: Mover[];
   sectors?: { sector: string; shares: number; weekly: number; share_of_cap: number | null }[];
   flagged?: { symbol: string; name: string; weekly: number; close: number }[];
@@ -100,14 +101,16 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
       <div className="grid gap-3 sm:grid-cols-4">
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">{cfg.index}</p>
           <p className="text-xl font-semibold">{a?.level != null ? a.level.toLocaleString("en-US", { maximumFractionDigits: 2 }) : "n/a"}</p>
-          <p className={`text-sm ${tone(a?.weekly)}`}>{pct(a?.weekly, 2)} this week</p></div>
+          <p className={`text-sm ${tone(a?.weekly)}`}>{pct(a?.weekly, 2)} this week</p>
+          {a?.estimated && <p className="mt-1 text-[0.6875rem] text-[color:var(--dim)]">Estimated from constituent prices, not the exchange&apos;s own figure.</p>}</div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Previous week</p>
           <p className={`text-xl font-semibold ${tone(a?.previous_week)}`}>{pct(a?.previous_week, 2)}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Best and worst day</p>
-          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : market === "nse" ? "Not named yet: needs the index's official close for every day of the week" : cfg.calendar ? "Not named: we do not store this index's daily closes" : "n/a"}</p>
+          <p className="text-sm">{a?.best_day ? <span className={tone(a.best_day[1])}>{asOf(a.best_day[0])} {pct(a.best_day[1], 2)}</span> : market === "nse" ? "Not named yet: needs the index's official close for every day of the week" : cfg.calendar ? "Not named: needs an index level for every trading day of the week" : "n/a"}</p>
           <p className="text-sm">{a?.worst_day ? <span className={tone(a.worst_day[1])}>{asOf(a.worst_day[0])} {pct(a.worst_day[1], 2)}</span> : ""}</p></div>
         <div className="panel p-4"><p className="text-[0.75rem] text-[color:var(--muted)]">Breadth</p>
-          <p className="text-sm"><span className="text-verified">{w.breadth?.up} up</span> · <span className="text-risk">{w.breadth?.down} down</span> · {w.breadth?.flat} flat</p></div>
+          <p className="text-sm"><span className="text-verified">{w.breadth?.up} up</span> · <span className="text-risk">{w.breadth?.down} down</span> · {w.breadth?.flat} flat</p>
+          {w.coverage && w.coverage.measured < w.coverage.listed && <p className="mt-1 text-[0.6875rem] text-[color:var(--dim)]">{w.coverage.measured} of {w.coverage.listed} listed companies measured; the rest had no price on both dates.</p>}</div>
       </div>
 
       <h2 className="eyebrow mt-10">Deals that touched listed companies</h2>

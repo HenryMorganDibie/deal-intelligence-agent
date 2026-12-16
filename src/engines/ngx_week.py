@@ -42,7 +42,7 @@ for _key, _label, _name, _country, _adj, _index in (
         ("jse", "JSE", "Johannesburg Stock Exchange", "ZA", "South African", "JSE All Share Index"),
         ("egx", "EGX", "Egyptian Exchange", "EG", "Egyptian", "EGX 30"),
         ("bvc", "BVC", "Casablanca Stock Exchange", "MA", "Moroccan", "MASI"),
-        ("brvm", "BRVM", "BRVM regional exchange", "CI", "Ivorian", "BRVM Composite"),
+        ("brvm", "BRVM", "BRVM regional exchange", "CI,SN,ML,BF,BJ,NE,TG,GW", "West African", "BRVM Composite"),
         ("bvmt", "BVMT", "Bourse de Tunis", "TN", "Tunisian", "TUNINDEX"),
         ("sem", "SEM", "Stock Exchange of Mauritius", "MU", "Mauritian", "SEM ASI"),
         ("gse", "GSE", "Ghana Stock Exchange", "GH", "Ghanaian", "GSE Composite Index")):
@@ -139,6 +139,10 @@ def _official_daily(closes: list[dict], symbol: Optional[str], days: list[str]) 
     if not symbol:
         return []
     idx = {c["day"]: float(c["close"]) for c in closes if c.get("symbol") == symbol and c.get("close")}
+    return _every_day_moves(idx, days)
+
+
+def _every_day_moves(idx: dict[str, float], days: list[str]) -> list[tuple[str, float]]:
     if len(days) < 2 or any(d not in idx for d in days):
         return []
     return [(d, round(idx[d] / idx[days[i - 1]] - 1, 6)) for i, d in enumerate(days) if i > 0]
@@ -230,8 +234,14 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
         daily = [(d, _ret(_level_on(levels, days[i - 1]), _level_on(levels, d))) for i, d in enumerate(days) if d in window and i > 0]
         daily = [(d, v) for d, v in daily if v is not None]
         if calendar:
-            daily = _official_daily(data["closes"], cfg.get("index_symbol"), ([start] if base else []) + window)
-        asi = {"level": end_level, "weekly": _ret(start_level, end_level),
+            span = ([start] if base else []) + window
+            if cfg.get("from_quotes"):          # the index level on each market date, named only when every date has one
+                daily = _every_day_moves({d: v for d, v in levels}, span)
+            else:
+                daily = _official_daily(data["closes"], cfg.get("index_symbol"), span)
+        latest = [i for i in data.get("indices") or [] if str(i.get("date"))[:10] <= end and i.get("level")]
+        latest = max(latest, key=lambda i: str(i["date"])[:10]) if latest else {}
+        asi = {"source": latest.get("source"), "estimated": bool(latest.get("estimated")), "level": end_level, "weekly": _ret(start_level, end_level),
                "previous_week": _ret(prev_level, start_level) if prev_level else None,
                "best_day": max(daily, key=lambda x: x[1]) if daily else None,
                "worst_day": min(daily, key=lambda x: x[1]) if daily else None}
@@ -248,8 +258,10 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
             h["weekly"] = weekly.get(h["symbol"])
     linked.sort(key=lambda d: -max(abs(h.get("weekly") or 0) for h in d["listed"]))
 
+    listed_ordinary = [q for q in quotes if not q.get("secondary_of") and q.get("security") in ORDINARY]
     return {
-        "available": True, "market": market, "from": start, "to": end, "days": len(window), "has_prior_close": base is not None,
+        "available": True, "market": market, "from": start,
+        "coverage": {"measured": len(rows) + len(flagged), "listed": len(listed_ordinary)}, "to": end, "days": len(window), "has_prior_close": base is not None,
         "asi": asi,
         "breadth": {"up": sum(1 for r in rows if r["weekly"] > 0), "down": sum(1 for r in rows if r["weekly"] < 0),
                     "flat": sum(1 for r in rows if r["weekly"] == 0)},
@@ -278,8 +290,13 @@ def summary_text(week: dict) -> str:
     if a and a.get("weekly") is not None:
         lines.append(f"{cfg['index']} {a['level']:,.2f}, {_p(a['weekly'], 2)} on the week"
                      + (f" (previous week {_p(a['previous_week'], 2)})" if a.get("previous_week") is not None else "") + ".")
+    if a and a.get("estimated"):
+        lines.append("The index level is estimated from constituent prices, not the exchange's own figure.")
     b = week["breadth"]
     lines.append(f"Breadth: {b['up']} up, {b['down']} down, {b['flat']} unchanged.")
+    cov = week.get("coverage") or {}
+    if cov.get("measured") is not None and cov["measured"] < cov.get("listed", 0):
+        lines.append(f"{cov['measured']} of {cov['listed']} listed companies measured; the rest had no price on both dates.")
     if week["gainers"]:
         lines.append("Top gainers: " + "; ".join(f"{g['name']} {_p(g['weekly'])}" for g in week["gainers"]) + ".")
     if week["losers"]:

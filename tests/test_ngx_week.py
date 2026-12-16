@@ -211,3 +211,37 @@ def test_quote_based_exchange_leaves_out_a_symbol_with_no_close_on_the_newest_da
                    "security": "ordinary"})
     w = ngx_week.build({"closes": rows, "indices": [], "deals": []}, quotes, date(2026, 12, 16), market="gse")
     assert w["available"] and w["breadth"]["up"] + w["breadth"]["down"] + w["breadth"]["flat"] == 30
+
+
+def _egx_data(index_days, estimated=False):
+    days = ["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]
+    rows = [{"symbol": f"E{i}", "day": d, "close": 10.0 + j} for i in range(30) for j, d in enumerate(days)]
+    quotes = [{"symbol": f"E{i}", "name": f"Co {i}", "sector": "Financials", "mcap": 1e9, "mcap_usd": 2e7, "stale": False,
+               "security": "ordinary"} for i in range(30)]
+    quotes += [{"symbol": f"X{i}", "name": f"Untraded {i}", "sector": "Financials", "mcap": 1e9, "mcap_usd": 2e7, "stale": False,
+                "security": "ordinary"} for i in range(5)]
+    idx = [{"date": d, "level": 100.0 + j, "source": "Estimated from constituent prices" if estimated else "Yahoo Finance",
+            "estimated": estimated} for j, d in enumerate(index_days)]
+    return {"closes": rows, "indices": idx, "deals": []}, quotes
+
+
+def test_quote_based_exchange_names_best_and_worst_day_only_with_a_level_for_every_day():
+    days = ["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]
+    data, quotes = _egx_data(days)
+    a = ngx_week.build(data, quotes, date(2026, 12, 16), market="egx")["asi"]
+    assert a["best_day"] and a["worst_day"] and a["source"] == "Yahoo Finance" and a["estimated"] is False
+    data, quotes = _egx_data([d for d in days if d != "2026-12-10"])
+    assert ngx_week.build(data, quotes, date(2026, 12, 16), market="egx")["asi"]["best_day"] is None
+
+
+def test_estimated_index_and_partial_coverage_are_stated_in_the_week_and_its_recap():
+    days = ["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]
+    data, quotes = _egx_data(days, estimated=True)
+    w = ngx_week.build(data, quotes, date(2026, 12, 16), market="gse")
+    assert w["asi"]["estimated"] is True and w["coverage"] == {"measured": 30, "listed": 35}
+    t = ngx_week.summary_text(w)
+    assert "estimated from constituent prices" in t and "30 of 35 listed companies measured" in t
+
+
+def test_regional_exchange_reads_deals_from_every_member_country():
+    assert set(ngx_week.MARKETS["brvm"]["country"].split(",")) == {"CI", "SN", "ML", "BF", "BJ", "NE", "TG", "GW"}
