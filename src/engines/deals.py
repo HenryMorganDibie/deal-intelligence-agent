@@ -725,6 +725,12 @@ def reclassify(deal: dict) -> Optional[dict]:
         if fixed:
             deal = {**deal, **fixed}
             parties_fix.update(fixed)
+    # A status phrase stored as the company ("Previously Identified"): the words describe a company, they name none.
+    if isinstance(deal.get("target"), str):
+        cut = _STATUS_CLAUSE.search(" " + deal["target"].strip())
+        if cut and (not deal["target"].strip()[:max(cut.start() - 1, 0)].strip()
+                    or set(normalise_name(deal["target"][:max(cut.start() - 1, 0)]).split()) <= _DESCRIPTIVE_WORDS):
+            return {"excluded": "reclassified: a status phrase, not a named party"}
     # A figure stored as the company ("USD 180m"): a fund raise takes the manager the headline opens with
     # ("Kuramo Capital lands NGN 48B first close"); anything else cannot be recovered and is excluded.
     if isinstance(deal.get("target"), str) and _AMOUNT_AS_NAME.match(deal["target"].strip()):
@@ -983,6 +989,12 @@ _CHARITABLE = re.compile(
     r"(?i)\b(?:to\s+(?:tackle|fight|combat|end|address|reduce|eradicate|curb|alleviate)|against)\s+(?:\S+\s+){0,2}?"
     r"(?:malnutrition|hunger|starvation|poverty|malaria|hiv|aids|polio|cholera|famine|food\s+insecurity|"
     r"out-of-school|humanitarian|maternal\s+mortality|child\s+mortality)\b")
+# The status words that start a clause describing a company rather than naming it.
+_STATUS_CLAUSE = re.compile(r"(?i)\s+(?:previously|formerly|recently|newly|already|earlier|once)\s+"
+                            r"(?:identified|named|linked|reported|tipped|flagged|touted|seen|rumou?red|believed|expected)\b.*$")
+_DESCRIPTIVE_WORDS = {"african", "nigerian", "kenyan", "ghanaian", "egyptian", "moroccan", "south", "east", "west", "north", "local",
+                      "regional", "leading", "major", "large", "small", "unnamed", "undisclosed", "rating", "agency", "firm", "company",
+                      "startup", "bank", "insurer", "lender", "operator", "fintech", "provider", "business", "group"}
 # A "party" that is only a generic noun identifies nobody: "Group raises $1b", "Firm secures $5m".
 _GENERIC_PARTY = re.compile(
     r"(?i)^(?:the\s+)?(?:group|firm|company|startup|start-up|consortium|investors?|lenders?|banks?|government|govt|"
@@ -1585,6 +1597,15 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         target = subj
     elif deal_type == "joint_venture":
         buyer, target = subj, obj
+    # "African Rating Agency Previously Identified as Potential Entrant": the words after the status verb describe the
+    # target, they do not name it. Cut them off, and when what is left only describes a kind of company the target is
+    # unnamed, so there is no company to record.
+    if target:
+        cut = _STATUS_CLAUSE.search(target)
+        if cut:
+            target = target[:cut.start()].strip(" ,;:-") or None
+            if not target or set(normalise_name(target).split()) <= _DESCRIPTIVE_WORDS:
+                return None
     if target and _ASSET_TARGET.match(target.strip()):
         return None
     # Neither side identified: a generic noun as the company and no named counterparty.

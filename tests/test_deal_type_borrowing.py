@@ -76,3 +76,21 @@ def test_backing_an_operating_company_or_buying_a_stake_in_a_manager_portfolio_s
     # A private-equity manager backing a company is an investment, not a commitment to the manager.
     assert deals.reclassify({**base, "headline": "Helios backs Zed with $5 million", "target": "Zed",
                              "buyer": "Helios", "investors": ["Helios"]}) is None
+
+
+def test_a_status_phrase_is_not_a_target_and_the_headline_is_not_a_deal():
+    from src.engines import deals
+    t = "S&P Global Acquires African Rating Agency Previously Identified as Potential Entrant to Ethiopian Market"
+    assert deals.extract_deal(t, "", published="2026-12-14", publisher="Birr Metrics", country_hint="ET", africa_source=True) is None
+    named = deals.extract_deal("Absa Acquires Kenyan Lender Jubilee Previously Reported Stake", "", published="2026-12-14",
+                               publisher="x", country_hint="KE", africa_source=True)
+    assert named and named["buyer"] == "Absa"
+
+
+def test_a_stored_status_phrase_target_is_excluded_but_a_named_company_is_kept():
+    from src.engines import deals
+    stored = {"id": "x", "target": "Previously Identified", "buyer": "S&P Global", "deal_type": "acquisition",
+              "headline": "S&P Global Acquires African Rating Agency Previously Identified as Potential Entrant to Ethiopian Market"}
+    assert "status phrase" in deals.reclassify(stored)["excluded"]
+    kept = {**stored, "target": "Jubilee", "headline": "Absa Acquires Jubilee"}
+    assert "excluded" not in (deals.reclassify(kept) or {})
