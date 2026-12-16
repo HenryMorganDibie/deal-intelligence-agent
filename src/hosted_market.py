@@ -2610,21 +2610,37 @@ def _deal_summary(d: dict, others: list[dict] = ()) -> dict:
             "quality_signals": deal_sanity.display_flags(d, others)}
 
 
+_FIND_TYPES = ("acquisition", "merger", "equity_funding", "debt_financing", "fund_raise", "ipo", "exit", "joint_venture",
+               "investment_opportunity")
+_FIND_LIMIT = 50
+
+
 @router.post("/api/admin/deals/find")
 async def admin_find_deals(request: Request) -> Response:
-    """Find a deal by text or id; type 'review' to inspect the automated quality-review queue."""
+    """Find deals by words or id, and narrow them by type, country and review state. Type 'review' in the text box
+    to inspect the automated quality-review queue. At least a search of two characters or one filter is needed."""
     body = await _admin_body(request)
     q = _clean_text(body.get("q"), 120)
-    if len(q) < 2:
-        raise HTTPException(status_code=422, detail="Type at least two characters, or a deal id.")
+    deal_type = _clean_text(body.get("deal_type"), 30)
+    country = _clean_text(body.get("country"), 20).upper()
+    state = _clean_text(body.get("state"), 20)
+    if deal_type and deal_type not in _FIND_TYPES:
+        raise HTTPException(status_code=422, detail="Unknown deal type.")
+    if country and not re.fullmatch(r"[A-Z]{2}", country):
+        raise HTTPException(status_code=422, detail="Use a two-letter country code.")
+    if state not in ("", "any", "reviewed", "unreviewed", "flagged"):
+        raise HTTPException(status_code=422, detail="Unknown review state.")
+    filtered = bool(deal_type or country or state not in ("", "any"))
+    if len(q) < 2 and not filtered:
+        raise HTTPException(status_code=422, detail="Type at least two characters, or a deal id, or pick a filter.")
     all_deals = await run_in_threadpool(deals)
+    from src.engines import deal_sanity
     rows: list[dict] = []
     if re.fullmatch(r"[0-9a-f]{16}", q):
         one = await run_in_threadpool(_one_deal, q)
         rows = [one] if one else []
     elif q.casefold() in {"review", "needs review"}:
         # Evaluate every rule against the full deal set so duplicate-only records enter the queue.
-        from src.engines import deal_sanity
         rows = [d for d in all_deals if deal_sanity.display_flags(d, all_deals)]
         rows.sort(key=lambda d: (len(deal_sanity.display_flags(d, all_deals)), d.get("announced") or ""), reverse=True)
     else:
@@ -2634,7 +2650,17 @@ async def admin_find_deals(request: Request) -> Response:
             if not d.get("merged_into") and all(w in text for w in words):
                 rows.append(d)
         rows.sort(key=lambda d: d.get("announced") or "", reverse=True)
-    return Response(json.dumps([_deal_summary(d, all_deals) for d in rows[:25]]), media_type="application/json",
+    if deal_type:
+        rows = [d for d in rows if d.get("deal_type") == deal_type]
+    if country:
+        rows = [d for d in rows if d.get("country") == country or country in (d.get("countries") or [])]
+    if state == "reviewed":
+        rows = [d for d in rows if d.get("reviewed_on")]
+    elif state == "unreviewed":
+        rows = [d for d in rows if not d.get("reviewed_on")]
+    elif state == "flagged":
+        rows = [d for d in rows if deal_sanity.display_flags(d, all_deals)]
+    return Response(json.dumps([_deal_summary(d, all_deals) for d in rows[:_FIND_LIMIT]]), media_type="application/json",
                     headers={"Cache-Control": "no-store, private"})
 
 

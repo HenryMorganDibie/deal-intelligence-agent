@@ -171,3 +171,35 @@ def test_country_alerts_preview(monkeypatch):
     body = r.json()
     assert r.status_code == 200 and body["alerts"][0]["title"].startswith("Nigeria: policy rate decision, 27%")
     assert body["elections"] == [{"country": "NG", "label": "Presidential", "date": "2027-01-16"}]
+
+
+def test_deal_search_filters_by_type_country_and_review_state(monkeypatch):
+    import src.hosted_market as hm
+    rows = [
+        {**DEAL, "id": "a" * 16, "deal_type": "equity_funding", "country": "NG", "countries": ["NG"], "announced": "2026-10-01", "reviewed_on": None},
+        {**DEAL, "id": "b" * 16, "deal_type": "debt_financing", "country": "NG", "countries": ["NG"], "announced": "2026-10-02", "reviewed_on": "2026-11-01"},
+        {**DEAL, "id": "c" * 16, "deal_type": "debt_financing", "country": "KE", "countries": ["KE"], "announced": "2026-10-03", "reviewed_on": None},
+    ]
+    monkeypatch.setattr(hm, "deals", lambda: rows)
+    client, _ = _client(monkeypatch)
+
+    def ids(**kw):
+        r = _post(client, "/api/admin/deals/find", **kw)
+        assert r.status_code == 200, r.text
+        return {row["id"][0] for row in r.json()}
+
+    assert ids(deal_type="debt_financing") == {"b", "c"}
+    assert ids(deal_type="debt_financing", country="ng") == {"b"}
+    assert ids(country="KE") == {"c"}
+    assert ids(state="reviewed") == {"b"}
+    assert ids(deal_type="debt_financing", state="unreviewed") == {"c"}
+
+
+def test_deal_search_rejects_empty_and_unknown_filters(monkeypatch):
+    import src.hosted_market as hm
+    monkeypatch.setattr(hm, "deals", lambda: [])
+    client, _ = _client(monkeypatch)
+    assert _post(client, "/api/admin/deals/find").status_code == 422
+    assert _post(client, "/api/admin/deals/find", deal_type="nonsense").status_code == 422
+    assert _post(client, "/api/admin/deals/find", country="Nigeria").status_code == 422
+    assert _post(client, "/api/admin/deals/find", state="whatever").status_code == 422

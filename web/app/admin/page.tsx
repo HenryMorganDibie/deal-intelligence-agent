@@ -6,7 +6,7 @@ import { browserVisitorId } from "../../lib/tracking";
 import { AccountsPanel } from "../../components/admin/AccountsPanel";
 import { ClaimsPanel } from "../../components/admin/ClaimsPanel";
 import { InvestorHomesPanel } from "../../components/admin/InvestorHomesPanel";
-import { SettingsPanel } from "../../components/admin/SettingsPanel";
+import { DealFixer, SettingsPanel } from "../../components/admin/SettingsPanel";
 import { MEMBERS_ONLY_TITLES, PARTNER_SHARED_PAGES } from "../../lib/members-only";
 
 type Row = { views: number; visitors: number; users: number };
@@ -376,6 +376,9 @@ function Review({ adminKey, onError }: { adminKey: string; onError: (e: string) 
           </ul>
         )}
       </Card>
+      <div className="mt-6">
+        <DealFixer adminKey={adminKey} />
+      </div>
       <Card title="Investor home countries" className="mt-6">
         <InvestorHomesPanel adminKey={adminKey} />
       </Card>
@@ -603,7 +606,7 @@ export default function Admin() {
           )}
           {section === "settings" && (
             <>
-              <Header title="Settings" about={<p>Switches, plans and prices, and deal corrections that used to need a code change. Changes apply straight away.</p>} />
+              <Header title="Settings" about={<p>Site switches, plans and prices, currencies and sources. Deal search and corrections are under Data review. Changes apply straight away.</p>} />
               <SettingsPanel adminKey={loadedKey} />
             </>
           )}

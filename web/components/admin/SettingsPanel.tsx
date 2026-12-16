@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiUrl } from "../../lib/api-base";
+import { AFRICAN_COUNTRIES } from "../../lib/countries";
 
 type Plan = {
   plan: string; label: string; price_month_ngn: number | null; price_year_ngn: number | null;
@@ -63,7 +64,6 @@ export function SettingsPanel({ adminKey }: { adminKey: string }) {
       <PlansEditor plans={s.plans} usd={s.currencies.includes("USD")} adminKey={adminKey} act={act} />
       <CountryAlertsPreview adminKey={adminKey} />
       <SourceSwitches adminKey={adminKey} />
-      <DealFixer adminKey={adminKey} />
     </div>
   );
 }
@@ -195,8 +195,18 @@ function PlansEditor({ plans, usd, adminKey, act }: {
   );
 }
 
-function DealFixer({ adminKey }: { adminKey: string }) {
+const SEARCH_TYPES: [string, string][] = [
+  ["equity_funding", "Equity funding"], ["debt_financing", "Debt and facilities"], ["fund_raise", "Fund raises"],
+  ["acquisition", "Acquisitions"], ["merger", "Mergers"], ["exit", "Exits"], ["ipo", "IPOs"], ["joint_venture", "Joint ventures"],
+];
+const SEARCH_LIMIT = 50;
+
+/** Search every deal by words, id or the word "review", and narrow it by type, country and review state. */
+export function DealFixer({ adminKey }: { adminKey: string }) {
   const [q, setQ] = useState("");
+  const [dealType, setDealType] = useState("");
+  const [country, setCountry] = useState("");
+  const [state, setState] = useState("any");
   const [rows, setRows] = useState<Deal[] | null>(null);
   const [open, setOpen] = useState<Deal | null>(null);
   const [error, setError] = useState("");
@@ -204,19 +214,46 @@ function DealFixer({ adminKey }: { adminKey: string }) {
 
   async function find() {
     setError(""); setNote("");
-    try { setRows(await post<Deal[]>("/api/admin/deals/find", { key: adminKey, q })); }
-    catch (e) { setError((e as Error).message); }
+    try {
+      setRows(await post<Deal[]>("/api/admin/deals/find", { key: adminKey, q, deal_type: dealType, country, state }));
+    } catch (e) { setError((e as Error).message); setRows(null); }
   }
+  function reset() { setQ(""); setDealType(""); setCountry(""); setState("any"); setRows(null); setError(""); setNote(""); }
 
   return (
-    <Section title="Fix a deal"
-      about="Find a deal by words in its headline, target or buyer, or by its id. Type 'review' to see records with automated quality flags. Correct or hide a record; owner corrections are protected from pipeline overwrites.">
-      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void find(); }}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Company, deal ID, or review" aria-label="Find a deal" className={input} />
-        <button type="submit" className="btn btn-primary">Find</button>
+    <Section title="Search and fix deals"
+      about="Search by words in the headline, target or buyer, or by deal id, and narrow by type, country or review state. Type 'review' to see records with automated quality flags. Correct or hide a record; owner corrections are protected from pipeline overwrites.">
+      <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); void find(); }}>
+        <div className="flex gap-2">
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Company, deal ID, or review" aria-label="Search deals" className={input} />
+          <button type="submit" className="btn btn-primary">Search</button>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <select value={dealType} onChange={(e) => setDealType(e.target.value)} aria-label="Deal type" className={`${input} w-auto`}>
+            <option value="">All types</option>
+            {SEARCH_TYPES.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+          </select>
+          <select value={country} onChange={(e) => setCountry(e.target.value)} aria-label="Country" className={`${input} w-auto`}>
+            <option value="">All countries</option>
+            {AFRICAN_COUNTRIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+          </select>
+          <select value={state} onChange={(e) => setState(e.target.value)} aria-label="Review state" className={`${input} w-auto`}>
+            <option value="any">Any review state</option>
+            <option value="unreviewed">Not yet reviewed</option>
+            <option value="reviewed">Reviewed by you</option>
+            <option value="flagged">Has quality flags</option>
+          </select>
+          <button type="button" className={smallBtn} onClick={reset}>Clear</button>
+        </div>
       </form>
       {error && <p className="mt-2 text-sm text-risk">{error}</p>}
       {note && <p role="status" className="mt-2 text-sm text-verified">{note}</p>}
+      {rows && rows.length >= SEARCH_LIMIT && (
+        <p className="mt-3 text-[0.8125rem] text-[color:var(--muted)]">Showing the newest {SEARCH_LIMIT}. Add a word or a filter to narrow the list.</p>
+      )}
+      {rows && rows.length > 0 && rows.length < SEARCH_LIMIT && (
+        <p className="mt-3 text-[0.8125rem] text-[color:var(--muted)]">{rows.length} deal{rows.length === 1 ? "" : "s"} found.</p>
+      )}
       {rows && (rows.length === 0 ? <p className="mt-3 text-sm text-[color:var(--muted)]">No deals match.</p> : (
         <ul className="mt-3 divide-y divide-white/[0.06] border-y hairline">
           {rows.map((d) => (
