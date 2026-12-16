@@ -266,6 +266,11 @@ async def heal_all(feeds: Optional[dict[str, str]] = None, overrides: Optional[d
                 # The source is up but refused this run (Google News rate-limits shared runner addresses). A
                 # temporary refusal is a warning, not a dead outlet; a feed that is really gone fails differently.
                 dormant.append(f"{name}: {reason} after a retry; rate limited this run, not dead")
+            elif reason.startswith("ConnectTimeout"):
+                # Nothing answered from this runner at all. Cloud runner addresses are often dropped by a publisher's
+                # firewall while its feed works from elsewhere, so this proves nothing about the outlet. Ingestion
+                # still switches feeds on the spot, from the server that does the reading.
+                dormant.append(f"{name}: {reason}; unreachable from this runner, not proven dead")
             else:
                 unresolved.append(f"{name}: {reason}; no working replacement found")
 

@@ -190,3 +190,19 @@ def test_ingestion_probe_does_not_wait_on_a_rate_limit():
     client = _RealClient(transport=httpx.MockTransport(handler))
     ok, _, reason = run(fh.probe(client, "https://x.example/feed/"))
     assert not ok and reason.endswith("429") and calls["n"] == 1
+
+
+def test_connect_timeout_from_the_runner_is_a_warning_not_a_dead_outlet(monkeypatch):
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectTimeout("timed out", request=request)
+    monkeypatch.setattr(fh.httpx, "AsyncClient", lambda **kw: _RealClient(transport=httpx.MockTransport(handler)))
+    _, _, unresolved, dormant = run(fh.heal_all({"Blocked": "https://blocked.example/feed/"}, {}))
+    assert not unresolved and dormant and "not proven dead" in dormant[0]
+
+
+def test_a_refused_or_missing_feed_with_no_replacement_still_fails(monkeypatch):
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(404, text="gone", headers={"content-type": "text/html"})
+    monkeypatch.setattr(fh.httpx, "AsyncClient", lambda **kw: _RealClient(transport=httpx.MockTransport(handler)))
+    _, _, unresolved, _ = run(fh.heal_all({"Gone": "https://gone.example/feed/"}, {}))
+    assert unresolved and "no working replacement" in unresolved[0]

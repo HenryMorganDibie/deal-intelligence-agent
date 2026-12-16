@@ -74,8 +74,9 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
     }
   }
 
-  if (error && !w) return <Container className="py-10"><ErrorNote message={error} /></Container>;
-  if (!w) return <Container className="py-10"><Loading /></Container>;
+  // The heading is always on the page, so it is there while the numbers load or when they cannot.
+  if (error && !w) return <Container className="py-10"><MarketsTitle title={`${cfg.label} week in review`} /><ErrorNote message={error} /></Container>;
+  if (!w) return <Container className="py-10"><MarketsTitle title={`${cfg.label} week in review`} /><Loading /></Container>;
   if (!w.available) return <Container className="py-10"><MarketsTitle title={`${cfg.label} week in review`}>{w.reason}</MarketsTitle></Container>;
 
   const a = w.asi;
