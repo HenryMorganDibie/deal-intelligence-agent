@@ -144,6 +144,9 @@ def check_deal(deal: dict, client: httpx.Client, fetch=None, resolve=None) -> di
         verdict = confirm(deal, page.get("content_text") or "")
         verdict["url"] = page.get("content_url") or url
         verdicts.append(verdict)
+    prior = deal.get("confirmation") or {}
+    if not verdicts and prior.get("status") in ("confirmed", "conflict", "unconfirmed"):
+        return deal                             # a page that will not load now does not erase what an earlier read found
     if not verdicts:
         result = {"status": "unreadable", "flags": []}
     else:                                       # one source that confirms the record is enough; conflicts need every source

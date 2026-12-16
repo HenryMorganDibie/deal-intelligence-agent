@@ -83,3 +83,11 @@ def test_a_descriptor_in_front_of_the_company_name_is_not_part_of_the_name():
     text = "Remedial Health, a pharmacy startup, has raised $1 million in pre-seed funding."
     deal = _deal(target="YC-backed Remedial Health", amount=1000000.0, amount_usd=1000000.0)
     assert deal_confirm.confirm(deal, text)["status"] == "confirmed"
+
+
+def test_an_unreadable_page_does_not_erase_an_earlier_verdict():
+    earlier = {"v": 1, "on": "2026-12-16", "status": "confirmed", "flags": []}
+    deal = _deal(sources=[{"url": "https://news.example/a", "title": "t"}], confirmation=earlier)
+    out = deal_confirm.check_deal(deal, client=None, fetch=lambda item: {"content_status": "blocked"},
+                                  resolve=lambda url, client: url)
+    assert out["confirmation"] == earlier
