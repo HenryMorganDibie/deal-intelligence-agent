@@ -88,6 +88,59 @@ const QUALITY_LINKS: [string, string][] = [
   [LINKS.methodology, "Methodology"],
 ];
 
+/** The Data & Quality menu. A bare <details> stays open until its own summary is tapped; this one also closes on a
+ * tap or click anywhere else, on Escape, when a link inside it is chosen, and when the page changes. */
+function QualityMenu({ pathname, active }: { pathname: string; active: boolean }) {
+  const box = useRef<HTMLDetailsElement>(null);
+  const close = () => { if (box.current?.open) box.current.open = false; };
+  useEffect(close, [pathname]);
+  useEffect(() => {
+    const onOutside = (e: Event) => { if (box.current && !box.current.contains(e.target as Node)) close(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && box.current?.open) { close(); box.current.querySelector("summary")?.focus(); }
+    };
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onOutside); document.removeEventListener("keydown", onKey); };
+  }, []);
+  return (
+    <details ref={box} className="relative shrink-0">
+      <summary
+        className={`btn btn-ghost flex h-8 cursor-pointer list-none items-center gap-2 px-3 text-[0.8125rem] [&::-webkit-details-marker]:hidden ${
+          active ? "text-[color:var(--text)]" : ""
+        }`}
+        aria-label="Open Data and Quality menu"
+      >
+        Data &amp; Quality
+        <span aria-hidden="true" className="text-xs">⌄</span>
+      </summary>
+      <nav
+        aria-label="Data and quality"
+        className="absolute right-0 top-full mt-2 w-52 rounded-xl border hairline bg-raised/[0.98] p-2 shadow-xl"
+      >
+        {QUALITY_LINKS.map(([href, label]) => {
+          const here = pathname === href || (href !== "/methodology" && pathname.startsWith(href));
+          return (
+            <Link
+              key={href}
+              href={href}
+              onClick={close}
+              aria-current={here ? "page" : undefined}
+              className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                here
+                  ? "bg-white/[0.06] text-[color:var(--text)]"
+                  : "text-[color:var(--muted)] hover:bg-white/[0.04] hover:text-[color:var(--text)]"
+              }`}
+            >
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+    </details>
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   // Marked during render, so the page view recorded in the same commit counts as app use; cleared on leaving.
@@ -126,39 +179,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </nav>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <details className="relative shrink-0">
-              <summary
-                className={`btn btn-ghost flex h-8 cursor-pointer list-none items-center gap-2 px-3 text-[0.8125rem] [&::-webkit-details-marker]:hidden ${
-                  qualityActive ? "text-[color:var(--text)]" : ""
-                }`}
-                aria-label="Open Data and Quality menu"
-              >
-                Data &amp; Quality
-                <span aria-hidden="true" className="text-xs">⌄</span>
-              </summary>
-              <nav
-                aria-label="Data and quality"
-                className="absolute right-0 top-full mt-2 w-52 rounded-xl border hairline bg-raised/[0.98] p-2 shadow-xl"
-              >
-                {QUALITY_LINKS.map(([href, label]) => {
-                  const active = pathname === href || (href !== "/methodology" && pathname.startsWith(href));
-                  return (
-                    <Link
-                      key={href}
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
-                        active
-                          ? "bg-white/[0.06] text-[color:var(--text)]"
-                          : "text-[color:var(--muted)] hover:bg-white/[0.04] hover:text-[color:var(--text)]"
-                      }`}
-                    >
-                      {label}
-                    </Link>
-                  );
-                })}
-              </nav>
-            </details>
+            <QualityMenu pathname={pathname} active={qualityActive} />
             <ThemeToggle />
             <AccountMenu />
           </div>

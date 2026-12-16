@@ -717,3 +717,30 @@ test("sign-up is visible in the site header on a phone, without opening the menu
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Sign up free" })).toBeVisible();
 });
+
+test("the Data and Quality menu closes when you tap elsewhere, press Escape or choose a link", async ({ page }) => {
+  await page.goto("/markets/week");
+  const summary = page.getByLabel("Open Data and Quality menu");
+  const menu = page.locator("details", { has: summary });
+  await expect(summary).toBeVisible();
+
+  await summary.click();
+  await expect(menu).toHaveAttribute("open", "");
+  await page.locator("h1").first().click();
+  await expect(menu).not.toHaveAttribute("open", "");
+
+  await summary.click();
+  await expect(menu).toHaveAttribute("open", "");
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open", "");
+
+  await summary.click();
+  await expect(menu).toHaveAttribute("open", "");
+  await summary.click();
+  await expect(menu).not.toHaveAttribute("open", "");
+
+  await summary.click();
+  await menu.getByRole("link", { name: "Coverage" }).click();
+  await page.waitForURL("**/coverage");
+  await expect(page.locator("details", { has: page.getByLabel("Open Data and Quality menu") })).not.toHaveAttribute("open", "");
+});
