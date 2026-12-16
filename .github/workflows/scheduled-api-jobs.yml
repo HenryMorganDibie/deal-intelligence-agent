@@ -23,7 +23,19 @@ on:
         required: true
         default: ingest
         type: choice
-        options: [ingest, label, showcase, election-news]
+        options: [ingest, label, showcase, election-news, company-backfill]
+      company:
+        description: "company-backfill only: the company's name as the press prints it"
+        required: false
+        type: string
+      since:
+        description: "company-backfill only: first day to search (YYYY-MM-DD)"
+        required: false
+        type: string
+      until:
+        description: "company-backfill only: last day to search (YYYY-MM-DD, at most a year after since)"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -76,7 +88,19 @@ jobs:
           esac
           echo "job=${JOB}" >> "$GITHUB_OUTPUT"
       - name: Run the job
-        run: python scripts/run_cron.py "/api/cron/${{ steps.pick.outputs.job }}"
+        env:
+          JOB: ${{ steps.pick.outputs.job }}
+          COMPANY: ${{ inputs.company }}
+          SINCE: ${{ inputs.since }}
+          UNTIL: ${{ inputs.until }}
+        run: |
+          set -euo pipefail
+          if [ "$JOB" = "company-backfill" ]; then
+            ROUTE=$(python -c 'import os, urllib.parse as u; print("/api/cron/ingest?" + u.urlencode({"company": os.environ["COMPANY"], "since": os.environ["SINCE"], "until": os.environ["UNTIL"]}))')
+            python scripts/run_cron.py "$ROUTE"
+          else
+            python scripts/run_cron.py "/api/cron/${JOB}"
+          fi
 
       # Election news, full articles: web-harvester's crawler (github.com/HenryMorganDibie/web-harvester) reads the
       # article pages of new stories, robots.txt permitting and one page every two seconds per site; the stories are

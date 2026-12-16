@@ -295,6 +295,37 @@ async def collect_historical(since: date, until: date, concurrency: int = 6) -> 
     return out
 
 
+async def collect_company_history(company: str, since: date, until: date) -> list[dict]:
+    """Date-restricted headlines about one named company, for a targeted backfill of rounds the rolling feeds never saw.
+    Only headlines that name the company are kept, so the backfill writes that company's reports and nothing else."""
+    if until < since:
+        raise ValueError("Company history end date must not precede its start date.")
+    if (until - since).days > 366:
+        raise ValueError("Company history is limited to one year per request.")
+    name = " ".join(company.split())
+    window = f"after:{since.isoformat()} before:{(until + timedelta(days=1)).isoformat()}"
+    jobs = []
+    for terms in ("raises funding", "Series A seed round investment", "debt financing"):
+        query = '"' + name + '" ' + terms + " " + window
+        jobs.append((f"https://news.google.com/rss/search?q={quote(query)}&hl=en-GB&gl=GB&ceid=GB:en",
+                     f"{name} {terms}", None))
+    sem, failures = asyncio.Semaphore(3), []
+    headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) deal-intelligence-agent/1.0"}
+    async with httpx.AsyncClient(timeout=30, follow_redirects=True, headers=headers) as client:
+        batches = await asyncio.gather(*(_fetch(client, sem, u, label, c, False, failures) for u, label, c in jobs))
+    if len(failures) == len(jobs):
+        raise RuntimeError(f"All company-history feeds failed for {name}.")
+    seen, out = set(), []
+    needle = name.lower()
+    for batch in batches:
+        for it in batch:
+            if (it.get("date") and since.isoformat() <= it["date"] <= until.isoformat()
+                    and needle in str(it.get("title", "")).lower() and it["title"] not in seen):
+                seen.add(it["title"])
+                out.append(it)
+    return out
+
+
 _LOCAL_FORM = re.compile(r"(?i)\b(limited|ltd|plc|\(pty\)\s*ltd|nigeria|botswana)\.?$")
 
 

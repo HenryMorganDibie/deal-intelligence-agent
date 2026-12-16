@@ -3800,14 +3800,27 @@ async def _collect_opportunities(items: list[dict], existing: dict[str, dict], m
 async def cron_ingest(
     request: Request,
     month: Optional[str] = Query(default=None, pattern=r"^20[1-9][0-9]-(0[1-9]|1[0-2])$"),
+    company: Optional[str] = Query(default=None, min_length=2, max_length=60, pattern=r"^[\w .&'-]+$"),
+    since: Optional[date] = Query(default=None),
+    until: Optional[date] = Query(default=None),
 ) -> dict:
-    """Refresh recent news, or backfill one bounded calendar month (from 2010) without sending stale alerts."""
+    """Refresh recent news, or backfill one bounded calendar month (from 2010) without sending stale alerts. With
+    company, since and until: backfill the reports that name one company in that window (at most a year)."""
     if not _authorized_cron(request):
         raise HTTPException(401, "Unauthorized")
     if not _configured():
         raise HTTPException(503, "The API is not configured.")
     from src.engines import market_feed
-    if month:
+    if company:
+        if not since or not until or since < HISTORY_START or until > datetime.now(timezone.utc).date():
+            raise HTTPException(400, "A company backfill needs since and until dates inside the history range.")
+        try:
+            items = await market_feed.collect_company_history(company, since, until)
+        except (RuntimeError, ValueError) as exc:
+            log.error("company history collection failed for %s: %s", company, exc)
+            raise HTTPException(502, f"Company history collection failed for {company}; the backfill can be retried.")
+        month = "company"                       # the stricter historical bar and no stale alerts apply
+    elif month:
         month_start = datetime.strptime(month, "%Y-%m").date()
         if month_start < HISTORY_START:
             raise HTTPException(400, f"History starts in {HISTORY_START:%B %Y}.")
