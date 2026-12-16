@@ -3803,6 +3803,7 @@ async def cron_ingest(
     company: Optional[str] = Query(default=None, min_length=2, max_length=60, pattern=r"^[\w .&'-]+$"),
     since: Optional[date] = Query(default=None),
     until: Optional[date] = Query(default=None),
+    country: Optional[str] = Query(default=None, pattern=r"^[A-Za-z]{2}$"),
 ) -> dict:
     """Refresh recent news, or backfill one bounded calendar month (from 2010) without sending stale alerts. With
     company, since and until: backfill the reports that name one company in that window (at most a year)."""
@@ -3814,8 +3815,12 @@ async def cron_ingest(
     if company:
         if not since or not until or since < HISTORY_START or until > datetime.now(timezone.utc).date():
             raise HTTPException(400, "A company backfill needs since and until dates inside the history range.")
+        from src.data.africa_countries import get as _get_country
+        home = _get_country(country) if country else None
+        if not home:
+            raise HTTPException(400, "A company backfill needs the company's African country as a two-letter code.")
         try:
-            items = await market_feed.collect_company_history(company, since, until)
+            items = await market_feed.collect_company_history(company, since, until, home.iso2)
         except (RuntimeError, ValueError) as exc:
             log.error("company history collection failed for %s: %s", company, exc)
             raise HTTPException(502, f"Company history collection failed for {company}; the backfill can be retried.")
@@ -3841,6 +3846,10 @@ async def cron_ingest(
         except Exception as exc:                                  # noqa: BLE001 - the press feeds still run
             log.warning("regulatory filings unavailable this run: %s", exc)
     new_deals, new_events = market_feed.to_deals(items), market_feed.to_events(items)
+    if company:
+        for d in new_deals:                       # the country the operator named, where the headline names none
+            if not d.get("country"):
+                d["country"], d["countries"] = home.iso2, [home.iso2]
     _cache.clear()
     existing = {d["id"]: d for d in await run_in_threadpool(_load, "deals")}
     new_deals = deals_mod.resolve_duplicates(new_deals, existing)

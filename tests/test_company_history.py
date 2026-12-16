@@ -20,8 +20,9 @@ def test_company_history_keeps_only_that_companys_dated_headlines(monkeypatch):
     async def fake_fetch(*args, **kwargs):
         return _items()
     monkeypatch.setattr(market_feed, "_fetch", fake_fetch)
-    out = asyncio.run(market_feed.collect_company_history("Remedial Health", date(2023, 8, 1), date(2023, 8, 31)))
+    out = asyncio.run(market_feed.collect_company_history("Remedial Health", date(2023, 8, 1), date(2023, 8, 31), "NG"))
     assert [i["title"] for i in out] == ["Remedial Health raises $12M Series A"]
+    assert out[0]["africa_source"] is True and out[0]["country_hint"] == "NG"
 
 
 def test_company_history_window_is_bounded():

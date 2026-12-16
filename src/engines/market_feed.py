@@ -295,9 +295,10 @@ async def collect_historical(since: date, until: date, concurrency: int = 6) -> 
     return out
 
 
-async def collect_company_history(company: str, since: date, until: date) -> list[dict]:
+async def collect_company_history(company: str, since: date, until: date, country: Optional[str] = None) -> list[dict]:
     """Date-restricted headlines about one named company, for a targeted backfill of rounds the rolling feeds never saw.
-    Only headlines that name the company are kept, so the backfill writes that company's reports and nothing else."""
+    Only headlines that name the company are kept, so the backfill writes that company's reports and nothing else.
+    The caller vouches that the company is African and gives its country (ISO 3166 alpha-2)."""
     if until < since:
         raise ValueError("Company history end date must not precede its start date.")
     if (until - since).days > 366:
@@ -322,6 +323,9 @@ async def collect_company_history(company: str, since: date, until: date) -> lis
             if (it.get("date") and since.isoformat() <= it["date"] <= until.isoformat()
                     and needle in str(it.get("title", "")).lower() and it["title"] not in seen):
                 seen.add(it["title"])
+                # The operator names the company and its country, so the headline need not name an African place.
+                it["africa_source"] = True
+                it["country_hint"] = country
                 out.append(it)
     return out
 
