@@ -348,3 +348,9 @@ def test_company_targets_are_never_retargeted():
 def test_purpose_phrases_and_countries_are_not_borrowers_after_to_or_for():
     assert _fix("Afreximbank", "Afreximbank signs US$1.45B financing for Angola’s first large fertilizer plant") is None
     assert _fix("Proparco", "Sterling Bank, Proparco Sign $30m Facility to Boost Renewable Energy, Agricultural SMEs") == {"target": "Sterling Bank"}
+
+
+def test_fg_is_a_government_only_on_its_own():
+    assert dl.not_a_deal("FG Gold gets a loan", "FG Gold", "debt_financing") is None
+    assert dl.not_a_deal("FG secures $500m loan", "FG", "debt_financing")
+    assert dl.not_a_deal("Tinubu Govt secures $500m loan from World Bank", "Tinubu Govt", "debt_financing")

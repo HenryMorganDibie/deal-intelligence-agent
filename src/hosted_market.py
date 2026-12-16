@@ -3707,12 +3707,14 @@ async def cron_confirm_deals(request: Request, limit: int = Query(30, ge=1, le=6
     return {"processed": len(results), "statuses": statuses, "remaining": len(pending) - len(results)}
 
 
-_RESTORABLE_EXCLUSIONS = ("reclassified: the target is a development lender",)
+_RESTORABLE_EXCLUSIONS = ("reclassified: the target is a development lender",
+                          "reclassified: the target is a government, a state or a country")
 
 
 def _restore_wrongly_excluded(existing: dict[str, dict], out: dict[str, dict]) -> None:
     """Records an earlier rule excluded that the current rules keep: a lender named as the target was dropped as "not a
-    borrowing company", which hid genuine loans whose borrower the extractor had missed. The exclusion is lifted, and
+    borrowing company", which hid genuine loans whose borrower the extractor had missed, and "FG Gold" was read as the
+    Federal Government. The exclusion is lifted, and
     only when the stored reason is one this rule wrote, the record was never reviewed, and no rule excludes it now."""
     for d in existing.values():
         reason = d.get("excluded")

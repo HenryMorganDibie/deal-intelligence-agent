@@ -603,7 +603,7 @@ _FLEET_WORDS = re.compile(r"(?i)\b(?:fleet|aircraft|plane|jet|helicopter|vessel|
 # placed where it happens ("Hayat Kimya invests $100 million in factory in Ogun State"). Funds named after a
 # government ("Government Employees Pension Fund") are investors, not targets, and are left alone.
 _GOVERNMENT_TARGET = re.compile(
-    r"(?i)\b(?:govt|government|federal\s+government|fg|presidency|ministry|state\s+government)\b"
+    r"(?i)\b(?:govt|government|federal\s+government|presidency|ministry|state\s+government)\b|^(?:the\s+)?fg$"
     r"(?!\s+(?:employees|pension|securities|bonds?))")
 # A head of state, a minister or a sovereign is not a company: "Ruto" and "Musawa" were captured from headlines about
 # public borrowing, and "Eurobond" is an instrument, not a borrower.
