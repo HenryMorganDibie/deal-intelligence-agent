@@ -60,7 +60,7 @@ function Table({ head, rows, right = [] }: { head: string[]; rows: ReactNode[][]
 }
 
 const SEGMENTS: [string, number, number][] = [
-  ["Wind and storage", 914, 2],
+  ["Wind and battery storage", 914, 2],
   ["Solar, hydro and renewable platforms", 434.2, 10],
   ["Off-grid, mini-grid and productive use", 45.05, 4],
   ["Hydrogen research", 5.6, 1],
@@ -100,6 +100,9 @@ export default function EnergyCapitalFlowsReport() {
 
         <p className="lede mt-8 max-w-3xl">
           We counted 21 energy and infrastructure financing deals with a checked amount, worth $3.24 billion. Only 43% of that value, $1.40 billion across 17 deals, went to directly energy-transition projects. The other 57% sits in four adjacent deals.
+        </p>
+        <p className="mt-4 max-w-3xl text-sm leading-6 text-[color:var(--muted)]">
+          Reported amounts are not necessarily committed or disbursed capital. Where later coverage shows an uncommitted facility, unfunded instruments or a conflicting instrument type, the second-outlet check below says so. For example, $40M of Solarcentury&apos;s $80M is uncommitted, and $20M of Axian Energy&apos;s $60M is unfunded instruments.
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Stat value="$1.40bn" label="Directly transition-related, 17 deals" />
@@ -172,7 +175,7 @@ export default function EnergyCapitalFlowsReport() {
               ["Botswana", "", "", "1", "470.0"],
               ["Zimbabwe", "1", "155.5", "", ""],
               ["Kenya", "4", "85.5", "", ""],
-              ["Madagascar", "1", "34.0", "", ""],
+              ["Benin", "1", "34.0", "", ""],
               ["Ghana", "1", "18.2", "", ""],
               ["South Africa", "1", "5.6", "", ""],
               ["Regional or not placed", "4", "151.0", "", ""],

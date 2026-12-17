@@ -40,7 +40,7 @@ export function EnergyFlowsRegister({ rows }: { rows: EnergyFlowRow[] }) {
       <div className="border-b hairline bg-[color:var(--panel)] p-4 sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <p className="max-w-xl text-sm text-[color:var(--muted)]">
-            Filter the 22 counted deals. Each target opens its public Deal Intelligence record, which lists every outlet that reported it. The article link is the page our check read.
+            Filter the {rows.length} counted deals. Each target opens its public Deal Intelligence record, which lists every outlet that reported it. The article link is the page our check read.
           </p>
           <p className="font-mono text-xs text-[color:var(--dim)]" aria-live="polite">
             {shown.length} / {rows.length} deals, ${money(total)}M
@@ -119,7 +119,7 @@ export function EnergyFlowsRegister({ rows }: { rows: EnergyFlowRow[] }) {
       </div>
       {shown.length === 0 && <p className="p-8 text-center text-sm text-[color:var(--muted)]">No deals match those filters. Clear the search or choose another filter.</p>}
       <div className="border-t hairline px-4 py-3 text-xs leading-5 text-[color:var(--dim)]">
-        Confirmed means the article our check read states the same amount and names the company. It is not an official filing. Outlets is the number of distinct publishers on the record; 12 of the 22 deals have one.
+        Confirmed means the article our check read states the same amount and names the company. It is not an official filing. Outlets is the number of distinct publishers on the record; {rows.filter((r) => r.outlets === 1).length} of the {rows.length} deals have one.
       </div>
     </section>
   );

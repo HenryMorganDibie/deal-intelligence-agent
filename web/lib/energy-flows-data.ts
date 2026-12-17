@@ -31,7 +31,7 @@ export const ENERGY_FLOW_ROWS: EnergyFlowRow[] = [
     "country": "Egypt",
     "financiers": "",
     "group": "Transition",
-    "segment": "Wind and storage",
+    "segment": "Wind and battery storage",
     "article": "https://www.zawya.com/en/capital-markets/egypts-shokeir-wind-energy-signs-588mln-loan-deal-2271506",
     "outlets": 2
   },
@@ -44,7 +44,7 @@ export const ENERGY_FLOW_ROWS: EnergyFlowRow[] = [
     "country": "Egypt",
     "financiers": "ILX Funds, Commercial International Bank",
     "group": "Transition",
-    "segment": "Wind and storage",
+    "segment": "Wind and battery storage",
     "article": "https://africanminingmarket.com/amea-power-secures-usd326-million-financing-for-egypts-first-standalone-bess-projects/27874/",
     "outlets": 8
   },
@@ -106,7 +106,7 @@ export const ENERGY_FLOW_ROWS: EnergyFlowRow[] = [
     "target": "AXIAN (Benin solar plants)",
     "type": "Equity",
     "usdM": 34.0,
-    "country": "Madagascar",
+    "country": "Benin",
     "financiers": "FMO",
     "group": "Transition",
     "segment": "Solar, hydro and renewable platforms",
