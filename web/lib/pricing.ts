@@ -32,8 +32,8 @@ export const FALLBACK_CATALOG: CatalogPlan[] = [
   { id: "institutional", label: "Institutional", monthly_requests: 100000, seats: 25, self_serve: false, price_month_ngn: null, price_year_ngn: null, price_month_usd: null, price_year_usd: null, currencies: ["NGN"], model_advanced: true },
 ];
 
-/** Shown under the Pro and Team prices: early subscribers keep today's price for at least a year. */
-export const FOUNDING_NOTE = "Founding price, locked for 12 months";
+/** Shown under the Pro and Team prices; matches the pricing, billing and developers pages: early subscribers keep today's price while they stay subscribed. */
+export const FOUNDING_NOTE = "Founding price, kept while you stay subscribed";
 
 export const PLAN_FEATURES: Record<CatalogPlan["id"], { blurb: string; features: string[] }> = {
   free: {
