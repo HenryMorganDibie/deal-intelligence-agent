@@ -79,3 +79,12 @@ def test_the_borrower_is_kept_when_the_other_report_named_the_lender_as_target(k
     out = hm._reclassify_stored({keep_id: one, drop_id: two}, {})
     kept = [d for d in out.values() if not d.get("merged_into")]
     assert len(kept) == 1 and kept[0]["target"] == "AMUFERT S.A"
+
+
+def test_a_loan_already_folded_under_its_lender_regains_the_borrower():
+    from src import hosted_market as hm
+    borrower, lender = DUPLICATES[0]
+    survivor = {**lender, "id": "k", "sources": [{"url": "https://b.example/2"}]}
+    folded = {**borrower, "id": "f", "merged_into": "k", "sources": [{"url": "https://a.example/1"}]}
+    out = hm._reclassify_stored({"k": survivor, "f": folded}, {})
+    assert out["k"]["target"] == "AMUFERT S.A"

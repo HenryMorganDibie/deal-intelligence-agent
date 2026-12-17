@@ -3770,7 +3770,7 @@ def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> di
             fixed["sources"] = [*(fixed.get("sources") or []), *[s for s in prior["sources"] if s.get("url") not in known]]
         out[d["id"]] = fixed
     _restore_wrongly_excluded(existing, out)
-    _merge_stored_duplicates(visible, out)
+    _merge_stored_duplicates(visible, out, existing)
     # A record folded into another keeps its own type; when the rules now read it differently, it follows, so a hidden
     # duplicate never carries a stale type ("Terra raises $18M, opens ... facility in Ghana" as debt).
     for d in existing.values():
@@ -3810,11 +3810,23 @@ def _fund_house_name(kept: Optional[str], other: Optional[str]) -> dict:
     return out
 
 
-def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict]) -> None:
+def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict], existing: dict[str, dict] | None = None) -> None:
     """Stored records that are two reports of one transaction (deals.strong_same_report): the fuller record
     keeps both reports' sources and the other points at it. A reviewer's decision stands: a reviewed record is
     never folded into another, though an unreviewed duplicate is folded into it."""
     from collections import defaultdict as _dd
+    # A loan already folded under its lender's name takes the borrower the folded report named.
+    stored = existing or {}
+    for folded in stored.values():
+        into = folded.get("merged_into")
+        if not into or folded.get("deal_type") != "debt_financing" or into not in stored:
+            continue
+        survivor = out.get(into, stored[into])
+        if survivor.get("reviewed_on") or survivor.get("excluded") or survivor.get("merged_into"):
+            continue
+        if deals_mod._is_named_lender(survivor.get("target")) and folded.get("target") \
+                and not deals_mod._is_named_lender(folded.get("target")):
+            out[into] = {**survivor, "target": folded["target"]}
     buckets: dict[str, list[dict]] = _dd(list)
     for d in visible:
         current = out.get(d["id"], d)
