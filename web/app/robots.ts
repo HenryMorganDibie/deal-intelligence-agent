@@ -32,11 +32,12 @@ export default function robots(): MetadataRoute.Robots {
     "Claude-User",
     "PerplexityBot",
     "Perplexity-User",
-    "Googlebot",
     "GoogleOther",
-    "bingbot",
-    "Applebot",
   ];
+
+  // Search engines index the public pages the sitemap lists (/deals, /markets, ...), so they follow the same rules
+  // as every other visitor. A crawler that has its own group ignores the "*" group, so they are named in it.
+  const searchEngines = ["Googlebot", "bingbot", "Applebot"];
 
   return {
     rules: [
@@ -48,7 +49,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
       {
-        userAgent: "*",
+        userAgent: ["*", ...searchEngines],
         allow: ["/", "/shared/research/", "/api/shared-research/"],
         disallow: [
           "/admin", "/account", "/api", "/api-keys", "/companies", "/countries", "/investors",
