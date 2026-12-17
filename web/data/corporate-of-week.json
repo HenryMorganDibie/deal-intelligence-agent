@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T18:14:42.766540+00:00",
+  "updated_at": "2026-12-17T00:06:18.268606+00:00",
   "current": {
     "company": "ABC Capital Bank",
     "company_url": "/companies?name=ABC%20Capital%20Bank",
@@ -10,7 +10,7 @@
     "country": "UG",
     "sector": "banking",
     "announced": "2026-12-15",
-    "score": 59.5,
+    "score": 58.07,
     "independent_stories": 2,
     "transaction_records": 0,
     "related_events": 2,
@@ -37,9 +37,9 @@
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-09",
-    "period_end": "2026-12-15",
-    "selected_at": "2026-12-16T18:14:42.761299+00:00",
+    "period_start": "2026-12-10",
+    "period_end": "2026-12-16",
+    "selected_at": "2026-12-17T00:06:18.265709+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -51,7 +51,7 @@
         "country": "UG",
         "sector": "banking",
         "announced": "2026-12-15",
-        "score": 59.5,
+        "score": 58.07,
         "independent_stories": 2,
         "transaction_records": 0,
         "related_events": 2,
@@ -78,9 +78,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-09",
-        "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T18:14:42.761299+00:00",
+        "period_start": "2026-12-10",
+        "period_end": "2026-12-16",
+        "selected_at": "2026-12-17T00:06:18.265709+00:00",
         "selection_version": 6
       },
       {
@@ -92,7 +92,7 @@
         "country": "NG",
         "sector": "energy",
         "announced": "2026-12-15",
-        "score": 53.45,
+        "score": 52.02,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -112,9 +112,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-09",
-        "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T18:14:42.761299+00:00",
+        "period_start": "2026-12-10",
+        "period_end": "2026-12-16",
+        "selected_at": "2026-12-17T00:06:18.265709+00:00",
         "selection_version": 6
       },
       {
@@ -126,7 +126,7 @@
         "country": "NG",
         "sector": "banking",
         "announced": "2026-12-15",
-        "score": 52.4,
+        "score": 50.97,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -146,9 +146,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-09",
-        "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T18:14:42.761299+00:00",
+        "period_start": "2026-12-10",
+        "period_end": "2026-12-16",
+        "selected_at": "2026-12-17T00:06:18.265709+00:00",
         "selection_version": 6
       },
       {
@@ -160,7 +160,7 @@
         "country": "KE",
         "sector": "banking",
         "announced": "2026-12-14",
-        "score": 63.07,
+        "score": 61.64,
         "independent_stories": 8,
         "transaction_records": 0,
         "related_events": 8,
@@ -175,13 +175,6 @@
             "publisher": "Nairobi Leo",
             "title": "CBK Places ABC Bank Under Receivership",
             "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeVhseVB6WUlicmtTOTBFTzRpR3hyYmxXZXZpb0c5RnpzcUFWbDZZVVR4T3hXaXpNMEY3T1F6ZUVIMy1sNW1nQ202YndUSnRkTmVYTTdISGV1ZEdBZmhVSWdYcnV5bzJ2U2FIMjVxMlZIUGZfcTBqMEdPRFFDQlhPWXo4MUVUX1pQTEtIYnExZw?oc=5",
-            "date": "2026-12-14",
-            "kind": "corporate_event"
-          },
-          {
-            "publisher": "Watchdog Uganda",
-            "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
-            "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
             "date": "2026-12-14",
             "kind": "corporate_event"
           },
@@ -203,6 +196,13 @@
             "publisher": "Channel Africa",
             "title": "Kenya’s ABC Bank placed in receivership for 12 months",
             "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSWZZdDZ5dnNiUWN3V3VRU2dhNUNTYk1QVl9GNFVIdHdoQW11SGE1UzZJdDlGd01LTWtoNXRmYWd5VkRFc0NwX1J2SHhlekV5bm1KY0wtQWt1eEp2NzdHRG9JaUhhTl95Q19UQ2FlT1BFRnVKWHc5eklNTjduQUtEYk1pdXhiY0pVR0dXOFZqZWgwSFhTRFVwc2dQanZRazZBZngwa1ZDWQ?oc=5",
+            "date": "2026-12-14",
+            "kind": "corporate_event"
+          },
+          {
+            "publisher": "Watchdog Uganda",
+            "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
+            "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
             "date": "2026-12-14",
             "kind": "corporate_event"
           },
@@ -236,9 +236,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-09",
-        "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T18:14:42.761299+00:00",
+        "period_start": "2026-12-10",
+        "period_end": "2026-12-16",
+        "selected_at": "2026-12-17T00:06:18.265709+00:00",
         "selection_version": 6
       },
       {
@@ -250,7 +250,7 @@
         "country": "KE",
         "sector": "energy",
         "announced": "2026-12-14",
-        "score": 56.67,
+        "score": 55.24,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -270,16 +270,16 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-09",
-        "period_end": "2026-12-15",
-        "selected_at": "2026-12-16T18:14:42.761299+00:00",
+        "period_start": "2026-12-10",
+        "period_end": "2026-12-16",
+        "selected_at": "2026-12-17T00:06:18.265709+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
         "company": "Takes Over Popular Kenyan Bank",
-        "score": 47.97,
+        "score": 46.54,
         "reasons": [
           "Corporate signal: credit risk",
           "Event rule confidence: 0.78",
@@ -288,7 +288,7 @@
       },
       {
         "company": "Prudential Bank",
-        "score": 47.07,
+        "score": 45.64,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.75",
@@ -297,7 +297,7 @@
       },
       {
         "company": "Longhorn Publishers",
-        "score": 48.11,
+        "score": 46.69,
         "reasons": [
           "Corporate signal: debt restructuring",
           "Event rule confidence: 0.88",
@@ -11734,6 +11734,311 @@
         {
           "company": "Longhorn Publishers",
           "score": 48.11,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "ABC Capital Bank",
+      "company_url": "/companies?name=ABC%20Capital%20Bank",
+      "headline": "ABC Capital Bank Uganda stays open as Kenyan shareholder goes under receivership over cash shortages",
+      "deal_type": "distressed_asset",
+      "amount_usd": null,
+      "country": "UG",
+      "sector": "banking",
+      "announced": "2026-12-15",
+      "score": 58.07,
+      "independent_stories": 2,
+      "transaction_records": 0,
+      "related_events": 2,
+      "reasons": [
+        "Corporate signal: distressed asset",
+        "Event rule confidence: 0.95",
+        "2 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Pulse Uganda",
+          "title": "ABC Capital Bank Uganda stays open as Kenyan shareholder goes under receivership over cash shortages",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTkNQd0FmQWdzMXBVV2VNMTItR3c2LTBWdTFoOXd6ekxPbjV4RHkzcG04bmNOcHV4Y19oNWtTLWRVclZqTVIzZWpXZEJBdVEyOXZTd3BqMkZlWGJRRF9Rck5CTm9kN3NYdTN1NlpKZXpFYmFZaTRUbmN2Zk93S2otV1l2V0pxUThtREd5djlfeF9URnJqSnEwTlhKSQ?oc=5",
+          "date": "2026-12-15",
+          "kind": "corporate_event"
+        },
+        {
+          "publisher": "Nilepost",
+          "title": "BoU Assures ABC Capital Bank Uganda Customers as Kenyan Parent Enters Receivership",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU3VfbUFTVWRJU01xM0QwTG1qaWlTNVpSMUVXNktaWlQ1YUtycXYzakc3SGVkZmFtYlo0ZG5TTlE5bHQ4T19EUEswenNmQzVTOC03TjcxX0g4b0s0NElpRFlJRzNNOTEwTlBIOW9OVkZ5TnM4U2NnUHZiQjdXVTRCWTZiR0NmYnpobE92M0dUUlhueExxdEhlS1dvYU8xc2d1bF8wSHplcV9zMnFmZy1TWV9QRDJPXzk4a0xxRk5aY2jSAcgBQVVfeXFMUFU0bnFhYlBFY0N3TmFjZXFrdWM1aTh2U1FiMVNUb1N5OW4xSHFDX1lFOThXX0UwWFUzSklmcm1qZWhYX3FZbWRLeDVkWlU0TGtkd1VCQ1ZZTEJURTFYRUxCT2ZwQmtzVzRodlBsYkRaQ1VGR0trb3Q5Ml84bVVOZXdSSHVHei02VkhtTElPUEpaX2xCU25qZDBNaWJGV0hza0JlaHlOcXRZcEhGSU4xdmxXcGM3cmhrNE5qd1RpSzJMcERPanMtYUM?oc=5",
+          "date": "2026-12-14",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-10",
+      "period_end": "2026-12-16",
+      "selected_at": "2026-12-17T00:06:18.265709+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "ABC Capital Bank",
+          "company_url": "/companies?name=ABC%20Capital%20Bank",
+          "headline": "ABC Capital Bank Uganda stays open as Kenyan shareholder goes under receivership over cash shortages",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "UG",
+          "sector": "banking",
+          "announced": "2026-12-15",
+          "score": 58.07,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Pulse Uganda",
+              "title": "ABC Capital Bank Uganda stays open as Kenyan shareholder goes under receivership over cash shortages",
+              "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTkNQd0FmQWdzMXBVV2VNMTItR3c2LTBWdTFoOXd6ekxPbjV4RHkzcG04bmNOcHV4Y19oNWtTLWRVclZqTVIzZWpXZEJBdVEyOXZTd3BqMkZlWGJRRF9Rck5CTm9kN3NYdTN1NlpKZXpFYmFZaTRUbmN2Zk93S2otV1l2V0pxUThtREd5djlfeF9URnJqSnEwTlhKSQ?oc=5",
+              "date": "2026-12-15",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Nilepost",
+              "title": "BoU Assures ABC Capital Bank Uganda Customers as Kenyan Parent Enters Receivership",
+              "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNU3VfbUFTVWRJU01xM0QwTG1qaWlTNVpSMUVXNktaWlQ1YUtycXYzakc3SGVkZmFtYlo0ZG5TTlE5bHQ4T19EUEswenNmQzVTOC03TjcxX0g4b0s0NElpRFlJRzNNOTEwTlBIOW9OVkZ5TnM4U2NnUHZiQjdXVTRCWTZiR0NmYnpobE92M0dUUlhueExxdEhlS1dvYU8xc2d1bF8wSHplcV9zMnFmZy1TWV9QRDJPXzk4a0xxRk5aY2jSAcgBQVVfeXFMUFU0bnFhYlBFY0N3TmFjZXFrdWM1aTh2U1FiMVNUb1N5OW4xSHFDX1lFOThXX0UwWFUzSklmcm1qZWhYX3FZbWRLeDVkWlU0TGtkd1VCQ1ZZTEJURTFYRUxCT2ZwQmtzVzRodlBsYkRaQ1VGR0trb3Q5Ml84bVVOZXdSSHVHei02VkhtTElPUEpaX2xCU25qZDBNaWJGV0hza0JlaHlOcXRZcEhGSU4xdmxXcGM3cmhrNE5qd1RpSzJMcERPanMtYUM?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-10",
+          "period_end": "2026-12-16",
+          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Geregu Power",
+          "company_url": "/companies?name=Geregu%20Power",
+          "headline": "Geregu Power appoints Abubakar Ibrahim as CEO, names Mohammed Jaoji CTO",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "energy",
+          "announced": "2026-12-15",
+          "score": 52.02,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Geregu Power appoints Abubakar Ibrahim as CEO, names Mohammed Jaoji CTO",
+              "url": "https://nairametrics.com/2026/12/15/geregu-power-appoints-abubakar-ibrahim-as-ceo-names-mohammed-jaoji-cto/",
+              "date": "2026-12-15",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-10",
+          "period_end": "2026-12-16",
+          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Fidelity Bank",
+          "company_url": "/companies?name=Fidelity%20Bank",
+          "headline": "Nigeria : le bénéfice net de Fidelity Bank recule de 12,6 % sur neuf mois",
+          "deal_type": "earnings_surprise",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "banking",
+          "announced": "2026-12-15",
+          "score": 50.97,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Financial Afrik",
+              "title": "Nigeria : le bénéfice net de Fidelity Bank recule de 12,6 % sur neuf mois",
+              "url": "https://www.financialafrik.com/2026/12/15/nigeria-le-benefice-net-de-fidelity-bank-recule-de-126-sur-neuf-mois/",
+              "date": "2026-12-15",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-10",
+          "period_end": "2026-12-16",
+          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "ABC Bank",
+          "company_url": "/companies?name=ABC%20Bank",
+          "headline": "CBK Places ABC Bank Under Receivership",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "banking",
+          "announced": "2026-12-14",
+          "score": 61.64,
+          "independent_stories": 8,
+          "transaction_records": 0,
+          "related_events": 8,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "8 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairobi Leo",
+              "title": "CBK Places ABC Bank Under Receivership",
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOeVhseVB6WUlicmtTOTBFTzRpR3hyYmxXZXZpb0c5RnpzcUFWbDZZVVR4T3hXaXpNMEY3T1F6ZUVIMy1sNW1nQ202YndUSnRkTmVYTTdISGV1ZEdBZmhVSWdYcnV5bzJ2U2FIMjVxMlZIUGZfcTBqMEdPRFFDQlhPWXo4MUVUX1pQTEtIYnExZw?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "TechAfrica News",
+              "title": "Kenya Places ABC Bank Under Receivership, Appoints KDIC as Receiver",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVjZsT21QUUNJc2VJR295UWU4d19UckcyWEVQR1h4REdNZlBCaWhpcmFpSjY1WTF3bHdBQVZ5VTZRb0NvWXp6U3FqSmRXOHVHUzQ3QWV4emhTbE1hS3hhTzQxNVFmNTNJM0lmSlgtRzhfRkxhcy1ZcnMydU5ubHVEQl9pU25CLVZEQ25pUDRCcDdNSXhy?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Ethiopian Business Review",
+              "title": "Kenya’s Central Bank Puts ABC Bank Under Receivership After Lender Runs Short of Cash",
+              "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPazBVSDliSjRjejJiRVpVY1VCS2N5R2RMUHhVMGZJZUVhVENfaUFCWkdpX0ZoT3pHckJxWlNqejNHR0U1X1NGUktoZTJFYU5zai1aYllyUVI4RXAtU3pzc2d3UHFTbDR6NnA3a0pjNHByY0VMUEVrLVJBNUQwMU5KbzZTV1dWLUI2QVg4OGM4d0p6MkFJNjhRQnd5NHlQaEQyTTh6d2pwWG13OHlXSEJ0STVDU1QtZVZfUy1tc3Z3?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Channel Africa",
+              "title": "Kenya’s ABC Bank placed in receivership for 12 months",
+              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSWZZdDZ5dnNiUWN3V3VRU2dhNUNTYk1QVl9GNFVIdHdoQW11SGE1UzZJdDlGd01LTWtoNXRmYWd5VkRFc0NwX1J2SHhlekV5bm1KY0wtQWt1eEp2NzdHRG9JaUhhTl95Q19UQ2FlT1BFRnVKWHc5eklNTjduQUtEYk1pdXhiY0pVR0dXOFZqZWgwSFhTRFVwc2dQanZRazZBZngwa1ZDWQ?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Watchdog Uganda",
+              "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
+              "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Nairametrics",
+              "title": "Kenya Central Bank appoints receiver for ABC Bank over liquidity crisis",
+              "url": "https://nairametrics.com/2026/12/14/kenya-central-bank-appoints-receiver-for-abc-bank-over-liquidity-crisis/",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Kanyi Daily News",
+              "title": "Kenya appoints receiver for ABC Bank over liquidity crisis | Kanyi Daily News",
+              "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQWmxhRHZyTG1iMVBCQnVscVA5YjFUcG1ST1hjQm8xNzRTUWZ3d2V6dXhFZWN0ZWpnYS1KdjN2dVp6b1VHY05jZGpfZldnVUk0Q1JZUllfaS0tR3BYTnFLMnNXU2UtMlpSakJNcWVZSFQwdmtlZ2loYTU5TTNxRU9pMXUzZ1EteUxMMXF2RC1renFpdGZPVlZmeUZ0Wk45REZEeGJVStIBpAFBVV95cUxQWmxhRHZyTG1iMVBCQnVscVA5YjFUcG1ST1hjQm8xNzRTUWZ3d2V6dXhFZWN0ZWpnYS1KdjN2dVp6b1VHY05jZGpfZldnVUk0Q1JZUllfaS0tR3BYTnFLMnNXU2UtMlpSakJNcWVZSFQwdmtlZ2loYTU5TTNxRU9pMXUzZ1EteUxMMXF2RC1renFpdGZPVlZmeUZ0Wk45REZEeGJVSg?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "LinkedIn",
+              "title": "Inside ABC Bank’s Collapse: What We Know So Far On Monday morning, the Central Bank of Kenya announced that African Banking Corporation (ABC Bank)...",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPd1NUNDc5cHU4aDRFMVZKWkNlNW1IUFJ5R1Bkd1JIMXRwN0FsMHBHalBELW05M01LaFdQY2s1TUxlUk9xMzNvUS1odUlBdk0xd0M0VkVyVEhKckE4QVl2TzFNcUZrYVhJa2pzQ0xkbVh4dkhaOWdNM3dIbm9FRUlISkZ0MWtwNUw4Q3k0VE4za0NkQmNIXzVreUZDUjE?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Bloomberg",
+              "title": "Kenya’s ABC First Bank to Be Put Into Receivership in a Decade",
+              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVXBZRF9GRGxBR0J0RFJzeDdpanhjMXU0RnVEWDdYcEhCaE10ZmZBaUlQLVZwaVdMUC02QlVNY1N3RTVIUk1Ub3pkdFIxUjBUN3BXWW5lTFdMdUFrYTczNWRadXVfQ2FZYUpaR252YXB2dWdCNWRWU3NmQ28td2lnYnlDNnB6QTFObVhXdmIwMVZsWnBqMV83b2gxYkRQMm1LVDRlb1VIWkRQcmZoR1NzN0RUTQ?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-10",
+          "period_end": "2026-12-16",
+          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Kenya Power",
+          "company_url": "/companies?name=Kenya%20Power",
+          "headline": "Advocate asks CAK to probe Kenya Power’s electricity credit plan",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "energy",
+          "announced": "2026-12-14",
+          "score": 55.24,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Capital FM Africa",
+              "title": "Advocate asks CAK to probe Kenya Power’s electricity credit plan",
+              "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVG45QTZJS0pod0ttWFdIeWdaZnhwakoxdk5PRHJ0Wkhmb0NOdG5UNEd3ZHcxTmVncFJKUjktZFBTbElFdnFPX2NWeDJlb0ZrWklLRmxxQjhaZjFPOG9GcTAyQWxPUGhNMFN6a0Z3NXNYb1NKNTdmbjFrOWR5UEhQTVphS0ZZTkFEREc0U1hlZnFqc0E?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-10",
+          "period_end": "2026-12-16",
+          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Takes Over Popular Kenyan Bank",
+          "score": 46.54,
+          "reasons": [
+            "Corporate signal: credit risk",
+            "Event rule confidence: 0.78",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Prudential Bank",
+          "score": 45.64,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Longhorn Publishers",
+          "score": 46.69,
           "reasons": [
             "Corporate signal: debt restructuring",
             "Event rule confidence: 0.88",
