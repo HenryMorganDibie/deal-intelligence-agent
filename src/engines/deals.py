@@ -2751,27 +2751,26 @@ def _placed_in_africa(h: str, parties: Iterable[Optional[str]], publishers: Iter
 
 _PROFILE_BILLIONAIRE = re.compile(r"(?i)\bbillionaire\b")
 _UNPLACED_LARGE_USD = 100_000_000
+# A development lender, or blended or development finance, is an African-lens signal even where no country is named
+# ("British International Investment backs Allianz $1bn blended finance fund").
+_DFI_SIGNAL = re.compile(
+    r"(?i)\b(?:BII|British International Investment|IFC|EBRD|AfDB|Afreximbank|DFC|Proparco|FMO|DEG|Swedfund|Norfund|"
+    r"Finnfund|BADEA|IsDB|EIB|AFC|Africa50|development finance|blended finance)\b")
 
 
 def unplaced_foreign_exclusion(deal: dict) -> Optional[dict]:
-    """A record with no country and nothing in it that places it in Africa, that is also positively foreign: a named
-    foreign market ("UAE Fintech Sooner", "to enter the US market"), a billionaire-profile headline (the feed that
-    brought "Sun Pharma closes $11.75bn deal"), or an amount of $100M or more that nothing connects to Africa.
-    A small record with no African signal is kept, because many African deals name no country ("IFC discloses
-    $15m investment in Verod fund"); an unplaced one is not enough on its own."""
+    """A record with no country, nothing in its headline or parties that places it in Africa, and a sign that it is
+    not an African deal: a billionaire-profile headline (the feed that brought "Sun Pharma closes $11.75bn deal"), or an
+    amount of $100M or more that nothing connects to Africa. Publishers are ignored, because African outlets carry
+    foreign stories, and so is a foreign name in the headline: a Danish or European investor in an African company is
+    common. A small record with no African signal is kept ("IFC discloses $15m investment in Verod fund")."""
     if deal.get("country") or deal.get("countries"):
         return None
-    headline = _headline_proper(deal.get("headline") or "")
+    headline = _headline_proper(deal.get("headline") or "").replace("-", " ")      # "Tanzania-Zambia railway"
     parties = [deal.get(k) for k in ("target", "buyer", "seller")] + list(deal.get("investors") or [])
-    publishers = [s.get("publisher") for s in deal.get("sources") or [] if isinstance(s, dict)]
-    if not headline or _placed_in_africa(headline, parties, publishers):
+    if not headline or _placed_in_africa(headline, parties, []) or _DFI_SIGNAL.search(headline):
         return None
-    big = (deal.get("amount_usd") or 0) >= _UNPLACED_LARGE_USD
-    # "US$5.6M" and "British International Investment" are an amount and a lender, not a market; and a foreign buyer
-    # says nothing about where an acquired business is, so a named market counts only outside M&A.
-    market = re.sub(r"(?i)\bUS\s?\$|\bBritish International Investment\b|\bU\.?S\.?\s+(?:private equity|fund|investor)\b", " ", headline)
-    named_market = deal.get("deal_type") not in ("acquisition", "merger", "exit") and _FOREIGN_MARKET.search(market)
-    if named_market or _PROFILE_BILLIONAIRE.search(headline) or big:
+    if _PROFILE_BILLIONAIRE.search(headline) or (deal.get("amount_usd") or 0) >= _UNPLACED_LARGE_USD:
         return {"excluded": "reclassified: no African country or market in the report: not an African deal"}
     return None
 

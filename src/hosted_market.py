@@ -3710,7 +3710,8 @@ async def cron_confirm_deals(request: Request, limit: int = Query(30, ge=1, le=6
 
 
 _RESTORABLE_EXCLUSIONS = ("reclassified: the target is a development lender",
-                          "reclassified: the target is a government, a state or a country")
+                          "reclassified: the target is a government, a state or a country",
+                          "reclassified: no African country or market in the report:")
 
 
 def _restore_wrongly_excluded(existing: dict[str, dict], out: dict[str, dict]) -> None:
@@ -3723,6 +3724,9 @@ def _restore_wrongly_excluded(existing: dict[str, dict], out: dict[str, dict]) -
         if not isinstance(reason, str) or not reason.startswith(_RESTORABLE_EXCLUSIONS) or d.get("reviewed_on"):
             continue
         if d["id"] in out or deals_mod.not_a_deal(d.get("headline") or "", d.get("target"), d.get("deal_type")):
+            continue
+        if reason.startswith("reclassified: no African country or market in the report:") \
+                and deals_mod.unplaced_foreign_exclusion({**d, "excluded": None}):
             continue
         out[d["id"]] = {k: v for k, v in d.items() if k != "excluded"}
 
