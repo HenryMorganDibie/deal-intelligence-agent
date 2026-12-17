@@ -88,3 +88,13 @@ def test_a_loan_already_folded_under_its_lender_regains_the_borrower():
     folded = {**borrower, "id": "f", "merged_into": "k", "sources": [{"url": "https://a.example/1"}]}
     out = hm._reclassify_stored({"k": survivor, "f": folded}, {})
     assert out["k"]["target"] == "AMUFERT S.A"
+
+
+def test_folded_loans_with_no_target_do_not_break_the_repair():
+    from src import hosted_market as hm
+    borrower, lender = DUPLICATES[0]
+    survivor = {**lender, "id": "k", "target": None}
+    folded = {**borrower, "id": "f", "merged_into": "k"}
+    orphan = {**borrower, "id": "o", "target": None, "merged_into": "k"}
+    hm._reclassify_stored({"k": survivor, "f": folded, "o": orphan}, {})
+    hm._reclassify_stored({"k": {**lender, "id": "k"}, "o": orphan}, {})

@@ -3824,9 +3824,10 @@ def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict], existing
         survivor = out.get(into, stored[into])
         if survivor.get("reviewed_on") or survivor.get("excluded") or survivor.get("merged_into"):
             continue
-        if deals_mod._is_named_lender(survivor.get("target")) and folded.get("target") \
-                and not deals_mod._is_named_lender(folded.get("target")):
-            out[into] = {**survivor, "target": folded["target"]}
+        st, ft = survivor.get("target"), folded.get("target")
+        if isinstance(st, str) and isinstance(ft, str) and deals_mod._is_named_lender(st) \
+                and not deals_mod._is_named_lender(ft):
+            out[into] = {**survivor, "target": ft}
     buckets: dict[str, list[dict]] = _dd(list)
     for d in visible:
         current = out.get(d["id"], d)
@@ -3905,7 +3906,8 @@ def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict], existing
                         merged["target"] = dt
                     # One report names the lender as the target (Afreximbank) and the other the borrower
                     # (AMUFERT S.A): the borrower is the company in the deal.
-                    elif dt and deals_mod._is_named_lender(merged.get("target")) and not deals_mod._is_named_lender(dt):
+                    elif isinstance(dt, str) and isinstance(merged.get("target"), str) \
+                            and deals_mod._is_named_lender(merged["target"]) and not deals_mod._is_named_lender(dt):
                         merged["target"] = dt
                 out[keep["id"]] = merged
                 out[drop["id"]] = {**out.get(drop["id"], drop), "merged_into": keep["id"]}
