@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T00:06:18.268606+00:00",
+  "updated_at": "2026-12-17T14:33:20.299826+00:00",
   "current": {
     "company": "ABC Capital Bank",
     "company_url": "/companies?name=ABC%20Capital%20Bank",
@@ -39,7 +39,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-12-10",
     "period_end": "2026-12-16",
-    "selected_at": "2026-12-17T00:06:18.265709+00:00",
+    "selected_at": "2026-12-17T14:33:20.297287+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -80,7 +80,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-10",
         "period_end": "2026-12-16",
-        "selected_at": "2026-12-17T00:06:18.265709+00:00",
+        "selected_at": "2026-12-17T14:33:20.297287+00:00",
         "selection_version": 6
       },
       {
@@ -114,7 +114,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-10",
         "period_end": "2026-12-16",
-        "selected_at": "2026-12-17T00:06:18.265709+00:00",
+        "selected_at": "2026-12-17T14:33:20.297287+00:00",
         "selection_version": 6
       },
       {
@@ -148,7 +148,41 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-10",
         "period_end": "2026-12-16",
-        "selected_at": "2026-12-17T00:06:18.265709+00:00",
+        "selected_at": "2026-12-17T14:33:20.297287+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Cairo Poultry",
+        "company_url": "/companies?name=Cairo%20Poultry",
+        "headline": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
+        "deal_type": "insider_activity",
+        "amount_usd": null,
+        "country": "EG",
+        "sector": "agriculture",
+        "announced": "2026-12-15",
+        "score": 50.07,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "آراب فاينانس",
+            "title": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
+            "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcmZwckJCMDBwMWhtcHFWNmxxSGpqYUFZX01SejZydWpvNXJ2MGtHRUhlQ0NRazk4VnE3MUNLamtQZXNucTlxTDBQSHRDOGRUd01wU2FmaERwcERkVWdNUWpSTkZsNnVxVGFmdHFHeWxiN3A1OFZObmJYdDQ2QWtRQlUtSjhBOEtENDZKVHVTQ1NsbzBPdUhDOUt3ZmRpQ0cyZ09fNUJULUF4T3RCS3BDSXVhNEtZNjN4SW1SR2UtSl9XUm9sazVz?oc=5",
+            "date": "2026-12-15",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-10",
+        "period_end": "2026-12-16",
+        "selected_at": "2026-12-17T14:33:20.297287+00:00",
         "selection_version": 6
       },
       {
@@ -179,6 +213,13 @@
             "kind": "corporate_event"
           },
           {
+            "publisher": "Watchdog Uganda",
+            "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
+            "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
+            "date": "2026-12-14",
+            "kind": "corporate_event"
+          },
+          {
             "publisher": "TechAfrica News",
             "title": "Kenya Places ABC Bank Under Receivership, Appoints KDIC as Receiver",
             "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVjZsT21QUUNJc2VJR295UWU4d19UckcyWEVQR1h4REdNZlBCaWhpcmFpSjY1WTF3bHdBQVZ5VTZRb0NvWXp6U3FqSmRXOHVHUzQ3QWV4emhTbE1hS3hhTzQxNVFmNTNJM0lmSlgtRzhfRkxhcy1ZcnMydU5ubHVEQl9pU25CLVZEQ25pUDRCcDdNSXhy?oc=5",
@@ -196,13 +237,6 @@
             "publisher": "Channel Africa",
             "title": "Kenya’s ABC Bank placed in receivership for 12 months",
             "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSWZZdDZ5dnNiUWN3V3VRU2dhNUNTYk1QVl9GNFVIdHdoQW11SGE1UzZJdDlGd01LTWtoNXRmYWd5VkRFc0NwX1J2SHhlekV5bm1KY0wtQWt1eEp2NzdHRG9JaUhhTl95Q19UQ2FlT1BFRnVKWHc5eklNTjduQUtEYk1pdXhiY0pVR0dXOFZqZWgwSFhTRFVwc2dQanZRazZBZngwa1ZDWQ?oc=5",
-            "date": "2026-12-14",
-            "kind": "corporate_event"
-          },
-          {
-            "publisher": "Watchdog Uganda",
-            "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
-            "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
             "date": "2026-12-14",
             "kind": "corporate_event"
           },
@@ -238,45 +272,20 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-10",
         "period_end": "2026-12-16",
-        "selected_at": "2026-12-17T00:06:18.265709+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Kenya Power",
-        "company_url": "/companies?name=Kenya%20Power",
-        "headline": "Advocate asks CAK to probe Kenya Power’s electricity credit plan",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "KE",
-        "sector": "energy",
-        "announced": "2026-12-14",
-        "score": 55.24,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Capital FM Africa",
-            "title": "Advocate asks CAK to probe Kenya Power’s electricity credit plan",
-            "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVG45QTZJS0pod0ttWFdIeWdaZnhwakoxdk5PRHJ0Wkhmb0NOdG5UNEd3ZHcxTmVncFJKUjktZFBTbElFdnFPX2NWeDJlb0ZrWklLRmxxQjhaZjFPOG9GcTAyQWxPUGhNMFN6a0Z3NXNYb1NKNTdmbjFrOWR5UEhQTVphS0ZZTkFEREc0U1hlZnFqc0E?oc=5",
-            "date": "2026-12-14",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-10",
-        "period_end": "2026-12-16",
-        "selected_at": "2026-12-17T00:06:18.265709+00:00",
+        "selected_at": "2026-12-17T14:33:20.297287+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
+      {
+        "company": "Kenya Power",
+        "score": 55.24,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
       {
         "company": "Takes Over Popular Kenyan Bank",
         "score": 46.54,
@@ -292,15 +301,6 @@
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Longhorn Publishers",
-        "score": 46.69,
-        "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.88",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -11780,7 +11780,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-12-10",
       "period_end": "2026-12-16",
-      "selected_at": "2026-12-17T00:06:18.265709+00:00",
+      "selected_at": "2026-12-17T14:33:20.297287+00:00",
       "selection_version": 6,
       "companies": [
         {
@@ -11821,7 +11821,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-10",
           "period_end": "2026-12-16",
-          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selected_at": "2026-12-17T14:33:20.297287+00:00",
           "selection_version": 6
         },
         {
@@ -11855,7 +11855,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-10",
           "period_end": "2026-12-16",
-          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selected_at": "2026-12-17T14:33:20.297287+00:00",
           "selection_version": 6
         },
         {
@@ -11889,7 +11889,41 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-10",
           "period_end": "2026-12-16",
-          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selected_at": "2026-12-17T14:33:20.297287+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Cairo Poultry",
+          "company_url": "/companies?name=Cairo%20Poultry",
+          "headline": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "EG",
+          "sector": "agriculture",
+          "announced": "2026-12-15",
+          "score": 50.07,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "آراب فاينانس",
+              "title": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
+              "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcmZwckJCMDBwMWhtcHFWNmxxSGpqYUFZX01SejZydWpvNXJ2MGtHRUhlQ0NRazk4VnE3MUNLamtQZXNucTlxTDBQSHRDOGRUd01wU2FmaERwcERkVWdNUWpSTkZsNnVxVGFmdHFHeWxiN3A1OFZObmJYdDQ2QWtRQlUtSjhBOEtENDZKVHVTQ1NsbzBPdUhDOUt3ZmRpQ0cyZ09fNUJULUF4T3RCS3BDSXVhNEtZNjN4SW1SR2UtSl9XUm9sazVz?oc=5",
+              "date": "2026-12-15",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-10",
+          "period_end": "2026-12-16",
+          "selected_at": "2026-12-17T14:33:20.297287+00:00",
           "selection_version": 6
         },
         {
@@ -11920,6 +11954,13 @@
               "kind": "corporate_event"
             },
             {
+              "publisher": "Watchdog Uganda",
+              "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
+              "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
+              "date": "2026-12-14",
+              "kind": "corporate_event"
+            },
+            {
               "publisher": "TechAfrica News",
               "title": "Kenya Places ABC Bank Under Receivership, Appoints KDIC as Receiver",
               "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVjZsT21QUUNJc2VJR295UWU4d19UckcyWEVQR1h4REdNZlBCaWhpcmFpSjY1WTF3bHdBQVZ5VTZRb0NvWXp6U3FqSmRXOHVHUzQ3QWV4emhTbE1hS3hhTzQxNVFmNTNJM0lmSlgtRzhfRkxhcy1ZcnMydU5ubHVEQl9pU25CLVZEQ25pUDRCcDdNSXhy?oc=5",
@@ -11937,13 +11978,6 @@
               "publisher": "Channel Africa",
               "title": "Kenya’s ABC Bank placed in receivership for 12 months",
               "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSWZZdDZ5dnNiUWN3V3VRU2dhNUNTYk1QVl9GNFVIdHdoQW11SGE1UzZJdDlGd01LTWtoNXRmYWd5VkRFc0NwX1J2SHhlekV5bm1KY0wtQWt1eEp2NzdHRG9JaUhhTl95Q19UQ2FlT1BFRnVKWHc5eklNTjduQUtEYk1pdXhiY0pVR0dXOFZqZWgwSFhTRFVwc2dQanZRazZBZngwa1ZDWQ?oc=5",
-              "date": "2026-12-14",
-              "kind": "corporate_event"
-            },
-            {
-              "publisher": "Watchdog Uganda",
-              "title": "SHOCKWAVES IN EAST AFRICA: Central Bank of Kenya Places ABC Bank Under Receivership — What It Means for Uganda",
-              "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNMkpYUVJpT2NNamFUVjJYSEZla1ZJTVFqcV8ta1FRZWJlMUhiU0kwajJ0MjFDSXZOdzZEQlBvclFfb3JNRE1kd0FLa3VyaGdiQUYzamxtbnBSV1FQb2hKZmU4X3d2TUNxRlpoYnlOVDc1UHFSUTdicWxKSFgzYnZ3aS1JTnNjU1FzMm5ERVZjV1BuajU1bDlfeTZDODQ0ZmhhcEw1bV9UUElFcmhjQXo1UzdER2tIM0VrQ1lTREotVDl4MXFJeFZYTTZRWWN2SjhhOUtkcmkyd0NYV0pCUHFpNGsxaGFXZ0h0Rkxrb0R4SGlYNTNWaTJtY2VPa0s?oc=5",
               "date": "2026-12-14",
               "kind": "corporate_event"
             },
@@ -11979,45 +12013,20 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-10",
           "period_end": "2026-12-16",
-          "selected_at": "2026-12-17T00:06:18.265709+00:00",
-          "selection_version": 6
-        },
-        {
-          "company": "Kenya Power",
-          "company_url": "/companies?name=Kenya%20Power",
-          "headline": "Advocate asks CAK to probe Kenya Power’s electricity credit plan",
-          "deal_type": "regulatory_action",
-          "amount_usd": null,
-          "country": "KE",
-          "sector": "energy",
-          "announced": "2026-12-14",
-          "score": 55.24,
-          "independent_stories": 1,
-          "transaction_records": 0,
-          "related_events": 1,
-          "reasons": [
-            "Corporate signal: regulatory action",
-            "Event rule confidence: 0.93",
-            "1 distinct source-linked corporate event(s) found in the period",
-            "Selected from corporate-event monitoring, not the transaction headline feed"
-          ],
-          "sources": [
-            {
-              "publisher": "Capital FM Africa",
-              "title": "Advocate asks CAK to probe Kenya Power’s electricity credit plan",
-              "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVG45QTZJS0pod0ttWFdIeWdaZnhwakoxdk5PRHJ0Wkhmb0NOdG5UNEd3ZHcxTmVncFJKUjktZFBTbElFdnFPX2NWeDJlb0ZrWklLRmxxQjhaZjFPOG9GcTAyQWxPUGhNMFN6a0Z3NXNYb1NKNTdmbjFrOWR5UEhQTVphS0ZZTkFEREc0U1hlZnFqc0E?oc=5",
-              "date": "2026-12-14",
-              "kind": "corporate_event"
-            }
-          ],
-          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-          "period_start": "2026-12-10",
-          "period_end": "2026-12-16",
-          "selected_at": "2026-12-17T00:06:18.265709+00:00",
+          "selected_at": "2026-12-17T14:33:20.297287+00:00",
           "selection_version": 6
         }
       ],
       "runner_ups": [
+        {
+          "company": "Kenya Power",
+          "score": 55.24,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
         {
           "company": "Takes Over Popular Kenyan Bank",
           "score": 46.54,
@@ -12033,15 +12042,6 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.75",
-            "1 distinct source-linked corporate event(s) found in the period"
-          ]
-        },
-        {
-          "company": "Longhorn Publishers",
-          "score": 46.69,
-          "reasons": [
-            "Corporate signal: debt restructuring",
-            "Event rule confidence: 0.88",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
