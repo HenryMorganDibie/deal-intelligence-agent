@@ -917,6 +917,9 @@ def reclassify(deal: dict) -> Optional[dict]:
     if (fix := headline_sector_fix(deal)):
         parties_fix.update(fix)
         deal = {**deal, **fix}
+    if (fix := project_country_fix(deal)):
+        parties_fix.update(fix)
+        deal = {**deal, **fix}
     if (reason := unnamed_pledge(deal)):
         return {"excluded": reason}
     if (fix := facility_not_fund(deal)):
@@ -948,6 +951,28 @@ def headline_sector_fix(deal: dict) -> Optional[dict]:
     if own is not None and own.search(_DIGITAL_INFRASTRUCTURE.sub(r"\1", headline)):
         return None
     return {"sector": classify_sector(headline)}
+
+
+_OWNER_DESCRIPTOR = re.compile(r"(?i)\b(?:billionaire|tycoon|businessman|businesswoman|entrepreneur|mogul)\b")
+
+
+def project_country_fix(deal: dict) -> Optional[dict]:
+    """A deal placed in its owner's home country ("Madagascar billionaire Hassanein Hiridjee's AXIAN secures $34 million
+    for four Benin solar plants" stored in Madagascar). When the only country the headline gives before an owner
+    descriptor is the stored one, and the words after it name a different African country, the project is there."""
+    headline = deal.get("headline") or ""
+    country = deal.get("country")
+    m = _OWNER_DESCRIPTOR.search(headline)
+    if not country or not m:
+        return None
+    owner = {c.iso2 for c in countries_in_text(headline[:m.start()])}
+    project = [c.iso2 for c in countries_in_text(headline[m.end():])]
+    if country not in owner or not project or country in project:
+        return None
+    fix: dict = {"country": project[0]}
+    if isinstance(deal.get("countries"), list):
+        fix["countries"] = [project[0] if c == country else c for c in deal["countries"]]
+    return fix
 
 
 def unnamed_pledge(deal: dict) -> Optional[str]:
