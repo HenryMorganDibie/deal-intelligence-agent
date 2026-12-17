@@ -301,7 +301,8 @@ async function proxyToApi(request: NextRequest): Promise<NextResponse> {
   return NextResponse.rewrite(target, { request: { headers } });
 }
 
-const SHARED = [/^\/deals$/, /^\/deals\/[^/]+$/, /^\/markets$/, /^\/markets\/compare$/, /^\/coverage$/];
+// /deals/stablecoins is a public-only page, not a deal id: signed-in visitors must reach it too.
+const SHARED = [/^\/deals$/, /^\/deals\/(?!stablecoins$)[^/]+$/, /^\/markets$/, /^\/markets\/compare$/, /^\/coverage$/];
 const APP_ONLY = [
   /^\/api-keys$/, /^\/briefs$/, /^\/briefs\/[^/]+$/, /^\/companies$/, /^\/countries(\/[^/]+)?$/, /^\/elections(\/.*)?$/, /^\/evaluation$/,
   /^\/investors(\/[^/]+)?$/, /^\/market-briefs\/.+$/, /^\/research$/, /^\/watchlists(\/[^/]+)?$/,
