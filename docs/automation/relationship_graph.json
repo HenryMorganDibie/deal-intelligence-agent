@@ -3491,6 +3491,50 @@
     "kwazulu natal": {
       "name": "KwaZulu-Natal",
       "kind": "organization"
+    },
+    "isdb board": {
+      "name": "IsDB Board",
+      "kind": "organization"
+    },
+    "devt projects": {
+      "name": "Devt Projects",
+      "kind": "organization"
+    },
+    "ebrd axis pay": {
+      "name": "EBRD. Axis Pay",
+      "kind": "organization"
+    },
+    "abl corporation": {
+      "name": "ABL Corporation",
+      "kind": "organization"
+    },
+    "new dubai aviation hub": {
+      "name": "New Dubai Aviation Hub",
+      "kind": "organization"
+    },
+    "expand solar power access": {
+      "name": "Expand Solar Power Access",
+      "kind": "organization"
+    },
+    "expand electricity access": {
+      "name": "Expand Electricity Access",
+      "kind": "organization"
+    },
+    "ventures platform and sawari ventures": {
+      "name": "Ventures Platform and Sawari Ventures",
+      "kind": "organization"
+    },
+    "renewable energy drive": {
+      "name": "Renewable Energy Drive",
+      "kind": "organization"
+    },
+    "irancell": {
+      "name": "Irancell",
+      "kind": "organization"
+    },
+    "without american": {
+      "name": "Without American",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -12297,6 +12341,16 @@
           "title": "EBRD invests US$ 12 million in Egyptian fintech Axis",
           "publisher": "EBRD",
           "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQWpldWFkNVFHUXRaQ1FuaV9mbHFSeXFYbGZUZXlFVlFTTW1UNEFZdEc3cERkWDc2RjFDT0d4UndyeG5YOWlJRmh5MHNsVU5DRnVUMnRiVng1VnNWMlItRVBCb1N5RHVfMXVJMlhjTGRtcEtWYzZua2tZdmQ2MzNmc1ZiTng5Qkkzc2VQVEFsNmhFQm1tQ0VYdXNkbVlHdFBKWGN5LVpQcWRzVkhSVnc?oc=5"
+        },
+        {
+          "title": "EBRD invests in Egyptian fintech Axis",
+          "publisher": "Africa Private Equity News",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1MMDNtM2Z5cUtIZ0JOMFNiX1BDMzBDelk0aDlqbkQydDFZWUhBYWs2ZDR5UzE2YTJrbDNXMW4wQUpFOHQ2UUZkcmFnSzFFU0JGNU1Va2hxUDc0M0R1UTd3SXhWd3o5c3VtczlnRXh3Wi0wdXgyS2dWc005UzZuSGc?oc=5"
+        },
+        {
+          "title": "Egyptian Fintech Axis Raises $34.5 Million in Series A Funding Led by EBRD to Expand Digital Financial Services",
+          "publisher": "Tekedia",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOblhNRlRHUHFDRnBpS3FxaTJ6RWp0ZWNNT2I4VlpibmllSWEtc1lmcExGNURoTDA3cXprLTVpVTFab2NOU3d0ZjZUMmpQcHp6aDdKY3laWXBSbjVZYjh4b29hZjI3SGJqMFlLWGRta19OQ1lLZ2lwTUtwaWkxUnl1Z2Rlc2ZzeUprZEh5b3dTZmFsR0d4NTFBUHpwMUExUXgwM1BtOFBVbEhpZ05RSk0xVTlJOGpCbkFnalRLVDdoclJHLUh5ZnRidDE0TFZYS21G?oc=5"
         }
       ]
     },
@@ -12456,6 +12510,11 @@
           "title": "EBRD invests U.S.$12 million in Egyptian fintech Axis Pay",
           "publisher": "Traders Union",
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQb2d0YXc4QUdwQ3E3ZmkwWGJ4TTlZZ18zTHNCV281aUVmcmxOdjR6MmtpM0FjZ1dMeE95a0Z2UUR1aTNPVW5zZ0trcUFPUzFSOHo1MWdKUUROaDc5Qi1uNjZCZXk1QWR2TXU3NjRCQVUxNENNRS1GLWVuTHY0VWxlanJlVm5HTHZWUkswaFNMTlBHRzNWYlYxRTNMSQ?oc=5"
+        },
+        {
+          "title": "EBRD Backs Egyptian Fintech Axis Pay With $34.5m Series A to Take on Telecom Wallet Giants",
+          "publisher": "Launch Base Africa",
+          "url": "https://launchbaseafrica.com/2026/12/16/ebrd-backs-egyptian-fintech-axis-pay-with-34-5m-series-a-to-take-on-telecom-wallet-giants/?utm_source=rss&utm_medium=rss&utm_campaign=ebrd-backs-egyptian-fintech-axis-pay-with-34-5m-series-a-to-take-on-telecom-wallet-giants"
         }
       ]
     },
@@ -12470,6 +12529,11 @@
           "title": "AfDB Approves $400m Loan To Connect 7.5 Million Nigerians To Electricity",
           "publisher": "Channels TV Business",
           "url": "https://www.channelstv.com/2026/12/17/afdb-approves-400m-loan-to-connect-7-5-million-nigerians-to-electricity/"
+        },
+        {
+          "title": "AfDB Approves $400m Loan To Connect 7.5 Million Nigerians To Electricity",
+          "publisher": "Channels Television",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdUlIUnZuMjd1UE0zbDNVM3RxSmw2eFFkMWtOOE5MRjBYQUg4bUVoeDhCTU1JVEJsdExKdjNMZmVaMmVrZ0dYSFA3c0hTRDNfYVhMVmFEbDhGR3E2MlpkaW8yMU56eWN0LTZUTUdVZ1p0VmRUSEtrd0VaLTJEZi01U0MzVWV2UnE3MEZNNXlIcjgyYzMzVGVqM0dRSG0zMUdHU3pBYTc1blhDNmRNZFBz?oc=5"
         }
       ]
     },
@@ -12525,6 +12589,11 @@
         {
           "title": "IsDB Backs Nigeria’s Affordable Housing Drive with $100.55m",
           "publisher": "www.nigeriahousingmarket.com",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeWdVMWRhMFZ2QnlnYnJ0NWZrRFV3M0NrLUhFbnFEQ05jazV1SGFRWWdicjNGT25pTTFSVkFqYVRhczJmN1NCT1hsN21KTUQ2WU5aX1ZEaEdNWUttR2VjNWp4SWF4WlIwYVZ0RHMwSVJ3cnhuRlVFX2RzVUZsa0dGUFM1ekhUYV80VmFfajFwWXdvSUgxaXBYeUNn?oc=5"
+        },
+        {
+          "title": "IsDB Backs Nigeria’s Affordable Housing Drive with $100.55m",
+          "publisher": "https://www.nigeriahousingmarket.com/",
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeWdVMWRhMFZ2QnlnYnJ0NWZrRFV3M0NrLUhFbnFEQ05jazV1SGFRWWdicjNGT25pTTFSVkFqYVRhczJmN1NCT1hsN21KTUQ2WU5aX1ZEaEdNWUttR2VjNWp4SWF4WlIwYVZ0RHMwSVJ3cnhuRlVFX2RzVUZsa0dGUFM1ekhUYV80VmFfajFwWXdvSUgxaXBYeUNn?oc=5"
         }
       ]
@@ -12640,7 +12709,119 @@
           "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSnhmUGRfYkpocWNTdUdvamNrZmU1d1EwQlpBWVZEbWg3ajQ4WmtlaDJKYlhfbUxaMXJCQ093MWxsZk02b1V4V2NWMDFwYUtaZmhJN0dFVU5ENlMtRmNJTC10cU5OTV9mVkIxNU9FRjd0ZkZBTzdzTnRraWFkQll4THlINDBEMWhNR29uQWhMdw?oc=5"
         }
       ]
+    },
+    "bf7eaf0095b605703430": {
+      "id": "bf7eaf0095b605703430",
+      "from": "isdb board",
+      "to": "devt projects",
+      "type": "debt_financing",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "IsDB Board Approves US$ 1.8bn in Financing for Devt Projects in Nigeria, Other Member Countries",
+          "publisher": "ThisDay Nigeria",
+          "url": "https://www.thisdaylive.com/2026/12/17/isdb-board-approves-us-1-8bn-in-financing-for-devt-projects-in-nigeria-other-member-countries/"
+        }
+      ]
+    },
+    "0281c76380b330c30ad7": {
+      "id": "0281c76380b330c30ad7",
+      "from": "ebrd axis pay",
+      "to": "axis pay",
+      "type": "equity_funding",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "Egyptian Fintech Axis Pay Raises USD 34.5 M Series A Led By EBRD",
+          "publisher": "WeeTracker",
+          "url": "https://weetracker.com/2026/12/17/egyptian-fintech-axis-pay-raises-usd-34-5-m-series-a-led-by-ebrd/"
+        }
+      ]
+    },
+    "d3fb68fb89a0fb75228c": {
+      "id": "d3fb68fb89a0fb75228c",
+      "from": "abl corporation",
+      "to": "new dubai aviation hub",
+      "type": "equity_funding",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "Morocco’s ABL Corporation Invests $40 Million in New Dubai Aviation Hub",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObWdNNTQ3bmw4dEgxdHYzMlNVd1N3OF9rNGtVV1RWTjc2VHJyZjZhYjBGb2JyaXZOcldMMzk5MW94OXJjYkZkcEk0cmpCS0t5TFV3Rjc2ZWxpV1VCa3FtNXNEVlZRSDhoUm9nSlBXWjN6NTVubHNLeTJyemppcFdBYzBjZHgxN29IWHU3QUdxQ1FPSlMtZDFIbE9GV2dQNHByTHpkQmNTeGlITFVBbDFKMFJaR0xIazhtVlE?oc=5"
+        }
+      ]
+    },
+    "51560b816eec68b4dcd3": {
+      "id": "51560b816eec68b4dcd3",
+      "from": "afdb",
+      "to": "expand solar power access",
+      "type": "debt_financing",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "AfDB Approves $400m Loan To Expand Solar Power Access For 7.5m Nigerians",
+          "publisher": "TVC News",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQYjlGbFBsM3JTTF9QN0xoU2hqbmUxZmdqeS1IQ1FOMkpieE9BRVZwd3pEd0ZaWUViMWtHeFNuTEtyNlpTYmdNX0tNdjJKMlBaRVRCWlZpd2FQRW11eWIxUllKYWI5TnBUNHBvTDR0S21NOVdka1UxUTY5YkRsNXVHZDI4N0g1NGVsWVh1dm5sS3U2WE1jbVFKSzVPVQ?oc=5"
+        }
+      ]
+    },
+    "a86a21b8a66d7cdcb67d": {
+      "id": "a86a21b8a66d7cdcb67d",
+      "from": "afdb",
+      "to": "expand electricity access",
+      "type": "debt_financing",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "AfDB Approves $400M Loan To Expand Electricity Access For 7.5m Nigerians",
+          "publisher": "Arise News",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQSFI4SFhrSW54TzZLWjk2RlVjUkJ5dzc1Q1pqekVkVjhuSnc1SGFVRWZCSDlCMDRCM3p0WmFoQ1ZjU256YWFsZ0FJTXd5ejg2cGJWTDRqQWlrb0NhN2pXV1RvUmJUdko1bnIyaDMycDR4ckZGbGhfOEVjcGJieEVYb0VDbzNaREFkN1o5T1dLbzNnSDZIY183Ng?oc=5"
+        }
+      ]
+    },
+    "2e94454d936b4451e920": {
+      "id": "2e94454d936b4451e920",
+      "from": "ventures platform and sawari ventures",
+      "to": "bokra",
+      "type": "equity_funding",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "Ventures Platform and Sawari Ventures co-lead $7.4m round in Egypt’s Bokra",
+          "publisher": "Africa Private Equity News",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObVZvcUw2eGlLM2I0SEhGX21oSi1kNnlTcjF5cDNBcjdETGtoZE15MktOc0ZkS29zX2V6ZjhoemFTT0R2aWNvQS1wWjVkZDg4aUVya3lOdWhtbWpvQ1NzcnM1YTh1ZUhZT3lYOEltOGpOTDdjaEc1QlFINjh6TUZUb3N4Q1UzUQ?oc=5"
+        }
+      ]
+    },
+    "9b71b1be9409d569d37e": {
+      "id": "9b71b1be9409d569d37e",
+      "from": "afdb",
+      "to": "renewable energy drive",
+      "type": "debt_financing",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "AfDB Backs Nigeria’s Renewable Energy Drive With $400m Loan",
+          "publisher": "The Whistler Newspaper",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTTMwNjQxam9raEtmSnUyUDlac09yMWkxQVplU25ON0ozd2RzQVV6OTZYckx2a2lROVhhUmZjdThIZmdVU2gzUjEwNDVHSlhfYkFPUHh6U192c2JIVVh3aUpuT2R1aTdJLWR4V3h1aDNtRFl2aE12UUtTR2NpeE9hdkY4WVNydElP?oc=5"
+        }
+      ]
+    },
+    "916624f7c09ff98b12df": {
+      "id": "916624f7c09ff98b12df",
+      "from": "irancell",
+      "to": "without american",
+      "type": "acquisition",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "Irancell Bought US Tech Without American Approval, MTN Says",
+          "publisher": "Bloomberg",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQelB3bjNXVS16bmZpYjZ0V2hmRVVENzl4bmt6NTNLQ29LdVpiUF80NnRqS0VjN2N4clhwd0dCczM0YWFFS3ZueGxnRXRKRDlTU1hyZ0tPNlVpX0lSUnR2RFUzZjVkN3FxODM5U2VDZTB2RU9CQUlvTWxnT1JqeEpER2R6OUoxUzhBZTVHNThsVDNoYWdMTjVNNE1GVXJ2SDlSb1VPRjBHMWhxaTBpUHc?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-17T11:26:24.136690+00:00"
+  "updated_at": "2026-12-17T19:15:05.540990+00:00"
 }
