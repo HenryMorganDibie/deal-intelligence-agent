@@ -24,7 +24,8 @@ export default function robots(): MetadataRoute.Robots {
   ];
 
   // Permit AI search/indexing and user-initiated retrieval for public shared research,
-  // without granting access to private app areas or model-training crawlers.
+  // without granting access to private app areas or model-training crawlers. Published reports and the deal
+  // records they cite are included, so a person can ask an assistant to read a report and follow its evidence.
   const researchReaders = [
     "OAI-SearchBot",
     "ChatGPT-User",
@@ -45,7 +46,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: bulkScrapers, disallow: "/" },
       {
         userAgent: researchReaders,
-        allow: ["/shared/research/", "/api/shared-research/"],
+        allow: ["/shared/research/", "/api/shared-research/", "/reports/", "/deals/"],
         disallow: "/",
       },
       {
