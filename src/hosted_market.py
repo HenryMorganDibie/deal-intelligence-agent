@@ -3891,6 +3891,10 @@ def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict]) -> None:
                     if dt and kb and not deals_mod._is_named_lender(dt) and deals_mod._party_match(kb, dt) \
                             and not deals_mod._party_match(kb, keep.get("target")):
                         merged["target"] = dt
+                    # One report names the lender as the target (Afreximbank) and the other the borrower
+                    # (AMUFERT S.A): the borrower is the company in the deal.
+                    elif dt and deals_mod._is_named_lender(merged.get("target")) and not deals_mod._is_named_lender(dt):
+                        merged["target"] = dt
                 out[keep["id"]] = merged
                 out[drop["id"]] = {**out.get(drop["id"], drop), "merged_into": keep["id"]}
                 absorbed.add(drop["id"])

@@ -68,3 +68,14 @@ def test_the_borrower_is_kept_when_the_arranger_was_stored_as_the_target():
     out = hm._reclassify_stored({"g": a, "f": b}, {})
     kept = [d for d in out.values() if not d.get("merged_into")]
     assert len(kept) == 1 and kept[0]["target"] == "Greenwheels Africa"
+
+
+@pytest.mark.parametrize("keep_id,drop_id", [("a", "z"), ("z", "a")])
+def test_the_borrower_is_kept_when_the_other_report_named_the_lender_as_target(keep_id, drop_id):
+    from src import hosted_market as hm
+    borrower, lender = DUPLICATES[0]
+    one = {**borrower, "id": keep_id, "sources": [{"url": "https://a.example/1"}]}
+    two = {**lender, "id": drop_id, "sources": [{"url": "https://b.example/2"}, {"url": "https://b.example/3"}]}
+    out = hm._reclassify_stored({keep_id: one, drop_id: two}, {})
+    kept = [d for d in out.values() if not d.get("merged_into")]
+    assert len(kept) == 1 and kept[0]["target"] == "AMUFERT S.A"
