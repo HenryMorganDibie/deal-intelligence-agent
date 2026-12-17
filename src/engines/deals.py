@@ -3254,6 +3254,30 @@ def _late_re_report(a: dict, b: dict, gap: int) -> bool:
     return len(_headline_words(a) & _headline_words(b)) >= 2
 
 
+def _fund_vehicle_re_report(a: dict, b: dict, gap: int) -> bool:
+    """One close of a fund or funding vehicle stored once as a fund raise and once, from a later article, as the
+    company's equity round ("Sistema.bio secures USD 53 M for FarmCarbon Climate Finance Fund" in March, "Sistema.bio
+    raises $53m to make cheap clean energy affordable" in July). The same company name, a figure that agrees to within
+    two percent and is at least $10M, the same market, and no different named backers. Smaller figures are left alone,
+    because a company can raise the same small amount twice."""
+    if {a.get("deal_type"), b.get("deal_type")} != {"fund_raise", "equity_funding"} or gap > LATE_REPORT_WINDOW_DAYS:
+        return False
+    ua, ub = a.get("amount_usd"), b.get("amount_usd")
+    if not (ua and ub) or min(ua, ub) < 10_000_000 or max(ua, ub) / min(ua, ub) > 1.02:
+        return False
+    ca, cb = _report_core(a.get("target")), _report_core(b.get("target"))
+    if not ca or not cb or not (ca <= cb or cb <= ca) or not _distinctive(ca & cb):
+        return False
+    if _markets_disagree(a, b) or _stakes_differ(a, b):
+        return False
+    if _REPEAT_ISSUE.search(a.get("headline") or "") or _REPEAT_ISSUE.search(b.get("headline") or ""):
+        return False
+    ia, ib = _investor_sets(a), _investor_sets(b)
+    if ia and ib and not any(_party_match(x, y) for x in ia for y in ib):
+        return False                                    # different named backers: different closes
+    return True
+
+
 def _republished(a: dict, b: dict, gap: int) -> bool:
     """The same article indexed again under a later date: identical headline, same kind of deal, within months."""
     if gap > REPUBLISHED_WINDOW_DAYS or a.get("deal_type") != b.get("deal_type"):
@@ -3348,6 +3372,8 @@ def strong_same_report(a: dict, b: dict) -> bool:
         return True
     ma = {"acquisition", "merger", "exit"}
     ta, tb = a.get("deal_type"), b.get("deal_type")
+    if _fund_vehicle_re_report(a, b, gap):
+        return True
     if ta == tb == "fund_raise" and (verdict := _same_fund_close(a, b, gap)) is not None:
         return verdict
     if ta == tb:

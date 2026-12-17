@@ -3873,6 +3873,9 @@ def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict], existing
                 # One LP's commitment beside a fund's close: the close (the larger figure) is the deal.
                 if a.get("deal_type") == b.get("deal_type") == "fund_raise" and a.get("amount_usd") and b.get("amount_usd"):
                     keep, drop = (a, b) if a["amount_usd"] >= b["amount_usd"] else (b, a)
+                # A vehicle close and a later equity report of it: the fund close is the deal, the equity report its echo.
+                if {a.get("deal_type"), b.get("deal_type")} == {"fund_raise", "equity_funding"}:
+                    keep, drop = (a, b) if a.get("deal_type") == "fund_raise" else (b, a)
                 if drop.get("reviewed_on"):
                     continue
                 merged = deals_mod.merge(out.get(keep["id"], keep), out.get(drop["id"], drop))

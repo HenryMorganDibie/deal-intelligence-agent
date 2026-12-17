@@ -98,3 +98,24 @@ def test_folded_loans_with_no_target_do_not_break_the_repair():
     orphan = {**borrower, "id": "o", "target": None, "merged_into": "k"}
     hm._reclassify_stored({"k": survivor, "f": folded, "o": orphan}, {})
     hm._reclassify_stored({"k": {**lender, "id": "k"}, "o": orphan}, {})
+
+
+def test_fund_vehicle_close_and_its_later_equity_report_are_one_deal():
+    fund = {"deal_type": "fund_raise", "announced": "2026-03-19", "country": "KE", "sector": "agriculture", "investors": [],
+            "target": "Sistema.bio", "amount_usd": 53e6,
+            "headline": "Kenya's Sistema.bio Secures USD 53 M For FarmCarbon Climate Finance Fund"}
+    equity = {"deal_type": "equity_funding", "announced": "2026-07-07", "country": None, "sector": "energy", "investors": [],
+              "target": "Sistema.bio", "amount_usd": 53e6,
+              "headline": "Sistema.bio raises $53m to make cheap clean energy affordable for smallholder farmers across Africa"}
+    assert deals.strong_same_report(fund, equity) and deals.strong_same_report(equity, fund)
+
+
+def test_same_company_two_different_equity_sized_raises_stay_separate():
+    fund = {"deal_type": "fund_raise", "announced": "2026-03-19", "country": "KE", "investors": [], "target": "Sistema.bio",
+            "amount_usd": 53e6, "headline": "Sistema.bio launches a $53m fund"}
+    other = {"deal_type": "equity_funding", "announced": "2026-07-07", "country": "KE", "investors": [], "target": "Sistema.bio",
+             "amount_usd": 3.5e6, "headline": "Sistema.bio secures $3.5 million from Novastar Ventures"}
+    small_a = {**fund, "amount_usd": 5e6}
+    small_b = {**other, "amount_usd": 5e6}
+    assert not deals.strong_same_report(fund, other)
+    assert not deals.strong_same_report(small_a, small_b)
