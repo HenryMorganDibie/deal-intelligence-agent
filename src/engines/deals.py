@@ -1237,7 +1237,7 @@ _PATTERNS: list[tuple[str, re.Pattern]] = [(t, re.compile(p)) for t, p in [
     ("fund_raise", rf"(?P<subj>{NAME})(?:'s|’s)?(?:\s+(?i:fund|vehicle)(?:\s+[IVX\d]+)?)?{_AUX}\s+(?:announces?\s+|reaches?\s+|reached\s+|holds?\s+|hits?\s+|achieves?\s+|achieved\s+|attains?\s+)?(?:the\s+|its\s+|a\s+)?(?:\S+\s+){{0,2}}?(?i:first|final|second|third|interim|hard|\d(?:st|nd|rd|th))\s+close\b"),
     ("fund_raise", rf"(?P<subj>{NAME}){_AUX}\s+(?:closes?|closed|raises?|raised|launches?|launched|reaches?|hits?)\s+(?:its\s+|a\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?<!to\s)(?i:fund|vehicle)\b(?!\s+(?:expansion|growth|its|the))"),
     ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:lends?|lent|extends?|extended|provides?|provided|approves?|approved|grants?|granted|arranges?|signs?|signed|disburses?)\s+(?:a\s+|an\s+)?(?:\S+\s+){{0,8}}?(?i:loan|facility|credit\s+line|debt|financing|guarantee|bond)s?\s+(?:to|for)\s+(?P<obj>{NAME})"),
-    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:secures?|secured|signs?|signed|obtains?|obtained|gets?|got|receives?|received|lands?|raises?|raised|closes?|closed|issues?|issued|obtient|obtém|lève)\s+(?:a\s+|an\s+|un\s+|une\s+|um\s+)?(?:(?!(?i:opens?|opening|offices?|factory|plant|hub|and|in|at)\b)\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|(?<!equity\s)(?<!seed\s)(?<!growth\s)(?<!series\s)(?<!venture\s)financing|debt|bond|sukuk|notes|eurobond|prêt|financement|emprunt\s+obligataire|obligation|empréstimo|financiamento)s?\b(?:\s+from\s+(?P<obj>{NAME}))?(?:.{{0,30}}?\s+with\s+(?:the\s+)?(?P<with>{NAME}))?"),
+    ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:secures?|secured|signs?|signed|obtains?|obtained|gets?|got|receives?|received|lands?|snags?|nabs?|raises?|raised|closes?|closed|issues?|issued|obtient|obtém|lève)\s+(?:a\s+|an\s+|un\s+|une\s+|um\s+)?(?:(?!(?i:opens?|opening|offices?|factory|plant|hub|and|in|at)\b)\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|(?<!equity\s)(?<!seed\s)(?<!growth\s)(?<!series\s)(?<!venture\s)financing|debt|bond|sukuk|notes|eurobond|prêt|financement|emprunt\s+obligataire|obligation|empréstimo|financiamento)s?\b(?:\s+from\s+(?P<obj>{NAME}))?(?:.{{0,30}}?\s+with\s+(?:the\s+)?(?P<with>{NAME}))?"),
     ("ipo", rf"(?P<subj>{NAME}){_AUX}\s+(?:lists?|listed|debuts?|debuted|files?\s+for|launches?|prices?|priced|plans?)\s+(?:its\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?:on\s+the\s+|(?i:ipo|initial\s+public\s+offering|listing))"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:leads?|led|co-leads?|co-led|anchors?)\s+(?:a\s+|an\s+|the\s+)?(?:\S+\s+){{0,5}}?(?i:round|investment|raise)\s+(?:in|into|for)\s+(?P<obj>{NAME})"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:discloses\s+|makes\s+|announces\s+|completes\s+)?(?:proposed\s+)?(?:(?:a|an|the|its|\S*\d\S*|million|billion|m|bn|equity|strategic|minority|majority|further|follow-on)\s+){{0,4}}(?i:investment|equity\s+investment)\s+in\s+(?P<obj>{NAME})"),
@@ -1630,6 +1630,26 @@ _PROJECT_NAME = re.compile(r"^[A-Z][\w'’-]*(?:\s+[\w'’-]+)*\s+(?:Wind\s+Farm
                            r"(?:Power|Hydro(?:power)?|Gas)\s+(?:Plant|Project|Station)|Plant|Project|Port|Dam|Refinery|"
                            r"Terminal|Corridor\s+Project)$")
 _CONTROL_OF = re.compile(r"(?i)^(?:full\s+|majority\s+|minority\s+|controlling\s+)?(?:control|stake|ownership)\s+(?:of|in)\s+(?=[A-Z])")
+
+
+_BORROWER_AFTER_DESCRIPTORS = re.compile(
+    r"^(?:(?:Top|Leading|Largest|Biggest|Major|Premier)\s+)?(?:[A-Z][\w'’-]+\s+){0,2}"
+    r"(?i:lender|bank|insurer|brewer|miner|developer|operator|producer)\s+"
+    r"(?P<name>[A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,2})\s+"
+    r"(?i:snags|secures|gets|lands|nabs|obtains|receives|signs|wins)\b")
+
+
+def _borrower_after_descriptors(title: str) -> Optional[str]:
+    """The borrower of a loan headline that opens with descriptor words and a role noun ("Top Congo Lender Rawbank
+    Snags $100 Million ATF Finance Facility"), where the subject patterns found no target. A country or a descriptor
+    word is never the borrower."""
+    m = _BORROWER_AFTER_DESCRIPTORS.match(title or "")
+    if not m:
+        return None
+    name = m.group("name").strip()
+    if name.lower() in _WORLD_COUNTRIES or name.lower() in {c.name.lower() for c in COUNTRIES} or _is_description_word(name):
+        return None
+    return name
 
 
 def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = None,
@@ -2196,6 +2216,8 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         deal.update(q)
     if deal_scope.exclusion(title, deal):                # spending and unnamed raises, judged on the repaired record
         return None
+    if deal.get("deal_type") == "debt_financing" and not deal.get("target") and (named := _borrower_after_descriptors(title)):
+        deal["target"] = named                           # "Top Congo Lender Rawbank Snags $100 Million ... Facility"
     deal["id"] = deal_id(deal)
     # Last-mile invariant: a series numeral alone is never a valid fund target.
     if deal["deal_type"] == "fund_raise" and re.fullmatch(r"(?i)(?:ii|iii|iv|v|vi|vii|viii|ix|x)", str(deal.get("target") or "").strip()):
@@ -2692,7 +2714,7 @@ def _headline_proper(headline: str) -> str:
     return parts[0]
 
 
-_AFRICA_WORD = re.compile(r"(?i)\b(?:africa|african|afrique|africain\w*|áfrica|africano)\b")
+_AFRICA_WORD = re.compile(r"(?i)\b(?:africa|african|afrique|africain\w*|áfrica|africano|congo)\b")
 # A headline often leaves the market implicit ("Kitui Flour Mills to acquire Rafiki Millers"). The amount's
 # currency, or the outlet that published it, then places the story in Africa.
 _AFRICAN_CURRENCY = re.compile(

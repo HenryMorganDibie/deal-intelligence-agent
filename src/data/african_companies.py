@@ -36,7 +36,7 @@ AFRICAN_COMPANIES: dict[str, str] = {
     "Kenya Pipeline": "KE", "Eskom": "ZA", "Transnet": "ZA", "Denel": "ZA", "PRASA": "ZA", "South African Airways": "ZA",
     "Concor": "ZA", "Tongaat Hulett": "ZA", "NNPC": "NG", "Arik Air": "NG", "Nigeria Airways": "NG", "COCOBOD": "GH",
     "Ghana Cocoa Board": "GH", "TANESCO": "TZ", "Air Tanzania": "TZ", "ZESCO": "ZM", "Umeme": "UG", "UMEME": "UG",
-    "Uganda Airlines": "UG", "Sonatrach": "DZ", "Sonangol": "AO", "Gécamines": "CD", "Gecamines": "CD",
+    "Uganda Airlines": "UG", "Sonatrach": "DZ", "Sonangol": "AO", "Gécamines": "CD", "Gecamines": "CD", "Rawbank": "CD",
     "Ethiopian Airlines": "ET", "ZIMRA": "ZW", "Air Zimbabwe": "ZW",
 }
 
