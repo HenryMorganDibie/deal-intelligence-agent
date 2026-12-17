@@ -88,19 +88,6 @@ export const ENERGY_FLOW_ROWS: EnergyFlowRow[] = [
     "outlets": 1
   },
   {
-    "id": "6cf33a8dc5d629a4",
-    "announced": "2026-07-07",
-    "target": "Sistema.bio",
-    "type": "Equity",
-    "usdM": 53.0,
-    "country": "Regional or not placed",
-    "financiers": "",
-    "group": "Transition",
-    "segment": "Off-grid, mini-grid and productive use",
-    "article": "https://technext24.com/news/sistema-bio-raises-53-cheap-clean-energy/",
-    "outlets": 1
-  },
-  {
     "id": "0e94666587401a86",
     "announced": "2025-12-24",
     "target": "PowerGen",

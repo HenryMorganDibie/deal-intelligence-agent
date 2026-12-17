@@ -8,7 +8,7 @@ import { CONTACT_EMAIL } from "../../../lib/site";
 
 const TITLE = "Where the money went: disclosed financing into African energy and infrastructure";
 const DESCRIPTION =
-  "Research brief on 22 checked energy and infrastructure financing deals announced between 17 December 2025 and 17 December 2026, separating directly transition-related financing from adjacent deals. Method, limits and every source included.";
+  "Research brief on 21 checked energy and infrastructure financing deals announced between 17 December 2025 and 17 December 2026, separating directly transition-related financing from adjacent deals. Method, limits and every source included.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | Deal Intelligence`,
@@ -62,7 +62,7 @@ function Table({ head, rows, right = [] }: { head: string[]; rows: ReactNode[][]
 const SEGMENTS: [string, number, number][] = [
   ["Wind and storage", 914, 2],
   ["Solar, hydro and renewable platforms", 434.2, 10],
-  ["Off-grid, mini-grid and productive use", 98.05, 5],
+  ["Off-grid, mini-grid and productive use", 45.05, 4],
   ["Hydrogen research", 5.6, 1],
 ];
 
@@ -86,20 +86,20 @@ export default function EnergyCapitalFlowsReport() {
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{TITLE}</h1>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Author</dt><dd>Deal Intelligence research, Deal Intelligence</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Published</dt><dd>17 December 2026, version 2</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Published</dt><dd>17 December 2026, version 3</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Coverage</dt><dd>Announcements from 17 December 2025 to 17 December 2026</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Access</dt><dd>Free to read, no account needed</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Proposal for discussion, not endorsed by any third party</dd></div>
         </dl>
 
         <p className="lede mt-8 max-w-3xl">
-          We counted 22 energy and infrastructure financing deals with a checked amount, worth $3.29 billion. Only 44% of that value, $1.45 billion across 18 deals, went to directly energy-transition projects. The other 56% sits in four adjacent deals.
+          We counted 21 energy and infrastructure financing deals with a checked amount, worth $3.24 billion. Only 43% of that value, $1.40 billion across 17 deals, went to directly energy-transition projects. The other 57% sits in four adjacent deals.
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat value="$1.45bn" label="Directly transition-related, 18 deals" />
+          <Stat value="$1.40bn" label="Directly transition-related, 17 deals" />
           <Stat value="$1.84bn" label="Adjacent energy and infrastructure, 4 deals" />
-          <Stat value="63%" label="of transition dollars in two Egyptian deals" />
-          <Stat value="$25.5M" label="Median transition deal" />
+          <Stat value="65%" label="of transition dollars in two Egyptian deals" />
+          <Stat value="$20.0M" label="Median transition deal" />
         </div>
         <p className="mt-4 text-xs text-[color:var(--dim)]">
           This brief reports disclosed deals only and is not investment advice. Every figure traces to a record you can open below.
@@ -110,7 +110,7 @@ export default function EnergyCapitalFlowsReport() {
             How is disclosed capital split between directly transition-related and adjacent energy and infrastructure financing across Africa, by instrument, deal size, country and financier, and what does that split imply for energy-transition policy and capital mobilisation?
           </p>
           <p>
-            The brief answers the first half descriptively from a sample of 22 deals. It poses the second half as hypotheses and says what further evidence would test them. It does not claim conclusions the data cannot support.
+            The brief answers the first half descriptively from a sample of 21 deals. It poses the second half as hypotheses and says what further evidence would test them. It does not claim conclusions the data cannot support.
           </p>
         </Part>
 
@@ -122,7 +122,7 @@ export default function EnergyCapitalFlowsReport() {
             head={["Group", "Included", "Deals", "$M"]}
             right={[2, 3]}
             rows={[
-              [<b key="a">Directly transition-related</b>, "Wind, solar, hydropower and battery storage projects or platforms, mini-grids and off-grid solar, solar irrigation, biogas and hydrogen localisation", "18", "1,451.9"],
+              [<b key="a">Directly transition-related</b>, "Wind, solar, hydropower and battery storage projects or platforms, mini-grids and off-grid solar, solar irrigation, biogas and hydrogen localisation", "17", "1,398.9"],
               [<b key="b">Adjacent</b>, "Heirs Energies (diversified energy holding, the record does not split fossil and renewable use), Levene Energy (finance for a stake in Axxela, use not stated as transition), Jindal Power Botswana (press describe a 700 MW coal-fired plant), Lobito Corridor (rail, transport infrastructure)", "4", "1,837.0"],
             ]}
           />
@@ -133,9 +133,9 @@ export default function EnergyCapitalFlowsReport() {
 
         <Part id="findings" title="What the transition financing looks like">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">Two deals carry it.</b> Shokeir Wind ($588M) and AMEA Power battery storage ($326M), both in Egypt, are 63% of transition dollars. Without them the other 16 deals total about $538 million.</li>
-            <li><b className="text-[color:var(--text)]">Debt is most of the value, equity most of the deals.</b> Debt is $1,087M across 7 deals (75% of dollars). Equity is $364.9M across 11 deals, with a median of $18.2M.</li>
-            <li><b className="text-[color:var(--text)]">Off-grid and productive-use energy is small in dollars.</b> Five deals total about $98 million.</li>
+            <li><b className="text-[color:var(--text)]">Two deals carry it.</b> Shokeir Wind ($588M) and AMEA Power battery storage ($326M), both in Egypt, are 65% of transition dollars. Without them the other 15 deals total about $485 million.</li>
+            <li><b className="text-[color:var(--text)]">Debt is most of the value, equity most of the deals.</b> Debt is $1,087M across 7 deals (78% of dollars). Equity is $311.9M across 10 deals, with a median of $14.1M. The Afrochine Smelting deal is stored as equity, but press describe it as lender facilities, so the debt share is likely understated (see the second-outlet check).</li>
+            <li><b className="text-[color:var(--text)]">Off-grid and productive-use energy is small in dollars.</b> Four deals total about $45 million.</li>
             <li><b className="text-[color:var(--text)]">Nigeria total is mostly adjacent.</b> Of $848M, $814M is the Heirs and Levene deals. Its transition deals are a mini-grid operator and Renewvia, totalling $34M.</li>
           </ul>
           <h3 className="h3 pt-2 text-[color:var(--text)]">By segment (transition deals only)</h3>
@@ -164,7 +164,7 @@ export default function EnergyCapitalFlowsReport() {
               ["Madagascar", "1", "34.0", "", ""],
               ["Ghana", "1", "18.2", "", ""],
               ["South Africa", "1", "5.6", "", ""],
-              ["Regional or not placed", "5", "204.0", "", ""],
+              ["Regional or not placed", "4", "151.0", "", ""],
             ]}
           />
           <p className="text-xs text-[color:var(--dim)]">
@@ -191,7 +191,7 @@ export default function EnergyCapitalFlowsReport() {
             ]}
           />
           <p>
-            All four adjacent deals name a financier, while 8 of the 18 transition deals name none. The three largest named financiers by deal value sit on adjacent deals. Development finance institutions (FMO, BII, IFC) appear on transition deals of $10 million to $80 million. Because nearly half the transition records name no financier, participation there is understated.
+            All four adjacent deals name a financier, while 7 of the 17 transition deals name none. The three largest named financiers by deal value sit on adjacent deals. Development finance institutions (FMO, BII, IFC) appear on transition deals of $10 million to $80 million. Because more than four in ten transition records name no financier, participation there is understated.
           </p>
         </Part>
 
@@ -199,15 +199,15 @@ export default function EnergyCapitalFlowsReport() {
           <p>These are questions the sample raises. None is a finding.</p>
           <ol className="list-decimal space-y-2 pl-5">
             <li><b className="text-[color:var(--text)]">Concentration.</b> Disclosed transition debt may be concentrated in a few utility-scale projects in few markets. A longer series would show whether Egypt lead persists or reflects two unusually large deals.</li>
-            <li><b className="text-[color:var(--text)]">A mid-size debt gap.</b> Only four transition debt deals fall between $10 million and $80 million (Solarcentury, Axian Energy, Anzana, SunCulture), against ten equity rounds below $60 million. If this holds over time, policy that lowers risk or standardises documentation for mid-size distributed projects is one place capital mobilisation could be tested.</li>
-            <li><b className="text-[color:var(--text)]">Visibility.</b> Financier names are missing on 8 of 18 transition deals. Disclosure of who finances transition projects could be a transparency question in its own right.</li>
+            <li><b className="text-[color:var(--text)]">A mid-size debt gap.</b> Only four transition debt deals fall between $10 million and $80 million (Solarcentury, Axian Energy, Anzana, SunCulture), against nine equity rounds below $60 million. If this holds over time, policy that lowers risk or standardises documentation for mid-size distributed projects is one place capital mobilisation could be tested.</li>
+            <li><b className="text-[color:var(--text)]">Visibility.</b> Financier names are missing on 7 of 17 transition deals. Disclosure of who finances transition projects could be a transparency question in its own right.</li>
             <li><b className="text-[color:var(--text)]">Adjacent flows may crowd the headline.</b> Over half of disclosed dollars went to deals that are not directly transition-related. Whether any of that finances transition components, such as gas as a bridge or rail for mineral supply chains, cannot be seen from announcements.</li>
           </ol>
           <h3 className="h3 pt-2 text-[color:var(--text)]">What this data cannot establish</h3>
           <ul className="list-disc space-y-1 pl-5">
             <li>Causes, or whether any financing mobilised additional private capital. We do not record guarantees, concessional terms or blended structures.</li>
             <li>Totals. Public budgets, undisclosed deals and bank balance-sheet lending are outside the sample.</li>
-            <li>Trends. Twelve months and 22 deals show lumpy flows, not a trajectory.</li>
+            <li>Trends. Twelve months and 21 deals show lumpy flows, not a trajectory.</li>
             <li>Use of proceeds. Classification relies on headlines and articles.</li>
           </ul>
           <h3 className="h3 pt-2 text-[color:var(--text)]">What would test these hypotheses</h3>
@@ -240,7 +240,7 @@ export default function EnergyCapitalFlowsReport() {
             head={["Status", "Records", "With an amount", "Reported $M", "Why it is not counted"]}
             right={[1, 2, 3]}
             rows={[
-              [<b key="c">Confirmed (counted)</b>, "22", "22", "3,288.9", "The article states the same amount and names the company, after the screen described below."],
+              [<b key="c">Confirmed (counted)</b>, "21", "21", "3,235.9", "The article states the same amount and names the company, after the screen described below."],
               ["Conflict", "11", "9", "5,174.1", "The article contradicts the stored amount, target or deal type. Needs review."],
               ["Unreadable", "11", "10", "1,416.4", "The article could not be read."],
               ["Not yet checked", "5", "5", "938.1", "The check has not run."],
@@ -248,14 +248,35 @@ export default function EnergyCapitalFlowsReport() {
             ]}
           />
           <p>
-            Confirmed is a check against the article behind the record, not against an official filing or a second independent outlet. Corroboration is counted separately: $2.24 billion across 10 deals was reported by two or more outlets, and $1.05 billion across 12 deals rests on a single outlet. The register shows the count for every deal. Jindal Power amount of $470 million appears in 13 outlets, but press coverage found by search describes a larger programme, so treat it as reported and not verified by the lenders.
+            Confirmed is a check against the article behind the record, not against an official filing or a second independent outlet. Corroboration is counted separately: $2.24 billion across 10 deals was reported by two or more outlets, and $0.99 billion across 11 deals rests on a single outlet. The register shows the count for every deal. Jindal Power amount of $470 million appears in 13 outlets, but press coverage found by search describes a larger programme, so treat it as reported and not verified by the lenders.
+          </p>
+        </Part>
+
+        <Part id="second-outlets" title="Second-outlet check on single-outlet deals">
+          <p>
+            We ran a targeted backfill for the single-outlet deals, which added no outlets to our database. We then searched the web for the largest of them. The coverage found is listed here, with each difference from our record. These links came from search results. We have not added these reports to the database or checked them against filings, and the figures in this brief stay as the database holds them.
+          </p>
+          <Table
+            head={["Deal", "Further coverage found by search", "What it shows"]}
+            rows={[
+              [<b key="Lobit">Lobito Corridor, $553M</b>, <><a className="text-verified hover:underline" href="https://www.engineeringnews.co.za/article/us-agency-consortium-sign-553m-loan-for-angola-railway-revamp-2025-12-18" target="_blank" rel="noopener noreferrer">Engineering News</a>, <a className="text-verified hover:underline" href="https://www.miningweekly.com/article/us-agency-consortium-sign-553m-loan-for-angola-railway-revamp-2025-12-18" target="_blank" rel="noopener noreferrer">Mining Weekly</a>, <a className="text-verified hover:underline" href="https://clubofmozambique.com/news/us-agency-consortium-sign-553-million-loan-for-angola-railway-revamp/" target="_blank" rel="noopener noreferrer">Club of Mozambique</a>, <a className="text-verified hover:underline" href="https://www.intellinews.com/angola-s-lobito-atlantic-railway-secures-753mn-loan-from-south-african-us-financial-institutions-417773/" target="_blank" rel="noopener noreferrer">bne IntelliNews</a>, <a className="text-verified hover:underline" href="https://www.dfc.gov/media/press-releases/dfc-announces-investments-supporting-development-along-lobito-corridor" target="_blank" rel="noopener noreferrer">US DFC press release</a></>, "Coverage names the US International Development Finance Corporation as lender of a 15-year senior secured loan to the Lobito Atlantic Railway consortium, alongside a separate $200M facility from the Development Bank of Southern Africa, a $753M package in total. Our record counts the $553M only and names the lender as the US government."],
+              [<b key="Afroc">Afrochine Smelting, $155.5M</b>, <><a className="text-verified hover:underline" href="https://news.metal.com/newscontent/104160239-smm-chromium-flash-afrochine-secures-us1555-million-financing-for-115-mw-solar-project" target="_blank" rel="noopener noreferrer">SMM</a>, <a className="text-verified hover:underline" href="https://www.greenbuildingafrica.co.za/ferrochrome-producer-in-zimbabwe-secures-us155-5-million-financing-for-115mw-selous-solar-project/" target="_blank" rel="noopener noreferrer">Green Building Africa</a>, <a className="text-verified hover:underline" href="https://www.heraldonline.co.zw/energy-drive-gets-115mw-boost/" target="_blank" rel="noopener noreferrer">The Herald</a></>, "Coverage describes three facilities: a $87.5M long-term loan managed by the Trade and Development Bank, a $65M bridge from Sinohydro Leasing International and $3M backed by Old Mutual through FBC. Our record types the deal as equity. Counted as debt, transition debt would be $1,242.5M across 8 deals and transition equity $156.4M across 9 deals. The figures in this brief keep the stored type."],
+              [<b key="Solar">Solarcentury Africa, $80M</b>, <><a className="text-verified hover:underline" href="https://solarquarter.com/2026/06/15/fmo-backs-solarcentury-africa-with-80-million-to-expand-solar-power-across-southern-africa/" target="_blank" rel="noopener noreferrer">SolarQuarter</a>, <a className="text-verified hover:underline" href="https://www.techinafrica.com/fmo-backs-solarcentury-africa-with-80-million-solar-financing-package/" target="_blank" rel="noopener noreferrer">Tech In Africa</a>, <a className="text-verified hover:underline" href="https://innovation-village.com/fmo-prepares-80-million-financing-for-solarcentury-africa-to-boost-renewable-energy-in-southern-africa/" target="_blank" rel="noopener noreferrer">Innovation Village</a>, <a className="text-verified hover:underline" href="https://www.fmo.nl/project-detail/66184" target="_blank" rel="noopener noreferrer">FMO project page</a></>, "Coverage and FMO's own page describe $40M committed and a further $40M uncommitted, with the investment in contracting, subject to FMO's final decision. Our record counts the full $80M as financing."],
+              [<b key="Axian">Axian Energy, $60M</b>, <><a className="text-verified hover:underline" href="https://mcbgroup.com/news/article/axian-energy-secures-usd-60-million-financing-facility-with-mcb" target="_blank" rel="noopener noreferrer">MCB Group</a>, <a className="text-verified hover:underline" href="https://mercomindia.com/renewable-energy-developer-axian-energy-secures-60-million" target="_blank" rel="noopener noreferrer">Mercom India</a>, <a className="text-verified hover:underline" href="https://techmoran.com/?p=227870" target="_blank" rel="noopener noreferrer">TechMoran</a>, <a className="text-verified hover:underline" href="https://www.financialafrik.com/2026/06/16/axian-energy-securise-un-financement-de-60-millions-de-dollars-aupres-de-mcb-pour-accelerer-son-expansion-en-afrique/" target="_blank" rel="noopener noreferrer">Financial Afrik</a></>, "Coverage names Mauritius Commercial Bank as lender of a facility made up of a $40M three-year revolving credit line and $20M of unfunded instruments. Our record types it as debt and names no financier."],
+            ]}
+          />
+          <p>
+            Sistema.bio ($53M) was counted in an earlier version of this brief as an energy equity deal. Coverage dates the close to 17 March 2026 and describes the first close of FarmCarbon, a carbon finance vehicle led by BNP Paribas Asset Management Alts with British International Investment and Shell Foundation (<a className="text-verified hover:underline" href="https://nextbillion.net/news/press-release-sistema-bio-raises-53-million-to-launch-farmcarbon-an-innovative-funding-vehicle-aimed-at-expanding-climate-finance/" target="_blank" rel="noopener noreferrer">NextBillion</a>, <a className="text-verified hover:underline" href="https://www.techinafrica.com/sistema-bio-closes-53-million-for-farmcarbon-climate-finance-vehicle/" target="_blank" rel="noopener noreferrer">Tech In Africa</a>, <a className="text-verified hover:underline" href="https://weetracker.com/2026/03/19/sistema-bio-53m-farmcarbon-climate-finance/" target="_blank" rel="noopener noreferrer">WeeTracker</a>). Our two records of it are now merged into one fund raise, so it is no longer counted here.
+          </p>
+          <p className="text-xs text-[color:var(--dim)]">
+            The other single-outlet deals (PowerGen, AXIAN Energy $1M, LMI Holdings, Wits, AXIAN Benin solar, the mini-grid operator and Miale Solar) were not searched.
           </p>
         </Part>
 
         <Part id="method" title="Methodology and limitations">
           <ul className="list-disc space-y-2 pl-5">
             <li><b className="text-[color:var(--text)]">Scope.</b> Equity and debt transactions tagged energy or infrastructure, announced 17 December 2025 to 17 December 2026, with a stated amount, after removing merged duplicates and records excluded at ingest.</li>
-            <li><b className="text-[color:var(--text)]">Rules applied at ingest.</b> Loans where a lender is the only named party, unnamed pledges of $1 billion or more, and records whose sector came from the article body rather than the headline were reclassified before this brief was written.</li>
+            <li><b className="text-[color:var(--text)]">Rules applied at ingest.</b> Loans where a lender is the only named party, unnamed pledges of $1 billion or more, records whose sector came from the article body rather than the headline, and a fund or vehicle close reported again later as a company equity round (Sistema.bio, $53M) were reclassified or merged before this brief was written.</li>
             <li><b className="text-[color:var(--text)]">Left out by hand.</b> ARM-Harith ($200M, a fundraising target and not capital deployed), Sintana Energy and Invictus Energy (oil and gas exploration), Okra ($7M, sector not verified) and Africa50 ($50M for early-stage project development, headline names no sector).</li>
             <li><b className="text-[color:var(--text)]">Disclosed deals only.</b> Undisclosed amounts, government budgets and unreported private placements are missing, so totals understate real flows.</li>
             <li><b className="text-[color:var(--text)]">Coverage.</b> Records come from public news and press releases, with better coverage of English-language and Nigerian, Kenyan, South African and Egyptian reporting than of Francophone and Lusophone markets.</li>
@@ -277,7 +298,7 @@ export default function EnergyCapitalFlowsReport() {
             <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Research collaboration: energy capital flows brief")}`} className="text-sm text-verified hover:underline">{CONTACT_EMAIL}</a>
           </div>
           <p className="mt-8 text-xs leading-5 text-[color:var(--dim)]">
-            Suggested citation: Deal Intelligence (2026). {TITLE}. Research brief, version 2, 17 December 2026. deal-intelligence.app/reports/african-energy-capital-flows
+            Suggested citation: Deal Intelligence (2026). {TITLE}. Research brief, version 3, 17 December 2026. deal-intelligence.app/reports/african-energy-capital-flows
           </p>
         </section>
       </Container>
