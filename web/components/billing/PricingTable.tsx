@@ -76,9 +76,6 @@ export function PricingTable({ catalog, current = null, onChoose, busy = null, r
                   {" "}Billed in naira; your bank converts it.
                 </p>
               ) : null}
-              {yearly && price ? (
-                <p className="mt-1 text-xs text-[color:var(--dim)]">{money(Math.round((price / 12) * 100) / 100, currency)} a month, billed yearly</p>
-              ) : null}
               <ul className="mt-5 flex-1 space-y-2 text-sm">
                 {info?.features.map((f) => <li key={f} className="flex gap-2"><span aria-hidden className="text-verified">✓</span>{f}</li>)}
               </ul>
