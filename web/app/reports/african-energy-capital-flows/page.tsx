@@ -92,6 +92,12 @@ export default function EnergyCapitalFlowsReport() {
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Proposal for discussion, not endorsed by any third party</dd></div>
         </dl>
 
+        <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
+          <a className="btn" href="/reports/african-energy-capital-flows-v3.pdf" download>Download PDF, version 3</a>
+          <a className="text-verified hover:underline" href="/reports/african-energy-capital-flows-v3.csv" download>Download the 21-deal register as CSV</a>
+        </p>
+        <p className="mt-2 text-xs text-[color:var(--dim)]">The PDF and CSV are fixed at version 3, 17 December 2026. The CSV carries each deal&apos;s record link and the article we read.</p>
+
         <p className="lede mt-8 max-w-3xl">
           We counted 21 energy and infrastructure financing deals with a checked amount, worth $3.24 billion. Only 43% of that value, $1.40 billion across 17 deals, went to directly energy-transition projects. The other 57% sits in four adjacent deals.
         </p>
