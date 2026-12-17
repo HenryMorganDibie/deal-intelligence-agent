@@ -71,13 +71,25 @@ export default function EnergyCapitalFlowsReport() {
   return (
     <PublicPage>
       <Container className="max-w-4xl pb-24 pt-16 sm:pt-24">
-        <p className="eyebrow">Deal Intelligence research brief</p>
+        <div className="rounded-2xl border hairline bg-[color:var(--panel)] p-6 sm:p-8">
+          <p className="eyebrow">Proposed research collaboration</p>
+          <p className="mt-4 font-mono text-sm uppercase tracking-[0.14em] text-[color:var(--muted)]">Deal Intelligence × Energy Transition Africa</p>
+          <p className="h2 mt-3 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">African Energy and Infrastructure Capital Flows, 2026</p>
+          <p className="lede mt-4 max-w-2xl">
+            A proposed research initiative examining financing flows, investor participation and capital allocation across Africa energy and infrastructure markets.
+          </p>
+          <p role="note" className="mt-6 rounded-lg border border-[color:var(--line-strong)] px-4 py-3 text-xs leading-5 text-[color:var(--muted)]">
+            <b className="text-[color:var(--text)]">Status: proposal for discussion.</b> Prepared by Deal Intelligence. Energy Transition Africa has not reviewed, endorsed or approved this document, and no partnership or agreement exists. The brief below is Deal Intelligence work, and the pairing of names describes the collaboration we are proposing.
+          </p>
+        </div>
+        <p className="eyebrow mt-14">Deal Intelligence research brief</p>
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{TITLE}</h1>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Author</dt><dd>Deal Intelligence research, Deal Intelligence</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Published</dt><dd>17 December 2026, version 2</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Coverage</dt><dd>Announcements from 17 December 2025 to 17 December 2026</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Access</dt><dd>Free to read, no account needed</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Proposal for discussion, not endorsed by any third party</dd></div>
         </dl>
 
         <p className="lede mt-8 max-w-3xl">
