@@ -685,6 +685,12 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
     # finance whatever purpose or programme the headline goes on to name.
     if _MULTILATERAL_TO_COUNTRY.search(h):
         return "a multilateral loan to a country, not a company transaction"
+    # Officials touring a site "to assess investment" report no transaction; a headline that also names an amount is
+    # left to the deal patterns.
+    if re.search(r"(?i)^(?:mps?|ministers?|lawmakers|legislators|senators|delegations?|officials|governors?|committee)\b"
+                 r"[^.]{0,50}\b(?:visits?|tours?|inspects?)\b", h) \
+            and not re.search(r"(?i)(?:\$|€|£|\busd\b)\s?\d|\b\d[\d.,]*\s?(?:m|bn|mn|million|billion)\b", h):
+        return "an official visit or inspection, not a transaction"
     if re.search(r"(?i)\bcabinet\s+approves\b[^.]{0,60}\bloan\b|\bobtient\s+de\s+l['’]\s*[ée]tat\b", h):
         return "a state loan approval, not a private-market transaction"
     if re.search(r"(?i)\b(?:investment\s+ambition|prize\s+pool|plans?\s+\d[\d,]*\s?mw\s+power\s+intervention)\b", h):
