@@ -3237,6 +3237,35 @@ def _buyer_through_its_owner(a: dict, b: dict, gap: int) -> bool:
     return False
 
 
+def _same_facility(a: dict, b: dict, gap: int) -> bool:
+    """One loan reported under two names: the lender, the project company or the sponsor as the target ("Afreximbank" and
+    "AMUFERT" for one $1.45bn financing). The figure must agree to within half a percent, the reports fall within a
+    week, and the market and sector do not disagree. Then either a party ties them (one record's target is the other's
+    buyer or investor, or they share an investor) or the figure is $100M or more, in one sector, and nothing contradicts it. Two
+    facilities of the same size from different lenders ("NEXIM and Afreximbank" against "Sterling Bank and Proparco",
+    each $30M) have no party in common and stay separate."""
+    if a.get("deal_type") != "debt_financing" or b.get("deal_type") != "debt_financing" or gap > 7:
+        return False
+    ua, ub = a.get("amount_usd"), b.get("amount_usd")
+    if not ua or not ub or min(ua, ub) < 10_000_000 or abs(ua - ub) / max(ua, ub) > 0.005:
+        return False
+    if _markets_disagree(a, b):
+        return False
+    if a.get("country") and b.get("country") and a["country"] != b["country"]:
+        return False
+    backers = lambda d: [n for n in (d.get("investors") or []) + [d.get("buyer")] if n and not _junk_party(n)]
+    ba, bb = backers(a), backers(b)
+    tied = (any(_party_match(a.get("target"), n) for n in bb) or any(_party_match(b.get("target"), n) for n in ba)
+            or any(_party_match(x, y) for x in ba for y in bb))
+    if tied:
+        return True
+    if ba and bb:
+        return False                     # each names lenders and they differ: two facilities
+    if a.get("sector") and b.get("sector") and a["sector"] != b["sector"]:
+        return False
+    return min(ua, ub) >= 100_000_000
+
+
 def strong_same_report(a: dict, b: dict) -> bool:
     try:
         gap = abs((date.fromisoformat(a["announced"][:10]) - date.fromisoformat(b["announced"][:10])).days)
@@ -3267,6 +3296,8 @@ def strong_same_report(a: dict, b: dict) -> bool:
         if ua1 and ub1 and max(ua1, ub1) / min(ua1, ub1) <= 1.02 and not _junk_party(a.get("buyer")) \
                 and not _junk_party(b.get("buyer")) and _party_match(a.get("buyer"), b.get("buyer")):
             return True                  # "Afreximbank backs Nigerian Exporters with $30m" = its $30m NEXIM facility
+    if ta == tb == "debt_financing" and _same_facility(a, b, gap):
+        return True
     ca, cb = _report_core(a.get("target")), _report_core(b.get("target"))
     alias = abbreviates(a.get("target"), b.get("target")) or abbreviates(b.get("target"), a.get("target"))
     if not alias and (not ca or not cb or not (ca <= cb or cb <= ca) or not _distinctive(ca & cb)):

@@ -3883,6 +3883,14 @@ def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict]) -> None:
                     merged["target"] = drop.get("target")        # the borrower over who the facility is for
                 if keep.get("deal_type") == drop.get("deal_type") == "fund_raise":
                     merged.update(_fund_house_name(merged.get("target"), drop.get("target")))
+                # A loan stored once under its borrower and once under the party that reported it as the lender or the
+                # arranger ("Africa Go Green Fund" for Greenwheels Africa's debt): the borrower is the one the other
+                # record names as its buyer, unless that party is itself a named lender.
+                if keep.get("deal_type") == drop.get("deal_type") == "debt_financing":
+                    dt, kb = drop.get("target"), keep.get("buyer")
+                    if dt and kb and not deals_mod._is_named_lender(dt) and deals_mod._party_match(kb, dt) \
+                            and not deals_mod._party_match(kb, keep.get("target")):
+                        merged["target"] = dt
                 out[keep["id"]] = merged
                 out[drop["id"]] = {**out.get(drop["id"], drop), "merged_into": keep["id"]}
                 absorbed.add(drop["id"])
