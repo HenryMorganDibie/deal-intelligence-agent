@@ -335,9 +335,12 @@ def test_government_borrower_is_excluded_and_lender_borrowers_stay():
     for target, headline in (("Africa Finance Corporation", "Africa Finance Corp raises record $2 billion syndicated loan"),
                              ("Afreximbank", "Afreximbank backs Tanzanian SMEs with $10m export finance facility"),
                              ("Afreximbank", "China Development Bank Provides $400 Million Loan Facility to Afreximbank for African SMEs"),
-                             ("AfDB", "AfDB signs R82bn loan to ease Africa’s fertiliser and energy crisis"),
                              ("Afreximbank", "RBZ Working With Afreximbank To Get US$500 million Nostro Stabilisation")):
         assert _fix(target, headline) is None, headline
+
+
+def test_lender_programme_with_no_borrower_is_excluded():
+    assert "excluded" in (_fix("AfDB", "AfDB signs R82bn loan to ease Africa’s fertiliser and energy crisis") or {})
 
 
 def test_company_targets_are_never_retargeted():

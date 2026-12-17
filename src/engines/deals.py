@@ -914,6 +914,11 @@ def reclassify(deal: dict) -> Optional[dict]:
     if deal.get("sector") == "oil_gas" and re.search(r"(?i)\bnon[- ]oil\b", headline) \
             and classify_sector(headline) != "oil_gas":
         parties_fix["sector"] = classify_sector(headline)
+    if (fix := headline_sector_fix(deal)):
+        parties_fix.update(fix)
+        deal = {**deal, **fix}
+    if (reason := unnamed_pledge(deal)):
+        return {"excluded": reason}
     if (fix := facility_not_fund(deal)):
         parties_fix.update(fix)
         deal = {**deal, **fix}
@@ -931,13 +936,38 @@ def reclassify(deal: dict) -> Optional[dict]:
     return combined or None
 
 
+def headline_sector_fix(deal: dict) -> Optional[dict]:
+    """An energy or infrastructure record whose headline never mentions the sector took it from the article body
+    (a payments round filed under "infrastructure", a vehicle credit line under "energy"). The headline's own
+    reading replaces it, or clears it when the headline names none."""
+    sector = deal.get("sector")
+    headline = deal.get("headline") or ""
+    if sector not in ("energy", "infrastructure") or not headline:
+        return None
+    own = dict(SECTORS_RE).get(sector)
+    if own is not None and own.search(_DIGITAL_INFRASTRUCTURE.sub(" ", headline)):
+        return None
+    return {"sector": classify_sector(headline)}
+
+
+def unnamed_pledge(deal: dict) -> Optional[str]:
+    """An unnamed target at $1bn or more ("Dangote invests $2.5B in Namibia's energy business") is a pledge or a
+    programme: no company can be checked, so it is not counted as a transaction."""
+    target = deal.get("target")
+    usd = deal.get("amount_usd")
+    if isinstance(target, str) and re.match(r"(?i)^(?:an?\s+)?(?:undisclosed|unnamed|unidentified)\b", target.strip()) \
+            and isinstance(usd, (int, float)) and usd >= 1_000_000_000:
+        return "reclassified: an unnamed target at $1bn or more, a pledge and not a verifiable transaction"
+    return None
+
+
 # The extractor sometimes captures the lender as the target of a loan ("UBA Gets $150m Trade Finance Facility From
 # Afreximbank" stored with target "Afreximbank"). The borrower is named in the headline, in one of a few fixed shapes.
 _LENDER_NAMES_RAW = ("Afreximbank", "AfDB", "African Development Bank", "AFC", "Africa Finance Corporation",
                                           "Africa Finance Corp", "IFC", "EBRD", "EIB", "European Investment Bank", "World Bank",
                                           "IMF", "BADEA", "IsDB", "Islamic Development Bank", "OPIC", "DFC", "BII", "Proparco",
                                           "FMO", "DEG", "KfW", "TDB", "Trade and Development Bank", "ALCB Fund",
-                                          "IFC Africa", "AFD", "Agence Francaise de Developpement",
+                                          "IFC Africa", "AFD", "NDB", "New Development Bank", "Agence Francaise de Developpement",
                                           "French Development Agency")
 _LOAN_VERB = re.compile(r"(?i)\b(?:gets?|secures?|signs?|closes?|obtains?|lands?|nets?|receives?|achieves?|extends?|"
                         r"provides?|agrees?|wins?)\b")
@@ -992,6 +1022,9 @@ def lender_target_fix(deal: dict) -> Optional[dict]:
             elif not others and len(names) == 1 and normalise_name(names[0]) not in {normalise_name(p) for p in parts}:
                 borrower = names[0]          # the lender is the borrower: "Afreximbank signs a loan with KfW"
     if not borrower:
+        # "AfDB signs R82bn loan to ease Africa's fertiliser crisis": a lender's programme, with no borrower named.
+        if re.search(r"(?i)\b(?:loan|facility|financing|credit)\s+to\s+(?:" + "|".join(sorted(_INFINITIVE_VERBS | {"ease", "fix", "tackle", "address", "cut", "reduce", "deliver", "close", "bring", "make", "keep", "revive", "modernise", "modernize", "renew", "ensure"})) + r")\b", headline):
+            return {"excluded": "reclassified: a lender's loan with no named borrower, not a company transaction"}
         return None
     if borrower.lower() in {c.name.lower() for c in COUNTRIES} or borrower.lower() in _WORLD_COUNTRIES:
         return {"excluded": "reclassified: the borrower is a government, not a company: public finance"}
@@ -1409,10 +1442,10 @@ _COMPLETED = re.compile(r"\b(completes?|completed|closes?|closed|finali[sz]e[sd]
                         r"boucle|a\s+lev[ée]|cl[oô]ture|conclut|finalise)\b", re.IGNORECASE)
 
 SECTORS: tuple[tuple[str, str], ...] = (
-    ("fintech", r"fintech|payments?|mobile\s+money|wallet|neobank|digital\s+bank|lending\s+app|remittance|bnpl|insurtech|crypto"),
+    ("fintech", r"fintech|payments?|paiements?|mobile\s+money|wallet|neobank|digital\s+bank|lending\s+app|remittance|bnpl|insurtech|crypto"),
     ("banking", r"\bbank(ing)?\b|microfinance|lender|tier\s+1|deposit"),
     ("insurance", r"insur(ance|er)|reinsur|takaful|assurance"),
-    ("energy", r"energy|\bpower\b|solar|electricity|renewable|wind\s+farm|hydro|utility|grid|mini-grid|off-grid"),
+    ("energy", r"energy|\bpower\b|hydrogen|solar|electricity|renewable|wind\s+farm|hydro|utility|grid|mini-grid|off-grid"),
     ("oil_gas", r"(?<!non-)(?<!non )\boil\b|\bgas\b|petroleum|refinery|upstream|downstream|lng|crude|oilfield"),
     ("mining", r"mining|\bmine\b|gold|copper|lithium|cobalt|platinum|iron\s+ore|bauxite|manganese"),
     ("telecom", r"telecom|telco|mobile\s+operator|\bmtn\b|airtel|safaricom|vodacom|orange|fibre|fiber|data\s+cent(er|re)|tower"),
@@ -1432,9 +1465,19 @@ SECTORS: tuple[tuple[str, str], ...] = (
     ("hospitality", r"hotel|hospitality|tourism|restaurant"),
 )
 _SECTOR_RE = [(name, re.compile(rf"(?:{pat})", re.IGNORECASE)) for name, pat in SECTORS]
+SECTORS_RE = _SECTOR_RE
+
+
+# "Payments infrastructure", "ad signal infrastructure", "AI voice infrastructure": software or fintech rails, not the
+# physical infrastructure sector. The word is dropped before sectors are scored.
+_DIGITAL_INFRASTRUCTURE = re.compile(
+    r"(?i)\b(?:payments?|paiements?|merchant|ad(?:\s+signal)?|ai(?:\s+voice)?|voice|software|digital|data|cloud|fintech|"
+    r"api|identity|financial|cross-border|banking|commerce|mobile|it|cyber\w*|messaging|developer|credit|"
+    r"verification|compliance)\s+infrastructure\b|\binfrastructure\s+as\s+a\s+service\b")
 
 
 def classify_sector(text: str) -> Optional[str]:
+    text = _DIGITAL_INFRASTRUCTURE.sub(" ", text or "")
     best, hits = None, 0
     for name, rx in _SECTOR_RE:
         n = len(rx.findall(text))
