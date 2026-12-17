@@ -2500,3 +2500,12 @@ def test_a_minimum_of_zero_does_not_filter_out_undisclosed_amounts():
     assert len(deals_mod.search(rows, min_usd=0)) == 2
     assert [d["id"] for d in deals_mod.search(rows, min_usd=1e6)] == ["b"]
     assert [d["id"] for d in deals_mod.search(rows, max_usd=1e7)] == ["b"]
+
+
+def test_thinly_covered_agriculture_markets_get_their_own_finance_search():
+    found = {(c.iso2, label): unquote(u) for u, label, c in mf.country_queries(events=False) if "agri and energy finance" in label}
+    assert {iso for iso, _ in found} == {"UG", "CD", "SS"}
+    uganda = found[("UG", "Uganda agri and energy finance (en)")]
+    assert "agriculture" in uganda and "IFC" in uganda and "AgDevCo" in uganda and "when:2d" in uganda
+    assert any(label.endswith("(fr)") for _, label in found)             # the DRC is searched in French too
+    assert not any(iso in {"KE", "NG"} for iso, _ in found)               # well covered already: no extra requests

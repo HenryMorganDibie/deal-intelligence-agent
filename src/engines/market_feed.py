@@ -57,6 +57,16 @@ PROPERTY_TERMS = {
     "fr": '(immobilier OR "promoteur immobilier" OR logements OR hôtel OR "centre commercial") '
           '(rachat OR acquisition OR cède OR vend OR financement OR investit OR "prise de participation")',
 }
+# Agriculture, energy and infrastructure finance is reported with development-finance words (IFC, AfDB, grants,
+# facilities, credit lines) that the general deal terms miss; thinly covered markets get a search of their own.
+AGRI_FINANCE_TERMS = {
+    "en": '(agriculture OR agribusiness OR farm OR farmers OR irrigation OR solar OR "mini-grid" OR energy OR infrastructure OR hemp) '
+          '(financing OR loan OR grant OR invests OR investment OR facility OR "credit line" OR "blended finance" OR IFC OR AfDB '
+          'OR "British International Investment" OR AgDevCo OR "Sahel Capital" OR Proparco OR "World Bank" OR IFAD)',
+    "fr": '(agriculture OR agro-industriel OR agribusiness OR ferme OR irrigation OR solaire OR énergie OR infrastructure) '
+          '(financement OR prêt OR don OR investit OR investissement OR "ligne de crédit" OR SFI OR BAD OR "Banque mondiale")',
+}
+AGRI_FINANCE_MARKETS = {"UG", "CD", "SS"}
 PROPERTY_MARKETS = {"KE", "NG", "ZA", "EG", "MA", "GH", "CI", "SN", "RW", "TZ", "UG", "MU", "ET", "ZM", "NA", "BW"}
 PAN_AFRICAN_QUERIES = (
     "Africa startup raises", "African fintech raises Series", "Africa private equity acquires",
@@ -128,6 +138,9 @@ def country_queries(window: str = "when:2d", events: bool = True) -> list[tuple[
             if events and lang in EVENT_TERMS:
                 urls.append((c.news_url(f"{_query_name(c, lang)} {EVENT_TERMS[lang]} {window}", lang),
                              f"{c.name} events ({lang})", c))
+            if c.iso2 in AGRI_FINANCE_MARKETS and lang in AGRI_FINANCE_TERMS:
+                urls.append((c.news_url(f"{_query_name(c, lang)} {AGRI_FINANCE_TERMS[lang]} {window}", lang),
+                             f"{c.name} agri and energy finance ({lang})", c))
             if c.iso2 in PROPERTY_MARKETS and lang in PROPERTY_TERMS:
                 urls.append((c.news_url(f"{_query_name(c, lang)} {PROPERTY_TERMS[lang]} {window}", lang),
                              f"{c.name} property ({lang})", c))
