@@ -147,10 +147,10 @@ def test_a_fund_and_its_manager_report_one_close():
 def test_an_unreviewed_report_folds_into_the_reviewed_record_which_keeps_its_fields():
     from src import hosted_market as hm
     reviewed = deal(id="r", deal_type="equity_funding", target="Moove", amount_usd=250_000_000, round="series c",
-                    investors=["Woven Capital", "Ion Pacific"], announced="2026-08-05", reviewed_on="2026-10-27",
+                    investors=["Woven Capital", "Ion Pacific"], announced="2026-08-05", reviewed_on="2026-10-27", country="NG",
                     headline="Moove raises $250M in Series C round, valuation hits $2.1B")
     late = deal(id="u", deal_type="equity_funding", target="Moove", amount_usd=250_000_000, round="series c",
-                investors=["Mubadala", "Ion Pacific"], announced="2026-05-08",
+                investors=["Mubadala", "Ion Pacific"], announced="2026-05-08", country="NG",
                 headline="Mobility Fintech Moove Secures $250m Series C Funding, Joins Unicorn Club",
                 sources=[{"url": "https://example.com/moove"}])
     out = hm._reclassify_stored({"r": reviewed, "u": late}, {})

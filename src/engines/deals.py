@@ -784,6 +784,8 @@ def reclassify(deal: dict) -> Optional[dict]:
     """What the current rules change in a stored record: {"excluded": reason}, or a corrected deal type for a
     bond, loan, listing or fund close stored as an equity round. None when the record stands."""
     headline = deal.get("headline") or ""
+    if (foreign := unplaced_foreign_exclusion(deal)):
+        return foreign
     # An investment opportunity is a solicitation, not a transaction: its subject is often a project, a sector or a
     # country ("Uganda woos Dangote to invest in oil refining"), which the company-name rules below would exclude.
     if is_investment_opportunity(deal):
@@ -2720,7 +2722,7 @@ _FOREIGN_MARKET = re.compile(
     r"Malaysia\w*|Singapore\w*|Indonesia\w*|Vietnam\w*|Ukrain\w*|Russia\w*|Polish|Poland|Israel\w*|Irish|"
     r"Ireland|Dutch|Netherlands|Swiss|Switzerland|Swed\w*|Norw\w*|Danish|Denmark|Belgi\w*|Austria\w*|"
     r"Hong Kong|Taiwan\w*|Wall Street|Nasdaq|NYSE|Silicon Valley|Manhattan|Texas|California|New York|Toronto|"
-    r"Mumbai|crore)\b|السعودية|قطر|الإمارات|الكويت|البحرين|تركيا|الهند")
+    r"Mumbai|crore|Iraq\w*|Tajik\w*|Romania\w*|(?:South|North) Dakota)\b|السعودية|قطر|الإمارات|الكويت|البحرين|تركيا|الهند")
 
 
 def _african_outlet(publisher: Optional[str]) -> bool:
@@ -2745,6 +2747,33 @@ def _placed_in_africa(h: str, parties: Iterable[Optional[str]], publishers: Iter
             or countries_of_companies(h):
         return True
     return any(_african_outlet(p) for p in publishers) and not _FOREIGN_MARKET.search(h)
+
+
+_PROFILE_BILLIONAIRE = re.compile(r"(?i)\bbillionaire\b")
+_UNPLACED_LARGE_USD = 100_000_000
+
+
+def unplaced_foreign_exclusion(deal: dict) -> Optional[dict]:
+    """A record with no country and nothing in it that places it in Africa, that is also positively foreign: a named
+    foreign market ("UAE Fintech Sooner", "to enter the US market"), a billionaire-profile headline (the feed that
+    brought "Sun Pharma closes $11.75bn deal"), or an amount of $100M or more that nothing connects to Africa.
+    A small record with no African signal is kept, because many African deals name no country ("IFC discloses
+    $15m investment in Verod fund"); an unplaced one is not enough on its own."""
+    if deal.get("country") or deal.get("countries"):
+        return None
+    headline = _headline_proper(deal.get("headline") or "")
+    parties = [deal.get(k) for k in ("target", "buyer", "seller")] + list(deal.get("investors") or [])
+    publishers = [s.get("publisher") for s in deal.get("sources") or [] if isinstance(s, dict)]
+    if not headline or _placed_in_africa(headline, parties, publishers):
+        return None
+    big = (deal.get("amount_usd") or 0) >= _UNPLACED_LARGE_USD
+    # "US$5.6M" and "British International Investment" are an amount and a lender, not a market; and a foreign buyer
+    # says nothing about where an acquired business is, so a named market counts only outside M&A.
+    market = re.sub(r"(?i)\bUS\s?\$|\bBritish International Investment\b|\bU\.?S\.?\s+(?:private equity|fund|investor)\b", " ", headline)
+    named_market = deal.get("deal_type") not in ("acquisition", "merger", "exit") and _FOREIGN_MARKET.search(market)
+    if named_market or _PROFILE_BILLIONAIRE.search(headline) or big:
+        return {"excluded": "reclassified: no African country or market in the report: not an African deal"}
+    return None
 
 
 def history_exclusion(headline: str, parties: Iterable[Optional[str]] = (),
