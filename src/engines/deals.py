@@ -945,7 +945,7 @@ def headline_sector_fix(deal: dict) -> Optional[dict]:
     if sector not in ("energy", "infrastructure") or not headline:
         return None
     own = dict(SECTORS_RE).get(sector)
-    if own is not None and own.search(_DIGITAL_INFRASTRUCTURE.sub(" ", headline)):
+    if own is not None and own.search(_DIGITAL_INFRASTRUCTURE.sub(r"\1", headline)):
         return None
     return {"sector": classify_sector(headline)}
 
@@ -1445,11 +1445,11 @@ SECTORS: tuple[tuple[str, str], ...] = (
     ("fintech", r"fintech|payments?|paiements?|mobile\s+money|wallet|neobank|digital\s+bank|lending\s+app|remittance|bnpl|insurtech|crypto"),
     ("banking", r"\bbank(ing)?\b|microfinance|lender|tier\s+1|deposit"),
     ("insurance", r"insur(ance|er)|reinsur|takaful|assurance"),
-    ("energy", r"energy|\bpower\b|hydrogen|solar|electricity|renewable|wind\s+farm|hydro|utility|grid|mini-grid|off-grid"),
+    ("energy", r"energy|\bpower\b|hydrogen|solar|electricity|renewable|wind\s+farm|hydro|utility|\bgrid\b|mini-grid|off-grid"),
     ("oil_gas", r"(?<!non-)(?<!non )\boil\b|\bgas\b|petroleum|refinery|upstream|downstream|lng|crude|oilfield"),
     ("mining", r"mining|\bmine\b|gold|copper|lithium|cobalt|platinum|iron\s+ore|bauxite|manganese"),
     ("telecom", r"telecom|telco|mobile\s+operator|\bmtn\b|airtel|safaricom|vodacom|orange|fibre|fiber|data\s+cent(er|re)|tower"),
-    ("agriculture", r"agri|agritech|farm|food\s+security|cocoa|coffee|\btea\b|fertili[sz]er|poultry|crop|dairy"),
+    ("agriculture", r"\bagri|agritech|farm|food\s+security|cocoa|coffee|\btea\b|fertili[sz]er|poultry|crop|dairy"),
     ("healthcare", r"health|hospital|pharma|clinic|medical|healthtech|diagnostic|drug"),
     ("logistics", r"logistics|delivery|freight|shipping|supply\s+chain|\bports?\b|trucking|courier|last-mile"),
     ("mobility", r"mobility|ride-hailing|electric\s+vehicle|\bevs?\b|motorbike|e-bike|transport"),
@@ -1471,13 +1471,14 @@ SECTORS_RE = _SECTOR_RE
 # "Payments infrastructure", "ad signal infrastructure", "AI voice infrastructure": software or fintech rails, not the
 # physical infrastructure sector. The word is dropped before sectors are scored.
 _DIGITAL_INFRASTRUCTURE = re.compile(
-    r"(?i)\b(?:payments?|paiements?|merchant|ad(?:\s+signal)?|ai(?:\s+voice)?|voice|software|digital|data|cloud|fintech|"
+    r"(?i)\b((?:payments?|paiements?|merchant|ad(?:\s+signal)?|ai(?:\s+voice)?|voice|software|digital|data|cloud|fintech|"
     r"api|identity|financial|cross-border|banking|commerce|mobile|it|cyber\w*|messaging|developer|credit|"
-    r"verification|compliance)\s+infrastructure\b|\binfrastructure\s+as\s+a\s+service\b")
+    r"verification|compliance))\s+infrastructure\b|\binfrastructure\s+(?:de|d['’])\s*(?=paiements?|donn[ée]es|services?\s+financiers?)"
+    r"|\binfrastructure\s+as\s+a\s+service\b")
 
 
 def classify_sector(text: str) -> Optional[str]:
-    text = _DIGITAL_INFRASTRUCTURE.sub(" ", text or "")
+    text = _DIGITAL_INFRASTRUCTURE.sub(r"\1", text or "")
     best, hits = None, 0
     for name, rx in _SECTOR_RE:
         n = len(rx.findall(text))

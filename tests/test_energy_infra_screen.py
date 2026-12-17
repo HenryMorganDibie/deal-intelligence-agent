@@ -49,3 +49,11 @@ def test_unnamed_multibillion_pledge_is_excluded():
     assert fix and "pledge" in fix["excluded"]
     small = d.reclassify(rec("Undisclosed mini-grid operator raises $31M", "Undisclosed mini-grid operator", sector="energy", usd=3.1e7))
     assert not small or "excluded" not in small
+
+
+def test_sector_words_match_whole_words_not_name_fragments():
+    h = "Lagos-Backed LagRide Secures $100M UBA Credit Facility to Acquire 3,500 Vehicles"
+    assert d.classify_sector(h) is None
+    assert d.classify_sector("Sunrise secures $20m for mini-grid and off-grid solar") == "energy"
+    assert d.classify_sector("Agribusiness firm raises $5m") == "agriculture"
+    assert d.classify_sector("Kappa Pay lève 20 millions de dollars pour son infrastructure de paiements") == "fintech"
