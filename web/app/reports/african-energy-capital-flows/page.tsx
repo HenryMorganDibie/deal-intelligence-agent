@@ -101,6 +101,11 @@ export default function EnergyCapitalFlowsReport() {
           <Stat value="65%" label="of transition dollars in two Egyptian deals" />
           <Stat value="$20.0M" label="Median transition deal" />
         </div>
+        <ul className="mt-6 list-disc space-y-2 pl-5 text-sm leading-6">
+          <li><b className="text-[color:var(--text)]">Debt is 90% of the dollars.</b> Debt is $2,924M across 11 of the 21 deals. Equity is $311.9M across the other 10.</li>
+          <li><b className="text-[color:var(--text)]">Five deals are 83% of the dollars.</b> Heirs Energies, Shokeir Wind, Lobito Corridor, Jindal Power and AMEA Power total $2,687M.</li>
+          <li><b className="text-[color:var(--text)]">Off-grid is small.</b> Off-grid, mini-grid and productive-use deals are about 3% of transition dollars ($45M of $1,399M) and 1% of all dollars.</li>
+        </ul>
         <p className="mt-4 text-xs text-[color:var(--dim)]">
           This brief reports disclosed deals only and is not investment advice. Every figure traces to a record you can open below.
         </p>
