@@ -3411,6 +3411,86 @@
     "axis pay": {
       "name": "Axis Pay",
       "kind": "organization"
+    },
+    "connect": {
+      "name": "Connect",
+      "kind": "organization"
+    },
+    "danish fund a p moller capital": {
+      "name": "Danish Fund A.P. Moller Capital",
+      "kind": "organization"
+    },
+    "globex": {
+      "name": "Globex",
+      "kind": "organization"
+    },
+    "axian": {
+      "name": "Axian",
+      "kind": "organization"
+    },
+    "puratos": {
+      "name": "Puratos",
+      "kind": "organization"
+    },
+    "dawn foods": {
+      "name": "Dawn Foods",
+      "kind": "organization"
+    },
+    "isdb": {
+      "name": "IsDB",
+      "kind": "organization"
+    },
+    "affordable housing drive": {
+      "name": "Affordable Housing Drive",
+      "kind": "organization"
+    },
+    "marcyrl": {
+      "name": "Marcyrl",
+      "kind": "organization"
+    },
+    "l archer": {
+      "name": "L’Archer",
+      "kind": "organization"
+    },
+    "ring africa": {
+      "name": "Ring Africa",
+      "kind": "organization"
+    },
+    "gold fields ghana": {
+      "name": "Gold Fields Ghana",
+      "kind": "organization"
+    },
+    "push for regional power investment": {
+      "name": "push for regional power investment",
+      "kind": "organization"
+    },
+    "south sudan reforms target new investment push as aec": {
+      "name": "South Sudan Reforms Target New Investment Push as AEC",
+      "kind": "organization"
+    },
+    "sector revival": {
+      "name": "Sector Revival",
+      "kind": "organization"
+    },
+    "south sudan hotel": {
+      "name": "South Sudan Hotel",
+      "kind": "organization"
+    },
+    "sumitomo": {
+      "name": "Sumitomo",
+      "kind": "organization"
+    },
+    "omico copper": {
+      "name": "Omico Copper",
+      "kind": "organization"
+    },
+    "safran": {
+      "name": "Safran",
+      "kind": "organization"
+    },
+    "kwazulu natal": {
+      "name": "KwaZulu-Natal",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -11723,6 +11803,11 @@
           "title": "Egypt’s Bokra Raises $7.4 Million to Expand Sharia-Compliant Investment Products Across Africa",
           "publisher": "TechMoran",
           "url": "https://techmoran.com/2026/12/16/egypts-bokra-raises-7-4-million-to-expand-sharia-compliant-investment-products-across-africa/"
+        },
+        {
+          "title": "Egypt’s Bokra Raises $7.4M Pre-Series A Led by Sawari Ventures, Eyes Nigeria",
+          "publisher": "أراجيك - Arageek",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNd0xBbFpPQllmc0JqNGlkSjlST2Y1LWpmZlpLbENLenMwXzRORkhOcGN2ZXg4bGlpcFNPWUpSTWNDSWIzVm54MUZMZU9iNVhwSmZlN1lHdk11aDg2NkFLdDhDZzNSQkV0QTRtb2o4Y1VlSk5oY1R3LWVpNUtaSGFEZmVjOHNySWZva2pOaU9GaU9jMFVGUWh2SzJ4VmtsNWQzcmc?oc=5"
         }
       ]
     },
@@ -12352,6 +12437,11 @@
           "title": "A.P. Moller Capital completes acquisition of majority stake in Moroccan logistics company Globex Investissement",
           "publisher": "The Manila Times",
           "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxPbGY2VDlycUlxR05nbXNRSXVCQTRENElTUEU5TlhFQjc0SEFHekx6NDBIRE91WjVDaWpVbUZpMDNpWlgzaV9OVEdMeGlfeUdhWFJRU3BoS2tMTzJKQ21qSVlIb1UzWS1pMm81cmNVVlNWaEpUMXNyMkFNcWhXR01nZU12SVRJVFJ3VF9KdVFhTklGd0NvNlcxbUZCNm5nVW1ZelVPVWxiMVFZVTBVcHphOHBjcW5hWkdMTGI5c2I5a2pfX2dLRkp0TXFTTEJEbm1odVdZdW82dElmNHAxRVlieXJ4Ny1fUWtmdlZGaUFjU0RpNkxIY2xBcVpEVkNXc3NlcE1DTlRvcmQ3U2E4U1ZQT9IBlgJBVV95cUxQZ2VlTFVwQjMydEw1T3NDOXIzOWRsNGNob3Bic1NuV0dTbVdLbk8yQmJ3YVRsdm1kWkZHQ0ZvdWVKY2pnWW0yTEhwOEt2V2QxNFJEREdta3Y5Vk1YV2xMZ1c0ZlgxS1RnNEFna3NWdUZPRk1GVXRYQ29fZFlYcGxFYU5SMzRaaHREMXlBV053dlpVNjBZR3ZfVUE2WlZmOTJfbDRTZkRFT3hnaGRnbzExNUJ0Tk9xWWJrblowZU0xWnFGNGowV05vQndzbHJoTGhuVTFaLXd1Z09PWGpkeTV4Um5FV2lOdmtHVThuR0pQdDZUZVY4RGZhZWtmYnNic2JqMkNQOVBUbTNmSE9VZkNFVGhGLWZ0QQ?oc=5"
+        },
+        {
+          "title": "A.P. Moller Capital Completes Acquisition Of Majority Stake In Moroccan Logistics Company Globex Investissement",
+          "publisher": "Mena FN",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQk1BejZoM09pbThfSlRxZDBnQ0cwSkI0c1I4enVlX1FYSlZwMF9pQUN5TnU5djZRUEFwbFJlU2syQjRMZDFjWVVoOU0wTS1URjBadGVHOEJDNXptY3JpaENJZHVCRlRfajBmZWtDNlh4bVFXbWtETDVSLXl4TlJ4MnFEcjFHMF91Q2JIcjhMejFOMURuN2xSdkhScGNKRlNsVUY2c0FHTlVRNnNhcFdwQWdobXAwemxDUE90ZU13dV9HWUdfLS1wYUpjbDBhNVZPZi1EMmdR?oc=5"
         }
       ]
     },
@@ -12368,7 +12458,189 @@
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQb2d0YXc4QUdwQ3E3ZmkwWGJ4TTlZZ18zTHNCV281aUVmcmxOdjR6MmtpM0FjZ1dMeE95a0Z2UUR1aTNPVW5zZ0trcUFPUzFSOHo1MWdKUUROaDc5Qi1uNjZCZXk1QWR2TXU3NjRCQVUxNENNRS1GLWVuTHY0VWxlanJlVm5HTHZWUkswaFNMTlBHRzNWYlYxRTNMSQ?oc=5"
         }
       ]
+    },
+    "95f896636577965dc187": {
+      "id": "95f896636577965dc187",
+      "from": "afdb",
+      "to": "connect",
+      "type": "debt_financing",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "AfDB Approves $400m Loan To Connect 7.5 Million Nigerians To Electricity",
+          "publisher": "Channels TV Business",
+          "url": "https://www.channelstv.com/2026/12/17/afdb-approves-400m-loan-to-connect-7-5-million-nigerians-to-electricity/"
+        }
+      ]
+    },
+    "3bd87bdf381408f515df": {
+      "id": "3bd87bdf381408f515df",
+      "from": "danish fund a p moller capital",
+      "to": "globex",
+      "type": "acquisition",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Danish Fund A.P. Moller Capital Acquires 70% Stake in Morocco’s Globex",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYXJOUTBCSm1DbExCTHdsN184VkotWWQwYWJad1YzRm9MblozQ0h1RGtwZm1iSl9lcUVKUllOcWY1MTRlS3VnWlFSRTBDaHNmalFEWnBiNHRaVld2T01sRTFJZDdBZEs2UkJxM2xySWJlRGU4YTAxUUlmLVNURVhBQ0RDVi1ySzV3MEhBRVM0OFp5OG9IX2JURUxaWlpvT3VXZTFPdVQxaVl0TUo3S1NfTjV4Zm4tems?oc=5"
+        }
+      ]
+    },
+    "7a41b9e87574af5cb04a": {
+      "id": "7a41b9e87574af5cb04a",
+      "from": "eaaif",
+      "to": "axian",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Axian secures $50m from EAAIF to accelerate renewable energy programme",
+          "publisher": "africabusinessplus.com",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOeXhqSTd4UFI0Y0JpdC0tVnFzUFVBeVkxVTMxaF9ITjE1TEdraDJ4Mkx6T3lNY1dWclg5RjFCZjRnbnROM3Q4Y24zX1hDblk0QXNFZ3VFQ1NKWkk5VHpmMnpodHplYl9JUFg5aUhXc0p1NURKMmtpaHJMRzd2Rkd5MGxFUldSTWVLOXpSY0g1ZkRfN210eExfWG1OdUlKOEdpckZhUGliMGZZbDNtdkFWNHNZcnU2Zw?oc=5"
+        }
+      ]
+    },
+    "6395fdf5c19f238cc522": {
+      "id": "6395fdf5c19f238cc522",
+      "from": "puratos",
+      "to": "dawn foods",
+      "type": "acquisition",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "Puratos secures European Commission clearance to acquire Dawn Foods",
+          "publisher": "Milling Middle East & Africa",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQMENmZVJJMm05XzJTNXVBY3cwQ3YtR1VRUXpMRWd1dTBFamd4OFN1dFhmbTQ4TEczUE1iVi1ocHBGajhrUWJBRHM4Z3BqNkJtTHpvRTBTcTlMZ3dyX05UZklIWThVSGthcThrVGVDUUJwYzFzY2lyUGk0RW44QXJpdTRMaC1BRi1rdHk4Y3FNX3pWZmVmelE?oc=5"
+        }
+      ]
+    },
+    "5986896d08b29ba473dd": {
+      "id": "5986896d08b29ba473dd",
+      "from": "isdb",
+      "to": "affordable housing drive",
+      "type": "equity_funding",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "IsDB Backs Nigeria’s Affordable Housing Drive with $100.55m",
+          "publisher": "www.nigeriahousingmarket.com",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeWdVMWRhMFZ2QnlnYnJ0NWZrRFV3M0NrLUhFbnFEQ05jazV1SGFRWWdicjNGT25pTTFSVkFqYVRhczJmN1NCT1hsN21KTUQ2WU5aX1ZEaEdNWUttR2VjNWp4SWF4WlIwYVZ0RHMwSVJ3cnhuRlVFX2RzVUZsa0dGUFM1ekhUYV80VmFfajFwWXdvSUgxaXBYeUNn?oc=5"
+        }
+      ]
+    },
+    "957daba38b0f28af5cdf": {
+      "id": "957daba38b0f28af5cdf",
+      "from": "amethis",
+      "to": "marcyrl",
+      "type": "acquisition",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "DPI, Amethis acquire minority stake in Egypt’s Marcyrl",
+          "publisher": "آراب فاينانس",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBqdThuUG5iRDRxc0hZaVh2WmxRODhEeXZLR01CZzJ4Yk1IVFdtUHZoeklVSTJQeTFzc3BWLS1MdW9SaWZFMGFtRk55RjJjZk1EeHc?oc=5"
+        }
+      ]
+    },
+    "78544de8822a6635a88b": {
+      "id": "78544de8822a6635a88b",
+      "from": "l archer",
+      "to": "ring africa",
+      "type": "fund_raise",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Congo’s L’Archer invests in Ring Africa venture capital fund",
+          "publisher": "IntelliNews",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOa21qVTNMeFNHQnRvSnYxMDR2OFJBVEVfZ1hxc1JmNkJuY0Vjd2VRODFXZGVrZHV6SjZoX1R5UWpHREllV0VCQ3RuRm12UVA5dXF2S2JwOFYzVjVhYTRrbWxJV1ZuZEVXaTdfNW9DNXVyUW80OVNoWkZwR2prc0o2Q3BoNWlzcWRCQzV6T1RJa3o?oc=5"
+        }
+      ]
+    },
+    "c91a20439d1589b39be0": {
+      "id": "c91a20439d1589b39be0",
+      "from": "gold fields ghana",
+      "to": "gold fields",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Gold Fields Ghana Invests US$1.76m in Medical Equipment for Six Healthcare Facilities",
+          "publisher": "Modern Ghana",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBkbTlLcnQ5MHVyZkFjelYycFJrc1k3Sy01b2lWc200S080a05SSWNDWHcyY1hhM08zQXEyMVgyd2M5OEVleVllYnpMLW9oWjVxTzRCYVVSd1JsYzVwSnl2eTVOONIBXEFVX3lxTE0wQ2RHaUV3QjVFdVlJNkRSZG1kbWJrNm1BcVJ0QXFMZTViRUF5Sjk1N29mcjFmWTYzSl8wekZWa3gzWTJmczRyNVFQNWRsX1l2N2VUMHZmLWd6eWN5?oc=5"
+        }
+      ]
+    },
+    "5e3fa6dbd648dcee44b0": {
+      "id": "5e3fa6dbd648dcee44b0",
+      "from": "man",
+      "to": "push for regional power investment",
+      "type": "equity_funding",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "MAN backs Dangote’s push for regional power investment",
+          "publisher": "The Guardian Nigeria News",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYk1pTFY2WG8zQ0dRbDZvYlBpemU1SU93ZHBGTFRUS1FnZ3I2VzVMREJkemRPYTlJVVg1MURKRldfcS1SV1JSX2lreHMzNW5TUEhsQzRnRG11VGZKc3JpcnZsUXllYUpBQkYzdDNURjUyVFctMVFseGdyNUI2bHl6bFZ6WGgxeGJOVEtYUDVCTUNZU2wzZEw4?oc=5"
+        }
+      ]
+    },
+    "3b249a783117047c9d80": {
+      "id": "3b249a783117047c9d80",
+      "from": "south sudan reforms target new investment push as aec",
+      "to": "sector revival",
+      "type": "equity_funding",
+      "first_seen": "2026-07-16",
+      "sources": [
+        {
+          "title": "South Sudan Reforms Target New Investment Push as AEC Backs Oil Sector Revival",
+          "publisher": "African Energy Chamber",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbFZBM3dnVk0zNzF4dWtsLWg0d3BMSFdaLVl5VkNDVXo0SGpZM2hOQ2xmQ3ZmN21UazFhZHd3NGR2aWFJS2UzYW9ZNXUyMWZrOThLOTN3YXI1bGFIVjBLYUVHX1l1Zy1xTjRSWjRvQjY3ZVc2V2hBLTZqVzd5UHlocksxRG55RzZNYmVwX3pNU1lZSEZxaFEtYnp3cVpmeFpzU21McU8ycEw?oc=5"
+        }
+      ]
+    },
+    "450da5db89c01834f335": {
+      "id": "450da5db89c01834f335",
+      "from": "ifc",
+      "to": "south sudan hotel",
+      "type": "equity_funding",
+      "first_seen": "2023-06-05",
+      "sources": [
+        {
+          "title": "IFC Invests in South Sudan Hotel to Support Business Tourism and Economic Growth",
+          "publisher": "International Finance Corporation (IFC)",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQ2VtVDJab1cya1Y3Tk1ULUphbUQ1N1FDTDJzdU1HQVBWYS1Ib1ZmUDNzMEV6M2R5ZFYxSWJJRGNua3FzMDhTVFBjTURTUV9Xa1F2amwtM29ZRWwyNFYtRFNQWTlVZEhCSk1hOXMtQmxpcDJHZ2VWcy1LT3cyWEVlTXk4RUFsd3JKYThIUjZxemFob290YWxGMzdXR0NPX0JEY3BxQWJGWXg4ejdVWnA1V2ZMZVVKaWdPbWc?oc=5"
+        }
+      ]
+    },
+    "fce6cd8d56a761e649b1": {
+      "id": "fce6cd8d56a761e649b1",
+      "from": "sumitomo",
+      "to": "omico copper",
+      "type": "equity_funding",
+      "first_seen": "2026-12-17",
+      "sources": [
+        {
+          "title": "Sumitomo invests in Appian’s Omico Copper",
+          "publisher": "Windhoek Observer",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE84N01sQkpUa0N4SVdMUmxvOV9McEhkXzRVU1hFOEx0QmdSdEtmR2hlZ3JLTk1ESDBOUkVxc0hFRVMyQmVGSy1NWm4xcTVYWDNEYnJHR3pjbjlmcDg2RFJrLTBtQTkwTXdpYVZJektFRDlud2Z3MGc?oc=5"
+        }
+      ]
+    },
+    "cc24958dacd82ec5bf68": {
+      "id": "cc24958dacd82ec5bf68",
+      "from": "safran",
+      "to": "kwazulu natal",
+      "type": "equity_funding",
+      "first_seen": "2026-12-16",
+      "sources": [
+        {
+          "title": "Safran invests R150 million in KwaZulu-Natal military parachute plant",
+          "publisher": "Military Africa",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSnhmUGRfYkpocWNTdUdvamNrZmU1d1EwQlpBWVZEbWg3ajQ4WmtlaDJKYlhfbUxaMXJCQ093MWxsZk02b1V4V2NWMDFwYUtaZmhJN0dFVU5ENlMtRmNJTC10cU5OTV9mVkIxNU9FRjd0ZkZBTzdzTnRraWFkQll4THlINDBEMWhNR29uQWhMdw?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-16T22:25:24.149271+00:00"
+  "updated_at": "2026-12-17T11:26:24.136690+00:00"
 }

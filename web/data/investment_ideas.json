@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T22:25:26.918477+00:00",
+  "updated_at": "2026-12-17T11:26:26.969460+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 65,
+      "new_review_items_today": 79,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 0,
+      "new_review_items_today": 1,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 555,
-      "entities": 853,
+      "relationships": 568,
+      "entities": 873,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 444,
     "new_rows": 0,
     "failures": [
-      "CLI.JO",
-      "CLR.JO",
-      "CLYD.GH",
-      "CMA.JO",
-      "CMAMA.CS",
-      "CMG.CS",
-      "CMLT.GH",
-      "CMO.JO",
-      "CMT.CS",
-      "CND.JO",
-      "COH.JO",
-      "COL.CS"
+      "COM.JO",
+      "CONTINSURE.LG",
+      "COPR.CA",
+      "COSTAIN.LG",
+      "COURTVILLE.LG",
+      "CPC.GH",
+      "CPCI.CA",
+      "CRD.JO",
+      "CRG.JO",
+      "CRP.JO",
+      "CRS.CS",
+      "CRWN.NR"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 853,
-    "relationships": 555,
-    "source_links": 792,
+    "nodes": 873,
+    "relationships": 568,
+    "source_links": 807,
     "most_connected": [
       {
         "name": "EBRD",
@@ -213,16 +213,16 @@
         "degree": 12
       },
       {
+        "name": "IFC",
+        "degree": 9
+      },
+      {
         "name": "BII",
         "degree": 8
       },
       {
-        "name": "IFC",
-        "degree": 8
-      },
-      {
         "name": "AfDB",
-        "degree": 7
+        "degree": 8
       },
       {
         "name": "Gridworks",
