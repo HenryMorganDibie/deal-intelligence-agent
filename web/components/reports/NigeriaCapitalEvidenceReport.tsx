@@ -124,8 +124,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
       <Container className="max-w-4xl pb-24 pt-16 sm:pt-24">
         {proposal && (
           <div className="rounded-2xl border hairline bg-[color:var(--panel)] p-6 sm:p-8">
-            <p className="eyebrow">Proposed research collaboration</p>
-            <p className="mt-4 font-mono text-sm uppercase tracking-[0.14em] text-[color:var(--muted)]">Deal Intelligence × Nigerian Economic Summit Group</p>
+            <p className="eyebrow">Proposed research collaboration with the Nigerian Economic Summit Group</p>
             <p className="h2 mt-3 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">The Nigeria Capital Evidence Series</p>
             <p className="lede mt-4 max-w-2xl">
               A proposed pilot: a quarterly, evidence-graded brief on financing into Nigerian companies, and a service that checks an investment figure against its underlying transactions before it is cited.
@@ -378,7 +377,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
             <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Research collaboration: Nigeria capital evidence report")}`} className="text-sm text-verified hover:underline">{CONTACT_EMAIL}</a>
           </div>
           <p className="mt-8 text-xs leading-5 text-[color:var(--dim)]">
-            Suggested citation: Deal Intelligence (2026). {TITLE}. {proposal ? "Sample report" : "Research report"}, {PDF_NOTE.toLowerCase()}. deal-intelligence.app{path}
+            Suggested citation: Deal Intelligence (2026). {TITLE}. {proposal ? "Sample report" : "Research report"}, {PDF_NOTE.replace("Version", "version")}. deal-intelligence.app{path}
           </p>
         </section>
       </Container>
