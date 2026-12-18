@@ -23,6 +23,16 @@ SUSPECT_UP = 0.65
 SUSPECT_DOWN = -0.45
 TOP = 5
 GENERIC = {"plc", "group", "holdings", "holding", "company", "co", "limited", "ltd", "nigeria", "nig", "kenya", "the", "of", "and"}
+# A listed company can be named in a deal by its abbreviation or its previous name. The matcher is exact on purpose,
+# so each such name is listed here against the name it should match. Entries are normalised names, kept to cases
+# checked by hand: CMFC is Critical Minerals Financing Corporation Plc, formerly Deap Capital Management and Trust.
+ALIASES = {
+    "cmfc": "critical minerals financing",
+    "critical minerals financing corporation": "critical minerals financing",
+    "critical minerals financing corp": "critical minerals financing",
+    "deap capital": "critical minerals financing",
+    "deap capital management trust": "critical minerals financing",
+}
 ORDINARY = (None, "ordinary", "share_class")
 MAX_AGE_DAYS = 7          # the newest stored close may be this old (a holiday week) before the review is withheld
 # NGX stores a close for every trading day, so its window is the last five stored days. NSE's stored history has gaps,
@@ -65,7 +75,8 @@ NOTE_CALENDAR = ("Weekly moves are calculated from the exchange's closing prices
 
 def normalise(name: Optional[str]) -> str:
     tokens = re.findall(r"[a-z0-9]+", (name or "").lower().replace("&", " and "))
-    return " ".join(t for t in tokens if t not in GENERIC)
+    key = " ".join(t for t in tokens if t not in GENERIC)
+    return ALIASES.get(key, key)
 
 
 def _trading_days(closes: list[dict]) -> list[str]:

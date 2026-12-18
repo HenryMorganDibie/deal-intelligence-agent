@@ -245,3 +245,18 @@ def test_estimated_index_and_partial_coverage_are_stated_in_the_week_and_its_rec
 
 def test_regional_exchange_reads_deals_from_every_member_country():
     assert set(ngx_week.MARKETS["brvm"]["country"].split(",")) == {"CI", "SN", "ML", "BF", "BJ", "NE", "TG", "GW"}
+
+
+def test_abbreviations_and_former_names_match_the_listed_company():
+    full = ngx_week.normalise("Critical Minerals Financing")
+    for name in ("CMFC", "CMFC Plc", "Critical Minerals Financing Corporation Plc", "Deap Capital", "Deap Capital Management & Trust Plc"):
+        assert ngx_week.normalise(name) == full
+    assert ngx_week.normalise("Critical Minerals Fund") != full
+
+
+def test_deal_naming_cmfc_links_to_the_listed_company():
+    listed = [{"symbol": "DEAPCAP", "name": "Critical Minerals Financing"}, {"symbol": "FCMB", "name": "FCMB Group"}]
+    deals = [{"id": "a", "buyer": "Banklink Africa", "target": "CMFC"}, {"id": "b", "target": "Other Co"}]
+    linked = ngx_week.link_deals(deals, listed)
+    assert [d["id"] for d in linked] == ["a"]
+    assert linked[0]["listed"] == [{"role": "target", "symbol": "DEAPCAP", "name": "Critical Minerals Financing"}]
