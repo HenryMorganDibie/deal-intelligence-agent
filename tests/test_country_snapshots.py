@@ -73,7 +73,7 @@ def test_world_bank_indicator_fetch_reads_every_page():
 def test_committed_country_indicator_snapshot_reaches_earliest_source_window():
     snap = cr.load_snapshot()
     assert snap["since"] == 1960
-    assert len(snap["series"]) == 13
+    assert len(snap["series"]) == 17
     nigeria_fx = snap["series"]["PA.NUS.FCRF"]["NGA"]
     assert min(int(year) for year in nigeria_fx) == 1960
     assert max(int(year) for year in nigeria_fx) >= 2024
