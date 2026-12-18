@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:16:01.167618+00:00",
+  "updated_at": "2026-12-18T22:01:09.612368+00:00",
   "current": {
     "company": "BMCI",
     "company_url": "/companies?name=BMCI",
@@ -32,7 +32,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-12-11",
     "period_end": "2026-12-17",
-    "selected_at": "2026-12-18T14:16:01.164763+00:00",
+    "selected_at": "2026-12-18T22:01:09.608370+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -66,7 +66,41 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-11",
         "period_end": "2026-12-17",
-        "selected_at": "2026-12-18T14:16:01.164763+00:00",
+        "selected_at": "2026-12-18T22:01:09.608370+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Access Bank",
+        "company_url": "/companies?name=Access%20Bank",
+        "headline": "Access Bank Kenya fined $275,000 over wrongful loan default listing",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "KE",
+        "sector": "banking",
+        "announced": "2026-12-17",
+        "score": 53.9,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Technext24.com",
+            "title": "Access Bank Kenya fined $275,000 over wrongful loan default listing",
+            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA4dnNTc2NxZENwV3lra3Y0WjhMckpDRV9NTDFMaEVYeVJBem1SZmU3M0lfVnRiODFjTDM3ajZ4UGFrUFNsQTlRM0FNS19aWVc1UV8zMlhpQjhHU0swUzJ1X2dPV2JYNkF1M2xWeDY1NS1iX3B5TUVYZWh4Yw?oc=5",
+            "date": "2026-12-17",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-11",
+        "period_end": "2026-12-17",
+        "selected_at": "2026-12-18T22:01:09.608370+00:00",
         "selection_version": 6
       },
       {
@@ -107,7 +141,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-11",
         "period_end": "2026-12-17",
-        "selected_at": "2026-12-18T14:16:01.164763+00:00",
+        "selected_at": "2026-12-18T22:01:09.608370+00:00",
         "selection_version": 6
       },
       {
@@ -141,7 +175,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-11",
         "period_end": "2026-12-17",
-        "selected_at": "2026-12-18T14:16:01.164763+00:00",
+        "selected_at": "2026-12-18T22:01:09.608370+00:00",
         "selection_version": 6
       },
       {
@@ -175,45 +209,20 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-11",
         "period_end": "2026-12-17",
-        "selected_at": "2026-12-18T14:16:01.164763+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Cairo Poultry",
-        "company_url": "/companies?name=Cairo%20Poultry",
-        "headline": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
-        "deal_type": "insider_activity",
-        "amount_usd": null,
-        "country": "EG",
-        "sector": "agriculture",
-        "announced": "2026-12-15",
-        "score": 48.64,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.85",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "آراب فاينانس",
-            "title": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
-            "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcmZwckJCMDBwMWhtcHFWNmxxSGpqYUFZX01SejZydWpvNXJ2MGtHRUhlQ0NRazk4VnE3MUNLamtQZXNucTlxTDBQSHRDOGRUd01wU2FmaERwcERkVWdNUWpSTkZsNnVxVGFmdHFHeWxiN3A1OFZObmJYdDQ2QWtRQlUtSjhBOEtENDZKVHVTQ1NsbzBPdUhDOUt3ZmRpQ0cyZ09fNUJULUF4T3RCS3BDSXVhNEtZNjN4SW1SR2UtSl9XUm9sazVz?oc=5",
-            "date": "2026-12-15",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-11",
-        "period_end": "2026-12-17",
-        "selected_at": "2026-12-18T14:16:01.164763+00:00",
+        "selected_at": "2026-12-18T22:01:09.608370+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
+      {
+        "company": "Cairo Poultry",
+        "score": 48.64,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
       {
         "company": "ABC Bank",
         "score": 60.21,
@@ -229,15 +238,6 @@
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Takes Over Popular Kenyan Bank",
-        "score": 45.11,
-        "reasons": [
-          "Corporate signal: credit risk",
-          "Event rule confidence: 0.78",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -12015,7 +12015,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-12-11",
       "period_end": "2026-12-17",
-      "selected_at": "2026-12-18T14:16:01.164763+00:00",
+      "selected_at": "2026-12-18T22:01:09.608370+00:00",
       "selection_version": 6,
       "companies": [
         {
@@ -12049,7 +12049,41 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-11",
           "period_end": "2026-12-17",
-          "selected_at": "2026-12-18T14:16:01.164763+00:00",
+          "selected_at": "2026-12-18T22:01:09.608370+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Access Bank",
+          "company_url": "/companies?name=Access%20Bank",
+          "headline": "Access Bank Kenya fined $275,000 over wrongful loan default listing",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "banking",
+          "announced": "2026-12-17",
+          "score": 53.9,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Technext24.com",
+              "title": "Access Bank Kenya fined $275,000 over wrongful loan default listing",
+              "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA4dnNTc2NxZENwV3lra3Y0WjhMckpDRV9NTDFMaEVYeVJBem1SZmU3M0lfVnRiODFjTDM3ajZ4UGFrUFNsQTlRM0FNS19aWVc1UV8zMlhpQjhHU0swUzJ1X2dPV2JYNkF1M2xWeDY1NS1iX3B5TUVYZWh4Yw?oc=5",
+              "date": "2026-12-17",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-11",
+          "period_end": "2026-12-17",
+          "selected_at": "2026-12-18T22:01:09.608370+00:00",
           "selection_version": 6
         },
         {
@@ -12090,7 +12124,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-11",
           "period_end": "2026-12-17",
-          "selected_at": "2026-12-18T14:16:01.164763+00:00",
+          "selected_at": "2026-12-18T22:01:09.608370+00:00",
           "selection_version": 6
         },
         {
@@ -12124,7 +12158,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-11",
           "period_end": "2026-12-17",
-          "selected_at": "2026-12-18T14:16:01.164763+00:00",
+          "selected_at": "2026-12-18T22:01:09.608370+00:00",
           "selection_version": 6
         },
         {
@@ -12158,45 +12192,20 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-11",
           "period_end": "2026-12-17",
-          "selected_at": "2026-12-18T14:16:01.164763+00:00",
-          "selection_version": 6
-        },
-        {
-          "company": "Cairo Poultry",
-          "company_url": "/companies?name=Cairo%20Poultry",
-          "headline": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
-          "deal_type": "insider_activity",
-          "amount_usd": null,
-          "country": "EG",
-          "sector": "agriculture",
-          "announced": "2026-12-15",
-          "score": 48.64,
-          "independent_stories": 1,
-          "transaction_records": 0,
-          "related_events": 1,
-          "reasons": [
-            "Corporate signal: insider activity",
-            "Event rule confidence: 0.85",
-            "1 distinct source-linked corporate event(s) found in the period",
-            "Selected from corporate-event monitoring, not the transaction headline feed"
-          ],
-          "sources": [
-            {
-              "publisher": "آراب فاينانس",
-              "title": "Cairo Poultry approves Aman for guarding stake sale, Cairo Financial Leasing liquidation",
-              "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcmZwckJCMDBwMWhtcHFWNmxxSGpqYUFZX01SejZydWpvNXJ2MGtHRUhlQ0NRazk4VnE3MUNLamtQZXNucTlxTDBQSHRDOGRUd01wU2FmaERwcERkVWdNUWpSTkZsNnVxVGFmdHFHeWxiN3A1OFZObmJYdDQ2QWtRQlUtSjhBOEtENDZKVHVTQ1NsbzBPdUhDOUt3ZmRpQ0cyZ09fNUJULUF4T3RCS3BDSXVhNEtZNjN4SW1SR2UtSl9XUm9sazVz?oc=5",
-              "date": "2026-12-15",
-              "kind": "corporate_event"
-            }
-          ],
-          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-          "period_start": "2026-12-11",
-          "period_end": "2026-12-17",
-          "selected_at": "2026-12-18T14:16:01.164763+00:00",
+          "selected_at": "2026-12-18T22:01:09.608370+00:00",
           "selection_version": 6
         }
       ],
       "runner_ups": [
+        {
+          "company": "Cairo Poultry",
+          "score": 48.64,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
         {
           "company": "ABC Bank",
           "score": 60.21,
@@ -12212,15 +12221,6 @@
           "reasons": [
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.93",
-            "1 distinct source-linked corporate event(s) found in the period"
-          ]
-        },
-        {
-          "company": "Takes Over Popular Kenyan Bank",
-          "score": 45.11,
-          "reasons": [
-            "Corporate signal: credit risk",
-            "Event rule confidence: 0.78",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
