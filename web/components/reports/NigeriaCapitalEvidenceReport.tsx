@@ -166,7 +166,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
         <ul className="mt-6 list-disc space-y-2 pl-5 text-sm leading-6">
           <li><b className="text-[color:var(--text)]">Five deals are {pct(sum(TOP5), TOTAL)} of the dollars.</b> {TOP5.map((r) => r.target).join(", ")} total ${fmt0(sum(TOP5))}M. The other {counted.length - 5} deals share ${fmt0(TOTAL - sum(TOP5))}M.</li>
           <li><b className="text-[color:var(--text)]">Energy and infrastructure hold {pct(GROUPS[0].v + GROUPS[1].v, TOTAL)} of counted value, technology holds most of the deals.</b> Technology, security and consumer platforms are {GROUPS.find((x) => x.g.startsWith("Technology"))?.n} of {counted.length} deals and {pct(GROUPS.find((x) => x.g.startsWith("Technology"))?.v ?? 0, TOTAL)} of dollars.</li>
-          <li><b className="text-[color:var(--text)]">One lender sits on {AFX.length} deals worth ${fmt0(sum(AFX))}M.</b> Afreximbank appears on {pct(sum(AFX), TOTAL)} of counted deal value, and in one of those deals it shares the facility with a bank.</li>
+          <li><b className="text-[color:var(--text)]">One lender is associated with {AFX.length} deals worth ${fmt0(sum(AFX))}M.</b> That is {pct(sum(AFX), TOTAL)} of counted value, and it is the value of those whole deals, not Afreximbank&apos;s own contribution. In the largest, the Lagos-Calabar highway, it provided about $500M of $1,100M.</li>
         </ul>
         <p className="mt-4 text-xs text-[color:var(--dim)]">
           This report covers disclosed deals only and is not investment advice. Every figure traces to a record you can open below. It does not measure employment, output or any economic outcome.
@@ -216,7 +216,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
 
         <Part id="composition" title="How the counted capital is composed">
           <p>
-            We describe the composition of disclosed capital by sector. We do not rank sectors by usefulness. Fintech, payments and digital infrastructure can raise productivity as much as manufacturing or energy can, and this data cannot say which does more.
+            We describe the composition of disclosed capital by sector. We do not rank sectors by usefulness. The groups are our reading of each deal from its headline and stored details, assigned by hand for all {counted.length} counted deals. The database sector tag was used as a hint only. Twelve of the {counted.length} counted deals, worth about $250M or 6% of counted value, carry no database sector tag, so their group rests on our reading alone. The largest are LagRide and UBA at about $100M each. Reading those differently could move at most that amount between groups, and would not change which groups are largest. Fintech, payments and digital infrastructure can raise productivity as much as manufacturing or energy can, and this data cannot say which does more.
           </p>
           <div className="space-y-2" role="img" aria-label="Bar chart of counted dollars by sector group">
             {GROUPS.map((x) => (
@@ -255,7 +255,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
             ]}
           />
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">Concentration.</b> Afreximbank appears on {AFX.length} deals worth ${fmt0(sum(AFX))}M. The records name a financier on {NAMED.length} of {counted.length} counted deals, and {UNNAMED.length} deals, ${fmt0(sum(UNNAMED))}M, name none.</li>
+            <li><b className="text-[color:var(--text)]">Concentration.</b> Afreximbank is named on {AFX.length} deals whose combined value is ${fmt0(sum(AFX))}M. This is associated deal value, not the bank&apos;s attributable financing. The records name a financier on {NAMED.length} of {counted.length} counted deals, and {UNNAMED.length} deals, ${fmt0(sum(UNNAMED))}M, name none.</li>
             <li><b className="text-[color:var(--text)]">Deal value is not financier share.</b> The Lagos-Calabar highway facility is $1,100M as stored, with about $626M from First Abu Dhabi Bank and about $500M from Afreximbank in the reporting we found. A claim that Afreximbank financed ${fmt0(sum(AFX))}M would overstate its own share. Where a share is not published we do not impute one.</li>
             <li><b className="text-[color:var(--text)]">Domestic versus foreign.</b> The record does not capture investor domicile, so we do not report that split. Adding it is part of the proposed work, because it is a question a policy audience asks first.</li>
           </ul>
@@ -276,7 +276,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
               ["Duplicates and inconsistencies", "Two loan reports were duplicates and were merged by a rule at ingest. A round reported as a cumulative total was reduced to its new money in two cases. One record carried the wrong country and one carried the wrong headline."],
               ["Announced versus completed", `Every counted amount is announced or reported. ${counted.filter((r) => /Commitment|Approved|Offer/.test(r.status)).length} counted deals are commitments or approvals. None is established as disbursed.`],
               ["Amount that can be substantiated", `$${fmt0(TOTAL)}M as announced financing into Nigerian companies, or ${pct(TOTAL, NAIVE)} of the headline.`],
-              ["What remains uncertain", `Independence of coverage, closing and disbursement, end use, and the ${fmt0(64 + 15 + 15 + 11)} further records in the period whose articles were not yet checked, were unreadable or conflicted.`],
+              ["What remains uncertain", `Independence of coverage, closing and disbursement, end use, and ${fmt0(64 + 15 + 15 + 11)} further records in the period that are not counted: 64 not yet checked, 15 unreadable, 11 in conflict with their article and 15 unconfirmed because the article states no amount to compare.`],
             ]}
           />
           <p>
@@ -314,7 +314,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
             ]}
           />
           <p>
-            The unchecked and conflicting records hold large announced amounts, so the counted figure is a floor on what can be substantiated today and not an estimate of true flows.
+            Fifteen of the records are unconfirmed because the article states no amount to compare, which is a gap in the source and not a conflict. The unchecked and conflicting records together hold large announced amounts, so the counted figure is a floor on what can be substantiated today and not an estimate of true flows.
           </p>
         </Part>
 
@@ -327,7 +327,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
             <li><b className="text-[color:var(--text)]">Announced is not committed or disbursed.</b> This report cannot show that funds moved. It does not describe any amount as received.</li>
             <li><b className="text-[color:var(--text)]">Disclosed deals only.</b> Undisclosed amounts, government budgets, bank balance-sheet lending and foreign direct investment that is not announced are outside the sample, so totals understate real flows. Reported inflows and announced investment are different things and should not be compared directly.</li>
             <li><b className="text-[color:var(--text)]">No outcome data.</b> We hold no jobs, output or productivity data. The report makes no claim about them.</li>
-            <li><b className="text-[color:var(--text)]">Coverage.</b> Records come from public news and press releases, with better coverage of English-language and technology press. Sector tags are missing on about a third of records, so groups are our reading of each deal.</li>
+            <li><b className="text-[color:var(--text)]">Coverage.</b> Records come from public news and press releases, with better coverage of English-language and technology press. Across all Nigerian records about a third have no database sector tag. Among the {counted.length} counted deals, 12 do not (about $250M, 6% of counted value), and their group is our reading of the deal.</li>
             <li><b className="text-[color:var(--text)]">Snapshot.</b> Figures are fixed as of 18 December 2026. Linked record pages are live and may be updated after publication. Two of the report-level exclusions, the Lobito Corridor country and the Main Pass IV rig contract, were later fixed at source by ingest rules, so those records now show Angola and an excluded status. The snapshot and every figure in it are unchanged.</li>
           </ul>
           <p>

@@ -528,7 +528,7 @@ export const NIGERIA_ROWS: NigeriaRow[] = [
   "publishers": 29,
   "status": "Reported closed",
   "excluded": "",
-  "note": "Stored date is 12 January; the article read is dated 1 December, which is used here.",
+  "note": "Date used is 1 December 2026, the date on the article read and on 28 of the 29 sources. One source entry (Business Post Nigeria) is dated 12 January, which is also the date the database stores; we treat that as a date error on that entry.",
   "article": "https://techcabal.com/2026/12/01/chowdeck-raises-21-million-for-expansion/",
   "cats": [
    "VC"

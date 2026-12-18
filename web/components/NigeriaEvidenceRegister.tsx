@@ -72,7 +72,7 @@ export function NigeriaEvidenceRegister({ rows }: { rows: NigeriaRow[] }) {
         <table className="w-full min-w-[980px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
-              <th className="px-4 py-3 font-medium">Announced</th>
+              <th className="px-4 py-3 font-medium">Date used</th>
               <th className="px-4 py-3 font-medium">Target and record</th>
               <th className="px-4 py-3 font-medium">Type</th>
               <th className="px-4 py-3 text-right font-medium">Reported $M</th>
@@ -114,7 +114,7 @@ export function NigeriaEvidenceRegister({ rows }: { rows: NigeriaRow[] }) {
       </div>
       {shown.length === 0 && <p className="p-8 text-center text-sm text-[color:var(--muted)]">No records match those filters. Clear the search or choose another filter.</p>}
       <div className="border-t hairline px-4 py-3 text-xs leading-5 text-[color:var(--dim)]">
-        Publishers is the number of distinct publishers on the record. It is an upper bound on independent corroboration, because outlets often republish one press release.
+        Date used is the date of the article our check read, which can differ from the first date stored on the record. Publishers is the number of distinct publishers on the record. It is an upper bound on independent corroboration, because outlets often republish one press release.
       </div>
     </section>
   );
