@@ -1,0 +1,54 @@
+import { ImageResponse } from "next/og";
+import { C, Frame, OG_SIZE, SITE, ogFonts } from "./og";
+
+/* Link-preview cards (1200x630) for the published research reports. The figures are fixed with the report, so a card
+ * never depends on the API. Proposal pages show a "proposal for discussion" pill and no counterparty name. */
+
+type Kind = "nigeria" | "energy";
+
+const CARDS: Record<Kind, { title: string; sub: string; version: string; path: string; tiles: [string, string][] }> = {
+  nigeria: {
+    title: "Nigeria Capital Evidence Report",
+    sub: "What disclosed financing can support, graded by the evidence behind each deal",
+    version: "Version 1, 18 Dec 2026",
+    path: "/reports/nigeria-capital-evidence-2026",
+    tiles: [["$3.97bn", "counted across 54 deals"], ["$8.13bn", "headline sum of 71 records"], ["90%", "of counted dollars are debt"]],
+  },
+  energy: {
+    title: "African Energy and Infrastructure Capital Flows",
+    sub: "Where disclosed financing went, transition and adjacent, deal by deal",
+    version: "Version 3, 17 Dec 2026",
+    path: "/reports/african-energy-capital-flows-2026",
+    tiles: [["$3.24bn", "across 21 checked deals"], ["90%", "of dollars are debt"], ["43%", "directly transition related"]],
+  },
+};
+
+export async function reportCard(kind: Kind, proposal: boolean) {
+  const c = CARDS[kind];
+  const path = proposal ? c.path.replace(/-2026$/, "") : c.path;
+  const fonts = await ogFonts();
+  return new ImageResponse(
+    (
+      <Frame
+        pill={proposal ? "Proposal for discussion" : "Research report"}
+        title={c.title}
+        kicker={c.version}
+        foot={`${SITE}${path}`}
+        body={
+          <div style={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
+            <div style={{ display: "flex", fontSize: 26, color: C.muted, lineHeight: 1.3 }}>{c.sub}</div>
+            <div style={{ display: "flex", marginTop: "auto", marginBottom: 18 }}>
+              {c.tiles.map(([v, l]) => (
+                <div key={v} style={{ display: "flex", flexDirection: "column", flexGrow: 1, marginRight: 18, padding: "18px 22px", borderRadius: 14, border: `1px solid ${C.line}`, background: C.panel }}>
+                  <div style={{ display: "flex", fontFamily: "Display", fontSize: 54, fontWeight: 600, color: C.accent }}>{v}</div>
+                  <div style={{ display: "flex", fontSize: 20, color: C.muted, marginTop: 4 }}>{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        }
+      />
+    ),
+    { ...OG_SIZE, fonts },
+  );
+}
