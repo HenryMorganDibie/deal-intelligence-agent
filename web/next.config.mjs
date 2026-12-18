@@ -2,6 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Browser calls to /api/data are rewritten to the API, and Next ends a proxied request after 30 seconds unless told
+  // otherwise. A company brief takes 45 to 80 seconds, so the browser got an empty error while the API went on to
+  // finish and save the brief. Two minutes covers the slowest brief; Cloudflare's own limit is 100 seconds.
+  experimental: { proxyTimeout: 120_000 },
   // Sign-in was removed; keep old links working.
   // Public report pages and their images are the same for every visitor, so let the CDN
   // keep them. A surge (for example a newsletter link) is then served from the edge and
