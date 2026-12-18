@@ -1,8 +1,13 @@
 {
-  "Nation Africa": {
-    "url": "https://news.google.com/rss/search?q=site%3Anation.africa%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
-    "since": "2026-12-17",
+  "Business Daily Africa": {
+    "url": "https://news.google.com/rss/search?q=site%3Abusinessdailyafrica.com%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
+    "since": "2026-12-18",
     "reason": "preferred feed: HTTPStatusError 404"
+  },
+  "Launch Base Africa": {
+    "url": "https://launchbaseafrica.com/rss/",
+    "since": "2026-12-18",
+    "reason": "preferred feed: ConnectError"
   },
   "The Big Deal": {
     "url": "https://news.google.com/rss/search?q=site%3Athebigdeal.substack.com%20when%3A2d&hl=en-GB&gl=GB&ceid=GB:en",
@@ -13,10 +18,5 @@
     "url": "https://news.google.com/rss/search?q=site%3Atheeastafrican.co.ke%20when%3A2d&hl=en-KE&gl=KE&ceid=KE:en",
     "since": "2026-12-03",
     "reason": "preferred feed: HTTPStatusError 404"
-  },
-  "Zambia Daily Mail": {
-    "url": "https://news.google.com/rss/search?q=site%3Adaily-mail.co.zm%20when%3A2d&hl=en-ZM&gl=ZM&ceid=ZM:en",
-    "since": "2026-11-10",
-    "reason": "preferred feed: ConnectError"
   }
 }
