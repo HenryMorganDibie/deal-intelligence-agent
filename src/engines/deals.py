@@ -3228,6 +3228,7 @@ _REPORT_NOISE = {"million", "billion", "thousand", "raises", "raised", "raise", 
                  "to", "for", "in", "its", "the", "a", "an", "and", "of", "with", "as", "from", "across", "into",
                  "africa", "african", "startup", "fintech", "company", "firm", "new", "us", "usd", "m", "mn", "bn"}
 LATE_REPORT_WINDOW_DAYS = 365
+DEBT_LATE_REPORT_WINDOW_DAYS = 300  # shorter for loans: a borrower often signs the same facility again a year later
 REPUBLISHED_WINDOW_DAYS = 120
 
 
@@ -3259,14 +3260,17 @@ def _late_re_report(a: dict, b: dict, gap: int) -> bool:
     $7.3M, Builds Super App" in October): the same target, the same figure, and something that ties the reports
     together, a shared investor, the same round, or the same story in the headline. Reports naming different
     investors (BII's $5m and IFC's $5m in ARC Ride) or a different round, and repeat issues such as commercial
-    paper series, stay separate."""
+    paper series, stay separate. A loan is treated the same way ("Veenocks secures $81.9m Afreximbank loan" in
+    February and again in November), from $1m and within 300 days."""
     if gap <= 14 or gap > LATE_REPORT_WINDOW_DAYS or a.get("deal_type") != b.get("deal_type"):
         return False
-    if a.get("deal_type") not in {"equity_funding", "acquisition", "merger", "exit"}:
+    if a.get("deal_type") not in {"equity_funding", "acquisition", "merger", "exit", "debt_financing"}:
         return False
     ua, ub = a.get("amount_usd"), b.get("amount_usd")
     if not (ua and ub) or max(ua, ub) / min(ua, ub) > 1.02:
         return False
+    if a.get("deal_type") == "debt_financing" and (min(ua, ub) < 1_000_000 or gap > DEBT_LATE_REPORT_WINDOW_DAYS):
+        return False                                    # small figures repeat by chance; loans renew each year
     ca, cb = _report_core(a.get("target")), _report_core(b.get("target"))
     # "Jem" and "Jem HR": one name inside the other, the same round and figure, is the same company.
     if not ca or not cb or not (ca <= cb or cb <= ca) or not _distinctive(ca & cb):
