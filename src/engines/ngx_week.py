@@ -264,6 +264,11 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
         d["sources"] = [_slim_source(s) for s in ranked[:2]]
     weekly = {r["symbol"]: r["weekly"] for r in rows}
     linked = link_deals(week_deals, [info[s] for s in by_symbol if s in info])
+    # The data carries every African deal of the window, so a listed company's deal abroad is found. The home counts
+    # stay the exchange's own country; a deal with no country, or in another one, is counted apart. Data from before
+    # the country was sent counts as home.
+    home = set(MARKETS[market]["country"].split(","))
+    is_home = lambda d: d.get("country", next(iter(home))) in home          # noqa: E731
     for d in linked:
         for h in d["listed"]:
             h["weekly"] = weekly.get(h["symbol"])
@@ -279,7 +284,9 @@ def build(data: dict, quotes: list[dict], today: Optional[date] = None, market: 
         "gainers": [slim(r) for r in up[:TOP]], "losers": [slim(r) for r in down[:TOP]],
         "pushed_index_up": [contribution(r) for r in pushed], "pulled_index_down": [contribution(r) for r in pulled],
         "sectors": sector_rows, "flagged": flagged,
-        "deals": {"listed": linked[:12], "this_week": len(week_deals), "linked_count": len(linked)},
+        "deals": {"listed": linked[:12], "this_week": sum(1 for d in week_deals if is_home(d)),
+                  "linked_count": sum(1 for d in linked if is_home(d)),
+                  "linked_elsewhere": sum(1 for d in linked if not is_home(d))},
         "note": note,
     }
 

@@ -260,3 +260,25 @@ def test_deal_naming_cmfc_links_to_the_listed_company():
     linked = ngx_week.link_deals(deals, listed)
     assert [d["id"] for d in linked] == ["a"]
     assert linked[0]["listed"] == [{"role": "target", "symbol": "DEAPCAP", "name": "Critical Minerals Financing"}]
+
+
+def test_a_listed_companys_deal_abroad_is_linked_and_counted_apart():
+    deals = [
+        {"id": "home", "announced": "2026-12-10", "country": "NG", "target": "Jaiz Bank", "sources": []},
+        {"id": "abroad", "announced": "2026-12-11", "country": "TZ", "buyer": "CMFC", "target": "Gold Mine Ltd", "sources": []},
+        {"id": "other", "announced": "2026-12-11", "country": "TZ", "target": "Nobody Plc", "sources": []},
+        {"id": "nocountry", "announced": "2026-12-12", "country": None, "target": "Jaiz Bank", "sources": []},
+    ]
+    quotes = _quotes() + [{"symbol": "DEAPCAP", "name": "Critical Minerals Financing", "sector": "Financials", "mcap": 1e11,
+                           "mcap_usd": 1e11 / 1500, "stale": False, "security": "ordinary"}]
+    closes = _closes() + [{"symbol": "DEAPCAP", "day": d, "close": 1.0 + i / 10} for i, d in enumerate(DAYS)]
+    week = ngx_week.build({"closes": closes, "indices": [], "deals": deals}, quotes, today=TODAY)
+    d = week["deals"]
+    assert d["this_week"] == 1 and d["linked_count"] == 1 and d["linked_elsewhere"] == 2
+    assert {x["id"] for x in d["listed"]} == {"home", "abroad", "nocountry"}
+
+
+def test_deals_without_a_country_field_count_as_home():
+    deals = [{"id": "old", "announced": "2026-12-10", "target": "Jaiz Bank", "sources": []}]
+    week = ngx_week.build({"closes": _closes(), "indices": [], "deals": deals}, _quotes(), today=TODAY)
+    assert week["deals"]["this_week"] == 1 and week["deals"]["linked_elsewhere"] == 0

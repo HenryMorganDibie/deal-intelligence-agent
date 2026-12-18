@@ -25,7 +25,7 @@ type Week = {
   gainers?: Mover[]; losers?: Mover[]; pushed_index_up?: Mover[]; pulled_index_down?: Mover[];
   sectors?: { sector: string; shares: number; weekly: number; share_of_cap: number | null }[];
   flagged?: { symbol: string; name: string; weekly: number; close: number }[];
-  deals?: { listed: LinkedDeal[]; this_week: number; linked_count: number };
+  deals?: { listed: LinkedDeal[]; this_week: number; linked_count: number; linked_elsewhere?: number };
 };
 
 export type { WeekMarket };
@@ -115,7 +115,7 @@ export function MarketWeek({ market }: { market: WeekMarket }) {
 
       <h2 className="eyebrow mt-10">Deals that touched listed companies</h2>
       <p className="mt-1 text-sm text-[color:var(--muted)]">
-        {w.deals?.linked_count ?? 0} of {w.deals?.this_week ?? 0} {cfg.adjective} deals recorded this week name a {cfg.label} listed company. A deal is linked only when the company&apos;s name matches exactly.
+        {w.deals?.linked_count ?? 0} of {w.deals?.this_week ?? 0} {cfg.adjective} deals recorded this week name a {cfg.label} listed company.{(w.deals?.linked_elsewhere ?? 0) > 0 ? ` ${w.deals?.linked_elsewhere} more, recorded in another country or with no country, also name one.` : ""} A deal is linked only when the company&apos;s name matches exactly, or is a known abbreviation or former name.
       </p>
       {deals.length === 0 ? <p className="mt-3 text-sm text-[color:var(--dim)]">No deal this week matched a listed company.</p> : (
         <div className="mt-3 space-y-3">
