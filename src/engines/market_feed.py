@@ -127,6 +127,46 @@ def parse_feed(text: str, default_publisher: str = "") -> list[dict]:
     return out
 
 
+# A news search for each exchange-listed company, so a listed company's own deal is read even when no general query
+# catches it (CMFC's November and December financings never reached the feeds). Names are batched into OR searches.
+LISTED_DEAL_WORDS = ('(acquires OR acquisition OR "stake in" OR invests OR investment OR financing OR finance OR loan OR '
+                     'funding OR injects OR "share purchase" OR "capital raise" OR "private placement" OR "rights issue")')
+LISTED_QUERY_COUNTRIES = ("NG",)          # the exchanges with a week in review; extend with that list
+LISTED_NAMES_PER_QUERY = 6
+
+
+def _listed_search_names(country: str) -> list[str]:
+    """Names to search: the listed companies of a country, plus known abbreviations and former names. A listed name of
+    one short word ("CAP", "Juli") is left out because it matches everyday text rather than the company; the
+    abbreviations are checked by hand (ngx_week.ALIASES) and kept."""
+    import json
+    from pathlib import Path
+    from src.engines import ngx_week
+    path = Path(__file__).resolve().parents[1] / "data" / "african_listed_companies.json"
+    listed = json.loads(path.read_text(encoding="utf-8"))
+    names = {n.strip() for n, c in listed.items() if c == country and n.strip()}
+    names = {n for n in names if len(n.split()) > 1 or len(n) >= 5}
+    if country == "NG":
+        names |= {a.upper() if len(a.split()) == 1 else a.title() for a in ngx_week.ALIASES if len(a.split()) <= 2}
+        names.add("UBA")
+    return sorted(n for n in names if '"' not in n)
+
+
+def listed_company_queries(window: str = "when:2d", countries: Iterable[str] = LISTED_QUERY_COUNTRIES,
+                           per_query: int = LISTED_NAMES_PER_QUERY) -> list[tuple[str, str, Optional[Country]]]:
+    """(url, label, None) Google News searches that name listed companies, batched. No country hint is given: a
+    listed company's deal can be anywhere, and the extractor reads the country from the headline."""
+    out = []
+    for country in countries:
+        names = _listed_search_names(country)
+        for i in range(0, len(names), per_query):
+            group = names[i:i + per_query]
+            q = "(" + " OR ".join(f'"{n}"' for n in group) + ") " + LISTED_DEAL_WORDS + " " + window
+            out.append((f"https://news.google.com/rss/search?q={quote(q)}&hl=en-GB&gl=GB&ceid=GB:en",
+                        f"listed {country} {i // per_query + 1}", None))
+    return out
+
+
 def country_queries(window: str = "when:2d", events: bool = True) -> list[tuple[str, str, Country]]:
     """(url, label, country) Google News searches: deal terms (and event terms) per country and language."""
     urls = []
@@ -240,6 +280,7 @@ async def collect(window: str = "when:2d", include_feeds: bool = True, include_c
     jobs += [(u, label, c, False) for u, label, c in pan_african_queries(window)]
     if include_countries:
         jobs += [(u, label, c, False) for u, label, c in country_queries(window)]
+        jobs += [(u, label, c, False) for u, label, c in listed_company_queries(window)]
     sem = asyncio.Semaphore(concurrency)
     headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) deal-intelligence-agent/1.0"}
     failures: list[str] = []
