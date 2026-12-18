@@ -925,6 +925,8 @@ def reclassify(deal: dict) -> Optional[dict]:
         deal = {**deal, **fix}
     if (reason := unnamed_pledge(deal)):
         return {"excluded": reason}
+    if (reason := contract_award(deal)):
+        return {"excluded": reason}
     if (fix := facility_not_fund(deal)):
         parties_fix.update(fix)
         deal = {**deal, **fix}
@@ -959,12 +961,19 @@ def headline_sector_fix(deal: dict) -> Optional[dict]:
 _OWNER_DESCRIPTOR = re.compile(r"(?i)\b(?:billionaire|tycoon|businessman|businesswoman|entrepreneur|mogul)\b")
 
 
+# The Lobito Corridor runs through Angola, the DRC and Zambia. A record for it filed under any other country is a
+# misplacement ("US-backed Lobito Corridor project set for construction as AFC secures $753m" stored in Nigeria).
+_LOBITO_COUNTRIES = {"AO", "CD", "ZM"}
+
+
 def project_country_fix(deal: dict) -> Optional[dict]:
     """A deal placed in its owner's home country ("Madagascar billionaire Hassanein Hiridjee's AXIAN secures $34 million
     for four Benin solar plants" stored in Madagascar). When the only country the headline gives before an owner
     descriptor is the stored one, and the words after it name a different African country, the project is there."""
     headline = deal.get("headline") or ""
     country = deal.get("country")
+    if country and country not in _LOBITO_COUNTRIES and re.search(r"(?i)\blobito\s+corridor\b", headline):
+        return {"country": "AO"}
     m = _OWNER_DESCRIPTOR.search(headline)
     if not country or not m:
         return None
@@ -976,6 +985,21 @@ def project_country_fix(deal: dict) -> Optional[dict]:
     if isinstance(deal.get("countries"), list):
         fix["countries"] = [project[0] if c == country else c for c in deal["countries"]]
     return fix
+
+
+_CONTRACT_WON = re.compile(r"(?i)\b(?:lands?|wins?|bags?|awarded|secures?)\b[^.;]{0,60}\bcontract\b")
+_FINANCING_WORDS = re.compile(r"(?i)\b(?:loan|loans|facility|financing|finance|funding|funds?|raises?|bond|equity|stake|"
+                              r"investment|invests?|credit|debt|notes?|capital|grant)\b")
+
+
+def contract_award(deal: dict) -> Optional[str]:
+    """A services or supply contract won by a contractor ("Perenti bags $1b gold mining contract", "ADES lands $48M
+    Nigeria contract for rig") is revenue for the contractor, not capital raised. A headline that also names a loan,
+    facility, funding or stake is left alone."""
+    headline = deal.get("headline") or ""
+    if _CONTRACT_WON.search(headline) and not _FINANCING_WORDS.search(headline):
+        return "reclassified: a contract award, not a financing transaction"
+    return None
 
 
 def unnamed_pledge(deal: dict) -> Optional[str]:

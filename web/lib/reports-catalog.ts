@@ -1,0 +1,81 @@
+/** Research reports published on the site, for the admin Reports section. Add an entry whenever a report ships. */
+export type ReportEntry = {
+  id: string;
+  title: string;
+  topic: string;
+  published: string;
+  version: string;
+  headline: string;
+  /** The version written for a named counterparty, framed as a proposal. */
+  proposal: { label: string; path: string; pdf: string };
+  /** The same research as a plain report, no named counterparty. */
+  standard: { path: string; pdf: string };
+  csv: string;
+  /** Where the code and the frozen data live, for reuse. */
+  files: string[];
+  notes: string[];
+};
+
+export const REPORTS: ReportEntry[] = [
+  {
+    id: "nigeria-capital-evidence",
+    title: "What Nigeria's disclosed financing can support: an evidence-graded register",
+    topic: "Nigeria, all sectors",
+    published: "18 December 2026",
+    version: "Version 1",
+    headline: "$3.97bn counted across 54 deals out of an $8.13bn headline sum of 71 confirmed records. 90% debt, five deals 77% of dollars.",
+    proposal: {
+      label: "Nigerian Economic Summit Group (prepared, not sent)",
+      path: "/reports/nigeria-capital-evidence",
+      pdf: "/reports/nigeria-capital-evidence-v1.pdf",
+    },
+    standard: { path: "/reports/nigeria-capital-evidence-2026", pdf: "/reports/nigeria-capital-evidence-2026-v1.pdf" },
+    csv: "/reports/nigeria-capital-evidence-v1.csv",
+    files: [
+      "web/components/reports/NigeriaCapitalEvidenceReport.tsx",
+      "web/components/NigeriaEvidenceRegister.tsx",
+      "web/lib/nigeria-evidence-data.ts",
+      "web/app/reports/nigeria-capital-evidence/page.tsx",
+      "web/app/reports/nigeria-capital-evidence-2026/page.tsx",
+    ],
+    notes: [
+      "Shows the evidence ladder, the reconciliation from headline sum to counted figure, financier map and a worked claim check.",
+      "Report-level exclusions are disclosed in the register and were not applied to the database.",
+      "The proposal version adds a cover, a status notice and a proposed pilot section. Nothing has been sent to the counterparty.",
+    ],
+  },
+  {
+    id: "african-energy-capital-flows",
+    title: "Where the money went: disclosed financing into African energy and infrastructure",
+    topic: "Africa, energy and infrastructure",
+    published: "17 December 2026",
+    version: "Version 3",
+    headline: "21 checked deals worth $3.24bn. 90% debt, five deals 83% of dollars, 43% directly transition related.",
+    proposal: {
+      label: "Energy Transition Africa (shared by link)",
+      path: "/reports/african-energy-capital-flows",
+      pdf: "/reports/african-energy-capital-flows-v3.pdf",
+    },
+    standard: { path: "/reports/african-energy-capital-flows-2026", pdf: "/reports/african-energy-capital-flows-2026-v3.pdf" },
+    csv: "/reports/african-energy-capital-flows-v3.csv",
+    files: [
+      "web/components/reports/EnergyCapitalFlowsReport.tsx",
+      "web/components/EnergyFlowsRegister.tsx",
+      "web/lib/energy-flows-data.ts",
+      "web/app/reports/african-energy-capital-flows/page.tsx",
+      "web/app/reports/african-energy-capital-flows-2026/page.tsx",
+    ],
+    notes: [
+      "The first report in the series and the template for the Nigeria one: shared body component with a proposal and a standard variant.",
+      "Includes a second-outlet check and a disclosed list of hand exclusions.",
+      "The one-page scope and fee draft for this report is not stored on the site, because public files are not private.",
+    ],
+  },
+];
+
+export const REPORT_RECIPE = [
+  "Freeze the data as a dated snapshot in web/lib, with one row per record and its decision and reason.",
+  "Write one shared report component with a proposal variant and a standard variant, so the research text is identical.",
+  "Generate the CSV from the same data, and the PDF from the live page with the register table replaced by a note.",
+  "Mark both pages noindex until you choose to list them, and never apply report-level exclusions to the database by hand.",
+];
