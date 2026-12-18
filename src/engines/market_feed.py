@@ -360,7 +360,7 @@ async def collect_company_history(company: str, since: date, until: date, countr
     name = " ".join(company.split())
     window = f"after:{since.isoformat()} before:{(until + timedelta(days=1)).isoformat()}"
     jobs = []
-    for terms in ("raises funding", "Series A seed round investment", "debt financing"):
+    for terms in ("raises funding", "Series A seed round investment", "debt financing", "arrange capital project"):
         query = '"' + name + '" ' + terms + " " + window
         jobs.append((f"https://news.google.com/rss/search?q={quote(query)}&hl=en-GB&gl=GB&ceid=GB:en",
                      f"{name} {terms}", None))

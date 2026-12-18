@@ -36,3 +36,18 @@ def test_completed_loans_and_vague_headlines_are_not_mandates():
               "Firm to arrange $5m for a wedding",
               "Bank to arrange $300m for a project somewhere"):
         assert _x(t) is None, t
+
+
+def test_a_company_backfill_reads_mandates_from_its_own_headlines_without_searching(monkeypatch):
+    import asyncio
+    from src import hosted_market as hm
+
+    async def boom(*a, **k):
+        raise AssertionError("a company backfill must not run the opportunity searches")
+    monkeypatch.setattr(opp, "collect", boom)
+    items = [{"title": "CMFC to arrange $50m capital for Tanzanian gold project", "date": "2026-11-18",
+              "url": "https://a.example/1", "publisher": "A", "country_hint": "NG"}]
+    out = asyncio.run(hm._collect_opportunities(items, {}, {}, search=False))
+    assert len(out) == 1
+    rec = next(iter(out.values()))
+    assert rec["arranger"] == "CMFC" and rec["country"] == "TZ"
