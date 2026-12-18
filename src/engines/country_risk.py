@@ -58,6 +58,11 @@ MACRO = {
     "BN.CAB.XOKA.GD.ZS": "Current account balance (% of GDP)",
     "DT.DOD.DECT.GN.ZS": "External debt stocks (% of GNI)",
     "NY.GDP.PCAP.CD": "GDP per capita (current US$)",
+    # Context for aid dependence and debt service. Shown on country pages, not part of the risk score.
+    "DT.ODA.ODAT.GN.ZS": "Net official development assistance received (% of GNI)",
+    "DT.ODA.ODAT.PC.ZS": "Net official development assistance received per capita (current US$)",
+    "DT.TDS.DECT.EX.ZS": "Total debt service (% of exports of goods, services and primary income)",
+    "GC.REV.XGRT.GD.ZS": "Government revenue, excluding grants (% of GDP)",
 }
 
 

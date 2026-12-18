@@ -18,7 +18,7 @@ def test_macro_profile_preserves_observation_years_and_direction():
     assert growth["trend"] == "improving"
     assert fx["trend"] == "deteriorating"
     assert inflation["latest"] == {"year": 2025, "value": 20.0}
-    assert out["coverage"] == {"available": 3, "expected": 7, "share": 0.429}
+    assert out["coverage"] == {"available": 3, "expected": 11, "share": 0.273}
 
 
 def test_macro_missing_values_are_not_zero():
@@ -176,3 +176,13 @@ def test_unused_provider_fields_are_reported_for_audit():
     assert out["other_fx_quote_currencies"] == ["GHS"] and out["other_fields"] == ["extra"]
     assert country_risk.unused_payload_fields(c, {"data": {"observations": [{"metric_key": "policy_rate_pct", "value": 1}]}}) == \
         {"skipped_observations": [], "other_fx_quote_currencies": [], "other_fields": []}
+
+
+def test_aid_indicators_read_rising_or_falling_and_missing_stays_missing():
+    snapshot = {"series": {"DT.ODA.ODAT.GN.ZS": {"GHA": {"2021": 2.0, "2022": 2.6}},
+                           "DT.TDS.DECT.EX.ZS": {"GHA": {"2021": 12.0, "2022": 9.0}}}, "labels": {}}
+    rows = {r["indicator"]: r for r in ci.macro_profile("GHA", snapshot)["rows"]}
+    assert rows["DT.ODA.ODAT.GN.ZS"]["trend"] == "rising"  # neither good nor bad on its own
+    assert rows["DT.TDS.DECT.EX.ZS"]["trend"] == "improving"  # lower debt service is better
+    revenue = rows["GC.REV.XGRT.GD.ZS"]
+    assert revenue["latest"] is None and revenue["trend"] == "insufficient_history"  # missing is not zero

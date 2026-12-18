@@ -108,11 +108,11 @@ function ResearchReport({ markdown }: { markdown: string }) {
 
 /** Newest years first; older years sit behind a toggle so a 16-year record does not push the page down. */
 
-/** The seven World Bank series the expanded macro table already shows, with history; the risk inputs table lists the rest. */
+/** The eleven World Bank series the expanded macro table already shows, with history; the risk inputs table lists the rest. */
 // Shown elsewhere on the page: the policy rate under Rates and currency, the daily rate under Currency, and the two
 // figures with an annual twin in the macroeconomic table. An inconsistent figure is not placed there, so it stays listed.
 const SIGNALS_SHOWN_ELSEWHERE = new Set(["policy_rate_pct", "fx_usd_daily", "inflation_cpi_latest_yoy_pct", "official_exchange_rate_latest_lcu_per_usd"]);
-const SHOWN_IN_MACRO_TABLE = new Set(["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "FI.RES.TOTL.MO", "BN.CAB.XOKA.GD.ZS", "DT.DOD.DECT.GN.ZS", "NY.GDP.PCAP.CD"]);
+const SHOWN_IN_MACRO_TABLE = new Set(["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "FI.RES.TOTL.MO", "BN.CAB.XOKA.GD.ZS", "DT.DOD.DECT.GN.ZS", "NY.GDP.PCAP.CD", "DT.ODA.ODAT.GN.ZS", "DT.ODA.ODAT.PC.ZS", "DT.TDS.DECT.EX.ZS", "GC.REV.XGRT.GD.ZS"]);
 
 export default function CountryPage(props: { params: Promise<{ code: string }> }) {
   const params = use(props.params);
@@ -453,7 +453,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
         </Table>
       </div>
       <h3 className="eyebrow mt-8">Governance and currency inputs (World Bank)</h3>
-      <p className="mt-2 text-xs text-[color:var(--dim)]">The six governance indicators and the annual change in the official exchange rate that feed the risk score. The seven macro indicators (growth, inflation, exchange rate, reserves, current account, external debt, income per head) are in the macroeconomic conditions table above, with their history. The snapshot retrieval date is not the observation date.</p>
+      <p className="mt-2 text-xs text-[color:var(--dim)]">The six governance indicators and the annual change in the official exchange rate that feed the risk score. The eleven macro indicators (growth, inflation, exchange rate, reserves, current account, external debt, income per head, aid received as a share of income and per person, debt service and government revenue) are in the macroeconomic conditions table above, with their history. The snapshot retrieval date is not the observation date.</p>
       <div className="mt-3">
         <Table head={["Indicator", "Value", "Observation year"]} minWidth="28rem">
           {Object.entries(risk.indicators).filter(([k]) => !SHOWN_IN_MACRO_TABLE.has(k)).map(([k, v]) => (

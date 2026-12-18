@@ -274,11 +274,11 @@ export default async function MethodologyPage() {
 
           <Part id="country" title="Country intelligence">
             <p>
-              Country pages add seven annual World Bank indicators (real GDP growth, inflation, the official exchange rate, reserves in
-              months of imports, the current account, external debt and GDP per capita). Each keeps its own observation year, which is
+              Country pages add eleven annual World Bank indicators (real GDP growth, inflation, the official exchange rate, reserves in
+              months of imports, the current account, external debt, GDP per capita, net official development assistance as a share of income and per person, external debt service as a share of exports, and government revenue excluding grants). The four added indicators are context and are not part of the country risk score; for aid, the trend reads rising or falling because a rise is not good or bad on its own. Each keeps its own observation year, which is
               not the retrieval date, and its direction compares the latest two observations: descriptive, not a forecast. Exchange-rate
               history is cut where a currency was redenominated, so a unit reset is never read as an appreciation. A missing observation is
-              unknown, not zero, and the page shows how many of the seven are available. Where the Africa API snapshot has a later observation of the same quantity
+              unknown, not zero, and the page shows how many of the eleven are available. Where the Africa API snapshot has a later observation of the same quantity
               (inflation, the official exchange rate), it is shown beside the annual figure with its own period and source; it is marked when the snapshot
               flags it as out of date, and left out when the snapshot flags it as inconsistent with the daily rate. Where the Africa API has no inflation figure, the IMF World Economic Outlook estimate for the latest
               year after the annual observation, up to the current year, is shown and labelled an estimate or a projection. Policy rates and interbank rates, which have no annual series, are listed as their own rows with their dates.

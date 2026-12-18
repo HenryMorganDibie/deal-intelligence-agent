@@ -21,6 +21,15 @@ MACRO_INDICATORS = {
     "BN.CAB.XOKA.GD.ZS": {"label": "Current account balance", "unit": "% of GDP", "direction": "higher_better"},
     "DT.DOD.DECT.GN.ZS": {"label": "External debt stocks", "unit": "% of GNI", "direction": "lower_better"},
     "NY.GDP.PCAP.CD": {"label": "GDP per capita", "unit": "current US$", "direction": "higher_better"},
+    # Context indicators: a rise is neither good nor bad on its own, so the trend reads "rising" or "falling".
+    "DT.ODA.ODAT.GN.ZS": {"label": "Net aid received", "unit": "% of GNI", "direction": "context",
+                          "note": "Official development assistance only. Humanitarian aid, grants from other sources and "
+                                  "development bank lending are not included."},
+    "DT.ODA.ODAT.PC.ZS": {"label": "Net aid received per person", "unit": "current US$", "direction": "context"},
+    "DT.TDS.DECT.EX.ZS": {"label": "Debt service", "unit": "% of exports", "direction": "lower_better",
+                          "note": "External debt service as a share of exports of goods, services and primary income."},
+    "GC.REV.XGRT.GD.ZS": {"label": "Government revenue excluding grants", "unit": "% of GDP", "direction": "higher_better",
+                          "note": "Coverage is patchy: several countries report no figure, which is shown as missing."},
 }
 
 # Where the supplemental Africa API snapshot carries a figure for the same quantity as an annual indicator, it is shown
@@ -66,6 +75,8 @@ def _trend(key: str, latest: float | None, previous: float | None) -> str:
         return "insufficient_history"
     if abs(latest - previous) <= max(abs(previous) * 0.02, 0.01):
         return "broadly_stable"
+    if MACRO_INDICATORS[key]["direction"] == "context":
+        return "rising" if latest > previous else "falling"
     higher_is_better = MACRO_INDICATORS[key]["direction"] == "higher_better"
     improved = latest > previous if higher_is_better else latest < previous
     return "improving" if improved else "deteriorating"
