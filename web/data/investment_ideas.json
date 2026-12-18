@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T19:15:10.161813+00:00",
+  "updated_at": "2026-12-18T10:45:54.412351+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 53,
+      "new_review_items_today": 61,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 576,
-      "entities": 884,
+      "relationships": 587,
+      "entities": 903,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 444,
     "new_rows": 0,
     "failures": [
-      "CSG.JO",
-      "CSP.JO",
-      "CSR.CS",
-      "CTA.JO",
-      "CTK.JO",
-      "CTM.CS",
-      "CTUM.NR",
-      "CUL.JO",
-      "CUSTODYINS.LG",
-      "CVH.JO",
-      "CZA.JO",
-      "DANGFLOUR.LG"
+      "DAPH.CA",
+      "DARI.CS",
+      "DASPHARMA.GH",
+      "DAW.JO",
+      "DCON.NR",
+      "DCRC.CA",
+      "DEAPCAP.LG",
+      "DEIN.CA",
+      "DGH.JO",
+      "DHO.CS",
+      "DIA.JO",
+      "DIAMONDBNK.LG"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 884,
-    "relationships": 576,
-    "source_links": 820,
+    "nodes": 903,
+    "relationships": 587,
+    "source_links": 835,
     "most_connected": [
       {
         "name": "EBRD",
@@ -209,12 +209,12 @@
         "degree": 19
       },
       {
-        "name": "QatarEnergy",
+        "name": "AfDB",
         "degree": 12
       },
       {
-        "name": "AfDB",
-        "degree": 11
+        "name": "QatarEnergy",
+        "degree": 12
       },
       {
         "name": "IFC",
