@@ -3721,6 +3721,12 @@ def _restore_wrongly_excluded(existing: dict[str, dict], out: dict[str, dict]) -
     only when the stored reason is one this rule wrote, the record was never reviewed, and no rule excludes it now."""
     for d in existing.values():
         reason = d.get("excluded")
+        if reason == "reclassified: a sentence, not a named party" and not d.get("reviewed_on") and d["id"] not in out:
+            # Only when the sentence was a clipped investor name ("Visa Makes" beside "Visa") that the rules now drop.
+            change = deals_mod.reclassify({k: v for k, v in d.items() if k != "excluded"})
+            if change and "excluded" not in change and "investors" in change:
+                out[d["id"]] = {**{k: v for k, v in d.items() if k != "excluded"}, **change}
+            continue
         if not isinstance(reason, str) or not reason.startswith(_RESTORABLE_EXCLUSIONS) or d.get("reviewed_on"):
             continue
         if d["id"] in out or deals_mod.not_a_deal(d.get("headline") or "", d.get("target"), d.get("deal_type")):

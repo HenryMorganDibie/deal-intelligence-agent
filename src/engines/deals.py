@@ -866,6 +866,9 @@ def reclassify(deal: dict) -> Optional[dict]:
             return {"excluded": "reclassified: a sentence, not a named party"}
         if bare != name:
             parties_fix[key] = bare
+    if isinstance(deal.get("investors"), list) and (kept_investors := drop_investor_fragments(deal["investors"])) != deal["investors"]:
+        deal = {**deal, "investors": kept_investors}
+        parties_fix["investors"] = kept_investors
     if isinstance(deal.get("investors"), list) and any(isinstance(i, str) and _not_a_party(i) for i in deal["investors"]):
         return {"excluded": "reclassified: a sentence, not a named party"}
     # A figure from the company's history ("After channelling $397 million ...") stored as the deal's amount.
@@ -1691,6 +1694,20 @@ def _not_a_party(name: Optional[str]) -> bool:
         return False
     n = name.strip()
     return bool(_PROSE_PARTY.search(n) or _AMOUNT_AS_NAME.match(n) or re.fullmatch(r"[\d.,]+\s*%", n))   # "85%"
+
+
+def drop_investor_fragments(names: list) -> list:
+    """An investor string that is another listed investor's name plus a stray word or two ("Visa Makes" beside "Visa")
+    is a clipped sentence, not a party. It is dropped and the record kept, because the named investor is real."""
+    clean = [normalise_name(n).split() for n in names if isinstance(n, str) and n.strip() and not _not_a_party(n)]
+    kept = []
+    for n in names:
+        if isinstance(n, str) and _not_a_party(n):
+            words = normalise_name(n).split()
+            if any(k and words[:len(k)] == k and len(words) - len(k) <= 2 for k in clean):
+                continue
+        kept.append(n)
+    return kept
 
 
 # Headline praise and capacity in front of a project's name: "Landmark 300MW Aysha Wind Farm" -> "Aysha Wind Farm".
