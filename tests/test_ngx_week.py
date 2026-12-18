@@ -282,3 +282,10 @@ def test_deals_without_a_country_field_count_as_home():
     deals = [{"id": "old", "announced": "2026-12-10", "target": "Jaiz Bank", "sources": []}]
     week = ngx_week.build({"closes": _closes(), "indices": [], "deals": deals}, _quotes(), today=TODAY)
     assert week["deals"]["this_week"] == 1 and week["deals"]["linked_elsewhere"] == 0
+
+
+def test_a_mandate_links_to_the_listed_company_that_is_its_arranger():
+    listed = [{"symbol": "DEAPCAP", "name": "Critical Minerals Financing"}]
+    deals = [{"id": "m", "arranger": "CMFC", "target": "Tanzanian gold project", "country": "TZ"}]
+    linked = ngx_week.link_deals(deals, listed)
+    assert linked and linked[0]["listed"][0]["role"] == "arranger" and linked[0]["listed"][0]["symbol"] == "DEAPCAP"

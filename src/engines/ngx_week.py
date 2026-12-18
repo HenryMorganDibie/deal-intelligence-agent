@@ -111,7 +111,7 @@ def link_deals(deals: list[dict], listed: list[dict]) -> list[dict]:
             index.setdefault(key, []).append(q)
     out = []
     for d in deals:
-        roles = [(r, d.get(r)) for r in ("target", "buyer", "seller")]
+        roles = [(r, d.get(r)) for r in ("target", "buyer", "seller", "arranger")]
         hits = []
         for role, party in roles:
             matches = index.get(normalise(party)) if party else None

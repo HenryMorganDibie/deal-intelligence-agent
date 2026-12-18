@@ -75,6 +75,14 @@ _COMPLETED = re.compile(
 # Names the country matcher leaves out as ambiguous: a bare "Congo" in business news is the DRC.
 _ALIASES = ((re.compile(r"(?i)\bcongo[- ]brazzaville\b|\brepublic\s+of\s+(?:the\s+)?congo\b"), "CG"),
             (re.compile(r"(?i)\bDRC\b|\bcongo\b"), "CD"))
+# A mandate to arrange capital for a project: "CMFC to arrange $50m capital for Tanzanian gold project", "X signs deal to
+# arrange $50 million for ...". Only the infinitive counts: "arranged" or "arranges" reports a loan that is done, which
+# the deal extractor stores. A mandate says an arranger has been named and an amount is to be raised; it confirms no
+# money, so it is stored as an opportunity and never counted in deal totals.
+_MANDATE = re.compile(r"(?i)\bto\s+arrange\b")
+_MANDATE_ARRANGER = re.compile(
+    r"^\s*(?:\w[\w.-]*[’']s\s+)?(?P<a>[A-Z][\w&.-]*(?:\s+[A-Z][\w&.-]*){0,3})\s*(?:,|\s+(?i:signs?|seals?|strikes?|inks?|wins?|"
+    r"gets?|bags?|lands?|to\s+arrange)\b)")
 _UPSTREAM = re.compile(r"(?i)\b(?:oil|gas|exploration|upstream|farm-?outs?|(?:bid|licensing)\s+round)\b")
 _PREFIX = re.compile(r"^\s*(?:[A-Z][\w-]*_[\w-]*|breaking|exclusive|update|video|watch|opinion|analysis|business|"
                      r"economy|energy|markets?|finance|money|mining|agriculture|tech(?:nology)?|news)\s*[:\-|]\s*", re.I)
@@ -123,7 +131,11 @@ def _object_phrase(title: str, end: int) -> str:
 def extract(item: dict) -> Optional[dict]:
     """An opportunity record from one news item, or None."""
     title = clean_title(item.get("title") or "")
-    if not title or _COMPLETED.search(title) or _GENERAL.search(title):
+    if not title or _GENERAL.search(title):
+        return None
+    if _MANDATE.search(title):
+        return _mandate(title, item)
+    if _COMPLETED.search(title):
         return None
     m = _SOLICIT.search(title) or _FRENCH.search(title)
     opened = None if m else (_OPENS.search(title) or _BID_ROUND.search(title))
@@ -181,6 +193,41 @@ def extract(item: dict) -> Optional[dict]:
     return record
 
 
+def _mandate(title: str, item: dict) -> Optional[dict]:
+    """A mandate-to-arrange record from one headline, or None when it names no amount, no specific project or no
+    African country."""
+    sought = deals_mod.deal_amount(title)
+    tail = re.split(r"(?i)\bto\s+arrange\b", title, maxsplit=1)[1]
+    after = re.split(r"(?i)\s(?:for|towards?)\s+", tail, maxsplit=1)
+    what = after[1].strip() if len(after) == 2 else ""
+    if not sought or not what or not _SPECIFIC.search(what):
+        return None
+    text = f"{title} {item.get('snippet') or ''}"
+    countries = list(dict.fromkeys([c.iso2 for c in countries_in_text(what)] or [c.iso2 for c in countries_in_text(title)]
+                                   or [c.iso2 for c in countries_in_text(text)]))
+    if not countries:
+        return None
+    lead = _MANDATE_ARRANGER.match(title)
+    day = (item.get("date") or "")[:10] or None
+    year = int(day[:4]) if day and day[:4].isdigit() else None
+    record = {
+        "record_type": "investment_opportunity", "deal_type": "investment_opportunity", "stage": "proposed",
+        "headline": title, "opportunity_title": title, "opportunity_status": "Mandate to arrange capital",
+        "soliciting_party": None, "arranger": lead.group("a").strip() if lead else None,
+        "target": what[:120].strip(), "country": countries[0], "countries": countries,
+        "sector": "oil_gas" if _UPSTREAM.search(title) else deals_mod.classify_sector(title),
+        "announced": day, "amount": None, "amount_usd": None,
+        "amount_sought": sought[0], "amount_sought_currency": sought[1],
+        "amount_sought_usd": deals_mod.to_usd(sought[0], sought[1], year),
+        "investors": [], "commitment_confirmed": False,
+        "commitment_note": "An arranger has been named. The source does not confirm that any capital has been raised.",
+        "sources": [{"url": item.get("url"), "publisher": item.get("publisher") or None, "date": day,
+                     "title": item.get("title"), "stage": "announced"}],
+    }
+    record["id"] = opportunity_id(record)
+    return record
+
+
 def _tokens(record: dict) -> set[str]:
     words = re.findall(r"[a-z0-9$]+", (record.get("headline") or "").lower())
     return {w for w in words if len(w) >= 4 and w not in STOP and not w.isdigit()}
@@ -208,7 +255,7 @@ def _combine(base: dict, other: dict) -> dict:
     urls = {s.get("url") for s in base.get("sources") or []}
     sources = list(base.get("sources") or []) + [s for s in other.get("sources") or [] if s.get("url") not in urls]
     out = {**base, "sources": sources}
-    for key in ("soliciting_party", "sector", "amount_sought", "amount_sought_currency", "amount_sought_usd"):
+    for key in ("soliciting_party", "arranger", "sector", "amount_sought", "amount_sought_currency", "amount_sought_usd"):
         if not out.get(key) and other.get(key):
             out[key] = other[key]
     out["countries"] = list(dict.fromkeys([*(base.get("countries") or []), *(other.get("countries") or [])]))
