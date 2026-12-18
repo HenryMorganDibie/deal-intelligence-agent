@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T10:45:54.412351+00:00",
+  "updated_at": "2026-12-18T19:13:12.795952+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 61,
+      "new_review_items_today": 50,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 0,
+      "new_review_items_today": 65,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 587,
-      "entities": 903,
+      "relationships": 801,
+      "entities": 1179,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 444,
     "new_rows": 0,
     "failures": [
-      "DAPH.CA",
-      "DARI.CS",
-      "DASPHARMA.GH",
-      "DAW.JO",
-      "DCON.NR",
-      "DCRC.CA",
-      "DEAPCAP.LG",
-      "DEIN.CA",
-      "DGH.JO",
-      "DHO.CS",
-      "DIA.JO",
-      "DIAMONDBNK.LG"
+      "DIFC.CA",
+      "DIGICUT.GH",
+      "DIS.CS",
+      "DKR.JO",
+      "DLM.CS",
+      "DMC.JO",
+      "DNMEYER.LG",
+      "DRA.JO",
+      "DRN.JO",
+      "DTA.JO",
+      "DTK.NR",
+      "DTPP.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 903,
-    "relationships": 587,
-    "source_links": 835,
+    "nodes": 1179,
+    "relationships": 801,
+    "source_links": 1133,
     "most_connected": [
       {
         "name": "EBRD",
@@ -210,14 +210,26 @@
       },
       {
         "name": "AfDB",
-        "degree": 12
+        "degree": 13
       },
       {
         "name": "QatarEnergy",
         "degree": 12
       },
       {
+        "name": "Champion Breweries",
+        "degree": 10
+      },
+      {
         "name": "IFC",
+        "degree": 9
+      },
+      {
+        "name": "Access Bank",
+        "degree": 9
+      },
+      {
+        "name": "United Capital",
         "degree": 9
       },
       {
@@ -225,20 +237,8 @@
         "degree": 8
       },
       {
-        "name": "Gridworks",
-        "degree": 7
-      },
-      {
-        "name": "Dangote",
-        "degree": 6
-      },
-      {
-        "name": "IDC",
-        "degree": 6
-      },
-      {
-        "name": "NALA",
-        "degree": 6
+        "name": "Seplat Energy",
+        "degree": 8
       }
     ]
   },
