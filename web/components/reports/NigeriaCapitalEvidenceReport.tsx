@@ -151,7 +151,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
         <p className="mt-2 text-xs text-[color:var(--dim)]">The PDF and CSV are fixed at version 1, 18 December 2026. The CSV lists all {rows.length} records reviewed, the decision on each and the article we read.</p>
 
         <p className="lede mt-8 max-w-3xl">
-          Reading our database at face value gives ${bn(NAIVE)} billion of confirmed Nigerian financing announcements over twelve months. After review, ${bn(TOTAL)} billion across {counted.length} deals can be counted, which is {pct(TOTAL, NAIVE)} of the headline sum. The rest was not a financing, was not Nigerian in substance, was not reported closed, or overlapped another record.
+          Reading our database at face value gives ${bn(NAIVE)} billion of confirmed Nigerian financing announcements over twelve months. After review, ${bn(TOTAL)} billion across {counted.length} deals can be counted, which is {pct(TOTAL, NAIVE)} of the headline sum. The rest was not a financing, was not Nigerian in substance, was not reported closed, overlapped another record, or counted a round total as new money.
         </p>
         <p className="mt-4 max-w-3xl text-sm leading-6 text-[color:var(--muted)]">
           Every amount here is an announced figure. None of it is established as committed or disbursed. The report grades each deal by the evidence behind it and says what the evidence does not show.
