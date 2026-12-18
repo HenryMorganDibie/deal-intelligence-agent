@@ -71,14 +71,13 @@ export function EnergyCapitalFlowsReport({ variant, path, pdf }: { variant: "pro
       <Container className="max-w-4xl pb-24 pt-16 sm:pt-24">
         {proposal && (
         <div className="rounded-2xl border hairline bg-[color:var(--panel)] p-6 sm:p-8">
-          <p className="eyebrow">Proposed research collaboration</p>
-          <p className="mt-4 font-mono text-sm uppercase tracking-[0.14em] text-[color:var(--muted)]">Deal Intelligence × Energy Transition Africa</p>
-          <p className="h2 mt-3 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">African Energy and Infrastructure Capital Flows, 2026</p>
+          <p className="eyebrow">Proposed research collaboration with Energy Transition Africa</p>
+          <p className="h2 mt-4!text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">African Energy and Infrastructure Capital Flows, 2026</p>
           <p className="lede mt-4 max-w-2xl">
             A proposed research initiative examining financing flows, investor participation and capital allocation across Africa energy and infrastructure markets.
           </p>
           <p role="note" className="mt-6 rounded-lg border border-[color:var(--line-strong)] px-4 py-3 text-xs leading-5 text-[color:var(--muted)]">
-            <b className="text-[color:var(--text)]">Status: proposal for discussion.</b> Prepared by Deal Intelligence. Energy Transition Africa has not reviewed, endorsed or approved this document, and no partnership or agreement exists. The brief below is Deal Intelligence work, and the pairing of names describes the collaboration we are proposing.
+            <b className="text-[color:var(--text)]">Status: proposal for discussion.</b> Prepared by Deal Intelligence. Energy Transition Africa has not reviewed, endorsed or approved this document, and no partnership or agreement exists. The brief below is Deal Intelligence work.
           </p>
         </div>
         )}
