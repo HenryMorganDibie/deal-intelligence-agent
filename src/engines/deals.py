@@ -106,6 +106,10 @@ _CUMULATIVE_BEFORE = re.compile(r"(?i)\b(?:closing|closes|closed|completing|comp
                                 r"taking(?:\s+(?:its|the))?(?:\s+total)?(?:\s+to)?|total(?:l?ing)?(?:\s+to)?)\s+(?:its|the|a|an|total)?\s*(?:total\s+)?[^\w$€£]*$")
 
 
+_RUNNING_TOTAL = re.compile(r"(?i)\b(?:boosts?|tops?\s+up|increases?|raises?|lifts?|ups)\s+(?:\S+\s+){1,5}?"
+                            r"(?:funding|capital(?:\s+base)?|investment|commitment)\s+to\b")
+
+
 def deal_amount(text: str) -> Optional[tuple[float, str]]:
     """The transaction's amount when a headline has several: the one tied to an instrument word
     ("with $600m loan"), never a pledge or a project's total cost."""
@@ -1326,6 +1330,9 @@ _PATTERNS: list[tuple[str, re.Pattern]] = [(t, re.compile(p)) for t, p in [
     ("ipo", rf"(?P<subj>{NAME}){_AUX}\s+(?:lists?|listed|debuts?|debuted|files?\s+for|launches?|prices?|priced|plans?)\s+(?:its\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?:on\s+the\s+|(?i:ipo|initial\s+public\s+offering|listing))"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:leads?|led|co-leads?|co-led|anchors?)\s+(?:a\s+|an\s+|the\s+)?(?:\S+\s+){{0,5}}?(?i:round|investment|raise)\s+(?:in|into|for)\s+(?P<obj>{NAME})"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:discloses\s+|makes\s+|announces\s+|completes\s+)?(?:proposed\s+)?(?:(?:a|an|the|its|\S*\d\S*|million|billion|m|bn|equity|strategic|minority|majority|further|follow-on)\s+){{0,4}}(?i:investment|equity\s+investment)\s+in\s+(?P<obj>{NAME})"),
+    # "Banklink Africa boosts CMFC funding to N3bn": an investor adds capital to a named company. The figure after "to"
+    # is the running total (see _RUNNING_TOTAL), so no amount is taken from it.
+    ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:boosts?|boosted|tops?\s+up|topped\s+up|increases?|increased)\s+(?P<obj>{NAME})(?:'s|’s)?\s+(?:funding|capital\s+base|capital)\b(?=\s+(?:to|by|with)\s+\S*\d)"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:invests?|invested|investing|injects?|injected|commits?|committed|backs?|backed|investit|investe|injecte)\s+(?:(?:\S+\s+){{0,6}}?(?:in|into|dans|em|no|na)\s+)?(?P<obj>{NAME})"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:raises?|raised|raising|secures?|secured|bags?|bagged|lands?|landed|closes?|closed|nets?|netted|gets?|snags?|attracts?|receives?|received|lève|levée|capta|angaria)\b"),
     ("joint_venture", rf"(?P<subj>{NAME})\s+and\s+(?P<obj>{NAME})\s+(?i:form|forms|launch|launches|sign|signs|create|creates|set\s+up|sets\s+up)\s+(?:a\s+)?(?i:joint\s+venture|JV)"),
@@ -1941,6 +1948,8 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
     best = deal_amount(deal_title)
     amounts = [best] if best else []
     amount, currency = amounts[0] if amounts else (None, None)
+    if amount and _RUNNING_TOTAL.search(deal_title):
+        amount = currency = None                 # "boosts CMFC funding to N3bn": the total so far, not the new money
     if deal_type == "ipo" and amount and not re.search(
             r"(?i)\b(?:(?:rais\w*|offer\w*|ipo)\s+(?:of\s+|worth\s+|up\s+to\s+)?|(?:listing|float)\s+(?:to\s+raise\s+)?)"
             r"(?:US\$|\$|€|£|₦|N\d|R\d|KSh|USD)"
