@@ -328,7 +328,7 @@ export function NigeriaCapitalEvidenceReport({ variant, path, pdf }: { variant: 
             <li><b className="text-[color:var(--text)]">Disclosed deals only.</b> Undisclosed amounts, government budgets, bank balance-sheet lending and foreign direct investment that is not announced are outside the sample, so totals understate real flows. Reported inflows and announced investment are different things and should not be compared directly.</li>
             <li><b className="text-[color:var(--text)]">No outcome data.</b> We hold no jobs, output or productivity data. The report makes no claim about them.</li>
             <li><b className="text-[color:var(--text)]">Coverage.</b> Records come from public news and press releases, with better coverage of English-language and technology press. Sector tags are missing on about a third of records, so groups are our reading of each deal.</li>
-            <li><b className="text-[color:var(--text)]">Snapshot.</b> Figures are fixed as of 18 December 2026. Linked record pages are live and may be updated after publication.</li>
+            <li><b className="text-[color:var(--text)]">Snapshot.</b> Figures are fixed as of 18 December 2026. Linked record pages are live and may be updated after publication. Two of the report-level exclusions, the Lobito Corridor country and the Main Pass IV rig contract, were later fixed at source by ingest rules, so those records now show Angola and an excluded status. The snapshot and every figure in it are unchanged.</li>
           </ul>
           <p>
             The wider method for extraction, confirmation and scoring is in the <a className="text-verified hover:underline" href="/methodology">platform methodology</a>.
