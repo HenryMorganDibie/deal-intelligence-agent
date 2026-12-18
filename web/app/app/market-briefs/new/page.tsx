@@ -114,6 +114,7 @@ export default function NewMarketBriefPage() {
                 <option>Venture capital investor</option>
                 <option>Corporate strategy team</option>
                 <option>Market research analyst</option>
+                <option>Retail investor (plain language)</option>
               </select>
             </label>
             <label className="block">

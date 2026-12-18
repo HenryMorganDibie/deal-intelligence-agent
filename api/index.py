@@ -603,6 +603,7 @@ def _market_brief_markdown(report: dict) -> str:
             f"### {d.get('headline') or d.get('target') or 'Transaction'}",
             f"- **Date:** {d.get('announced') or 'Not dated'}",
             f"- **Type / stage:** {d.get('deal_type') or 'Unclassified'} / {d.get('stage') or 'Not stated'}",
+            *([f"- **In brief:** {d['detail']['summary']}"] if (d.get("detail") or {}).get("summary") else []),
             f"- **Parties:** {parties or 'Not fully identified'}",
             f"- **Country / sector:** {', '.join(d.get('countries') or ([d.get('country')] if d.get('country') else [])) or 'Not identified'} / {d.get('sector') or 'Not classified'}",
             f"- **Disclosed amount:** {d.get('amount_usd_label') or 'Not disclosed'}",
@@ -694,6 +695,7 @@ async def create_market_brief(body: MarketBriefBody, request: Request) -> dict:
     from src.hosted_market import deals as market_deals, events as market_events, _country_or_404, _reserve, _finish
     from src.engines import deals as deals_engine, provenance
     from src.data import africa_countries as ac
+    from src.engines import brief_detail
 
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=body.lookback_days - 1)
@@ -769,6 +771,7 @@ async def create_market_brief(body: MarketBriefBody, request: Request) -> dict:
             "verification": "corroborated" if independent >= 2 else "single source",
             "independent_stories": independent,
             "countries": country_list,
+            "detail": brief_detail.describe({**d, "countries": country_list}, lambda c: (ac.get(c).name if ac.get(c) else None)),
         })
     comparable_pool = []
     for d in selected[:5]:
@@ -830,6 +833,7 @@ async def create_market_brief(body: MarketBriefBody, request: Request) -> dict:
         "Use hybrid research: compare the structured transaction database with live web/news results. "
         "Prioritize official company announcements, regulator/exchange filings, and reputable financial press. "
         "Separate confirmed reported facts from interpretation, identify conflicts and unknowns, and cite every material claim."
+        + (" " + brief_detail.RETAIL_STYLE if brief_detail.is_retail(body.audience) else "")
     )
     try:
         web_research = await run_in_threadpool(
@@ -916,6 +920,8 @@ async def create_market_brief(body: MarketBriefBody, request: Request) -> dict:
         "update_comparison": update_comparison,
         "title": f"{country_name or 'Africa'} Deals & M&A Intelligence Brief" + (f": investors from {investor_name}" if investor_name else ""),
         "audience": body.audience,
+        "plain_language": brief_detail.is_retail(body.audience),
+        "glossary": [{"term": t, "meaning": m} for t, m in brief_detail.GLOSSARY] if brief_detail.is_retail(body.audience) else [],
         "research_question": focus,
         "period_start": start.isoformat(),
         "period_end": today.isoformat(),
@@ -978,6 +984,8 @@ async def get_market_brief(brief_id: str) -> dict:
 @app.post("/api/market-briefs/newsletter")
 async def create_market_newsletter(body: NewsletterBody, request: Request) -> dict:
     """Turn analyst-selected market-brief evidence into a saved deal/advisory newsletter."""
+    from src.engines import brief_detail
+
     if not _configured():
         raise HTTPException(503, "The API is not configured for saving newsletters.")
     try:
@@ -1052,8 +1060,9 @@ async def create_market_newsletter(body: NewsletterBody, request: Request) -> di
         "on material transactions, market implications, advisory considerations where requested, and what to watch next. "
         "Use complete natural-language paragraphs with clear transitions. Do not use Markdown syntax, hash-prefixed headings, "
         "asterisk emphasis, Markdown tables, or Markdown bullet lists. If a short list is essential, write it as plain numbered "
-        "sentences, not Markdown. Keep the tone suitable for investment bankers, private equity and corporate strategy teams. "
-        "Explain what matters and why; avoid generic filler and unsupported predictions. "
+        "sentences, not Markdown. "
+        + (brief_detail.RETAIL_STYLE + " " if brief_detail.is_retail(body.audience) else "Keep the tone suitable for investment bankers, private equity and corporate strategy teams. ")
+        + "Explain what matters and why; avoid generic filler and unsupported predictions. "
         "For advisory content, identify potential client needs and research angles only as hypotheses supported by evidence; "
         "never claim a company has an active mandate or fabricate client relationships. "
         "Separate reported facts from analysis, state when values are undisclosed, and do not infer missing figures. "

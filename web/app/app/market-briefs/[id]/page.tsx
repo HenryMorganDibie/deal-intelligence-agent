@@ -16,6 +16,8 @@ type MarketReport = {
   investor_activity?: Array<{ name: string; transaction_count: number }>;
   monthly_activity?: Array<{ month: string; transaction_count: number }>;
   analytical_readout?: string[];
+  plain_language?: boolean;
+  glossary?: Array<{ term: string; meaning: string }>;
   update_comparison?: { previous_brief_id?: string; previous_generated_at?: string | null; previous_transaction_count?: number; current_transaction_count?: number; transaction_count_change?: number; new_records?: Array<{headline: string; announced?: string | null; url?: string | null}>; new_record_count?: number };
   filters?: { lookback_days?: number; country?: string | null; sector?: string | null; deal_type?: string | null };
   newsletter_selected_evidence?: Array<{ n?: number; kind?: string; title: string; text?: string; url: string | null; date?: string | null; source?: string | null; source_quality?: string; source_quality_note?: string }>;
@@ -312,6 +314,12 @@ export default function MarketBriefPage(props: { params: Promise<{ id: string }>
           </div>
         </section>
 
+        {Array.isArray(row.report.glossary) && row.report.glossary.length > 0 && <section className="mt-10">
+          <h2 className="h3 text-xl">Terms used in plain words</h2>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+            {row.report.glossary.map((g: { term: string; meaning: string }) => <div key={g.term} className="panel p-4"><dt className="text-sm font-semibold">{g.term}</dt><dd className="mt-1 text-sm text-[color:var(--muted)]">{g.meaning}</dd></div>)}
+          </dl>
+        </section>}
         <section className="mt-10">
           <h2 className="h3 text-xl">Key transactions</h2>
           <div className="mt-4 space-y-4">
@@ -327,8 +335,16 @@ export default function MarketBriefPage(props: { params: Promise<{ id: string }>
                 </div>
                 <span className="rounded-full border hairline px-2.5 py-1 text-xs">{readable(d.verification)}</span>
               </div>
-              <p className="mt-3 text-sm text-[color:var(--muted)]">{d.announced || "Date not recorded"} · {readable(d.sector)} · {d.amount_usd_label || "Amount not disclosed"}</p>
-              <p className="mt-1 text-sm text-[color:var(--muted)]">Parties: {[d.buyer, d.target, d.seller].filter(Boolean).join(" · ") || "Not fully identified"}</p>
+              {d.detail?.summary && <p className="mt-3 text-sm leading-relaxed">{d.detail.summary}</p>}
+              <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm text-[color:var(--muted)] sm:grid-cols-2">
+                <div className="flex gap-2"><dt className="text-[color:var(--dim)]">When</dt><dd>{d.announced || "Date not recorded"}</dd></div>
+                <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Where</dt><dd>{d.detail?.where?.length ? d.detail.where.join(", ") : "Not identified"}</dd></div>
+                <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Sector</dt><dd>{readable(d.sector)}</dd></div>
+                <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Amount</dt><dd>{d.amount_usd_label || "Not disclosed"}</dd></div>
+                <div className="flex gap-2 sm:col-span-2"><dt className="text-[color:var(--dim)]">Parties</dt><dd>{[d.buyer, d.target, d.seller].filter(Boolean).join(" · ") || "Not fully identified"}</dd></div>
+                {Array.isArray(d.detail?.parties?.investors) && d.detail.parties.investors.length > 0 && <div className="flex gap-2 sm:col-span-2"><dt className="text-[color:var(--dim)]">Investors</dt><dd>{d.detail.parties.investors.join(", ")}</dd></div>}
+                {Array.isArray(d.detail?.facts) && d.detail.facts.filter((f: string) => !f.startsWith("Announced")).map((f: string) => <div key={f} className="sm:col-span-2">{f}</div>)}
+              </dl>
               {Array.isArray(d.sources) && d.sources.length > 0 && <ul className="mt-3 space-y-1.5">{d.sources.filter((s: any) => s.url).slice(0, 3).map((s: any, j: number) => <li key={s.url + j}><a className="text-sm underline decoration-[color:var(--dim)] underline-offset-4 hover:text-[color:var(--text)]" href={s.url} target="_blank" rel="noreferrer">{s.publisher || s.title || "Open source"} ↗</a>{s.date ? <span className="ml-2 text-xs text-[color:var(--dim)]">{s.date}</span> : null}</li>)}</ul>}
               <p className="mt-3 text-xs text-[color:var(--dim)]">{d.independent_stories ?? 0} independent story group(s); this is not a guarantee that every field is correct.</p>
             </article>) : <p className="text-sm text-[color:var(--muted)]">No transaction records matched the selected filters and dates.</p>}
@@ -386,6 +402,7 @@ export default function MarketBriefPage(props: { params: Promise<{ id: string }>
                 <option>Venture capital investor</option>
                 <option>Corporate strategy team</option>
                 <option>Market research analyst</option>
+                <option>Retail investor (plain language)</option>
               </select>
             </label>
           </div>
