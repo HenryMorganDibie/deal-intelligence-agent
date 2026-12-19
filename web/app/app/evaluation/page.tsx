@@ -348,6 +348,7 @@ const NAV = [
   ["alpha", "Alpha score"],
   ["rules", "Labelling rules"],
   ["data-quality", "Deal data quality"],
+  ["cross-domain-quality", "Benchmark readiness"],
   ["attribution", "Attribution tests"],
   ["independent-review", "Independent review"],
   ["reproduce", "Reproduce"],
@@ -555,6 +556,41 @@ export default function EvaluationPage() {
       </nav>
       {e?.signal_report && <Freshness r={e.signal_report} live={e.measured_now?.live_observations ?? 0} />}
       {error && <ErrorNote message={error} />}
+      <Section
+        id="cross-domain-quality"
+        title="Independent benchmark readiness"
+        lede="The checks below separate operational or arithmetic safeguards from independently reviewed accuracy. No score is presented as independent until human labels and adjudication exist."
+      >
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="panel p-4">
+            <p className="eyebrow">Deals</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              A blind annual sample, two independent reviewers and an adjudicator are defined in the review workflow. See the independent-review section for sample size and label progress.
+            </p>
+          </div>
+          <div className="panel p-4">
+            <p className="eyebrow">Investor identity and activity</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              Profiles link reported transactions and firm-published portfolio or mandate evidence. No independently reviewed identity, role or deployment-accuracy benchmark is published yet.
+            </p>
+          </div>
+          <div className="panel p-4">
+            <p className="eyebrow">Financial statements</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              Accounting identities and source links are useful consistency checks, but they do not establish that extracted line items, periods, units or currencies match the filed document. No independent extraction benchmark is published yet.
+            </p>
+          </div>
+          <div className="panel p-4">
+            <p className="eyebrow">Research</p>
+            <p className="mt-2 text-sm leading-relaxed">
+              Research cases are candidates until reviewers label source relevance and claim support. The evaluator refuses to score cases that have not been independently reviewed.
+            </p>
+          </div>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[color:var(--dim)]">
+          These are readiness disclosures, not accuracy results. Independent figures require a held-out sample, blinded reviewers, adjudication, sample sizes and uncertainty intervals.
+        </p>
+      </Section>
       {!e ? (
         <Loading />
       ) : (

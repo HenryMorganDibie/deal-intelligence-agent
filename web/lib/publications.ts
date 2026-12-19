@@ -1,0 +1,64 @@
+import { REPORT_DESCRIPTION as ENERGY_DESCRIPTION, REPORT_TITLE as ENERGY_TITLE } from "../components/reports/EnergyCapitalFlowsReport";
+import {
+  REPORT_DESCRIPTION as INCLUSION_DESCRIPTION,
+  REPORT_TITLE as INCLUSION_TITLE,
+} from "../components/reports/FinancialInclusionCapitalTraceReport";
+import {
+  REPORT_DESCRIPTION as FUND_MANAGERS_DESCRIPTION,
+  REPORT_TITLE as FUND_MANAGERS_TITLE,
+} from "../components/reports/FundManagers2027Report";
+import {
+  NG_REPORT_DESCRIPTION as NIGERIA_DESCRIPTION,
+  NG_REPORT_TITLE as NIGERIA_TITLE,
+} from "../components/reports/NigeriaCapitalEvidenceReport";
+
+export const PUBLICATIONS = [
+  {
+    title: FUND_MANAGERS_TITLE,
+    description: FUND_MANAGERS_DESCRIPTION,
+    publishedAt: "2026-12-19",
+    version: "Version 2",
+    href: "/reports/africa-fund-managers-2027",
+    pdf: "/reports/africa-fund-managers-2027-v2.pdf",
+    csv: "/reports/africa-fund-managers-2027-v2.csv",
+    previousVersions: [{
+      label: "Version 1",
+      pdf: "/reports/africa-fund-managers-2027-v1.pdf",
+      csv: "/reports/africa-fund-managers-2027-v1.csv",
+    }],
+    coverage: "African fund closes and manager activity in 2026",
+  },
+  {
+    title: INCLUSION_TITLE,
+    description: INCLUSION_DESCRIPTION,
+    publishedAt: "2026-12-19",
+    version: "Version 1",
+    href: "/reports/financial-inclusion-capital-trace-2026",
+    pdf: "/reports/financial-inclusion-capital-trace-2026-v1.pdf",
+    csv: "/reports/financial-inclusion-capital-trace-v1.csv",
+    previousVersions: [],
+    coverage: "Disclosed Nigerian SME-credit facilities",
+  },
+  {
+    title: NIGERIA_TITLE,
+    description: NIGERIA_DESCRIPTION,
+    publishedAt: "2026-12-18",
+    version: "Version 1",
+    href: "/reports/nigeria-capital-evidence-2026",
+    pdf: "/reports/nigeria-capital-evidence-2026-v1.pdf",
+    csv: "/reports/nigeria-capital-evidence-v1.csv",
+    previousVersions: [],
+    coverage: "Disclosed financing into Nigerian companies",
+  },
+  {
+    title: ENERGY_TITLE,
+    description: ENERGY_DESCRIPTION,
+    publishedAt: "2026-12-17",
+    version: "Version 3",
+    href: "/reports/african-energy-capital-flows-2026",
+    pdf: "/reports/african-energy-capital-flows-2026-v3.pdf",
+    csv: "/reports/african-energy-capital-flows-v3.csv",
+    previousVersions: [],
+    coverage: "African energy and infrastructure financing",
+  },
+] as const;

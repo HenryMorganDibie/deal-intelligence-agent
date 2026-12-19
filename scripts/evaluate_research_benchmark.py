@@ -94,6 +94,13 @@ def evaluate(path: Path) -> dict:
         for field in ("case_id", "expected_relevant_ids", "retrieved_ids"):
             if field not in case:
                 raise ValueError(f"Line {line_number} is missing required field {field!r}")
+        reviewers = [case.get("reviewer_a"), case.get("reviewer_b"), case.get("adjudicated_by")]
+        if any(not isinstance(name, str) or not name.strip() for name in reviewers):
+            raise ValueError(f"Line {line_number} is missing independent reviewer and adjudicator identities")
+        if len({name.strip().casefold() for name in reviewers}) != 3:
+            raise ValueError(f"Line {line_number} requires two distinct reviewers and a different adjudicator")
+        if case.get("review_protocol") != "independent_two_reviewers_adjudicated":
+            raise ValueError(f"Line {line_number} is missing the independent review protocol attestation")
         label_fields = ("claim_support_labels", "field_accuracy_labels", "unknown_handling_labels")
         for label_field in label_fields:
             labels = case.get(label_field, [])

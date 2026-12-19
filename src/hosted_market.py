@@ -1133,6 +1133,8 @@ async def investor_fit(sector: Optional[str] = None, country: Optional[str] = No
         country = (named or _country_or_404(country)).iso2
     rows = investors.fit(deals(), sector=sector, country=country, stage=stage,
                          target_round_usd=target_round_usd, limit=limit)
+    from src.engines import investor_mandates
+    rows = [{**row, "mandate": investor_mandates.get(row["name"])} for row in rows]
     return {"results": rows, "criteria": {"sector": sector, "country": country, "stage": stage,
                                           "target_round_usd": target_round_usd},
             "score_note": "Evidence-fit score from reported equity rounds, not a probability of investing. "
@@ -1155,6 +1157,8 @@ async def investor(name: str) -> dict:
              "aliases": list(entry.aliases), "roles": {}, "recent": [],
              "source_coverage": {"deals_with_sources": 0, "deal_records": 0, "pct": 0},
              "portfolio": [], "fund_activity": []}
+    from src.engines import investor_mandates
+    p = {**p, "mandate": investor_mandates.get(p["name"])}
     from src.engines import investor_portfolios
     deal_portfolio = {deals_mod.normalise_name(row["company"]): row for row in p.get("portfolio", [])
                       if row.get("company")}

@@ -220,6 +220,18 @@ export default function CompaniesPage() {
     : fin?.checks.some((check) => !check.passed)
       ? "inconsistent"
       : "unchecked";
+  const profileSections: [string, string][] = [];
+  if (p) {
+    profileSections.push(["overview", "Overview"]);
+    if (p.governance || p.identity || p.web) profileSections.push(["governance", "Governance"]);
+    if (p.market) profileSections.push(["market", "Market"]);
+    if (fin) profileSections.push(["financials", "Financials"]);
+    if (p.private_markets.deals.length) profileSections.push(["transactions", "Transactions"]);
+    if (p.valuation.public_bridge || p.valuation.comparables.deals.length) profileSections.push(["valuation", "Valuation"]);
+    if (p.official_records?.length) profileSections.push(["official-records", "Official records"]);
+    if (events?.length) profileSections.push(["events", "Events"]);
+    if (p.filings?.length) profileSections.push(["filings", "Filings"]);
+  }
   return (
     <Container className="py-10 lg:py-14">
       <header className="mb-6">
@@ -258,7 +270,7 @@ export default function CompaniesPage() {
 
       {p && (
         <div className="mt-10 space-y-10">
-          <section>
+          <section id="overview" className="scroll-mt-24">
             <h2 className="h2 text-[1.5rem]">{p.name}</h2>
             <p className="mt-1 text-[0.875rem] text-[color:var(--muted)]">
               {[p.ticker, p.exchange, p.country_name, (p.identity?.sector as string) ?? null].filter(Boolean).join(" · ")}
@@ -267,15 +279,25 @@ export default function CompaniesPage() {
             {p.identity?.business && <p className="mt-4 max-w-3xl text-[0.875rem] leading-relaxed text-[color:var(--muted)]">{String(p.identity.business).slice(0, 700)}</p>}
           </section>
 
+          <nav aria-label="Company profile sections" className="flex flex-wrap gap-2 text-[0.75rem]">
+            {profileSections.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="rounded-full border hairline px-3 py-1.5 text-[color:var(--muted)] hover:text-[color:var(--text)]">
+                {label}
+              </a>
+            ))}
+          </nav>
+
           {reading && !p.governance && (
             <p className="text-[0.8125rem] text-[color:var(--muted)]" role="status">
               Reading the company&apos;s website and latest annual report for its board, shareholders and subsidiaries. This takes under a minute; the rest of the profile is ready below.
             </p>
           )}
-          <CompanyGovernance identity={p.identity} governance={p.governance} country={p.country} web={p.web} />
+          <div id="governance" className="scroll-mt-24">
+            <CompanyGovernance identity={p.identity} governance={p.governance} country={p.country} web={p.web} />
+          </div>
 
           {p.market && (
-            <section>
+            <section id="market" className="scroll-mt-24">
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <Stat label="Price" value={p.market.price != null ? `${num(p.market.price as number, 2)} ${p.market.currency ?? ""}` : "n/a"}
                   note={<>
@@ -302,7 +324,7 @@ export default function CompaniesPage() {
           {p.listing && <PriceHistoryChart exchange={p.listing.exchange} symbol={p.listing.symbol} />}
 
           {fin ? (
-            <section>
+            <section id="financials" className="scroll-mt-24">
               <div className="flex flex-wrap items-center gap-3">
                 <h3 className="eyebrow">Financial statements</h3>
                 <Pill value={financialsStatus} title="Accounting identity checks" />
@@ -370,7 +392,7 @@ export default function CompaniesPage() {
 
           {p.multiples_withheld && <p className="text-[0.875rem] text-[color:var(--muted)]">Trading multiples withheld: {p.multiples_withheld}</p>}
           {p.multiples && Object.keys(p.multiples).length > 0 && (
-            <section>
+            <section id="transactions" className="scroll-mt-24">
               <h3 className="eyebrow">Trading multiples</h3>
               <div className="mt-3 grid gap-3 sm:grid-cols-4">
                 {Object.entries(p.multiples).map(([k, v]) => (
@@ -408,14 +430,18 @@ export default function CompaniesPage() {
             )}
           </section>
 
-          {p.official_records?.length ? <OfficialRecords records={p.official_records} /> : null}
+          {p.official_records?.length ? (
+            <div id="official-records" className="scroll-mt-24">
+              <OfficialRecords records={p.official_records} />
+            </div>
+          ) : null}
 
           <CompanySubmittedSection company={p.name} claimKey={p.claim_key} submitted={p.company_submitted} />
 
           {p.valuation.public_bridge && (() => {
             const b = p.valuation.public_bridge;
             return (
-              <section>
+              <section id="valuation" className="scroll-mt-24">
                 <h3 className="eyebrow">Private mark against listed peers</h3>
                 <p className="mt-2 max-w-3xl text-[0.875rem] leading-relaxed text-[color:var(--muted)]">
                   The latest mark of {usd(b.valuation_usd)}{b.announced ? ` (${b.announced})` : ""} would be larger than {b.larger_than} of {b.peers} listed {b.sector.toLowerCase()} companies
@@ -436,7 +462,7 @@ export default function CompaniesPage() {
           })()}
 
           {p.valuation.comparables.deals.length > 0 && (
-            <section>
+            <section id={p.valuation.public_bridge ? undefined : "valuation"} className="scroll-mt-24">
               <h3 className="eyebrow">Comparable deals</h3>
               <p className="mt-2 text-[0.8125rem] text-[color:var(--dim)]">{p.valuation.comparables.method}</p>
               <div className="mt-4">
@@ -446,7 +472,7 @@ export default function CompaniesPage() {
           )}
 
           {events && events.length > 0 && (
-            <section>
+            <section id="events" className="scroll-mt-24">
               <h3 className="eyebrow">Corporate events, last 12 months</h3>
               <ul className="mt-3 space-y-2">
                 {events.map((e) => (
@@ -461,7 +487,7 @@ export default function CompaniesPage() {
           )}
 
           {p.filings && p.filings.length > 0 && (
-            <section>
+            <section id="filings" className="scroll-mt-24">
               <h3 className="eyebrow">Filed documents</h3>
               <ul className="mt-3 space-y-1.5 text-[0.8125rem]">
                 {p.filings.map((f) => (

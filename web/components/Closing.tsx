@@ -59,6 +59,7 @@ export function SiteFooter() {
       links: [
         { label: "Methodology", href: LINKS.methodology },
         { label: "Evaluation", href: LINKS.evaluation },
+        { label: "Research reports", href: "/reports" },
         { label: "Coverage by country", href: "/coverage" },
         { label: "Known limits", href: "/limits" },
         { label: "Pricing", href: "/pricing" },

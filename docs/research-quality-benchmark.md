@@ -11,6 +11,17 @@ This benchmark is intended to evaluate research quality rather than merely wheth
 5. Have a second reviewer label material claims as supported, contradicted, unsupported, or not assessable. A valid citation number alone is not a support label.
 6. Compare runs before and after a change; do not claim improvement unless the held-out metrics improve without unacceptable regressions.
 
+## Cross-product benchmark status
+
+The evaluation dashboard separates review readiness from measured accuracy:
+
+- **Deals:** the annual blind review packet and two-reviewer/adjudication workflow are implemented in `evaluation/review/`. Scores remain pending until independent labels and adjudication are complete.
+- **Investors:** reported deal history, firm-published portfolio pages and curated mandate statements are evidence, not an accuracy benchmark. `evaluation/quality_review.py` prepares and scores blind party/role review packets.
+- **Financial statements:** accounting identities and links to filings are consistency checks, not proof that extracted values, periods, units or currencies match the source. `evaluation/quality_review.py` prepares blind field-level review packets and reports period, currency, value and unreadable-field handling separately.
+- **Research:** `evaluation/research/independent_review.py` prepares separate reviewer files, requires third-person adjudication, then feeds only final labels to the research evaluator.
+
+No cross-product accuracy score should be published from automated tests, arithmetic checks, or an AI annotator alone. Each benchmark needs a frozen sample, independent labels, adjudication, sample counts and uncertainty intervals. These additional workflows are ready for human review; no investor, financial-statement, or research accuracy score exists until those labels are completed.
+
 ## Required metrics
 
 - **Retrieval precision:** relevant retrieved source IDs / all retrieved source IDs.
@@ -26,7 +37,7 @@ This benchmark is intended to evaluate research quality rather than merely wheth
 
 `benchmarks/research-questions.jsonl` is a candidate casebook spanning company due diligence, transaction verification, market mapping, investor activity, sector analysis, country risk, cross-border research, global scope, and insufficient-evidence handling. These are **not yet human-reviewed benchmark labels**.
 
-Run `python -m scripts.run_research_benchmark benchmarks/research-questions.jsonl --output benchmark-review-run.jsonl` to capture the current evidence and answers for review. The runner records retrieved source IDs, links, publication dates, article-content status, query plans, fallback mode, and latency. It does not assign relevance labels or claim accuracy. Reviewers must independently label expected source IDs and claim support, then set `label_status` to `human_reviewed` for each reviewed case.
+Run `python -m scripts.run_research_benchmark benchmarks/research-questions.jsonl --output benchmark-review-run.jsonl` to capture the current evidence and answers for review. The runner records retrieved source IDs, links, publication dates, article-content status, query plans, fallback mode, and latency. It does not assign relevance labels or claim accuracy. Prepare separate reviewer files with `python -m evaluation.research.independent_review prepare benchmark-review-run.jsonl --out evaluation/research/review-<snapshot>`; score only after both reviewers and a third-person adjudicator complete the packet.
 
 The evaluator ignores unreviewed cases and refuses to score a run with no human-reviewed cases, to avoid reporting misleading precision/recall from empty labels.
 
@@ -36,12 +47,12 @@ The research engine also attempts multiple focused queries, exposes query execut
 
 ## Running saved benchmark results
 
-Save one JSON object per line with a stable case ID, the IDs of relevant sources expected by reviewers, the IDs actually retrieved, and optional human-reviewed claim support labels:
+The evaluator accepts only adjudicated records with reviewer and adjudicator identities and the protocol marker. A scored row has this shape:
 
 ```json
-{"case_id":"case-001","label_status":"human_reviewed","expected_relevant_ids":["source-a","source-b"],"retrieved_ids":["source-a","source-c"],"claim_support_labels":[true,false]}
+{"case_id":"case-001","label_status":"human_reviewed","review_protocol":"independent_two_reviewers_adjudicated","reviewer_a":"reviewer-1","reviewer_b":"reviewer-2","adjudicated_by":"reviewer-3","expected_relevant_ids":["source-a","source-b"],"retrieved_ids":["source-a","source-c"],"claim_support_labels":[true,false]}
 ```
 
 Run `python -m scripts.evaluate_research_benchmark path/to/reviewed-results.jsonl --output benchmark-report.json`.
 
-The evaluator intentionally does not scrape sources or label claims itself. Source relevance and claim support need independent review; otherwise the reported metrics would create false confidence.
+The evaluator intentionally does not scrape sources or label claims itself. Source relevance and claim support need independent review; otherwise the reported metrics would create false confidence. See `evaluation/INDEPENDENT_QUALITY.md` for review procedures across all data domains.

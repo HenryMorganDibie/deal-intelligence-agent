@@ -8,7 +8,7 @@ import {
 export const metadata: Metadata = {
   title: `${REPORT_TITLE} | Deal Intelligence`,
   description: REPORT_DESCRIPTION,
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   openGraph: { title: REPORT_TITLE, description: REPORT_DESCRIPTION, type: "article" },
 };
 

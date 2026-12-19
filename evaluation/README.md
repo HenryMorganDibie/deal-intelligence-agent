@@ -160,3 +160,7 @@ them. Every error is in `attribution/errors.jsonl` with its source link.
 | `attribution/natural_items.jsonl`, `natural_labels.jsonl` | 400 random real headlines and labels |
 | `attribution/hard_items.jsonl`, `hard_labels.jsonl` | 280 hard-case real headlines and labels |
 | `attribution/score.py`, `results.json`, `results_before_rule_changes.json`, `errors.jsonl` | Scorer, results, every error |
+
+## Independent reviews for investors, statements and research
+
+Investor names/roles and financial-statement fields have snapshot-based packet generation and adjudication checks in `evaluation/quality_review.py`. Research answers use `evaluation/research/independent_review.py`. Detailed export schemas, commands and reviewer rules are in `evaluation/INDEPENDENT_QUALITY.md`. These sets do not have completed independent labels yet; generated packets and automated tests are not accuracy results.

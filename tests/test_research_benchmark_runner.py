@@ -27,6 +27,10 @@ def test_benchmark_evaluator_scores_only_human_reviewed_cases(tmp_path):
         {
             "case_id": "candidate-1",
             "label_status": "human_reviewed",
+            "review_protocol": "independent_two_reviewers_adjudicated",
+            "reviewer_a": "Reviewer A",
+            "reviewer_b": "Reviewer B",
+            "adjudicated_by": "Reviewer C",
             "expected_relevant_ids": ["a", "b"],
             "retrieved_ids": ["a", "c"],
             "claim_support_labels": [True, False],
@@ -66,6 +70,10 @@ def test_benchmark_evaluator_rejects_non_boolean_claim_labels(tmp_path):
     path.write_text(json.dumps({
         "case_id": "candidate-1",
         "label_status": "human_reviewed",
+        "review_protocol": "independent_two_reviewers_adjudicated",
+        "reviewer_a": "Reviewer A",
+        "reviewer_b": "Reviewer B",
+        "adjudicated_by": "Reviewer C",
         "expected_relevant_ids": ["a"],
         "retrieved_ids": ["a"],
         "claim_support_labels": ["false"],

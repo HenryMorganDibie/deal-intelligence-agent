@@ -4,8 +4,7 @@ import { NigeriaCapitalEvidenceReport, NG_REPORT_DESCRIPTION as DESCRIPTION, NG_
 export const metadata: Metadata = {
   title: `${TITLE} | Deal Intelligence`,
   description: DESCRIPTION,
-  // Readable by anyone with the link; kept out of search results until the owner chooses to list it.
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   openGraph: { title: TITLE, description: DESCRIPTION, type: "article" },
 };
 

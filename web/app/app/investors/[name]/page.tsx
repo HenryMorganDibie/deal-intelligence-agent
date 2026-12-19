@@ -11,6 +11,16 @@ type Profile = {
   name: string;
   type: string | null;
   hq: string | null;
+  mandate?: {
+    focus: string;
+    geographies: string[];
+    stages: string[];
+    sectors: string[];
+    ticket_size: number | null;
+    checked_on: string;
+    sources: { label: string; url: string }[];
+    evidence_note: string;
+  } | null;
   deal_count: number;
   roles: Record<string, number>;
   aliases?: string[];
@@ -96,6 +106,32 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
         <Stat label="Activity by year" value={Object.entries(p.activity_by_year ?? {}).slice(-1).map(([y, n]) => `${n} in ${y}`)[0] ?? "n/a"}
           note={Object.entries(p.activity_by_year ?? {}).slice(-5).map(([y, n]) => `${y}: ${n}`).join(" · ")} />
       </div>
+      <section className="panel mt-6 p-4" aria-labelledby="investor-mandate">
+        <h2 id="investor-mandate" className="eyebrow">Firm-published investment focus</h2>
+        {p.mandate ? (
+          <>
+            <p className="mt-2 text-sm leading-relaxed">{p.mandate.focus}</p>
+            <dl className="mt-3 grid gap-2 text-[0.8125rem] sm:grid-cols-2">
+              {p.mandate.geographies.length > 0 && <div><dt className="text-[color:var(--dim)]">Geography</dt><dd>{p.mandate.geographies.join(", ")}</dd></div>}
+              {p.mandate.stages.length > 0 && <div><dt className="text-[color:var(--dim)]">Stages shown by the firm</dt><dd>{p.mandate.stages.join(", ")}</dd></div>}
+              {p.mandate.sectors.length > 0 && <div><dt className="text-[color:var(--dim)]">Sectors</dt><dd>{p.mandate.sectors.join(", ")}</dd></div>}
+              {p.mandate.ticket_size != null && <div><dt className="text-[color:var(--dim)]">Published ticket size</dt><dd>{usd(p.mandate.ticket_size)}</dd></div>}
+            </dl>
+            <p className="mt-2 text-xs text-[color:var(--muted)]">
+              {p.mandate.evidence_note} Sources checked {p.mandate.checked_on}.
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              {p.mandate.sources.map((source) => (
+                <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="text-verified hover:underline">{source.label} ↗</a></li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="mt-2 text-[0.8125rem] text-[color:var(--muted)]">
+            No source-verified mandate is curated for this investor. The historical deal pattern below is observed activity, not a stated mandate.
+          </p>
+        )}
+      </section>
       {p.source_coverage && (
         <div className="panel mt-6 p-4">
           <h2 className="eyebrow">Evidence coverage</h2>

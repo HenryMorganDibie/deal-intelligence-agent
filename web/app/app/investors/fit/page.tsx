@@ -17,10 +17,19 @@ const FACTOR_LABELS: Record<string, string> = {
 };
 
 type FitFactor = { key: string; score: number; evidence: string; deal_ids?: string[] };
+type Mandate = {
+  focus: string;
+  geographies: string[];
+  stages: string[];
+  sectors: string[];
+  ticket_size: number | null;
+  sources: { label: string; url: string }[];
+};
 type FitResult = {
   name: string;
   type: string | null;
   hq: string | null;
+  mandate: Mandate | null;
   fit_score: number;
   deal_count: number;
   typical_round_usd: number | null;
@@ -111,10 +120,10 @@ export default function InvestorFitPage() {
       {results !== null && !busy && (
         <div className="mt-6">
           <p className="mb-3 text-xs leading-relaxed text-[color:var(--muted)]">
-            Reported round sizes describe rounds an investor joined; they are not its cheque size. Missing history is not evidence that an investor is unsuitable.
+            Reported round sizes describe rounds an investor joined; they are not its cheque size. Public mandates are linked to firm sources and are shown only when curated. Missing history is not evidence that an investor is unsuitable.
           </p>
           {results.length ? (
-            <Table head={["Investor", "Evidence-fit score", "Why it matched", "Typical reported round", "Last seen", "Recent evidence"]}>
+            <Table head={["Investor", "Evidence-fit score", "Why it matched", "Public mandate", "Typical reported round", "Last seen", "Recent reported activity"]}>
               {results.map((result) => (
                 <tr key={result.name}>
                   <Td>
@@ -140,6 +149,24 @@ export default function InvestorFitPage() {
                       ))}
                     </ul>
                   </Td>
+                  <Td className="min-w-56">
+                    {result.mandate ? (
+                      <>
+                        <p>{result.mandate.focus}</p>
+                        <p className="mt-1 text-[0.7rem] text-[color:var(--muted)]">
+                          {[
+                            result.mandate.geographies.length ? `Geography: ${result.mandate.geographies.join(", ")}` : "",
+                            result.mandate.stages.length ? `Stages: ${result.mandate.stages.join(", ")}` : "",
+                            result.mandate.sectors.length ? `Sectors: ${result.mandate.sectors.join(", ")}` : "",
+                          ].filter(Boolean).join(" · ")}
+                        </p>
+                        <a className="mt-1 inline-block text-[0.7rem] text-verified hover:underline"
+                          href={result.mandate.sources[0]?.url} target="_blank" rel="noreferrer">
+                          {result.mandate.sources[0]?.label ?? "Firm source"} ↗
+                        </a>
+                      </>
+                    ) : <span className="text-[0.75rem] text-[color:var(--muted)]">No source-verified mandate on file</span>}
+                  </Td>
                   <Td className="whitespace-nowrap">{usd(result.typical_round_usd ?? undefined)}</Td>
                   <Td className="kbd whitespace-nowrap text-xs text-[color:var(--muted)]">{result.last_seen ?? "—"}</Td>
                   <Td className="min-w-48">
@@ -151,6 +178,7 @@ export default function InvestorFitPage() {
                         </li>
                       ))}
                     </ul>
+                    <p className="mt-1 text-[0.7rem] text-[color:var(--dim)]">Last reported equity activity is not proof of available capital.</p>
                   </Td>
                 </tr>
               ))}
