@@ -4,9 +4,16 @@ import { C, Frame, OG_SIZE, SITE, ogFonts } from "./og";
 /* Link-preview cards (1200x630) for the published research reports. The figures are fixed with the report, so a card
  * never depends on the API. Proposal pages show a "proposal for discussion" pill and no counterparty name. */
 
-type Kind = "nigeria" | "energy";
+type Kind = "nigeria" | "energy" | "financial-inclusion";
 
 const CARDS: Record<Kind, { title: string; sub: string; version: string; path: string; tiles: [string, string][] }> = {
+  "financial-inclusion": {
+    title: "Nigeria SME Credit: The Last-Mile Proof Gap",
+    sub: "Following disclosed SME-credit facilities to what the public record can, and cannot, prove",
+    version: "Version 1, 19 Dec 2026",
+    path: "/reports/financial-inclusion-capital-trace-2026",
+    tiles: [["$267M", "across four signed facilities"], ["$207M", "explicitly names SME lending"], ["$60M", "business support, no bank allocation"]],
+  },
   nigeria: {
     title: "Nigeria Capital Evidence Report",
     sub: "What disclosed financing can support, graded by the evidence behind each deal",
