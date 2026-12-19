@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T10:16:24.160439+00:00",
+  "updated_at": "2026-12-19T18:43:40.438948+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 52,
+      "new_review_items_today": 54,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 6,
+      "new_review_items_today": 5,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -49,7 +49,7 @@
       "name": "Financial anomalies",
       "status": "collecting_data",
       "observations_collected": 445,
-      "new_observations_today": 1,
+      "new_observations_today": 0,
       "unreviewed_flagged_observations": 60,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 812,
-      "entities": 1187,
+      "relationships": 817,
+      "entities": 1194,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
