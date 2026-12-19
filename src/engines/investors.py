@@ -17,6 +17,7 @@ reports under different names land on one profile.
 """
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
@@ -683,7 +684,7 @@ def portfolio(deals: list[dict], name: str) -> list[dict]:
             continue
         key = normalise_name(target)
         by_target.setdefault(key, {"company": target, "first_deal": d.get("announced"), "role": role,
-                                   "deal_id": d["id"], "since": []})
+                                   "deal_id": d["id"], "sources": _source_links(d), "since": []})
     for d in deals:
         key = normalise_name(d.get("target"))
         entry = by_target.get(key)
@@ -693,14 +694,23 @@ def portfolio(deals: list[dict], name: str) -> list[dict]:
         event = ("raised again" if t == "equity_funding" else "listed" if t == "ipo"
                  else "exited" if t in ("exit", "acquisition", "merger") and name not in {n for n, _ in parties(d)} else None)
         if event:
-            entry["since"].append({"event": event, "date": d["announced"], "deal_id": d["id"]})
+            entry["since"].append({"event": event, "date": d["announced"], "deal_id": d["id"],
+                                   "sources": _source_links(d)})
     out = []
     for e in by_target.values():
         latest = max(e["since"], key=lambda x: x["date"]) if e["since"] else None
         out.append({**{k: v for k, v in e.items() if k != "since"},
                     "status": latest["event"] if latest else "no later deal recorded",
-                    "status_date": latest["date"] if latest else None})
+                    "status_date": latest["date"] if latest else None,
+                    "status_deal_id": latest["deal_id"] if latest else None,
+                    "status_sources": latest["sources"] if latest else []})
     return sorted(out, key=lambda e: e["first_deal"] or "", reverse=True)
+
+
+def _source_links(deal: dict) -> list[dict]:
+    return [{"publisher": source.get("publisher"), "title": source.get("title"), "url": source.get("url")}
+            for source in deal.get("sources") or []
+            if isinstance(source, dict) and (source.get("url") or "").startswith(("http://", "https://"))][:5]
 
 
 def fund_lifecycle(deals: list[dict], name: str, today: Optional[str] = None) -> Optional[dict]:
@@ -750,6 +760,16 @@ def _profile(name: str, rows: list[tuple[dict, str]]) -> dict:
     entry = registry_entry(name)
     roles = Counter(role for _, role in rows)
     disclosed = [d["amount_usd"] for d, _ in rows if d.get("amount_usd")]
+    aliases = list(dict.fromkeys([
+        *(entry.aliases if entry else ()),
+        *(alias for alias, display in _VARIANTS.items() if display == name and alias != name),
+    ]))
+    unique_deals = {str(d.get("id") or id(d)): d for d, _ in rows}
+    sourced_deals = sum(
+        1 for d in unique_deals.values()
+        if any(isinstance(s, dict) and (s.get("url") or "").startswith(("http://", "https://"))
+               for s in d.get("sources") or [])
+    )
     co = Counter()
     for d, _ in rows:
         for other, _role in parties(d):
@@ -763,7 +783,13 @@ def _profile(name: str, rows: list[tuple[dict, str]]) -> dict:
         "type_inferred": entry is None,
         "hq": entry.hq if entry else None,
         "in_registry": entry is not None,
+        "aliases": aliases,
         "deal_count": len({d["id"] for d, _ in rows}),
+        "source_coverage": {
+            "deals_with_sources": sourced_deals,
+            "deal_records": len(unique_deals),
+            "pct": round(sourced_deals * 100 / len(unique_deals)) if unique_deals else 0,
+        },
         "roles": dict(roles),
         "disclosed_usd": round(sum(disclosed)),
         "disclosed_count": len(disclosed),
@@ -781,7 +807,12 @@ def _profile(name: str, rows: list[tuple[dict, str]]) -> dict:
         "rounds_by_stage": dict(Counter(_stage(d) for d, role in rows if role == "investor" and _stage(d))),
         "recent": [{"id": d["id"], "role": role, "deal_type": d.get("deal_type"), "target": d.get("target"),
                     "amount_usd": d.get("amount_usd"), "announced": d.get("announced"), "country": d.get("country"),
-                    "headline": d.get("headline")} for d, role in recent[:15]],
+                    "headline": d.get("headline"),
+                    "sources": [{"publisher": s.get("publisher"), "title": s.get("title"), "url": s.get("url"),
+                                 "date": s.get("date")}
+                                for s in (d.get("sources") or [])
+                                if isinstance(s, dict) and (s.get("url") or "").startswith(("http://", "https://"))][:5]}
+                   for d, role in recent[:15]],
     }
 
 
@@ -800,11 +831,130 @@ def profile(deals: Iterable[dict], name: str) -> Optional[dict]:
     return _profile(target, rows)
 
 
+def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[str] = None,
+        stage: Optional[str] = None, target_round_usd: Optional[float] = None,
+        limit: int = 50, today: Optional[str] = None) -> list[dict]:
+    """Rank investors against an opportunity using only their reported equity-round history.
+
+    The score is a weighted evidence-fit score, not a probability that an investor will invest.
+    Reported round sizes describe rounds joined, not the investor's cheque.
+    """
+    from datetime import date
+
+    if target_round_usd is not None and target_round_usd <= 0:
+        raise ValueError("target_round_usd must be positive")
+    deals = list(deals)
+    learn_variants(deals)
+    rows_by_investor: dict[str, list[dict]] = defaultdict(list)
+    for deal in deals:
+        if deal.get("deal_type") != "equity_funding":
+            continue
+        for name, role in parties(deal):
+            if role == "investor":
+                rows_by_investor[name].append(deal)
+
+    criteria: list[tuple[str, int]] = []
+    if sector:
+        criteria.append(("sector", 30))
+    if country:
+        criteria.append(("country", 25))
+    if stage:
+        criteria.append(("stage", 20))
+    if target_round_usd is not None:
+        criteria.append(("round_size", 15))
+
+    normalized_sector = (sector or "").strip().casefold()
+    normalized_country = (country or "").strip().casefold()
+    normalized_stage = (stage or "").strip().casefold()
+    as_of = date.fromisoformat(today) if today else date.today()
+    def evidence_ids(matches: list[dict]) -> list[str]:
+        return [str(deal["id"]) for deal in matches[:3] if deal.get("id")]
+
+    results = []
+    for name, rows in rows_by_investor.items():
+        rows.sort(key=lambda d: d.get("announced") or "", reverse=True)
+        factors = []
+
+        if sector:
+            eligible = [d for d in rows if d.get("sector")]
+            matches = [d for d in eligible if str(d.get("sector")).casefold() == normalized_sector]
+            if eligible:
+                factors.append({"key": "sector", "score": round(len(matches) * 100 / len(eligible)),
+                                "evidence": f"{len(matches)} of {len(eligible)} reported rounds in {sector}",
+                                "deal_ids": evidence_ids(matches)})
+        if country:
+            eligible = [d for d in rows if d.get("countries") or d.get("country")]
+            matches = [d for d in eligible if normalized_country in {
+                str(c).casefold() for c in (d.get("countries") or [d.get("country")]) if c
+            }]
+            if eligible:
+                factors.append({"key": "country", "score": round(len(matches) * 100 / len(eligible)),
+                                "evidence": f"{len(matches)} of {len(eligible)} reported rounds in {country}",
+                                "deal_ids": evidence_ids(matches)})
+        if stage:
+            eligible = [d for d in rows if _stage(d)]
+            matches = [d for d in eligible if _stage(d) == normalized_stage]
+            if eligible:
+                factors.append({"key": "stage", "score": round(len(matches) * 100 / len(eligible)),
+                                "evidence": f"{len(matches)} of {len(eligible)} reported rounds at {stage}",
+                                "deal_ids": evidence_ids(matches)})
+        if target_round_usd is not None:
+            amounts = [float(d["amount_usd"]) for d in rows if d.get("amount_usd") and d["amount_usd"] > 0]
+            typical = _median(amounts)
+            if typical:
+                distance = abs(math.log2(typical / target_round_usd))
+                score = round(max(0, 100 - 50 * distance))
+                amount_deals = sorted(
+                    [d for d in rows if d.get("amount_usd") and d["amount_usd"] > 0],
+                    key=lambda d: abs(math.log2(float(d["amount_usd"]) / target_round_usd)),
+                )
+                factors.append({"key": "round_size", "score": score,
+                                "evidence": f"Median reported round {round(typical):,} USD across {len(amounts)} rounds",
+                                "deal_ids": evidence_ids(amount_deals)})
+            else:
+                typical = None
+        else:
+            typical = _median([float(d["amount_usd"]) for d in rows
+                               if d.get("amount_usd") and d["amount_usd"] > 0])
+
+        # A match needs at least one requested factor with direct evidence, rather than recency alone.
+        if not any(f["score"] > 0 for f in factors):
+            continue
+        latest_date = next((str(d.get("announced") or "")[:10] for d in rows if d.get("announced")), None)
+        if latest_date:
+            try:
+                age_years = max(0, (as_of - date.fromisoformat(latest_date)).days / 365.25)
+                activity_score = round(100 / (1 + age_years / 3))
+                factors.append({"key": "activity", "score": activity_score,
+                                "evidence": f"Last reported equity round {latest_date}",
+                                "deal_ids": evidence_ids(rows[:1])})
+            except ValueError:
+                latest_date = None
+        weights = {**dict(criteria), "activity": 10}
+        score = round(sum(f["score"] * weights[f["key"]] for f in factors) /
+                      sum(weights[f["key"]] for f in factors))
+        results.append({
+            "name": name,
+            "type": (registry_entry(name).kind if registry_entry(name) else _inferred_kind(name, Counter({"investor": len(rows)}))),
+            "hq": registry_entry(name).hq if registry_entry(name) else None,
+            "fit_score": score,
+            "deal_count": len({str(d.get("id") or id(d)) for d in rows}),
+            "typical_round_usd": typical,
+            "last_seen": latest_date,
+            "factors": factors,
+            "recent": [{"id": d.get("id"), "target": d.get("target"), "announced": d.get("announced"),
+                        "headline": d.get("headline")} for d in rows[:3]],
+        })
+    results.sort(key=lambda row: (row["fit_score"], row["deal_count"], row["last_seen"] or ""), reverse=True)
+    return results[:max(1, min(limit, 100))]
+
+
 def leaderboard(deals: Iterable[dict], role: Optional[str] = None, kind: Optional[str] = None,
-                limit: int = 50, lead_only: bool = False) -> list[dict]:
+                limit: int = 50, lead_only: bool = False, query: Optional[str] = None) -> list[dict]:
     """Most active parties, optionally by role (investor, lender, acquirer, seller, lp, gp), registry type,
-    or only those that led a round."""
+    only those that led a round, or a name/alias search."""
     rows = []
+    needle = (query or "").strip().casefold()
     for p in profiles(deals).values():
         if role and not p["roles"].get(role):
             continue
@@ -812,11 +962,43 @@ def leaderboard(deals: Iterable[dict], role: Optional[str] = None, kind: Optiona
             continue
         if kind and p["type"] != kind:
             continue
+        if needle:
+            names = [p["name"], *p["aliases"]]
+            if not any(needle in n.casefold() for n in names):
+                continue
         rows.append(p)
     rows.sort(key=lambda p: (p["roles"].get(role, 0) if role else p["deal_count"], p["disclosed_usd"]), reverse=True)
     return [{k: p[k] for k in ("name", "type", "type_inferred", "hq", "deal_count", "lead_count", "roles", "disclosed_usd",
                                "countries", "typical_round_usd", "last_seen")}
             for p in rows[:limit]]
+
+
+def fund_activity(deals: Iterable[dict], name: str) -> list[dict]:
+    """Fund raises where the investor is named as manager or LP/anchor."""
+    deals = list(deals)
+    learn_variants(deals)
+    target = canonical(name) or name
+    out = []
+    for d in deals:
+        if d.get("deal_type") != "fund_raise":
+            continue
+        role = next((role for party, role in parties(d) if party == target and role in ("gp", "lp")), None)
+        if not role:
+            continue
+        out.append({
+            "id": d["id"],
+            "fund_or_manager": d.get("target"),
+            "relation": "manager" if role == "gp" else "LP / anchor",
+            "stage": d.get("stage"),
+            "amount_usd": d.get("amount_usd"),
+            "announced": d.get("announced"),
+            "lps": [canonical(n) for n in d.get("investors") or []],
+            "headline": d.get("headline"),
+            "sources": [{"publisher": s.get("publisher"), "title": s.get("title"), "url": s.get("url")}
+                        for s in (d.get("sources") or [])
+                        if isinstance(s, dict) and (s.get("url") or "").startswith(("http://", "https://"))][:5],
+        })
+    return sorted(out, key=lambda row: row.get("announced") or "", reverse=True)
 
 
 def funds(deals: Iterable[dict]) -> list[dict]:

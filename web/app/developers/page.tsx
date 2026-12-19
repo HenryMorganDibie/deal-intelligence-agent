@@ -23,6 +23,7 @@ const ENDPOINTS: [string, string, string][] = [
   ["/deals/{id}", "One deal with its sources, verification, parties and comparable deals.", ""],
   ["/events", "Corporate events (M&A, credit, distress, leadership, regulatory and more).", "country, type, since, q, limit (≤200), offset"],
   ["/investors", "Investors ranked on the deals that match the filters.", "role, kind, sector, country, stage, type, since, until, min_usd, max_usd, lead_only, limit, offset"],
+  ["/investors/fit", "Investors ranked by evidence from reported equity rounds matching an opportunity.", "sector, country, stage, target_round_usd, limit"],
   ["/investors/{name}", "An investor's profile, portfolio and fund lifecycle.", ""],
   ["/countries", "Deal and event activity and risk for all 54 African countries.", ""],
   ["/countries/{code}", "One country in detail (ISO code, e.g. NG, KE, ZA).", ""],

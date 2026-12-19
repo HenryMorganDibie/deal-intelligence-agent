@@ -128,6 +128,24 @@ def test_investor_registry_is_left_out(metering, monkeypatch):
     assert "registry" not in TestClient(api.app).get("/v1/investors", headers=auth()).json()
 
 
+def test_investor_fit_route_does_not_resolve_as_an_investor_name(metering, monkeypatch):
+    seen = {}
+
+    async def fit(**kwargs):
+        seen.update(kwargs)
+        return {"results": [{"name": "Example Capital"}], "score_note": "evidence fit"}
+
+    monkeypatch.setattr(hm, "investor_fit", fit)
+    response = TestClient(api.app).get(
+        "/v1/investors/fit?sector=energy&country=KE&stage=series%20a&target_round_usd=5000000",
+        headers=auth(),
+    )
+
+    assert response.status_code == 200
+    assert response.json()["results"][0]["name"] == "Example Capital"
+    assert seen == {"sector": "energy", "country": "KE", "stage": "series a", "target_round_usd": 5_000_000.0, "limit": 25}
+
+
 def test_v1_is_never_edge_cached():
     assert not api._is_public_cacheable_get("/v1/deals")
     assert api._public_market_cache_ttl("/v1/markets/overview") is None

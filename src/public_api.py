@@ -254,6 +254,21 @@ async def investors(request: Request, response: Response, role: Optional[str] = 
     return out
 
 
+@router.get("/investors/fit")
+async def investor_fit(request: Request, response: Response,
+                       sector: Optional[str] = Query(None, max_length=60),
+                       country: Optional[str] = Query(None, max_length=60),
+                       stage: Optional[str] = Query(None, max_length=40),
+                       target_round_usd: Optional[float] = Query(None, gt=0, le=20_000_000_000),
+                       limit: int = Query(25, ge=1, le=100)) -> dict:
+    await authorize(request, response)
+    if not any((sector, country, stage, target_round_usd is not None)):
+        raise HTTPException(422, "Give at least one of sector, country, stage, or target round size.")
+    out = await _call(lambda: hm.investor_fit(sector=sector, country=country, stage=stage,
+                                              target_round_usd=target_round_usd, limit=limit))
+    return out
+
+
 @router.get("/investors/{name}")
 async def investor(name: str, request: Request, response: Response) -> dict:
     await authorize(request, response)

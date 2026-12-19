@@ -13,19 +13,29 @@ type Profile = {
   hq: string | null;
   deal_count: number;
   roles: Record<string, number>;
+  aliases?: string[];
+  source_coverage?: { deals_with_sources: number; deal_records: number; pct: number };
   disclosed_usd?: number;
   sectors?: Record<string, number>;
   countries?: Record<string, number>;
   co_investors?: { name: string; deals: number }[];
   first_seen?: string | null;
   last_seen?: string | null;
-  recent: { id: string; role: string; deal_type: string; target: string | null; amount_usd: number | null; announced: string | null; country: string | null; headline: string }[];
+  recent: { id: string; role: string; deal_type: string; target: string | null; amount_usd: number | null; announced: string | null; country: string | null; headline: string;
+    sources?: { publisher?: string; title?: string; url?: string; date?: string }[] }[];
   type_inferred?: boolean;
   lead_count?: number;
   typical_round_usd?: number | null;
   activity_by_year?: Record<string, number>;
   rounds_by_stage?: Record<string, number>;
-  portfolio?: { company: string; first_deal: string | null; role: string; deal_id: string; status: string; status_date: string | null }[];
+  portfolio?: { company: string; first_deal: string | null; role: string; deal_id: string; status: string;
+    status_date: string | null; status_deal_id?: string | null;
+    sources?: { publisher?: string; title?: string; url?: string }[];
+    status_sources?: { publisher?: string; title?: string; url?: string }[] }[];
+  published_portfolio?: { company: string; url: string; authority: string;
+    reported_deal?: { deal_id: string; first_deal: string | null } | null }[];
+  fund_activity?: { id: string; fund_or_manager: string; relation: string; stage: string | null; amount_usd: number | null;
+    announced: string | null; lps: string[]; headline: string; sources?: { publisher?: string; title?: string; url?: string }[] }[];
   fund_lifecycle?: { fund: string | null; announced: string; amount_usd: number | null; years_since: number; phase: string; note: string } | null;
   related?: { name: string; relation: string }[];
 };
@@ -55,6 +65,9 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
           {p.hq ? `Headquarters: ${p.hq}. ` : ""}
           {p.first_seen ? `Active in the database from ${p.first_seen} to ${p.last_seen}.` : "No recorded deals yet."}
         </PageHeader>
+        {p.aliases && p.aliases.length > 0 && (
+          <p className="-mt-5 text-[0.8125rem] text-[color:var(--muted)]">Also known as: {p.aliases.join(", ")}</p>
+        )}
         {p.related && p.related.length > 0 && (
           <p className="mt-3 text-[0.875rem] text-[color:var(--muted)]">
             {p.related.map((r, i) => (
@@ -68,8 +81,11 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
           </p>
         )}
         <Link href={`/watchlists?follow=${encodeURIComponent(p.name)}`} className="btn btn-ghost mt-4 inline-flex h-9 px-4 text-sm">
-          Follow this investor
+          Create investor activity alert
         </Link>
+        <p className="mt-2 text-[0.75rem] text-[color:var(--muted)]">
+          Drafts an alert for reported deals involving this investor and its known names.
+        </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <Stat label="Deals" value={p.deal_count} note={Object.entries(p.roles).map(([k, v]) => `${k} ${v}`).join(", ")} />
@@ -80,6 +96,19 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
         <Stat label="Activity by year" value={Object.entries(p.activity_by_year ?? {}).slice(-1).map(([y, n]) => `${n} in ${y}`)[0] ?? "n/a"}
           note={Object.entries(p.activity_by_year ?? {}).slice(-5).map(([y, n]) => `${y}: ${n}`).join(" · ")} />
       </div>
+      {p.source_coverage && (
+        <div className="panel mt-6 p-4">
+          <h2 className="eyebrow">Evidence coverage</h2>
+          <p className="mt-2 text-sm">
+            Source URLs are available for {p.source_coverage.deals_with_sources.toLocaleString()} of{" "}
+            {p.source_coverage.deal_records.toLocaleString()} linked deal records ({p.source_coverage.pct}%).
+          </p>
+          <p className="mt-1 text-[0.75rem] text-[color:var(--muted)]">
+            This is deal-record source coverage, not independent verification of every party, amount, or classification.
+            Deal values are round or transaction values, not this investor’s cheque.
+          </p>
+        </div>
+      )}
       {p.fund_lifecycle && (
         <div className="panel mt-6 p-5">
           <h2 className="eyebrow">Latest fund</h2>
@@ -96,17 +125,80 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
       {p.rounds_by_stage && Object.keys(p.rounds_by_stage).length > 0 && (
         <p className="mt-1 text-[0.875rem] text-[color:var(--muted)]">Rounds by stage: {top(p.rounds_by_stage)}</p>
       )}
+      {p.published_portfolio && p.published_portfolio.length > 0 && (
+        <>
+          <h2 className="eyebrow mt-10">Listed on the firm’s portfolio page</h2>
+          <p className="mt-1 text-[0.8125rem] text-[color:var(--muted)]">
+            This list comes from the firm’s own page. “Also in deal records” is an exact normalized-name match, not proof of current ownership.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {p.published_portfolio.map((c) => (
+              <li key={c.company}>
+                <a href={c.url} target="_blank" rel="noreferrer" className="hover:underline">
+                  {c.company} <span className="text-[0.75rem] text-[color:var(--dim)]">↗</span>
+                </a>
+                {c.reported_deal && (
+                  <Link href={`/deals/${c.reported_deal.deal_id}`} className="ml-2 text-[0.75rem] text-verified hover:underline">
+                    Also in deal records
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {p.portfolio && p.portfolio.length > 0 && (
         <>
-          <h2 className="eyebrow mt-10">Portfolio and what happened since</h2>
+          <h2 className="eyebrow mt-10">Deal-reported portfolio and subsequent reported events</h2>
           <div className="mt-4">
-            <Table head={["Company", "First deal", "Role", "Since then"]}>
+            <Table head={["Company", "First deal", "Role", "Since then", "Evidence"]}>
               {p.portfolio.map((c) => (
                 <tr key={c.deal_id}>
                   <Td><Link href={`/deals/${c.deal_id}`} className="hover:underline">{c.company}</Link></Td>
                   <Td className="kbd whitespace-nowrap text-[0.75rem] text-[color:var(--muted)]">{c.first_deal ?? ""}</Td>
                   <Td>{c.role}</Td>
-                  <Td className="text-[color:var(--muted)]">{c.status}{c.status_date ? ` (${c.status_date})` : ""}</Td>
+                  <Td className="text-[color:var(--muted)]">
+                    {c.status_deal_id
+                      ? <Link href={`/deals/${c.status_deal_id}`} className="hover:underline">{c.status}{c.status_date ? ` (${c.status_date})` : ""}</Link>
+                      : <>{c.status}{c.status_date ? ` (${c.status_date})` : ""}</>}
+                  </Td>
+                  <Td>
+                    <span className="flex flex-wrap gap-x-2 gap-y-1">
+                      {(c.sources ?? []).map((s, i) => <a key={`first-${s.url}-${i}`} href={s.url} target="_blank" rel="noreferrer"
+                        className="text-verified hover:underline">{s.publisher ?? "First deal source"} ↗</a>)}
+                      {(c.status_sources ?? []).map((s, i) => <a key={`status-${s.url}-${i}`} href={s.url} target="_blank" rel="noreferrer"
+                        className="text-verified hover:underline">{s.publisher ?? "Event source"} ↗</a>)}
+                      {!(c.sources?.length || c.status_sources?.length) && <span className="text-[color:var(--muted)]">No source URLs</span>}
+                    </span>
+                  </Td>
+                </tr>
+              ))}
+            </Table>
+          </div>
+        </>
+      )}
+      {p.fund_activity && p.fund_activity.length > 0 && (
+        <>
+          <h2 className="eyebrow mt-10">Fund relationships</h2>
+          <div className="mt-4">
+            <Table head={["Date", "Relationship", "Fund or manager", "Stage", "Reported size", "LPs / anchors", "Sources"]}>
+              {p.fund_activity.map((f) => (
+                <tr key={`${f.id}-${f.relation}`}>
+                  <Td className="kbd whitespace-nowrap text-[0.75rem] text-[color:var(--muted)]">{f.announced ?? ""}</Td>
+                  <Td>{f.relation}</Td>
+                  <Td>
+                    <Link href={`/deals/${f.id}`} className="hover:underline">{f.fund_or_manager}</Link>
+                    <span className="block text-[0.75rem] text-[color:var(--dim)]">{f.headline}</span>
+                  </Td>
+                  <Td>{words(f.stage)}</Td>
+                  <Td className="whitespace-nowrap">{usd(f.amount_usd)}</Td>
+                  <Td className="text-[color:var(--muted)]">{f.lps.join(", ") || "Not disclosed"}</Td>
+                  <Td>
+                    <span className="flex flex-wrap gap-x-2 gap-y-1">
+                      {(f.sources ?? []).map((s, i) => <a key={`${s.url}-${i}`} href={s.url} target="_blank" rel="noreferrer"
+                        className="text-verified hover:underline">{s.publisher ?? "Source"} ↗</a>)}
+                    </span>
+                  </Td>
                 </tr>
               ))}
             </Table>
@@ -126,6 +218,12 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
                   {r.target ?? "Deal"}
                 </Link>
                 <span className="block text-[0.75rem] text-[color:var(--dim)]">{r.headline}</span>
+                {r.sources && r.sources.length > 0 && (
+                  <span className="mt-1 flex flex-wrap gap-x-2 text-[0.75rem]">
+                    {r.sources.map((s, i) => <a key={`${s.url}-${i}`} href={s.url} target="_blank" rel="noreferrer"
+                      className="text-verified hover:underline">{s.publisher ?? s.title ?? "Source"} ↗</a>)}
+                  </span>
+                )}
               </Td>
               <Td className="whitespace-nowrap">{usd(r.amount_usd)}</Td>
               <Td>{r.country ?? "Pan-African"}</Td>

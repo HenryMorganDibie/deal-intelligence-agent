@@ -35,6 +35,12 @@ def test_registry_name_is_kept_for_a_known_investor():
     assert board == {"Y Combinator": 3}
 
 
+def test_name_search_matches_canonical_names_and_observed_variants():
+    deals = [_deal(1, ["Ribbit Capital"]), _deal(2, ["Ribbit"]), _deal(3, ["Novastar Ventures"])]
+    assert names(inv.leaderboard(deals, query="Ribbit")) == {"Ribbit Capital": 2}
+    assert names(inv.leaderboard(deals, query="novastar")) == {"Novastar Ventures": 1}
+
+
 def test_ordinary_words_and_different_firms_are_not_merged():
     deals = [_deal(1, ["Play"]), _deal(2, ["Play Ventures"]), _deal(3, ["ReNew"]), _deal(4, ["Renew Capital"]),
              _deal(5, ["Village Capital"]), _deal(6, ["Village Global"]),
@@ -89,9 +95,88 @@ def test_reviewed_identities_merge_and_reviewed_lookalikes_stay_apart():
         assert board[n] == 1, n
 
 
+def test_profiles_report_record_level_source_coverage_and_recent_sources():
+    deals = [
+        {**_deal(1, ["Ribbit Capital"]), "sources": [{"publisher": "News", "url": "https://example.com/a"}]},
+        _deal(2, ["Ribbit"]),
+    ]
+    profile = inv.profile(deals, "Ribbit")
+    assert profile["source_coverage"] == {"deals_with_sources": 1, "deal_records": 2, "pct": 50}
+    sourced = next(row for row in profile["recent"] if row["id"] == "d1")
+    assert sourced["sources"][0]["publisher"] == "News"
+
+
+def test_fund_activity_distinguishes_manager_and_lp_relationships():
+    deals = [
+        {"id": "fund-1", "deal_type": "fund_raise", "target": "Example Manager", "investors": ["Anchor LP"],
+         "announced": "2026-03-01", "sources": [{"publisher": "Source", "url": "https://example.com/fund"}]},
+    ]
+    assert inv.fund_activity(deals, "Example Manager")[0]["relation"] == "manager"
+    lp = inv.fund_activity(deals, "Anchor LP")[0]
+    assert lp["relation"] == "LP / anchor" and lp["fund_or_manager"] == "Example Manager"
+
+
+def test_published_portfolio_is_separate_and_filters_page_furniture():
+    from src.engines.investor_portfolios import for_investor
+
+    firms = {"TLcom Capital": {"url": "https://example.com/portfolio",
+                               "companies": ["Moniepoint", "LinkedIn", "Site footer"]}}
+    rows = for_investor("TLcom", firms)
+    assert [row["company"] for row in rows] == ["Moniepoint"]
+    assert rows[0]["authority"] == "TLcom Capital"
+
+
 def test_every_reviewed_entry_cites_a_specific_source():
     import json
     from pathlib import Path
     data = json.loads((Path(inv.__file__).resolve().parents[1] / "data" / "investor_identities.json").read_text())
     for e in data["same"]:
         assert e["evidence"] and e["source"].startswith("https://") and e["source"].rstrip("/").count("/") >= 3, e["use"]
+
+
+def test_fit_ranks_reported_round_matches_and_explains_the_evidence():
+    deals = [
+        {**_deal(1, ["Aruwa Capital"], target="Solar One"), "sector": "energy", "country": "KE",
+         "countries": ["KE"], "round": "Series A", "amount_usd": 10_000_000},
+        {**_deal(2, ["Aruwa Capital"], target="Solar Two"), "sector": "energy", "country": "KE",
+         "countries": ["KE"], "round": "Series A", "amount_usd": 8_000_000},
+        {**_deal(3, ["Aruwa Capital"], target="Retail One"), "sector": "retail", "country": "NG",
+         "countries": ["NG"], "round": "Seed", "amount_usd": 2_000_000},
+        {**_deal(4, ["Venture Partners"], target="Retail Two"), "sector": "energy", "country": "NG",
+         "countries": ["NG"], "round": "Seed", "amount_usd": 1_000_000},
+    ]
+
+    ranked = inv.fit(deals, sector="energy", country="KE", stage="series a",
+                     target_round_usd=9_000_000, today="2026-12-01")
+
+    assert ranked[0]["name"] == "Aruwa Capital Management"
+    assert ranked[0]["fit_score"] > ranked[1]["fit_score"]
+    assert {factor["key"] for factor in ranked[0]["factors"]} == {"sector", "country", "stage", "round_size", "activity"}
+    assert "Median reported round" in next(f["evidence"] for f in ranked[0]["factors"] if f["key"] == "round_size")
+    assert all(factor["deal_ids"] for factor in ranked[0]["factors"])
+    assert {row["name"] for row in ranked} == {"Aruwa Capital Management", "Venture Partners"}
+
+
+def test_fit_uses_only_equity_investor_participation():
+    deals = [
+        {**_deal(1, ["Aruwa Capital"], deal_type="acquisition", target="Company"), "sector": "energy",
+         "country": "KE", "countries": ["KE"], "round": "Series A"},
+    ]
+    assert inv.fit(deals, sector="energy") == []
+
+
+def test_portfolio_follow_on_events_keep_their_source_provenance():
+    deals = [
+        {**_deal(1, ["Aruwa Capital"], target="Kuda"), "sources": [
+            {"publisher": "Funding source", "url": "https://example.com/round"}]},
+        {"id": "exit-1", "deal_type": "acquisition", "buyer": "New Owner", "target": "Kuda",
+         "announced": "2026-12-01", "sources": [
+             {"publisher": "Exit source", "url": "https://example.com/exit"}]},
+    ]
+
+    company = inv.portfolio(deals, "Aruwa Capital")[0]
+
+    assert company["sources"][0]["publisher"] == "Funding source"
+    assert company["status"] == "exited"
+    assert company["status_deal_id"] == "exit-1"
+    assert company["status_sources"][0]["publisher"] == "Exit source"

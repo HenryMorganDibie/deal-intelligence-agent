@@ -44,6 +44,8 @@ FIRMS = {
 _FURNITURE = re.compile(
     r"(?i)\b(logo|link|photo|image|thumbnail|icon|arrow|close|menu|portfolio|home|contact|about|team|news|"
     r"read more|learn more|search|cookie|subscribe|newsletter|key figures|our |call us|card|new tab|lorem)\b|\.(?:png|jpe?g|svg|webp)$")
+_NON_COMPANY_ENTRIES = {"facebook", "twitter", "linkedin", "instagram", "resources", "industry", "founded", "hq",
+                        "site footer", "site logo", "terms", "privacy", "careers", "cookie policy"}
 
 
 def candidates(page: str) -> list[str]:
@@ -134,4 +136,25 @@ def records_for(company: str, ticker: Optional[str] = None, firms: Optional[dict
         if any(_key(n) == key for n in block.get("companies", [])):
             out.append({"kind": "portfolio", "authority": firm, "title": f"In {firm}'s portfolio", "date": None,
                         "url": block.get("url"), "detail": f"Listed on {firm}'s own portfolio page."})
+    return out
+
+
+def for_investor(name: str, firms: Optional[dict] = None) -> list[dict]:
+    """The named companies on an investor's own portfolio page, separate from reported deals."""
+    from src.engines import investors
+    from src.engines.deals import normalise_name
+
+    canonical_name = investors.canonical(name) or name
+    out, seen = [], set()
+    for firm, block in (firms if firms is not None else load()).items():
+        if normalise_name(investors.canonical(firm) or firm) != normalise_name(canonical_name):
+            continue
+        for company in block.get("companies", []):
+            label = re.sub(r"\s+", " ", str(company)).strip()
+            key = normalise_name(label)
+            if (not key or key in _NON_COMPANY_ENTRIES or _FURNITURE.search(label)
+                    or len(label) > 80 or key in seen):
+                continue
+            seen.add(key)
+            out.append({"company": label, "url": block.get("url"), "authority": firm})
     return out

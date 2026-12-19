@@ -1095,7 +1095,7 @@ async def comparables(deal_id: Optional[str] = None, sector: Optional[str] = Non
 @router.get("/api/investors")
 async def investor_board(role: Optional[str] = None, kind: Optional[str] = None,
                          sector: Optional[str] = None, country: Optional[str] = None, stage: Optional[str] = None,
-                         type: Optional[str] = None, since: Optional[str] = None, until: Optional[str] = None,
+                         type: Optional[str] = None, q: str = "", since: Optional[str] = None, until: Optional[str] = None,
                          min_usd: Optional[float] = Query(None, ge=0), max_usd: Optional[float] = Query(None, ge=0),
                          lead_only: bool = False,
                          limit: int = Query(50, ge=1, le=100),
@@ -1109,12 +1109,34 @@ async def investor_board(role: Optional[str] = None, kind: Optional[str] = None,
     scope = investors.filter_deals(deals(), sector=sector, country=country, stage=stage, deal_type=type,
                                    since=since, until=until, min_usd=min_usd, max_usd=max_usd)
     matching = investors.leaderboard(scope, role=role, kind=kind, lead_only=lead_only,
-                                     limit=max(len(scope) * 2, 1000))
+                                     limit=max(len(scope) * 2, 1000), query=q[:100])
     total_matching = len(matching)
+    deals_with_sources = sum(1 for d in scope
+                             if any(isinstance(s, dict) and (s.get("url") or "").startswith(("http://", "https://"))
+                                    for s in d.get("sources") or []))
     return {"investors": matching[offset:offset + limit], "total_matching": total_matching,
             "offset": offset, "limit": limit, "deals_in_scope": len(scope),
+            "deals_with_sources": deals_with_sources,
             "registry": [{"name": i.name, "type": i.kind, "hq": i.hq, "aliases": list(i.aliases)}
                          for i in investors.REGISTRY]}
+
+
+@router.get("/api/investors/fit")
+async def investor_fit(sector: Optional[str] = None, country: Optional[str] = None, stage: Optional[str] = None,
+                       target_round_usd: Optional[float] = Query(None, gt=0, le=20_000_000_000),
+                       limit: int = Query(25, ge=1, le=100)) -> dict:
+    """Rank investors by evidence from reported equity rounds matching an opportunity."""
+    if not any((sector, country, stage, target_round_usd is not None)):
+        raise HTTPException(422, "Give at least one of sector, country, stage, or target round size.")
+    if country:
+        named = ac.get(country) or next(iter(ac.countries_in_text(country)), None)
+        country = (named or _country_or_404(country)).iso2
+    rows = investors.fit(deals(), sector=sector, country=country, stage=stage,
+                         target_round_usd=target_round_usd, limit=limit)
+    return {"results": rows, "criteria": {"sector": sector, "country": country, "stage": stage,
+                                          "target_round_usd": target_round_usd},
+            "score_note": "Evidence-fit score from reported equity rounds, not a probability of investing. "
+                          "Reported round sizes are not investor cheque sizes."}
 
 
 @router.get("/api/investors/{name}")
@@ -1123,13 +1145,24 @@ async def investor(name: str) -> dict:
     p = investors.profile(ds, name)
     if p is not None:
         p = {**p, "portfolio": investors.portfolio(ds, p["name"])[:40],
-             "fund_lifecycle": investors.fund_lifecycle(ds, p["name"])}
+             "fund_lifecycle": investors.fund_lifecycle(ds, p["name"]),
+             "fund_activity": investors.fund_activity(ds, p["name"])}
     if p is None:
         entry = investors.registry_entry(name)
         if entry is None:
             raise HTTPException(404, "No deals found for this investor.")
         p = {"name": entry.name, "type": entry.kind, "hq": entry.hq, "in_registry": True, "deal_count": 0,
-             "roles": {}, "recent": []}
+             "aliases": list(entry.aliases), "roles": {}, "recent": [],
+             "source_coverage": {"deals_with_sources": 0, "deal_records": 0, "pct": 0},
+             "portfolio": [], "fund_activity": []}
+    from src.engines import investor_portfolios
+    deal_portfolio = {deals_mod.normalise_name(row["company"]): row for row in p.get("portfolio", [])
+                      if row.get("company")}
+    published = [
+        {**row, "reported_deal": deal_portfolio.get(deals_mod.normalise_name(row["company"]))}
+        for row in investor_portfolios.for_investor(p["name"])
+    ]
+    p = {**p, "published_portfolio": published}
     return p
 
 
