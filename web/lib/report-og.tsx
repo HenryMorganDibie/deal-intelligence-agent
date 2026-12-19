@@ -4,7 +4,7 @@ import { C, Frame, OG_SIZE, SITE, ogFonts } from "./og";
 /* Link-preview cards (1200x630) for the published research reports. The figures are fixed with the report, so a card
  * never depends on the API. Proposal pages show a "proposal for discussion" pill and no counterparty name. */
 
-type Kind = "nigeria" | "energy" | "financial-inclusion";
+type Kind = "nigeria" | "energy" | "financial-inclusion" | "fund-managers";
 
 const CARDS: Record<Kind, { title: string; sub: string; version: string; path: string; tiles: [string, string][] }> = {
   "financial-inclusion": {
@@ -27,6 +27,13 @@ const CARDS: Record<Kind, { title: string; sub: string; version: string; path: s
     version: "Version 3, 17 Dec 2026",
     path: "/reports/african-energy-capital-flows-2026",
     tiles: [["$3.24bn", "across 21 checked deals"], ["90%", "of dollars are debt"], ["43%", "directly transition related"]],
+  },
+  "fund-managers": {
+    title: "Africa Fund Managers in 2027",
+    sub: "Fundraising is recovering selectively; manager evidence and LP liquidity still matter",
+    version: "Version 1, 19 Dec 2026",
+    path: "/reports/africa-fund-managers-2027",
+    tiles: [["$2.1bn", "Q1–Q3 2026 final closes"], ["88", "raw fund-raise records, not unique funds"], ["87%", "of LPs maintain or raise 3-year allocations"]],
   },
 };
 

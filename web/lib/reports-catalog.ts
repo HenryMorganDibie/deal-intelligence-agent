@@ -7,9 +7,9 @@ export type ReportEntry = {
   version: string;
   headline: string;
   /** The version written for a named counterparty, framed as a proposal. */
-  proposal: { label: string; path: string; pdf: string };
+  proposal?: { label: string; path: string; pdf: string };
   /** The same research as a plain report, no named counterparty. */
-  standard: { path: string; pdf: string };
+  standard: { path: string; pdf?: string };
   csv: string;
   /** Where the code and the frozen data live, for reuse. */
   files: string[];
@@ -17,6 +17,28 @@ export type ReportEntry = {
 };
 
 export const REPORTS: ReportEntry[] = [
+  {
+    id: "africa-fund-managers-2027",
+    title: "The capital is back. The easy money isn't: Africa's fund managers in 2027",
+    topic: "Africa, fund managers and private capital",
+    published: "19 December 2026",
+    version: "Version 1",
+    headline: "AVCA reports Q1–Q3 final-close fundraising up 40% to $2.1bn. Our 88-record 2026 fund-raise screen is too noisy to sum, so the report focuses on selected manager evidence and the LP outlook.",
+    standard: { path: "/reports/africa-fund-managers-2027", pdf: "/reports/africa-fund-managers-2027-v1.pdf" },
+    csv: "/reports/africa-fund-managers-2027-v1.csv",
+    files: [
+      "web/components/reports/FundManagers2027Report.tsx",
+      "web/lib/fund-managers-2027-data.ts",
+      "web/app/reports/africa-fund-managers-2027/page.tsx",
+      "web/public/reports/africa-fund-managers-2027-v1.csv",
+      "web/public/reports/africa-fund-managers-2027-v1.pdf",
+    ],
+    notes: [
+      "2027 outlook for African venture, PE/growth, private-credit and climate/impact fund managers.",
+      "Separates a raw database screen from a 22-row example register; raw candidate amounts are not added.",
+      "Pairs 2026 Deal Intelligence records with AVCA's 2025 annual, 2026 quarterly, investor-sentiment and LP research.",
+    ],
+  },
   {
     id: "financial-inclusion-capital-trace",
     title: "The last-mile proof gap: Following Nigeria's disclosed SME-credit facilities",
@@ -107,7 +129,7 @@ export const REPORTS: ReportEntry[] = [
 
 export const REPORT_RECIPE = [
   "Freeze the data as a dated snapshot in web/lib, with one row per record and its decision and reason.",
-  "Write one shared report component with a proposal variant and a standard variant, so the research text is identical.",
-  "Generate the CSV from the same data, and the PDF from the live page with the register table replaced by a note.",
-  "Mark both pages noindex until you choose to list them, and never apply report-level exclusions to the database by hand.",
+  "Write a standard report component. Add a proposal variant only for a specific counterparty, with a clear not-endorsed status.",
+  "Generate the CSV from the same data; add a fixed PDF when a downloadable PDF is part of the deliverable.",
+  "Keep report pages noindex until you choose to list them, and never apply report-level exclusions to the database by hand.",
 ];

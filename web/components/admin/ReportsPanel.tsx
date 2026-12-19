@@ -15,18 +15,20 @@ export function ReportsPanel() {
             <h3 className="mt-1 text-base font-medium">{r.title}</h3>
             <p className="mt-2 text-sm text-[color:var(--muted)]">{r.headline}</p>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              {r.proposal && (
+                <div>
+                  <dt className="text-[color:var(--dim)]">Proposal version: {r.proposal.label}</dt>
+                  <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                    <a className={link} href={r.proposal.path} target="_blank" rel="noreferrer">Open page</a>
+                    <a className={link} href={r.proposal.pdf} target="_blank" rel="noreferrer">PDF</a>
+                  </dd>
+                </div>
+              )}
               <div>
-                <dt className="text-[color:var(--dim)]">Proposal version: {r.proposal.label}</dt>
-                <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                  <a className={link} href={r.proposal.path} target="_blank" rel="noreferrer">Open page</a>
-                  <a className={link} href={r.proposal.pdf} target="_blank" rel="noreferrer">PDF</a>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[color:var(--dim)]">Standard report, no names</dt>
+                <dt className="text-[color:var(--dim)]">{r.proposal ? "Standard report, no names" : "Standard report"}</dt>
                 <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                   <a className={link} href={r.standard.path} target="_blank" rel="noreferrer">Open page</a>
-                  <a className={link} href={r.standard.pdf} target="_blank" rel="noreferrer">PDF</a>
+                  {r.standard.pdf && <a className={link} href={r.standard.pdf} target="_blank" rel="noreferrer">PDF</a>}
                   <a className={link} href={r.csv} target="_blank" rel="noreferrer">CSV register</a>
                 </dd>
               </div>
