@@ -3,6 +3,7 @@ import { PublicPage } from "../PublicPage";
 import { Container } from "../primitives";
 import {
   FUND_MANAGER_DATABASE_SCREEN,
+  FUND_MANAGER_DEAL_SOURCES,
   FUND_MANAGER_EXAMPLES,
   FUND_MANAGER_EXTERNAL_SOURCES,
 } from "../../lib/fund-managers-2027-data";
@@ -72,16 +73,18 @@ export function FundManagers2027Report() {
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Author</dt><dd>Deal Intelligence research</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Published</dt><dd>19 December 2026, version 1</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Publication history</dt><dd>19 December 2026, version 1; revised 19 December 2026, version 2</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Coverage</dt><dd>Africa-focused fund managers; 2026 evidence and 2027 outlook</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Access</dt><dd>Free to read, no account needed</dd></div>
         </dl>
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
-          <a className="btn" href="/reports/africa-fund-managers-2027-v1.pdf" download>Download the report PDF</a>
-          <a className="btn" href="/reports/africa-fund-managers-2027-v1.csv" download>Download the 22-record example register</a>
+          <a className="btn" href="/reports/africa-fund-managers-2027-v2.pdf" download>Download the revised report PDF</a>
+          <a className="btn" href="/reports/africa-fund-managers-2027-v2.csv" download>Download the revised 22-record register</a>
         </p>
-        <p className="mt-2 text-xs text-[color:var(--dim)]">The register is a dated selection from the live database, not a complete list or a sum of capital raised.</p>
+        <p className="mt-2 text-xs text-[color:var(--dim)]">
+          Version 2 corrects selected close stages, vehicle names, amount structures and LP attribution. <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.pdf">Version 1 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.csv">register</a> remain available for comparison.
+        </p>
 
         <p className="lede mt-8 max-w-3xl">
           Africa’s fund managers enter 2027 with a better fundraising tape than the deployment headlines suggest. The strongest signal is not a broad return to easy capital: it is that LP appetite is reopening selectively, while manager credibility, liquidity and fund size still separate vehicles that close from those that keep fundraising.
@@ -123,7 +126,7 @@ export function FundManagers2027Report() {
             The full-year 2025 baseline was a difficult fundraising year. AVCA recorded $2.7bn raised across 16 funds, a 34% decline in value; development finance institutions anchored 64% of commitments and African investors accounted for 21%. Its separate 2025 venture report found six venture funds closed $107m, with first-time managers reaching a record share.
           </p>
           <p>
-            The 2026 picture improved. Across private capital, Q1–Q3 final-close fundraising reached $2.1bn, up 40% year on year. In venture, AVCA said H1 final and interim closes totalled $558m, already above the 2025 full-year venture fundraising figure. Its Q3 venture update reported 271 deals YTD and $2.6bn invested, but four megadeals represented roughly two-thirds of the value. The different figures cover different periods and asset-class definitions; they should not be combined.
+            The 2026 picture improved. Across private capital, Q1–Q3 final-close fundraising reached $2.1bn, up 40% year on year. In venture, AVCA said H1 final and interim closes totalled $558m, compared with $107m in 2025 full-year final closes. These are not like-for-like periods or close types, so the comparison is directional only. AVCA’s Q3 venture update reported 271 deals YTD and $2.6bn invested, but four megadeals represented roughly two-thirds of the value. The different figures cover different periods and asset-class definitions; they should not be combined.
           </p>
           <div className="rounded-xl border hairline border-l-2 bg-[color:var(--panel)] p-4">
             <p className="font-medium text-[color:var(--text)]">Read-through for 2027</p>
@@ -133,10 +136,10 @@ export function FundManagers2027Report() {
 
         <Part id="managers" title="2026 manager examples from the deal database">
           <p>
-            The table is a cross-section of reported 2026 closes across venture, growth, buyout, credit and climate strategies. It highlights the variety of fund propositions, not the market’s largest managers. Every amount is the database’s reported fund-size or close figure; it is not an LP’s investment, cash received by the manager, or capital already deployed.
+            The table is a cross-section of reported 2026 closes across venture, growth, buyout, credit and climate strategies. It highlights the variety of fund propositions, not the market’s largest managers. Amounts are reported fund-size, close or available-capital figures; where commitments, co-investment or guarantees differ, the distinction is stated. None should be read as cash already received or capital deployed.
           </p>
           <p className="text-xs text-[color:var(--dim)]">
-            “Outlets listed” is the number of source entries attached to the database record, not a count of independent confirmations. Open each record for the underlying coverage. LP names and roles are shown only where the record identifies them.
+            “Outlets listed” is the number of source entries attached to the database record, not a count of independent confirmations. Open each record for the underlying coverage. LP names are included only where identified in the linked record or the manager/investor announcement.
           </p>
           {STRATEGIES.map((strategy) => {
             const rows = FUND_MANAGER_EXAMPLES.filter((example) => example.strategy === strategy);
@@ -144,11 +147,14 @@ export function FundManagers2027Report() {
               <div key={strategy} className="space-y-3">
                 <h3 className="h3 pt-3 text-[color:var(--text)]">{strategy}</h3>
                 <Table
-                  head={["Manager / vehicle", "Reported event", "Reported size", "LPs named in record", "Evidence"]}
+                  head={["Manager / vehicle", "Reported event", "Reported size", "LP / structure notes", "Evidence"]}
                   rows={rows.map((example) => [
                     <span key={example.id}><b className="text-[color:var(--text)]">{example.manager}</b><br />{example.fund}</span>,
                     `${example.event} · ${example.announced}`,
-                    example.amountLabel ?? (example.originalAmount ? `${example.originalAmount} (≈${money(example.usdM)})` : money(example.usdM)),
+                    <span key={`${example.id}-amount`}>
+                      {example.amountLabel ?? (example.originalAmount ? `${example.originalAmount} (≈${money(example.usdM)})` : money(example.usdM))}
+                      {example.recordNote && <span className="mt-1 block text-xs text-[color:var(--dim)]">{example.recordNote}</span>}
+                    </span>,
                     example.lpDisclosure,
                     <a key={`${example.id}-link`} className="text-verified hover:underline" href={`https://deal-intelligence.app/deals/${example.id}`} target="_blank" rel="noopener noreferrer">
                       Open record · {example.outletCount} listed outlets
@@ -177,7 +183,7 @@ export function FundManagers2027Report() {
 
         <Part id="lp" title="The LP test: capital is local, but not yet deep enough">
           <p>
-            Africa-origin commitments matter. AVCA found African investors represented 21% of 2025 private-capital fundraising and one-third of active venture participants for a second consecutive year. DPI’s Nclude close is one striking 2026 example: the database headline reports 93% of its capital from Africa. That single fund is not a proxy for the whole market.
+            Africa-origin commitments matter. AVCA found African investors represented 21% of 2025 private-capital fundraising and one-third of active venture participants for a second consecutive year. DPI’s Nclude close is a reported $112m example, but we have not independently verified its LP-origin breakdown. Nclude’s mandate also spans Africa and the Middle East, so it is not an Africa-only vehicle.
           </p>
           <p>
             Domestic institutional capital remains a development opportunity, not an already solved funding gap. AVCA’s Ghana pension study put 2024 private pension assets at GHS86.4bn ($5.9bn), with just 0.5% of AUM in private-capital classes. It found 33% of pension funds were seeking their first private-capital allocation. These are Ghana-specific findings and should not be generalized to all African LPs.
@@ -201,6 +207,9 @@ export function FundManagers2027Report() {
             <li><b className="text-[color:var(--text)]">Raw screen, not a census.</b> The 88 rows are the database’s 2026 records tagged as fund raises on the snapshot date. They are not 88 unique managers or funds, and 2025 versus 2026 record counts are not a market-growth comparison.</li>
             <li><b className="text-[color:var(--text)]">No aggregate of raw amounts.</b> Duplicate names, repeated close stages, commitments, targets, non-African activity and company financing misclassified as fund raising appear in the raw feed. Adding those amounts would produce a misleading total.</li>
             <li><b className="text-[color:var(--text)]">Selected register.</b> The 22 examples above were selected for an African mandate and a named fund or vehicle with a reported fundraising event. They are illustrative, not exhaustive. One of the database’s two $80m GenEm records is shown; the record does not establish that each source is independent.</li>
+            <li><b className="text-[color:var(--text)]">Version 2 row-level corrections.</b> Close stage, vehicle names, amount composition and investor attribution were reconciled against the linked record coverage and cited manager/investor announcements. The AHL row now uses the database’s separate second-close record. The raw 88-record screen and its stage counts remain the original snapshot; the Nclude LP-origin percentage is omitted pending source and denominator verification.</li>
+            <li><b className="text-[color:var(--text)]">Currency conversion.</b> Aqua-Spark Africa is shown in its reported €42.3m currency. The database USD equivalent is not presented as comparable because its conversion date and rate were not retained.</li>
+            <li><b className="text-[color:var(--text)]">Claims not independently resolved.</b> Saviu’s $43.6m and Edge Growth’s $21.9m remain database-reported amounts; this revision did not locate a first-party source confirming those exact USD figures.</li>
             <li><b className="text-[color:var(--text)]">“Completed” is a database tag.</b> It describes the record’s extracted stage, not a legal review of fund documents. A reported close does not prove that all capital is committed, called, received or invested.</li>
             <li><b className="text-[color:var(--text)]">Amounts are not comparable fund performance.</b> First, interim and final closes are shown as reported. The report does not standardize target sizes, currencies, fund vintages, AUM, capital called, DPI, TVPI or net IRR.</li>
             <li><b className="text-[color:var(--text)]">External figures use each publisher’s definitions.</b> AVCA’s annual private-capital, venture and quarterly data series have different asset-class scope and reporting windows. We quote them separately and do not add them together.</li>
@@ -212,10 +221,25 @@ export function FundManagers2027Report() {
         </Part>
 
         <Part id="sources" title="External sources">
+          <h3 className="h3 pt-2 text-[color:var(--text)]">Market research</h3>
           <ul className="space-y-3">
             {FUND_MANAGER_EXTERNAL_SOURCES.map((source) => (
               <li key={source.url}>
                 <a className="text-verified hover:underline" href={source.url} target="_blank" rel="noopener noreferrer">
+                  {source.publisher}: {source.title}
+                </a>
+                <span className="block text-xs text-[color:var(--dim)]">{source.note}</span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="h3 pt-4 text-[color:var(--text)]">Fund-level announcements and coverage</h3>
+          <p className="text-sm">
+            These are non-AVCA sources attached to the cited Deal Intelligence records. Each link opens the evidence record, where the source entry links onward to its publisher. They include manager, investor and specialist-finance reporting; outlet counts are not treated as independent confirmations.
+          </p>
+          <ul className="space-y-3">
+            {FUND_MANAGER_DEAL_SOURCES.map((source) => (
+              <li key={source.id}>
+                <a className="text-verified hover:underline" href={`https://deal-intelligence.app/deals/${source.id}`} target="_blank" rel="noopener noreferrer">
                   {source.publisher}: {source.title}
                 </a>
                 <span className="block text-xs text-[color:var(--dim)]">{source.note}</span>
@@ -234,7 +258,7 @@ export function FundManagers2027Report() {
             <a href={CONTACT_HREF} className="btn btn-primary">Send a data correction</a>
           </div>
           <p className="mt-8 text-xs leading-5 text-[color:var(--dim)]">
-            Suggested citation: Deal Intelligence (2026). {REPORT_TITLE}. Research report, version 1, 19 December 2026. deal-intelligence.app{PATH}
+            Suggested citation: Deal Intelligence (2026). {REPORT_TITLE}. Research report, version 2 (revised 19 December 2026; first published 19 December 2026). deal-intelligence.app{PATH}
           </p>
         </section>
       </Container>

@@ -31,7 +31,7 @@ const CARDS: Record<Kind, { title: string; sub: string; version: string; path: s
   "fund-managers": {
     title: "Africa Fund Managers in 2027",
     sub: "Fundraising is recovering selectively; manager evidence and LP liquidity still matter",
-    version: "Version 1, 19 Dec 2026",
+    version: "Version 2, revised 19 Dec 2026",
     path: "/reports/africa-fund-managers-2027",
     tiles: [["$2.1bn", "Q1–Q3 2026 final closes"], ["88", "raw fund-raise records, not unique funds"], ["87%", "of LPs maintain or raise 3-year allocations"]],
   },
