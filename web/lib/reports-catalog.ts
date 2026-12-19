@@ -7,9 +7,9 @@ export type ReportEntry = {
   version: string;
   headline: string;
   /** The version written for a named counterparty, framed as a proposal. */
-  proposal: { label: string; path: string; pdf?: string };
+  proposal: { label: string; path: string; pdf: string };
   /** The same research as a plain report, no named counterparty. */
-  standard: { path: string; pdf?: string };
+  standard: { path: string; pdf: string };
   csv: string;
   /** Where the code and the frozen data live, for reuse. */
   files: string[];
@@ -27,8 +27,12 @@ export const REPORTS: ReportEntry[] = [
     proposal: {
       label: "Center for Financial Inclusion at Accion (prepared, not sent)",
       path: "/reports/financial-inclusion-capital-trace",
+      pdf: "/reports/financial-inclusion-capital-trace-v1.pdf",
     },
-    standard: { path: "/reports/financial-inclusion-capital-trace-2026" },
+    standard: {
+      path: "/reports/financial-inclusion-capital-trace-2026",
+      pdf: "/reports/financial-inclusion-capital-trace-2026-v1.pdf",
+    },
     csv: "/reports/financial-inclusion-capital-trace-v1.csv",
     files: [
       "web/components/reports/FinancialInclusionCapitalTraceReport.tsx",
@@ -36,6 +40,8 @@ export const REPORTS: ReportEntry[] = [
       "web/app/reports/financial-inclusion-capital-trace/page.tsx",
       "web/app/reports/financial-inclusion-capital-trace-2026/page.tsx",
       "web/public/reports/financial-inclusion-capital-trace-v1.csv",
+      "web/public/reports/financial-inclusion-capital-trace-v1.pdf",
+      "web/public/reports/financial-inclusion-capital-trace-2026-v1.pdf",
     ],
     notes: [
       "A transaction-level complement to CFI's published discussion of sector funding shifts, not a duplicate of its macro outlook or consumer-protection research.",

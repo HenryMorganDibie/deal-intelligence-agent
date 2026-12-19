@@ -13,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <FinancialInclusionCapitalTraceReport variant="standard" />;
+  return <FinancialInclusionCapitalTraceReport variant="standard" pdf="/reports/financial-inclusion-capital-trace-2026-v1.pdf" />;
 }

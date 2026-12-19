@@ -78,8 +78,10 @@ function Register() {
  */
 export function FinancialInclusionCapitalTraceReport({
   variant,
+  pdf,
 }: {
   variant: "proposal" | "standard";
+  pdf: string;
 }) {
   const proposal = variant === "proposal";
   return (
@@ -109,9 +111,10 @@ export function FinancialInclusionCapitalTraceReport({
         </dl>
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
+          <a className="btn" href={pdf} download>Download PDF, version 1</a>
           <a className="text-verified hover:underline" href={csvPath} download>Download the four-record register as CSV</a>
         </p>
-        <p className="mt-2 text-xs text-[color:var(--dim)]">Snapshot frozen 18 December 2026. Reported facility amounts are not evidence of disbursement or lending to end clients.</p>
+        <p className="mt-2 text-xs text-[color:var(--dim)]">The PDF and CSV are fixed at version 1, 19 December 2026. Snapshot frozen 18 December 2026; reported facility amounts are not evidence of disbursement or lending to end clients.</p>
 
         <p className="lede mt-8 max-w-3xl">
           Four signed facilities in the sample total ${INCLUSION_CAPITAL_TOTAL_USD_M} million. Three explicitly name SME lending or on-lending as the intended use ($
