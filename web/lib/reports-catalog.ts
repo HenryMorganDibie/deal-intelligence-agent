@@ -7,9 +7,9 @@ export type ReportEntry = {
   version: string;
   headline: string;
   /** The version written for a named counterparty, framed as a proposal. */
-  proposal: { label: string; path: string; pdf: string };
+  proposal: { label: string; path: string; pdf?: string };
   /** The same research as a plain report, no named counterparty. */
-  standard: { path: string; pdf: string };
+  standard: { path: string; pdf?: string };
   csv: string;
   /** Where the code and the frozen data live, for reuse. */
   files: string[];
@@ -17,6 +17,32 @@ export type ReportEntry = {
 };
 
 export const REPORTS: ReportEntry[] = [
+  {
+    id: "financial-inclusion-capital-trace",
+    title: "The last-mile proof gap: Following Nigeria's disclosed SME-credit facilities",
+    topic: "Nigeria, SME and business-support lending",
+    published: "19 December 2026",
+    version: "Version 1",
+    headline: "$267M across four signed facilities; $207M explicitly names SME lending, while none of the public announcements reports end-borrower reach.",
+    proposal: {
+      label: "Center for Financial Inclusion at Accion (prepared, not sent)",
+      path: "/reports/financial-inclusion-capital-trace",
+    },
+    standard: { path: "/reports/financial-inclusion-capital-trace-2026" },
+    csv: "/reports/financial-inclusion-capital-trace-v1.csv",
+    files: [
+      "web/components/reports/FinancialInclusionCapitalTraceReport.tsx",
+      "web/lib/financial-inclusion-capital-data.ts",
+      "web/app/reports/financial-inclusion-capital-trace/page.tsx",
+      "web/app/reports/financial-inclusion-capital-trace-2026/page.tsx",
+      "web/public/reports/financial-inclusion-capital-trace-v1.csv",
+    ],
+    notes: [
+      "A transaction-level complement to CFI's published discussion of sector funding shifts, not a duplicate of its macro outlook or consumer-protection research.",
+      "Separates explicit SME use-of-proceeds ($207M) from a $60M combined business-support announcement with no bank-level allocation.",
+      "Public facility announcements do not establish disbursement, end-borrower reach or client outcomes. The proposal is not reviewed or endorsed by CFI or Accion.",
+    ],
+  },
   {
     id: "nigeria-capital-evidence",
     title: "What Nigeria's disclosed financing can support: an evidence-graded register",
