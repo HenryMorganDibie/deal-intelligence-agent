@@ -11,7 +11,9 @@ export function ReportsPanel() {
       <ul className="space-y-5">
         {REPORTS.map((r) => (
           <li key={r.id} className="rounded-xl border hairline p-5">
-            <p className="text-xs uppercase tracking-[0.12em] text-[color:var(--dim)]">{r.topic}, {r.version}, {r.published}</p>
+            <p className="text-xs uppercase tracking-[0.12em] text-[color:var(--dim)]">
+              {r.topic}, {r.version}, {r.published}{r.status ? ` · ${r.status}` : ""}
+            </p>
             <h3 className="mt-1 text-base font-medium">{r.title}</h3>
             <p className="mt-2 text-sm text-[color:var(--muted)]">{r.headline}</p>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">

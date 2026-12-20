@@ -5,6 +5,7 @@ export type ReportEntry = {
   topic: string;
   published: string;
   version: string;
+  status?: string;
   headline: string;
   /** The version written for a named counterparty, framed as a proposal. */
   proposal?: { label: string; path: string; pdf: string };
@@ -17,6 +18,28 @@ export type ReportEntry = {
 };
 
 export const REPORTS: ReportEntry[] = [
+  {
+    id: "nigeria-2027-economic-promises",
+    title: "Nigeria 2027: Promises, Price Tags & Proof",
+    topic: "Nigeria, presidential election and economic commitments",
+    published: "20 December 2026",
+    version: "Version 0.1",
+    status: "Working draft — not cleared for publication",
+    headline: "First case study: five economic commitments reported in the AAC manifesto. One ticket only; not a comparison of the presidential field.",
+    standard: { path: "/reports/nigeria-2027-economic-promises" },
+    csv: "/reports/nigeria-2027-economic-promises-v0.1.csv",
+    files: [
+      "web/components/reports/Nigeria2027PromisesReport.tsx",
+      "web/lib/nigeria-2027-promises-data.ts",
+      "web/app/reports/nigeria-2027-economic-promises/page.tsx",
+      "web/public/reports/nigeria-2027-economic-promises-v0.1.csv",
+    ],
+    notes: [
+      "A dated working report, not just a research proposal. Candidate claims are explicitly based on one readable secondary source, not the original manifesto.",
+      "The report does not score candidates, infer missing policies, or claim that the one-ticket sample represents the field.",
+      "Complete the all-ticket source review, retrieve the primary manifesto, refresh the evidence cut-off and approve the report before public listing.",
+    ],
+  },
   {
     id: "africa-fund-managers-2027",
     title: "The capital is back. The easy money isn't: Africa's fund managers in 2027",
