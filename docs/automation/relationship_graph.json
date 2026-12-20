@@ -4747,6 +4747,34 @@
     "jv": {
       "name": "JV",
       "kind": "organization"
+    },
+    "erad investment": {
+      "name": "ERAD investment",
+      "kind": "organization"
+    },
+    "abuja polo tournament as competition expands to 40 teams": {
+      "name": "Abuja polo tournament as competition expands to 40 teams",
+      "kind": "organization"
+    },
+    "jim pattison": {
+      "name": "Jim Pattison",
+      "kind": "organization"
+    },
+    "canadian": {
+      "name": "Canadian",
+      "kind": "organization"
+    },
+    "shell petroleum development company limited": {
+      "name": "Shell Petroleum Development Company Limited",
+      "kind": "organization"
+    },
+    "united fidelity bank assets": {
+      "name": "United Fidelity Bank Assets",
+      "kind": "organization"
+    },
+    "oak saffron": {
+      "name": "Oak & Saffron",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -14426,6 +14454,11 @@
           "title": "Access Holdings Completes Majority Investment in Reliable Towing",
           "publisher": "PR Newswire",
           "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPa2dvMkpFR1RTeDVNSXl6UEhxTVlpbXdrc0pnbzlGWUk3cmRRVS1lNFE2OHAwUnF4M1FvSmIyb3pDMW9xb3llRkNZRm05V0o3ZDhTc1c3SkVySEZ1NW9CeG4wMUVwa0dZbFFhbzBzc1hlbkR5WGZYVWdKZEZnYk1SQkZHeWdBS01pN2liZ1ZpQmxWUE1uS1MzeXdwQmtGYmtvdHFnWGhXWnFRb19jNHN6bzhval9DQ0MtemcwNQ?oc=5"
+        },
+        {
+          "title": "Access Holdings Completes Majority Investment in Reliable Towing to Build Regional Platform",
+          "publisher": "citybiz",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcExCQWRqR0NEa1pSZDZLOUxWa2xmcHNQbm10TUNnRzh0N2x4dGxQOURtMzVBNWdtX2tobjBZdzlQcWNSWmxydm1tYk9uYkNKZktDb3FvR3RUYkRUQlZSeUVEY0dSbG5yZ0F5ZXczSWp0emF1LWx3QUN1bVhwVGVGRDRjSDEzS21WelpXQjVHNVkxVTQ5TTV2Y2lSRHI4U3Q4dkJQTkdiU0JQVDkycWwxbmlOYWxRMFZXdFBzMjc5OWVSRnV5ZUhxLWhR?oc=5"
         }
       ]
     },
@@ -17797,7 +17830,77 @@
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPalVtakJtREdjVERRZnpadGl0dEtBNUNtLUxYdk9XZF95UkdDVFlhZmNQZE1teFBKaUppbFhjWHkzNVFoZjZPeFp4bVgtRDZMREZBd2hSSlJtV1JyWWhISGtjY2pvS2c3T3dCdkxLX2g2dS1ESXltZWtNczdmU0NfSGRnWnN6V2hPVlBSdk9XQWxJdXl0SWp0NkZ6WE84b0xVanlnWE9ST28?oc=5"
         }
       ]
+    },
+    "78f065bb048a71aa2b59": {
+      "id": "78f065bb048a71aa2b59",
+      "from": "erad investment",
+      "to": "abuja polo tournament as competition expands to 40 teams",
+      "type": "equity_funding",
+      "first_seen": "2026-12-19",
+      "sources": [
+        {
+          "title": "ERAD investment backs Abuja polo tournament as competition expands to 40 teams",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSXpEOXlJaXNGV2swUmt1Z2xTTURHUDRFUWc2THlJUUVvWFpudUwxVnM3SWdocHB2LTFtamc3OGVCei03QkdZaFFqblk0WTk3WDN3WHRTQTFVOWpxYTFvU3Z2WkNlcnBZckV2cWxfU1F2V1dtWXUxanB1YkM1TmR3TlFsT1BnVml6MlkzcmFveE5HWWNWTnI4aENpSnBVS280ZmpIWGp6N0dzSmMySzlSeXJQQ21JTC1fVWR2OWo0QUQ?oc=5"
+        }
+      ]
+    },
+    "6c059dd210ebdae5b69a": {
+      "id": "6c059dd210ebdae5b69a",
+      "from": "jim pattison",
+      "to": "canadian",
+      "type": "acquisition",
+      "first_seen": "2026-12-19",
+      "sources": [
+        {
+          "title": "Canadian billionaire Jim Pattison buys Canadian mall and $26.75 million U.S. warehouse",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNOHFyUFFlVlV3ZTlucnJvcUV4WS11UU5EaWJRMlBDa0Z4TGdaN295VkZXRGRXSHlPV2RaMVJoVTZRZkpYZTczQ056WlRLbkVxVE5JSGo3RnZlSU9yWWVUMG1IOERoUnpWU3p5eFVCSl9PR3N3TVVQbVhJTWd0U3AzRFAtT25tdmtMcHlZaEdQNml2QzFWekhHWGhGTDA1aTNJMWVkczF5OWRYb21lZXk3N2VvaXhDMlNGSFhiYVQ5THBmV214ZUc4?oc=5"
+        }
+      ]
+    },
+    "026733c25130872b148c": {
+      "id": "026733c25130872b148c",
+      "from": "aradel holdings plc",
+      "to": "shell petroleum development company limited",
+      "type": "acquisition",
+      "first_seen": "2026-02-02",
+      "sources": [
+        {
+          "title": "Aradel Holdings Plc Acquires Stake in Shell Petroleum Development Company Limited",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQczRtZzEwNW9jMDdwbHY1ZnBSbHpMNWNWSnhBSm1QSnVxRDNWUWlGUzBrZXlLMGxWLWJZZlUwOVlua3F0TExmQ3JPTHgzMWc4aVVZNjlxV2c3bUEyeXpKeTRjbjZKNmVSM1ljRURLblNpNUVyQkJ6TGU5YTI1dE5iQ2ktajJvSVFXbTdzcHBLaXJ3NFBQOG5jMUtzZkx0SWI5MkVXbktqSEphNVNHZXFF?oc=5"
+        }
+      ]
+    },
+    "f3ba154579573d42e529": {
+      "id": "f3ba154579573d42e529",
+      "from": "first citizens",
+      "to": "united fidelity bank assets",
+      "type": "acquisition",
+      "first_seen": "2026-11-30",
+      "sources": [
+        {
+          "title": "First Citizens Acquires United Fidelity Bank Assets, Assumes $4.5 Billion in Deposits",
+          "publisher": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQTzZVNGNjV29WQm5MOFliRmZoMllZUnRMci1KQmlKcG1JWnREWk5Hd0xYbDYwQWhIaVZXZ3EwS1UzdjZjTXVtTzMtVVVPVXNGa3JnWHRhN1l6TFh4ejZOM2hxUElhWVRGMkpoNEF3bXpickRqLXFrZGw4QUxNSmlqSjVKQ3dwaXV2emc2ZmtXSWZSd0haVVBHSjQ1QWhkRkdQRmRGSkxiVU5DZ0pQRGdtRDhuSXRucXpvS0d5LUxIbVc0eVRUaFBYazZFRmxiM1VUSUw1QkFUM3pMZjIzUkE?oc=5"
+        }
+      ]
+    },
+    "7f7f080f3db0a44dc30f": {
+      "id": "7f7f080f3db0a44dc30f",
+      "from": "oak saffron",
+      "to": "presco",
+      "type": "acquisition",
+      "first_seen": "2024-03-18",
+      "sources": [
+        {
+          "title": "Oak & Saffron acquires stake in Presco",
+          "publisher": "CNBC Africa",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSS1ZVVdhSzh3NWVWdGVDemx4WE5HUFlFbEROT3N1dlRTbFVybElBRVNCcmxYZFF3SklJYUVkczRxZnhmNkNsLUp6akhVTDREUTN5VTBtcFV0Y0VwMnBQRkhhX1B0UldlbTl2UXlERjdQZE81UEpNOVJMYXJHOHN1aGZBZHUtXzB0VW5mOQ?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T10:16:21.486129+00:00"
+  "updated_at": "2026-12-19T18:43:36.531648+00:00"
 }
