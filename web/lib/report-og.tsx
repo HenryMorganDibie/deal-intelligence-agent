@@ -30,8 +30,8 @@ const CARDS: Record<Kind, { title: string; sub: string; version: string; path: s
   },
   "fund-managers": {
     title: "The Capital Is Back. The Easy Money Isn't.",
-    sub: "Where African fund managers can raise in 2027—and what it takes to reach a credible first close",
-    version: "Version 4, revised 20 Dec 2026",
+    sub: "Documented capital channels for African managers—not confirmed 2027 openings—and a path to first close",
+    version: "Version 5, revised 20 Dec 2026",
     path: "/reports/africa-fund-managers-2027",
     tiles: [["$2.1bn", "raised across Q1–Q3 2026"], ["64%", "of 2025 commitments from DFIs"], ["21%", "of 2025 commitments from African investors"]],
   },

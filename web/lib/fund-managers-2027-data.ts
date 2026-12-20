@@ -340,7 +340,19 @@ export const FUND_MANAGER_EXTERNAL_SOURCES = [
     title: "DGGF Track 2: Financing local SMEs (English factsheet)",
     publisher: "Dutch Good Growth Fund",
     url: "https://www.dggf.nl/site/binaries/site-content/collections/documents/2025/12/12/factsheet-dggf-track-2/251110-dggf2-factsheet-overall.pdf",
-    note: "A country-eligible intermediary-fund and seed-capital pathway for local SME finance, paired with technical assistance.",
+    note: "English factsheet distinguishes intermediary investment funds, Seed Capital & Business Development, and support for DGGF investment clients.",
+  },
+  {
+    title: "Quickscan: Investment fund for local SMEs",
+    publisher: "Dutch Good Growth Fund",
+    url: "https://english.dggf.nl/finance-opportunities/financing-local-smes/quickscan/quickscan-investment-fund-local-smes",
+    note: "The GP screening route for the intermediary investment-fund facility; it is not evidence that a 2027 call is open.",
+  },
+  {
+    title: "Seed Capital & Business Development",
+    publisher: "Dutch Good Growth Fund",
+    url: "https://www.dggf.nl/financieringsmogelijkheden/financieren-lokaal-mkb/seed-capital--business-development",
+    note: "A separate Track 2 facility for early-stage SME-finance initiatives, ecosystem development, and support for DGGF investment clients.",
   },
   {
     title: "Gender Diversity in African Private Capital",

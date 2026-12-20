@@ -10,7 +10,7 @@ import {
 
 export const REPORT_TITLE = "The capital is back. The easy money isn't: Africa's fund managers in 2027";
 export const REPORT_DESCRIPTION =
-  "An evidence-led 2027 outlook for African venture, private-equity, private-credit and impact fund managers, including a practical map of LP and capital-raising channels.";
+  "An evidence-led 2027 outlook for African fund managers, including fundraising sequences tailored to different manager types and a map of documented capital channels—not confirmed open calls.";
 
 const PATH = "/reports/africa-fund-managers-2027";
 const CONTACT_HREF = "/contact?topic=data#form";
@@ -85,17 +85,20 @@ export function FundManagers2027Report() {
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Author</dt><dd>Deal Intelligence research</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Publication history</dt><dd>19 December 2026, version 1; revised 19 December 2026, version 2; revised 20 December 2026, versions 3 and 4</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Publication history</dt><dd>19 December 2026, version 1; revised 19 December 2026, version 2; revised 20 December 2026, versions 3–5</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Coverage</dt><dd>Africa-focused fund managers; 2026 evidence and 2027 outlook</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Access</dt><dd>Free to read, no account needed</dd></div>
         </dl>
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
-          <a className="btn" href="/reports/africa-fund-managers-2027-v4.pdf" download>Download the revised report PDF</a>
-          <a className="btn" href="/reports/africa-fund-managers-2027-v4.csv" download>Download the revised 22-record register</a>
+          <a className="btn" href="/reports/africa-fund-managers-2027-v5.pdf" download>Download the revised report PDF</a>
+          <a className="btn" href="/reports/africa-fund-managers-2027-v5.csv" download>Download the revised 22-record register</a>
         </p>
         <p className="mt-2 text-xs text-[color:var(--dim)]">
-          Version 4 adds a practical capital-raising map and manager-specific fundraising sequence. <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v3.pdf">Version 3 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v3.csv">register</a>, <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v2.pdf">Version 2 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v2.csv">register</a>, plus <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.pdf">Version 1 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.csv">register</a>, remain available.
+          Version 5 clarifies DGGF and EIB eligibility and distinguishes documented capital channels from verified open calls. Versions <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v4.pdf">4 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v4.csv">register</a>, <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v3.pdf">3 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v3.csv">register</a>, <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v2.pdf">2 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v2.csv">register</a>, plus <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.pdf">Version 1 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.csv">register</a>, remain available.
+        </p>
+        <p className="mt-3 max-w-3xl rounded-lg border hairline p-3 text-sm text-[color:var(--muted)]">
+          This report maps documented capital channels and historical LP participation. It is not a verified list of institutions currently accepting 2027 applications or fund proposals; confirm any live opportunity directly with the institution.
         </p>
 
         <p className="lede mt-8 max-w-3xl">
@@ -206,13 +209,19 @@ export function FundManagers2027Report() {
             For a fund with a clear African mandate, development finance institutions (DFIs) and bilateral investment institutions are the first institutional map to build. Disclosed examples in this report name IFC, EIB, EBRD, AfDB, Proparco, British International Investment, Norfund, Swedfund, COFIDES, FSD Africa, KfW, DEG, Bpifrance and the Dutch Good Growth Fund across venture, growth, private credit, climate and agriculture vehicles. These are examples of prior participation, not a list of open calls or a promise that every institution backs every strategy.
           </p>
           <p>
-            The <a className="text-verified hover:underline" href="https://www.eib.org/en/products/equity/investment-funds" target="_blank" rel="noopener noreferrer">EIB’s published fund criteria</a> make the route more concrete: its SME and mid-cap products include growth, venture, microfinance, social-impact and selective debt funds; the EIB says it generally will not be the largest commitment and does not invest in open-ended funds.             Its published typical fund-investment range is €5m–€100m for those products; it describes commitments of 10%–20% of fund size, capped at 25%. For infrastructure, the published typical range is €25m–€60m and can reach €200m under conditions. A GP should test geography, strategy, currency, ticket and fund structure against the specific product before putting it on a target list.
+            The <a className="text-verified hover:underline" href="https://www.eib.org/en/products/equity/investment-funds" target="_blank" rel="noopener noreferrer">EIB’s published fund criteria</a> make the route more concrete: its SME and mid-cap products include growth, venture, microfinance, social-impact and selective debt funds; the EIB will not hold the largest commitment in a fund and does not invest in open-ended SME and mid-cap funds. Its published typical fund-investment range is €5m–€100m for those products; it describes commitments of 10%–20% of fund size, capped at 25%. For infrastructure, the published typical range is €25m–€60m and can reach €200m under conditions; open-ended infrastructure vehicles require a predetermined EIB exit route.
+          </p>
+          <p>
+            These figures are product parameters, not automatic eligibility for every African-domiciled fund. Before treating the EIB as a prospective LP, confirm the applicable product’s <a className="text-verified hover:underline" href="https://www.eib.org/en/products/pricing-and-other-terms.htm" target="_blank" rel="noopener noreferrer">geographic eligibility and terms</a>, including eligible country, fund and manager domicile, investment mandate, currency, fund structure and tenor. The EIB’s published criteria refer to regions where it operates; a fund’s African focus alone does not establish that it qualifies.
           </p>
           <p>
             The raise should say exactly what the DFI anchor unlocks: a first close, a country or sector risk-sharing role, additional LP confidence, or a separately documented guarantee or technical-assistance package. Build a tailored case around development impact, commercial discipline, additionality, governance, environmental and social safeguards, AML/KYC, tax and fund terms. A DFI may require lengthy diligence and may not move quickly enough to be the only first-close plan. Approach the relevant fund-investment team with the strategy, target and minimum close, pipeline, attributable track record, proposed structure and a clear co-investor plan—not a generic “Africa opportunity” deck.
           </p>
           <p>
-            <a className="text-verified hover:underline" href="https://www.dggf.nl/site/binaries/site-content/collections/documents/2025/12/12/factsheet-dggf-track-2/251110-dggf2-factsheet-overall.pdf" target="_blank" rel="noopener noreferrer">DGGF Track 2</a> is a more specific route for eligible local-SME intermediaries: it works through intermediary investment funds and seed-capital/business-development support, combining investment with technical assistance. It is not a universal fund-formation grant, and country and programme eligibility matter. A fund serving the “missing middle” should check the eligible-country list and speak to the programme manager before relying on it in its capital plan.
+            For a GP seeking an LP commitment, start with DGGF Track 2’s <a className="text-verified hover:underline" href="https://english.dggf.nl/finance-opportunities/financing-local-smes/quickscan/quickscan-investment-fund-local-smes" target="_blank" rel="noopener noreferrer">intermediary investment-fund pathway and Quickscan</a>. DGGF invests in eligible intermediary funds—which then finance local SMEs in DGGF countries—not directly in the SMEs. Check the programme’s country and fund criteria before treating it as a fit.
+          </p>
+          <p>
+            Keep the other Track 2 facilities separate. <a className="text-verified hover:underline" href="https://www.dggf.nl/financieringsmogelijkheden/financieren-lokaal-mkb/seed-capital--business-development" target="_blank" rel="noopener noreferrer">Seed Capital &amp; Business Development</a> supports early-stage SME-finance initiatives that may be too young, small or risky for the DGGF investment portfolio, as well as specific ecosystem-development activity; it is not the ordinary intermediary-fund LP route. Technical assistance and business-development support are for DGGF investment clients to strengthen capacity, operations or SME ecosystems and require an existing or developing DGGF investment relationship. They are not standalone GP fundraising capital or a general-purpose TA grant. Check the applicable facility’s current eligibility directly.
           </p>
 
           <h3 className="h3 pt-3 text-[color:var(--text)]">2. African pensions, insurers and other domestic institutions: build a local tranche</h3>
@@ -279,7 +288,7 @@ export function FundManagers2027Report() {
             <li><b className="text-[color:var(--text)]">Track evidence to cash.</b> Report separately on soft circles, signed subscriptions, capital calls, cash received, guarantees, grants and co-investment. A close headline, an investor’s announcement and money called are different milestones.</li>
           </ol>
           <p className="text-xs text-[color:var(--dim)]">
-            This capital map combines AVCA market evidence, publicly stated EIB and DGGF programme parameters, and investor names attached to the linked 2026 deal records. Public information does not establish that any particular investor has an open 2027 allocation. Confirm current eligibility, jurisdiction, ticket size and investment window directly with each institution.
+            This capital map combines AVCA market evidence, publicly stated EIB and DGGF programme parameters, and investor names attached to the linked 2026 deal records. It documents channels and prior participation, not a verified list of institutions accepting new 2027 applications or fund proposals. Confirm current eligibility, jurisdiction, ticket size and investment window directly with each institution.
           </p>
         </Part>
 
@@ -321,7 +330,8 @@ export function FundManagers2027Report() {
             <li><b className="text-[color:var(--text)]">Raw screen, not a census.</b> The 88 rows are the database’s 2026 records tagged as fund raises on the snapshot date. They are not 88 unique managers or funds, and 2025 versus 2026 record counts are not a market-growth comparison.</li>
             <li><b className="text-[color:var(--text)]">No aggregate of raw amounts.</b> Duplicate names, repeated close stages, commitments, targets, non-African activity and company financing misclassified as fund raising appear in the raw feed. Adding those amounts would produce a misleading total.</li>
             <li><b className="text-[color:var(--text)]">Selected register.</b> The 22 examples above were selected for an African mandate and a named fund or vehicle with a reported fundraising event. They are illustrative, not exhaustive. One of the database’s two $80m GenEm records is shown; the record does not establish that each source is independent.</li>
-            <li><b className="text-[color:var(--text)]">Version 2 row-level corrections.</b> Close stage, vehicle names, amount composition and investor attribution were reconciled against the linked record coverage and cited manager/investor announcements. The AHL row now uses the database’s separate second-close record. The raw 88-record screen and its stage counts remain the original snapshot; the Nclude LP-origin percentage is omitted pending source and denominator verification.</li>
+            <li><b className="text-[color:var(--text)]">Versions 2–3 row-level corrections.</b> Close stage, vehicle names, amount composition, dates, currency presentation and investor attribution were reconciled against linked record coverage and cited manager/investor announcements. The AHL row uses the database’s separate second-close record. The raw 88-record screen and its stage counts remain the original snapshot; the Nclude LP-origin percentage is omitted pending source and denominator verification.</li>
+            <li><b className="text-[color:var(--text)]">Versions 4–5 fundraising guidance.</b> The capital-raising map identifies documented channels and historical participation, not open 2027 calls. EIB and DGGF eligibility is product-specific; confirm current application status and fit directly with each institution.</li>
             <li><b className="text-[color:var(--text)]">Currency conversion.</b> Saviu is shown at its reported €40m, with the database’s $43.6m equivalent secondary; Edge Growth is shown at its reported R350m, with the database’s $21.9m equivalent secondary. The conversion dates and rates were not retained, so these USD equivalents should not be treated as independently recalculated. Aqua-Spark Africa is shown in its reported €42.3m currency; its USD equivalent is likewise omitted because the conversion basis was not retained.</li>
             <li><b className="text-[color:var(--text)]">Uneven source depth.</b> AHL’s $45.5m second-close figure has one listed source entry in its linked database record and is not independently corroborated. The source-entry count is not a measure of independence; First Circle Capital’s 35 entries also may include repeated coverage rather than 35 independent confirmations.</li>
             <li><b className="text-[color:var(--text)]">“Completed” is a database tag.</b> It describes the record’s extracted stage, not a legal review of fund documents. A reported close does not prove that all capital is committed, called, received or invested.</li>
@@ -360,7 +370,7 @@ export function FundManagers2027Report() {
               </li>
             ))}
           </ul>
-          <p className="text-xs text-[color:var(--dim)]">Accessed 19 December 2026. Findings are summarized in our own words; see each publisher for its definitions and full methodology.</p>
+          <p className="text-xs text-[color:var(--dim)]">AVCA market-research pages were accessed 19 December 2026; EIB and DGGF programme pages were rechecked 20 December 2026 for this revision. Findings are summarized in our own words; see each publisher for its definitions and full methodology.</p>
         </Part>
 
         <section className="border-t hairline pt-10">
@@ -372,7 +382,7 @@ export function FundManagers2027Report() {
             <a href={CONTACT_HREF} className="btn btn-primary">Send a data correction</a>
           </div>
           <p className="mt-8 text-xs leading-5 text-[color:var(--dim)]">
-            Suggested citation: Deal Intelligence (2026). {REPORT_TITLE}. Research report, version 2 (revised 19 December 2026; first published 19 December 2026). deal-intelligence.app{PATH}
+            Suggested citation: Deal Intelligence (2026). {REPORT_TITLE}. Research report, version 5 (revised 20 December 2026; first published 19 December 2026). deal-intelligence.app{PATH}
           </p>
         </section>
       </Container>
