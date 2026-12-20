@@ -78,14 +78,15 @@ export const FUND_MANAGER_EXAMPLES: FundManagerExample[] = [
   },
   {
     id: "1afb1d7ed1a4a6f1",
-    announced: "2026-11-16",
+    announced: "2026-11-17",
     manager: "Saviu Ventures",
     fund: "Saviu II",
     strategy: "Venture / growth",
     event: "Close reported",
     usdM: 43.6,
+    originalAmount: "€40m",
     lpDisclosure: "AfDB named",
-    recordNote: "Database-reported USD equivalent of €40m; not independently verified against a manager source in this revision.",
+    recordNote: "Database USD equivalent; conversion date and rate were not retained.",
     outletCount: 11,
   },
   {
@@ -188,8 +189,9 @@ export const FUND_MANAGER_EXAMPLES: FundManagerExample[] = [
     strategy: "Private credit",
     event: "First close",
     usdM: 21.9,
+    originalAmount: "R350m",
     lpDisclosure: "Not identified in the database record",
-    recordNote: "Database-reported amount; a primary-source amount confirmation was not located in this revision.",
+    recordNote: "Database USD equivalent; conversion date and rate were not retained.",
     outletCount: 5,
   },
   {
@@ -202,7 +204,7 @@ export const FUND_MANAGER_EXAMPLES: FundManagerExample[] = [
     usdM: 45.5,
     amountLabel: "$45.5m total commitments at second close",
     lpDisclosure: "Ceniarth committed an additional $15m; the fund targets $70m",
-    recordNote: "Second-close entry in the database; its listed source is dated 3 September.",
+    recordNote: "Single-source database record; the second-close figure is not independently corroborated.",
     outletCount: 1,
   },
   {

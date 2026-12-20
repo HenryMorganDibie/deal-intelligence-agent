@@ -78,7 +78,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="border-t hairline py-14">
+    <footer className="print-hide border-t hairline py-14">
       <div className="mx-auto grid w-full max-w-page gap-10 px-4 sm:px-6 md:grid-cols-[1.4fr_repeat(3,1fr)] lg:px-8">
         <div>
           <a href="/#top" className="flex items-center gap-2.5 text-[0.9375rem] font-medium">

@@ -41,7 +41,7 @@ export function SiteNav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`print-hide fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || open ? "border-b hairline bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >

@@ -16,16 +16,23 @@ export const PUBLICATIONS = [
   {
     title: FUND_MANAGERS_TITLE,
     description: FUND_MANAGERS_DESCRIPTION,
-    publishedAt: "2026-12-19",
-    version: "Version 2",
+    publishedAt: "2026-12-20",
+    version: "Version 3",
     href: "/reports/africa-fund-managers-2027",
-    pdf: "/reports/africa-fund-managers-2027-v2.pdf",
-    csv: "/reports/africa-fund-managers-2027-v2.csv",
-    previousVersions: [{
-      label: "Version 1",
-      pdf: "/reports/africa-fund-managers-2027-v1.pdf",
-      csv: "/reports/africa-fund-managers-2027-v1.csv",
-    }],
+    pdf: "/reports/africa-fund-managers-2027-v3.pdf",
+    csv: "/reports/africa-fund-managers-2027-v3.csv",
+    previousVersions: [
+      {
+        label: "Version 2",
+        pdf: "/reports/africa-fund-managers-2027-v2.pdf",
+        csv: "/reports/africa-fund-managers-2027-v2.csv",
+      },
+      {
+        label: "Version 1",
+        pdf: "/reports/africa-fund-managers-2027-v1.pdf",
+        csv: "/reports/africa-fund-managers-2027-v1.csv",
+      },
+    ],
     coverage: "African fund closes and manager activity in 2026",
   },
   {

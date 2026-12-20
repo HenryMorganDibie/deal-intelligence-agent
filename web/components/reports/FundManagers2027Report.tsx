@@ -39,16 +39,28 @@ function Stat({ value, label }: { value: string; label: string }) {
 function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
     <div className="overflow-x-auto rounded-xl border hairline">
-      <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-        <thead>
+      <table className="block w-full border-collapse text-left text-sm md:table md:min-w-[820px] md:table-fixed print:table print:w-full print:min-w-0 print:table-fixed print:text-[8pt]">
+        <colgroup className="hidden md:table-column-group print:table-column-group">
+          <col className="w-[19%]" />
+          <col className="w-[14%]" />
+          <col className="w-[18%]" />
+          <col className="w-[28%]" />
+          <col className="w-[21%]" />
+        </colgroup>
+        <thead className="hidden md:table-header-group print:table-header-group">
           <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
             {head.map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="block md:table-row-group print:table-row-group">
           {rows.map((row, i) => (
-            <tr key={i} className={i < rows.length - 1 ? "border-b hairline" : ""}>
-              {row.map((cell, j) => <td key={j} className="px-4 py-3 align-top">{cell}</td>)}
+            <tr key={i} className="mb-3 block rounded-lg border hairline p-3 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:p-0 print:mb-0 print:table-row print:rounded-none print:border-0 print:p-0 print:break-inside-avoid">
+              {row.map((cell, j) => (
+                <td key={j} className={`grid grid-cols-[7rem_minmax(0,1fr)] gap-3 border-b hairline py-2 last:border-b-0 md:table-cell md:border-b md:px-3 md:py-3 print:table-cell print:px-2 print:py-2 ${i === rows.length - 1 ? "md:border-b-0" : ""}`}>
+                  <span className="text-[0.68rem] font-medium uppercase tracking-wide text-[color:var(--dim)] md:hidden print:hidden">{head[j]}</span>
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere] print:block">{cell}</span>
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -73,17 +85,17 @@ export function FundManagers2027Report() {
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Author</dt><dd>Deal Intelligence research</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Publication history</dt><dd>19 December 2026, version 1; revised 19 December 2026, version 2</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Publication history</dt><dd>19 December 2026, version 1; revised 19 December 2026, version 2; revised 20 December 2026, version 3</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Coverage</dt><dd>Africa-focused fund managers; 2026 evidence and 2027 outlook</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Access</dt><dd>Free to read, no account needed</dd></div>
         </dl>
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
-          <a className="btn" href="/reports/africa-fund-managers-2027-v2.pdf" download>Download the revised report PDF</a>
-          <a className="btn" href="/reports/africa-fund-managers-2027-v2.csv" download>Download the revised 22-record register</a>
+          <a className="btn" href="/reports/africa-fund-managers-2027-v3.pdf" download>Download the revised report PDF</a>
+          <a className="btn" href="/reports/africa-fund-managers-2027-v3.csv" download>Download the revised 22-record register</a>
         </p>
         <p className="mt-2 text-xs text-[color:var(--dim)]">
-          Version 2 corrects selected close stages, vehicle names, amount structures and LP attribution. <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.pdf">Version 1 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.csv">register</a> remain available for comparison.
+          Version 3 aligns dates and currency presentation to linked evidence and clarifies source depth. <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v2.pdf">Version 2 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v2.csv">register</a>, plus the <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.pdf">Version 1 PDF</a> and <a className="text-verified hover:underline" href="/reports/africa-fund-managers-2027-v1.csv">register</a>, remain available.
         </p>
 
         <p className="lede mt-8 max-w-3xl">
@@ -139,7 +151,7 @@ export function FundManagers2027Report() {
             The table is a cross-section of reported 2026 closes across venture, growth, buyout, credit and climate strategies. It highlights the variety of fund propositions, not the market’s largest managers. Amounts are reported fund-size, close or available-capital figures; where commitments, co-investment or guarantees differ, the distinction is stated. None should be read as cash already received or capital deployed.
           </p>
           <p className="text-xs text-[color:var(--dim)]">
-            “Outlets listed” is the number of source entries attached to the database record, not a count of independent confirmations. Open each record for the underlying coverage. LP names are included only where identified in the linked record or the manager/investor announcement.
+            “Listed source entries” is the count attached to the database record, not a count of independent confirmations. Open each record for the underlying coverage. LP names are included only where identified in the linked record or the manager/investor announcement.
           </p>
           {STRATEGIES.map((strategy) => {
             const rows = FUND_MANAGER_EXAMPLES.filter((example) => example.strategy === strategy);
@@ -152,12 +164,17 @@ export function FundManagers2027Report() {
                     <span key={example.id}><b className="text-[color:var(--text)]">{example.manager}</b><br />{example.fund}</span>,
                     `${example.event} · ${example.announced}`,
                     <span key={`${example.id}-amount`}>
-                      {example.amountLabel ?? (example.originalAmount ? `${example.originalAmount} (≈${money(example.usdM)})` : money(example.usdM))}
+                      {example.amountLabel ?? (example.originalAmount ? (
+                        <>
+                          <b className="text-[color:var(--text)]">{example.originalAmount}</b>
+                          <span className="mt-1 block text-xs text-[color:var(--dim)]">≈ {money(example.usdM)} database USD equivalent</span>
+                        </>
+                      ) : money(example.usdM))}
                       {example.recordNote && <span className="mt-1 block text-xs text-[color:var(--dim)]">{example.recordNote}</span>}
                     </span>,
                     example.lpDisclosure,
                     <a key={`${example.id}-link`} className="text-verified hover:underline" href={`https://deal-intelligence.app/deals/${example.id}`} target="_blank" rel="noopener noreferrer">
-                      Open record · {example.outletCount} listed outlets
+                      Open record · {example.outletCount} listed source {example.outletCount === 1 ? "entry" : "entries"}
                     </a>,
                   ])}
                 />
@@ -208,8 +225,8 @@ export function FundManagers2027Report() {
             <li><b className="text-[color:var(--text)]">No aggregate of raw amounts.</b> Duplicate names, repeated close stages, commitments, targets, non-African activity and company financing misclassified as fund raising appear in the raw feed. Adding those amounts would produce a misleading total.</li>
             <li><b className="text-[color:var(--text)]">Selected register.</b> The 22 examples above were selected for an African mandate and a named fund or vehicle with a reported fundraising event. They are illustrative, not exhaustive. One of the database’s two $80m GenEm records is shown; the record does not establish that each source is independent.</li>
             <li><b className="text-[color:var(--text)]">Version 2 row-level corrections.</b> Close stage, vehicle names, amount composition and investor attribution were reconciled against the linked record coverage and cited manager/investor announcements. The AHL row now uses the database’s separate second-close record. The raw 88-record screen and its stage counts remain the original snapshot; the Nclude LP-origin percentage is omitted pending source and denominator verification.</li>
-            <li><b className="text-[color:var(--text)]">Currency conversion.</b> Aqua-Spark Africa is shown in its reported €42.3m currency. The database USD equivalent is not presented as comparable because its conversion date and rate were not retained.</li>
-            <li><b className="text-[color:var(--text)]">Claims not independently resolved.</b> Saviu’s $43.6m and Edge Growth’s $21.9m remain database-reported amounts; this revision did not locate a first-party source confirming those exact USD figures.</li>
+            <li><b className="text-[color:var(--text)]">Currency conversion.</b> Saviu is shown at its reported €40m, with the database’s $43.6m equivalent secondary; Edge Growth is shown at its reported R350m, with the database’s $21.9m equivalent secondary. The conversion dates and rates were not retained, so these USD equivalents should not be treated as independently recalculated. Aqua-Spark Africa is shown in its reported €42.3m currency; its USD equivalent is likewise omitted because the conversion basis was not retained.</li>
+            <li><b className="text-[color:var(--text)]">Uneven source depth.</b> AHL’s $45.5m second-close figure has one listed source entry in its linked database record and is not independently corroborated. The source-entry count is not a measure of independence; First Circle Capital’s 35 entries also may include repeated coverage rather than 35 independent confirmations.</li>
             <li><b className="text-[color:var(--text)]">“Completed” is a database tag.</b> It describes the record’s extracted stage, not a legal review of fund documents. A reported close does not prove that all capital is committed, called, received or invested.</li>
             <li><b className="text-[color:var(--text)]">Amounts are not comparable fund performance.</b> First, interim and final closes are shown as reported. The report does not standardize target sizes, currencies, fund vintages, AUM, capital called, DPI, TVPI or net IRR.</li>
             <li><b className="text-[color:var(--text)]">External figures use each publisher’s definitions.</b> AVCA’s annual private-capital, venture and quarterly data series have different asset-class scope and reporting windows. We quote them separately and do not add them together.</li>
