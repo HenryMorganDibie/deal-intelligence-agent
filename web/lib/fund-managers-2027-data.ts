@@ -331,6 +331,18 @@ export const FUND_MANAGER_EXTERNAL_SOURCES = [
     note: "Country-specific evidence on pension assets and alternative allocations.",
   },
   {
+    title: "Investment funds: equity and debt financing",
+    publisher: "European Investment Bank",
+    url: "https://www.eib.org/en/products/equity/investment-funds",
+    note: "Published fund eligibility, typical ticket sizes, concentration limits and SME, social-impact, climate and infrastructure priorities.",
+  },
+  {
+    title: "DGGF Track 2: Financing local SMEs (English factsheet)",
+    publisher: "Dutch Good Growth Fund",
+    url: "https://www.dggf.nl/site/binaries/site-content/collections/documents/2025/12/12/factsheet-dggf-track-2/251110-dggf2-factsheet-overall.pdf",
+    note: "A country-eligible intermediary-fund and seed-capital pathway for local SME finance, paired with technical assistance.",
+  },
+  {
     title: "Gender Diversity in African Private Capital",
     publisher: "AVCA",
     url: "https://www.avca.africa/data-intelligence/research-publications/gender-diversity-in-african-private-capital/",

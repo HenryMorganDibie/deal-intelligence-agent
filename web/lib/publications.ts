@@ -17,11 +17,16 @@ export const PUBLICATIONS = [
     title: FUND_MANAGERS_TITLE,
     description: FUND_MANAGERS_DESCRIPTION,
     publishedAt: "2026-12-20",
-    version: "Version 3",
+    version: "Version 4",
     href: "/reports/africa-fund-managers-2027",
-    pdf: "/reports/africa-fund-managers-2027-v3.pdf",
-    csv: "/reports/africa-fund-managers-2027-v3.csv",
+    pdf: "/reports/africa-fund-managers-2027-v4.pdf",
+    csv: "/reports/africa-fund-managers-2027-v4.csv",
     previousVersions: [
+      {
+        label: "Version 3",
+        pdf: "/reports/africa-fund-managers-2027-v3.pdf",
+        csv: "/reports/africa-fund-managers-2027-v3.csv",
+      },
       {
         label: "Version 2",
         pdf: "/reports/africa-fund-managers-2027-v2.pdf",
