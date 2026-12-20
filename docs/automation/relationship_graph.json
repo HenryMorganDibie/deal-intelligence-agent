@@ -4775,6 +4775,22 @@
     "oak saffron": {
       "name": "Oak & Saffron",
       "kind": "organization"
+    },
+    "grupo aurora": {
+      "name": "Grupo Aurora",
+      "kind": "organization"
+    },
+    "lobito": {
+      "name": "Lobito",
+      "kind": "organization"
+    },
+    "first bank of nigeria holding": {
+      "name": "First Bank of Nigeria Holding",
+      "kind": "organization"
+    },
+    "ardent": {
+      "name": "Ardent",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -14955,6 +14971,11 @@
           "title": "BUA Cement invests over N300m in Sokoto host communities",
           "publisher": "Punch Newspapers",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaG56eU9MZHJSSllodHpWS3dhMzR2d3VCeXQtTVZpRmp2elpPdF9jRll0NlZpbnlzei1LbDNGTDlUQXF0VjdXVWoyUVVfbjZ3OVg0bEVTemhKNmhpVXRoV3lyVzdaYnRqQU9KU09KanRGckhEU1dfN2J5dGp3LUhyLVdBS2xUVEtVWkE5TGEzbHlmZw?oc=5"
+        },
+        {
+          "title": "BUA Cement invests over N300m in Sokoto host communities",
+          "publisher": "Punch Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQcnNEVjZ3ay1fYkYwMzdIX0ZKS1ZhLThTMEtRT2pjS2ttRTlSSnBVdkpOVXF1Y1poXzhPbkhTYnhKN1dpRVVYaEJTM2VfeDhoa2RoZHBFVkVyNWZtME53ZWFHdEplVVhvdk55UTNISGRzUWxGLTZ2U00xcFpzNkZlQnBwWQ?oc=5"
         }
       ]
     },
@@ -15608,6 +15629,11 @@
           "title": "Nigeria: Knocks, Kudos As Access Takes Over Diamond Bank",
           "publisher": "allAfrica.com",
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBIay1IRDhLV2c0NW5jNlk2bERNT3N5STN6RXlRYVAwMWdwZHl2UC1ydFRQbXJTTlhxZHkxa0xYOTZPTHBzV29aQm0wREhSOVN5WXdhR0psRXdNM2M?oc=5"
+        },
+        {
+          "title": "Knocks, kudos as Access takes over Diamond Bank",
+          "publisher": "The Guardian Nigeria News",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE0tMG9jTkdncTFpWTRRcnIySTBfb0hIZlZ2VGpXLU83VlRQajVxQlhrQ0NVVmlSX0lGY3lzTWVkTnZ4N3Z6bzZDM1FoTnEzaG0xSDNibndwakNCc1BkSzRVZG5TNEd1dGQ3eVRmVENaWVhyMlNuU09henRBVEs?oc=5"
         }
       ]
     },
@@ -16645,6 +16671,11 @@
           "title": "United Capital acquires 5% stake in NGX Group",
           "publisher": "TheCable",
           "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBHc3NpbVM3RXdjaEFRb0E3RXZwWl9MalJ5RmtMSm9UY2ZaLVVHSWNITjdEX1BWamRPLWswTEFVa0NLYjlJdVdNSTdCT3l3S2h2RU9OY21vU0xOdUd5dmF4bm5sUlptSHBfOHNtX2ZYQVdjZGhaSzBFZQ?oc=5"
+        },
+        {
+          "title": "United Capital acquires 5% stake in NGX Group",
+          "publisher": "Peoples Gazette Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1qaTRuVWtWVUM2Z0NkaGQyM1ZNS09TZDgyQzRJUXVCMG5ieGxxWURoSzJobkhLSWE5d3dURFRHdzNXWEJ6enp6U29ET2Uzb0NvLU10b1hHSm1NMldhRG5xWWhjR0hKX2pqZzQzOVRhRmVzcFl6UXhV?oc=5"
         }
       ]
     },
@@ -17900,7 +17931,49 @@
           "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSS1ZVVdhSzh3NWVWdGVDemx4WE5HUFlFbEROT3N1dlRTbFVybElBRVNCcmxYZFF3SklJYUVkczRxZnhmNkNsLUp6akhVTDREUTN5VTBtcFV0Y0VwMnBQRkhhX1B0UldlbTl2UXlERjdQZE81UEpNOVJMYXJHOHN1aGZBZHUtXzB0VW5mOQ?oc=5"
         }
       ]
+    },
+    "84218e6737ae80ee0b89": {
+      "id": "84218e6737ae80ee0b89",
+      "from": "grupo aurora",
+      "to": "lobito",
+      "type": "equity_funding",
+      "first_seen": "2026-12-20",
+      "sources": [
+        {
+          "title": "Grupo Aurora investe na hotelaria no Lobito",
+          "publisher": "Jornal de Angola",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPczRVNFkxa2NycXcxeEt4SWRHZ1lwc1VfT3ZONmdVbkkyQlVRUFYteUpLQkJLOWxTdHROME84TzBnTkRxUXB4WU51ZkJHbHBOZk1BQ1Fma1IxeS13aW16XzRLNTBmdG03WU1SR1JGOXFjU2k5bk4wcC1qYlpqbDZqZTVQM3A4MUttenFnd2lvb0NJcHpfaWhqSTIwcnhRaFg0OUE?oc=5"
+        }
+      ]
+    },
+    "ea73620ce712f60c9521": {
+      "id": "ea73620ce712f60c9521",
+      "from": "first bank of nigeria holding",
+      "to": "honeywell",
+      "type": "exit",
+      "first_seen": "2022-05-03",
+      "sources": [
+        {
+          "title": "Oba Otudeko sells Honeywell for N22bn to repay age long loan to First Bank of Nigeria Holding",
+          "publisher": "The Streetjournal",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdlZVaDJXM0hvLVMtNm1fdWUzMTNHd1dKSVlVSTc1S2hLcEVVNXY0ZXhQUXh1bTgzdFlSZVhIRUxpMDFNRmtRRHVHLWVfVXVTeHZOdVhjbXBxYU1uSVY0UmdvYlRuRG15dFlWZzI3Rm9xSGdiSXBxSXdCNUwtOUhNQTlpT1VDTUZCeXViMG9uQ2IxaktQQWtXMWpHV1RWMHd1VmxaUy1tZm9tUUxxZThNSkJlcGRhRkpjVEl5by1BT3k?oc=5"
+        }
+      ]
+    },
+    "f36aab56dbf261c61996": {
+      "id": "f36aab56dbf261c61996",
+      "from": "ardent",
+      "to": "royal exchange",
+      "type": "acquisition",
+      "first_seen": "2025-05-09",
+      "sources": [
+        {
+          "title": "Ardent completes Royal Exchange acquisition",
+          "publisher": "Estates Gazette",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSWpNMGhFS1Q4OFl0LXNHYVlPY18wRjJaN184SDE5ZTNTa2w3Zng0c2QxY0VaYlhsZXUxTHk2UHZjSFpTM1dtQk1PeWhuc081Y3lRZFJZN2VwWlVucHladUF0V0VESmg4VWNJU1Y4LUJ3Tm9pZmtSeHdxM2ZrdlJHbktoXzRLSW05Rnc?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-19T18:43:36.531648+00:00"
+  "updated_at": "2026-12-20T10:21:48.156025+00:00"
 }

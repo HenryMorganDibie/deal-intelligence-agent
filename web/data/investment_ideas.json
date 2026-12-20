@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T18:43:40.438948+00:00",
+  "updated_at": "2026-12-20T10:21:51.011029+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 54,
+      "new_review_items_today": 59,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 5,
+      "new_review_items_today": 0,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,8 +48,8 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 445,
-      "new_observations_today": 0,
+      "observations_collected": 446,
+      "new_observations_today": 1,
       "unreviewed_flagged_observations": 60,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 817,
-      "entities": 1194,
+      "relationships": 820,
+      "entities": 1198,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,28 +177,27 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 445,
-    "new_rows": 0,
+    "collected_tickers": 446,
+    "new_rows": 1,
     "failures": [
-      "EDBM.CA",
-      "EDFM.CA",
-      "EEII.CA",
-      "EFG.JO",
-      "EGCH.CA",
-      "EGH.GH",
-      "EGL.GH",
-      "EGX30ETF.CA",
-      "EHDR.CA",
-      "EHS.JO",
-      "EITP.CA",
-      "EIUD.CA"
+      "EKHO.CA",
+      "ELEC.CA",
+      "ELI.JO",
+      "ELKA.CA",
+      "ELLAHLAKES.LG",
+      "ELNA.CA",
+      "ELR.JO",
+      "ELSH.CA",
+      "ELWA.CA",
+      "EOH.JO",
+      "EOSB.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1194,
-    "relationships": 817,
-    "source_links": 1154,
+    "nodes": 1198,
+    "relationships": 820,
+    "source_links": 1160,
     "most_connected": [
       {
         "name": "EBRD",
