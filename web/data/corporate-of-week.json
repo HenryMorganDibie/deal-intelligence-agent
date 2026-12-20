@@ -1,40 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T21:23:54.294381+00:00",
+  "updated_at": "2026-12-20T13:40:35.338689+00:00",
   "current": {
-    "company": "Sun International",
-    "company_url": "/companies?name=Sun%20International",
-    "headline": "Sun International CEO exits after shock ‘resignation’",
-    "deal_type": "leadership_change",
+    "company": "Sonangol",
+    "company_url": "/companies?name=Sonangol",
+    "headline": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+    "deal_type": "regulatory_action",
     "amount_usd": null,
-    "country": "ZA",
+    "country": "AO",
     "sector": null,
-    "announced": "2026-12-18",
-    "score": 58.85,
+    "announced": "2026-12-19",
+    "score": 50.0,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: leadership change",
-      "Event rule confidence: 0.90",
+      "Corporate signal: regulatory action",
+      "Event rule confidence: 0.80",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "BusinessDay SA",
-        "title": "Sun International CEO exits after shock ‘resignation’",
-        "url": "https://www.businessday.co.za/companies/2026-12-18-sun-international-ceo-exits-after-shock-resignation/",
-        "date": "2026-12-18",
+        "publisher": "RTP",
+        "title": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQWIxWUhQY0VhTGUzTGlSYW9zajhYcEkwa0tRUlVrbDhrU2tnUk5qZWZkRjBEZndnNV93dEJZRi1Bc2RXbDFpczRwV1EyR2ZvcVBQbnBULUlTbHlCWkRWRVpRSHlzcTY0M0dBQXhuS0J4TXppbHFlMVlIeXpnbWRLc0lIa0M3U1JJSHlxb0otS0hkWlBfcjlDa1J2aS1QOURCdmVJWVk2RUh6WERfVl9Rc0xmWTN2NnpJemtuUjhrWVhtYVRjY1BlbzZmMVk?oc=5",
+        "date": "2026-12-19",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-12",
-    "period_end": "2026-12-18",
-    "selected_at": "2026-12-19T21:23:54.291411+00:00",
+    "period_start": "2026-12-13",
+    "period_end": "2026-12-19",
+    "selected_at": "2026-12-20T13:40:35.335458+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "Sonangol",
+        "company_url": "/companies?name=Sonangol",
+        "headline": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "AO",
+        "sector": null,
+        "announced": "2026-12-19",
+        "score": 50.0,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.80",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "RTP",
+            "title": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+            "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQWIxWUhQY0VhTGUzTGlSYW9zajhYcEkwa0tRUlVrbDhrU2tnUk5qZWZkRjBEZndnNV93dEJZRi1Bc2RXbDFpczRwV1EyR2ZvcVBQbnBULUlTbHlCWkRWRVpRSHlzcTY0M0dBQXhuS0J4TXppbHFlMVlIeXpnbWRLc0lIa0M3U1JJSHlxb0otS0hkWlBfcjlDa1J2aS1QOURCdmVJWVk2RUh6WERfVl9Rc0xmWTN2NnpJemtuUjhrWVhtYVRjY1BlbzZmMVk?oc=5",
+            "date": "2026-12-19",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-13",
+        "period_end": "2026-12-19",
+        "selected_at": "2026-12-20T13:40:35.335458+00:00",
+        "selection_version": 6
+      },
       {
         "company": "Sun International",
         "company_url": "/companies?name=Sun%20International",
@@ -44,7 +78,7 @@
         "country": "ZA",
         "sector": null,
         "announced": "2026-12-18",
-        "score": 58.85,
+        "score": 57.42,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +98,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-12",
-        "period_end": "2026-12-18",
-        "selected_at": "2026-12-19T21:23:54.291411+00:00",
+        "period_start": "2026-12-13",
+        "period_end": "2026-12-19",
+        "selected_at": "2026-12-20T13:40:35.335458+00:00",
         "selection_version": 6
       },
       {
@@ -78,7 +112,7 @@
         "country": "ZA",
         "sector": "banking",
         "announced": "2026-12-18",
-        "score": 58.1,
+        "score": 56.67,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-12",
-        "period_end": "2026-12-18",
-        "selected_at": "2026-12-19T21:23:54.291411+00:00",
+        "period_start": "2026-12-13",
+        "period_end": "2026-12-19",
+        "selected_at": "2026-12-20T13:40:35.335458+00:00",
         "selection_version": 6
       },
       {
@@ -112,7 +146,7 @@
         "country": "MA",
         "sector": null,
         "announced": "2026-12-18",
-        "score": 48.5,
+        "score": 47.07,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-12",
-        "period_end": "2026-12-18",
-        "selected_at": "2026-12-19T21:23:54.291411+00:00",
+        "period_start": "2026-12-13",
+        "period_end": "2026-12-19",
+        "selected_at": "2026-12-20T13:40:35.335458+00:00",
         "selection_version": 6
       },
       {
@@ -146,7 +180,7 @@
         "country": "MA",
         "sector": null,
         "announced": "2026-12-17",
-        "score": 56.97,
+        "score": 55.54,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -166,50 +200,25 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-12",
-        "period_end": "2026-12-18",
-        "selected_at": "2026-12-19T21:23:54.291411+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Access Bank",
-        "company_url": "/companies?name=Access%20Bank",
-        "headline": "Access Bank Kenya fined $275,000 over wrongful loan default listing",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "KE",
-        "sector": "banking",
-        "announced": "2026-12-17",
-        "score": 52.47,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Technext24.com",
-            "title": "Access Bank Kenya fined $275,000 over wrongful loan default listing",
-            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA4dnNTc2NxZENwV3lra3Y0WjhMckpDRV9NTDFMaEVYeVJBem1SZmU3M0lfVnRiODFjTDM3ajZ4UGFrUFNsQTlRM0FNS19aWVc1UV8zMlhpQjhHU0swUzJ1X2dPV2JYNkF1M2xWeDY1NS1iX3B5TUVYZWh4Yw?oc=5",
-            "date": "2026-12-17",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-12",
-        "period_end": "2026-12-18",
-        "selected_at": "2026-12-19T21:23:54.291411+00:00",
+        "period_start": "2026-12-13",
+        "period_end": "2026-12-19",
+        "selected_at": "2026-12-20T13:40:35.335458+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
+        "company": "Access Bank",
+        "score": 51.04,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
         "company": "ABC Capital Bank",
-        "score": 55.21,
+        "score": 53.79,
         "reasons": [
           "Corporate signal: distressed asset",
           "Event rule confidence: 0.95",
@@ -218,19 +227,10 @@
       },
       {
         "company": "Geregu Power",
-        "score": 49.16,
+        "score": 47.74,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Fidelity Bank",
-        "score": 48.11,
-        "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.72",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -12449,6 +12449,241 @@
           "reasons": [
             "Corporate signal: earnings surprise",
             "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Sonangol",
+      "company_url": "/companies?name=Sonangol",
+      "headline": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+      "deal_type": "regulatory_action",
+      "amount_usd": null,
+      "country": "AO",
+      "sector": null,
+      "announced": "2026-12-19",
+      "score": 50.0,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: regulatory action",
+        "Event rule confidence: 0.80",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "RTP",
+          "title": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQWIxWUhQY0VhTGUzTGlSYW9zajhYcEkwa0tRUlVrbDhrU2tnUk5qZWZkRjBEZndnNV93dEJZRi1Bc2RXbDFpczRwV1EyR2ZvcVBQbnBULUlTbHlCWkRWRVpRSHlzcTY0M0dBQXhuS0J4TXppbHFlMVlIeXpnbWRLc0lIa0M3U1JJSHlxb0otS0hkWlBfcjlDa1J2aS1QOURCdmVJWVk2RUh6WERfVl9Rc0xmWTN2NnpJemtuUjhrWVhtYVRjY1BlbzZmMVk?oc=5",
+          "date": "2026-12-19",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-13",
+      "period_end": "2026-12-19",
+      "selected_at": "2026-12-20T13:40:35.335458+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "Sonangol",
+          "company_url": "/companies?name=Sonangol",
+          "headline": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "AO",
+          "sector": null,
+          "announced": "2026-12-19",
+          "score": 50.0,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "RTP",
+              "title": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+              "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQWIxWUhQY0VhTGUzTGlSYW9zajhYcEkwa0tRUlVrbDhrU2tnUk5qZWZkRjBEZndnNV93dEJZRi1Bc2RXbDFpczRwV1EyR2ZvcVBQbnBULUlTbHlCWkRWRVpRSHlzcTY0M0dBQXhuS0J4TXppbHFlMVlIeXpnbWRLc0lIa0M3U1JJSHlxb0otS0hkWlBfcjlDa1J2aS1QOURCdmVJWVk2RUh6WERfVl9Rc0xmWTN2NnpJemtuUjhrWVhtYVRjY1BlbzZmMVk?oc=5",
+              "date": "2026-12-19",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-13",
+          "period_end": "2026-12-19",
+          "selected_at": "2026-12-20T13:40:35.335458+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Sun International",
+          "company_url": "/companies?name=Sun%20International",
+          "headline": "Sun International CEO exits after shock ‘resignation’",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-18",
+          "score": 57.42,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay SA",
+              "title": "Sun International CEO exits after shock ‘resignation’",
+              "url": "https://www.businessday.co.za/companies/2026-12-18-sun-international-ceo-exits-after-shock-resignation/",
+              "date": "2026-12-18",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-13",
+          "period_end": "2026-12-19",
+          "selected_at": "2026-12-20T13:40:35.335458+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Eskom",
+          "company_url": "/companies?name=Eskom",
+          "headline": "Eskom chair joins Pepkor board as retailer prepares for bank launch",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "banking",
+          "announced": "2026-12-18",
+          "score": 56.67,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "News24",
+              "title": "Eskom chair joins Pepkor board as retailer prepares for bank launch",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMTZTWm9rZmdJam9mamlnNGJ6RW1GX185VjMtWXBnVFRuVmN3TExheDI3OHBhT0xRSnJpbEt5RzFUSlE0U2ZvM2k3Zmtta0djYVgzXy1ZS0w2bVFKVTBhbnRBbVpYMjJvS1VuTi1GMHNoSk1zNTY1SFJnT1ltLUZyMl81cVk4T3FYYnpuOXVoM3NCZ05qdzBNeHdkMGVXRnZBMC0yMXpfSHM0X1BIY3RlYWpSRXhPTUpJel9F?oc=5",
+              "date": "2026-12-18",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-13",
+          "period_end": "2026-12-19",
+          "selected_at": "2026-12-20T13:40:35.335458+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Marsa Maroc",
+          "company_url": "/companies?name=Marsa%20Maroc",
+          "headline": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": null,
+          "announced": "2026-12-18",
+          "score": 47.07,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Boursenews.ma",
+              "title": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
+              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOWxBMHJkRmR0SmNTaEMybkZJQnJHNWlWdmVyVzdsS0l2Tjl0SS1kMjBVUGtISGEtbjBkNkVLY2lvbUtvOGRKTmtqODNmZkI0ZGlybjh2T3J1VVMwN1BWYWQ3QzNyLUdfSmYwNEFMcTlUaE9FRFNVNlBFQl96RUJfOVdrazd4TTQ?oc=5",
+              "date": "2026-12-18",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-13",
+          "period_end": "2026-12-19",
+          "selected_at": "2026-12-20T13:40:35.335458+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "BMCI",
+          "company_url": "/companies?name=BMCI",
+          "headline": "Maroc: Fitch abaisse la note de BMCI après le départ de BNP Paribas",
+          "deal_type": "credit_risk",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": null,
+          "announced": "2026-12-17",
+          "score": 55.54,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: credit risk",
+            "Event rule confidence: 0.92",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Financial Afrik",
+              "title": "Maroc: Fitch abaisse la note de BMCI après le départ de BNP Paribas",
+              "url": "https://www.financialafrik.com/2026/12/17/maroc-fitch-abaisse-la-note-de-bmci-apres-le-depart-de-bnp-paribas/",
+              "date": "2026-12-17",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-13",
+          "period_end": "2026-12-19",
+          "selected_at": "2026-12-20T13:40:35.335458+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Access Bank",
+          "score": 51.04,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "ABC Capital Bank",
+          "score": 53.79,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "2 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Geregu Power",
+          "score": 47.74,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
