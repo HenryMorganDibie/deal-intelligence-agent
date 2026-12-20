@@ -4791,6 +4791,22 @@
     "ardent": {
       "name": "Ardent",
       "kind": "organization"
+    },
+    "kenyan trucker katuosis": {
+      "name": "Kenyan Trucker Katuosis",
+      "kind": "organization"
+    },
+    "new kenworth truck": {
+      "name": "New Kenworth Truck",
+      "kind": "organization"
+    },
+    "sustainable capital": {
+      "name": "Sustainable Capital",
+      "kind": "organization"
+    },
+    "sunbeth treenuts sesame": {
+      "name": "Sunbeth Treenuts & Sesame",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -16774,6 +16790,11 @@
           "title": "Nigerian Breweries acquires Distell Nigeria",
           "publisher": "Marketing Edge",
           "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1zV2Q0ZzZLNEVQS3ZjV3hsSmZqcGhrNzFIblEzMFNBNmlIYUJJY2VFdXlCZTRZY0t1aXdzWC1lc0E3azVneUJtaXVGRFZTdXI3WkRjQUY3Y1dyenE1eXQtQnI2N1g4MWJnalZjaDRxYnczbHdHNTZ1YVBYVkxKQQ?oc=5"
+        },
+        {
+          "title": "Nigerian Breweries completes acquisition of Distell Nigeria",
+          "publisher": "wine.co.za",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1pSkVScnAwQ0w0eFRrdlZGVnZ5YTl2akF3UFdUNnVid05fQnE4SzVyR3d5bDlCSHBNNG1tMDhFMk9yVjBkd0loOWNuSXBfTkVDYnFUVTBjV3RKUQ?oc=5"
         }
       ]
     },
@@ -17973,7 +17994,63 @@
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSWpNMGhFS1Q4OFl0LXNHYVlPY18wRjJaN184SDE5ZTNTa2w3Zng0c2QxY0VaYlhsZXUxTHk2UHZjSFpTM1dtQk1PeWhuc081Y3lRZFJZN2VwWlVucHladUF0V0VESmg4VWNJU1Y4LUJ3Tm9pZmtSeHdxM2ZrdlJHbktoXzRLSW05Rnc?oc=5"
         }
       ]
+    },
+    "789c75e4432fafc646a9": {
+      "id": "789c75e4432fafc646a9",
+      "from": "kenyan trucker katuosis",
+      "to": "new kenworth truck",
+      "type": "acquisition",
+      "first_seen": "2026-12-20",
+      "sources": [
+        {
+          "title": "US-Based Kenyan Trucker Katuosis Acquires New Kenworth Truck, Names it \"White Eagle\"",
+          "publisher": "Tuko News",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZzlwYVVFb2hDSWgyejJxNmlkMTZXQWNPN254WXE5VWJ6b3A2OUs2Mm5lVE5RRVhTZlptY0NoMjZTVGxYd0d4MnlsVVBxX3c0eHdHdnFNZ0NwMzFzMVp6SU1HdVlCNjFuemRxRmlqMlI3ZEFIYUpwSUd2ak9Ncm9xQWFnVHZxTWNHTV9fcGtLWDhMRllWWXR2MzFDcEo4ZkthYmJpYU9oY3ZvUElZelJjOEUwRWNsaDNB?oc=5"
+        }
+      ]
+    },
+    "ebb8ef97a07d2c67fe01": {
+      "id": "ebb8ef97a07d2c67fe01",
+      "from": "sustainable capital",
+      "to": "seplat energy",
+      "type": "acquisition",
+      "first_seen": "2025-02-13",
+      "sources": [
+        {
+          "title": "Sustainable Capital increases stake in Seplat Energy",
+          "publisher": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdE1wdkllSk15bFVvM0ZDel9fS1JPY1l1NHBKWXdqQXI4S3pOV0FBclI1VzRVYTZoOXkwejlwM1ozTjlfM1dXX2pjZjJGUzRTd0tQS0JnOVU1Y3FKc0J5VElXbHB4ZmFqNDNXXzR1RHpabk1IWG9IdjMyQ1N4b05EWExOWG9nVjlPVm8wZzZ6dVVBR2Z4TkVQRFcwdGZwck5JNm5rSHpqcW15YnR5ekE?oc=5"
+        }
+      ]
+    },
+    "1f45d37042d562df42fe": {
+      "id": "1f45d37042d562df42fe",
+      "from": "heirs energies",
+      "to": "seplat",
+      "type": "acquisition",
+      "first_seen": "2025-12-31",
+      "sources": [
+        {
+          "title": "Heirs Energies acquires 20% of French oil firm’s stake in Seplat",
+          "publisher": "Punch Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNekg1Z2ZxRUJhTGJJTzZQUVhlNG1pdy1fS192U3N0OUs3QkZhWVNwNmJkc0Jqd3ZocTg5VElBalNTeGhRY05tUGFHYS1mUVk4NHgwc1FzMDVCUDRTdWl5ZEJqcExBNkxSZWdrSlNjRFc1Vy1nMzc1aFB4MFVzcG9lLUp0NGE4b3NhSjRv?oc=5"
+        }
+      ]
+    },
+    "0d53f8f96c4dc5de778d": {
+      "id": "0d53f8f96c4dc5de778d",
+      "from": "sunbeth treenuts sesame",
+      "to": "livestock feeds",
+      "type": "exit",
+      "first_seen": "2026-09-30",
+      "sources": [
+        {
+          "title": "UAC Of Nigeria Enters Deal To Sell 73.29% Stake In Livestock Feeds To Sunbeth Treenuts & Sesame",
+          "publisher": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOWm85N0g5alFGVDBqbzV2dzZVNjQtVWMwa2p1WXZndjZycGl6NnIwcmJrM3JrakZqUlV0UDlzRkxQaHhvbkh0T05lNlNrc3dwWWhOeXRaXzlvNExjWVdvLTl5LXNkVWRxMFdyVlpSZi1nMkNJVmh6OGF1V2h1bldOTjJ3akx4eFZYdjkzcFRRM2IzX0hiaS1WYVZOc0kyM0t1cEV2ZkdNYXhJY3JPaTNOWGdvTzlGMGRTLWVSbWo5MFlYRGNzSTEtd2txWlplT1lvMHNlTTY1blhFNlBSNUFMY1pvdXROTnBsY1lUZmQ2aE9kNVJl?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-20T10:21:48.156025+00:00"
+  "updated_at": "2026-12-20T18:46:31.909741+00:00"
 }
