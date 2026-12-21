@@ -67,20 +67,20 @@ jobs:
           SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
           # Remove only stale deployment archives and disposable Docker cache; keep running services and volumes intact.
           timeout 60s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
-            sudo rm -f /tmp/deal-intelligence-api.tar.gz /tmp/deal-intelligence-web.tar.gz
+            sudo rm -f /tmp/deal-intelligence-api.tar.gz /tmp/deal-intelligence-web.tar.gz /var/tmp/deal-intelligence-api.tar.gz /var/tmp/deal-intelligence-web.tar.gz
             sudo docker image prune -af >/dev/null 2>&1 || true
             sudo docker builder prune -af >/dev/null 2>&1 || true
-            available_kb="$(df -Pk /tmp | awk "NR==2 {print \$4}")"
-            echo "Available /tmp space after safe cleanup: ${available_kb} KB"
+            available_kb="$(df -Pk /var/tmp | awk "NR==2 {print \$4}")"
+            echo "Available /var/tmp space after safe cleanup: ${available_kb} KB"
             if [ -z "$available_kb" ] || [ "$available_kb" -lt 350000 ]; then
               echo "Insufficient disk space for the deployment image; refusing to interrupt running services."
               exit 1
             fi'
-          timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-web.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/tmp/deal-intelligence-web.tar.gz"
+          timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-web.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/deal-intelligence-web.tar.gz"
           timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "set -e
-            gzip -dc /tmp/deal-intelligence-web.tar.gz | sudo docker load
+            gzip -dc /var/tmp/deal-intelligence-web.tar.gz | sudo docker load
             sudo docker tag '$IMAGE_TAG' deal-intelligence-web:latest
-            rm -f /tmp/deal-intelligence-web.tar.gz
+            rm -f /var/tmp/deal-intelligence-web.tar.gz
             cd /opt/deal-intelligence-agent
             git fetch origin +refs/heads/main:refs/remotes/origin/main
             git checkout -f -B main origin/main
