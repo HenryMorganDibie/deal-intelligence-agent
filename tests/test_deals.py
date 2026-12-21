@@ -145,3 +145,15 @@ def test_junk_investor_strings_are_cleaned_and_real_ones_kept():
     assert got == ["IFC", "Partech", "Acme Capital Inc. Fund", "Madica", "Standard Bank", "World Bank", "QED Investors",
                    "Equity Bank", "British International Investment",
                    "U.S. International Development Finance Corporation (DFC)"]
+
+
+def test_lecture_sports_and_student_loan_records_are_not_deals():
+    from src.engines import deal_quality as dq
+    for h in ("Inaugural Lecture: UNILAG Don Advocates Implementation of Nigeria's Foreign Language Acquisition Policy",
+              "Auburn University snap up Ezeakor, Bright",
+              "NELFUND disburses N1.33bn student loan to UNILAG",
+              "NELFUND: Bauchi Poly receives N89.6m for student loan support"):
+        assert dq.review({"headline": h, "deal_type": "acquisition"}) is not None, h
+    assert dq.review({"headline": "Codar raises $3M to bring AI education to Nigerian schools", "deal_type": "equity_funding",
+                      "target": "Codar", "investors": ["Acme Ventures"]}) is None
+    assert dq.review({"headline": "University of Lagos signs MoU with Access Bank", "deal_type": "joint_venture"}) is None

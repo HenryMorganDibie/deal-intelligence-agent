@@ -29,6 +29,14 @@ _CUMULATIVE = re.compile(
 # A site's category or tag page ("Vote buying Archives", "Tag: Dangote", "Category Archives: Banking") is a listing,
 # never an article, so no transaction can be read from it.
 _ARCHIVE_PAGE = re.compile(r"(?i)^\s*(?:category|tag|author)\s*(?:archives?)?\s*:|\barchives?\s*$|^\s*archives?\s*[:\-|]")
+# A lecture, a sports recruitment or a student-loan payout reuses deal words ("acquisition", "snap up", "disburses")
+# without any company changing hands or being funded.
+_LECTURE = re.compile(r"(?i)\b(?:inaugural|convocation|public|keynote|valedictory)\s+lecture\b")
+_SPORTS_RECRUIT = re.compile(r"(?i)\b(?:univers\w+|college)\b.{0,40}\b(?:snaps?\s+up|signs?|signed|lands?|commits?|recruits?)\b"
+                             r".{0,40}\b(?:forward|striker|midfielder|goalkeeper|guard|sprinter|athlete|player|hurdler|jumper|"
+                             r"thrower|[A-Z][a-z]+,\s+[A-Z][a-z]+)\b|\b(?:snaps?\s+up|signs?)\s+[A-Z][a-z]+,\s+[A-Z][a-z]+\b")
+_STUDENT_LOAN_PAYOUT = re.compile(r"(?i)\bnelfund\b.{0,60}\b(?:disburs\w+|releases?|pays?|remits?|receives?)\b|"
+                                  r"\b(?:disburs\w+|releases?|pays?|remits?)\b.{0,60}\bstudent\s+loans?\b")
 _INVESTITURE = re.compile(r"(?i)\binvesti(?:t|r|e|ture)\b.{0,90}\bchef\b|\bchef\s+(?:central|supérieur|de\s+canton|"
                           r"traditionnel|coutumier)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
@@ -166,6 +174,12 @@ def review(deal: dict) -> Optional[dict]:
     # Not transactions.
     if _ARCHIVE_PAGE.search(h):
         return _excluded("a site archive or tag page, not an article")
+    if _LECTURE.search(h):
+        return _excluded("a lecture, not a transaction")
+    if _SPORTS_RECRUIT.search(h):
+        return _excluded("a sports recruitment, not a transaction")
+    if _STUDENT_LOAN_PAYOUT.search(h):
+        return _excluded("a student-loan payout, not a company financing")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")
     if _GUIDE.search(h):
