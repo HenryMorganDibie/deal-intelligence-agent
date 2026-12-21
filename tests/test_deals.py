@@ -125,3 +125,12 @@ def test_acquisition_reported_under_the_business_and_its_owner():
     other = {**dh, "buyer": "Bolt"}
     assert not deals.strong_same_report(glovo, other)
     assert not deals.strong_same_report(glovo, {**dh, "announced": "2026-08-30"})
+
+
+def test_site_archive_pages_are_not_deals():
+    from src.engines import deal_quality
+    stored = {"headline": "Vote buying Archives", "deal_type": "acquisition", "target": "Archives", "buyer": "Vote"}
+    assert deal_quality.review(stored) == {"excluded": "reviewed: a site archive or tag page, not an article"}
+    assert deal_quality.review({"headline": "Category Archives: Banking", "deal_type": "acquisition"})
+    assert deal_quality.review({"headline": "Access Bank acquires Archives Ltd", "deal_type": "acquisition",
+                                "target": "Archives Ltd", "buyer": "Access Bank"}) is None

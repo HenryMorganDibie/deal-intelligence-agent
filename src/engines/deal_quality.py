@@ -26,6 +26,9 @@ _CUMULATIVE = re.compile(
     r"(?:\s+of\s+\w+)?\s*(?:[—–,-]|$|\bsays\b)|"
     r"\bhas\s+(?:injected|poured|invested)\s+(?:more\s+than|over|about|nearly)?\b|"
     r"\bsince\s+(?:inception|its\s+founding|its\s+launch)\b|\bso\s+far\s+this\s+year\b|\bto\s+date\b")
+# A site's category or tag page ("Vote buying Archives", "Tag: Dangote", "Category Archives: Banking") is a listing,
+# never an article, so no transaction can be read from it.
+_ARCHIVE_PAGE = re.compile(r"(?i)^\s*(?:category|tag|author)\s*(?:archives?)?\s*:|\barchives?\s*$|^\s*archives?\s*[:\-|]")
 _INVESTITURE = re.compile(r"(?i)\binvesti(?:t|r|e|ture)\b.{0,90}\bchef\b|\bchef\s+(?:central|supérieur|de\s+canton|"
                           r"traditionnel|coutumier)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
@@ -161,6 +164,8 @@ def review(deal: dict) -> Optional[dict]:
     buyer = deal.get("buyer") if isinstance(deal.get("buyer"), str) else None
 
     # Not transactions.
+    if _ARCHIVE_PAGE.search(h):
+        return _excluded("a site archive or tag page, not an article")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")
     if _GUIDE.search(h):
