@@ -22,7 +22,7 @@ export function ReportsPanel() {
                   <dt className="text-[color:var(--dim)]">Proposal version: {r.proposal.label}</dt>
                   <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
                     <a className={link} href={r.proposal.path} target="_blank" rel="noreferrer">Open page</a>
-                    <a className={link} href={r.proposal.pdf} target="_blank" rel="noreferrer">PDF</a>
+                    {r.proposal.pdf && <a className={link} href={r.proposal.pdf} target="_blank" rel="noreferrer">PDF</a>}
                   </dd>
                 </div>
               )}

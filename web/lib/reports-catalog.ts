@@ -8,7 +8,7 @@ export type ReportEntry = {
   status?: string;
   headline: string;
   /** The version written for a named counterparty, framed as a proposal. */
-  proposal?: { label: string; path: string; pdf: string };
+  proposal?: { label: string; path: string; pdf?: string };
   /** The same research as a plain report, no named counterparty. */
   standard: { path: string; pdf?: string };
   csv: string;
@@ -158,6 +158,34 @@ export const REPORTS: ReportEntry[] = [
       "The first report in the series and the template for the Nigeria one: shared body component with a proposal and a standard variant.",
       "Includes a second-outlet check and a disclosed list of hand exclusions.",
       "The one-page scope and fee draft for this report is not stored on the site, because public files are not private.",
+    ],
+  },
+  {
+    id: "nigeria-education-deals",
+    title: "Nigeria's education deal evidence: a one-record snapshot",
+    topic: "Nigeria, education-related financing",
+    published: "21 December 2026",
+    version: "Version 1",
+    headline: "One included company-financing record and one excluded student-loan disbursement in the frozen Nigeria database snapshot; not a market estimate.",
+    proposal: {
+      label: "Opes Venit (prepared, not sent)",
+      path: "/reports/nigeria-education-deals",
+    },
+    standard: { path: "/reports/nigeria-education-deals-2026" },
+    csv: "/reports/nigeria-education-deals-v1.csv",
+    files: [
+      "web/components/reports/NigeriaEducationDealsReport.tsx",
+      "web/lib/nigeria-education-deals-data.ts",
+      "web/lib/nigeria-evidence-data.ts",
+      "web/app/reports/nigeria-education-deals/page.tsx",
+      "web/app/reports/nigeria-education-deals-2026/page.tsx",
+      "web/public/reports/nigeria-education-deals-v1.csv",
+    ],
+    notes: [
+      "The report is derived from the Deal Intelligence Nigeria evidence snapshot dated 18 December 2026 and links back to the stored source URLs.",
+      "One reported $1.5M Codar equity round is included; the NELFUND student-loan disbursement is retained as a related record but excluded from company-financing totals.",
+      "The hand-selected two-record extract is not comprehensive and must not be interpreted as a count or valuation of Nigeria's education market.",
+      "The Opes Venit proposal is for discussion only, not sent, reviewed or endorsed.",
     ],
   },
 ];

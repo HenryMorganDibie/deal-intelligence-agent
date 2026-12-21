@@ -1,0 +1,3 @@
+record_id,announced,target,deal_type,reported_usd_m,counted_usd_m,financiers,status,decision,primary_source_url
+a14962508fcbd214,2026-07-17,Codar,Equity,1.5,1.5,Not named,Reported closed,Included as company equity financing,https://techcabal.com/2026/07/17/codar-raises-1-5-million-to-expand-ai-education-across-africa/
+a55be94547675be5,2026-01-23,UNILAG student loan disbursement,Debt,0.88,0,NELFUND,Public disbursement,Excluded: not a financing transaction,https://dailypost.ng/2026/01/23/nelfund-disburses-n1-33bn-student-loan-to-unilag/

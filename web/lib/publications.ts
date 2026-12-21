@@ -11,6 +11,10 @@ import {
   NG_REPORT_DESCRIPTION as NIGERIA_DESCRIPTION,
   NG_REPORT_TITLE as NIGERIA_TITLE,
 } from "../components/reports/NigeriaCapitalEvidenceReport";
+import {
+  REPORT_DESCRIPTION as EDUCATION_DEALS_DESCRIPTION,
+  REPORT_TITLE as EDUCATION_DEALS_TITLE,
+} from "../components/reports/NigeriaEducationDealsReport";
 
 export const PUBLICATIONS = [
   {
@@ -77,5 +81,16 @@ export const PUBLICATIONS = [
     csv: "/reports/african-energy-capital-flows-v3.csv",
     previousVersions: [],
     coverage: "African energy and infrastructure financing",
+  },
+  {
+    title: EDUCATION_DEALS_TITLE,
+    description: EDUCATION_DEALS_DESCRIPTION,
+    publishedAt: "2026-12-21",
+    version: "Version 1",
+    href: "/reports/nigeria-education-deals-2026",
+    pdf: undefined,
+    csv: "/reports/nigeria-education-deals-v1.csv",
+    previousVersions: [],
+    coverage: "Education-related records in Deal Intelligence's Nigeria financing snapshot",
   },
 ] as const;

@@ -36,7 +36,7 @@ export default function ReportsPage() {
               <p className="mt-2 text-sm leading-relaxed text-[color:var(--muted)]">{report.description}</p>
               <div className="mt-4 flex flex-wrap gap-4 text-sm">
                 <a className="text-verified hover:underline" href={report.href}>Read report</a>
-                <a className="text-verified hover:underline" href={report.pdf} download>Download PDF</a>
+                {report.pdf && <a className="text-verified hover:underline" href={report.pdf} download>Download PDF</a>}
                 <a className="text-verified hover:underline" href={report.csv} download>Download evidence register (CSV)</a>
                 {report.previousVersions.map((previous) => (
                   <span key={previous.label} className="text-xs text-[color:var(--muted)]">
