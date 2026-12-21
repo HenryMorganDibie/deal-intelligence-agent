@@ -31,3 +31,14 @@ def test_company_history_window_is_bounded():
         asyncio.run(market_feed.collect_company_history("Jem", date(2020, 1, 1), date(2022, 1, 1)))
     with pytest.raises(ValueError):
         asyncio.run(market_feed.collect_company_history("Jem", date(2023, 2, 1), date(2023, 1, 1)))
+
+
+def test_company_history_also_searches_for_acquisitions(monkeypatch):
+    seen = []
+
+    async def fake_fetch(client, sem, url, *args, **kwargs):
+        seen.append(url)
+        return []
+    monkeypatch.setattr(market_feed, "_fetch", fake_fetch)
+    asyncio.run(market_feed.collect_company_history("Nairabox", date(2025, 10, 1), date(2025, 10, 31), "NG"))
+    assert any("acquires" in u for u in seen) and any("raises" in u for u in seen)

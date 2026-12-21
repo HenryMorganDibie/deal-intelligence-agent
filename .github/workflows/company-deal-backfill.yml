@@ -1,0 +1,70 @@
+name: Company deal backfill
+
+# Backfills the reports that name one African company, for rounds or acquisitions the rolling feeds never saw.
+# It calls the same ingest route as the scheduled job, so every record passes the normal extraction and review rules
+# and records an owner has reviewed are left untouched. Nothing is written by hand. Backfills never send alerts.
+on:
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "Company name exactly as the press writes it (letters, digits, spaces and . & ' - only)"
+        required: true
+      country:
+        description: "The company's African country, ISO 3166 alpha-2 (for example NG)"
+        required: true
+      since:
+        description: "Start date, YYYY-MM-DD"
+        required: true
+      until:
+        description: "End date, YYYY-MM-DD (at most one year after the start)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: company-deal-backfill
+  cancel-in-progress: false
+
+env:
+  SUPABASE_URL: https://ygvpormskihofvgntldo.supabase.co
+  SUPABASE_PUBLISHABLE_KEY: sb_publishable_oEqYxYLm60MdGk5JA-QfgQ_6z7uSozn
+  DEAL_INTEL_APP_URL: https://deal-intelligence.app
+  DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
+  DEAL_INTEL_USE_LOCAL_API: "1"
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+  SENDBYTE_API_KEY: ${{ secrets.SENDBYTE_API_KEY }}
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/store-cache
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install the API's dependencies
+        run: pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Backfill the named company
+        env:
+          COMPANY: ${{ inputs.company }}
+          COUNTRY: ${{ inputs.country }}
+          SINCE: ${{ inputs.since }}
+          UNTIL: ${{ inputs.until }}
+        run: |
+          set -euo pipefail
+          [[ "$COMPANY" =~ ^[A-Za-z0-9][A-Za-z0-9\ .\&\'-]{1,59}$ ]] || { echo "::error::Invalid company name."; exit 1; }
+          [[ "$COUNTRY" =~ ^[A-Za-z]{2}$ ]] || { echo "::error::Invalid country code."; exit 1; }
+          [[ "$SINCE" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ && "$UNTIL" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Invalid date."; exit 1; }
+          path="/api/cron/ingest?company=$(python -c 'import sys,urllib.parse as u; print(u.quote(sys.argv[1]))' "$COMPANY")&country=${COUNTRY}&since=${SINCE}&until=${UNTIL}"
+          python scripts/run_cron.py "$path"
