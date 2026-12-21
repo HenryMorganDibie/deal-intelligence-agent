@@ -1,40 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T21:39:25.975406+00:00",
+  "updated_at": "2026-12-21T12:06:59.322610+00:00",
   "current": {
-    "company": "Sonangol",
-    "company_url": "/companies?name=Sonangol",
-    "headline": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+    "company": "NCC Threatens Telecom",
+    "company_url": "/companies?name=NCC%20Threatens%20Telecom",
+    "headline": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
     "deal_type": "regulatory_action",
     "amount_usd": null,
-    "country": "AO",
-    "sector": null,
-    "announced": "2026-12-19",
-    "score": 50.0,
+    "country": "NG",
+    "sector": "telecom",
+    "announced": "2026-12-20",
+    "score": 53.9,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
       "Corporate signal: regulatory action",
-      "Event rule confidence: 0.80",
+      "Event rule confidence: 0.93",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "RTP",
-        "title": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
-        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQWIxWUhQY0VhTGUzTGlSYW9zajhYcEkwa0tRUlVrbDhrU2tnUk5qZWZkRjBEZndnNV93dEJZRi1Bc2RXbDFpczRwV1EyR2ZvcVBQbnBULUlTbHlCWkRWRVpRSHlzcTY0M0dBQXhuS0J4TXppbHFlMVlIeXpnbWRLc0lIa0M3U1JJSHlxb0otS0hkWlBfcjlDa1J2aS1QOURCdmVJWVk2RUh6WERfVl9Rc0xmWTN2NnpJemtuUjhrWVhtYVRjY1BlbzZmMVk?oc=5",
-        "date": "2026-12-19",
+        "publisher": "The Whistler Newspaper",
+        "title": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMmh2WmhVX0UyU2YtQnZkX2x0VUtlcGdsS3ZzS3ZKOGhRY1JQVVgwY2ZsTzA4RFBCZ0pici1CWjdFU0k2NENnanVOQmVhSTJXd2JHbWxVOE5zb1hTS0g0WU4zcElOUm9QdHEtcUlNSUMwU0UyVUc3Skk0eEQwb3hvLUZEOA?oc=5",
+        "date": "2026-12-20",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-13",
-    "period_end": "2026-12-19",
-    "selected_at": "2026-12-20T21:39:25.971747+00:00",
+    "period_start": "2026-12-14",
+    "period_end": "2026-12-20",
+    "selected_at": "2026-12-21T12:06:59.319408+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "NCC Threatens Telecom",
+        "company_url": "/companies?name=NCC%20Threatens%20Telecom",
+        "headline": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": "telecom",
+        "announced": "2026-12-20",
+        "score": 53.9,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "The Whistler Newspaper",
+            "title": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMmh2WmhVX0UyU2YtQnZkX2x0VUtlcGdsS3ZzS3ZKOGhRY1JQVVgwY2ZsTzA4RFBCZ0pici1CWjdFU0k2NENnanVOQmVhSTJXd2JHbWxVOE5zb1hTS0g0WU4zcElOUm9QdHEtcUlNSUMwU0UyVUc3Skk0eEQwb3hvLUZEOA?oc=5",
+            "date": "2026-12-20",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-14",
+        "period_end": "2026-12-20",
+        "selected_at": "2026-12-21T12:06:59.319408+00:00",
+        "selection_version": 6
+      },
       {
         "company": "Sonangol",
         "company_url": "/companies?name=Sonangol",
@@ -44,7 +78,7 @@
         "country": "AO",
         "sector": null,
         "announced": "2026-12-19",
-        "score": 50.0,
+        "score": 48.57,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +98,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-13",
-        "period_end": "2026-12-19",
-        "selected_at": "2026-12-20T21:39:25.971747+00:00",
+        "period_start": "2026-12-14",
+        "period_end": "2026-12-20",
+        "selected_at": "2026-12-21T12:06:59.319408+00:00",
         "selection_version": 6
       },
       {
@@ -78,7 +112,7 @@
         "country": "ZA",
         "sector": null,
         "announced": "2026-12-18",
-        "score": 57.42,
+        "score": 55.99,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-13",
-        "period_end": "2026-12-19",
-        "selected_at": "2026-12-20T21:39:25.971747+00:00",
+        "period_start": "2026-12-14",
+        "period_end": "2026-12-20",
+        "selected_at": "2026-12-21T12:06:59.319408+00:00",
         "selection_version": 6
       },
       {
@@ -112,7 +146,7 @@
         "country": "ZA",
         "sector": "banking",
         "announced": "2026-12-18",
-        "score": 56.67,
+        "score": 55.24,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-13",
-        "period_end": "2026-12-19",
-        "selected_at": "2026-12-20T21:39:25.971747+00:00",
+        "period_start": "2026-12-14",
+        "period_end": "2026-12-20",
+        "selected_at": "2026-12-21T12:06:59.319408+00:00",
         "selection_version": 6
       },
       {
@@ -146,7 +180,7 @@
         "country": "MA",
         "sector": null,
         "announced": "2026-12-18",
-        "score": 47.07,
+        "score": 45.64,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -166,50 +200,25 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-13",
-        "period_end": "2026-12-19",
-        "selected_at": "2026-12-20T21:39:25.971747+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "BMCI",
-        "company_url": "/companies?name=BMCI",
-        "headline": "Maroc: Fitch abaisse la note de BMCI après le départ de BNP Paribas",
-        "deal_type": "credit_risk",
-        "amount_usd": null,
-        "country": "MA",
-        "sector": null,
-        "announced": "2026-12-17",
-        "score": 55.54,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: credit risk",
-          "Event rule confidence: 0.92",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Financial Afrik",
-            "title": "Maroc: Fitch abaisse la note de BMCI après le départ de BNP Paribas",
-            "url": "https://www.financialafrik.com/2026/12/17/maroc-fitch-abaisse-la-note-de-bmci-apres-le-depart-de-bnp-paribas/",
-            "date": "2026-12-17",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-13",
-        "period_end": "2026-12-19",
-        "selected_at": "2026-12-20T21:39:25.971747+00:00",
+        "period_start": "2026-12-14",
+        "period_end": "2026-12-20",
+        "selected_at": "2026-12-21T12:06:59.319408+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
+        "company": "BMCI",
+        "score": 54.11,
+        "reasons": [
+          "Corporate signal: credit risk",
+          "Event rule confidence: 0.92",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
         "company": "Access Bank",
-        "score": 51.04,
+        "score": 49.61,
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
@@ -218,20 +227,11 @@
       },
       {
         "company": "ABC Capital Bank",
-        "score": 53.79,
+        "score": 52.36,
         "reasons": [
           "Corporate signal: distressed asset",
           "Event rule confidence: 0.95",
           "2 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Geregu Power",
-        "score": 47.74,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
     ]
@@ -12685,6 +12685,241 @@
             "Corporate signal: leadership change",
             "Event rule confidence: 0.75",
             "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "NCC Threatens Telecom",
+      "company_url": "/companies?name=NCC%20Threatens%20Telecom",
+      "headline": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+      "deal_type": "regulatory_action",
+      "amount_usd": null,
+      "country": "NG",
+      "sector": "telecom",
+      "announced": "2026-12-20",
+      "score": 53.9,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: regulatory action",
+        "Event rule confidence: 0.93",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "The Whistler Newspaper",
+          "title": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMmh2WmhVX0UyU2YtQnZkX2x0VUtlcGdsS3ZzS3ZKOGhRY1JQVVgwY2ZsTzA4RFBCZ0pici1CWjdFU0k2NENnanVOQmVhSTJXd2JHbWxVOE5zb1hTS0g0WU4zcElOUm9QdHEtcUlNSUMwU0UyVUc3Skk0eEQwb3hvLUZEOA?oc=5",
+          "date": "2026-12-20",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-14",
+      "period_end": "2026-12-20",
+      "selected_at": "2026-12-21T12:06:59.319408+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "NCC Threatens Telecom",
+          "company_url": "/companies?name=NCC%20Threatens%20Telecom",
+          "headline": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "telecom",
+          "announced": "2026-12-20",
+          "score": 53.9,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "The Whistler Newspaper",
+              "title": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMmh2WmhVX0UyU2YtQnZkX2x0VUtlcGdsS3ZzS3ZKOGhRY1JQVVgwY2ZsTzA4RFBCZ0pici1CWjdFU0k2NENnanVOQmVhSTJXd2JHbWxVOE5zb1hTS0g0WU4zcElOUm9QdHEtcUlNSUMwU0UyVUc3Skk0eEQwb3hvLUZEOA?oc=5",
+              "date": "2026-12-20",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-14",
+          "period_end": "2026-12-20",
+          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Sonangol",
+          "company_url": "/companies?name=Sonangol",
+          "headline": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "AO",
+          "sector": null,
+          "announced": "2026-12-19",
+          "score": 48.57,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "RTP",
+              "title": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
+              "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQWIxWUhQY0VhTGUzTGlSYW9zajhYcEkwa0tRUlVrbDhrU2tnUk5qZWZkRjBEZndnNV93dEJZRi1Bc2RXbDFpczRwV1EyR2ZvcVBQbnBULUlTbHlCWkRWRVpRSHlzcTY0M0dBQXhuS0J4TXppbHFlMVlIeXpnbWRLc0lIa0M3U1JJSHlxb0otS0hkWlBfcjlDa1J2aS1QOURCdmVJWVk2RUh6WERfVl9Rc0xmWTN2NnpJemtuUjhrWVhtYVRjY1BlbzZmMVk?oc=5",
+              "date": "2026-12-19",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-14",
+          "period_end": "2026-12-20",
+          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Sun International",
+          "company_url": "/companies?name=Sun%20International",
+          "headline": "Sun International CEO exits after shock ‘resignation’",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-18",
+          "score": 55.99,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay SA",
+              "title": "Sun International CEO exits after shock ‘resignation’",
+              "url": "https://www.businessday.co.za/companies/2026-12-18-sun-international-ceo-exits-after-shock-resignation/",
+              "date": "2026-12-18",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-14",
+          "period_end": "2026-12-20",
+          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Eskom",
+          "company_url": "/companies?name=Eskom",
+          "headline": "Eskom chair joins Pepkor board as retailer prepares for bank launch",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "banking",
+          "announced": "2026-12-18",
+          "score": 55.24,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "News24",
+              "title": "Eskom chair joins Pepkor board as retailer prepares for bank launch",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMTZTWm9rZmdJam9mamlnNGJ6RW1GX185VjMtWXBnVFRuVmN3TExheDI3OHBhT0xRSnJpbEt5RzFUSlE0U2ZvM2k3Zmtta0djYVgzXy1ZS0w2bVFKVTBhbnRBbVpYMjJvS1VuTi1GMHNoSk1zNTY1SFJnT1ltLUZyMl81cVk4T3FYYnpuOXVoM3NCZ05qdzBNeHdkMGVXRnZBMC0yMXpfSHM0X1BIY3RlYWpSRXhPTUpJel9F?oc=5",
+              "date": "2026-12-18",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-14",
+          "period_end": "2026-12-20",
+          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Marsa Maroc",
+          "company_url": "/companies?name=Marsa%20Maroc",
+          "headline": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": null,
+          "announced": "2026-12-18",
+          "score": 45.64,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Boursenews.ma",
+              "title": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
+              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOWxBMHJkRmR0SmNTaEMybkZJQnJHNWlWdmVyVzdsS0l2Tjl0SS1kMjBVUGtISGEtbjBkNkVLY2lvbUtvOGRKTmtqODNmZkI0ZGlybjh2T3J1VVMwN1BWYWQ3QzNyLUdfSmYwNEFMcTlUaE9FRFNVNlBFQl96RUJfOVdrazd4TTQ?oc=5",
+              "date": "2026-12-18",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-14",
+          "period_end": "2026-12-20",
+          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "BMCI",
+          "score": 54.11,
+          "reasons": [
+            "Corporate signal: credit risk",
+            "Event rule confidence: 0.92",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Access Bank",
+          "score": 49.61,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "ABC Capital Bank",
+          "score": 52.36,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "2 distinct source-linked corporate event(s) found in the period"
           ]
         }
       ]
