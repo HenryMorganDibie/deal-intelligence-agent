@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-14T21:29:20Z",
+"generated_at": "2026-12-21T12:17:44Z",
 "sources": [
 "COMESA Competition Commission",
 "Competition Commission of South Africa",
@@ -3950,6 +3950,42 @@
 "date": null,
 "date_basis": null,
 "url": "https://comesacompetition.org/wp-content/uploads/Decision-CL-Financing-KDAC-non-confidential-version-1.pdf",
+"excerpt": "",
+"markets": [
+"BI",
+"CD",
+"DJ",
+"EG",
+"ER",
+"ET",
+"KE",
+"KM",
+"LY",
+"MG",
+"MU",
+"MW",
+"RW",
+"SC",
+"SD",
+"SO",
+"SZ",
+"TN",
+"UG",
+"ZM",
+"ZW"
+]
+},
+{
+"id": "comesa:11196",
+"authority": "COMESA Competition Commission",
+"title": "Panel decision - Non - Confidential",
+"parties": [
+"Non",
+"Confidential"
+],
+"date": null,
+"date_basis": null,
+"url": "https://comesacompetition.org/wp-content/uploads/Panel-decision-Non-Confidential.pdf",
 "excerpt": "",
 "markets": [
 "BI",
@@ -48249,6 +48285,78 @@
 "target": "RADIO AFRICA LIMITED",
 "outcome": "approved_unconditionally",
 "stake_pct": 60.22
+},
+{
+"id": "comesa:11205",
+"authority": "COMESA Competition Commission",
+"title": "Website Notice - Nuvei and Payoneer-57",
+"parties": [
+"Nuvei",
+"Payoneer"
+],
+"date": "2026-12-18",
+"date_basis": "document",
+"url": "https://comesacompetition.org/wp-content/uploads/Website-Notice-Nuvei-and-Payoneer-57.pdf",
+"excerpt": "18 December 2026 CCCC Merger Inquiry Notice No. 57 of 2026 Notice of Inquiry into the Proposed Acquisition by Nuvei Corporation of Payoneer Global Inc. It is hereby notified in terms of Regulation 44(11) of the COMESA Competition and Consumer Protection Regulations (the “CCCPR”) that the COMESA Competition and Consumer Commission (the “CCCC”), after receiving a notification in terms of Regulation ",
+"markets": [
+"BI",
+"CD",
+"DJ",
+"EG",
+"ER",
+"ET",
+"KE",
+"KM",
+"LY",
+"MG",
+"MU",
+"MW",
+"RW",
+"SC",
+"SD",
+"SO",
+"SZ",
+"TN",
+"UG",
+"ZM",
+"ZW"
+]
+},
+{
+"id": "comesa:11198",
+"authority": "COMESA Competition Commission",
+"title": "Website Notice - GEPF GREA ADPM - finalised",
+"parties": [
+"GEPF GREA ADPM",
+"finalised"
+],
+"date": "2026-12-19",
+"date_basis": "document",
+"url": "https://comesacompetition.org/wp-content/uploads/Website-Notice-GEPF-GREA-ADPM-finalised.pdf",
+"excerpt": "19 December 2026 CCCC Merger Inquiry Notice No. 56 of 2026 Notice of Inquiry into the Proposed Acquisition of Gateway Real Estate Africa Ltd and Africa Property Development Managers Ltd by the Government Employees Pension Fund, duly represented by the Public Investment Corporation SOC Limited. It is hereby notified in terms of Regulation 44(11) of the COMESA Competition and Consumer Protection Reg",
+"markets": [
+"BI",
+"CD",
+"DJ",
+"EG",
+"ER",
+"ET",
+"KE",
+"KM",
+"LY",
+"MG",
+"MU",
+"MW",
+"RW",
+"SC",
+"SD",
+"SO",
+"SZ",
+"TN",
+"UG",
+"ZM",
+"ZW"
+]
 }
 ]
 }
