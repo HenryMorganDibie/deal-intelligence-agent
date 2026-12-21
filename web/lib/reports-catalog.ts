@@ -107,6 +107,33 @@ export const REPORTS: ReportEntry[] = [
     ],
   },
   {
+    id: "inclusive-finance-capital-evidence",
+    title: "Where capital reaches African financial service providers: an evidence-graded register",
+    topic: "Africa, financial inclusion and fintech",
+    published: "19 December 2026",
+    version: "Version 1",
+    headline: "$1.34bn counted across 54 deals out of a $2.76bn headline sum of 75 candidate records. 75% debt, five deals 54% of dollars, 15 of 54 countries with a counted deal.",
+    proposal: {
+      label: "Center for Financial Inclusion (prepared, not sent)",
+      path: "/reports/inclusive-finance-capital-evidence",
+      pdf: "/reports/inclusive-finance-capital-evidence-v1.pdf",
+    },
+    standard: { path: "/reports/inclusive-finance-capital-evidence-2026", pdf: "/reports/inclusive-finance-capital-evidence-2026-v1.pdf" },
+    csv: "/reports/inclusive-finance-capital-evidence-v1.csv",
+    files: [
+      "web/components/reports/InclusiveFinanceCapitalReport.tsx",
+      "web/components/InclusionEvidenceRegister.tsx",
+      "web/lib/inclusive-finance-data.ts",
+      "web/app/reports/inclusive-finance-capital-evidence/page.tsx",
+      "web/app/reports/inclusive-finance-capital-evidence-2026/page.tsx",
+    ],
+    notes: [
+      "Adds a customer-segment composition, a country coverage table and a hand-checked flag on each deal to the NESG template.",
+      "Report-level exclusions (old rounds stored with new dates, duplicates, non-providers, unverified records) are disclosed in the register and were not applied to the database.",
+      "The proposal version adds a cover, a status notice, a short context section and a proposed pilot. Nothing has been sent to the counterparty.",
+    ],
+  },
+  {
     id: "nigeria-capital-evidence",
     title: "What Nigeria's disclosed financing can support: an evidence-graded register",
     topic: "Nigeria, all sectors",

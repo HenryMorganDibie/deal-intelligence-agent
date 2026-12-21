@@ -4,7 +4,7 @@ import { C, Frame, OG_SIZE, SITE, ogFonts } from "./og";
 /* Link-preview cards (1200x630) for the published research reports. The figures are fixed with the report, so a card
  * never depends on the API. Proposal pages show a "proposal for discussion" pill and no counterparty name. */
 
-type Kind = "nigeria" | "energy" | "financial-inclusion" | "fund-managers";
+type Kind = "nigeria" | "energy" | "financial-inclusion" | "fund-managers" | "inclusion";
 
 const CARDS: Record<Kind, { title: string; sub: string; version: string; path: string; tiles: [string, string][] }> = {
   "financial-inclusion": {
@@ -20,6 +20,13 @@ const CARDS: Record<Kind, { title: string; sub: string; version: string; path: s
     version: "Version 1, 18 Dec 2026",
     path: "/reports/nigeria-capital-evidence-2026",
     tiles: [["$3.97bn", "counted across 54 deals"], ["$8.13bn", "headline sum of 71 records"], ["90%", "of counted dollars are debt"]],
+  },
+  inclusion: {
+    title: "Inclusive Finance Capital Evidence Report",
+    sub: "What disclosed investment and debt into African financial service providers can support, graded by evidence",
+    version: "Version 1, 19 Dec 2026",
+    path: "/reports/inclusive-finance-capital-evidence-2026",
+    tiles: [["$1.34bn", "counted across 54 deals"], ["$2.76bn", "headline sum of 75 records"], ["75%", "of counted dollars are debt"]],
   },
   energy: {
     title: "African Energy and Infrastructure Capital Flows",
