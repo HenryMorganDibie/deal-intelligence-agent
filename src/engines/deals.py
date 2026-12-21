@@ -660,6 +660,10 @@ _MULTILATERAL_TO_COUNTRY = re.compile(
     r"european\s+investment\s+bank)\s+(?:approves?|grants?|extends?|disburses?|releases?|okays?)\s+"
     r"(?:a\s+)?(?:us\s?\$|\$|€|£|usd\s?)\s?\d[\d.,]*\s?(?:m|bn|b|mn|million|billion)?\s+"
     r"(?:" + "|".join(re.escape(c.name) for c in COUNTRIES) + r")(?:'s|’s|n)?\s+(?:loan|credit|financing|grant)\b")
+_PUBLIC_OFFICIAL = re.compile(r"(?i)\b(?:president|governor|government|govt|minister|tinubu)\b")
+_PUBLIC_CAPEX_COMMITMENT = re.compile(
+    r"(?i)\bcommitt\w*\b.{0,80}\bto\s+(?:revive|rehabilitate|renovate|restore|upgrade|rebuild|reconstruct)\b")
+_PUBLIC_ASSET = re.compile(r"(?i)\b(?:resort|hotel|airport|road|bridge|hospital|stadium|railway|school|port|dam)\b")
 
 
 def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = None) -> Optional[str]:
@@ -674,6 +678,8 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
     # calls the recipient an "aid fund".
     if re.search(r"(?i)\b(?:aid\s+fund|development\s+aid|budget\s+support|eu\s+20\d{2}\s+budget)\b", h):
         return "public aid or budget allocation, not a transaction"
+    if _PUBLIC_OFFICIAL.search(h) and _PUBLIC_CAPEX_COMMITMENT.search(h) and _PUBLIC_ASSET.search(h):
+        return "government capital-spending pledge, not a transaction"
     # A fund launch or target is not a fundraise. Keep it only when the headline reports capital
     # actually raised/committed or a first/final close, rather than a target size or fundraising plan.
     if deal_type == "fund_raise" and re.search(r"(?i)\blaunch(?:es|ed)?\b.{0,100}\bfund\b", h) \
