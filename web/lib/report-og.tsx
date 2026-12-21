@@ -12,7 +12,7 @@ const CARDS: Record<Kind, { title: string; sub: string; version: string; path: s
     sub: "Following disclosed SME-credit facilities to what the public record can, and cannot, prove",
     version: "Version 1, 19 Dec 2026",
     path: "/reports/financial-inclusion-capital-trace-2026",
-    tiles: [["$267M", "across four signed facilities"], ["$207M", "explicitly names SME lending"], ["$60M", "business support, no bank allocation"]],
+    tiles: [["$267M", "across four announcements"], ["$207M", "in three that target SMEs"], ["$15M", "reserved for women and youth firms"]],
   },
   nigeria: {
     title: "Nigeria Capital Evidence Report",

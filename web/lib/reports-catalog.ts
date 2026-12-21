@@ -80,7 +80,7 @@ export const REPORTS: ReportEntry[] = [
     topic: "Nigeria, SME and business-support lending",
     published: "19 December 2026",
     version: "Version 1",
-    headline: "$267M across four signed facilities; $207M explicitly names SME lending, while none of the public announcements reports end-borrower reach.",
+    headline: "$267M across four announcements, $207M in three that target SMEs, $30M of it a guarantee. None reports drawdown or end-borrower reach. Corrected 21 December 2026.",
     proposal: {
       label: "Center for Financial Inclusion at Accion (prepared, not sent)",
       path: "/reports/financial-inclusion-capital-trace",
@@ -102,7 +102,7 @@ export const REPORTS: ReportEntry[] = [
     ],
     notes: [
       "A transaction-level complement to CFI's published discussion of sector funding shifts, not a duplicate of its macro outlook or consumer-protection research.",
-      "Separates explicit SME use-of-proceeds ($207M) from a $60M combined business-support announcement with no bank-level allocation.",
+      "Separates the three announcements that target SMEs ($207M) from the AFD Group announcement, split $30M to each bank. Re-read against each article on 21 December 2026 and corrected: the AfDB package is approved and includes a $30M guarantee.",
       "Public facility announcements do not establish disbursement, end-borrower reach or client outcomes. The proposal is not reviewed or endorsed by CFI or Accion.",
     ],
   },
