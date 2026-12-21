@@ -86,11 +86,11 @@ export const PUBLICATIONS = [
     title: EDUCATION_DEALS_TITLE,
     description: EDUCATION_DEALS_DESCRIPTION,
     publishedAt: "2026-12-21",
-    version: "Version 1",
+    version: "Version 2",
     href: "/reports/nigeria-education-deals-2026",
     pdf: undefined,
     csv: "/reports/nigeria-education-deals-v1.csv",
     previousVersions: [],
-    coverage: "Education-related records in Deal Intelligence's Nigeria financing snapshot",
+    coverage: "Nigerian education companies, financings and expansion signals",
   },
 ] as const;

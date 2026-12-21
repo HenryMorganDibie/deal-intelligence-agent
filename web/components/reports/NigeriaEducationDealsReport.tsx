@@ -2,14 +2,20 @@ import type { ReactNode } from "react";
 import { PublicPage } from "../PublicPage";
 import { Container } from "../primitives";
 import {
-  EDUCATION_ADJACENT_RECORD,
-  EDUCATION_DATABASE_SNAPSHOT,
-  EDUCATION_DEAL_RECORD,
-} from "../../lib/nigeria-education-deals-data";
+  EDU_COMPANIES,
+  EDU_COMPANIES_SET_ASIDE,
+  EDU_DATABASE_FINDINGS,
+  EDU_FINANCINGS,
+  EDU_FINANCINGS_SET_ASIDE,
+  EDU_READ_DATE,
+  EDU_SIGNALS,
+  EDU_SIGNALS_SET_ASIDE,
+  EDU_TOTAL_COUNTED_M,
+} from "../../lib/nigeria-education-register-data";
 
-export const REPORT_TITLE = "Nigeria's education deal evidence: a one-record snapshot";
+export const REPORT_TITLE = "Nigeria's education sector: a register of companies, financings and expansion signals";
 export const REPORT_DESCRIPTION =
-  "An evidence-limited screen of education-related records in Deal Intelligence's frozen Nigeria financing database, with a proposal for a focused market-intelligence pilot.";
+  "A source-linked register of Nigerian education companies, financing transactions and expansion signals, kept as three separate datasets with explicit evidence grades and exclusions.";
 
 const csvPath = "/reports/nigeria-education-deals-v1.csv";
 
@@ -22,191 +28,186 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
   );
 }
 
-function RecordRow({
-  row,
-  decision,
-}: {
-  row: typeof EDUCATION_DEAL_RECORD;
-  decision: string;
-}) {
-  const amount = row.reportedM ? `$${row.reportedM.toLocaleString("en-US")}M` : "Not reported";
-  const counted = row.countedM ? `$${row.countedM.toLocaleString("en-US")}M` : "$0 counted";
-
-  return (
-    <tr>
-      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{row.announced}</td>
-      <td className="px-4 py-3">
-        <p className="font-medium text-[color:var(--text)]">{row.target}</p>
-        <p className="mt-1 text-xs">{row.type} · {row.status}</p>
-      </td>
-      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{amount}</td>
-      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{counted}</td>
-      <td className="max-w-72 px-4 py-3 text-xs leading-5">
-        {decision}
-        <a className="mt-1 block text-verified hover:underline" href={row.article} target="_blank" rel="noopener noreferrer">
-          Open source record
-        </a>
-      </td>
-    </tr>
-  );
+function Src({ href, label }: { href: string; label: string }) {
+  return <a className="text-verified hover:underline" href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
 }
 
-function EvidenceRegister() {
+function Table({ heads, children, min = 880 }: { heads: string[]; children: ReactNode; min?: number }) {
   return (
     <div className="overflow-x-auto rounded-xl border hairline">
-      <table className="w-full min-w-[880px] border-collapse text-left text-sm">
+      <table className="w-full border-collapse text-left text-sm" style={{ minWidth: min }}>
         <thead>
           <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
-            {["Announced", "Record", "Reported USD equivalent", "Database amount counted", "Decision and source"].map((heading) => (
-              <th key={heading} className="px-4 py-3 font-medium">{heading}</th>
-            ))}
+            {heads.map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
           </tr>
         </thead>
-        <tbody>
-          <RecordRow
-            row={EDUCATION_DEAL_RECORD}
-            decision="Included as a reported closed equity financing; the database record lists investors as not named."
-          />
-          <RecordRow
-            row={EDUCATION_ADJACENT_RECORD}
-            decision="Excluded: a government student-loan disbursement, not financing to an enterprise."
-          />
-        </tbody>
+        <tbody className="divide-y divide-[color:var(--line)]">{children}</tbody>
       </table>
     </div>
   );
 }
 
-export function NigeriaEducationDealsReport({
-  variant,
-}: {
-  variant: "proposal" | "standard";
-}) {
+function SetAside({ items }: { items: string[] }) {
+  return (
+    <>
+      <p className="text-[color:var(--text)]"><b>Set aside, and why</b></p>
+      <ul className="list-disc space-y-1.5 pl-5 text-sm">{items.map((i) => <li key={i}>{i}</li>)}</ul>
+    </>
+  );
+}
+
+export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" | "standard" }) {
   const proposal = variant === "proposal";
+  const direct = EDU_COMPANIES.filter((c) => c.grade === "Direct").length;
+  const nameCell = (a: string, b: string) => (
+    <td className="px-4 py-3"><p className="font-medium text-[color:var(--text)]">{a}</p><p className="mt-1 text-xs">{b}</p></td>
+  );
 
   return (
     <PublicPage>
-      <Container className="max-w-4xl pb-24 pt-16 sm:pt-24">
+      <Container className="max-w-5xl pb-24 pt-16 sm:pt-24">
         {proposal && (
           <div className="rounded-2xl border hairline bg-[color:var(--panel)] p-6 sm:p-8">
             <p className="eyebrow">Proposed research collaboration with Opes Venit</p>
             <p className="h2 mt-4 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">A clearer view of Nigeria&apos;s education investment pipeline</p>
             <p className="lede mt-4 max-w-2xl">
-              A focused pilot to expand Deal Intelligence&apos;s source-linked coverage of education companies,
-              financing and expansion signals for investors making long-term decisions in the sector.
+              A focused pilot to extend this register: more companies, more verified transactions and expansion
+              signals, and investor mapping where the public record allows it.
             </p>
             <p role="note" className="mt-6 rounded-lg border border-[color:var(--line-strong)] px-4 py-3 text-xs leading-5 text-[color:var(--muted)]">
               <b className="text-[color:var(--text)]">Status: proposal for discussion.</b> Prepared by Deal Intelligence.
-              Opes Venit has not reviewed, endorsed or approved this proposal; no partnership exists. The underlying
-              findings below come from Deal Intelligence&apos;s frozen Nigeria financing database snapshot.
+              Opes Venit has not reviewed, endorsed or approved this proposal, and no partnership exists.
             </p>
           </div>
         )}
 
-        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Nigeria · Version 1</p>
+        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Nigeria · Version 2</p>
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <p className="lede mt-4 max-w-3xl">
-          What the Deal Intelligence database currently lets us trace about education-related financing in Nigeria —
-          and why this small, public-source sample should be treated as a starting point, not a market estimate.
+          Education investment in Nigeria shows up as expansion, consolidation and operating growth as often as in
+          announced rounds. This register keeps three different data points apart: who operates, who was financed,
+          and who is expanding. Every row links to a page read in full on {EDU_READ_DATE}.
         </p>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>21 December 2026</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Database snapshot</dt><dd>{EDUCATION_DATABASE_SNAPSHOT.frozenAt}</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Coverage window</dt><dd>{EDUCATION_DATABASE_SNAPSHOT.coverageStart}–{EDUCATION_DATABASE_SNAPSHOT.coverageEnd}</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>21 December 2026, version 2 (replaces the one-record snapshot)</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Window</dt><dd>Financings and signals from 1 January 2025 to 21 December 2026</dd></div>
           {proposal && <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Discussion proposal; not endorsed</dd></div>}
         </dl>
 
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          {[
+            [String(EDU_COMPANIES.length), `companies with Nigerian operations; ${direct} stated directly in the source`],
+            [String(EDU_FINANCINGS.length), `financing records: 3 equity rounds worth $${EDU_TOTAL_COUNTED_M.toFixed(1)}M counted, 2 grants not counted`],
+            [String(EDU_SIGNALS.length), "expansion signals, none of them financings"],
+          ].map(([n, l]) => (
+            <div key={l} className="rounded-xl border hairline p-4">
+              <p className="h3 text-[1.75rem] tabular-nums">{n}</p>
+              <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">{l}</p>
+            </div>
+          ))}
+        </div>
+
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
-          <a className="btn" href={csvPath} download>Download the database evidence register (CSV)</a>
-        </p>
-        <p className="mt-2 text-xs text-[color:var(--dim)]">
-          The register is a fixed extract from the Deal Intelligence Nigeria evidence snapshot. Amounts are reported database values, not independently audited disbursements.
+          <a className="btn" href={csvPath} download>Download the register (CSV)</a>
         </p>
 
-        <Part id="question" title="The question: how much education investment is visible in the deal record?">
-          <p>
-            A screen of the frozen Nigeria financing snapshot identified one company-financing record whose source
-            describes an education use case, plus one education-related public disbursement that the database
-            correctly excludes from company-financing totals. The included record is a reported $1.5 million equity
-            round for education-technology company Codar.
-          </p>
-          <p>
-            This is not a census of education activity. It shows what was visible, classified and source-linked in
-            one dated database snapshot. An empty result for a school operator or service provider would not prove
-            that no financing, expansion or investment activity occurred.
-          </p>
-        </Part>
-
-        <Part id="findings" title="Two records; only one is a company financing">
-          <EvidenceRegister />
+        <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">The included signal is narrow.</b> The Codar row records a reported equity financing and an AI-education expansion purpose. It does not disclose named investors in the frozen report extract.</li>
-            <li><b className="text-[color:var(--text)]">Not every education-related amount is a deal.</b> The NELFUND record concerns student-loan money disbursed to UNILAG for eligible students. It is retained as contextual evidence but excluded from enterprise-financing totals.</li>
-            <li><b className="text-[color:var(--text)]">No market-size inference is justified.</b> One included record cannot describe total education investment, private-school financing, school capacity or learner outcomes.</li>
+            <li><b className="text-[color:var(--text)]">Operators are easier to evidence than deals.</b> {EDU_COMPANIES.length} companies are listed with a source; only {EDU_FINANCINGS.length} funding records survived reading, and only 2 of the 3 equity rounds have two sources.</li>
+            <li><b className="text-[color:var(--text)]">Disclosed capital is small.</b> The three counted equity rounds total ${EDU_TOTAL_COUNTED_M.toFixed(1)}M. Counted amounts come only from rounds with a stated figure; a grant ceiling or a naira total is not converted or counted.</li>
+            <li><b className="text-[color:var(--text)]">Expansion is mostly partnerships and accreditation,</b> not new campuses. Eight signals were found, and several are self-published or rest on one outlet.</li>
+            <li><b className="text-[color:var(--text)]">No target was forced.</b> The brief suggested 10 to 20 financings and 10 to 15 expansion signals. The public record supports fewer, so the counts above are what was found.</li>
           </ul>
         </Part>
 
+        <Part id="companies" title={`Register 1: companies with Nigerian operations (${EDU_COMPANIES.length})`}>
+          <p>A profile row says an organisation operates in Nigeria and where the source says so. It says nothing about financing. &quot;Direct&quot; means the source states Nigerian operations; &quot;Listed&quot; means it appears in a Nigerian roundup but the operating detail is thin. Several rows rely on reference sites or roundups, marked in the source column.</p>
+          <Table heads={["Company", "Segment", "Base", "Nigerian operations, as stated", "Grade", "Source"]} min={980}>
+            {EDU_COMPANIES.map((c) => (
+              <tr key={c.name}>
+                {nameCell(c.name, c.what)}
+                <td className="px-4 py-3 text-xs">{c.segment}</td>
+                <td className="px-4 py-3 text-xs">{c.base}</td>
+                <td className="max-w-72 px-4 py-3 text-xs leading-5">{c.evidence}</td>
+                <td className="px-4 py-3 text-xs">{c.grade}</td>
+                <td className="px-4 py-3 text-xs"><Src href={c.source} label={c.publisher} /><p className="mt-1 text-[color:var(--dim)]">{c.kind}</p></td>
+              </tr>
+            ))}
+          </Table>
+          <SetAside items={EDU_COMPANIES_SET_ASIDE} />
+          <p className="text-xs">Segments with no entries: vocational and technical providers, and large school groups outside Lagos. This is a gap in what was found, not evidence that none exist.</p>
+        </Part>
+
+        <Part id="financings" title={`Register 2: financing transactions (${EDU_FINANCINGS.length})`}>
+          <p>A financing is a company receiving capital, stated in a published source. Grants are shown but never added to equity totals. &quot;Weak&quot; means one roundup or organiser source with gaps in the facts.</p>
+          <Table heads={["Date", "Company", "Type", "As reported", "Counted", "Funders", "Evidence", "Source"]} min={1040}>
+            {EDU_FINANCINGS.map((f) => (
+              <tr key={f.company}>
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{f.date}</td>
+                {nameCell(f.company, f.funds)}
+                <td className="px-4 py-3 text-xs">{f.type}</td>
+                <td className="px-4 py-3 text-xs">{f.reported}</td>
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{f.countedM ? `$${f.countedM}M` : "Not counted"}</td>
+                <td className="px-4 py-3 text-xs">{f.investors}</td>
+                <td className="max-w-56 px-4 py-3 text-xs leading-5"><b className="text-[color:var(--text)]">{f.grade}.</b> {f.note}</td>
+                <td className="px-4 py-3 text-xs"><Src href={f.source} label={f.publisher} />{f.second && <><br /><Src href={f.second} label="Second source" /></>}</td>
+              </tr>
+            ))}
+          </Table>
+          <SetAside items={EDU_FINANCINGS_SET_ASIDE} />
+          <p className="text-xs">No qualifying DFI investment, debt facility or acquisition of a Nigerian education company was found in the window. Investor and capital-provider mapping is therefore limited to the names above.</p>
+        </Part>
+
+        <Part id="signals" title={`Register 3: expansion signals (${EDU_SIGNALS.length})`}>
+          <p>A signal is a dated event that is not itself a financing: a partnership, a market entry, a programme launch or a regulatory approval. An MOU is a statement of intent, not a delivered result.</p>
+          <Table heads={["Date", "Organisation", "Type", "Event", "Counterparty and place", "Source"]} min={980}>
+            {EDU_SIGNALS.map((s, i) => (
+              <tr key={`${s.org}-${i}`}>
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{s.date}</td>
+                {nameCell(s.org, s.note)}
+                <td className="px-4 py-3 text-xs">{s.type}</td>
+                <td className="max-w-72 px-4 py-3 text-xs leading-5">{s.what}</td>
+                <td className="px-4 py-3 text-xs">{s.counterparty}<p className="mt-1 text-[color:var(--dim)]">{s.where}</p></td>
+                <td className="px-4 py-3 text-xs"><Src href={s.source} label={s.publisher} /><p className="mt-1 text-[color:var(--dim)]">{s.kind}</p></td>
+              </tr>
+            ))}
+          </Table>
+          <SetAside items={EDU_SIGNALS_SET_ASIDE} />
+        </Part>
+
+        <Part id="database" title="What the Deal Intelligence database held">
+          <p>{EDU_DATABASE_FINDINGS.text}</p>
+          <p className="text-xs">Database snapshot: {EDU_DATABASE_FINDINGS.snapshot}. The prior version of this report covered only the Codar record and one excluded student-loan payout.</p>
+        </Part>
+
         {proposal ? (
-          <Part id="proposal" title="A proposed Opes Venit–Deal Intelligence pilot">
-            <p>
-              A family office active in education needs more than an isolated funding headline: it needs a consistent
-              view of relevant companies, disclosed capital, expansion signals and the limits of each claim. The
-              current database extract makes a useful pilot question visible: can Deal Intelligence build a stronger,
-              repeatable education-sector evidence layer?
-            </p>
+          <Part id="proposal" title="A proposed Opes Venit and Deal Intelligence pilot">
             <ol className="list-decimal space-y-2 pl-5">
-              <li><b className="text-[color:var(--text)]">Define the coverage.</b> Agree which segments matter: school operators, learning technology, education services, and school infrastructure.</li>
-              <li><b className="text-[color:var(--text)]">Build a source-linked register.</b> Track reported transactions and material expansion signals with dates, amounts, parties, source links, status and explicit inclusion/exclusion reasons.</li>
-              <li><b className="text-[color:var(--text)]">Add investor-useful views.</b> Summarise activity by segment, instrument and stage, while separating company financing from student loans, grants, public budgets and unverified announcements.</li>
-              <li><b className="text-[color:var(--text)]">Review a pilot edition together.</b> Opes Venit can help prioritise questions and check whether the resulting view is useful; no confidential portfolio data is needed for an initial public-source pilot.</li>
+              <li><b className="text-[color:var(--text)]">Agree the segments.</b> Choose the parts of education that matter: school operators, learning technology, skills training, education finance.</li>
+              <li><b className="text-[color:var(--text)]">Deepen the register.</b> Target 25 to 40 verified companies, every qualifying financing, and expansion signals, each with source, date, grade and exclusion reason.</li>
+              <li><b className="text-[color:var(--text)]">Map capital providers</b> where the public record names them, and say where it does not.</li>
+              <li><b className="text-[color:var(--text)]">Review a pilot edition together,</b> using public sources only. No confidential portfolio data is needed.</li>
             </ol>
-            <p>
-              <b className="text-[color:var(--text)]">Suggested first step:</b> a short scoping discussion to choose one
-              education segment, the decision the research should inform, and a time-bounded public-source pilot.
-              The output would be a dated standard report and downloadable evidence register, plus an Opes-specific
-              proposal copy if useful. No funding commitment, endorsement or partnership is assumed.
-            </p>
+            <p>No funding commitment, endorsement or partnership is assumed.</p>
           </Part>
         ) : (
           <Part id="next-step" title="A practical next step">
-            <p>
-              A more decision-useful education-investment view would require a repeatable segment definition,
-              systematic source discovery, full source links for each record, and clear separation between company
-              financing and public or student-level funding. This snapshot is a baseline for that work, not its
-              completed output.
-            </p>
+            <p>A fuller register needs primary sources for the weakest rows, the pages that refused automated access read by hand, and a second source for every financing.</p>
           </Part>
         )}
 
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
-            <li>The analysis uses the fixed Nigeria financing snapshot dated {EDUCATION_DATABASE_SNAPSHOT.frozenAt}, covering announcements from {EDUCATION_DATABASE_SNAPSHOT.coverageStart} through {EDUCATION_DATABASE_SNAPSHOT.coverageEnd}.</li>
-            <li>Records were selected for this report because their stored target/source identifies an education use case: Codar&apos;s AI-education financing and NELFUND&apos;s student-loan disbursement to UNILAG.</li>
-            <li>The Codar record is included as reported closed company equity. The database shows an amount of $1.5 million, investors as not named, and two publishers; this report links the primary source retained in the snapshot and does not treat the publisher count as independent verification.</li>
-            <li>The NELFUND entry remains excluded from the company-financing total, consistent with the database decision that a student-loan disbursement is not enterprise financing.</li>
-            <li>This is a small, manually scoped extract, not a comprehensive education-sector query or an estimate of all public, private, philanthropic or household education spending.</li>
+            <li>Sources were found by web search and each cited page was read in full on {EDU_READ_DATE}. Pages that refused automated access were skipped, with no mirrors.</li>
+            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the grade column says which.</li>
+            <li>A company profile, a financing and an expansion signal are never added together. Only equity rounds with a stated USD figure are counted.</li>
+            <li>This is a sample of public information, not a census or an estimate of education spending or investment in Nigeria.</li>
           </ul>
-        </Part>
-
-        <Part id="sources" title="Database records and source links">
-          <ol className="list-decimal space-y-3 pl-5">
-            {[EDUCATION_DEAL_RECORD, EDUCATION_ADJACENT_RECORD].map((row) => (
-              <li key={row.id}>
-                <a className="text-verified hover:underline" href={row.article} target="_blank" rel="noopener noreferrer">
-                  {row.target} · {row.announced}
-                </a>
-                <span> · Deal Intelligence record {row.id}; {row.note || row.status}.</span>
-              </li>
-            ))}
-          </ol>
-          <p className="text-xs text-[color:var(--dim)]">
-            Snapshot source file: <code>{EDUCATION_DATABASE_SNAPSHOT.sourceFile}</code>. The CSV preserves the database IDs and source URLs for reuse.
-          </p>
         </Part>
 
         <section className="border-t hairline pt-8">
           <p className="text-xs leading-5 text-[color:var(--dim)]">
-            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1, prepared 21 December 2026.
+            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 2, prepared 21 December 2026.
             {proposal && " Proposal status: for discussion only; not reviewed or endorsed by Opes Venit."}
           </p>
         </section>
