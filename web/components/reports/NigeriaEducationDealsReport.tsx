@@ -4,6 +4,8 @@ import { Container } from "../primitives";
 import {
   EDU_COMPANIES,
   EDU_COMPANIES_SET_ASIDE,
+  EDU_COUNTED_RAISES,
+  operatorOf,
   EDU_DATABASE_FINDINGS,
   EDU_FINANCINGS,
   EDU_FINANCINGS_SET_ASIDE,
@@ -97,7 +99,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           {[
             [String(EDU_COMPANIES.length), `companies with Nigerian operations; ${direct} stated directly in the source`],
-            [String(EDU_FINANCINGS.length), `financing records: 3 equity rounds worth $${EDU_TOTAL_COUNTED_M.toFixed(1)}M counted, 2 grants not counted`],
+            [String(EDU_FINANCINGS.length), `financing records: ${EDU_COUNTED_RAISES} disclosed raises worth $${EDU_TOTAL_COUNTED_M.toFixed(1)}M counted; 1 raise and 2 grants not counted`],
             [String(EDU_SIGNALS.length), "expansion signals, none of them financings"],
           ].map(([n, l]) => (
             <div key={l} className="rounded-xl border hairline p-4">
@@ -113,23 +115,23 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
 
         <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">Operators are easier to evidence than deals.</b> {EDU_COMPANIES.length} companies are listed with a source; only {EDU_FINANCINGS.length} funding records survived reading, and only 2 of the 3 equity rounds have two sources.</li>
-            <li><b className="text-[color:var(--text)]">Disclosed capital is small.</b> The three counted equity rounds total ${EDU_TOTAL_COUNTED_M.toFixed(1)}M. Counted amounts come only from rounds with a stated figure; a grant ceiling or a naira total is not converted or counted.</li>
+            <li><b className="text-[color:var(--text)]">Operators are easier to evidence than deals.</b> {EDU_COMPANIES.length} companies are listed with a source; only {EDU_FINANCINGS.length} funding records survived reading, and two of them have two sources.</li>
+            <li><b className="text-[color:var(--text)]">Disclosed capital is small.</b> The {EDU_COUNTED_RAISES} counted raises total ${EDU_TOTAL_COUNTED_M.toFixed(1)}M. A raise is counted only when the source states a USD figure and places the company in Nigeria. Tuteria ($2.6M) is shown but not counted, because no source read states a Nigerian location. A grant ceiling or a naira total is not converted or counted.</li>
             <li><b className="text-[color:var(--text)]">Expansion is mostly partnerships and accreditation,</b> not new campuses. Eight signals were found, and several are self-published or rest on one outlet.</li>
             <li><b className="text-[color:var(--text)]">No target was forced.</b> The brief suggested 10 to 20 financings and 10 to 15 expansion signals. The public record supports fewer, so the counts above are what was found.</li>
           </ul>
         </Part>
 
         <Part id="companies" title={`Register 1: companies with Nigerian operations (${EDU_COMPANIES.length})`}>
-          <p>A profile row says an organisation operates in Nigeria and where the source says so. It says nothing about financing. &quot;Direct&quot; means the source states Nigerian operations; &quot;Listed&quot; means it appears in a Nigerian roundup but the operating detail is thin. Several rows rely on reference sites or roundups, marked in the source column.</p>
-          <Table heads={["Company", "Segment", "Base", "Nigerian operations, as stated", "Grade", "Source"]} min={980}>
+          <p>A profile row says an organisation operates in Nigeria and where the source says so. It says nothing about financing. &quot;Direct&quot; means the source states Nigerian operations; &quot;Listed&quot; means it appears in a Nigerian roundup but the operating detail is thin. Several rows rely on reference sites or roundups, marked in the source column. The operator type separates venture-backed companies from non-profit school trusts, church-owned universities and publishers, which are not investable in the same way.</p>
+          <Table heads={["Company", "Operator type", "Base", "Nigerian operations, as stated", "Grade", "Source"]} min={980}>
             {EDU_COMPANIES.map((c) => (
               <tr key={c.name}>
                 {nameCell(c.name, c.what)}
-                <td className="px-4 py-3 text-xs">{c.segment}</td>
+                <td className="px-4 py-3 text-xs">{operatorOf(c)}</td>
                 <td className="px-4 py-3 text-xs">{c.base}</td>
                 <td className="max-w-72 px-4 py-3 text-xs leading-5">{c.evidence}</td>
-                <td className="px-4 py-3 text-xs">{c.grade}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-xs">{c.grade}</td>
                 <td className="px-4 py-3 text-xs"><Src href={c.source} label={c.publisher} /><p className="mt-1 text-[color:var(--dim)]">{c.kind}</p></td>
               </tr>
             ))}
@@ -155,7 +157,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
             ))}
           </Table>
           <SetAside items={EDU_FINANCINGS_SET_ASIDE} />
-          <p className="text-xs">No qualifying DFI investment, debt facility or acquisition of a Nigerian education company was found in the window. Investor and capital-provider mapping is therefore limited to the names above.</p>
+          <p className="text-xs">These searches found no qualifying DFI investment, debt facility or acquisition of a Nigerian education company in the window. That is a search result, not proof that none exists. Investor and capital-provider mapping is limited to the names above.</p>
         </Part>
 
         <Part id="signals" title={`Register 3: expansion signals (${EDU_SIGNALS.length})`}>
@@ -199,8 +201,8 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
             <li>Sources were found by web search and each cited page was read in full on {EDU_READ_DATE}. Pages that refused automated access were skipped, with no mirrors.</li>
-            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the grade column says which.</li>
-            <li>A company profile, a financing and an expansion signal are never added together. Only equity rounds with a stated USD figure are counted.</li>
+            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the grade column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare).</li>
+            <li>A company profile, a financing and an expansion signal are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted; the instrument is not always stated, which the type column shows.</li>
             <li>This is a sample of public information, not a census or an estimate of education spending or investment in Nigeria.</li>
           </ul>
         </Part>

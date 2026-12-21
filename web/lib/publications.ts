@@ -88,7 +88,7 @@ export const PUBLICATIONS = [
     publishedAt: "2026-12-21",
     version: "Version 2",
     href: "/reports/nigeria-education-deals-2026",
-    pdf: undefined,
+    pdf: "/reports/nigeria-education-deals-2026-v2.pdf",
     csv: "/reports/nigeria-education-deals-v1.csv",
     previousVersions: [],
     coverage: "Nigerian education companies, financings and expansion signals",
