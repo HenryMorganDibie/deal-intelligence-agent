@@ -134,3 +134,14 @@ def test_site_archive_pages_are_not_deals():
     assert deal_quality.review({"headline": "Category Archives: Banking", "deal_type": "acquisition"})
     assert deal_quality.review({"headline": "Access Bank acquires Archives Ltd", "deal_type": "acquisition",
                                 "target": "Archives Ltd", "buyer": "Access Bank"}) is None
+
+
+def test_junk_investor_strings_are_cleaned_and_real_ones_kept():
+    from src.engines.deals import drop_investor_fragments
+    got = drop_investor_fragments(["IFC", "Mn", "000", "IFC. African E-Commerce Giant Jumia", "Agric. & Environment: Museveni",
+                                   "Japanese Lenders", "Partech. Happy Pay", "Acme Capital Inc. Fund", "Madica",
+                                   "Standard Bank", "World Bank", "QED Investors", "Equity Bank", "Togo. Nigerian",
+                                   "Ghana: British International Investment", "U.S. International Development Finance Corporation (DFC)"])
+    assert got == ["IFC", "Partech", "Acme Capital Inc. Fund", "Madica", "Standard Bank", "World Bank", "QED Investors",
+                   "Equity Bank", "British International Investment",
+                   "U.S. International Development Finance Corporation (DFC)"]

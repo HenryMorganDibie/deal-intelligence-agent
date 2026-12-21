@@ -1733,9 +1733,48 @@ def _not_a_party(name: Optional[str]) -> bool:
     return bool(_PROSE_PARTY.search(n) or _AMOUNT_AS_NAME.match(n) or re.fullmatch(r"[\d.,]+\s*%", n))   # "85%"
 
 
+# An investor string that is a clipped amount unit ("Mn", "000"), a section label ("Agric. & Environment: Museveni"),
+# a sentence tail glued on ("IFC. African E-Commerce Giant Jumia") or a bare descriptor ("Japanese Lenders") names no
+# party. The record keeps its real investors.
+_ABBREV_BEFORE_STOP = {"inc", "ltd", "llc", "plc", "corp", "co", "st", "dr", "mr", "mrs", "ms", "no", "jr", "sr", "bv", "sa", "ag"}
+_JUNK_INVESTOR = re.compile(r"(?i)^(?:mn|bn|m|b|k|0+)$|^\W|^(?:(?:japanese|indian|chinese|other|existing|new|local|foreign|regional|"
+                            r"european|african|several|various|international|private|institutional)\s+)?(?:lenders|investors|banks|backers|participants)$")
+
+
+def clean_investor(name: str) -> Optional[str]:
+    """The party an investor string names, or None when it names none. A sentence tail glued after a full stop
+    ("Partech. Happy Pay") is cut back to the firm before it; "Ghana: British International Investment" loses its
+    country label; an amount unit ("Mn"), a section label or a bare descriptor ("Japanese Lenders") is dropped."""
+    n = name.strip()
+    if _JUNK_INVESTOR.search(n):
+        return None
+    if ": " in n:
+        head, _, tail = n.partition(": ")
+        if not (countries_in_text(head) and len(head.split()) <= 2 and tail.strip()):
+            return None
+        n = tail.strip()
+    for m in re.finditer(r"([\w&.'’ -]+?)\.\s+(?=[A-Z])", n):
+        last = re.split(r"\s+", m.group(1).strip())[-1].lower().rstrip(".")
+        if len(last.replace(".", "")) <= 1 or "." in last or last in _ABBREV_BEFORE_STOP:
+            continue
+        head = n[:m.end(1)].strip()
+        if not head or len(head.split()) > 5 or countries_in_text(head) or _JUNK_INVESTOR.search(head):
+            return None
+        return head
+    return n
+
+
 def drop_investor_fragments(names: list) -> list:
     """An investor string that is another listed investor's name plus a stray word or two ("Visa Makes" beside "Visa")
     is a clipped sentence, not a party. It is dropped and the record kept, because the named investor is real."""
+    cleaned, seen = [], set()
+    for n in names:
+        c = clean_investor(n) if isinstance(n, str) else n
+        if c is None or (isinstance(c, str) and c.lower() in seen):
+            continue
+        seen.add(c.lower() if isinstance(c, str) else c)
+        cleaned.append(c)
+    names = cleaned
     clean = [normalise_name(n).split() for n in names if isinstance(n, str) and n.strip() and not _not_a_party(n)]
     kept = []
     for n in names:
