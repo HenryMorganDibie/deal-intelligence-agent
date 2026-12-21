@@ -1,0 +1,218 @@
+import type { ReactNode } from "react";
+import { PublicPage } from "../PublicPage";
+import { Container } from "../primitives";
+import {
+  CE_COUNTED_RAISES,
+  CE_FINANCINGS,
+  CE_FINANCINGS_SET_ASIDE,
+  CE_OUR_DATABASE,
+  CE_OWNERSHIP,
+  CE_OWNERSHIP_SET_ASIDE,
+  CE_READ_DATE,
+  CE_THEIR_DATABASE,
+  CE_TOTAL_COUNTED_M,
+} from "../../lib/creative-economy-register-data";
+
+export const REPORT_TITLE = "Africa's creative economy: a graded register of financings and ownership changes";
+export const REPORT_DESCRIPTION =
+  "A source-linked register of capital transactions in African music, film, media, ticketing and gaming, with an evidence grade on every row and explicit rules for what is and is not counted.";
+
+const csvPath = "/reports/african-creative-economy-register-v1.csv";
+
+function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t hairline py-10">
+      <h2 id={`${id}-title`} className="h3 text-[1.375rem]">{title}</h2>
+      <div className="mt-4 space-y-4 text-[0.9375rem] leading-relaxed text-[color:var(--muted)]">{children}</div>
+    </section>
+  );
+}
+
+function Src({ href, label }: { href: string; label: string }) {
+  return <a className="text-verified hover:underline" href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
+}
+
+function Table({ heads, children, min = 880 }: { heads: string[]; children: ReactNode; min?: number }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border hairline">
+      <table className="w-full border-collapse text-left text-sm" style={{ minWidth: min }}>
+        <thead>
+          <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
+            {heads.map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[color:var(--line)]">{children}</tbody>
+      </table>
+    </div>
+  );
+}
+
+function SetAside({ items }: { items: string[] }) {
+  return (
+    <>
+      <p className="text-[color:var(--text)]"><b>Set aside, and why</b></p>
+      <ul className="list-disc space-y-1.5 pl-5 text-sm">{items.map((i) => <li key={i}>{i}</li>)}</ul>
+    </>
+  );
+}
+
+export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal" | "standard" }) {
+  const proposal = variant === "proposal";
+  const t = CE_THEIR_DATABASE;
+  const nameCell = (a: string, b: string) => (
+    <td className="px-4 py-3"><p className="font-medium text-[color:var(--text)]">{a}</p><p className="mt-1 text-xs">{b}</p></td>
+  );
+
+  return (
+    <PublicPage>
+      <Container className="max-w-5xl pb-24 pt-16 sm:pt-24">
+        {proposal && (
+          <div className="rounded-2xl border hairline bg-[color:var(--panel)] p-6 sm:p-8">
+            <p className="eyebrow">Proposed collaboration with Communiqué</p>
+            <p className="h2 mt-4 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">An evidence layer for the creative economy&apos;s capital record</p>
+            <p className="lede mt-4 max-w-2xl">
+              A pilot in which Deal Intelligence supplies source-linked, graded transaction records that sit beside
+              your public database, and the two teams agree whether a joint report or a data arrangement is worth
+              building.
+            </p>
+            <p role="note" className="mt-6 rounded-lg border border-[color:var(--line-strong)] px-4 py-3 text-xs leading-5 text-[color:var(--muted)]">
+              <b className="text-[color:var(--text)]">Status: proposal for discussion.</b> Prepared by Deal Intelligence.
+              Communiqué has not reviewed, endorsed or approved this proposal, and no partnership exists. Any commercial
+              terms are for the two parties to agree; none are assumed here.
+            </p>
+          </div>
+        )}
+
+        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Africa · Version 1</p>
+        <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
+        <p className="lede mt-4 max-w-3xl">
+          Most public tallies of creative-economy capital mix announced and completed deals, grants and fund targets,
+          and do not say how each row was checked. This register keeps financings and ownership changes apart, grades
+          every row by how many sources agree, and says why each uncounted row is uncounted. Every row links to a page
+          read in full on {CE_READ_DATE}.
+        </p>
+        <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>21 December 2026, version 1</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Window</dt><dd>1 January 2025 to 21 December 2026</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Segments</dt><dd>Music, film and television, media, ticketing, gaming, creator platforms</dd></div>
+          {proposal && <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Discussion proposal; not endorsed</dd></div>}
+        </dl>
+
+        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          {[
+            [String(CE_FINANCINGS.length), `financing records: ${CE_COUNTED_RAISES} disclosed raises worth $${CE_TOTAL_COUNTED_M.toFixed(1)}M counted; the rest have no amount, a ceiling, a grant or a conflict`],
+            [String(CE_OWNERSHIP.length), "ownership changes, none with a disclosed price counted"],
+            [`${CE_OUR_DATABASE.held} of ${CE_OUR_DATABASE.of}`, "records already held by the Deal Intelligence database; the rest came from manual reading"],
+          ].map(([n, l]) => (
+            <div key={l} className="rounded-xl border hairline p-4">
+              <p className="h3 text-[1.75rem] tabular-nums">{n}</p>
+              <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">{l}</p>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
+          <a className="btn" href={csvPath} download>Download the register (CSV)</a>
+        </p>
+
+        <Part id="finding" title="What the evidence supports">
+          <ul className="list-disc space-y-2 pl-5">
+            <li><b className="text-[color:var(--text)]">Disclosed capital is small and early-stage.</b> The {CE_COUNTED_RAISES} counted raises are pre-seed and seed rounds, from $0.4M to $1.4M, totalling ${CE_TOTAL_COUNTED_M.toFixed(1)}M. A raise is counted only when a source states a USD figure and an African location.</li>
+            <li><b className="text-[color:var(--text)]">Most records carry no amount.</b> Of {CE_FINANCINGS.length} financings, {CE_FINANCINGS.filter((f) => /undisclosed/i.test(f.reported)).length} state none, and ceilings and grants are never added to totals. Undisclosed is not zero.</li>
+            <li><b className="text-[color:var(--text)]">Ownership change is where the larger movements are,</b> mainly in broadcast and print, and almost none of it carries a disclosed price.</li>
+            <li><b className="text-[color:var(--text)]">Single-source rows are common.</b> {CE_FINANCINGS.filter((f) => f.grade !== "Two sources").length + CE_OWNERSHIP.filter((f) => f.grade !== "Two sources").length} of {CE_FINANCINGS.length + CE_OWNERSHIP.length} rows rest on one source or on sources that conflict, and are labelled that way.</li>
+            <li><b className="text-[color:var(--text)]">No target was forced.</b> The window held far more announcements than survived reading in full; this is what could be verified, not a census.</li>
+          </ul>
+        </Part>
+
+        <Part id="financings" title={`Register 1: financings (${CE_FINANCINGS.length})`}>
+          <p>A financing is a company receiving capital, stated in a published source. Grants and fund commitments are shown, never added to raise totals. &quot;Counted&quot; means a stated USD figure and an African location in the sources read.</p>
+          <Table heads={["Date", "Company", "Type", "As reported", "Counted", "Funders", "Evidence", "Source"]} min={1040}>
+            {CE_FINANCINGS.map((f) => (
+              <tr key={f.company}>
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{f.date}</td>
+                {nameCell(f.company, `${f.base}. ${f.funds}`)}
+                <td className="px-4 py-3 text-xs">{f.type}</td>
+                <td className="px-4 py-3 text-xs">{f.reported}</td>
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{f.countedM ? `$${f.countedM}M` : "Not counted"}</td>
+                <td className="px-4 py-3 text-xs">{f.funders}</td>
+                <td className="max-w-56 px-4 py-3 text-xs leading-5"><b className="text-[color:var(--text)]">{f.grade}.</b> {f.note}</td>
+                <td className="px-4 py-3 text-xs"><Src href={f.source} label={f.publisher} />{f.second && <><br /><Src href={f.second} label="Second source" /></>}</td>
+              </tr>
+            ))}
+          </Table>
+          <SetAside items={CE_FINANCINGS_SET_ASIDE} />
+          <p className="text-xs">Podcasts, esports organisers, fashion and design brands and live-event promoters returned no verified in-window records. That is a search result, not proof that none exist.</p>
+        </Part>
+
+        <Part id="ownership" title={`Register 2: ownership changes (${CE_OWNERSHIP.length})`}>
+          <p>An ownership change is an acquisition or stake purchase. Prices are rarely disclosed, and none is added to the raise totals above.</p>
+          <Table heads={["Date", "Target", "Acquirer", "As reported", "Status", "Evidence", "Source"]} min={1000}>
+            {CE_OWNERSHIP.map((o) => (
+              <tr key={o.target}>
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{o.date}</td>
+                {nameCell(o.target, `${o.base}. ${o.segment}`)}
+                <td className="px-4 py-3 text-xs">{o.acquirer}</td>
+                <td className="px-4 py-3 text-xs">{o.reported}</td>
+                <td className="px-4 py-3 text-xs">{o.status}</td>
+                <td className="max-w-56 px-4 py-3 text-xs leading-5"><b className="text-[color:var(--text)]">{o.grade}.</b> {o.note}</td>
+                <td className="px-4 py-3 text-xs"><Src href={o.source} label={o.publisher} />{o.second && <><br /><Src href={o.second} label="Second source" /></>}</td>
+              </tr>
+            ))}
+          </Table>
+          <SetAside items={CE_OWNERSHIP_SET_ASIDE} />
+        </Part>
+
+        <Part id="context" title="How this relates to the public Africa Creative Economy Database">
+          <p>
+            Communiqué publishes a free database of the sector ({t.snapshot}). Its own figures, as shown on its
+            public page: {t.organisations.toLocaleString("en-GB")} organisations, {t.providers} capital providers and{" "}
+            {t.transactions} documented transactions. Of those, {t.grants} are grants (${t.grantsM}M where valued), {t.completedInvestments} are completed
+            investments ({t.completedInvestmentsWithValue} with a reviewed value, ${t.completedInvestmentsM}M), {t.debt} are debt, {t.acquisitions} are acquisitions
+            and {t.announced} are announced investments. It reports {t.undisclosed} as undisclosed, {t.pending} pending review and {t.excluded} excluded,
+            and states that announced is not completed and undisclosed is not zero. Those are good rules, and this register follows the same ones.
+          </p>
+          <p>
+            Overlap is visible: three of the five recent transactions on their page (Rise of Fearless, Vibe Jungle and
+            the Google Play fund) are also in this register. This register has not been matched name by name against the
+            full database, so it makes no claim about which of these records are or are not already there.
+          </p>
+          <p>{CE_OUR_DATABASE.text}</p>
+        </Part>
+
+        {proposal ? (
+          <Part id="proposal" title="A proposed pilot">
+            <ol className="list-decimal space-y-2 pl-5">
+              <li><b className="text-[color:var(--text)]">Match the two records.</b> Compare this register with the public database, name by name, and list what each holds that the other does not.</li>
+              <li><b className="text-[color:var(--text)]">Agree an evidence grade.</b> Decide whether a source-count grade and a reason for every uncounted row would be useful beside your existing reviewed values.</li>
+              <li><b className="text-[color:var(--text)]">Pick one output.</b> For example a joint, co-branded capital report, a recurring verified-transactions feed, or contributions through your existing submission route.</li>
+              <li><b className="text-[color:var(--text)]">Discuss commercial terms last.</b> If a joint report or data arrangement is worth doing, the parties decide whether any referral, revenue-share or licence terms apply. No rate is proposed or assumed here, and any agreement would need legal review.</li>
+            </ol>
+            <p>No funding commitment, endorsement or partnership is assumed.</p>
+          </Part>
+        ) : (
+          <Part id="next-step" title="A practical next step">
+            <p>A fuller register needs a second source for every single-source row, primary releases for the weakest ones, the pages that refused automated access read by hand, and a name-by-name match against public databases.</p>
+          </Part>
+        )}
+
+        <Part id="method" title="Method and limitations">
+          <ul className="list-disc space-y-2 pl-5">
+            <li>Sources were found by web search and each cited page was read in full on {CE_READ_DATE}. Pages that refused automated access were skipped, with no mirrors. Search snippets alone were never used as evidence.</li>
+            <li>Segments were searched separately (music, live events and ticketing; film, television and media; gaming, creators and digital content). Coverage of 2025 is thinner than 2026.</li>
+            <li>A financing and an ownership change are never added together. Only raises with a stated USD figure and an African location are counted; the instrument is not always stated, which the type column shows. Some dates come from article headers or URLs, and conflicts are shown.</li>
+            <li>Several rows come from a single trade-press article or an investor release; none was independently re-read a second time. The evidence column says which.</li>
+            <li>This is a sample of public information, not a census or an estimate of the size of the creative economy.</li>
+          </ul>
+        </Part>
+
+        <section className="border-t hairline pt-8">
+          <p className="text-xs leading-5 text-[color:var(--dim)]">
+            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1, prepared 21 December 2026.
+            {proposal && " Proposal status: for discussion only; not reviewed or endorsed by Communiqué."}
+          </p>
+        </section>
+      </Container>
+    </PublicPage>
+  );
+}

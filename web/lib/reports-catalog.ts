@@ -211,6 +211,36 @@ export const REPORTS: ReportEntry[] = [
       "The Opes Venit proposal is for discussion only, not sent, reviewed or endorsed.",
     ],
   },
+  {
+    id: "african-creative-economy-register",
+    title: "Africa's creative economy: a graded register of financings and ownership changes",
+    topic: "African music, film, media, ticketing and gaming capital transactions",
+    published: "21 December 2026",
+    version: "Version 1",
+    headline: "12 financing records (4 disclosed raises worth $3.3M counted; the rest have no amount, a ceiling, a grant or a conflict) and 6 ownership changes, graded by source count.",
+    proposal: {
+      label: "Communique (prepared, not sent)",
+      path: "/reports/african-creative-economy-register",
+      pdf: "/reports/african-creative-economy-register-communique-v1.pdf",
+    },
+    standard: { path: "/reports/african-creative-economy-register-2026", pdf: "/reports/african-creative-economy-register-2026-v1.pdf" },
+    csv: "/reports/african-creative-economy-register-v1.csv",
+    files: [
+      "web/components/reports/CreativeEconomyRegisterReport.tsx",
+      "web/lib/creative-economy-register-data.ts",
+      "web/app/reports/african-creative-economy-register/page.tsx",
+      "web/app/reports/african-creative-economy-register-2026/page.tsx",
+      "web/public/reports/african-creative-economy-register-v1.csv",
+      "web/public/reports/african-creative-economy-register-2026-v1.pdf",
+      "web/public/reports/african-creative-economy-register-communique-v1.pdf",
+    ],
+    notes: [
+      "Built from fresh reading on 21 December 2026 by three segment searches; every row links to a page read in full. Pages that refused automated access were skipped, with no mirrors.",
+      "Financings and ownership changes are separate registers and never added together. Only raises with a stated USD figure and an African location are counted; ceilings, grants and conflicting amounts are shown but not counted.",
+      "Quotes Communique's own public database figures (snapshot of 20 December 2026) and states plainly that no name-by-name match was done.",
+      "The Communique proposal is for discussion only, not sent, reviewed or endorsed. It proposes no commission rate.",
+    ],
+  },
 ];
 
 export const REPORT_RECIPE = [
