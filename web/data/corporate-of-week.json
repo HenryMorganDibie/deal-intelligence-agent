@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T12:06:59.322610+00:00",
+  "updated_at": "2026-12-21T17:05:27.264877+00:00",
   "current": {
     "company": "NCC Threatens Telecom",
     "company_url": "/companies?name=NCC%20Threatens%20Telecom",
@@ -32,7 +32,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-12-14",
     "period_end": "2026-12-20",
-    "selected_at": "2026-12-21T12:06:59.319408+00:00",
+    "selected_at": "2026-12-21T17:05:27.261335+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -66,7 +66,41 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-14",
         "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T12:06:59.319408+00:00",
+        "selected_at": "2026-12-21T17:05:27.261335+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Botala Energy",
+        "company_url": "/companies?name=Botala%20Energy",
+        "headline": "Botala Energy Appoints Kris Martinick as Managing Director Amid Board Restructuring for Serowe CBM Project",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "BW",
+        "sector": "energy",
+        "announced": "2026-12-20",
+        "score": 48.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Kalkine Media",
+            "title": "Botala Energy Appoints Kris Martinick as Managing Director Amid Board Restructuring for Serowe CBM Project",
+            "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaFppdW9JX2FpczRSSFZ1QmdqLXBIcU1fOGE4U29ZUFlLVE80RGI1UXFyeWJ0NVdFS1hSTldDQ24wVjk1ZWk5QmJuTGI5ZjlRS21xdHVjQ2g5V3hSN3BSSXlfU285M1hxWG9NbTBzLVVMdVlYOUpMVGl0TG4taUpEOFFQdDR6bEJib3R3dVMtTFFKN0xSeklUQjhGc3BqUkk0Q0xvN3lRVHpuSkxWRFRZSVQ3cXA4bEh5emNpNDZ5eHMybVFEa0tiVlpzWnBQMDdOTWNlTms5aHFHQ09femdSbmVJcVFiejN5?oc=5",
+            "date": "2026-12-20",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-14",
+        "period_end": "2026-12-20",
+        "selected_at": "2026-12-21T17:05:27.261335+00:00",
         "selection_version": 6
       },
       {
@@ -100,7 +134,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-14",
         "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T12:06:59.319408+00:00",
+        "selected_at": "2026-12-21T17:05:27.261335+00:00",
         "selection_version": 6
       },
       {
@@ -134,7 +168,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-14",
         "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T12:06:59.319408+00:00",
+        "selected_at": "2026-12-21T17:05:27.261335+00:00",
         "selection_version": 6
       },
       {
@@ -168,45 +202,20 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-14",
         "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T12:06:59.319408+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Marsa Maroc",
-        "company_url": "/companies?name=Marsa%20Maroc",
-        "headline": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
-        "deal_type": "insider_activity",
-        "amount_usd": null,
-        "country": "MA",
-        "sector": null,
-        "announced": "2026-12-18",
-        "score": 45.64,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Boursenews.ma",
-            "title": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
-            "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOWxBMHJkRmR0SmNTaEMybkZJQnJHNWlWdmVyVzdsS0l2Tjl0SS1kMjBVUGtISGEtbjBkNkVLY2lvbUtvOGRKTmtqODNmZkI0ZGlybjh2T3J1VVMwN1BWYWQ3QzNyLUdfSmYwNEFMcTlUaE9FRFNVNlBFQl96RUJfOVdrazd4TTQ?oc=5",
-            "date": "2026-12-18",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-14",
-        "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T12:06:59.319408+00:00",
+        "selected_at": "2026-12-21T17:05:27.261335+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
+      {
+        "company": "Marsa Maroc",
+        "score": 45.64,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
       {
         "company": "BMCI",
         "score": 54.11,
@@ -223,15 +232,6 @@
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
           "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "ABC Capital Bank",
-        "score": 52.36,
-        "reasons": [
-          "Corporate signal: distressed asset",
-          "Event rule confidence: 0.95",
-          "2 distinct source-linked corporate event(s) found in the period"
         ]
       }
     ]
@@ -12720,7 +12720,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-12-14",
       "period_end": "2026-12-20",
-      "selected_at": "2026-12-21T12:06:59.319408+00:00",
+      "selected_at": "2026-12-21T17:05:27.261335+00:00",
       "selection_version": 6,
       "companies": [
         {
@@ -12754,7 +12754,41 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-14",
           "period_end": "2026-12-20",
-          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selected_at": "2026-12-21T17:05:27.261335+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Botala Energy",
+          "company_url": "/companies?name=Botala%20Energy",
+          "headline": "Botala Energy Appoints Kris Martinick as Managing Director Amid Board Restructuring for Serowe CBM Project",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "BW",
+          "sector": "energy",
+          "announced": "2026-12-20",
+          "score": 48.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Kalkine Media",
+              "title": "Botala Energy Appoints Kris Martinick as Managing Director Amid Board Restructuring for Serowe CBM Project",
+              "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaFppdW9JX2FpczRSSFZ1QmdqLXBIcU1fOGE4U29ZUFlLVE80RGI1UXFyeWJ0NVdFS1hSTldDQ24wVjk1ZWk5QmJuTGI5ZjlRS21xdHVjQ2g5V3hSN3BSSXlfU285M1hxWG9NbTBzLVVMdVlYOUpMVGl0TG4taUpEOFFQdDR6bEJib3R3dVMtTFFKN0xSeklUQjhGc3BqUkk0Q0xvN3lRVHpuSkxWRFRZSVQ3cXA4bEh5emNpNDZ5eHMybVFEa0tiVlpzWnBQMDdOTWNlTms5aHFHQ09femdSbmVJcVFiejN5?oc=5",
+              "date": "2026-12-20",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-14",
+          "period_end": "2026-12-20",
+          "selected_at": "2026-12-21T17:05:27.261335+00:00",
           "selection_version": 6
         },
         {
@@ -12788,7 +12822,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-14",
           "period_end": "2026-12-20",
-          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selected_at": "2026-12-21T17:05:27.261335+00:00",
           "selection_version": 6
         },
         {
@@ -12822,7 +12856,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-14",
           "period_end": "2026-12-20",
-          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selected_at": "2026-12-21T17:05:27.261335+00:00",
           "selection_version": 6
         },
         {
@@ -12856,45 +12890,20 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-14",
           "period_end": "2026-12-20",
-          "selected_at": "2026-12-21T12:06:59.319408+00:00",
-          "selection_version": 6
-        },
-        {
-          "company": "Marsa Maroc",
-          "company_url": "/companies?name=Marsa%20Maroc",
-          "headline": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
-          "deal_type": "insider_activity",
-          "amount_usd": null,
-          "country": "MA",
-          "sector": null,
-          "announced": "2026-12-18",
-          "score": 45.64,
-          "independent_stories": 1,
-          "transaction_records": 0,
-          "related_events": 1,
-          "reasons": [
-            "Corporate signal: insider activity",
-            "Event rule confidence: 0.75",
-            "1 distinct source-linked corporate event(s) found in the period",
-            "Selected from corporate-event monitoring, not the transaction headline feed"
-          ],
-          "sources": [
-            {
-              "publisher": "Boursenews.ma",
-              "title": "Marsa Maroc : TMSA franchit le seuil de 50% du capital",
-              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOWxBMHJkRmR0SmNTaEMybkZJQnJHNWlWdmVyVzdsS0l2Tjl0SS1kMjBVUGtISGEtbjBkNkVLY2lvbUtvOGRKTmtqODNmZkI0ZGlybjh2T3J1VVMwN1BWYWQ3QzNyLUdfSmYwNEFMcTlUaE9FRFNVNlBFQl96RUJfOVdrazd4TTQ?oc=5",
-              "date": "2026-12-18",
-              "kind": "corporate_event"
-            }
-          ],
-          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-          "period_start": "2026-12-14",
-          "period_end": "2026-12-20",
-          "selected_at": "2026-12-21T12:06:59.319408+00:00",
+          "selected_at": "2026-12-21T17:05:27.261335+00:00",
           "selection_version": 6
         }
       ],
       "runner_ups": [
+        {
+          "company": "Marsa Maroc",
+          "score": 45.64,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
         {
           "company": "BMCI",
           "score": 54.11,
@@ -12911,15 +12920,6 @@
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.93",
             "1 distinct source-linked corporate event(s) found in the period"
-          ]
-        },
-        {
-          "company": "ABC Capital Bank",
-          "score": 52.36,
-          "reasons": [
-            "Corporate signal: distressed asset",
-            "Event rule confidence: 0.95",
-            "2 distinct source-linked corporate event(s) found in the period"
           ]
         }
       ]
