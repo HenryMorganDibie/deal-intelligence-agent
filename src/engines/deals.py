@@ -2968,10 +2968,12 @@ def unplaced_foreign_exclusion(deal: dict) -> Optional[dict]:
 
 
 def history_exclusion(headline: str, parties: Iterable[Optional[str]] = (),
-                      publishers: Iterable[Optional[str]] = ()) -> Optional[str]:
-    """Why a backfilled (historical) headline is not trustworthy enough to show, or None if it is."""
+                      publishers: Iterable[Optional[str]] = (), *, placed_by_operator: bool = False) -> Optional[str]:
+    """Why a backfilled (historical) headline is not trustworthy enough to show, or None if it is. A company backfill
+    sets placed_by_operator: the operator named the company and its African country, so the headline need not name an
+    African place; every other check still applies."""
     h = _headline_proper(headline or "")
-    if not _placed_in_africa(h, parties, publishers):
+    if not placed_by_operator and not _placed_in_africa(h, parties, publishers):
         return "historical quality gate: no African market in the headline or its source"
     if _HISTORY_ASSET.search(h):
         return "historical quality gate: asset purchase, not a company transaction"

@@ -4045,7 +4045,8 @@ async def cron_ingest(
             if d["id"] not in existing:
                 reason = deals_mod.history_exclusion(d.get("headline", ""),
                                                      [d.get("target"), d.get("buyer"), *(d.get("investors") or [])],
-                                                     [s.get("publisher") for s in d.get("sources") or []])
+                                                     [s.get("publisher") for s in d.get("sources") or []],
+                                                     placed_by_operator=bool(company))
                 if reason:
                     d["excluded"] = reason
         for e in new_events:

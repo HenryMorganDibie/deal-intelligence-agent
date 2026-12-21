@@ -157,3 +157,11 @@ def test_lecture_sports_and_student_loan_records_are_not_deals():
     assert dq.review({"headline": "Codar raises $3M to bring AI education to Nigerian schools", "deal_type": "equity_funding",
                       "target": "Codar", "investors": ["Acme Ventures"]}) is None
     assert dq.review({"headline": "University of Lagos signs MoU with Access Bank", "deal_type": "joint_venture"}) is None
+
+
+def test_company_backfill_country_places_a_deal_but_other_history_checks_still_apply():
+    head = "KNOT Technologies raises $1 million pre-seed led by A15"
+    assert deals.history_exclusion(head) == "historical quality gate: no African market in the headline or its source"
+    assert deals.history_exclusion(head, placed_by_operator=True) is None
+    grant = "Charity donates funds for famine relief"
+    assert deals.history_exclusion(grant, placed_by_operator=True) is not None
