@@ -18,6 +18,8 @@ export const REPORT_DESCRIPTION =
   "A source-linked register of capital transactions in African music, film, media, ticketing and gaming, with an evidence grade on every row and explicit rules for what is and is not counted.";
 
 const csvPath = "/reports/african-creative-economy-register-v1.csv";
+const pdfStandard = "/reports/african-creative-economy-register-2026-v1.pdf";
+const pdfProposal = "/reports/african-creative-economy-register-communique-v1.pdf";
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -112,6 +114,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
         </div>
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
+          <a className="btn" href={proposal ? pdfProposal : pdfStandard} download>Download the report (PDF)</a>
           <a className="btn" href={csvPath} download>Download the register (CSV)</a>
         </p>
 
