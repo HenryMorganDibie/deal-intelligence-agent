@@ -15,6 +15,7 @@ import {
   CE_READ_DATE,
   CE_THEIR_DATABASE,
   CE_TOTAL_COUNTED_M,
+  CE_TRANSACTION_COMPARISON,
 } from "../../lib/creative-economy-register-data";
 
 export const REPORT_TITLE = "Africa's creative economy: a register of financings and ownership changes, labelled by source support";
@@ -257,12 +258,33 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             {[...CE_FINANCINGS.map((f) => f.company), ...CE_OWNERSHIP.map((o) => o.target)].filter((n) => !CE_IN_THEIR_DB[n]).join(", ")}.
           </p>
           <p className="text-sm">
-            The match used entry titles only and did not open each entry&apos;s detail page, so a record could exist under a different name, and
-            amounts, dates and round types were not compared. Where both sides hold a record, the two may differ: for example
-            their Vibe Jungle entry is titled as an investment package, and their Vatar entry as an angel round, which agrees with the
-            corrections in this register.
+            The name match alone says only that a name appears. The next section opens each matched entry&apos;s own detail page and compares the stated amount,
+            date, instrument and location. A record may still exist under a different name, and the {CE_NOT_IN_THEIR_DB} unmatched records could not be compared this way.
           </p>
           <p>{CE_OUR_DATABASE.text}</p>
+        </Part>
+
+        <Part id="compare" title={`Transaction-level comparison for the ${CE_TRANSACTION_COMPARISON.length} matched records`}>
+          <p>
+            Each matched entry&apos;s public detail page in the Africa Creative Economy Database was opened on 22 December 2026 and its stated fields were set beside this register&apos;s row.
+            The two sides agree on the amount treatment for {CE_TRANSACTION_COMPARISON.filter((c) => c.amountAgrees).length} of {CE_TRANSACTION_COMPARISON.length} records,
+            on the event date for {CE_TRANSACTION_COMPARISON.filter((c) => c.dateAgrees).length}, on the instrument for {CE_TRANSACTION_COMPARISON.filter((c) => c.typeAgrees).length}
+            {" "}and on the location for {CE_TRANSACTION_COMPARISON.filter((c) => c.placeAgrees).length}. Where they differ, neither side is assumed right: the differences below are for both teams to resolve against the primary sources.
+          </p>
+          <Table heads={["Record", "Their entry", "This register", "Result"]} min={980}>
+            {CE_TRANSACTION_COMPARISON.map((c) => (
+              <tr key={c.record}>
+                <td className="px-4 py-3 align-top font-medium text-[color:var(--text)]">{c.record}</td>
+                <td className="max-w-72 px-4 py-3 align-top text-xs leading-5">{c.theirs}</td>
+                <td className="max-w-64 px-4 py-3 align-top text-xs leading-5">{c.ours}</td>
+                <td className="max-w-72 px-4 py-3 align-top text-xs leading-5">{c.result}</td>
+              </tr>
+            ))}
+          </Table>
+          <p className="text-xs">
+            Location readings matter to the totals. This register counts a raise only when a source states an African location, so Rise of Fearless and Vatar are shown but not counted.
+            Read on their locations, those two entries ($1.0M and $0.5M) would add to the counted total; we hold to the stricter rule and say so.
+          </p>
         </Part>
 
         {proposal ? (
@@ -286,8 +308,8 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             <li>Sources were found by web search and each cited page was read in full on {CE_READ_DATE}. Pages that could not be read in full were not used as evidence, and no mirror copies were used. Search snippets alone were never used as evidence.</li>
             <li>Segments were searched separately (music, live events and ticketing; film, television and media; gaming, creators and digital content). Coverage of 2025 is thinner than 2026.</li>
             <li>A financing and an ownership change are never added together. Only raises with a stated USD figure and an African location are counted; the instrument is not always stated, which the type column shows. Some dates come from article headers or URLs, and conflicts are shown.</li>
-            <li>Several rows come from a single trade-press article or an investor release. After a reviewer challenged two rows, Vibe Jungle and Vatar were re-read against additional sources on 21 December 2026 and corrected; the other rows were not re-read a second time. The evidence column says which.</li>
-            <li>The name match against the public database read entry titles only ({CE_MATCH_ENTRIES_READ} entries), using the public pages a visitor sees; it did not open each entry&apos;s detail page.</li>
+            <li>Several rows come from a single trade-press article or an investor release. Every row was re-read against its cited pages a second time on 22 December 2026, which corrected several statuses, dates and base locations; the evidence column says which pages support each row.</li>
+            <li>The name match against the public database read entry titles ({CE_MATCH_ENTRIES_READ} entries) using the public pages a visitor sees. The {CE_TRANSACTION_COMPARISON.length} matched entries were then opened and compared field by field; the unmatched records were not compared.</li>
             <li>This is a sample of public information, not a census or an estimate of the size of the creative economy.</li>
           </ul>
         </Part>

@@ -53,7 +53,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
     date: "2026-11-16", company: "Vibe Jungle", base: "Lagos (per the articles)", segment: "Creative technology", type: "Investment package, cash portion not disclosed",
     reported: "$400K package of financial backing, technology, creative assets and intellectual property", countedM: 0, funders: "None named",
     funds: "An AI studio for video, image, film and music.", grade: "One source",
-    note: "Not counted: Business Tech Africa and Dealroom say the package includes non-cash elements, and no source states the cash amount or names a backer. Dealroom (16 November, the earliest page read) and Tech in Africa (21 December) appear to rewrite an earlier Guardian Nigeria report, which could not be read in full in this review.",
+    note: "Not counted: Business Tech Africa and Dealroom say the package includes non-cash elements, and no source states the cash amount or names a backer. Dealroom (16 November, the earliest page read; Communique's entry dates the announcement 30 October from an earlier report) and Tech in Africa (21 December) appear to rewrite an earlier Guardian Nigeria report, which could not be read in full in this review.",
     source: "https://www.businesstechafrica.co.za/article/vibe-jungle-secures-400-000-to-build-its-ai-powered-music-and-film-business", publisher: "Business Tech Africa",
     second: "https://dealroom.co/news/173233-vibe-jungle-raises-400k-to-cut-production-costs-for-african-creators/",
   },
@@ -93,7 +93,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
     date: "2026-09-10", company: "HustleSasa", base: "Kenya", segment: "Ticketing and creator commerce", type: "Equity",
     reported: "Undisclosed", countedM: 0, funders: "Impacc (lead); others not named",
     funds: "Expanding from ticketing into a creator and event fintech platform.", grade: "Two or more sources",
-    note: "No amount stated. The round type is stated by Tech in Africa only (an equity stake). Segment is a judgement call.",
+    note: "No amount stated. The round type is stated by Tech in Africa only (an equity stake). Communique's entry cites an Impacc letter of 28 September confirming completion. Segment is a judgement call.",
     source: "https://www.techinafrica.com/impacc-leads-new-funding-in-kenyas-hustlesasa/", publisher: "Tech in Africa",
     second: "https://thecondia.com/hustlesasa-impacc-funding/",
   },
@@ -101,7 +101,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
     date: "2026-05-07", company: "Mdundo", base: "Founded in Kenya; listed in Copenhagen", segment: "Music streaming", type: "Rights issue (equity)",
     reported: "About DKK 8.9M (roughly $1.4M), 87.3% of the DKK 10.2M target", countedM: 1.4, funders: "Existing shareholders and new investors, unnamed",
     funds: "Not stated.", grade: "Two or more sources",
-    note: "The USD figure is the source's own approximation. A separate non-binding proposal for up to 40% of the company is not counted. Dated 7 May by the company's results announcement; the database dates it 8 May, the date Music In Africa published.",
+    note: "The USD figure is the source's own approximation. A separate non-binding proposal for up to 40% of the company is not counted. Dated 7 May by the company's results announcement; Communique's entry records completion on 13 May and converts DKK 8.9M to $1,395,006; the database dates it 8 May, the date Music In Africa published.",
     source: "https://www.musicinafrica.net/magazine/mdundo-receives-investment-proposal-rights-issue-raises-14m", publisher: "Music In Africa",
     second: "https://www.musicbusinessworldwide.com/africa-focused-streamer-mdundo-receives-non-binding-investment-proposal-that-could-hand-third-party-up-to-40-stake/",
   },
@@ -194,8 +194,8 @@ export const CE_OWNERSHIP: CeOwnership[] = [
   {
     date: "2025-09-22", target: "MultiChoice Group", base: "South Africa", segment: "Pay television",
     acquirer: "Canal+", reported: "$2.02B at completion per TVBEurope; $1.9B per GFMag (June 2025, before closing)",
-    status: "Completed in September 2025; Canal+ reported at 46% per TVBEurope", grade: "Two or more sources",
-    note: "The two figures come from different stages of the deal: GFMag was written before closing and also puts Canal+'s earlier holding at 45%. Other outlets may cite other values, not reconciled here. Not a creative-economy deal in the narrow sense; shown because it is the largest media ownership change in the window.",
+    status: "Control completed in September 2025 (Canal+ at 46% per TVBEurope); Communique's public entry records 100% ownership and completion on 5 December 2025", grade: "Two or more sources",
+    note: "The two figures come from different stages of the deal: GFMag was written before closing and also puts Canal+'s earlier holding at 45%. Communique's entry records no total value and says an offer price per share is not total consideration. Other outlets may cite other values, not reconciled here. Not a creative-economy deal in the narrow sense; shown because it is the largest media ownership change in the window.",
     source: "https://www.tvbeurope.com/business/canal-takes-control-of-south-africas-multichoice", publisher: "TVBEurope",
     second: "https://gfmag.com/capital-raising-corporate-finance/canal-buys-african-tv-group-as-telecom-deals-heat-up/",
   },
@@ -297,3 +297,79 @@ export const CE_IN_THEIR_DB: Record<string, boolean> = {
 export const CE_MATCH_ENTRIES_READ = 237;
 export const CE_NOT_IN_THEIR_DB = Object.values(CE_IN_THEIR_DB).filter((v) => !v).length;
 export const CE_IN_THEIR_DB_COUNT = Object.values(CE_IN_THEIR_DB).filter((v) => v).length;
+
+export type CeComparison = {
+  record: string;
+  theirs: string;
+  ours: string;
+  result: string;
+  amountAgrees: boolean;
+  dateAgrees: boolean;
+  typeAgrees: boolean;
+  placeAgrees: boolean;
+};
+
+/**
+ * Transaction-level comparison for the records found by name. Each matched entry's own public detail page in the Africa
+ * Creative Economy Database (last verified 17 or 20 December 2026 on those pages) was opened on 22 December 2026 and its
+ * stated fields were set beside this register's row. "Agrees" means the same amount treatment, the same event date,
+ * a compatible instrument and the same location reading. Where the two differ, neither side is assumed right.
+ */
+export const CE_TRANSACTION_COMPARISON: CeComparison[] = [
+  {
+    record: "Vibe Jungle",
+    theirs: "Announced 30 Oct 2026. USD 400,000. Mixed cash, technology, creative assets and IP. Nigeria. Investors and cash share undisclosed. Cites an earlier sourced report of 30 Oct.",
+    ours: "16 Nov 2026 (earliest page read). $400K package. Lagos. Cash share undisclosed, so not counted.",
+    result: "Amount, instrument and place agree. The date differs because their entry rests on an earlier report that could not be read in full in this review; this register keeps the date of the earliest page it read.",
+    amountAgrees: true, dateAgrees: false, typeAgrees: true, placeAgrees: true,
+  },
+  {
+    record: "Rise of Fearless",
+    theirs: "Announced 3 Nov 2026. USD 1,000,000 SAFE. Geography: Ethiopia, UAE (HQ), African markets.",
+    ours: "3 Nov 2026. $1M SAFE. Base not established, so not counted.",
+    result: "Amount, date and instrument agree. They record an Ethiopian link; the two pages read here name no African location, so this register does not count it.",
+    amountAgrees: true, dateAgrees: true, typeAgrees: true, placeAgrees: false,
+  },
+  {
+    record: "Google Play Indie Games Fund Africa",
+    theirs: "Announced 28 Oct 2026. USD 1,000,000 programme commitment. Ghana, Kenya, Nigeria, South Africa. No per-studio allocations.",
+    ours: "28 Oct 2026. $1M in total as grants, never added to raise totals. Sub-Saharan Africa.",
+    result: "Agrees on all four fields.",
+    amountAgrees: true, dateAgrees: true, typeAgrees: true, placeAgrees: true,
+  },
+  {
+    record: "Vatar (Lagos Life)",
+    theirs: "Completed, announced 9 Oct 2026. USD 500,000 angel round. Nigeria. Three individual investors named.",
+    ours: "9 Oct 2026. $500K, pre-seed per both pages read. Location not established, so not counted.",
+    result: "Amount and date agree. They label it an angel round and place it in Nigeria; both pages read here say pre-seed and none states a Nigerian location.",
+    amountAgrees: true, dateAgrees: true, typeAgrees: false, placeAgrees: false,
+  },
+  {
+    record: "HustleSasa",
+    theirs: "Completed, announced 10 Sep 2026. Amount undisclosed. Venture investment led by Impacc. Kenya. Cites an Impacc letter of 28 Sep confirming completion.",
+    ours: "10 Sep 2026. Undisclosed. Equity per one page read. Kenya.",
+    result: "Agrees on all four fields. Their entry adds a completion source that this register had not seen.",
+    amountAgrees: true, dateAgrees: true, typeAgrees: true, placeAgrees: true,
+  },
+  {
+    record: "Mdundo",
+    theirs: "Announced 7 May 2026, completed 13 May. DKK 8.9M, converted to USD 1,395,006 at 6.3799 DKK per USD (Federal Reserve H.10, 13 May). Kenya and Denmark-listed issuer.",
+    ours: "7 May 2026. About DKK 8.9M, roughly $1.4M by the source's own approximation. Counted.",
+    result: "Agrees on all four fields. The two USD figures differ only by rounding.",
+    amountAgrees: true, dateAgrees: true, typeAgrees: true, placeAgrees: true,
+  },
+  {
+    record: "Filmmakers Mart",
+    theirs: "Announced 5 Aug 2025. Amount undisclosed. IFC and Sony Innovation Fund Africa. Nigeria.",
+    ours: "5 Aug 2025. Undisclosed. IFC and Sony Innovation Fund Africa. Nigeria (release dateline Lagos).",
+    result: "Agrees on all four fields. Neither side states the instrument.",
+    amountAgrees: true, dateAgrees: true, typeAgrees: true, placeAgrees: true,
+  },
+  {
+    record: "MultiChoice Group",
+    theirs: "Completed 5 Dec 2025 at 100% through a mandatory cash offer and compulsory acquisition; control announced 22 Sep 2025. Total consideration undisclosed, and an offer price per share is not treated as the total.",
+    ours: "Control completed Sept 2025 at 46% per TVBEurope, with $2.02B reported there.",
+    result: "The two describe different stages. Their entry records the later 100% completion and no total value; this register's row records the September control step and the value that one outlet reported. The status line now cites both.",
+    amountAgrees: false, dateAgrees: false, typeAgrees: false, placeAgrees: true,
+  },
+];
