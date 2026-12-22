@@ -3639,13 +3639,19 @@ async def cron_country_snapshot(request: Request) -> dict:
 
 
 def _needs_round_parties(d: dict) -> bool:
-    """A visible equity round that names no investor, whose articles have not been read yet, or were read
-    without a result before other reports were searched or by an older version of the extractor."""
+    """A visible equity round whose articles may name investors it does not yet carry. Either it names none and its
+    articles have not been read (or were read without a result before other reports were searched, or by an older
+    extractor), or it names only one or two and has not been read by this version of the extractor, since one
+    article often names only the lead and another names the rest of the syndicate."""
     from src.engines import round_parties
-    checked = d.get("parties_checked")
-    unread = not checked or (checked.get("status") != "investors_found" and (
-        not checked.get("searched") or (checked.get("v") or 1) < round_parties.EXTRACTOR_VERSION))
-    return d.get("deal_type") == "equity_funding" and deals_mod.is_visible(d) and unread and not investors.parties(d)
+    if d.get("deal_type") != "equity_funding" or not deals_mod.is_visible(d):
+        return False
+    named = len(investors.parties(d))
+    checked = d.get("parties_checked") or {}
+    current = (checked.get("v") or 1) >= round_parties.EXTRACTOR_VERSION
+    if not named:
+        return not checked or (checked.get("status") != "investors_found" and (not checked.get("searched") or not current))
+    return named < round_parties.THIN_ROUND_INVESTORS and not current
 
 
 @router.get("/api/cron/enrich-rounds")

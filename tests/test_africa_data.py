@@ -2514,3 +2514,77 @@ def test_thinly_covered_agriculture_markets_get_their_own_finance_search():
     assert "agriculture" in uganda and "IFC" in uganda and "AgDevCo" in uganda and "when:2d" in uganda
     assert any(label.endswith("(fr)") for _, label in found)             # the DRC is searched in French too
     assert not any(iso in {"KE", "NG"} for iso, _ in found)               # well covered already: no extra requests
+
+
+def test_a_round_that_names_one_investor_is_completed_from_other_reports():
+    from src.engines import round_parties as rp
+    deal = {"id": "r1", "deal_type": "equity_funding", "announced": "2025-02-11", "target": "Raenest",
+            "investors": ["QED Investors"], "lead_investors": ["QED Investors"],
+            "sources": [{"url": "https://first.example/raenest", "title": "Raenest raises $11M Series A"}]}
+    first = "Raenest has raised $11 million in a Series A round led by QED Investors."
+    second = ("Raenest raised $11 million in a Series A round led by QED Investors. Other investors in the round "
+              "included Norrsken22, Ventures Platform, P1 Ventures and Seedstars.")
+    pages = {"https://first.example/raenest": {"content_status": "article_text_retrieved", "content_text": first},
+             "https://second.example/raenest": {"content_status": "article_text_retrieved", "content_text": second}}
+    out, status = rp.enrich(deal, client=None, fetch=lambda item: pages[item["url"]],
+                            search=lambda d, c, t: [{"url": "https://second.example/raenest", "title": "Raenest raises $11M"}])
+    assert status == "investors_found"
+    assert {"QED Investors", "Norrsken22", "Ventures Platform", "P1 Ventures", "Seedstars"} <= set(out["investors"])
+    assert out["lead_investors"] == ["QED Investors"]
+    assert out["parties_checked"]["v"] == rp.EXTRACTOR_VERSION and out["parties_checked"]["articles"] == 2
+    # Every added investor keeps the sentence and the link of the report that named it.
+    added = {e["name"]: e for e in out["investor_evidence"]}
+    assert added["Norrsken22"]["url"] == "https://second.example/raenest" and "Norrsken22" in added["Norrsken22"]["sentence"]
+
+
+def test_a_round_that_already_names_a_syndicate_is_not_read_further():
+    from src.engines import round_parties as rp
+    deal = {"id": "r2", "deal_type": "equity_funding", "announced": "2025-02-11", "target": "Raenest",
+            "sources": [{"url": "https://first.example/raenest", "title": "Raenest raises $11M"}]}
+    text = ("Raenest raised $11 million in a Series A round led by QED Investors. Other investors in the round "
+            "included Norrsken22, Ventures Platform and Seedstars.")
+    calls = []
+    out, status = rp.enrich(deal, client=None,
+                            fetch=lambda item: {"content_status": "article_text_retrieved", "content_text": text},
+                            search=lambda d, c, t: calls.append(1) or [])
+    assert status == "investors_found" and not calls and "Seedstars" in out["investors"]
+
+
+def test_thin_rounds_are_selected_for_reading_once_per_extractor_version():
+    from src import hosted_market as hm
+    from src.engines import round_parties as rp
+    base = {"deal_type": "equity_funding", "announced": "2025-02-11", "target": "Raenest"}
+    assert hm._needs_round_parties({**base, "investors": ["QED Investors"]})
+    assert hm._needs_round_parties({**base, "investors": ["QED Investors"], "parties_checked": {"v": 2, "status": "investors_found"}})
+    assert not hm._needs_round_parties({**base, "investors": ["QED Investors"],
+                                        "parties_checked": {"v": rp.EXTRACTOR_VERSION, "status": "investors_found"}})
+    assert not hm._needs_round_parties({**base, "investors": ["A Capital", "B Ventures", "C Partners"]})
+    assert hm._needs_round_parties(base)
+    assert not hm._needs_round_parties({**base, "parties_checked": {"v": rp.EXTRACTOR_VERSION, "status": "no_investors_named", "searched": True}})
+    assert not hm._needs_round_parties({**base, "deal_type": "debt_financing", "investors": ["X Bank"]})
+
+
+def test_a_firm_whose_name_ends_in_investors_is_a_name_and_a_group_description_is_not():
+    from src.engines.round_parties import extract
+    assert extract("The $11 million Series A round was led by QED Investors.", "Raenest", 2025)["lead"] == ["QED Investors"]
+    assert extract("The round was led by Sequoia Capital Investors.", "Raenest", 2025)["lead"] == ["Sequoia Capital"]
+    for group in ("Other Investors", "Existing Investors", "Angel Investors", "Development Finance Institutions",
+                  "African Investors"):
+        r = extract(f"The round drew participation from {group}.", "Raenest", 2025)
+        assert not r["lead"] and not r["participants"], group
+
+
+def test_rereading_a_round_never_drops_the_lead_it_already_has():
+    from src.engines import round_parties as rp
+    deal = {"id": "r3", "deal_type": "equity_funding", "announced": "2025-02-11", "target": "Raenest",
+            "investors": ["Acme Capital"], "lead_investors": ["Acme Capital"],
+            "investor_evidence": [{"name": "Acme Capital", "role": "lead", "sentence": "Led by Acme Capital.", "url": "https://old.example/r"}],
+            "sources": [{"url": "https://first.example/r", "title": "Raenest raises $11M"}]}
+    text = "Raenest raised $11 million in a Series A round. Other investors in the round included Norrsken22 and Seedstars."
+    out, status = rp.enrich(deal, client=None,
+                            fetch=lambda item: {"content_status": "article_text_retrieved", "content_text": text},
+                            search=lambda d, c, t: [])
+    assert status == "investors_found" and out["lead_investors"] == ["Acme Capital"]
+    assert {"Acme Capital", "Norrsken22", "Seedstars"} <= set(out["investors"])
+    assert {e["name"] for e in out["investor_evidence"]} >= {"Acme Capital", "Norrsken22", "Seedstars"}
+    assert next(e for e in out["investor_evidence"] if e["name"] == "Acme Capital")["url"] == "https://old.example/r"

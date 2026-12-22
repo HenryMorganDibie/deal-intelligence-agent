@@ -80,8 +80,11 @@ _NOT_A_NAME = {"however", "also", "meanwhile", "additionally", "moreover", "this
                "new", "other", "others", "several", "various", "local", "global", "international", "angel", "angels",
                "ceo", "founder", "founders", "co-founder", "management", "the company", "the startup", "both"}
 MAX_NAMES_PER_SENTENCE = 10
-# Raised when extraction improves, so rounds left without investors are read again.
-EXTRACTOR_VERSION = 2
+# Raised when extraction improves, so rounds left without investors, or with only one or two, are read again.
+EXTRACTOR_VERSION = 3
+# A round that names fewer investors than this is read further: one article often names only the lead,
+# and another report of the same round names the rest of the syndicate.
+THIN_ROUND_INVESTORS = 3
 MAX_LEADS = 3
 # Lowercase role words, or a capitalised title after another word ("Mono CEOs X"); a capitalised first word is
 # part of a name ("Founders Factory Africa").
@@ -93,6 +96,23 @@ _PERSON_OR_ROLE = re.compile(
 _ORG_WORD = re.compile(r"(?i)\b(?:bank|fund|capital|ventures?|partners|group|holdings?|investments?|corporation|"
                        r"company|foundation|trust|authority|agency|council|ministry|institute|association)\b")
 _GENERIC_PLURAL = re.compile(r"(?i)\b(?:institutions|investors|backers|lenders|shareholders)$")
+# Words that describe a group of investors rather than name a firm ("Other Investors", "Development Finance Institutions").
+_GENERIC_WORDS = {"angel", "existing", "new", "other", "others", "several", "various", "local", "global", "international",
+                  "institutional", "private", "strategic", "individual", "early", "development", "finance", "financial",
+                  "impact", "venture", "regional", "african", "pan-african", "foreign", "domestic", "major", "key",
+                  "leading", "current", "prior", "both", "all", "some", "many", "its", "their", "our", "and", "of", "the"}
+
+
+def _generic_plural(part: str) -> bool:
+    """A group description ("other investors", "Development Finance Institutions"), not a firm whose name ends in a
+    plural word ("QED Investors"): a firm has a capitalised word before it that is not itself a group word."""
+    m = _GENERIC_PLURAL.search(part)
+    if not m:
+        return False
+    if not part[m.start():m.start() + 1].isupper():     # "Silicon Valley investors": lower case is a description
+        return True
+    brand = [w for w in part[:m.start()].split() if w.lower() not in _GENERIC_WORDS and (w[:1].isupper() or w[:1].isdigit())]
+    return not brand
 # Names with "and" inside them, which the list splitter would otherwise cut in two.
 _AND_NAMES = ("Plug and Play", "Bill and Melinda Gates", "Johnson and Johnson", "Procter and Gamble", "Marks and Spencer")
 _ROLE_ONLY = re.compile(r"(?i)\b(?:CEO|CTO|COO|CFO|founder|co-founder|chairman|chairperson|director|partner)s?$")
@@ -157,7 +177,7 @@ def _names(fragment: str, target: str) -> list[str]:
             part = person_of.group(1)
         if not part or not (part[0].isupper() or part[0].isdigit()) or len(part.split()) > 6 or part.lower() in _NOT_A_NAME:
             continue
-        if _ROLE_ONLY.search(part) or _GENERIC_PLURAL.search(part) or re.fullmatch(r"[\d.,]+", part):
+        if _ROLE_ONLY.search(part) or _generic_plural(part) or re.fullmatch(r"[\d.,]+", part):
             continue                                    # "Cowrywise CTO", "Development Finance Institutions", "000"
         # A name has at most one lowercase connector word ("Bank of Industry"); more is a clause
         # ("Kasapreko's impressive financial performance").
@@ -315,6 +335,33 @@ def enrich(deal: dict, client: httpx.Client, fetch=None, search=None) -> tuple[d
     own = [{"url": s.get("url") or "", "title": s.get("title")} for s in (deal.get("sources") or [])[:2]]
     tried = {s["url"] for s in own}
     queue, searched = list(own), False
+    acc: dict = {"lead": [], "names": [], "evidence": list(deal.get("investor_evidence") or []), "round": None,
+                 "articles": 0, "other": False}   # earlier evidence is kept; a re-read adds to it
+
+    def enough() -> bool:
+        """The round names a full syndicate, so no further report needs reading."""
+        named = inv.parties({"deal_type": "equity_funding", "investors": (deal.get("investors") or []) + acc["names"]})
+        return len(named) >= THIN_ROUND_INVESTORS
+
+    def finish() -> tuple[dict, str]:
+        out = dict(deal)
+        names = [n for n in acc["names"] if not any(o != n and o.startswith(n + " ") for o in acc["names"])]   # "A15" in "A15 Ventures"
+        out["investors"] = list(dict.fromkeys((deal.get("investors") or []) + names))[:12]
+        out["lead_investors"] = acc["lead"] or from_headline["lead"] or (deal.get("lead_investors") or [])
+        out["investor_evidence"] = list(acc["evidence"])
+        if not acc["lead"] and from_headline["lead"]:
+            out["investors"] = list(dict.fromkeys(from_headline["lead"] + out["investors"]))[:12]
+            out["investor_evidence"] += from_headline["evidence"]
+        if acc["round"] and not deal.get("round"):
+            out["round"] = acc["round"]
+        checked = {"on": date.today().isoformat(), "v": EXTRACTOR_VERSION, "status": "investors_found"}
+        if acc["other"]:
+            checked["via"] = "other_coverage"
+        if acc["articles"] > 1:
+            checked["articles"] = acc["articles"]
+        out["parties_checked"] = checked
+        return out, "investors_found"
+
     while queue or not searched:
         if not queue:
             searched = True
@@ -333,22 +380,19 @@ def enrich(deal: dict, client: httpx.Client, fetch=None, search=None) -> tuple[d
         if not (found["lead"] or found["participants"]):
             status = "no_investors_named"
             continue
-        out = dict(deal)
-        names = found["lead"] + found["participants"]
-        names = [n for n in names if not any(o != n and o.startswith(n + " ") for o in names)]   # "A15" in "A15 Ventures"
-        out["investors"] = list(dict.fromkeys((deal.get("investors") or []) + names))[:12]
-        out["lead_investors"] = found["lead"] or from_headline["lead"]
-        out["investor_evidence"] = [{**e, "url": page.get("content_url") or url} for e in found["evidence"]]
-        if not found["lead"] and from_headline["lead"]:
-            out["investors"] = list(dict.fromkeys(from_headline["lead"] + out["investors"]))[:12]
-            out["investor_evidence"] += from_headline["evidence"]
-        if found["round"] and not deal.get("round"):
-            out["round"] = found["round"]
-        checked = {"on": date.today().isoformat(), "v": EXTRACTOR_VERSION, "status": "investors_found"}
-        if searched:
-            checked["via"] = "other_coverage"
-        out["parties_checked"] = checked
-        return out, "investors_found"
+        # Each report adds to what earlier ones named; every name keeps the sentence and link it came from.
+        acc["articles"] += 1
+        acc["other"] = acc["other"] or searched
+        acc["lead"] = acc["lead"] or found["lead"]
+        acc["names"] = list(dict.fromkeys(acc["names"] + found["lead"] + found["participants"]))
+        seen = {(e["name"], e.get("role")) for e in acc["evidence"]}
+        acc["evidence"] += [{**e, "url": page.get("content_url") or url} for e in found["evidence"]
+                            if (e["name"], e.get("role")) not in seen]
+        acc["round"] = acc["round"] or found["round"]
+        if enough():
+            return finish()
+    if acc["articles"]:                                 # every readable report is read; the round stays as thin as they leave it
+        return finish()
     if from_headline["lead"] or from_headline["participants"]:     # the headline names them; no article added any
         out = dict(deal)
         names = from_headline["lead"] + from_headline["participants"]
