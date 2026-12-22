@@ -298,6 +298,40 @@ export const CE_MATCH_ENTRIES_READ = 237;
 export const CE_NOT_IN_THEIR_DB = Object.values(CE_IN_THEIR_DB).filter((v) => !v).length;
 export const CE_IN_THEIR_DB_COUNT = Object.values(CE_IN_THEIR_DB).filter((v) => v).length;
 
+/**
+ * Wider search of the same public database on 22 December 2026, using its own search box: alternate names, investor and
+ * acquirer names and key words (for example Nation Media Group, Taarifa, NPRT, Radio Africa Group, Century Ventures, Wakanow,
+ * PopArabia, A15, KenKo, Renew Capital, KAUST, Blu Label, Koffa). None returned a transaction entry for an unmatched record.
+ * One nuance: Nation Media Group is listed as an organisation, but its 2026 ownership change is not recorded as a transaction.
+ */
+export const CE_WIDER_SEARCH_NOTE =
+  "On 22 December 2026 the database's own search box was used again with alternate names, investor and acquirer names and key words (for example Nation Media Group, Taarifa, NPRT, Radio Africa Group, Century Ventures, Wakanow, PopArabia, A15, KenKo, Renew Capital, KAUST, Blu Label and Koffa). None returned a transaction entry for an unmatched record. Nation Media Group is listed as an organisation, but its 2026 ownership change is not recorded as a transaction.";
+
+/** Instrument mix of the financing register. Categories were assigned by hand from each row's own note; every row appears once. */
+export const CE_FINANCING_KIND: Record<string, string> = {
+  "Eldera": "Amount undisclosed",
+  "Vibe Jungle": "Package with an undisclosed cash portion",
+  "CREAM platform (D'Kings Men Media)": "Amount undisclosed",
+  "Rise of Fearless": "Amount stated, African location not established",
+  "Google Play Indie Games Fund Africa, 2026 cohort (10 studios)": "Grant programme",
+  "Vatar (Lagos Life)": "Amount stated, African location not established",
+  "HustleSasa": "Amount undisclosed",
+  "Mdundo": "Counted: stated USD figure and African location",
+  "KNOT Technologies": "Counted: stated USD figure and African location",
+  "Filmmakers Mart": "Amount undisclosed",
+  "Helios Sports and Entertainment Group": "Ceiling, not a disbursement",
+  "Beemi": "Sources conflict on the amount",
+  "Hypeo Ai": "Amount undisclosed",
+  "Sinai.ai": "Counted: stated USD figure and African location",
+};
+
+/** Names that appear on more than one row of this register (checked against the rows above). */
+export const CE_REPEAT_NAMES = [
+  { name: "Renew Capital", rows: "Beemi (named by one outlet) and Hypeo Ai" },
+  { name: "IFC", rows: "Filmmakers Mart and Helios" },
+  { name: "A15", rows: "KNOT Technologies (investor) and Viral Wave (seller in an exit)" },
+];
+
 export type CeComparison = {
   record: string;
   theirs: string;

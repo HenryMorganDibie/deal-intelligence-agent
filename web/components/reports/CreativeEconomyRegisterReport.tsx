@@ -5,6 +5,9 @@ import {
   CE_COUNTED_RAISES,
   CE_FINANCINGS,
   CE_FINANCINGS_SET_ASIDE,
+  CE_FINANCING_KIND,
+  CE_REPEAT_NAMES,
+  CE_WIDER_SEARCH_NOTE,
   CE_IN_THEIR_DB,
   CE_IN_THEIR_DB_COUNT,
   CE_MATCH_ENTRIES_READ,
@@ -23,8 +26,8 @@ export const REPORT_DESCRIPTION =
   "A source-linked register of capital transactions in African music, film, media, ticketing and gaming, with the source count, corroboration and conflicts shown on every row and explicit rules for what is and is not counted.";
 
 const csvPath = "/reports/african-creative-economy-register-v1.csv";
-const pdfStandard = "/reports/african-creative-economy-register-2026-v1.pdf";
-const pdfProposal = "/reports/african-creative-economy-register-communique-v1.pdf";
+const pdfStandard = "/reports/african-creative-economy-register-2026-v2.pdf";
+const pdfProposal = "/reports/african-creative-economy-register-communique-v2.pdf";
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -133,6 +136,23 @@ function RecordStrip() {
 export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal" | "standard" }) {
   const proposal = variant === "proposal";
   const t = CE_THEIR_DATABASE;
+  const allRows = [
+    ...CE_FINANCINGS.map((f) => ({ name: f.company, date: f.date, what: `${f.type}; ${f.reported}`, grade: f.grade, source: f.source, publisher: f.publisher, second: f.second })),
+    ...CE_OWNERSHIP.map((o) => ({ name: o.target, date: o.date, what: `Ownership change; ${o.status}`, grade: o.grade, source: o.source, publisher: o.publisher, second: o.second })),
+  ];
+  const leads = allRows.filter((r) => !CE_IN_THEIR_DB[r.name]).sort((a, b) => b.date.localeCompare(a.date));
+  const differences = CE_TRANSACTION_COMPARISON.filter((c) => !(c.amountAgrees && c.dateAgrees && c.typeAgrees && c.placeAgrees));
+  const kindCounts = Object.entries(
+    CE_FINANCINGS.reduce<Record<string, number>>((m, f) => {
+      const k = CE_FINANCING_KIND[f.company] ?? "Other";
+      m[k] = (m[k] ?? 0) + 1;
+      return m;
+    }, {}),
+  ).sort((a, b) => b[1] - a[1]);
+  const ticketing = [
+    ...CE_FINANCINGS.filter((f) => /ticketing/i.test(f.segment)).map((f) => `${f.company} (${f.type.toLowerCase()}, ${f.date})`),
+    ...CE_OWNERSHIP.filter((o) => /ticketing/i.test(o.segment)).map((o) => `${o.target} (ownership change, ${o.date})`),
+  ];
   const nameCell = (a: string, b: string) => (
     <td className="px-4 py-3"><p className="font-medium text-[color:var(--text)]">{a}</p><p className="mt-1 text-xs">{b}</p></td>
   );
@@ -157,7 +177,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           </div>
         )}
 
-        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Africa · Version 1</p>
+        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Africa · Version 2</p>
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <p className="lede mt-4 max-w-3xl">
           Most public tallies of creative-economy capital mix announced and completed deals, grants and fund targets,
@@ -166,7 +186,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           read in full on {CE_READ_DATE}.
         </p>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>21 December 2026, version 1</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>First prepared 21 December 2026; updated 22 December 2026, version 2</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Window</dt><dd>1 January 2025 to 21 December 2026</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Segments</dt><dd>Music, film and television, media, ticketing, gaming, creator platforms</dd></div>
           {proposal && <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Discussion proposal; not endorsed</dd></div>}
@@ -261,6 +281,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             The name match alone says only that a name appears. The next section opens each matched entry&apos;s own detail page and compares the stated amount,
             date, instrument and location. A record may still exist under a different name, and the {CE_NOT_IN_THEIR_DB} unmatched records could not be compared this way.
           </p>
+          <p>{CE_WIDER_SEARCH_NOTE}</p>
           <p>{CE_OUR_DATABASE.text}</p>
         </Part>
 
@@ -287,10 +308,87 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           </p>
         </Part>
 
+        {proposal && (
+          <>
+            <Part id="leads" title={`Leads for the public database: ${leads.length} records not found`}>
+              <p>
+                These {leads.length} records were not found in the public database by name, investor, acquirer or key word. They are listed newest first, each with the evidence label and the pages
+                read, so your team can confirm or reject them against your own standards. Nothing here is offered as a correction: a record may be outside your scope, or held under a name
+                this search could not match.
+              </p>
+              <Table heads={["Date", "Record", "What was reported", "Evidence", "Source"]} min={900}>
+                {leads.map((r) => (
+                  <tr key={r.name}>
+                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{r.date}</td>
+                    <td className="px-4 py-3 align-top font-medium text-[color:var(--text)]">{r.name}</td>
+                    <td className="max-w-72 px-4 py-3 align-top text-xs leading-5">{r.what}</td>
+                    <td className="px-4 py-3 align-top text-xs">{r.grade}</td>
+                    <td className="px-4 py-3 align-top text-xs"><Src href={r.source} label={r.publisher} />{r.second && <><br /><Src href={r.second} label="Second source" /></>}</td>
+                  </tr>
+                ))}
+              </Table>
+              <p className="text-xs">One nuance from the wider search: Nation Media Group is listed in the database as an organisation, but its 2026 ownership change is not recorded as a transaction.</p>
+            </Part>
+
+            <Part id="uses" title="What this could offer each part of Communiqué">
+              <p>Communiqué&apos;s public site describes four lines of work: media, research and data, advisory, and events. These are possible uses of the register in each, drawn only from the records above. They are ideas to test, not assumptions about your priorities.</p>
+              <dl className="space-y-4">
+                <div>
+                  <dt className="font-medium text-[color:var(--text)]">Research and data</dt>
+                  <dd>
+                    {leads.length} sourced leads to verify (above), and {differences.length} of the {CE_TRANSACTION_COMPARISON.length} matched records with a difference to resolve ({differences.map((d) => d.record).join(", ")}).
+                    The register also carries an evidence label and a reason for every uncounted row, which may be useful beside your reviewed values.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-[color:var(--text)]">Media</dt>
+                  <dd>
+                    The five most recent records not found in the database, as items a newsroom may want to check: {leads.slice(0, 5).map((r) => `${r.name} (${r.date})`).join("; ")}. Each links to its reporting.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-[color:var(--text)]">Advisory</dt>
+                  <dd>
+                    How the {CE_FINANCINGS.length} financings break down, which matters to anyone advising on what raises are really worth:{" "}
+                    {kindCounts.map(([k, n]) => `${k} (${n})`).join("; ")}.
+                    Three names recur: {CE_REPEAT_NAMES.map((r) => `${r.name} (${r.rows})`).join("; ")}. This is a sample of {CE_FINANCINGS.length + CE_OWNERSHIP.length} records, so it shows patterns to check, not conclusions about the market.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-[color:var(--text)]">Events</dt>
+                  <dd>
+                    Ticketing is a visible cluster: {ticketing.length} of the {CE_FINANCINGS.length + CE_OWNERSHIP.length} records are ticketing businesses ({ticketing.join("; ")}). A fifth, Cloud9&apos;s purchase of M-Tickets, is held for the next edition.
+                  </dd>
+                </div>
+              </dl>
+            </Part>
+
+            <Part id="rules" title="Counting rules side by side">
+              <p>Where the two approaches treat the same question differently, in the entries read on 22 December 2026. Differences in treatment are not errors on either side.</p>
+              <Table heads={["Question", "Public database, as seen in the entries read", "This register"]} min={860}>
+                {[
+                  ["Announced and completed", "Kept apart: its page states that announced is not completed.", "Kept apart: each ownership row carries a status, and where completion is not stated the row says so."],
+                  ["Undisclosed and zero", "Kept apart: its page states that undisclosed is not zero. It reports 118 entries as undisclosed.", "Kept apart: undisclosed amounts are shown and never counted as zero."],
+                  ["Currency conversion", "Converts a foreign-currency figure at a stated rate and date (for Mdundo, 6.3799 DKK per USD on 13 May 2026, Federal Reserve H.10).", "Uses a USD figure only where a source states one, including the source's own approximation, and does not convert."],
+                  ["Location", "Records a wider geography per entry (for Rise of Fearless: Ethiopia, UAE headquarters, African markets).", "Counts a raise only where a source states an African location; Rise of Fearless and Vatar are shown but not counted."],
+                  ["Packages with non-cash parts", "Records the headline package (Vibe Jungle, USD 400,000) and notes the mixed elements.", "Does not count the package, because the cash share is not stated."],
+                  ["Grants", "Holds grants in the same database (165 entries, $5.8M where valued).", "Shows grants but never adds them to raise totals."],
+                ].map(([q, a, b]) => (
+                  <tr key={q}>
+                    <td className="px-4 py-3 align-top font-medium text-[color:var(--text)]">{q}</td>
+                    <td className="max-w-80 px-4 py-3 align-top text-xs leading-5">{a}</td>
+                    <td className="max-w-80 px-4 py-3 align-top text-xs leading-5">{b}</td>
+                  </tr>
+                ))}
+              </Table>
+            </Part>
+          </>
+        )}
+
         {proposal ? (
           <Part id="proposal" title="A proposed pilot">
             <ol className="list-decimal space-y-2 pl-5">
-              <li><b className="text-[color:var(--text)]">Check the match together.</b> Review the name match above, compare amounts, dates and round types on the records both sides hold, and confirm the records on each side that the other lacks.</li>
+              <li><b className="text-[color:var(--text)]">Check the match together.</b> Review the name match above, compare amounts, dates and round types on the records both sides hold, and confirm the records on each side that the other lacks. The register file (CSV) lists all {CE_FINANCINGS.length + CE_OWNERSHIP.length} records with their sources and a column for the name match, so your team can filter it.</li>
               <li><b className="text-[color:var(--text)]">Agree evidence labels.</b> Decide whether a source-count label and a reason for every uncounted row would be useful beside your existing reviewed values.</li>
               <li><b className="text-[color:var(--text)]">Pick one output.</b> For example a joint, co-branded capital report, a recurring verified-transactions feed, or contributions through your existing submission route.</li>
               <li><b className="text-[color:var(--text)]">Discuss commercial terms last.</b> If a joint report or data arrangement is worth doing, the parties decide whether any referral, revenue-share or licence terms apply. No rate is proposed or assumed here, and any agreement would need legal review.</li>
@@ -316,7 +414,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
 
         <section className="border-t hairline pt-8">
           <p className="text-xs leading-5 text-[color:var(--dim)]">
-            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1, prepared 21 December 2026.
+            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 2, first prepared 21 December 2026 and updated 22 December 2026.
             {proposal && " Proposal status: for discussion only; not reviewed or endorsed by Communiqué."}
           </p>
         </section>
