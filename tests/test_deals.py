@@ -159,6 +159,16 @@ def test_lecture_sports_and_student_loan_records_are_not_deals():
     assert dq.review({"headline": "University of Lagos signs MoU with Access Bank", "deal_type": "joint_venture"}) is None
 
 
+def test_pension_payouts_to_retirees_are_not_deals():
+    from src.engines import deal_quality as dq
+    for h in ("PenCom: 14,883 Police Retirees Get N2.8bn Enhanced Pensions",
+              "FG pays N40bn gratuity to retired civil servants",
+              "State government clears N5bn pension arrears"):
+        assert dq.review({"headline": h, "deal_type": "equity_funding", "target": "Police Retirees"}) is not None, h
+    assert dq.review({"headline": "Pension fund invests N5bn in Acme Bank rights issue", "deal_type": "equity_funding",
+                      "target": "Acme Bank", "investors": ["Stanbic Pension Fund"]}) is None
+
+
 def test_company_backfill_country_places_a_deal_but_other_history_checks_still_apply():
     head = "KNOT Technologies raises $1 million pre-seed led by A15"
     assert deals.history_exclusion(head) == "historical quality gate: no African market in the headline or its source"

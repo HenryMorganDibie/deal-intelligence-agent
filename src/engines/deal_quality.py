@@ -37,6 +37,10 @@ _SPORTS_RECRUIT = re.compile(r"(?i)\b(?:univers\w+|college)\b.{0,40}\b(?:snaps?\
                              r"thrower|[A-Z][a-z]+,\s+[A-Z][a-z]+)\b|\b(?:snaps?\s+up|signs?)\s+[A-Z][a-z]+,\s+[A-Z][a-z]+\b")
 _STUDENT_LOAN_PAYOUT = re.compile(r"(?i)\bnelfund\b.{0,60}\b(?:disburs\w+|releases?|pays?|remits?|receives?)\b|"
                                   r"\b(?:disburs\w+|releases?|pays?|remits?)\b.{0,60}\bstudent\s+loans?\b")
+# Pension and gratuity payouts to retirees ("PenCom: 14,883 Police Retirees Get N2.8bn Enhanced Pensions") name an
+# amount and a group of people, not a company being funded. A pension fund as an investor is left alone.
+_PENSION_PAYOUT = re.compile(r"(?i)\b(?:retirees?|pensioners?)\b|\b(?:enhanced|monthly|minimum)\s+pensions?\b|"
+                             r"\bgratuit(?:y|ies)\b|\bpension\s+arrears\b")
 _INVESTITURE = re.compile(r"(?i)\binvesti(?:t|r|e|ture)\b.{0,90}\bchef\b|\bchef\s+(?:central|supérieur|de\s+canton|"
                           r"traditionnel|coutumier)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
@@ -180,6 +184,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a sports recruitment, not a transaction")
     if _STUDENT_LOAN_PAYOUT.search(h):
         return _excluded("a student-loan payout, not a company financing")
+    if _PENSION_PAYOUT.search(h):
+        return _excluded("a pension or gratuity payout to retirees, not a company financing")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")
     if _GUIDE.search(h):
