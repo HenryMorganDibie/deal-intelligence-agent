@@ -1,12 +1,31 @@
 import { ImageResponse } from "next/og";
 import { C, Frame, OG_SIZE, SITE, ogFonts } from "./og";
+import {
+  CE_COUNTED_RAISES,
+  CE_FINANCINGS,
+  CE_NOT_IN_THEIR_DB,
+  CE_OUR_DATABASE,
+  CE_OWNERSHIP,
+  CE_TOTAL_COUNTED_M,
+} from "./creative-economy-register-data";
 
 /* Link-preview cards (1200x630) for the published research reports. The figures are fixed with the report, so a card
  * never depends on the API. Proposal pages show a "proposal for discussion" pill and no counterparty name. */
 
-type Kind = "nigeria" | "energy" | "financial-inclusion" | "fund-managers" | "inclusion";
+type Kind = "creative-economy" | "nigeria" | "energy" | "financial-inclusion" | "fund-managers" | "inclusion";
 
 const CARDS: Record<Kind, { title: string; sub: string; version: string; path: string; tiles: [string, string][] }> = {
+  "creative-economy": {
+    title: "Africa's Creative Economy Register",
+    sub: "Financings and ownership changes, labelled by source count, corroboration and conflicts",
+    version: "Version 1, 21 Dec 2026",
+    path: "/reports/african-creative-economy-register-2026",
+    tiles: [
+      [`$${CE_TOTAL_COUNTED_M.toFixed(2)}M`, `counted across ${CE_COUNTED_RAISES} disclosed raises`],
+      [String(CE_OUR_DATABASE.of), `${CE_FINANCINGS.length} financings, ${CE_OWNERSHIP.length} ownership changes`],
+      [`${CE_NOT_IN_THEIR_DB} of ${CE_OUR_DATABASE.of}`, "unmatched in public data"],
+    ],
+  },
   "financial-inclusion": {
     title: "Nigeria SME Credit: The Last-Mile Proof Gap",
     sub: "Following disclosed SME-credit facilities to what the public record can, and cannot, prove",
