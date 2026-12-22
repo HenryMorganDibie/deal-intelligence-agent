@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T12:01:03.406360+00:00",
+  "updated_at": "2026-12-22T20:31:03.660634+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 57,
+      "new_review_items_today": 51,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 852,
-      "entities": 1241,
+      "relationships": 860,
+      "entities": 1251,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
