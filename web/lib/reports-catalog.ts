@@ -213,7 +213,7 @@ export const REPORTS: ReportEntry[] = [
   },
   {
     id: "african-creative-economy-register",
-    title: "Africa's creative economy: a graded register of financings and ownership changes",
+    title: "Africa's creative economy: a register of financings and ownership changes, labelled by source support",
     topic: "African music, film, media, ticketing and gaming capital transactions",
     published: "21 December 2026",
     version: "Version 1",

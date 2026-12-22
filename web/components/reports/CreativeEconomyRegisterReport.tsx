@@ -17,9 +17,9 @@ import {
   CE_TOTAL_COUNTED_M,
 } from "../../lib/creative-economy-register-data";
 
-export const REPORT_TITLE = "Africa's creative economy: a graded register of financings and ownership changes";
+export const REPORT_TITLE = "Africa's creative economy: a register of financings and ownership changes, labelled by source support";
 export const REPORT_DESCRIPTION =
-  "A source-linked register of capital transactions in African music, film, media, ticketing and gaming, with an evidence grade on every row and explicit rules for what is and is not counted.";
+  "A source-linked register of capital transactions in African music, film, media, ticketing and gaming, with the source count, corroboration and conflicts shown on every row and explicit rules for what is and is not counted.";
 
 const csvPath = "/reports/african-creative-economy-register-v1.csv";
 const pdfStandard = "/reports/african-creative-economy-register-2026-v1.pdf";
@@ -144,7 +144,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             <p className="eyebrow">Proposed collaboration with Communiqué</p>
             <p className="h2 mt-4 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">An evidence layer for the creative economy&apos;s capital record</p>
             <p className="lede mt-4 max-w-2xl">
-              A pilot in which Deal Intelligence supplies source-linked, graded transaction records that sit beside
+              A pilot in which Deal Intelligence supplies source-linked transaction records, labelled by source support, that sit beside
               your public database, and the two teams agree whether a joint report or a data arrangement is worth
               building.
             </p>
@@ -160,8 +160,8 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <p className="lede mt-4 max-w-3xl">
           Most public tallies of creative-economy capital mix announced and completed deals, grants and fund targets,
-          and do not say how each row was checked. This register keeps financings and ownership changes apart, grades
-          every row by how many sources agree, and says why each uncounted row is uncounted. Every row links to a page
+          and do not say how each row was checked. This register keeps financings and ownership changes apart, labels
+          every row by source count, corroboration and conflicts, and says why each uncounted row is uncounted. Every row links to a page
           read in full on {CE_READ_DATE}.
         </p>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
@@ -269,7 +269,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           <Part id="proposal" title="A proposed pilot">
             <ol className="list-decimal space-y-2 pl-5">
               <li><b className="text-[color:var(--text)]">Check the match together.</b> Review the name match above, compare amounts, dates and round types on the records both sides hold, and confirm the records on each side that the other lacks.</li>
-              <li><b className="text-[color:var(--text)]">Agree an evidence grade.</b> Decide whether a source-count grade and a reason for every uncounted row would be useful beside your existing reviewed values.</li>
+              <li><b className="text-[color:var(--text)]">Agree evidence labels.</b> Decide whether a source-count label and a reason for every uncounted row would be useful beside your existing reviewed values.</li>
               <li><b className="text-[color:var(--text)]">Pick one output.</b> For example a joint, co-branded capital report, a recurring verified-transactions feed, or contributions through your existing submission route.</li>
               <li><b className="text-[color:var(--text)]">Discuss commercial terms last.</b> If a joint report or data arrangement is worth doing, the parties decide whether any referral, revenue-share or licence terms apply. No rate is proposed or assumed here, and any agreement would need legal review.</li>
             </ol>
