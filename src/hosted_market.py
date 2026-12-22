@@ -1141,6 +1141,15 @@ async def investor_fit(sector: Optional[str] = None, country: Optional[str] = No
                           "Reported round sizes are not investor cheque sizes."}
 
 
+@router.get("/api/founder-programmes")
+async def founder_programmes() -> dict:
+    """Grants, accelerators and prizes open to African founders, from each programme's own pages."""
+    from src.engines import founder_programmes as fp
+    return {"programmes": fp.all_programmes(),
+            "note": "Described from each programme's own pages on the date shown. Deadlines and whether a call is "
+                    "open are not recorded because they change: check the programme's page before you apply."}
+
+
 @router.get("/api/investors/{name}")
 async def investor(name: str) -> dict:
     ds = deals()

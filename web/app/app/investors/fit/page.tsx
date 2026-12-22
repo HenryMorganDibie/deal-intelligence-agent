@@ -37,9 +37,44 @@ type FitResult = {
   deal_count: number;
   typical_round_usd: number | null;
   last_seen: string | null;
+  rounds_last_12m?: number;
+  portfolio_overlap?: { companies: number; examples: string[]; basis: string } | null;
+  latest_fund?: { fund: string | null; announced: string; years_since: number; phase: string } | null;
   factors: FitFactor[];
   recent: { id: string; target: string | null; announced: string | null; headline: string }[];
 };
+
+/** A spreadsheet cell: quoted, and neutralised if it could be read as a formula. */
+function csvCell(value: string | number | null | undefined): string {
+  let text = value == null ? "" : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function shortlistCsv(results: FitResult[]): string {
+  const head = ["Investor", "Evidence-fit score", "Reported equity rounds in the last 12 months", "Last reported round",
+    "Typical reported round (USD)", "Latest fund close announced", "Stages (firm-published)", "Sectors (firm-published)",
+    "Cheque size, as the firm states it", "How to approach", "Approach page", "Approach checked on", "Firm source"];
+  const rows = results.map((r) => [
+    r.name, r.fit_score, r.rounds_last_12m ?? "", r.last_seen ?? "", r.typical_round_usd ?? "",
+    r.latest_fund?.announced ?? "", r.mandate?.stages.join("; ") ?? "", r.mandate?.sectors.join("; ") ?? "",
+    r.mandate?.ticket_text ?? "", r.mandate?.approach ? APPROACH_LABELS[r.mandate.approach.route] : "No source-verified route on file",
+    r.mandate?.approach?.url ?? "", r.mandate?.approach?.checked_on ?? "", r.mandate?.sources[0]?.url ?? "",
+  ]);
+  return [head, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+}
+
+function downloadShortlist(results: FitResult[]) {
+  const blob = new Blob(["\ufeff", shortlistCsv(results)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `deal-intelligence-investor-shortlist-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
 
 export default function InvestorFitPage() {
   const [sector, setSector] = useState("");
@@ -82,7 +117,8 @@ export default function InvestorFitPage() {
       </Link>
       <div className="mt-4">
         <PageHeader eyebrow="Investor discovery" title="Find investors with relevant deal history">
-          Matches are ranked from reported equity rounds in the database. The score reflects evidence fit, not a probability of investment.
+          Matches are ranked from reported equity rounds in the database. The score reflects evidence fit, not a probability of investment. Not raising equity? See{" "}
+          <Link href="/investors/programmes" className="text-verified hover:underline">grants, accelerators and prizes</Link>.
         </PageHeader>
       </div>
 
@@ -125,6 +161,13 @@ export default function InvestorFitPage() {
           <p className="mb-3 text-xs leading-relaxed text-[color:var(--muted)]">
             Reported round sizes describe rounds an investor joined; they are not its cheque size. Public mandates are linked to firm sources and are shown only when curated. {APPROACH_FOOTNOTE} Missing history is not evidence that an investor is unsuitable.
           </p>
+          {results.length > 0 && (
+            <div className="mb-3">
+              <button type="button" onClick={() => downloadShortlist(results)} className="btn h-9 px-3 text-sm">
+                Download shortlist (CSV)
+              </button>
+            </div>
+          )}
           {results.length ? (
             <Table head={["Investor", "Evidence-fit score", "Why it matched", "Public mandate", "Typical reported round", "Last seen", "Recent reported activity"]}>
               {results.map((result) => (
@@ -150,6 +193,26 @@ export default function InvestorFitPage() {
                           ) : null}
                         </li>
                       ))}
+                      <li className="text-[0.75rem]">
+                        <span className="text-[color:var(--muted)]">Recent activity:</span>{" "}
+                        {result.rounds_last_12m
+                          ? `${result.rounds_last_12m} reported equity round${result.rounds_last_12m === 1 ? "" : "s"} in the last 12 months`
+                          : "No reported equity rounds in the last 12 months"}
+                      </li>
+                      {result.latest_fund && (
+                        <li className="text-[0.75rem]">
+                          <span className="text-[color:var(--muted)]">Latest fund close:</span>{" "}
+                          announced {result.latest_fund.announced.slice(0, 10)} ({result.latest_fund.years_since} years ago, estimated to be{" "}
+                          {result.latest_fund.phase})
+                        </li>
+                      )}
+                      {result.portfolio_overlap && result.portfolio_overlap.companies > 0 && (
+                        <li className="text-[0.75rem]">
+                          <span className="text-[color:var(--muted)]">Already backs:</span>{" "}
+                          {result.portfolio_overlap.companies} {result.portfolio_overlap.companies === 1 ? "company" : "companies"} in this{" "}
+                          {result.portfolio_overlap.basis} ({result.portfolio_overlap.examples.join(", ")}). Check for conflicts.
+                        </li>
+                      )}
                     </ul>
                   </Td>
                   <Td className="min-w-56">

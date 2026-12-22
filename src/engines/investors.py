@@ -831,6 +831,18 @@ def profile(deals: Iterable[dict], name: str) -> Optional[dict]:
     return _profile(target, rows)
 
 
+def _latest_fund_by_manager(deals: list[dict]) -> dict[str, dict]:
+    """The most recent fund close announced for each manager, keyed by the manager's canonical name."""
+    latest: dict[str, dict] = {}
+    for d in deals:
+        if d.get("deal_type") != "fund_raise" or not d.get("announced"):
+            continue
+        for name, role in parties(d):
+            if role == "gp" and (name not in latest or d["announced"] > latest[name]["announced"]):
+                latest[name] = d
+    return latest
+
+
 def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[str] = None,
         stage: Optional[str] = None, target_round_usd: Optional[float] = None,
         limit: int = 50, today: Optional[str] = None) -> list[dict]:
@@ -839,7 +851,7 @@ def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[s
     The score is a weighted evidence-fit score, not a probability that an investor will invest.
     Reported round sizes describe rounds joined, not the investor's cheque.
     """
-    from datetime import date
+    from datetime import date, timedelta
 
     if target_round_usd is not None and target_round_usd <= 0:
         raise ValueError("target_round_usd must be positive")
@@ -867,6 +879,7 @@ def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[s
     normalized_country = (country or "").strip().casefold()
     normalized_stage = (stage or "").strip().casefold()
     as_of = date.fromisoformat(today) if today else date.today()
+    cutoff_12m = (as_of - timedelta(days=365)).isoformat()
     def evidence_ids(matches: list[dict]) -> list[str]:
         return [str(deal["id"]) for deal in matches[:3] if deal.get("id")]
 
@@ -933,6 +946,23 @@ def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[s
         weights = {**dict(criteria), "activity": 10}
         score = round(sum(f["score"] * weights[f["key"]] for f in factors) /
                       sum(weights[f["key"]] for f in factors))
+        rounds_12m = len({str(d.get("id") or id(d)) for d in rows if str(d.get("announced") or "")[:10] >= cutoff_12m})
+        overlap = None
+        if sector or country:
+            def _in_scope(d: dict) -> bool:
+                if sector and str(d.get("sector") or "").casefold() != normalized_sector:
+                    return False
+                if country and normalized_country not in {
+                        str(c).casefold() for c in (d.get("countries") or [d.get("country")]) if c}:
+                    return False
+                return True
+            seen: dict[str, str] = {}
+            for d in rows:                                    # rows are newest first
+                target = str(d.get("target") or "").strip()
+                if target and _in_scope(d) and target.casefold() not in seen:
+                    seen[target.casefold()] = target
+            overlap = {"companies": len(seen), "examples": list(seen.values())[:3],
+                       "basis": "sector and country" if sector and country else ("sector" if sector else "country")}
         results.append({
             "name": name,
             "type": (registry_entry(name).kind if registry_entry(name) else _inferred_kind(name, Counter({"investor": len(rows)}))),
@@ -941,12 +971,22 @@ def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[s
             "deal_count": len({str(d.get("id") or id(d)) for d in rows}),
             "typical_round_usd": typical,
             "last_seen": latest_date,
+            "rounds_last_12m": rounds_12m,
+            "portfolio_overlap": overlap,
             "factors": factors,
             "recent": [{"id": d.get("id"), "target": d.get("target"), "announced": d.get("announced"),
                         "headline": d.get("headline")} for d in rows[:3]],
         })
     results.sort(key=lambda row: (row["fit_score"], row["deal_count"], row["last_seen"] or ""), reverse=True)
-    return results[:max(1, min(limit, 100))]
+    results = results[:max(1, min(limit, 100))]
+    funds = _latest_fund_by_manager(deals)
+    for row in results:
+        fund = funds.get(row["name"])
+        years = round((as_of - date.fromisoformat(fund["announced"][:10])).days / 365.25, 1) if fund else None
+        row["latest_fund"] = ({"fund": fund.get("target"), "announced": fund["announced"], "years_since": years,
+                               "phase": "investing" if years < INVESTMENT_PERIOD_YEARS else "harvesting"}
+                              if fund else None)
+    return results
 
 
 def leaderboard(deals: Iterable[dict], role: Optional[str] = None, kind: Optional[str] = None,

@@ -286,7 +286,12 @@ export default function InvestorsPage() {
                 : "Funds raised and closed by managers investing in Africa, with their anchors and LPs where named."}
             </p>
           </div>
-          {tab === "investors" && <Link href="/investors/fit" className="btn btn-ghost h-9 px-3 text-sm">Find investor fit</Link>}
+          {tab === "investors" && (
+            <div className="flex flex-wrap gap-2">
+              <Link href="/investors/fit" className="btn btn-ghost h-9 px-3 text-sm">Find investor fit</Link>
+              <Link href="/investors/programmes" className="btn btn-ghost h-9 px-3 text-sm">Grants and programmes</Link>
+            </div>
+          )}
         </div>
       </header>
 

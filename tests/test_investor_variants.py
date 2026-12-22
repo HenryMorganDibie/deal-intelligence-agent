@@ -180,3 +180,35 @@ def test_portfolio_follow_on_events_keep_their_source_provenance():
     assert company["status"] == "exited"
     assert company["status_deal_id"] == "exit-1"
     assert company["status_sources"][0]["publisher"] == "Exit source"
+
+
+def test_fit_reports_recent_activity_portfolio_overlap_and_latest_fund():
+    deals = [
+        {**_deal(1, ["Aruwa Capital"], target="Solar One"), "announced": "2026-09-01", "sector": "energy",
+         "country": "KE", "countries": ["KE"]},
+        {**_deal(2, ["Aruwa Capital"], target="Solar Two"), "announced": "2026-03-01", "sector": "energy",
+         "country": "KE", "countries": ["KE"]},
+        {**_deal(3, ["Aruwa Capital"], target="Solar One"), "announced": "2024-01-01", "sector": "energy",
+         "country": "KE", "countries": ["KE"]},                       # a follow-on: the company is counted once
+        {**_deal(4, ["Aruwa Capital"], target="Retail One"), "announced": "2026-02-01", "sector": "retail",
+         "country": "KE", "countries": ["KE"]},
+        {**_deal(5, ["Venture Partners"], target="Old Co"), "announced": "2022-05-01", "sector": "energy",
+         "country": "KE", "countries": ["KE"]},
+        {**_deal(6, [], deal_type="fund_raise", target="Aruwa Capital"), "announced": "2024-06-01"},
+    ]
+    ranked = {r["name"]: r for r in inv.fit(deals, sector="energy", country="KE", today="2026-12-01")}
+    aruwa, other = ranked["Aruwa Capital Management"], ranked["Venture Partners"]
+
+    assert aruwa["rounds_last_12m"] == 4 - 1                       # the January 2024 round is outside the window
+    assert other["rounds_last_12m"] == 0
+    assert aruwa["portfolio_overlap"] == {"companies": 2, "examples": ["Solar One", "Solar Two"],
+                                          "basis": "sector and country"}
+    assert other["portfolio_overlap"]["companies"] == 1
+    assert aruwa["latest_fund"]["announced"] == "2024-06-01" and aruwa["latest_fund"]["phase"] == "investing"
+    assert other["latest_fund"] is None
+
+
+def test_fit_has_no_overlap_figure_when_only_round_size_is_asked():
+    deals = [{**_deal(1, ["Aruwa Capital"], target="Solar One"), "sector": "energy", "country": "KE"}]
+    row = inv.fit(deals, target_round_usd=1_000_000, today="2026-12-01")[0]
+    assert row["portfolio_overlap"] is None

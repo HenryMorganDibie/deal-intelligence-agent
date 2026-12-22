@@ -444,5 +444,479 @@
       {"label": "YC about", "url": "https://www.ycombinator.com/about"}
     ],
     "evidence_note": "No sector list and no geographic eligibility rule were found on the pages read."
+  },
+  {
+    "name": "Global Ventures",
+    "aliases": [],
+    "focus": "A UAE-based international venture capital firm investing in founders and ideas across markets with huge potential.",
+    "geographies": [
+      "Europe",
+      "Middle East",
+      "Africa"
+    ],
+    "stages": [],
+    "sectors": [
+      "Food and agriculture",
+      "Supply chain and digital infrastructure",
+      "Financial inclusion",
+      "Future of work and education",
+      "Healthcare access"
+    ],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://www.global.vc/contact",
+      "note": "The contact page has a Submit Pitch Deck section for founders, alongside a general contact form.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Global Ventures homepage",
+        "url": "https://www.global.vc/"
+      },
+      {
+        "label": "Global Ventures contact",
+        "url": "https://www.global.vc/contact"
+      }
+    ],
+    "evidence_note": "Geographies and sectors are stated on the homepage. Stage and cheque size are not stated, and the firm's separate accelerator page was not read."
+  },
+  {
+    "name": "Techstars",
+    "aliases": [],
+    "focus": "Gives early-stage startups three months of mentorship-driven support, with access to a global community and capital, through accelerator programmes.",
+    "geographies": [
+      "Programme locations listed include Boston, Boulder, Chicago, London, New York City, Tokyo, Baltimore, Birmingham (Alabama) and Columbus, plus a remote option"
+    ],
+    "stages": [
+      "Early-stage"
+    ],
+    "sectors": [
+      "Health",
+      "Finance",
+      "Space and defense",
+      "Critical infrastructure"
+    ],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "programme_application",
+      "url": "https://www.techstars.com/application-preview",
+      "note": "Founders create a profile and complete founder and company information, then pick up to three accelerators or submit a general application.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Techstars accelerators",
+        "url": "https://www.techstars.com/accelerators"
+      },
+      {
+        "label": "Techstars application preview",
+        "url": "https://www.techstars.com/application-preview"
+      }
+    ],
+    "evidence_note": "Africa is not named among the programme locations on the pages read, and no investment terms or eligibility rules were stated there. Check the application page for programmes open to your country."
+  },
+  {
+    "name": "Ingressive Capital",
+    "aliases": [],
+    "focus": "Backs early-stage tech in Sub-Saharan and North Africa, with active partnership and operational support for portfolio companies.",
+    "geographies": [
+      "Nigeria",
+      "Ghana",
+      "Egypt",
+      "Morocco",
+      "Kenya"
+    ],
+    "stages": [
+      "Pre-seed",
+      "Seed"
+    ],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": "We target 10% ownership & invest up to $500k in pre-seed and seed-stage African tech",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://ingressivecapital.com/application/",
+      "note": "The application page lists criteria, including early traction, an Africa base or focus, at least one technical founder, and founders who have known each other for six months or more, then links the application.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Ingressive Capital homepage",
+        "url": "https://ingressivecapital.com/"
+      },
+      {
+        "label": "Ingressive Capital application",
+        "url": "https://ingressivecapital.com/application/"
+      }
+    ],
+    "evidence_note": "Homepage and application criteria were read. The contact page was not read, no sector list is given and no response time is stated."
+  },
+  {
+    "name": "Janngo Capital",
+    "aliases": [],
+    "focus": "Uses technology and capital to leapfrog development in Africa, with emphasis on gender equality and on jobs for youth and women.",
+    "geographies": [
+      "Africa"
+    ],
+    "stages": [],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://www.janngo.com/contact-us/",
+      "note": "The contact page links an Apply here form under startup funding applications, hosted on an external form service.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Janngo homepage",
+        "url": "https://janngo.com/"
+      },
+      {
+        "label": "Janngo what we do",
+        "url": "https://janngo.com/what-we-do/"
+      },
+      {
+        "label": "Janngo contact",
+        "url": "https://www.janngo.com/contact-us/"
+      }
+    ],
+    "evidence_note": "Focus, geography and the application route are stated. Stages, sectors and cheque size are not stated, and the investments page was not read."
+  },
+  {
+    "name": "Voltron Capital",
+    "aliases": [],
+    "focus": "An early-stage venture fund that aims to back extraordinary entrepreneurs out of Africa.",
+    "geographies": [
+      "Africa"
+    ],
+    "stages": [
+      "Pre-seed",
+      "Seed"
+    ],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://voltron.africa/en/contact",
+      "note": "The contact page asks founders to submit a pitch through an online form.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Voltron Capital homepage",
+        "url": "https://voltron.africa/"
+      },
+      {
+        "label": "Voltron Capital contact",
+        "url": "https://voltron.africa/en/contact"
+      }
+    ],
+    "evidence_note": "Stage, geography and the pitch route are stated. The portfolio spans many industries but no sector list is given. Cheque size and response time are not stated, and the external form was not opened."
+  },
+  {
+    "name": "Endeavor Catalyst",
+    "aliases": [
+      "Endeavor Catalyst Fund"
+    ],
+    "focus": "The rules-based co-investment fund of Endeavor, set up to invest only in companies led by Endeavor Entrepreneurs.",
+    "geographies": [
+      "40+ markets across Latin America, Asia, the US and Canada, Europe and the Middle East"
+    ],
+    "stages": [
+      "Series A",
+      "Series B",
+      "Series C",
+      "Series D+"
+    ],
+    "sectors": [
+      "Fintech",
+      "Healthcare",
+      "Commerce",
+      "B2B software",
+      "Marketplaces",
+      "Proptech"
+    ],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "not_stated",
+      "url": null,
+      "note": "There is no fund-specific process. Investment is limited to companies led by Endeavor Entrepreneurs.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Endeavor Catalyst",
+        "url": "https://endeavor.org/catalyst/"
+      },
+      {
+        "label": "Endeavor Catalyst Fund (US site)",
+        "url": "https://us.endeavor.org/endeavor-catalyst-fund/"
+      }
+    ],
+    "evidence_note": "Eligibility is stated. Stages are the rounds listed on the page, not a stated policy, and the sectors are examples. Cheque size and response time are not stated."
+  },
+  {
+    "name": "AfricInvest",
+    "aliases": [],
+    "focus": "Growth-capital investments in small and midsized enterprises that can scale across borders into regional champions, mostly as significant minority stakes.",
+    "geographies": [
+      "North Africa",
+      "Francophone West and Central Africa",
+      "Anglophone West Africa",
+      "East and Southern Africa"
+    ],
+    "stages": [
+      "Growth capital"
+    ],
+    "sectors": [
+      "Financial services",
+      "Agribusiness",
+      "Consumer and retail",
+      "Education",
+      "Healthcare"
+    ],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://www.africinvest.com/contacts/",
+      "note": "No proposal process is described. The contact page has a form with a Financing a project subject.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "AfricInvest at a glance",
+        "url": "https://www.africinvest.com/the-firm/at-a-glance/"
+      },
+      {
+        "label": "AfricInvest the firm",
+        "url": "https://www.africinvest.com/the-firm/"
+      },
+      {
+        "label": "AfricInvest contacts",
+        "url": "https://www.africinvest.com/contacts/"
+      }
+    ],
+    "evidence_note": "Focus, geography and sectors are stated. Individual cheque size and response time are not stated; only fund-level figures are given."
+  },
+  {
+    "name": "Algebra Ventures",
+    "aliases": [],
+    "focus": "An Egypt-based, Africa-focused venture firm partnering with founders building transformative companies.",
+    "geographies": [
+      "Egypt",
+      "Sub-Saharan Africa (opportunistic)"
+    ],
+    "stages": [],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://algebraventures.com/",
+      "note": "The homepage has a contact section. What it asks of founders could not be seen in the text read.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Algebra Ventures homepage",
+        "url": "https://algebraventures.com/"
+      }
+    ],
+    "evidence_note": "Only the homepage was read and its contact section was cut off. Stage policy, sectors, cheque size and response time are not stated in what was read."
+  },
+  {
+    "name": "BECO Capital",
+    "aliases": [
+      "Beco Capital"
+    ],
+    "focus": "A Gulf and MENA venture capital firm investing from inception to growth.",
+    "geographies": [
+      "United Arab Emirates",
+      "Saudi Arabia"
+    ],
+    "stages": [
+      "Pre-seed to Series A (Fund IV)",
+      "Series B to pre-IPO (Growth Fund I)"
+    ],
+    "sectors": [
+      "Sector agnostic"
+    ],
+    "ticket_size": null,
+    "ticket_text": "up to $2m from pre-seed to seed stage; up to $10-15m at Series A; up to $25m at the growth stage; up to $50m (or more) at pre-IPO",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://www.becocapital.com/contact/",
+      "note": "Founders are asked to use the web contact form, not email, choosing Founder and giving company details, stage and an optional deck.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "BECO Capital homepage",
+        "url": "https://becocapital.com/"
+      },
+      {
+        "label": "BECO Capital investment manifesto",
+        "url": "https://www.becocapital.com/becos-investment-manifesto/"
+      },
+      {
+        "label": "BECO Capital contact",
+        "url": "https://www.becocapital.com/contact/"
+      }
+    ],
+    "evidence_note": "The founding team must be physically based in the UAE or Saudi Arabia. Response time is not stated."
+  },
+  {
+    "name": "4Di Capital",
+    "aliases": [],
+    "focus": "An early-stage venture capital firm investing in Africa-based entrepreneurs building for regional and global markets.",
+    "geographies": [
+      "Africa"
+    ],
+    "stages": [
+      "Early-stage"
+    ],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "not_stated",
+      "url": null,
+      "note": "The homepage shows no pitch process, form or working contact link in the text read.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "4Di Capital homepage",
+        "url": "https://4dicapital.com/"
+      }
+    ],
+    "evidence_note": "Only the homepage was read. Sectors, cheque size and a pitch route are not stated there."
+  },
+  {
+    "name": "Tiger Global",
+    "aliases": [],
+    "focus": "A research-driven investment firm with a long-term approach to partnering with innovative companies, with public equity and private equity businesses.",
+    "geographies": [
+      "Has invested in more than 30 countries over 25 years; no regional focus stated"
+    ],
+    "stages": [
+      "Private equity investments from early to late stage"
+    ],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "not_stated",
+      "url": null,
+      "note": "The site describes no process for founders to contact or pitch the firm.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Tiger Global homepage",
+        "url": "https://tigerglobal.com/"
+      },
+      {
+        "label": "Tiger Global strategy",
+        "url": "https://tigerglobal.com/ourstrategy"
+      }
+    ],
+    "evidence_note": "Sectors and cheque size are not stated. The site says it offers no investment services over the internet."
+  },
+  {
+    "name": "DOB Equity",
+    "aliases": [],
+    "focus": "Backs businesses that contribute to a more social, sustainable and resilient society while delivering long-term profitability.",
+    "geographies": [
+      "East Africa"
+    ],
+    "stages": [],
+    "sectors": [
+      "Sustainable food systems",
+      "Renewable energy",
+      "Water and sanitation services"
+    ],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://www.dobequity.nl/dob-equity-contact",
+      "note": "The contact page says the team only replies to requests that fit its scope and area of interest.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "DOB Equity homepage",
+        "url": "https://www.dobequity.nl/"
+      },
+      {
+        "label": "DOB Equity contact",
+        "url": "https://www.dobequity.nl/dob-equity-contact"
+      }
+    ],
+    "evidence_note": "Offices are in the Netherlands and Kenya. Stages, cheque size and response time are not stated."
+  },
+  {
+    "name": "Acumen",
+    "aliases": [
+      "Acumen Fund"
+    ],
+    "focus": "Invests in entrepreneurs to build a more inclusive world, going where markets have failed and aid has fallen short.",
+    "geographies": [
+      "East Africa (mainly Kenya, Uganda and Tanzania; Rwanda and Ethiopia also considered)",
+      "West Africa (mainly Nigeria, Ghana and Sierra Leone)",
+      "Latin America",
+      "India"
+    ],
+    "stages": [
+      "Pre-seed to Series A, depending on region, sector and vertical"
+    ],
+    "sectors": [
+      "Renewable energy",
+      "Sustainable agriculture",
+      "Quality education",
+      "Dignified jobs",
+      "Healthcare"
+    ],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://acumen.org/entrepreneurs/",
+      "note": "The Connect with us form asks for organisation name, region, type, sectors, country of legal entity and how the organisation fits Acumen's investment criteria. It accepts solicitations only for the selected regional offices and sectors.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {
+        "label": "Acumen homepage",
+        "url": "https://acumen.org/"
+      },
+      {
+        "label": "Acumen for entrepreneurs",
+        "url": "https://acumen.org/entrepreneurs/"
+      }
+    ],
+    "evidence_note": "Eligibility and instruments (equity, quasi-equity and debt) are stated. Cheque size and response time are not stated."
   }
 ]

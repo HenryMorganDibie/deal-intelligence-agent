@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Tony Elumelu Foundation Entrepreneurship Programme",
+    "kind": "grant",
+    "run_by": "The Tony Elumelu Foundation",
+    "offer_text": "$5,000 non-refundable seed capital for participants who complete the investment readiness phase. The site also lists business management training, coaching masterclasses, a mentor and TEF Alumni network membership.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Aged 18 or older. Must live in Africa and plan to set up the business in Africa. A business idea, or a business no older than 5 years. No sector restriction listed. Must not have benefited from a previous TEF programme.",
+    "route": "programme_application",
+    "url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme",
+    "note": "Register on the TEFConnect platform named on the page and complete the application form. Check the page for the current call.",
+    "sources": [
+      {
+        "label": "TEF Entrepreneurship Programme",
+        "url": "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme"
+      }
+    ],
+    "evidence_note": "Offer, eligibility and route are stated. Equity terms are not stated; the page calls the funding non-refundable.",
+    "checked_on": "2026-12-22"
+  },
+  {
+    "name": "Google for Startups Accelerator: Africa",
+    "kind": "accelerator",
+    "run_by": "Google for Startups",
+    "offer_text": "A three-month hybrid accelerator program for growth-stage technology startups. Support includes mentoring, expert access, technical project partnership and Google product credits.",
+    "equity_taken": "no",
+    "who_can_apply": "Startups in Africa. Growth-stage startups with demonstrated traction (the FAQ says revenue-generating). Deeply technical startups building a scalable product with a large addressable market; machine learning and AI preferred.",
+    "route": "programme_application",
+    "url": "https://startup.google.com/programs/accelerator/africa/",
+    "note": "The page directs founders to a Google interest-registration page for future programmes. Check it for the current status.",
+    "sources": [
+      {
+        "label": "Google for Startups Accelerator: Africa",
+        "url": "https://startup.google.com/programs/accelerator/africa/"
+      }
+    ],
+    "evidence_note": "Offer, equity and eligibility are stated. The page describes the programme as equity-free. Its application link was not opened.",
+    "checked_on": "2026-12-22"
+  },
+  {
+    "name": "Founders Factory Africa",
+    "kind": "accelerator",
+    "run_by": "Founders Factory Africa",
+    "offer_text": "Invests 150,000 pounds into each venture it builds: 50,000 pounds committed when the firm decides to pursue an opportunity, then 100,000 pounds at spinout. Also an in-house Makers Lab and support with hiring, PR, partnerships and investment readiness.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Ambitious African entrepreneurs, no countries listed. Founders with an idea at concept stage, or joining an existing opportunity. No general sector restriction; one partnership focuses on agtech in sub-Saharan Africa.",
+    "route": "programme_application",
+    "url": "https://www.foundersfactory.africa/build",
+    "note": "Founders apply with their own idea or express interest through a form linked on the Build page.",
+    "sources": [
+      {
+        "label": "Founders Factory Africa: Build",
+        "url": "https://www.foundersfactory.africa/build"
+      }
+    ],
+    "evidence_note": "Offer, eligibility and route are stated. Equity terms are not stated, and only the Build page was read.",
+    "checked_on": "2026-12-22"
+  },
+  {
+    "name": "MEST Africa",
+    "kind": "accelerator",
+    "run_by": "MEST Africa, the Meltwater Entrepreneurial School of Technology",
+    "offer_text": "A fully funded programme hosted in Accra, Ghana: seven months of training then four months of incubation. Top ventures can pitch for pre-seed investment of up to $100,000 and join the MEST portfolio.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "For the 2026 intake, as announced in 2025: African founders based in West Africa, aged 21 to 30, with software development experience, who want to start their own AI startup.",
+    "route": "programme_application",
+    "url": "https://meltwater.org/2025/07/03/applications-open-for-the-mest-ai-startup-program/",
+    "note": "Founders apply through the link given in the announcement. Intake rules change, so check MEST's current page.",
+    "sources": [
+      {
+        "label": "MEST AI Startup Program announcement",
+        "url": "https://meltwater.org/2025/07/03/applications-open-for-the-mest-ai-startup-program/"
+      }
+    ],
+    "evidence_note": "These facts come from one dated announcement, not a standing programme page. Equity terms are not stated.",
+    "checked_on": "2026-12-22"
+  },
+  {
+    "name": "Villgro Africa",
+    "kind": "accelerator",
+    "run_by": "Villgro Africa",
+    "offer_text": "Hands-on technical support and industry-expert mentors. Each innovator gets a portfolio manager, a customised growth plan and dedicated mentors.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Healthcare innovators serving Africa's resource-poor communities, no countries listed. Emerging innovators with a minimum viable product, validated market demand and a clear revenue model. A multi-disciplinary team with one technical co-founder.",
+    "route": "programme_application",
+    "url": "https://villgroafrica.org/innovators/innovators-business-incubation-program/",
+    "note": "The page says applications are ongoing and start with a brief application, then due diligence, interviews, an updated presentation and selection.",
+    "sources": [
+      {
+        "label": "Villgro Africa business incubation programme",
+        "url": "https://villgroafrica.org/innovators/innovators-business-incubation-program/"
+      }
+    ],
+    "evidence_note": "Offer, eligibility and route are stated. Equity terms and funding amounts are not stated; the page says only that selected innovators enter into an agreement.",
+    "checked_on": "2026-12-22"
+  },
+  {
+    "name": "Africa Prize for Engineering Innovation",
+    "kind": "competition",
+    "run_by": "Royal Academy of Engineering",
+    "offer_text": "85,000 pounds of prize money is awarded annually. The 2027 call says winners share 85,000 pounds after an eight-month commercialisation programme (50,000 for the overall winner, 10,000 for each of three finalists, 5,000 for One-to-Watch), with business skills training and expert mentoring.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Individuals and teams based in sub-Saharan Africa. The lead applicant must be a citizen of and live in a sub-Saharan African country and be 18 or over. Early commercialisation stage: hardware needs a working prototype and software needs a functional MVP with user traction. Scalable engineering innovations with social or environmental impact. English fluency required.",
+    "route": "programme_application",
+    "url": "https://africaprize.raeng.org.uk/about-the-prize/how-to-apply/",
+    "note": "Applications use a two-stage process. The how-to-apply page offers an email sign-up for future openings, so check it for the current call.",
+    "sources": [
+      {
+        "label": "Africa Prize",
+        "url": "https://raeng.org.uk/africaprize"
+      },
+      {
+        "label": "2027 call for applications",
+        "url": "https://raeng.org.uk/news/the-2027-africa-prize-for-engineering-innovation-calls-for-applications-across-sub-saharan-africa/"
+      },
+      {
+        "label": "How to apply",
+        "url": "https://africaprize.raeng.org.uk/about-the-prize/how-to-apply/"
+      }
+    ],
+    "evidence_note": "Offer, eligibility and route are stated. No equity statement was found on the pages read.",
+    "checked_on": "2026-12-22"
+  }
+]

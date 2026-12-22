@@ -92,3 +92,31 @@ def test_aliases_resolve_to_the_curated_entry():
     copy = investor_mandates.get("Madica")
     copy["sources"].clear()
     assert investor_mandates.get("Madica")["sources"]
+
+
+def test_founder_programmes_are_source_linked_and_free_of_personal_contacts():
+    import json
+    import re
+
+    from src.engines import founder_programmes as fp
+
+    programmes = fp.all_programmes()
+    assert len(programmes) >= 5
+    assert len({p["name"] for p in programmes}) == len(programmes)
+    for p in programmes:
+        assert p["kind"] in fp.KINDS and p["route"] in fp.ROUTES and p["equity_taken"] in fp.EQUITY, p["name"]
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", p["checked_on"]), p["name"]
+        assert p["url"].startswith("https://") and p["sources"], p["name"]
+        assert all(s["url"].startswith("https://") and s["label"].strip() for s in p["sources"]), p["name"]
+        assert p["offer_text"].strip() and p["who_can_apply"].strip() and p["evidence_note"].strip(), p["name"]
+    raw = json.dumps(programmes, ensure_ascii=False)
+    assert "@" not in raw and "\u2014" not in raw and "\u2013" not in raw
+    # Deadlines and open or closed status change, so they are never stored.
+    assert not re.search(r"(?i)\b(deadline|closes on|applications close|now open)\b", raw)
+
+
+def test_new_mandate_batch_resolves_by_name_and_alias():
+    assert investor_mandates.get("Beco Capital")["name"] == "BECO Capital"
+    assert investor_mandates.get("Acumen Fund")["name"] == "Acumen"
+    assert investor_mandates.get("Ingressive Capital")["approach"]["route"] == "pitch_form"
+    assert investor_mandates.get("Endeavor Catalyst")["approach"]["route"] == "not_stated"
