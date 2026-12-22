@@ -101,7 +101,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           {[
             [String(EDU_COMPANIES.length), `companies with Nigerian operations; ${direct} stated directly in the source`],
-            [String(EDU_FINANCINGS.length), `financing records: ${EDU_COUNTED_RAISES} disclosed raises worth $${EDU_TOTAL_COUNTED_M.toFixed(1)}M counted; 1 raise and 2 grants not counted`],
+            [String(EDU_FINANCINGS.length), `financing records: ${EDU_COUNTED_RAISES} disclosed raises worth $${EDU_TOTAL_COUNTED_M.toFixed(1)}M counted; ${EDU_FINANCINGS.length - EDU_COUNTED_RAISES} not counted (a raise with no stated Nigerian location, two grants and a housing programme with no amount)`],
             [String(EDU_SIGNALS.length), "expansion signals, none of them financings"],
           ].map(([n, l]) => (
             <div key={l} className="rounded-xl border hairline p-4">
@@ -118,9 +118,9 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
 
         <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">Operators are easier to evidence than deals.</b> {EDU_COMPANIES.length} companies are listed with a source; only {EDU_FINANCINGS.length} funding records survived reading, and two of them have two sources.</li>
+            <li><b className="text-[color:var(--text)]">Operators are easier to evidence than deals.</b> {EDU_COMPANIES.length} companies are listed with a source; only {EDU_FINANCINGS.length} funding records survived reading, and {EDU_FINANCINGS.filter((f) => f.grade === "Two sources").length} of them have two sources.</li>
             <li><b className="text-[color:var(--text)]">Disclosed capital is small.</b> The {EDU_COUNTED_RAISES} counted raises total ${EDU_TOTAL_COUNTED_M.toFixed(1)}M. A raise is counted only when the source states a USD figure and places the company in Nigeria. Tuteria ($2.6M) is shown but not counted, because no source read states a Nigerian location. A grant ceiling or a naira total is not converted or counted.</li>
-            <li><b className="text-[color:var(--text)]">Expansion is mostly partnerships and accreditation,</b> not new campuses. Eight signals were found, and several are self-published or rest on one outlet.</li>
+            <li><b className="text-[color:var(--text)]">Expansion is mostly partnerships and accreditation,</b> not new campuses. {EDU_SIGNALS.length} signals were found, and several are self-published or rest on one outlet.</li>
             <li><b className="text-[color:var(--text)]">No target was forced.</b> The brief suggested 10 to 20 financings and 10 to 15 expansion signals. The public record supports fewer, so the counts above are what was found.</li>
           </ul>
         </Part>
@@ -204,7 +204,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
             <li>Sources were found by web search and each cited page was read in full on {EDU_READ_DATE}. Pages that refused automated access were skipped, with no mirrors.</li>
-            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the source-support column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare).</li>
+            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the source-support column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare). A further re-read of 15 company rows and three financing rows corrected AltSchool Africa, Edves, Evans Brothers, Pass.ng, Semicolon Africa, uLesson, University Press and the Women and Career amounts, and showed that JADA&apos;s raise predates the window, so it is no longer counted.</li>
             <li>A company profile, a financing and an expansion signal are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted; the instrument is not always stated, which the type column shows.</li>
             <li>This is a sample of public information, not a census or an estimate of education spending or investment in Nigeria.</li>
           </ul>

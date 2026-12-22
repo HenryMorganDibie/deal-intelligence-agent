@@ -187,7 +187,7 @@ export const REPORTS: ReportEntry[] = [
     topic: "Nigeria, education companies, financings and expansion",
     published: "21 December 2026",
     version: "Version 2",
-    headline: "36 companies, 5 financing records (2 disclosed raises worth $2.5M counted; 1 raise and 2 grants not counted) and 8 expansion signals, kept as three separate registers.",
+    headline: "36 companies, 6 financing records (2 disclosed raises worth $1.9M counted; a raise with no stated Nigerian location, two grants and a housing programme with no amount not counted) and 10 expansion signals, kept as three separate registers.",
     proposal: {
       label: "Opes Venit (prepared, not sent)",
       path: "/reports/nigeria-education-deals",
