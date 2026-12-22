@@ -358,6 +358,76 @@ export const CE_BENCHMARK: CeBenchmarkRow[] = [
 ];
 export const CE_BENCHMARK_SCOPE = { entries: 237, in_window: 57, grants: 31, nonGrant: 26, slateEntries: 9 };
 
+export type CeCoverageEvent = { event: string; theirs: boolean; ours: boolean; oursKnown?: boolean; narrow: boolean };
+
+/**
+ * Every distinct event known to either list (31). "theirs" = a non-grant 2025 or 2026 entry in Communique's public
+ * transactions directory (18 events, the nine Next Narrative slate entries counted as one). "ours" = a record in this
+ * register (21). "oursKnown" = an event this team holds or knew of but set aside of the register (Popcorn AI Studio
+ * and Storipod). "narrow" = inside a stricter scope that leaves out grant programmes, project slates and fashion
+ * manufacturing or commerce, which the register's segments do not cover.
+ */
+export const CE_COVERAGE_EVENTS: CeCoverageEvent[] = [
+  { event: "Aktivate", theirs: true, ours: false, narrow: true },
+  { event: "Book Mahali", theirs: true, ours: false, narrow: true },
+  { event: "MultiChoice", theirs: true, ours: true, narrow: true },
+  { event: "Vallesse Éditions", theirs: true, ours: false, narrow: true },
+  { event: "Storipod", theirs: true, ours: false, oursKnown: true, narrow: true },
+  { event: "Google Play Indie Games Fund Africa", theirs: true, ours: true, narrow: false },
+  { event: "HustleSasa", theirs: true, ours: true, narrow: true },
+  { event: "Royal Apparel Group", theirs: true, ours: false, narrow: false },
+  { event: "Filmmakers Mart", theirs: true, ours: true, narrow: true },
+  { event: "Mdundo", theirs: true, ours: true, narrow: true },
+  { event: "Next Narrative Africa Fund slate", theirs: true, ours: false, narrow: false },
+  { event: "Popcorn AI Studio", theirs: true, ours: false, oursKnown: true, narrow: true },
+  { event: "Rise of Fearless", theirs: true, ours: true, narrow: true },
+  { event: "Twiva", theirs: true, ours: false, narrow: true },
+  { event: "Stitches Africa", theirs: true, ours: false, narrow: false },
+  { event: "Vatar (Lagos Life)", theirs: true, ours: true, narrow: true },
+  { event: "Vibe Jungle", theirs: true, ours: true, narrow: true },
+  { event: "Africori", theirs: true, ours: false, narrow: true },
+  { event: "Eldera", theirs: false, ours: true, narrow: true },
+  { event: "CREAM platform", theirs: false, ours: true, narrow: true },
+  { event: "KNOT Technologies", theirs: false, ours: true, narrow: true },
+  { event: "Helios Sports and Entertainment", theirs: false, ours: true, narrow: true },
+  { event: "Beemi", theirs: false, ours: true, narrow: true },
+  { event: "Hypeo Ai", theirs: false, ours: true, narrow: true },
+  { event: "Sinai.ai", theirs: false, ours: true, narrow: true },
+  { event: "Radio Africa", theirs: false, ours: true, narrow: true },
+  { event: "Ticketpro", theirs: false, ours: true, narrow: true },
+  { event: "Freedom Communications", theirs: false, ours: true, narrow: true },
+  { event: "Nation Media Group", theirs: false, ours: true, narrow: true },
+  { event: "Nairabox", theirs: false, ours: true, narrow: true },
+  { event: "Viral Wave", theirs: false, ours: true, narrow: true },
+];
+
+export type CeCoverage = {
+  label: string; theirs: number; ours: number; both: number; union: number;
+  estimate: number; low: number; high: number; theirsShare: number; oursShare: number; unionShare: number;
+};
+
+/** Chapman estimator of the total number of events from two lists, with a 95 percent range from its standard error. */
+export function ceCoverage(label: string, scope: (e: CeCoverageEvent) => boolean, oursOf: (e: CeCoverageEvent) => boolean): CeCoverage {
+  const ev = CE_COVERAGE_EVENTS.filter(scope);
+  const n1 = ev.filter((e) => e.theirs).length;
+  const n2 = ev.filter((e) => oursOf(e)).length;
+  const m = ev.filter((e) => e.theirs && oursOf(e)).length;
+  const union = ev.filter((e) => e.theirs || oursOf(e)).length;
+  const est = ((n1 + 1) * (n2 + 1)) / (m + 1) - 1;
+  const variance = ((n1 + 1) * (n2 + 1) * (n1 - m) * (n2 - m)) / (((m + 1) ** 2) * (m + 2));
+  const se = Math.sqrt(variance);
+  return {
+    label, theirs: n1, ours: n2, both: m, union, estimate: est,
+    low: Math.max(union, est - 1.96 * se), high: est + 1.96 * se,
+    theirsShare: n1 / est, oursShare: n2 / est, unionShare: union / est,
+  };
+}
+export const CE_COVERAGE: CeCoverage[] = [
+  ceCoverage("Broad scope: all 18 of their events and all 21 of our records", () => true, (e) => e.ours),
+  ceCoverage("Narrow scope: grants, project slates and fashion left out", (e) => e.narrow, (e) => e.ours),
+  ceCoverage("Narrow scope, counting two events we also knew of", (e) => e.narrow, (e) => e.ours || !!e.oursKnown),
+];
+
 /** Names that appear on more than one row of this register (checked against the rows above). */
 export const CE_REPEAT_NAMES = [
   { name: "Renew Capital", rows: "Beemi (named by one outlet) and Hypeo Ai" },

@@ -7,6 +7,8 @@ import {
   CE_FINANCINGS_SET_ASIDE,
   CE_BENCHMARK,
   CE_BENCHMARK_SCOPE,
+  CE_COVERAGE,
+  CE_COVERAGE_EVENTS,
   CE_FINANCING_KIND,
   CE_REPEAT_NAMES,
   CE_WIDER_SEARCH_NOTE,
@@ -340,6 +342,67 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
                 Method: each event was matched by company name against the targets and headlines in the Deal Intelligence database from 1 January 2025. A record held under an unrelated name would be missed.
                 &quot;Held, excluded&quot; means the record exists but our ingest rules excluded it. Matched records were not compared field by field.
               </p>
+            </Part>
+
+            <Part id="coverage" title="How much of the sector do the two lists cover between them?">
+              {(() => {
+                const broad = CE_COVERAGE[0];
+                const pct = (x: number) => Math.round(x * 100);
+                const onlyTheirs = broad.theirs - broad.both;
+                const onlyOurs = broad.ours - broad.both;
+                const seg = (n: number, tone: number) => (
+                  <div
+                    key={tone}
+                    style={{ flex: `${n} 1 0`, background: `color-mix(in srgb, var(--text) ${tone}%, transparent)` }}
+                    className="flex min-w-0 items-center justify-center px-2 py-3 text-xs font-medium text-[color:var(--text)]"
+                  >
+                    {n}
+                  </div>
+                );
+                return (
+                  <>
+                    <p>
+                      Between the benchmark above and the register, {broad.union} distinct events are known to at least one of us: {onlyTheirs} appear only in your public database, {broad.both} appear in both, and {onlyOurs} appear
+                      only in this register. Two lists that overlap partly allow a rough estimate of how many events exist in total, using the same two-list method ecologists use to count animal populations (capture and
+                      recapture, in its Chapman form).
+                    </p>
+                    <div role="img" aria-label={`Only your database ${onlyTheirs}, both ${broad.both}, only this register ${onlyOurs}`} className="flex overflow-hidden rounded-md border border-[color:var(--line-strong)]">
+                      {seg(onlyTheirs, 8)}
+                      {seg(broad.both, 28)}
+                      {seg(onlyOurs, 16)}
+                    </div>
+                    <p className="text-xs">Left to right: only in your database ({onlyTheirs}), in both ({broad.both}), only in this register ({onlyOurs}).</p>
+                    <Table heads={["Scope", "Yours", "Ours", "Both", "Known to either", "Estimated total (95% range)", "Yours covers", "Ours covers", "Together cover"]} min={900}>
+                      {CE_COVERAGE.map((c) => (
+                        <tr key={c.label}>
+                          <td className="max-w-64 px-4 py-3 align-top text-xs leading-5 text-[color:var(--text)]">{c.label}</td>
+                          <td className="px-4 py-3 align-top text-xs">{c.theirs}</td>
+                          <td className="px-4 py-3 align-top text-xs">{c.ours}</td>
+                          <td className="px-4 py-3 align-top text-xs">{c.both}</td>
+                          <td className="px-4 py-3 align-top text-xs">{c.union}</td>
+                          <td className="whitespace-nowrap px-4 py-3 align-top text-xs">about {Math.round(c.estimate)} ({Math.round(c.low)} to {Math.round(c.high)})</td>
+                          <td className="px-4 py-3 align-top text-xs">{pct(c.theirsShare)}%</td>
+                          <td className="px-4 py-3 align-top text-xs">{pct(c.oursShare)}%</td>
+                          <td className="px-4 py-3 align-top text-xs"><b className="text-[color:var(--text)]">{pct(c.unionShare)}%</b></td>
+                        </tr>
+                      ))}
+                    </Table>
+                    <p>
+                      <b className="text-[color:var(--text)]">
+                        On the broad scope neither list alone covers more than about half of the events either of us can see (yours about {pct(broad.theirsShare)}%, this register about {pct(broad.oursShare)}%), and together they cover roughly {pct(broad.unionShare)}%.
+                      </b>{" "}
+                      That is the quantitative case for working together: each side finds events the other does not, and the gap that remains is larger than either list closes alone.
+                    </p>
+                    <p className="text-xs leading-5">
+                      How far to trust this. The method assumes the two lists find events independently. They do not: both draw on the same public press, so easy-to-find events are likely on both lists and hard-to-find ones on neither.
+                      That pushes the true total above the estimate and the coverage shares below the figures shown, so treat them as an order of magnitude and not a measurement. The lists also have different purposes. Your directory is a curated
+                      reference that deliberately includes grant programmes and fund slates, and this register was built to test a stricter definition, so the narrow-scope rows (grants, project slates and fashion manufacturing left out) are the fairer
+                      comparison. The last row counts two events we also knew of but set aside of the register (Storipod and Popcorn AI Studio). Event matching was by company name, {CE_COVERAGE_EVENTS.length} events in all, and one event in each list was counted
+                      once even where it appears under several records.
+                    </p>
+                  </>
+                );
+              })()}
             </Part>
 
             <Part id="leads" title={`Leads for the public database: ${leads.length} records not found`}>
