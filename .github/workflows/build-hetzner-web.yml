@@ -38,7 +38,7 @@ jobs:
             --build-arg NEXT_PUBLIC_SITE_URL=https://deal-intelligence.app \
             --tag "$IMAGE_TAG" \
             web
-          docker save "$IMAGE_TAG" | gzip -1 > "$RUNNER_TEMP/deal-intelligence-web.tar.gz"
+          docker save "$IMAGE_TAG" | gzip -6 > "$RUNNER_TEMP/deal-intelligence-web.tar.gz"
 
       - name: Configure verified SSH access
         env:
@@ -76,8 +76,25 @@ jobs:
               echo "Insufficient disk space for the deployment image; refusing to interrupt running services."
               exit 1
             fi'
-          timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-web.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/deal-intelligence-web.tar.gz"
-          echo "Image transferred at $(date -u +%T)"
+          # Copy with stall detection and up to three attempts. A stalled connection is dropped after about 30s of
+          # silence instead of holding the step until the cap, and each attempt reports size, time and rate.
+          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=3)
+          archive="$RUNNER_TEMP/deal-intelligence-web.tar.gz"
+          bytes="$(stat -c %s "$archive")"
+          echo "Archive size: $((bytes / 1048576)) MiB"
+          copied=0
+          for attempt in 1 2 3; do
+            started="$(date +%s)"
+            if timeout 330s "${SCP[@]}" "$archive" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/deal-intelligence-web.tar.gz"; then
+              elapsed=$(( $(date +%s) - started ))
+              echo "Attempt $attempt copied $((bytes / 1048576)) MiB in ${elapsed}s ($(( bytes / 1024 / (elapsed + 1) )) KiB/s) at $(date -u +%T)"
+              copied=1
+              break
+            fi
+            echo "Attempt $attempt did not finish after $(( $(date +%s) - started ))s at $(date -u +%T)"
+            sleep 5
+          done
+          test "$copied" = 1
           # Phase 1: load the image and recreate the container. Timestamps show which phase is slow.
           timeout 240s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "set -e
             echo \"Load started \$(date -u +%T)\"
