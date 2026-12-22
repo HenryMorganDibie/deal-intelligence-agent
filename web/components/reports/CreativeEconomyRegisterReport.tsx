@@ -120,10 +120,10 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
 
         <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">Disclosed capital is small and early-stage.</b> The {CE_COUNTED_RAISES} counted raises are pre-seed and seed rounds, from $0.4M to $1.4M, totalling ${CE_TOTAL_COUNTED_M.toFixed(1)}M. A raise is counted only when a source states a USD figure and an African location.</li>
+            <li><b className="text-[color:var(--text)]">Disclosed capital is small and early-stage.</b> The {CE_COUNTED_RAISES} counted raises are a pre-seed round and a Copenhagen-listed rights issue, $1.0M and $1.4M, totalling ${CE_TOTAL_COUNTED_M.toFixed(1)}M. A raise is counted only when a source states a USD figure and an African location; Vatar and Vibe Jungle are shown but not counted, for the reasons in their rows.</li>
             <li><b className="text-[color:var(--text)]">Most records carry no amount.</b> Of {CE_FINANCINGS.length} financings, {CE_FINANCINGS.filter((f) => /undisclosed/i.test(f.reported)).length} state none, and ceilings and grants are never added to totals. Undisclosed is not zero.</li>
             <li><b className="text-[color:var(--text)]">Ownership change is where the larger movements are,</b> mainly in broadcast and print, and almost none of it carries a disclosed price.</li>
-            <li><b className="text-[color:var(--text)]">Single-source rows are common.</b> {CE_FINANCINGS.filter((f) => f.grade !== "Two sources").length + CE_OWNERSHIP.filter((f) => f.grade !== "Two sources").length} of {CE_FINANCINGS.length + CE_OWNERSHIP.length} rows rest on one source or on sources that conflict, and are labelled that way.</li>
+            <li><b className="text-[color:var(--text)]">Single-source rows are common.</b> {CE_FINANCINGS.filter((f) => f.grade !== "Two or more sources").length + CE_OWNERSHIP.filter((f) => f.grade !== "Two or more sources").length} of {CE_FINANCINGS.length + CE_OWNERSHIP.length} rows rest on one source or on sources that conflict, and are labelled that way.</li>
             <li><b className="text-[color:var(--text)]">No target was forced.</b> The window held far more announcements than survived reading in full; this is what could be verified, not a census.</li>
           </ul>
         </Part>
@@ -204,7 +204,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             <li>Sources were found by web search and each cited page was read in full on {CE_READ_DATE}. Pages that refused automated access were skipped, with no mirrors. Search snippets alone were never used as evidence.</li>
             <li>Segments were searched separately (music, live events and ticketing; film, television and media; gaming, creators and digital content). Coverage of 2025 is thinner than 2026.</li>
             <li>A financing and an ownership change are never added together. Only raises with a stated USD figure and an African location are counted; the instrument is not always stated, which the type column shows. Some dates come from article headers or URLs, and conflicts are shown.</li>
-            <li>Several rows come from a single trade-press article or an investor release; none was independently re-read a second time. The evidence column says which.</li>
+            <li>Several rows come from a single trade-press article or an investor release. After a reviewer challenged two rows, Vibe Jungle and Vatar were re-read against additional sources on 21 December 2026 and corrected; the other rows were not re-read a second time. The evidence column says which.</li>
             <li>This is a sample of public information, not a census or an estimate of the size of the creative economy.</li>
           </ul>
         </Part>

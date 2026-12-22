@@ -7,7 +7,7 @@
  */
 export const CE_READ_DATE = "21 December 2026";
 
-export type CeGrade = "Two sources" | "One source" | "Sources conflict";
+export type CeGrade = "Two or more sources" | "One source" | "Sources conflict";
 
 export type CeFinancing = {
   date: string;
@@ -50,16 +50,17 @@ export const CE_FINANCINGS: CeFinancing[] = [
     source: "https://www.wamda.com/2026/12/egyptian-gaming-studio-eldera-raises-funding-led-kenko-ventures", publisher: "Wamda",
   },
   {
-    date: "2026-11 (sources conflict)", company: "Vibe Jungle", base: "Nigeria (per the article)", segment: "Creative technology", type: "Round, type not stated",
-    reported: "$400K, described as a founder-led round", countedM: 0.4, funders: "None named",
-    funds: "An AI studio for video, image, film and music.", grade: "Sources conflict",
-    note: "The page shows 21 December 2026; search snippets said 17 November and October. No investors named. Weak.",
-    source: "https://www.techinafrica.com/vibe-jungle-raises-400k-to-lower-production-costs-for-african-creators/", publisher: "Tech in Africa",
+    date: "2026-11-16", company: "Vibe Jungle", base: "Lagos (per the articles)", segment: "Creative technology", type: "Investment package, cash portion not disclosed",
+    reported: "$400K package of financial backing, technology, creative assets and intellectual property", countedM: 0, funders: "None named",
+    funds: "An AI studio for video, image, film and music.", grade: "One source",
+    note: "Not counted: Business Tech Africa and Dealroom say the package includes non-cash elements, and no source states the cash amount or names a backer. Dealroom (16 November, the earliest page read) and Tech in Africa (21 December) appear to rewrite an earlier Guardian Nigeria report, which refused access and was not read.",
+    source: "https://www.businesstechafrica.co.za/article/vibe-jungle-secures-400-000-to-build-its-ai-powered-music-and-film-business", publisher: "Business Tech Africa",
+    second: "https://dealroom.co/news/173233-vibe-jungle-raises-400k-to-cut-production-costs-for-african-creators/",
   },
   {
     date: "2026-11-06", company: "CREAM platform (D'Kings Men Media)", base: "Nigeria", segment: "Music and creator platform", type: "Equity stake",
     reported: "Undisclosed", countedM: 0, funders: "CANEX Creations Inc (Afreximbank subsidiary)",
-    funds: "Growth of the artist-to-fan platform; no use of funds given.", grade: "Two sources",
+    funds: "Growth of the artist-to-fan platform; no use of funds given.", grade: "Two or more sources",
     note: "Signed 6 November 2026 per the reports; stake size and price not disclosed.",
     source: "https://nairametrics.com/2026/11/11/afreximbanks-canex-takes-equity-stake-in-cream-dbanjs-ai-powered-direct-to-consumer-superfan-reward-platform/", publisher: "Nairametrics",
     second: "https://www.premiumtimesng.com/entertainment/naija-fashion/924992-afreximbank-acquires-stake-in-dbanjs-cream-platform.html",
@@ -67,7 +68,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
   {
     date: "2026-11-03", company: "Rise of Fearless", base: "Not established", segment: "Gaming", type: "SAFE",
     reported: "$1M (about R16.5M)", countedM: 0, funders: "Epic Edges Capital",
-    funds: "Servers, talent, marketing and community for a mobile game.", grade: "Two sources",
+    funds: "Servers, talent, marketing and community for a mobile game.", grade: "Two or more sources",
     note: "Not counted: PocketGamer.biz says UAE-based and BusinessDay does not state a location, so no African location is established by the sources read.",
     source: "https://businessday.ng/technology/article/african-owned-gaming-startup-raises-1m-to-challenge-global-video-game-giants/", publisher: "BusinessDay",
     second: "https://www.pocketgamer.biz/rise-of-fearless-raises-1m-to-expand-its-gaming-platform/",
@@ -75,22 +76,23 @@ export const CE_FINANCINGS: CeFinancing[] = [
   {
     date: "2026-10-28", company: "Google Play Indie Games Fund Africa, 2026 cohort (10 studios)", base: "Sub-Saharan Africa", segment: "Gaming", type: "Grants, equity-free",
     reported: "$1M in total, $50K to $200K per studio", countedM: 0, funders: "Google Play; Unity (technical support)",
-    funds: "Funding and mentorship for 10 indie studios.", grade: "Two sources",
+    funds: "Funding and mentorship for 10 indie studios.", grade: "Two or more sources",
     note: "Grants are shown but never added to raise totals. The per-studio range comes from the trade source, not Google's post.",
     source: "https://blog.google/products-and-platforms/platforms/google-pay/indie-games-fund-africa-selected-studios/", publisher: "Google (The Keyword)",
     second: "https://www.pocketgamer.biz/google-play-selects-10-african-studios-for-1m-indie-games-fund/",
   },
   {
-    date: "2026-10 (undated page)", company: "Vatar (Lagos Life)", base: "Nigeria", segment: "Gaming", type: "Pre-seed equity",
-    reported: "$500K at a $10M valuation", countedM: 0.5, funders: "Four individual angels named, including founders of Flutterwave, Terra Industries and Mono",
-    funds: "Product, marketing and team for a browser game.", grade: "One source",
-    note: "The article carries no date. Some outlets call it an angel round.",
-    source: "https://technext24.com/m8ce", publisher: "Technext",
+    date: "2026-10-09", company: "Vatar (Lagos Life)", base: "Not established; described as Nigerian", segment: "Gaming", type: "Pre-seed or angel round (sources disagree)",
+    reported: "$500K at a $10M valuation", countedM: 0, funders: "Four individuals named, including the chief executives of Flutterwave and Terra Industries and a Mono co-founder",
+    funds: "Product, marketing and team for a browser game.", grade: "Two or more sources",
+    note: "Not counted: Techpoint Africa reports a Delaware-incorporated company with a UK-based Nigerian founder, and no source read states a Nigerian location. At least seven outlets agree on the amount, valuation and investors, all dated 9 October or a few days later. Whether it is pre-seed or angel differs by outlet.",
+    source: "https://businessday.ng/technology/article/flutterwave-ceo-tech-founders-bet-500000-on-lagos-life-maker-as-viral-game-drives-10m-valuation/", publisher: "BusinessDay",
+    second: "https://techpoint.africa/news/lagos-life-10m-valuation/",
   },
   {
     date: "2026-09-10", company: "HustleSasa", base: "Kenya", segment: "Ticketing and creator commerce", type: "Equity",
     reported: "Undisclosed", countedM: 0, funders: "Impacc (lead); others not named",
-    funds: "Expanding from ticketing into a creator and event fintech platform.", grade: "Two sources",
+    funds: "Expanding from ticketing into a creator and event fintech platform.", grade: "Two or more sources",
     note: "No amount stated. Segment is a judgement call.",
     source: "https://www.techinafrica.com/impacc-leads-new-funding-in-kenyas-hustlesasa/", publisher: "Tech in Africa",
     second: "https://thecondia.com/hustlesasa-impacc-funding/",
@@ -98,7 +100,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
   {
     date: "2026-05-07", company: "Mdundo", base: "Founded in Kenya; listed in Copenhagen", segment: "Music streaming", type: "Rights issue (equity)",
     reported: "About DKK 8.9M (roughly $1.4M), 87.3% of the DKK 10.2M target", countedM: 1.4, funders: "Existing shareholders and new investors, unnamed",
-    funds: "Not stated.", grade: "Two sources",
+    funds: "Not stated.", grade: "Two or more sources",
     note: "The USD figure is the source's own approximation. A separate non-binding proposal for up to 40% of the company is not counted. Dated 7 May by the company's results announcement; the database dates it 8 May, the date Music In Africa published.",
     source: "https://www.musicinafrica.net/magazine/mdundo-receives-investment-proposal-rights-issue-raises-14m", publisher: "Music In Africa",
     second: "https://www.musicbusinessworldwide.com/africa-focused-streamer-mdundo-receives-non-binding-investment-proposal-that-could-hand-third-party-up-to-40-stake/",
@@ -106,7 +108,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
   {
     date: "2026-01-22", company: "KNOT Technologies", base: "Egypt and the UK", segment: "Ticketing", type: "Pre-seed equity",
     reported: "$1M", countedM: 1.0, funders: "A15",
-    funds: "Product, international expansion and live-events integrations.", grade: "Two sources",
+    funds: "Product, international expansion and live-events integrations.", grade: "Two or more sources",
     note: "Founded in London in 2025 per one source. Counted because both sources place operations in Egypt; no other investors named. Dated 22 January by the article read; the Deal Intelligence database dates it 19 January from earlier Wamda and Arageek feed entries.",
     source: "https://disruptafrica.com/2026/01/22/egyptian-online-ticketing-startup-knot-raises-1m-pre-seed-funding/", publisher: "Disrupt Africa",
     second: "https://dabafinance.com/en/news/knot-technologies-pre-seed-a15-ticketing",
@@ -121,7 +123,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
   {
     date: "2025-07-09", company: "Helios Sports and Entertainment Group", base: "Pan-Africa", segment: "Sports and entertainment", type: "Equity commitment",
     reported: "Up to $50M (IFC up to $30M, Proparco up to $20M)", countedM: 0, funders: "IFC; Proparco",
-    funds: "Sports IP, events, infrastructure and related businesses.", grade: "Two sources",
+    funds: "Sports IP, events, infrastructure and related businesses.", grade: "Two or more sources",
     note: "Not counted: both figures are maximums and the text does not confirm disbursement. Broader than pure creative businesses.",
     source: "https://www.ifc.org/en/pressroom/2025/boosting-job-creation-in-africa-s-sports-sector", publisher: "IFC",
     second: "https://proparco.fr/en/news/ifc-and-proparco-back-helios-drive-job-growth-africas-sport-sector-and-creative-industries",
@@ -161,7 +163,7 @@ export const CE_OWNERSHIP: CeOwnership[] = [
   {
     date: "2026-03-10", target: "Nation Media Group", base: "Kenya, Uganda, Tanzania", segment: "Print and digital media",
     acquirer: "Taarifa Ltd (Rostam Azizi), buying NPRT Holdings from the Aga Khan Fund for Economic Development", reported: "Undisclosed; 54.08% of the group",
-    status: "Announced; completion reported by one outlet (Dealroom)", grade: "Two sources",
+    status: "Announced; completion reported by one outlet (Dealroom)", grade: "Two or more sources",
     note: "The completion claim rests on the Dealroom page only.",
     source: "https://allafrica.com/stories/202603110041.html", publisher: "AllAfrica",
     second: "https://dealroom.co/news/147769-taarifa-completes-54-nmg-buyout-ending-aga-khan-s-66-year-hold/",

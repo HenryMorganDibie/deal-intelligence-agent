@@ -217,7 +217,7 @@ export const REPORTS: ReportEntry[] = [
     topic: "African music, film, media, ticketing and gaming capital transactions",
     published: "21 December 2026",
     version: "Version 1",
-    headline: "12 financing records (4 disclosed raises worth $3.3M counted; the rest have no amount, a ceiling, a grant or a conflict) and 6 ownership changes, graded by source count.",
+    headline: "12 financing records (2 disclosed raises worth $2.4M counted; the rest have no amount, a ceiling, a grant, a conflict or no established African location) and 6 ownership changes, labelled by source count.",
     proposal: {
       label: "Communique (prepared, not sent)",
       path: "/reports/african-creative-economy-register",
