@@ -20,7 +20,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out migration branch
         uses: actions/checkout@v4
@@ -76,23 +76,36 @@ jobs:
               echo "Insufficient disk space for the deployment image; refusing to interrupt running services."
               exit 1
             fi'
-          # Copy with stall detection and up to three attempts. A stalled connection is dropped after about 30s of
-          # silence instead of holding the step until the cap, and each attempt reports size, time and rate.
+          # Copy the archive so that progress survives an interrupted attempt. rsync resumes a partial file; scp
+          # is the fallback when the server has no rsync. A stalled connection is dropped after about 60s.
+          SSH_CMD="ssh -i $HOME/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=3"
           SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=3)
           archive="$RUNNER_TEMP/deal-intelligence-web.tar.gz"
+          remote_path=/var/tmp/deal-intelligence-web.tar.gz
           bytes="$(stat -c %s "$archive")"
           echo "Archive size: $((bytes / 1048576)) MiB"
+          probe_started="$(date +%s%N)"
+          head -c 20000000 /dev/zero | timeout 60s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'cat > /dev/null' || echo "Speed probe did not complete"
+          probe_ms=$(( ($(date +%s%N) - probe_started) / 1000000 ))
+          echo "Speed probe: 20 MB in ${probe_ms} ms ($(( 20000 * 1000 / (probe_ms + 1) )) KB/s)"
+          has_rsync="$(timeout 30s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'command -v rsync >/dev/null && echo yes || echo no' || echo no)"
+          echo "rsync on server: $has_rsync"
           copied=0
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5 6; do
             started="$(date +%s)"
-            if timeout 330s "${SCP[@]}" "$archive" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/deal-intelligence-web.tar.gz"; then
-              elapsed=$(( $(date +%s) - started ))
-              echo "Attempt $attempt copied $((bytes / 1048576)) MiB in ${elapsed}s ($(( bytes / 1024 / (elapsed + 1) )) KiB/s) at $(date -u +%T)"
+            if [ "$has_rsync" = yes ]; then
+              timeout 300s rsync -e "$SSH_CMD" --partial --inplace --timeout=60 "$archive" "$HETZNER_USER@$HETZNER_HOST:$remote_path" && ok=1 || ok=0
+            else
+              timeout 300s "${SCP[@]}" "$archive" "$HETZNER_USER@$HETZNER_HOST:$remote_path" && ok=1 || ok=0
+            fi
+            elapsed=$(( $(date +%s) - started ))
+            have="$(timeout 30s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "stat -c %s $remote_path 2>/dev/null || echo 0" || echo 0)"
+            echo "Attempt $attempt ended after ${elapsed}s at $(date -u +%T): server holds $((have / 1048576)) of $((bytes / 1048576)) MiB"
+            if [ "$ok" = 1 ] && [ "$have" = "$bytes" ]; then
               copied=1
               break
             fi
-            echo "Attempt $attempt did not finish after $(( $(date +%s) - started ))s at $(date -u +%T)"
-            sleep 5
+            sleep 3
           done
           test "$copied" = 1
           # Phase 1: load the image and recreate the container. Timestamps show which phase is slow.
@@ -137,6 +150,7 @@ jobs:
             echo "== time"; date -u; uptime
             echo "== memory"; free -m
             echo "== disk"; df -h /var/tmp /var/lib/docker 2>/dev/null
+            echo "== archive on server"; ls -l /var/tmp/deal-intelligence-web.tar.gz 2>&1
             echo "== compose ps"; $C ps
             echo "== web health log"; sudo docker inspect --format "{{json .State.Health}}" "$($C ps -q web)" 2>&1 | tail -c 2500
             echo "== web state"; sudo docker inspect --format "{{json .State}}" "$($C ps -q web)" 2>&1 | tail -c 1500
