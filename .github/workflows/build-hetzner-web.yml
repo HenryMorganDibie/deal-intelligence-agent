@@ -77,26 +77,58 @@ jobs:
               exit 1
             fi'
           timeout 300s "${SCP[@]}" "$RUNNER_TEMP/deal-intelligence-web.tar.gz" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/deal-intelligence-web.tar.gz"
-          timeout 300s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "set -e
+          echo "Image transferred at $(date -u +%T)"
+          # Phase 1: load the image and recreate the container. Timestamps show which phase is slow.
+          timeout 240s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "set -e
+            echo \"Load started \$(date -u +%T)\"
             gzip -dc /var/tmp/deal-intelligence-web.tar.gz | sudo docker load
+            echo \"Load finished \$(date -u +%T)\"
             sudo docker tag '$IMAGE_TAG' deal-intelligence-web:latest
             rm -f /var/tmp/deal-intelligence-web.tar.gz
             cd /opt/deal-intelligence-agent
             git fetch origin +refs/heads/main:refs/remotes/origin/main
             git checkout -f -B main origin/main
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml config --quiet
+            echo \"Recreate started \$(date -u +%T)\"
             sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml up -d --no-build web
+            echo \"Recreate finished \$(date -u +%T)\""
+          # Phase 2: wait for the container to report healthy (start period 90s, then 30s checks).
+          timeout 200s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" "set -e
+            cd /opt/deal-intelligence-agent
             for attempt in \$(seq 1 45); do
               web_id=\$(sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps -q web)
               if [ -n \"\$web_id\" ] && [ \"\$(sudo docker inspect --format '{{.State.Health.Status}}' \"\$web_id\")\" = healthy ]; then
-                echo 'Frontend container reports healthy.'
+                echo \"Frontend container reports healthy at \$(date -u +%T).\"
                 exit 0
               fi
               sleep 4
             done
-            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml ps web
-            sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml logs --tail=100 web
+            echo 'Frontend container did not report healthy in time.'
             exit 1"
+
+      - name: Collect server diagnostics after a failed deploy
+        if: failure()
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set +e
+          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
+          timeout 120s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" '
+            cd /opt/deal-intelligence-agent
+            C="sudo docker compose --env-file deploy/hetzner-api.env -f docker-compose.oracle.yml"
+            echo "== time"; date -u; uptime
+            echo "== memory"; free -m
+            echo "== disk"; df -h /var/tmp /var/lib/docker 2>/dev/null
+            echo "== compose ps"; $C ps
+            echo "== web health log"; sudo docker inspect --format "{{json .State.Health}}" "$($C ps -q web)" 2>&1 | tail -c 2500
+            echo "== web state"; sudo docker inspect --format "{{json .State}}" "$($C ps -q web)" 2>&1 | tail -c 1500
+            echo "== web logs"; $C logs --tail=120 web 2>&1
+            echo "== docker stats"; sudo docker stats --no-stream 2>&1
+            echo "== kernel oom"; sudo dmesg 2>/dev/null | grep -i -E "out of memory|oom-kill|killed process" | tail -5
+            echo "== top memory"; ps -eo pid,rss,comm --sort=-rss | head -8
+          '
+          exit 0
 
       - name: Verify the public shared research page
         run: |
