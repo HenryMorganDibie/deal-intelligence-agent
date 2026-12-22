@@ -267,7 +267,7 @@ export const CE_OUR_DATABASE = {
 
 /**
  * Name match against Communique's public Africa Creative Economy Database, 21 December 2026. Their directory of
- * 242 transaction entries was read by title only (not each entry's detail page). A record counts as present when an
+ * 237 unique transaction entries (242 titles; five featured entries carry a second, longer title) was read by title only (not each entry's detail page). A record counts as present when an
  * entry carries the recipient's name; unmatched records were also searched by investor and acquirer names.
  */
 export const CE_IN_THEIR_DB: Record<string, boolean> = {
@@ -293,6 +293,6 @@ export const CE_IN_THEIR_DB: Record<string, boolean> = {
   "MultiChoice Group": true,
   "Viral Wave": false,
 };
-export const CE_MATCH_ENTRIES_READ = 242;
+export const CE_MATCH_ENTRIES_READ = 237;
 export const CE_NOT_IN_THEIR_DB = Object.values(CE_IN_THEIR_DB).filter((v) => !v).length;
 export const CE_IN_THEIR_DB_COUNT = Object.values(CE_IN_THEIR_DB).filter((v) => v).length;

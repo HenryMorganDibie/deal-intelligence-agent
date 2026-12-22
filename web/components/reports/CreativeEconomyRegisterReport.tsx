@@ -181,7 +181,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             and states that announced is not completed and undisclosed is not zero. Those are good rules, and this register follows the same ones.
           </p>
           <p>
-            <b className="text-[color:var(--text)]">Name match, 21 December 2026.</b> The titles of {CE_MATCH_ENTRIES_READ} public transaction entries were read
+            <b className="text-[color:var(--text)]">Name match, 21 December 2026.</b> The titles of {CE_MATCH_ENTRIES_READ} public transaction entries were read (242 titles were collected from the public interface; five entries appear twice under a shorter and a longer title, which gives the 237 in the database's own headline count)
             and compared with this register. {CE_IN_THEIR_DB_COUNT} of the {CE_FINANCINGS.length + CE_OWNERSHIP.length} records already appear by name:{" "}
             {[...CE_FINANCINGS.map((f) => f.company), ...CE_OWNERSHIP.map((o) => o.target)].filter((n) => CE_IN_THEIR_DB[n]).join(", ")}.
             {" "}{CE_NOT_IN_THEIR_DB} were not found by name, and were also searched by investor and acquirer name:{" "}
