@@ -2588,3 +2588,17 @@ def test_rereading_a_round_never_drops_the_lead_it_already_has():
     assert {"Acme Capital", "Norrsken22", "Seedstars"} <= set(out["investors"])
     assert {e["name"] for e in out["investor_evidence"]} >= {"Acme Capital", "Norrsken22", "Seedstars"}
     assert next(e for e in out["investor_evidence"] if e["name"] == "Acme Capital")["url"] == "https://old.example/r"
+
+
+def test_investor_lists_read_from_real_sentences_keep_every_name_and_stop_at_a_dash():
+    from src.engines.round_parties import extract
+    r = extract("Raenest raised $11 million in a Series A round. Other investors in the round included Pan-African VC "
+                "firms Norrsken22, Ventures Platform, P1 Ventures, and Seedstars.", "Raenest", 2025)
+    assert r["participants"] == ["Norrsken22", "Ventures Platform", "P1 Ventures", "Seedstars"]
+    r = extract("The round was led by Accion Venture Lab, with strong participation from existing investors Zrosk, "
+                "Chui Ventures, and Zedcrest Capital\u2014also based in Lagos.", "PaidHR", 2025)
+    assert r["lead"] == ["Accion Venture Lab"] and r["participants"] == ["Zrosk", "Chui Ventures", "Zedcrest Capital"]
+    r = extract("Led by Catalyst Fund, the round included Impacc and DOB Equity\u2014and USD 500 K in grants.", "MazaoHub", 2025)
+    assert r["participants"] == ["Impacc", "DOB Equity"]
+    # A dash inside a name is not a break.
+    assert extract("The round was led by the China\u2013Africa Development Fund.", "Sailun", 2025)["lead"] == ["China\u2013Africa Development Fund"]

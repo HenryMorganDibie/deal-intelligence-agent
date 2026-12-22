@@ -27,12 +27,13 @@ log = logging.getLogger(__name__)
 _BROWSER = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 
 # Where a list of names ends: punctuation, or a word that starts another clause.
-_LIST_END = (r"(?=[.;:!?()\[\]]|,\s+(?:the|a|an|which|while)\s|,?\s+(?:to|in|at|for|which|who|that|as|bringing|taking|valuing|according|"
+_LIST_END = (r"(?=[.;:!?()\[\]—]|,\s+(?:the|a|an|which|while)\s|,?\s+(?:to|in|at|for|which|who|that|as|bringing|taking|valuing|according|"
              r"after|while|following|this|its|their|with|alongside|joined|backed|plus|pour|qui|afin|dont|ainsi|avec|permettr\w*)\b|$)")
 # An optional description before the names ("pan-African venture capital firm Norrsken22").
 # ("pan-African venture capital firm Norrsken22", "Lagos-based VC fund Zrosk", "Old Mutual subsidiary Next176",
 # "le sud-africain PIC"). The role word is lower case, so a capitalised "Fund" stays part of a name.
-_NAMES = (r"(?:the\s+|(?:le|la|les|l['’]|des|du)\s*(?:[a-zéèêç-]+\s+){0,2}?|[a-zéèêç]+(?:-[a-zéèêç]+)+\s+)?"
+_NAMES = (r"(?:the\s+|(?:existing|new|returning|current)\s+(?:investors?|backers?)\s+|"
+          r"(?:le|la|les|l['’]|des|du)\s*(?:[a-zéèêç-]+\s+){0,2}?|[a-zéèêç]+(?:-[a-zéèêç]+)+\s+)?"
           r"(?:(?:a|an|[A-Za-z][\w'’-]*)\s+(?:[\w'’-]+\s+){0,3}?(?:firm|investor|fund\s+manager|fund|VC|investment\s+arm|"
           r"lender|bank|subsidiary|arm),?\s+)?(?P<names>[A-Z0-9][^.;:!?]{1,240}?)")
 # "a manufacturer led by its founder" names management, not a round's lead investor.
@@ -81,7 +82,7 @@ _NOT_A_NAME = {"however", "also", "meanwhile", "additionally", "moreover", "this
                "ceo", "founder", "founders", "co-founder", "management", "the company", "the startup", "both"}
 MAX_NAMES_PER_SENTENCE = 10
 # Raised when extraction improves, so rounds left without investors, or with only one or two, are read again.
-EXTRACTOR_VERSION = 3
+EXTRACTOR_VERSION = 4
 # A round that names fewer investors than this is read further: one article often names only the lead,
 # and another report of the same round names the rest of the syndicate.
 THIN_ROUND_INVESTORS = 3
@@ -90,7 +91,7 @@ MAX_LEADS = 3
 # part of a name ("Founders Factory Africa").
 _PERSON_OR_ROLE = re.compile(
     r"^(?:.*?\b(?:angel\s+investors?|investors?|backers?|actors?|actress(?:es)?|musicians?|footballers?|founders?|"
-    r"co-founders?|chief\s+executives?|executives?|entrepreneurs?|including|such\s+as|like|firm|fund|manager|"
+    r"co-founders?|chief\s+executives?|executives?|entrepreneurs?|including|such\s+as|like|firms?|funds?|managers?|"
     r"investment\s+arm|vehicle)|\S+.*?\b(?:CEOs?|CTOs?|"
     r"COOs?|CFOs?|Founders?|Co-founders?))\s+(?=[A-Z0-9])")
 _ORG_WORD = re.compile(r"(?i)\b(?:bank|fund|capital|ventures?|partners|group|holdings?|investments?|corporation|"
