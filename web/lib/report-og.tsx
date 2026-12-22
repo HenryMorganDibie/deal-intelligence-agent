@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { C, Frame, OG_SIZE, SITE, ogFonts } from "./og";
+import { EDU_COMPANIES, EDU_COUNTED_RAISES, EDU_FINANCINGS, EDU_SIGNALS, EDU_TOTAL_COUNTED_M } from "./nigeria-education-register-data";
 import {
   CE_COUNTED_RAISES,
   CE_FINANCINGS,
@@ -12,9 +13,20 @@ import {
 /* Link-preview cards (1200x630) for the published research reports. The figures are fixed with the report, so a card
  * never depends on the API. Proposal pages show a "proposal for discussion" pill and no counterparty name. */
 
-type Kind = "creative-economy" | "nigeria" | "energy" | "financial-inclusion" | "fund-managers" | "inclusion";
+type Kind = "education" | "creative-economy" | "nigeria" | "energy" | "financial-inclusion" | "fund-managers" | "inclusion";
 
 const CARDS: Record<Kind, { title: string; sub: string; version: string; path: string; tiles: [string, string][] }> = {
+  education: {
+    title: "Nigeria's Education Sector Register",
+    sub: "Companies, financings and expansion signals, kept as three separate datasets",
+    version: "Version 2, 21 Dec 2026",
+    path: "/reports/nigeria-education-deals-2026",
+    tiles: [
+      [String(EDU_COMPANIES.length), "companies operating in Nigeria"],
+      [`$${EDU_TOTAL_COUNTED_M.toFixed(1)}M`, `counted across ${EDU_COUNTED_RAISES} disclosed raises`],
+      [`${EDU_FINANCINGS.length} + ${EDU_SIGNALS.length}`, "financings, expansion signals"],
+    ],
+  },
   "creative-economy": {
     title: "Africa's Creative Economy Register",
     sub: "Financings and ownership changes, labelled by source count, corroboration and conflicts",

@@ -207,7 +207,7 @@ export const REPORTS: ReportEntry[] = [
     notes: [
       "Replaces the one-record snapshot. Every row links to a page read in full on 21 December 2026; pages that refused automated access were skipped, with no mirrors.",
       "Companies, financings and expansion signals are separate datasets and are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted.",
-      "The evidence is thin by design: no financing was created to reach a target, and most sources are press or roundups. Weak rows are graded as such.",
+      "The evidence is thin by design: no financing was created to reach a target, and most sources are press or roundups. Weak rows are labelled as such.",
       "The Opes Venit proposal is for discussion only, not sent, reviewed or endorsed.",
     ],
   },

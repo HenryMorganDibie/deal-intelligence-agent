@@ -17,9 +17,11 @@ import {
 
 export const REPORT_TITLE = "Nigeria's education sector: a register of companies, financings and expansion signals";
 export const REPORT_DESCRIPTION =
-  "A source-linked register of Nigerian education companies, financing transactions and expansion signals, kept as three separate datasets with explicit evidence grades and exclusions.";
+  "A source-linked register of Nigerian education companies, financing transactions and expansion signals, kept as three separate datasets with source labels on every row and explicit exclusions.";
 
 const csvPath = "/reports/nigeria-education-deals-v1.csv";
+const pdfStandard = "/reports/nigeria-education-deals-2026-v2.pdf";
+const pdfProposal = "/reports/nigeria-education-deals-opes-venit-v2.pdf";
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -110,6 +112,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         </div>
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
+          <a className="btn" href={proposal ? pdfProposal : pdfStandard} download>Download the report (PDF)</a>
           <a className="btn" href={csvPath} download>Download the register (CSV)</a>
         </p>
 
@@ -124,7 +127,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
 
         <Part id="companies" title={`Register 1: companies with Nigerian operations (${EDU_COMPANIES.length})`}>
           <p>A profile row says an organisation operates in Nigeria and where the source says so. It says nothing about financing. &quot;Direct&quot; means the source states Nigerian operations; &quot;Listed&quot; means it appears in a Nigerian roundup but the operating detail is thin. Several rows rely on reference sites or roundups, marked in the source column. The operator type separates venture-backed companies from non-profit school trusts, church-owned universities and publishers, which are not investable in the same way.</p>
-          <Table heads={["Company", "Operator type", "Base", "Nigerian operations, as stated", "Grade", "Source"]} min={980}>
+          <Table heads={["Company", "Operator type", "Base", "Nigerian operations, as stated", "Source support", "Source"]} min={980}>
             {EDU_COMPANIES.map((c) => (
               <tr key={c.name}>
                 {nameCell(c.name, c.what)}
@@ -201,7 +204,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
             <li>Sources were found by web search and each cited page was read in full on {EDU_READ_DATE}. Pages that refused automated access were skipped, with no mirrors.</li>
-            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the grade column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare).</li>
+            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the source-support column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare).</li>
             <li>A company profile, a financing and an expansion signal are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted; the instrument is not always stated, which the type column shows.</li>
             <li>This is a sample of public information, not a census or an estimate of education spending or investment in Nigeria.</li>
           </ul>
