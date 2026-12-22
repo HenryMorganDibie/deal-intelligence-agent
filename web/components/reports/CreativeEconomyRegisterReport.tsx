@@ -5,6 +5,10 @@ import {
   CE_COUNTED_RAISES,
   CE_FINANCINGS,
   CE_FINANCINGS_SET_ASIDE,
+  CE_IN_THEIR_DB,
+  CE_IN_THEIR_DB_COUNT,
+  CE_MATCH_ENTRIES_READ,
+  CE_NOT_IN_THEIR_DB,
   CE_OUR_DATABASE,
   CE_OWNERSHIP,
   CE_OWNERSHIP_SET_ASIDE,
@@ -104,7 +108,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           {[
             [String(CE_FINANCINGS.length), `financing records: ${CE_COUNTED_RAISES} disclosed raises worth $${CE_TOTAL_COUNTED_M.toFixed(1)}M counted; the rest have no amount, a ceiling, a grant or a conflict`],
             [String(CE_OWNERSHIP.length), "ownership changes, none with a disclosed price counted"],
-            [`${CE_OUR_DATABASE.held} of ${CE_OUR_DATABASE.of}`, "records already held by the Deal Intelligence database; the rest came from manual reading"],
+            [`${CE_NOT_IN_THEIR_DB} of ${CE_OUR_DATABASE.of}`, "records not found by name in the public Africa Creative Economy Database when checked on 21 December 2026"],
           ].map(([n, l]) => (
             <div key={l} className="rounded-xl border hairline p-4">
               <p className="h3 text-[1.75rem] tabular-nums">{n}</p>
@@ -124,6 +128,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             <li><b className="text-[color:var(--text)]">Most records carry no amount.</b> Of {CE_FINANCINGS.length} financings, {CE_FINANCINGS.filter((f) => /undisclosed/i.test(f.reported)).length} state none, and ceilings and grants are never added to totals. Undisclosed is not zero.</li>
             <li><b className="text-[color:var(--text)]">Ownership change is where the larger movements are,</b> mainly in broadcast and print, and almost none of it carries a disclosed price.</li>
             <li><b className="text-[color:var(--text)]">Single-source rows are common.</b> {CE_FINANCINGS.filter((f) => f.grade !== "Two or more sources").length + CE_OWNERSHIP.filter((f) => f.grade !== "Two or more sources").length} of {CE_FINANCINGS.length + CE_OWNERSHIP.length} rows rest on one source or on sources that conflict, and are labelled that way.</li>
+            <li><b className="text-[color:var(--text)]">Most of the new material is in ownership change.</b> {CE_NOT_IN_THEIR_DB} of the {CE_FINANCINGS.length + CE_OWNERSHIP.length} records were not found by name in the public Africa Creative Economy Database; {CE_OWNERSHIP.filter((o) => !CE_IN_THEIR_DB[o.target]).length} of those {CE_OWNERSHIP.length} ownership changes and {CE_FINANCINGS.filter((f) => !CE_IN_THEIR_DB[f.company]).length} of the {CE_FINANCINGS.length} financings. See the match section below.</li>
             <li><b className="text-[color:var(--text)]">No target was forced.</b> The window held far more announcements than survived reading in full; this is what could be verified, not a census.</li>
           </ul>
         </Part>
@@ -176,9 +181,17 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             and states that announced is not completed and undisclosed is not zero. Those are good rules, and this register follows the same ones.
           </p>
           <p>
-            Overlap is visible: three of the five recent transactions on their page (Rise of Fearless, Vibe Jungle and
-            the Google Play fund) are also in this register. This register has not been matched name by name against the
-            full database, so it makes no claim about which of these records are or are not already there.
+            <b className="text-[color:var(--text)]">Name match, 21 December 2026.</b> The titles of {CE_MATCH_ENTRIES_READ} public transaction entries were read
+            and compared with this register. {CE_IN_THEIR_DB_COUNT} of the {CE_FINANCINGS.length + CE_OWNERSHIP.length} records already appear by name:{" "}
+            {[...CE_FINANCINGS.map((f) => f.company), ...CE_OWNERSHIP.map((o) => o.target)].filter((n) => CE_IN_THEIR_DB[n]).join(", ")}.
+            {" "}{CE_NOT_IN_THEIR_DB} were not found by name, and were also searched by investor and acquirer name:{" "}
+            {[...CE_FINANCINGS.map((f) => f.company), ...CE_OWNERSHIP.map((o) => o.target)].filter((n) => !CE_IN_THEIR_DB[n]).join(", ")}.
+          </p>
+          <p className="text-sm">
+            The match used entry titles only and did not open each entry&apos;s detail page, so a record could exist under a different name, and
+            amounts, dates and round types were not compared. Where both sides hold a record, the two may differ: for example
+            their Vibe Jungle entry is titled as an investment package, and their Vatar entry as an angel round, which agrees with the
+            corrections in this register.
           </p>
           <p>{CE_OUR_DATABASE.text}</p>
         </Part>
@@ -186,7 +199,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
         {proposal ? (
           <Part id="proposal" title="A proposed pilot">
             <ol className="list-decimal space-y-2 pl-5">
-              <li><b className="text-[color:var(--text)]">Match the two records.</b> Compare this register with the public database, name by name, and list what each holds that the other does not.</li>
+              <li><b className="text-[color:var(--text)]">Check the match together.</b> Review the name match above, compare amounts, dates and round types on the records both sides hold, and confirm the records on each side that the other lacks.</li>
               <li><b className="text-[color:var(--text)]">Agree an evidence grade.</b> Decide whether a source-count grade and a reason for every uncounted row would be useful beside your existing reviewed values.</li>
               <li><b className="text-[color:var(--text)]">Pick one output.</b> For example a joint, co-branded capital report, a recurring verified-transactions feed, or contributions through your existing submission route.</li>
               <li><b className="text-[color:var(--text)]">Discuss commercial terms last.</b> If a joint report or data arrangement is worth doing, the parties decide whether any referral, revenue-share or licence terms apply. No rate is proposed or assumed here, and any agreement would need legal review.</li>
@@ -195,7 +208,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           </Part>
         ) : (
           <Part id="next-step" title="A practical next step">
-            <p>A fuller register needs a second source for every single-source row, primary releases for the weakest ones, the pages that refused automated access read by hand, and a name-by-name match against public databases.</p>
+            <p>A fuller register needs a second source for every single-source row, primary releases for the weakest ones, the pages that refused automated access read by hand, and a row-by-row check of amounts and dates against the public database.</p>
           </Part>
         )}
 
@@ -205,6 +218,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             <li>Segments were searched separately (music, live events and ticketing; film, television and media; gaming, creators and digital content). Coverage of 2025 is thinner than 2026.</li>
             <li>A financing and an ownership change are never added together. Only raises with a stated USD figure and an African location are counted; the instrument is not always stated, which the type column shows. Some dates come from article headers or URLs, and conflicts are shown.</li>
             <li>Several rows come from a single trade-press article or an investor release. After a reviewer challenged two rows, Vibe Jungle and Vatar were re-read against additional sources on 21 December 2026 and corrected; the other rows were not re-read a second time. The evidence column says which.</li>
+            <li>The name match against the public database read entry titles only ({CE_MATCH_ENTRIES_READ} entries), using the public pages a visitor sees; it did not open each entry&apos;s detail page.</li>
             <li>This is a sample of public information, not a census or an estimate of the size of the creative economy.</li>
           </ul>
         </Part>

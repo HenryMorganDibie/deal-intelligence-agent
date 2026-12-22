@@ -233,3 +233,32 @@ export const CE_OUR_DATABASE = {
   text:
     "A keyword search of the Deal Intelligence database found 10 of these 18 records already held (Lagos Life, Eldera, Vibe Jungle, the CREAM stake, Helios, Beemi, MultiChoice, Radio Africa, Nation Media Group and Freedom Communications). The other eight were found only by this manual research: KNOT, Mdundo, HustleSasa, Rise of Fearless, the Google fund, Filmmakers Mart, Nairabox and Ticketpro. Automated ingestion is therefore a strong but incomplete net for this sector, and the register shows where manual reading adds records.",
 };
+
+/**
+ * Name match against Communique's public Africa Creative Economy Database, 21 December 2026. Their directory of
+ * 242 transaction entries was read by title only (not each entry's detail page). A record counts as present when an
+ * entry carries the recipient's name; unmatched records were also searched by investor and acquirer names.
+ */
+export const CE_IN_THEIR_DB: Record<string, boolean> = {
+  "Eldera": false,
+  "Vibe Jungle": true,
+  "CREAM platform (D'Kings Men Media)": false,
+  "Rise of Fearless": true,
+  "Google Play Indie Games Fund Africa, 2026 cohort (10 studios)": true,
+  "Vatar (Lagos Life)": true,
+  "HustleSasa": true,
+  "Mdundo": true,
+  "KNOT Technologies": false,
+  "Filmmakers Mart": true,
+  "Helios Sports and Entertainment Group": false,
+  "Beemi": false,
+  "Radio Africa Limited": false,
+  "Ticketpro": false,
+  "Freedom Communications (Freedom FM)": false,
+  "Nation Media Group": false,
+  "Nairabox": false,
+  "MultiChoice Group": true,
+};
+export const CE_MATCH_ENTRIES_READ = 242;
+export const CE_NOT_IN_THEIR_DB = Object.values(CE_IN_THEIR_DB).filter((v) => !v).length;
+export const CE_IN_THEIR_DB_COUNT = Object.values(CE_IN_THEIR_DB).filter((v) => v).length;

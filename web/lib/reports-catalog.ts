@@ -237,7 +237,7 @@ export const REPORTS: ReportEntry[] = [
     notes: [
       "Built from fresh reading on 21 December 2026 by three segment searches; every row links to a page read in full. Pages that refused automated access were skipped, with no mirrors.",
       "Financings and ownership changes are separate registers and never added together. Only raises with a stated USD figure and an African location are counted; ceilings, grants and conflicting amounts are shown but not counted.",
-      "Quotes Communique's own public database figures (snapshot of 20 December 2026) and states plainly that no name-by-name match was done.",
+      "Quotes Communique's own public database figures (snapshot of 20 December 2026) and includes a name match of all 18 records against the titles of their 242 public transaction entries: 8 found, 10 not found. The match did not open each entry's detail page.",
       "The Communique proposal is for discussion only, not sent, reviewed or endorsed. It proposes no commission rate.",
     ],
   },
