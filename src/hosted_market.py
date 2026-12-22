@@ -3651,7 +3651,9 @@ def _needs_round_parties(d: dict) -> bool:
     current = (checked.get("v") or 1) >= round_parties.EXTRACTOR_VERSION
     if not named:
         return not checked or (checked.get("status") != "investors_found" and (not checked.get("searched") or not current))
-    return named < round_parties.THIN_ROUND_INVESTORS and not current
+    # A name run into the next clause by an earlier extractor ("Zedcrest Capital\u2014also") is read again too.
+    cut = any("\u2014" in n for n in d.get("investors") or [] if isinstance(n, str))
+    return (named < round_parties.THIN_ROUND_INVESTORS or cut) and not current
 
 
 @router.get("/api/cron/enrich-rounds")

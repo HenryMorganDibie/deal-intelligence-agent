@@ -2542,7 +2542,7 @@ def test_a_round_that_already_names_a_syndicate_is_not_read_further():
     deal = {"id": "r2", "deal_type": "equity_funding", "announced": "2025-02-11", "target": "Raenest",
             "sources": [{"url": "https://first.example/raenest", "title": "Raenest raises $11M"}]}
     text = ("Raenest raised $11 million in a Series A round led by QED Investors. Other investors in the round "
-            "included Norrsken22, Ventures Platform and Seedstars.")
+            "included Norrsken22, Ventures Platform, P1 Ventures and Seedstars.")
     calls = []
     out, status = rp.enrich(deal, client=None,
                             fetch=lambda item: {"content_status": "article_text_retrieved", "content_text": text},
@@ -2558,7 +2558,11 @@ def test_thin_rounds_are_selected_for_reading_once_per_extractor_version():
     assert hm._needs_round_parties({**base, "investors": ["QED Investors"], "parties_checked": {"v": 2, "status": "investors_found"}})
     assert not hm._needs_round_parties({**base, "investors": ["QED Investors"],
                                         "parties_checked": {"v": rp.EXTRACTOR_VERSION, "status": "investors_found"}})
-    assert not hm._needs_round_parties({**base, "investors": ["A Capital", "B Ventures", "C Partners"]})
+    assert hm._needs_round_parties({**base, "investors": ["A Capital", "B Ventures", "C Partners"]})
+    assert not hm._needs_round_parties({**base, "investors": ["A Capital", "B Ventures", "C Partners", "D Fund", "E Group"]})
+    five = ["A Capital", "B Ventures", "C Partners", "D Fund", "Zedcrest Capital\u2014also"]
+    assert hm._needs_round_parties({**base, "investors": five})
+    assert not hm._needs_round_parties({**base, "investors": five, "parties_checked": {"v": rp.EXTRACTOR_VERSION, "status": "investors_found"}})
     assert hm._needs_round_parties(base)
     assert not hm._needs_round_parties({**base, "parties_checked": {"v": rp.EXTRACTOR_VERSION, "status": "no_investors_named", "searched": True}})
     assert not hm._needs_round_parties({**base, "deal_type": "debt_financing", "investors": ["X Bank"]})

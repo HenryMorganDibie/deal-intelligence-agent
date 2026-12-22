@@ -82,10 +82,10 @@ _NOT_A_NAME = {"however", "also", "meanwhile", "additionally", "moreover", "this
                "ceo", "founder", "founders", "co-founder", "management", "the company", "the startup", "both"}
 MAX_NAMES_PER_SENTENCE = 10
 # Raised when extraction improves, so rounds left without investors, or with only one or two, are read again.
-EXTRACTOR_VERSION = 4
+EXTRACTOR_VERSION = 5
 # A round that names fewer investors than this is read further: one article often names only the lead,
-# and another report of the same round names the rest of the syndicate.
-THIN_ROUND_INVESTORS = 3
+# and another report of the same round names the rest of the syndicate. Reading stops once a round has this many.
+THIN_ROUND_INVESTORS = 5
 MAX_LEADS = 3
 # Lowercase role words, or a capitalised title after another word ("Mono CEOs X"); a capitalised first word is
 # part of a name ("Founders Factory Africa").
