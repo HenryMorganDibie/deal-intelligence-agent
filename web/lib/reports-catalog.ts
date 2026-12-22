@@ -216,14 +216,14 @@ export const REPORTS: ReportEntry[] = [
     title: "Africa's creative economy: a register of financings and ownership changes, labelled by source support",
     topic: "African music, film, media, ticketing and gaming capital transactions",
     published: "21 December 2026 (updated 22 December 2026)",
-    version: "Version 2",
+    version: "Version 3",
     headline: "14 financing records (3 disclosed raises worth $3.85M counted; the rest have no amount, a ceiling, a grant, a conflict or no established African location) and 7 ownership changes, labelled by source count.",
     proposal: {
       label: "Communique (prepared, not sent)",
       path: "/reports/african-creative-economy-register",
-      pdf: "/reports/african-creative-economy-register-communique-v2.pdf",
+      pdf: "/reports/african-creative-economy-register-communique-v3.pdf",
     },
-    standard: { path: "/reports/african-creative-economy-register-2026", pdf: "/reports/african-creative-economy-register-2026-v2.pdf" },
+    standard: { path: "/reports/african-creative-economy-register-2026", pdf: "/reports/african-creative-economy-register-2026-v3.pdf" },
     csv: "/reports/african-creative-economy-register-v1.csv",
     files: [
       "web/components/reports/CreativeEconomyRegisterReport.tsx",
@@ -231,8 +231,8 @@ export const REPORTS: ReportEntry[] = [
       "web/app/reports/african-creative-economy-register/page.tsx",
       "web/app/reports/african-creative-economy-register-2026/page.tsx",
       "web/public/reports/african-creative-economy-register-v1.csv",
-      "web/public/reports/african-creative-economy-register-2026-v2.pdf",
-      "web/public/reports/african-creative-economy-register-communique-v2.pdf",
+      "web/public/reports/african-creative-economy-register-2026-v3.pdf",
+      "web/public/reports/african-creative-economy-register-communique-v3.pdf",
     ],
     notes: [
       "Built from fresh reading on 21 December 2026 by three segment searches; every row links to a page read in full. Pages that could not be read in full were not used as evidence, with no mirrors.",

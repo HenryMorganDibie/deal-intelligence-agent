@@ -10,6 +10,7 @@ import {
   CE_COVERAGE,
   CE_COVERAGE_EVENTS,
   CE_FINANCING_KIND,
+  CE_OUR_SCALE,
   CE_REPEAT_NAMES,
   CE_WIDER_SEARCH_NOTE,
   CE_IN_THEIR_DB,
@@ -30,8 +31,8 @@ export const REPORT_DESCRIPTION =
   "A source-linked register of capital transactions in African music, film, media, ticketing and gaming, with the source count, corroboration and conflicts shown on every row and explicit rules for what is and is not counted.";
 
 const csvPath = "/reports/african-creative-economy-register-v1.csv";
-const pdfStandard = "/reports/african-creative-economy-register-2026-v2.pdf";
-const pdfProposal = "/reports/african-creative-economy-register-communique-v2.pdf";
+const pdfStandard = "/reports/african-creative-economy-register-2026-v3.pdf";
+const pdfProposal = "/reports/african-creative-economy-register-communique-v3.pdf";
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -161,6 +162,75 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
     <td className="px-4 py-3"><p className="font-medium text-[color:var(--text)]">{a}</p><p className="mt-1 text-xs">{b}</p></td>
   );
 
+  const broad = CE_COVERAGE[0];
+  const pct = (x: number) => Math.round(x * 100);
+  const onlyTheirs = broad.theirs - broad.both;
+  const onlyOurs = broad.ours - broad.both;
+  const heldLive = CE_BENCHMARK.filter((r) => r.status === "Held").length;
+  const heldExcluded = CE_BENCHMARK.filter((r) => r.status === "Held, excluded").length;
+  const theirName = proposal ? "Yours" : "Database";
+  const seg = (n: number, tone: number) => (
+    <div
+      key={tone}
+      style={{ flex: `${n} 1 0`, background: `color-mix(in srgb, var(--text) ${tone}%, transparent)` }}
+      className="flex min-w-0 items-center justify-center px-2 py-3 text-xs font-medium text-[color:var(--text)]"
+    >
+      {n}
+    </div>
+  );
+  const coveragePart = (
+    <Part id="coverage" title="How much of the sector do the two lists cover between them?">
+      <p>
+        {proposal ? (
+          <>Between the benchmark above and the register, </>
+        ) : (
+          <>
+            This register was compared with the company-level transactions in the public Africa Creative Economy Database for 2025 and 2026, read on 22 December 2026
+            ({CE_BENCHMARK_SCOPE.in_window} entries in that period; the {CE_BENCHMARK_SCOPE.grants} grants to individual creators and projects were left out, and the {CE_BENCHMARK_SCOPE.slateEntries} project
+            entries of one fund were counted as one event, which leaves {CE_BENCHMARK.length} events). Together with this register&apos;s {broad.ours} records,{" "}
+          </>
+        )}
+        {broad.union} distinct events are known to at least one of the two: {onlyTheirs} appear only in {proposal ? "your public database" : "the public database"}, {broad.both} appear in both, and {onlyOurs} appear
+        only in this register. Two lists that overlap partly allow a rough estimate of how many events exist in total, using the same two-list method ecologists use to count animal populations (capture and
+        recapture, in its Chapman form).
+      </p>
+      <div role="img" aria-label={`Only ${proposal ? "your database" : "the public database"} ${onlyTheirs}, both ${broad.both}, only this register ${onlyOurs}`} className="flex overflow-hidden rounded-md border border-[color:var(--line-strong)]">
+        {seg(onlyTheirs, 8)}
+        {seg(broad.both, 28)}
+        {seg(onlyOurs, 16)}
+      </div>
+      <p className="text-xs">Left to right: only in {proposal ? "your database" : "the public database"} ({onlyTheirs}), in both ({broad.both}), only in this register ({onlyOurs}).</p>
+      <Table heads={["Scope", theirName, "Ours", "Both", "Known to either", "Estimated total (95% range)", `${theirName} covers`, "Ours covers", "Together cover"]} min={900}>
+        {CE_COVERAGE.map((c) => (
+          <tr key={c.label}>
+            <td className="max-w-64 px-4 py-3 align-top text-xs leading-5 text-[color:var(--text)]">{c.label}</td>
+            <td className="px-4 py-3 align-top text-xs">{c.theirs}</td>
+            <td className="px-4 py-3 align-top text-xs">{c.ours}</td>
+            <td className="px-4 py-3 align-top text-xs">{c.both}</td>
+            <td className="px-4 py-3 align-top text-xs">{c.union}</td>
+            <td className="whitespace-nowrap px-4 py-3 align-top text-xs">about {Math.round(c.estimate)} ({Math.round(c.low)} to {Math.round(c.high)})</td>
+            <td className="px-4 py-3 align-top text-xs">{pct(c.theirsShare)}%</td>
+            <td className="px-4 py-3 align-top text-xs">{pct(c.oursShare)}%</td>
+            <td className="px-4 py-3 align-top text-xs"><b className="text-[color:var(--text)]">{pct(c.unionShare)}%</b></td>
+          </tr>
+        ))}
+      </Table>
+      <p>
+        <b className="text-[color:var(--text)]">
+          On the broad scope neither list alone covers more than about half of the events either can see ({proposal ? "yours" : "the database"} about {pct(broad.theirsShare)}%, this register about {pct(broad.oursShare)}%), and together they cover roughly {pct(broad.unionShare)}%.
+        </b>{" "}
+        No single public list of African creative-economy transactions is complete, which is the case for lists that check each other.
+      </p>
+      <p className="text-xs leading-5">
+        How far to trust this. The method assumes the two lists find events independently. They do not: both draw on the same public press, so easy-to-find events are likely on both lists and hard-to-find ones on neither.
+        That pushes the true total above the estimate and the coverage shares below the figures shown, so treat them as an order of magnitude and not a measurement. The lists also have different purposes. {proposal ? "Your" : "The"} directory is a curated
+        reference that deliberately includes grant programmes and fund slates, and this register was built to test a stricter definition, so the narrow-scope rows (grants, project slates and fashion manufacturing left out) are the fairer
+        comparison. The last row counts two events we also knew of but set aside of the register (Storipod and Popcorn AI Studio). Events were matched by company name, {CE_COVERAGE_EVENTS.length} in all, and an event
+        was counted once even where it appears under several records.
+      </p>
+    </Part>
+  );
+
   return (
     <PublicPage>
       <Container className="max-w-5xl pb-24 pt-16 sm:pt-24">
@@ -181,7 +251,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           </div>
         )}
 
-        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Africa · Version 2</p>
+        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Africa · Version 3</p>
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <p className="lede mt-4 max-w-3xl">
           Most public tallies of creative-economy capital mix announced and completed deals, grants and fund targets,
@@ -190,7 +260,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           read in full on {CE_READ_DATE}.
         </p>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>First prepared 21 December 2026; updated 22 December 2026, version 2</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>First prepared 21 December 2026; updated 22 December 2026, version 3</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Window</dt><dd>1 January 2025 to 21 December 2026</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Segments</dt><dd>Music, film and television, media, ticketing, gaming, creator platforms</dd></div>
           {proposal && <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Discussion proposal; not endorsed</dd></div>}
@@ -209,6 +279,29 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           ))}
         </div>
 
+        {proposal && (
+          <div className="mt-3">
+            <div className="grid gap-3 sm:grid-cols-3">
+              {[
+                [`${heldLive} of ${CE_BENCHMARK.length}`, `of your company-level events for 2025 and 2026 are live records in our database, and ${heldExcluded} more were excluded by our own rules. We do not claim parity.`],
+                [`${differences.length} of ${CE_TRANSACTION_COMPARISON.length}`, "matched records differ from your entry on amount, date, instrument or place, for both teams to settle against primary sources"],
+                [`${pct(broad.unionShare)}%`, `of the events either of us can see are covered when the two lists are combined, against about ${pct(broad.theirsShare)}% and ${pct(broad.oursShare)}% alone (order of magnitude, see assumptions below)`],
+              ].map(([n, l]) => (
+                <div key={l} className="rounded-xl border hairline p-4">
+                  <p className="h3 text-[1.75rem] tabular-nums">{n}</p>
+                  <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">{l}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-4 text-sm leading-6 text-[color:var(--muted)]">
+              <b className="text-[color:var(--text)]">What we are asking for:</b> a short review of the {leads.length} records your database does not hold and the {differences.length} differences, and a yes or no on a free 90-day pilot. Nothing else is asked, and either side
+              can stop at any time. <b className="text-[color:var(--text)]">Who is asking:</b> Deal Intelligence keeps {CE_OUR_SCALE.records.toLocaleString("en-GB")} live, source-linked deal records on {CE_OUR_SCALE.targets.toLocaleString("en-GB")} distinct companies
+              ({CE_OUR_SCALE.sinceJan2025.toLocaleString("en-GB")} announced since 1 January 2025), counted on {CE_OUR_SCALE.counted}. It is a general African deal database, not a creative-sector specialist, which is why its creative coverage is thin and why this is
+              a collaboration pitch and not a rival claim.
+            </p>
+          </div>
+        )}
+
         <RecordStrip />
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
@@ -220,6 +313,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           <ul className="list-disc space-y-2 pl-5">
             <li><b className="text-[color:var(--text)]">Disclosed capital is small and early-stage.</b> The {CE_COUNTED_RAISES} counted raises are two pre-seed rounds and a Copenhagen-listed rights issue, from $1.0M to $1.45M, totalling ${CE_TOTAL_COUNTED_M.toFixed(2)}M. A raise is counted only when a source states a USD figure and an African location; Vatar and Vibe Jungle are shown but not counted, for the reasons in their rows.</li>
             <li><b className="text-[color:var(--text)]">Most records carry no amount.</b> Of {CE_FINANCINGS.length} financings, {CE_FINANCINGS.filter((f) => /undisclosed/i.test(f.reported)).length} state none, and ceilings and grants are never added to totals. Undisclosed is not zero.</li>
+            <li><b className="text-[color:var(--text)]">The {CE_FINANCINGS.length} financings are not all the same kind of record.</b> By treatment: {kindCounts.map(([k, n]) => `${k.toLowerCase()} (${n})`).join("; ")}. Only the first kind that states an amount and an African location adds to a total.</li>
             <li><b className="text-[color:var(--text)]">Ownership change is where the larger movements are,</b> mainly in broadcast and print, and almost none of it carries a disclosed price.</li>
             <li><b className="text-[color:var(--text)]">Single-source rows are common.</b> {CE_FINANCINGS.filter((f) => f.grade !== "Two or more sources").length + CE_OWNERSHIP.filter((f) => f.grade !== "Two or more sources").length} of {CE_FINANCINGS.length + CE_OWNERSHIP.length} rows rest on one source or on sources that conflict, and are labelled that way.</li>
             <li><b className="text-[color:var(--text)]">Most of the new material is in ownership change.</b> {CE_NOT_IN_THEIR_DB} of the {CE_FINANCINGS.length + CE_OWNERSHIP.length} records were not found by name in the public Africa Creative Economy Database; {CE_OWNERSHIP.filter((o) => !CE_IN_THEIR_DB[o.target]).length} of those {CE_OWNERSHIP.length} ownership changes and {CE_FINANCINGS.filter((f) => !CE_IN_THEIR_DB[f.company]).length} of the {CE_FINANCINGS.length} financings. See the match section below.</li>
@@ -312,6 +406,8 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           </p>
         </Part>
 
+        {!proposal && coveragePart}
+
         {proposal && (
           <>
             <Part id="benchmark" title="Benchmark: your 2025 and 2026 transactions against our database">
@@ -344,66 +440,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
               </p>
             </Part>
 
-            <Part id="coverage" title="How much of the sector do the two lists cover between them?">
-              {(() => {
-                const broad = CE_COVERAGE[0];
-                const pct = (x: number) => Math.round(x * 100);
-                const onlyTheirs = broad.theirs - broad.both;
-                const onlyOurs = broad.ours - broad.both;
-                const seg = (n: number, tone: number) => (
-                  <div
-                    key={tone}
-                    style={{ flex: `${n} 1 0`, background: `color-mix(in srgb, var(--text) ${tone}%, transparent)` }}
-                    className="flex min-w-0 items-center justify-center px-2 py-3 text-xs font-medium text-[color:var(--text)]"
-                  >
-                    {n}
-                  </div>
-                );
-                return (
-                  <>
-                    <p>
-                      Between the benchmark above and the register, {broad.union} distinct events are known to at least one of us: {onlyTheirs} appear only in your public database, {broad.both} appear in both, and {onlyOurs} appear
-                      only in this register. Two lists that overlap partly allow a rough estimate of how many events exist in total, using the same two-list method ecologists use to count animal populations (capture and
-                      recapture, in its Chapman form).
-                    </p>
-                    <div role="img" aria-label={`Only your database ${onlyTheirs}, both ${broad.both}, only this register ${onlyOurs}`} className="flex overflow-hidden rounded-md border border-[color:var(--line-strong)]">
-                      {seg(onlyTheirs, 8)}
-                      {seg(broad.both, 28)}
-                      {seg(onlyOurs, 16)}
-                    </div>
-                    <p className="text-xs">Left to right: only in your database ({onlyTheirs}), in both ({broad.both}), only in this register ({onlyOurs}).</p>
-                    <Table heads={["Scope", "Yours", "Ours", "Both", "Known to either", "Estimated total (95% range)", "Yours covers", "Ours covers", "Together cover"]} min={900}>
-                      {CE_COVERAGE.map((c) => (
-                        <tr key={c.label}>
-                          <td className="max-w-64 px-4 py-3 align-top text-xs leading-5 text-[color:var(--text)]">{c.label}</td>
-                          <td className="px-4 py-3 align-top text-xs">{c.theirs}</td>
-                          <td className="px-4 py-3 align-top text-xs">{c.ours}</td>
-                          <td className="px-4 py-3 align-top text-xs">{c.both}</td>
-                          <td className="px-4 py-3 align-top text-xs">{c.union}</td>
-                          <td className="whitespace-nowrap px-4 py-3 align-top text-xs">about {Math.round(c.estimate)} ({Math.round(c.low)} to {Math.round(c.high)})</td>
-                          <td className="px-4 py-3 align-top text-xs">{pct(c.theirsShare)}%</td>
-                          <td className="px-4 py-3 align-top text-xs">{pct(c.oursShare)}%</td>
-                          <td className="px-4 py-3 align-top text-xs"><b className="text-[color:var(--text)]">{pct(c.unionShare)}%</b></td>
-                        </tr>
-                      ))}
-                    </Table>
-                    <p>
-                      <b className="text-[color:var(--text)]">
-                        On the broad scope neither list alone covers more than about half of the events either of us can see (yours about {pct(broad.theirsShare)}%, this register about {pct(broad.oursShare)}%), and together they cover roughly {pct(broad.unionShare)}%.
-                      </b>{" "}
-                      That is the quantitative case for working together: each side finds events the other does not, and the gap that remains is larger than either list closes alone.
-                    </p>
-                    <p className="text-xs leading-5">
-                      How far to trust this. The method assumes the two lists find events independently. They do not: both draw on the same public press, so easy-to-find events are likely on both lists and hard-to-find ones on neither.
-                      That pushes the true total above the estimate and the coverage shares below the figures shown, so treat them as an order of magnitude and not a measurement. The lists also have different purposes. Your directory is a curated
-                      reference that deliberately includes grant programmes and fund slates, and this register was built to test a stricter definition, so the narrow-scope rows (grants, project slates and fashion manufacturing left out) are the fairer
-                      comparison. The last row counts two events we also knew of but set aside of the register (Storipod and Popcorn AI Studio). Event matching was by company name, {CE_COVERAGE_EVENTS.length} events in all, and one event in each list was counted
-                      once even where it appears under several records.
-                    </p>
-                  </>
-                );
-              })()}
-            </Part>
+            {coveragePart}
 
             <Part id="leads" title={`Leads for the public database: ${leads.length} records not found`}>
               <p>
@@ -527,7 +564,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
 
         <section className="border-t hairline pt-8">
           <p className="text-xs leading-5 text-[color:var(--dim)]">
-            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 2, first prepared 21 December 2026 and updated 22 December 2026.
+            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 3, first prepared 21 December 2026 and updated 22 December 2026.
             {proposal && " Proposal status: for discussion only; not reviewed or endorsed by Communiqué."}
           </p>
         </section>

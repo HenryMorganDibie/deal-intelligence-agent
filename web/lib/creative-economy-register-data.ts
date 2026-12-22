@@ -325,6 +325,9 @@ export const CE_FINANCING_KIND: Record<string, string> = {
   "Sinai.ai": "Counted: stated USD figure and African location",
 };
 
+/** Scale of the Deal Intelligence database, counted on 22 December 2026 (live records only: excluded records are not counted). */
+export const CE_OUR_SCALE = { records: 5210, targets: 4132, sinceJan2025: 2518, counted: "22 December 2026" };
+
 export type CeBenchmarkStatus = "Held" | "Held, excluded" | "Not held";
 export type CeBenchmarkRow = { event: string; theirs: string; status: CeBenchmarkStatus; note: string };
 
