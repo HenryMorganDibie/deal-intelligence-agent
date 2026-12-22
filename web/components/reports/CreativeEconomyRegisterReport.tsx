@@ -239,7 +239,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             <p className="eyebrow">Proposed collaboration with Communiqué</p>
             <p className="h2 mt-4 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">An evidence layer for the creative economy&apos;s capital record</p>
             <p className="lede mt-4 max-w-2xl">
-              A 90-day pilot in which Deal Intelligence sends a weekly list of source-linked candidate transactions, labelled by source support
+              A 30-day pilot in which Deal Intelligence sends a weekly list of source-linked candidate transactions, labelled by source support
               and measured against your public database, and the two teams decide whether a joint quarterly review is worth
               building.
             </p>
@@ -294,7 +294,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
               ))}
             </div>
             <p className="mt-4 text-sm leading-6 text-[color:var(--muted)]">
-              <b className="text-[color:var(--text)]">What we are asking for:</b> a short review of the {leads.length} records your database does not hold and the {differences.length} differences, and a yes or no on a free 90-day pilot. Nothing else is asked, and either side
+              <b className="text-[color:var(--text)]">What we are asking for:</b> a short review of the {leads.length} records your database does not hold and the {differences.length} differences, and a yes or no on a free 30-day pilot. Nothing else is asked, and either side
               can stop at any time. <b className="text-[color:var(--text)]">Who is asking:</b> Deal Intelligence keeps {CE_OUR_SCALE.records.toLocaleString("en-GB")} live, source-linked deal records on {CE_OUR_SCALE.targets.toLocaleString("en-GB")} distinct companies
               ({CE_OUR_SCALE.sinceJan2025.toLocaleString("en-GB")} announced since 1 January 2025), counted on {CE_OUR_SCALE.counted}. It is a general African deal database, not a creative-sector specialist, which is why its creative coverage is thin and why this is
               a collaboration pitch and not a rival claim.
@@ -521,16 +521,16 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           <Part id="proposal" title="A proposed pilot: three offers">
             <ol className="list-decimal space-y-3 pl-5">
               <li>
-                <b className="text-[color:var(--text)]">A 90-day creative-economy radar.</b> Each week Deal Intelligence sends your team a list of candidate creative-economy
+                <b className="text-[color:var(--text)]">A 30-day creative-economy radar.</b> Each week Deal Intelligence sends your team a list of candidate creative-economy
                 transactions, each with source links and an evidence label (source count, corroboration, conflicts). The list comes from our daily collection of African deal
                 announcements plus manual reading of creative-sector trade press. Your team verifies and publishes under its own standards, which stay final. It is free for the
-                90 days, and either side can stop at any time. One limit to be plain about: until 22 December our automated collection ran no creative-sector searches, and in the 60 days before it held only three
+                30 days, and either side can stop at any time; the pilot extends only if both sides want it to. One limit to be plain about: until 22 December our automated collection ran no creative-sector searches, and in the 60 days before it held only three
                 creative-sector transactions. We then added 18 creative-sector searches. In a 12-month test on 22 December they surfaced 8 of your 18 events in news results, against the 6 our database held.
-                General news searches will not reach the rest, and some searches are sparse by nature (ticketing returns one or two articles a year). The first 30 days of the pilot would therefore go to adding named trade-press and investor-release
-                sources and a weekly manual read, and a weekly list may be short.
+                General news searches will not reach the rest, and some searches are sparse by nature (ticketing returns one or two articles a year). The first two weeks of the pilot would therefore go to adding named trade-press and investor-release
+                sources, with weekly lists from the third week and a manual read behind them, and a weekly list may be short.
               </li>
               <li>
-                <b className="text-[color:var(--text)]">A two-way benchmark, repeated.</b> The benchmark above is the baseline. We would repeat it at 30 and 90 days and share the result either way,
+                <b className="text-[color:var(--text)]">A two-way benchmark, repeated.</b> The benchmark above is the baseline. We would repeat it at day 30 and share the result either way, whether or not the pilot continues,
                 so both sides can see whether the radar is adding records your database lacks. The register file (CSV) lists all {CE_FINANCINGS.length + CE_OWNERSHIP.length} records with their sources and a
                 column for the name match, so your team can filter it.
               </li>
