@@ -165,7 +165,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
 
         <Part id="signals" title={`Register 3: expansion signals (${EDU_SIGNALS.length})`}>
           <p>A signal is a dated event that is not itself a financing: a partnership, a market entry, a programme launch or a regulatory approval. An MOU is a statement of intent, not a delivered result.</p>
-          <Table heads={["Date", "Organisation", "Type", "Event", "Counterparty and place", "Source"]} min={980}>
+          <Table heads={["Date (event or publication)", "Organisation", "Type", "Event", "Counterparty and place", "Source"]} min={980}>
             {EDU_SIGNALS.map((s, i) => (
               <tr key={`${s.org}-${i}`}>
                 <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{s.date}</td>
@@ -204,8 +204,8 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
             <li>Sources were found by web search and each cited page was read in full on {EDU_READ_DATE}. Pages that refused automated access were skipped, with no mirrors.</li>
-            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the source-support column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare). A further re-read of 15 company rows and three financing rows corrected AltSchool Africa, Edves, Evans Brothers, Pass.ng, Semicolon Africa, uLesson, University Press and the Women and Career amounts, and showed that JADA&apos;s raise predates the window, so it is no longer counted.</li>
-            <li>A company profile, a financing and an expansion signal are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted; the instrument is not always stated, which the type column shows.</li>
+            <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the source-support column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare). Every company, financing and signal row was then re-read against its cited page. The re-reads narrowed many claims to what the page states (for example bases that were inferred, not stated), changed Codar&apos;s instrument to a mix of equity and debt, relabelled signal dates as publication dates where the event date is not given, and showed that JADA&apos;s raise predates the window, so it is no longer counted.</li>
+            <li>A company profile, a financing and an expansion signal are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted; the instrument is not always stated or is mixed, which the type column shows, so the counted total is funding of all kinds, not equity alone.</li>
             <li>This is a sample of public information, not a census or an estimate of education spending or investment in Nigeria.</li>
           </ul>
         </Part>
