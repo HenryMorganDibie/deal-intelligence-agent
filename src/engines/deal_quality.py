@@ -43,9 +43,14 @@ _PENSION_PAYOUT = re.compile(r"(?i)\b(?:retirees?|pensioners?)\b|\b(?:enhanced|m
                              r"\bgratuit(?:y|ies)\b|\bpension\s+arrears\b")
 # A group of people or a public facility named as the "target" ("Fidelity Bank deepens investment in Staff", "invests in
 # Gwira Banso Police Station renovation") is a staff programme or a community project, not a company being financed.
-_PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:staff|employees|workers|teachers|lecturers|nurses|students|youths?|women|"
+_PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:(?:nigerian|african|local|young|home-?grown)\s+)?(?:talents?|players?|athletes?|footballers?|staff|employees|workers|teachers|lecturers|nurses|students|youths?|women|"
                             r"civil\s+servants|beneficiaries|households|residents|communities|veterans)$")
 _FACILITY_TARGET = re.compile(r"(?i)\b(?:police|fire|bus)\s+(?:station|post)\b|\bborehole\b|\bclassroom\s+block\b")
+# A quoted statement with an attribution ("'One day, NPFL players will win CAF Awards' – Rangers CEO backs Nigerian talent")
+# is an interview or a comment piece, and football league stories reuse "backs" for support, not funding.
+_QUOTED_STATEMENT = re.compile(r"^\s*['\u2018\u201c\"].{12,}['\u2019\u201d\"]\s*[\u2013\u2014-]\s*\S")
+_FOOTBALL_STORY = re.compile(r"(?i)\b(?:NPFL|CAF\s+awards?|AFCON|premier\s+league|la\s+liga|champions\s+league|"
+                             r"super\s+eagles|super\s+falcons)\b")
 _INVESTITURE = re.compile(r"(?i)\binvesti(?:t|r|e|ture)\b.{0,90}\bchef\b|\bchef\s+(?:central|supérieur|de\s+canton|"
                           r"traditionnel|coutumier)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
@@ -191,6 +196,11 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a student-loan payout, not a company financing")
     if _PENSION_PAYOUT.search(h):
         return _excluded("a pension or gratuity payout to retirees, not a company financing")
+    if _QUOTED_STATEMENT.search(h):
+        return _excluded("a quoted statement or interview, not a transaction")
+    if _FOOTBALL_STORY.search(h) and dtype in ("equity_funding", "acquisition", "debt_financing") \
+            and not deal.get("investors") and deal.get("amount_usd") is None:
+        return _excluded("a football story with no amount or named investor, not a company financing")
     if target and _PEOPLE_TARGET.search(target.strip()):
         return _excluded("a group of people, not a company")
     if target and _FACILITY_TARGET.search(target):

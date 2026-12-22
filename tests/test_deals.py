@@ -179,6 +179,15 @@ def test_staff_programmes_and_community_facilities_are_not_deals():
                       "target": "Staffwise", "investors": ["Acme Ventures"]}) is None
 
 
+def test_quoted_football_interviews_are_not_deals():
+    from src.engines import deal_quality as dq
+    assert dq.review({"headline": "\u2018One day, NPFL players will win CAF Awards\u2019 \u2013 Rangers CEO backs Nigerian talent",
+                      "deal_type": "equity_funding", "target": "Nigerian talent",
+                      "buyer": "\u2018One day, NPFL players will win CAF Awards\u2019 \u2013 Rangers CEO"}) is not None
+    assert dq.review({"headline": "Kuda raises $25M Series A led by Acme Ventures", "deal_type": "equity_funding",
+                      "target": "Kuda", "investors": ["Acme Ventures"], "amount_usd": 25000000}) is None
+
+
 def test_company_backfill_country_places_a_deal_but_other_history_checks_still_apply():
     head = "KNOT Technologies raises $1 million pre-seed led by A15"
     assert deals.history_exclusion(head) == "historical quality gate: no African market in the headline or its source"
