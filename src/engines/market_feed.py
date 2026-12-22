@@ -81,6 +81,15 @@ PAN_AFRICAN_QUERIES = (
     "Agusto downgrade", "\"rating watch negative\" Africa", "\"outlook to negative\" Africa",
     "Eurobond default Africa", "missed coupon payment Africa", "\"business rescue\" South Africa",
     "receivership Nigeria company", "liquidation company Kenya OR Ghana OR Nigeria", "non-performing loans Africa bank",
+    # Creative economy: music, film and television, media, ticketing, gaming and creator platforms. None of the queries
+    # above reach these sectors, so most of their transactions never entered the database (a review of one public
+    # creative-economy directory found the database held 6 of its 18 company-level events for 2025 and 2026).
+    "African music company raises funding", "Africa record label acquires stake", "Africa music streaming investment",
+    "Nollywood film studio investment", "African film fund invests", "Africa film company acquires",
+    "Africa media company acquires stake", "Africa broadcaster stake sale", "Africa radio station acquired",
+    "Africa newspaper publisher acquired", "Africa ticketing platform acquires", "Africa live events company investment",
+    "African gaming studio raises", "African game developer funding", "Africa creator economy startup raises",
+    "Africa entertainment company raises seed", "Africa animation studio investment", "Africa podcast company acquired",
 )
 
 _ITEM = re.compile(r"<item>(.*?)</item>", re.S)

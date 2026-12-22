@@ -428,6 +428,11 @@ def test_property_markets_get_their_own_property_search():
     kenya = [unquote(u) for u, label, _ in mf.country_queries(events=False) if label == "Kenya property (en)"][0]
     assert "REIT" in kenya and "mall" in kenya and "sells" in kenya
     assert any("REIT" in q for q in mf.PAN_AFRICAN_QUERIES)
+    # The creative economy is searched too: music, film, media, ticketing and gaming each have a query, and every query
+    # names Africa so the results are read as African market news.
+    for word in ("music", "film", "media", "ticketing", "gaming", "creator"):
+        assert any(word in q.lower() for q in mf.PAN_AFRICAN_QUERIES), word
+    assert all("africa" in q.lower() or "nollywood" in q.lower() for q in mf.PAN_AFRICAN_QUERIES[-18:])
 
 
 @pytest.mark.parametrize("headline", [
