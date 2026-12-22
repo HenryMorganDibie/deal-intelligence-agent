@@ -217,7 +217,7 @@ export const REPORTS: ReportEntry[] = [
     topic: "African music, film, media, ticketing and gaming capital transactions",
     published: "21 December 2026",
     version: "Version 1",
-    headline: "12 financing records (2 disclosed raises worth $2.4M counted; the rest have no amount, a ceiling, a grant, a conflict or no established African location) and 6 ownership changes, labelled by source count.",
+    headline: "14 financing records (3 disclosed raises worth $3.85M counted; the rest have no amount, a ceiling, a grant, a conflict or no established African location) and 7 ownership changes, labelled by source count.",
     proposal: {
       label: "Communique (prepared, not sent)",
       path: "/reports/african-creative-economy-register",
@@ -237,7 +237,7 @@ export const REPORTS: ReportEntry[] = [
     notes: [
       "Built from fresh reading on 21 December 2026 by three segment searches; every row links to a page read in full. Pages that refused automated access were skipped, with no mirrors.",
       "Financings and ownership changes are separate registers and never added together. Only raises with a stated USD figure and an African location are counted; ceilings, grants and conflicting amounts are shown but not counted.",
-      "Quotes Communique's own public database figures (snapshot of 20 December 2026) and includes a name match of all 18 records against the titles of their 242 public transaction entries: 8 found, 10 not found. The match did not open each entry's detail page.",
+      "Quotes Communique's own public database figures (snapshot of 20 December 2026) and includes a name match of all 21 records against the titles of their 242 public transaction entries: 8 found, 13 not found. The match did not open each entry's detail page.",
       "The Communique proposal is for discussion only, not sent, reviewed or endorsed. It proposes no commission rate.",
     ],
   },

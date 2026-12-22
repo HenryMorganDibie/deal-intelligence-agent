@@ -106,7 +106,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
 
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           {[
-            [String(CE_FINANCINGS.length), `financing records: ${CE_COUNTED_RAISES} disclosed raises worth $${CE_TOTAL_COUNTED_M.toFixed(1)}M counted; the rest have no amount, a ceiling, a grant or a conflict`],
+            [String(CE_FINANCINGS.length), `financing records: ${CE_COUNTED_RAISES} disclosed raises worth $${CE_TOTAL_COUNTED_M.toFixed(2)}M counted; the rest have no amount, a ceiling, a grant or a conflict`],
             [String(CE_OWNERSHIP.length), "ownership changes, none with a disclosed price counted"],
             [`${CE_NOT_IN_THEIR_DB} of ${CE_OUR_DATABASE.of}`, "records not found by name in the public Africa Creative Economy Database when checked on 21 December 2026"],
           ].map(([n, l]) => (
@@ -124,7 +124,7 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
 
         <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">Disclosed capital is small and early-stage.</b> The {CE_COUNTED_RAISES} counted raises are a pre-seed round and a Copenhagen-listed rights issue, $1.0M and $1.4M, totalling ${CE_TOTAL_COUNTED_M.toFixed(1)}M. A raise is counted only when a source states a USD figure and an African location; Vatar and Vibe Jungle are shown but not counted, for the reasons in their rows.</li>
+            <li><b className="text-[color:var(--text)]">Disclosed capital is small and early-stage.</b> The {CE_COUNTED_RAISES} counted raises are two pre-seed rounds and a Copenhagen-listed rights issue, from $1.0M to $1.45M, totalling ${CE_TOTAL_COUNTED_M.toFixed(2)}M. A raise is counted only when a source states a USD figure and an African location; Vatar and Vibe Jungle are shown but not counted, for the reasons in their rows.</li>
             <li><b className="text-[color:var(--text)]">Most records carry no amount.</b> Of {CE_FINANCINGS.length} financings, {CE_FINANCINGS.filter((f) => /undisclosed/i.test(f.reported)).length} state none, and ceilings and grants are never added to totals. Undisclosed is not zero.</li>
             <li><b className="text-[color:var(--text)]">Ownership change is where the larger movements are,</b> mainly in broadcast and print, and almost none of it carries a disclosed price.</li>
             <li><b className="text-[color:var(--text)]">Single-source rows are common.</b> {CE_FINANCINGS.filter((f) => f.grade !== "Two or more sources").length + CE_OWNERSHIP.filter((f) => f.grade !== "Two or more sources").length} of {CE_FINANCINGS.length + CE_OWNERSHIP.length} rows rest on one source or on sources that conflict, and are labelled that way.</li>

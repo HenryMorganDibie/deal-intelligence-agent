@@ -136,6 +136,22 @@ export const CE_FINANCINGS: CeFinancing[] = [
     source: "https://www.shega.co/news/beemi-raises-1m-to-scale-ethiopias-first-gamified-livestreaming-platform-across-africa", publisher: "Shega",
     second: "https://www.africaprivateequitynews.com/p/ethiopia-renew-capital-invests-in",
   },
+  {
+    date: "2025-08-18", company: "Hypeo Ai", base: "Morocco", segment: "Creator economy, AI influencer marketing", type: "Equity investment, round not named",
+    reported: "Undisclosed", countedM: 0, funders: "Renew Capital",
+    funds: "Platform growth and creator and brand onboarding in Africa and the Middle East.", grade: "Two or more sources",
+    note: "Not counted: no amount is disclosed. Wamda (18 August, a press release) and Tech in Africa (20 August) both say Morocco. Neither states the instrument or the stage.",
+    source: "https://www.wamda.com/2025/08/hypeoai-secures-investment-simplify-brand-creator-collaborations", publisher: "Wamda",
+    second: "https://www.techinafrica.com/moroccan-ai-startup-attracts-investment-to-revolutionize-influencer-marketing-operations/",
+  },
+  {
+    date: "2026-04-21", company: "Sinai.ai", base: "Egypt", segment: "Creative technology, AI-native books and publishing", type: "Pre-seed equity",
+    reported: "$1.45M pre-seed", countedM: 1.45, funders: "KAUST Innovation Ventures and DisrupTech Ventures (co-leads), Maza Ventures, YOUXEL Ventures, angels",
+    funds: "Core technology, AI infrastructure, user acquisition and content licensing for an interactive-book platform.", grade: "Two or more sources",
+    note: "Counted: amount and Egypt are stated by both sources. A borderline fit for the creative economy (publishing and reading technology). The lead investors are not African. Also held by the Deal Intelligence database, dated 22 April.",
+    source: "https://www.wamda.com/2026/04/egypts-sinaiai-raises-1-45-million-pre-seed-build-interactive-ai-native-books", publisher: "Wamda",
+    second: "https://technext24.com/news/sinai-ai-lands-1-45m-convert-books-to-ai/",
+  },
 ];
 
 export const CE_OWNERSHIP: CeOwnership[] = [
@@ -183,9 +199,21 @@ export const CE_OWNERSHIP: CeOwnership[] = [
     source: "https://www.tvbeurope.com/business/canal-takes-control-of-south-africas-multichoice", publisher: "TVBEurope",
     second: "https://gfmag.com/capital-raising-corporate-finance/canal-buys-african-tv-group-as-telecom-deals-heat-up/",
   },
+  {
+    date: "2026-04-20", target: "Viral Wave", base: "UAE-headquartered, with an Egypt-based team", segment: "Music distribution",
+    acquirer: "PopArabia", reported: "Not disclosed",
+    status: "Announced as an exit by seller A15, its ninth",
+    grade: "Two or more sources",
+    note: "African location is weak: Wamda (A15's release) calls Viral Wave UAE-headquartered, and allAfrica (from Daba Finance, 28 April) says its Egypt-based team joins PopArabia. The seller, A15, is a Cairo venture firm. Shown for the Egyptian link, not as an African-headquartered target.",
+    source: "https://www.wamda.com/2026/04/poparabia-acquires-viral-wave-marking-a15-ninth-exit", publisher: "Wamda",
+    second: "https://allafrica.com/stories/202605010130.html",
+  },
 ];
 
 export const CE_FINANCINGS_SET_ASIDE = [
+  "Fashion resale and retail platforms (Dabchy, Yaga, Kloset Klub, FARO): commerce platforms rather than creative production, and Yaga's headquarters is doubtful.",
+  "Vanhu Vamwe and The Rad Black Kids (Silverbacks Holdings and ImpactHER): no African location or amount is stated for the deal.",
+  "FAPA film grants (EUR 721,000 across 15 programmes): a grant round to many operators, with no per-company location.",
   "Popcorn AI Studio ($1M pre-seed): Dubai-headquartered with Egyptian founders; no African operating location is established.",
   "Chocolate City Founders Fund ($1M): a fund launch with no named recipient company.",
   "Storipod (FourthMainland Fund): the only source refused automated access and was not read. It does appear in a public creative-economy database.",
@@ -198,6 +226,9 @@ export const CE_FINANCINGS_SET_ASIDE = [
 ];
 
 export const CE_OWNERSHIP_SET_ASIDE = [
+  "eMedia Holdings and eMedia Investments: a share-for-share restructuring within one group, with no new outside capital.",
+  "eMedia Investments' 30% of Pristine World Holdings and Spacetoon's stake in Samaka Studio: the targets' African location is not established.",
+  "IMA's majority purchase of the VF! shopper-marketing agency: a retail marketing agency, outside the creative economy as defined here.",
   "Marketing & Media Solutions and the Olympic Games media rights for sub-Saharan Africa: a rights purchase, not equity or an acquisition of a business.",
   "Next Media and Capital FM (Uganda): the sources describe a strategic partnership, with no stake stated.",
   "Primedia and The Africa Channel; Known Associates Group's Spanish subsidiaries; Snapplify and Baobab: targets outside Africa, or sources that refused access.",
@@ -228,10 +259,10 @@ export const CE_THEIR_DATABASE = {
 
 /** Our own database, checked by keyword search on 21 December 2026. */
 export const CE_OUR_DATABASE = {
-  held: 10,
+  held: 11,
   of: CE_FINANCINGS.length + CE_OWNERSHIP.length,
   text:
-    "A keyword search of the Deal Intelligence database found 10 of these 18 records already held (Lagos Life, Eldera, Vibe Jungle, the CREAM stake, Helios, Beemi, MultiChoice, Radio Africa, Nation Media Group and Freedom Communications). The other eight were found only by this manual research: KNOT, Mdundo, HustleSasa, Rise of Fearless, the Google fund, Filmmakers Mart, Nairabox and Ticketpro. Automated ingestion is therefore a strong but incomplete net for this sector, and the register shows where manual reading adds records.",
+    "A keyword search of the Deal Intelligence database found 11 of these 21 records already held (Lagos Life, Eldera, Vibe Jungle, the CREAM stake, Helios, Beemi, MultiChoice, Radio Africa, Nation Media Group, Freedom Communications and Sinai.ai). The other ten were found only by this manual research: KNOT, Mdundo, HustleSasa, Rise of Fearless, the Google fund, Filmmakers Mart, Nairabox, Ticketpro, Hypeo Ai and Viral Wave. Automated ingestion is therefore a strong but incomplete net for this sector, and the register shows where manual reading adds records.",
 };
 
 /**
@@ -252,12 +283,15 @@ export const CE_IN_THEIR_DB: Record<string, boolean> = {
   "Filmmakers Mart": true,
   "Helios Sports and Entertainment Group": false,
   "Beemi": false,
+  "Hypeo Ai": false,
+  "Sinai.ai": false,
   "Radio Africa Limited": false,
   "Ticketpro": false,
   "Freedom Communications (Freedom FM)": false,
   "Nation Media Group": false,
   "Nairabox": false,
   "MultiChoice Group": true,
+  "Viral Wave": false,
 };
 export const CE_MATCH_ENTRIES_READ = 242;
 export const CE_NOT_IN_THEIR_DB = Object.values(CE_IN_THEIR_DB).filter((v) => !v).length;
