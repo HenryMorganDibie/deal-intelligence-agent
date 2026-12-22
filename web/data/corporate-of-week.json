@@ -1,40 +1,176 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21T22:22:51.940197+00:00",
+  "updated_at": "2026-12-22T00:37:36.541634+00:00",
   "current": {
-    "company": "NCC Threatens Telecom",
-    "company_url": "/companies?name=NCC%20Threatens%20Telecom",
-    "headline": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
-    "deal_type": "regulatory_action",
+    "company": "Guinness Nigeria",
+    "company_url": "/companies?name=Guinness%20Nigeria",
+    "headline": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+    "deal_type": "leadership_change",
     "amount_usd": null,
     "country": "NG",
-    "sector": "telecom",
-    "announced": "2026-12-20",
-    "score": 53.9,
+    "sector": null,
+    "announced": "2026-12-21",
+    "score": 57.95,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: regulatory action",
-      "Event rule confidence: 0.93",
+      "Corporate signal: leadership change",
+      "Event rule confidence: 0.90",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "The Whistler Newspaper",
-        "title": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
-        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMmh2WmhVX0UyU2YtQnZkX2x0VUtlcGdsS3ZzS3ZKOGhRY1JQVVgwY2ZsTzA4RFBCZ0pici1CWjdFU0k2NENnanVOQmVhSTJXd2JHbWxVOE5zb1hTS0g0WU4zcElOUm9QdHEtcUlNSUMwU0UyVUc3Skk0eEQwb3hvLUZEOA?oc=5",
-        "date": "2026-12-20",
+        "publisher": "Nairametrics",
+        "title": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+        "url": "https://nairametrics.com/2026/12/21/guinness-nigeria-names-prakash-todi-finance-director-as-kabra-resigns/",
+        "date": "2026-12-21",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-14",
-    "period_end": "2026-12-20",
-    "selected_at": "2026-12-21T22:22:51.936075+00:00",
+    "period_start": "2026-12-15",
+    "period_end": "2026-12-21",
+    "selected_at": "2026-12-22T00:37:36.538341+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "Guinness Nigeria",
+        "company_url": "/companies?name=Guinness%20Nigeria",
+        "headline": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": null,
+        "announced": "2026-12-21",
+        "score": 57.95,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Nairametrics",
+            "title": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+            "url": "https://nairametrics.com/2026/12/21/guinness-nigeria-names-prakash-todi-finance-director-as-kabra-resigns/",
+            "date": "2026-12-21",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-15",
+        "period_end": "2026-12-21",
+        "selected_at": "2026-12-22T00:37:36.538341+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Arab Real Estate Investment",
+        "company_url": "/companies?name=Arab%20Real%20Estate%20Investment",
+        "headline": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "EG",
+        "sector": "real_estate",
+        "announced": "2026-12-21",
+        "score": 53.9,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "AD HOC NEWS",
+            "title": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
+            "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbGw1eHViR0dXX3lFLWpHN204QzU5OVQyNUtWNnBVQnBjclJjNUJra3ZRU29pZmJnWV92LW1sV19Ocm12YTAwRDhaRENUc0p6NHZ0c1NuWTh4TlktcjBKamlZaTkzQXVmdlZSZ3dEZG9iVGFBbElXLXUxamRTZUdrMmZBbEI5aFROQW9fS19WNDI3SF9NbGtnRndOOU5qZVVHWmdLUXlwZUZOVmQ5V2ZmbFlmN1NyTTMxWXUwRk8tQQ?oc=5",
+            "date": "2026-12-21",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-15",
+        "period_end": "2026-12-21",
+        "selected_at": "2026-12-22T00:37:36.538341+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Metals One PLC",
+        "company_url": "/companies?name=Metals%20One%20PLC",
+        "headline": "REG - Metals One PLC - Update re Barbrook Business Rescue Plan",
+        "deal_type": "distressed_asset",
+        "amount_usd": null,
+        "country": "ZA",
+        "sector": null,
+        "announced": "2026-12-21",
+        "score": 53.0,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: distressed asset",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "TradingView",
+            "title": "REG - Metals One PLC - Update re Barbrook Business Rescue Plan",
+            "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONWNCZ0otRm8zWXhRcjRYRjAyMnRiQm5vYUhJTkJFejB0TGlRbFg2VUx4VnpBbDVLb053ZWNfWlhvLTctang4NWM0ZV9sTWN0V1hDZW1xWXlPMEZ4MmItdU1Ibk5PdDBweWdyLU9WX1I2MUJzbkstb1NwUTJ5b3RMbEo2emhGZjZZYTlVRkc2ZUdjSjFZQ1dfN2JjajRKcmh1U0NuNmltbk85ZlZqTnJpWVJObFpnMUlMVWxabkVZS0wwaUlQZWtXdkNlR1RnWk0?oc=5",
+            "date": "2026-12-21",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-15",
+        "period_end": "2026-12-21",
+        "selected_at": "2026-12-22T00:37:36.538341+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Nation Media Group",
+        "company_url": "/companies?name=Nation%20Media%20Group",
+        "headline": "Nation Media Group stock hit by 2026 profit warning",
+        "deal_type": "earnings_surprise",
+        "amount_usd": null,
+        "country": "RW",
+        "sector": "media_tech",
+        "announced": "2026-12-21",
+        "score": 52.4,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.88",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "AD HOC NEWS",
+            "title": "Nation Media Group stock hit by 2026 profit warning",
+            "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeWRjZjNJLUJzdV9BTzdaRV81b0FJbU1WaEp6cU9zYjlnend0eTNnWXIyeFYxd08tOFVvVGZka0dUSENmeUNZTHZLSTVRRncyanZMcWFuM05RZ0k4SW1DV1RlWFUxNWtBNDdLdXB6NlVwWTVqMkZQQW43RzVHcUFlRVRmTDM5ajJiOGlBUjZDNjJsRExXTGRSLVpuQWNYMi1xRWpPUnZZRm9HZUFzaGlB?oc=5",
+            "date": "2026-12-21",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-15",
+        "period_end": "2026-12-21",
+        "selected_at": "2026-12-22T00:37:36.538341+00:00",
+        "selection_version": 6
+      },
       {
         "company": "NCC Threatens Telecom",
         "company_url": "/companies?name=NCC%20Threatens%20Telecom",
@@ -44,7 +180,7 @@
         "country": "NG",
         "sector": "telecom",
         "announced": "2026-12-20",
-        "score": 53.9,
+        "score": 52.47,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,173 +200,37 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-14",
-        "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T22:22:51.936075+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Botala Energy",
-        "company_url": "/companies?name=Botala%20Energy",
-        "headline": "Botala Energy Appoints Kris Martinick as Managing Director Amid Board Restructuring for Serowe CBM Project",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "BW",
-        "sector": "energy",
-        "announced": "2026-12-20",
-        "score": 48.5,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Kalkine Media",
-            "title": "Botala Energy Appoints Kris Martinick as Managing Director Amid Board Restructuring for Serowe CBM Project",
-            "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOaFppdW9JX2FpczRSSFZ1QmdqLXBIcU1fOGE4U29ZUFlLVE80RGI1UXFyeWJ0NVdFS1hSTldDQ24wVjk1ZWk5QmJuTGI5ZjlRS21xdHVjQ2g5V3hSN3BSSXlfU285M1hxWG9NbTBzLVVMdVlYOUpMVGl0TG4taUpEOFFQdDR6bEJib3R3dVMtTFFKN0xSeklUQjhGc3BqUkk0Q0xvN3lRVHpuSkxWRFRZSVQ3cXA4bEh5emNpNDZ5eHMybVFEa0tiVlpzWnBQMDdOTWNlTms5aHFHQ09femdSbmVJcVFiejN5?oc=5",
-            "date": "2026-12-20",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-14",
-        "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T22:22:51.936075+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Sonangol",
-        "company_url": "/companies?name=Sonangol",
-        "headline": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "AO",
-        "sector": null,
-        "announced": "2026-12-19",
-        "score": 48.57,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.80",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "RTP",
-            "title": "FH Bertling multada em 1,1 milhões de dólares por suborno a agente da Sonangol em 2006",
-            "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQWIxWUhQY0VhTGUzTGlSYW9zajhYcEkwa0tRUlVrbDhrU2tnUk5qZWZkRjBEZndnNV93dEJZRi1Bc2RXbDFpczRwV1EyR2ZvcVBQbnBULUlTbHlCWkRWRVpRSHlzcTY0M0dBQXhuS0J4TXppbHFlMVlIeXpnbWRLc0lIa0M3U1JJSHlxb0otS0hkWlBfcjlDa1J2aS1QOURCdmVJWVk2RUh6WERfVl9Rc0xmWTN2NnpJemtuUjhrWVhtYVRjY1BlbzZmMVk?oc=5",
-            "date": "2026-12-19",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-14",
-        "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T22:22:51.936075+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Sun International",
-        "company_url": "/companies?name=Sun%20International",
-        "headline": "Sun International CEO exits after shock ‘resignation’",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "ZA",
-        "sector": null,
-        "announced": "2026-12-18",
-        "score": 55.99,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "BusinessDay SA",
-            "title": "Sun International CEO exits after shock ‘resignation’",
-            "url": "https://www.businessday.co.za/companies/2026-12-18-sun-international-ceo-exits-after-shock-resignation/",
-            "date": "2026-12-18",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-14",
-        "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T22:22:51.936075+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Eskom",
-        "company_url": "/companies?name=Eskom",
-        "headline": "Eskom chair joins Pepkor board as retailer prepares for bank launch",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "ZA",
-        "sector": "banking",
-        "announced": "2026-12-18",
-        "score": 55.24,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "News24",
-            "title": "Eskom chair joins Pepkor board as retailer prepares for bank launch",
-            "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNMTZTWm9rZmdJam9mamlnNGJ6RW1GX185VjMtWXBnVFRuVmN3TExheDI3OHBhT0xRSnJpbEt5RzFUSlE0U2ZvM2k3Zmtta0djYVgzXy1ZS0w2bVFKVTBhbnRBbVpYMjJvS1VuTi1GMHNoSk1zNTY1SFJnT1ltLUZyMl81cVk4T3FYYnpuOXVoM3NCZ05qdzBNeHdkMGVXRnZBMC0yMXpfSHM0X1BIY3RlYWpSRXhPTUpJel9F?oc=5",
-            "date": "2026-12-18",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-14",
-        "period_end": "2026-12-20",
-        "selected_at": "2026-12-21T22:22:51.936075+00:00",
+        "period_start": "2026-12-15",
+        "period_end": "2026-12-21",
+        "selected_at": "2026-12-22T00:37:36.538341+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
-        "company": "Marsa Maroc",
-        "score": 45.64,
+        "company": "Botala Energy",
+        "score": 47.07,
         "reasons": [
-          "Corporate signal: insider activity",
+          "Corporate signal: leadership change",
           "Event rule confidence: 0.75",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "BMCI",
-        "score": 54.11,
+        "company": "Sonangol",
+        "score": 47.14,
         "reasons": [
-          "Corporate signal: credit risk",
-          "Event rule confidence: 0.92",
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.80",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Access Bank",
-        "score": 49.61,
+        "company": "Sun International",
+        "score": 54.56,
         "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -12919,6 +12919,241 @@
           "reasons": [
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Guinness Nigeria",
+      "company_url": "/companies?name=Guinness%20Nigeria",
+      "headline": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+      "deal_type": "leadership_change",
+      "amount_usd": null,
+      "country": "NG",
+      "sector": null,
+      "announced": "2026-12-21",
+      "score": 57.95,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: leadership change",
+        "Event rule confidence: 0.90",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Nairametrics",
+          "title": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+          "url": "https://nairametrics.com/2026/12/21/guinness-nigeria-names-prakash-todi-finance-director-as-kabra-resigns/",
+          "date": "2026-12-21",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-15",
+      "period_end": "2026-12-21",
+      "selected_at": "2026-12-22T00:37:36.538341+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "Guinness Nigeria",
+          "company_url": "/companies?name=Guinness%20Nigeria",
+          "headline": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": null,
+          "announced": "2026-12-21",
+          "score": 57.95,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+              "url": "https://nairametrics.com/2026/12/21/guinness-nigeria-names-prakash-todi-finance-director-as-kabra-resigns/",
+              "date": "2026-12-21",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-15",
+          "period_end": "2026-12-21",
+          "selected_at": "2026-12-22T00:37:36.538341+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Arab Real Estate Investment",
+          "company_url": "/companies?name=Arab%20Real%20Estate%20Investment",
+          "headline": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "EG",
+          "sector": "real_estate",
+          "announced": "2026-12-21",
+          "score": 53.9,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "AD HOC NEWS",
+              "title": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbGw1eHViR0dXX3lFLWpHN204QzU5OVQyNUtWNnBVQnBjclJjNUJra3ZRU29pZmJnWV92LW1sV19Ocm12YTAwRDhaRENUc0p6NHZ0c1NuWTh4TlktcjBKamlZaTkzQXVmdlZSZ3dEZG9iVGFBbElXLXUxamRTZUdrMmZBbEI5aFROQW9fS19WNDI3SF9NbGtnRndOOU5qZVVHWmdLUXlwZUZOVmQ5V2ZmbFlmN1NyTTMxWXUwRk8tQQ?oc=5",
+              "date": "2026-12-21",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-15",
+          "period_end": "2026-12-21",
+          "selected_at": "2026-12-22T00:37:36.538341+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Metals One PLC",
+          "company_url": "/companies?name=Metals%20One%20PLC",
+          "headline": "REG - Metals One PLC - Update re Barbrook Business Rescue Plan",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-21",
+          "score": 53.0,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "TradingView",
+              "title": "REG - Metals One PLC - Update re Barbrook Business Rescue Plan",
+              "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONWNCZ0otRm8zWXhRcjRYRjAyMnRiQm5vYUhJTkJFejB0TGlRbFg2VUx4VnpBbDVLb053ZWNfWlhvLTctang4NWM0ZV9sTWN0V1hDZW1xWXlPMEZ4MmItdU1Ibk5PdDBweWdyLU9WX1I2MUJzbkstb1NwUTJ5b3RMbEo2emhGZjZZYTlVRkc2ZUdjSjFZQ1dfN2JjajRKcmh1U0NuNmltbk85ZlZqTnJpWVJObFpnMUlMVWxabkVZS0wwaUlQZWtXdkNlR1RnWk0?oc=5",
+              "date": "2026-12-21",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-15",
+          "period_end": "2026-12-21",
+          "selected_at": "2026-12-22T00:37:36.538341+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Nation Media Group",
+          "company_url": "/companies?name=Nation%20Media%20Group",
+          "headline": "Nation Media Group stock hit by 2026 profit warning",
+          "deal_type": "earnings_surprise",
+          "amount_usd": null,
+          "country": "RW",
+          "sector": "media_tech",
+          "announced": "2026-12-21",
+          "score": 52.4,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "AD HOC NEWS",
+              "title": "Nation Media Group stock hit by 2026 profit warning",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeWRjZjNJLUJzdV9BTzdaRV81b0FJbU1WaEp6cU9zYjlnend0eTNnWXIyeFYxd08tOFVvVGZka0dUSENmeUNZTHZLSTVRRncyanZMcWFuM05RZ0k4SW1DV1RlWFUxNWtBNDdLdXB6NlVwWTVqMkZQQW43RzVHcUFlRVRmTDM5ajJiOGlBUjZDNjJsRExXTGRSLVpuQWNYMi1xRWpPUnZZRm9HZUFzaGlB?oc=5",
+              "date": "2026-12-21",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-15",
+          "period_end": "2026-12-21",
+          "selected_at": "2026-12-22T00:37:36.538341+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "NCC Threatens Telecom",
+          "company_url": "/companies?name=NCC%20Threatens%20Telecom",
+          "headline": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "telecom",
+          "announced": "2026-12-20",
+          "score": 52.47,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "The Whistler Newspaper",
+              "title": "NCC Threatens Telecom Vandals With N5m Fine, Jail Term",
+              "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMmh2WmhVX0UyU2YtQnZkX2x0VUtlcGdsS3ZzS3ZKOGhRY1JQVVgwY2ZsTzA4RFBCZ0pici1CWjdFU0k2NENnanVOQmVhSTJXd2JHbWxVOE5zb1hTS0g0WU4zcElOUm9QdHEtcUlNSUMwU0UyVUc3Skk0eEQwb3hvLUZEOA?oc=5",
+              "date": "2026-12-20",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-15",
+          "period_end": "2026-12-21",
+          "selected_at": "2026-12-22T00:37:36.538341+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Botala Energy",
+          "score": 47.07,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Sonangol",
+          "score": 47.14,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.80",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Sun International",
+          "score": 54.56,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
