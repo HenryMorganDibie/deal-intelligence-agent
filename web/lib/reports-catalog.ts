@@ -187,7 +187,7 @@ export const REPORTS: ReportEntry[] = [
     topic: "Nigeria, education companies, financings and expansion",
     published: "21 December 2026",
     version: "Version 2",
-    headline: "36 companies, 6 financing records (2 disclosed raises worth $1.9M counted; a raise with no stated Nigerian location, two grants and a housing programme with no amount not counted) and 10 expansion signals, kept as three separate registers.",
+    headline: "36 companies, 7 financing records (2 disclosed raises worth $1.9M counted; a raise with no stated Nigerian location, a pre-seed with no amount, two grants and a housing programme with no amount not counted) and 10 expansion signals, kept as three separate registers.",
     proposal: {
       label: "Opes Venit (prepared, not sent)",
       path: "/reports/nigeria-education-deals",
@@ -205,7 +205,7 @@ export const REPORTS: ReportEntry[] = [
       "web/public/reports/nigeria-education-deals-opes-venit-v2.pdf",
     ],
     notes: [
-      "Replaces the one-record snapshot. Every row links to a page read in full on 21 December 2026; pages that refused automated access were skipped, with no mirrors.",
+      "Replaces the one-record snapshot. Every row links to a page read in full on 21 December 2026; pages that could not be read in full were not used as evidence, with no mirrors.",
       "Companies, financings and expansion signals are separate datasets and are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted.",
       "The evidence is thin by design: no financing was created to reach a target, and most sources are press or roundups. Weak rows are labelled as such.",
       "The Opes Venit proposal is for discussion only, not sent, reviewed or endorsed.",
@@ -235,7 +235,7 @@ export const REPORTS: ReportEntry[] = [
       "web/public/reports/african-creative-economy-register-communique-v1.pdf",
     ],
     notes: [
-      "Built from fresh reading on 21 December 2026 by three segment searches; every row links to a page read in full. Pages that refused automated access were skipped, with no mirrors.",
+      "Built from fresh reading on 21 December 2026 by three segment searches; every row links to a page read in full. Pages that could not be read in full were not used as evidence, with no mirrors.",
       "Financings and ownership changes are separate registers and never added together. Only raises with a stated USD figure and an African location are counted; ceilings, grants and conflicting amounts are shown but not counted.",
       "Quotes Communique's own public database figures (snapshot of 20 December 2026) and includes a name match of all 21 records against the titles of their 237 public transaction entries: 8 found, 13 not found. The match did not open each entry's detail page.",
       "The Communique proposal is for discussion only, not sent, reviewed or endorsed. It proposes no commission rate.",

@@ -277,13 +277,13 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
           </Part>
         ) : (
           <Part id="next-step" title="A practical next step">
-            <p>A fuller register needs a second source for every single-source row, primary releases for the weakest ones, the pages that refused automated access read by hand, and a row-by-row check of amounts and dates against the public database.</p>
+            <p>A fuller register needs a second source for every single-source row, primary releases for the weakest ones, the pages that could not be read in this review checked by hand, and a row-by-row check of amounts and dates against the public database.</p>
           </Part>
         )}
 
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
-            <li>Sources were found by web search and each cited page was read in full on {CE_READ_DATE}. Pages that refused automated access were skipped, with no mirrors. Search snippets alone were never used as evidence.</li>
+            <li>Sources were found by web search and each cited page was read in full on {CE_READ_DATE}. Pages that could not be read in full were not used as evidence, and no mirror copies were used. Search snippets alone were never used as evidence.</li>
             <li>Segments were searched separately (music, live events and ticketing; film, television and media; gaming, creators and digital content). Coverage of 2025 is thinner than 2026.</li>
             <li>A financing and an ownership change are never added together. Only raises with a stated USD figure and an African location are counted; the instrument is not always stated, which the type column shows. Some dates come from article headers or URLs, and conflicts are shown.</li>
             <li>Several rows come from a single trade-press article or an investor release. After a reviewer challenged two rows, Vibe Jungle and Vatar were re-read against additional sources on 21 December 2026 and corrected; the other rows were not re-read a second time. The evidence column says which.</li>

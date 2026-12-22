@@ -2,7 +2,7 @@
  * African creative economy capital register, read 21 December 2026.
  * Two separate registers: financings (equity, fund and grant) and ownership changes (acquisitions). They are never
  * summed together. A raise is counted only when a source read states a USD figure and an African location.
- * Every row links to a page read in full on the read date; pages that refused automated access were skipped.
+ * Every row links to a page read in full on the read date; pages that could not be read in full were not used as evidence.
  * Nothing here was created to reach a target count.
  */
 export const CE_READ_DATE = "21 December 2026";
@@ -53,7 +53,7 @@ export const CE_FINANCINGS: CeFinancing[] = [
     date: "2026-11-16", company: "Vibe Jungle", base: "Lagos (per the articles)", segment: "Creative technology", type: "Investment package, cash portion not disclosed",
     reported: "$400K package of financial backing, technology, creative assets and intellectual property", countedM: 0, funders: "None named",
     funds: "An AI studio for video, image, film and music.", grade: "One source",
-    note: "Not counted: Business Tech Africa and Dealroom say the package includes non-cash elements, and no source states the cash amount or names a backer. Dealroom (16 November, the earliest page read) and Tech in Africa (21 December) appear to rewrite an earlier Guardian Nigeria report, which refused access and was not read.",
+    note: "Not counted: Business Tech Africa and Dealroom say the package includes non-cash elements, and no source states the cash amount or names a backer. Dealroom (16 November, the earliest page read) and Tech in Africa (21 December) appear to rewrite an earlier Guardian Nigeria report, which could not be read in full in this review.",
     source: "https://www.businesstechafrica.co.za/article/vibe-jungle-secures-400-000-to-build-its-ai-powered-music-and-film-business", publisher: "Business Tech Africa",
     second: "https://dealroom.co/news/173233-vibe-jungle-raises-400k-to-cut-production-costs-for-african-creators/",
   },
@@ -216,7 +216,7 @@ export const CE_FINANCINGS_SET_ASIDE = [
   "FAPA film grants (EUR 721,000 across 15 programmes): a grant round to many operators, with no per-company location.",
   "Popcorn AI Studio ($1M pre-seed): Dubai-headquartered with Egyptian founders; no African operating location is established.",
   "Chocolate City Founders Fund ($1M): a fund launch with no named recipient company.",
-  "Storipod (FourthMainland Fund): the only source refused automated access and was not read. It does appear in a public creative-economy database.",
+  "Storipod (FourthMainland Fund): the only source could not be read in full in this review. It does appear in a public creative-economy database.",
   "Hafrikplay ($5M): a planned raise with no investors named and no completion reported.",
   "Mdundo's non-binding proposal for up to 40% of the company: a proposal, not a transaction.",
   "EbonyLife and Logical African Partners Afro Film Fund ($50M): a target size only; no investors or commitments disclosed.",
@@ -231,7 +231,7 @@ export const CE_OWNERSHIP_SET_ASIDE = [
   "IMA's majority purchase of the VF! shopper-marketing agency: a retail marketing agency, outside the creative economy as defined here.",
   "Marketing & Media Solutions and the Olympic Games media rights for sub-Saharan Africa: a rights purchase, not equity or an acquisition of a business.",
   "Next Media and Capital FM (Uganda): the sources describe a strategic partnership, with no stake stated.",
-  "Primedia and The Africa Channel; Known Associates Group's Spanish subsidiaries; Snapplify and Baobab: targets outside Africa, or sources that refused access.",
+  "Primedia and The Africa Channel; Known Associates Group's Spanish subsidiaries; Snapplify and Baobab: targets outside Africa, or sources that could not be read in full.",
   "Ticketmaster's purchase of Quicket and UMG's investment in Mavin: announced before the window opened in January 2025.",
 ];
 

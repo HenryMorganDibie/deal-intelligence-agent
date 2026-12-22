@@ -13,6 +13,7 @@ import {
   EDU_SIGNALS,
   EDU_SIGNALS_SET_ASIDE,
   EDU_TOTAL_COUNTED_M,
+  SCHOOL_BENCHMARK,
 } from "../../lib/nigeria-education-register-data";
 
 export const REPORT_TITLE = "Nigeria's education sector: a register of companies, financings and expansion signals";
@@ -101,7 +102,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           {[
             [String(EDU_COMPANIES.length), `companies with Nigerian operations; ${direct} stated directly in the source`],
-            [String(EDU_FINANCINGS.length), `financing records: ${EDU_COUNTED_RAISES} disclosed raises worth $${EDU_TOTAL_COUNTED_M.toFixed(1)}M counted; ${EDU_FINANCINGS.length - EDU_COUNTED_RAISES} not counted (a raise with no stated Nigerian location, two grants and a housing programme with no amount)`],
+            [String(EDU_FINANCINGS.length), `financing records: ${EDU_COUNTED_RAISES} disclosed raises worth $${EDU_TOTAL_COUNTED_M.toFixed(1)}M counted; ${EDU_FINANCINGS.length - EDU_COUNTED_RAISES} not counted (a raise with no stated Nigerian location, a pre-seed with no amount, two grants and a housing programme with no amount)`],
             [String(EDU_SIGNALS.length), "expansion signals, none of them financings"],
           ].map(([n, l]) => (
             <div key={l} className="rounded-xl border hairline p-4">
@@ -180,6 +181,36 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
           <SetAside items={EDU_SIGNALS_SET_ASIDE} />
         </Part>
 
+        <Part id="schools" title={`Who owns and runs Lagos private schools (${SCHOOL_BENCHMARK.length} operators)`}>
+          <p>
+            Ownership form decides who can put capital into a school operator. This table compares the private school operators in the
+            register by the ownership and governance form their pages state, how far a second page confirms it, and the fees reported.
+            Ten operators come from one Nairametrics article on the most expensive private secondary schools in Lagos (29 May 2025);
+            one more comes from its own site. It is a sample of well-known schools, not Lagos as a whole.
+          </p>
+          <ul className="list-disc space-y-2 pl-5">
+            {(["Non-profit trust or association", "Family or individual owner", "Founder-led company, ownership form not stated", "Investor-owned group"] as const).map((form) => (
+              <li key={form}><b className="text-[color:var(--text)]">{SCHOOL_BENCHMARK.filter((s) => s.form === form).length} of {SCHOOL_BENCHMARK.length}:</b> {form.toLowerCase().replace(", ownership form not stated", " (ownership form not stated)")}.</li>
+            ))}
+            <li>Governance is confirmed on the school&apos;s own site for {SCHOOL_BENCHMARK.filter((s) => s.support === "Confirmed on own site").length} operator and partly confirmed for {SCHOOL_BENCHMARK.filter((s) => s.support === "Partly confirmed").length} more; the rest rely on one source.</li>
+            <li>A company limited by guarantee without share capital, as one school is described, has no shares to sell, and trusts and associations may offer no equity route either. We give no legal view; this is what the pages say.</li>
+          </ul>
+          <Table heads={["School", "Ownership as described", "Governance as stated", "Established and campuses", "Reported fees (naira)", "Source support", "Source"]} min={1180}>
+            {SCHOOL_BENCHMARK.map((s) => (
+              <tr key={s.school}>
+                {nameCell(s.school, s.note)}
+                <td className="px-4 py-3 text-xs">{s.form}</td>
+                <td className="max-w-72 px-4 py-3 text-xs leading-5">{s.governance}</td>
+                <td className="max-w-56 px-4 py-3 text-xs leading-5">{s.established}</td>
+                <td className="max-w-48 px-4 py-3 text-xs leading-5">{s.fees}</td>
+                <td className="px-4 py-3 text-xs">{s.support}</td>
+                <td className="px-4 py-3 text-xs"><Src href={s.source} label={s.publisher} /></td>
+              </tr>
+            ))}
+          </Table>
+          <p className="text-xs">Fees are quoted as published, per session or per year and for different grades, so they are not directly comparable. Schools whose pages state no ownership form, including Lekki-area schools such as Whitesands and Day Waterman, were left out rather than guessed.</p>
+        </Part>
+
         <Part id="database" title="What the Deal Intelligence database held">
           <p>{EDU_DATABASE_FINDINGS.text}</p>
           <p className="text-xs">Database snapshot: {EDU_DATABASE_FINDINGS.snapshot}. The prior version of this report covered only the Codar record and one excluded student-loan payout.</p>
@@ -189,7 +220,7 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
           <Part id="proposal" title="A proposed Opes Venit and Deal Intelligence pilot">
             <ol className="list-decimal space-y-2 pl-5">
               <li><b className="text-[color:var(--text)]">Agree the segments.</b> Choose the parts of education that matter: school operators, learning technology, skills training, education finance.</li>
-              <li><b className="text-[color:var(--text)]">Deepen the register.</b> Target 25 to 40 verified companies, every qualifying financing, and expansion signals, each with source, date, grade and exclusion reason.</li>
+              <li><b className="text-[color:var(--text)]">Deepen the register.</b> Target 25 to 40 verified companies, every qualifying financing, and expansion signals, each with source, date, source label and exclusion reason.</li>
               <li><b className="text-[color:var(--text)]">Map capital providers</b> where the public record names them, and say where it does not.</li>
               <li><b className="text-[color:var(--text)]">Review a pilot edition together,</b> using public sources only. No confidential portfolio data is needed.</li>
             </ol>
@@ -197,13 +228,13 @@ export function NigeriaEducationDealsReport({ variant }: { variant: "proposal" |
           </Part>
         ) : (
           <Part id="next-step" title="A practical next step">
-            <p>A fuller register needs primary sources for the weakest rows, the pages that refused automated access read by hand, and a second source for every financing.</p>
+            <p>A fuller register needs primary sources for the weakest rows, the pages that could not be read in this review checked by hand, and a second source for every financing.</p>
           </Part>
         )}
 
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
-            <li>Sources were found by web search and each cited page was read in full on {EDU_READ_DATE}. Pages that refused automated access were skipped, with no mirrors.</li>
+            <li>Sources were found by web search and each cited page was read in full on {EDU_READ_DATE}. Pages that could not be read in full were not used as evidence, and no mirror copies were used.</li>
             <li>Most sources are press, roundups or reference sites. Few are company or investor releases, and the source-support column says which. A second, independent read of the key rows on 21 December 2026 corrected several entries (Tuteria, Codar, JADA, SchoolTry, Decagon, Educare). Every company, financing and signal row was then re-read against its cited page. The re-reads narrowed many claims to what the page states (for example bases that were inferred, not stated), changed Codar&apos;s instrument to a mix of equity and debt, relabelled signal dates as publication dates where the event date is not given, and showed that JADA&apos;s raise predates the window, so it is no longer counted.</li>
             <li>A company profile, a financing and an expansion signal are never added together. Only raises with a stated USD figure and a stated Nigerian location are counted; the instrument is not always stated or is mixed, which the type column shows, so the counted total is funding of all kinds, not equity alone.</li>
             <li>This is a sample of public information, not a census or an estimate of education spending or investment in Nigeria.</li>
