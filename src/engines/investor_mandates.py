@@ -1,72 +1,56 @@
-"""Source-linked investment focus statements published by selected investors.
+"""Source-linked investment focus statements and founder approach routes published by selected investors.
 
-Only explicit firm-published statements are represented here. Missing entries mean
+Only explicit firm-published statements are represented in src/data/investor_mandates.json. Missing entries mean
 that a mandate has not been curated, not that the investor has no mandate.
+
+Each entry may carry an `approach`: the route the firm itself publishes for founders to pitch or make contact
+(a pitch form, a programme application or a general contact page), with the page it is on and the date it was
+checked. Only firm-level pages are recorded. No individual's name, email address, phone number or profile is held.
 """
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
-_MANDATES = (
-    {
-        "name": "TLcom Capital",
-        "aliases": ("TLcom",),
-        "focus": "Africa-focused venture investing in founders with potential to scale globally, from seed through growth.",
-        "geographies": ["Africa"],
-        "stages": ["Pre-seed", "Seed", "Series A", "Series B"],
-        "sectors": [],
-        "ticket_size": None,
-        "checked_on": "2026-12-19",
-        "sources": [
-            {"label": "Official portfolio and investment-stage filters", "url": "https://www.tlcomcapital.com/portfolio"},
-            {"label": "Official firm homepage", "url": "https://www.tlcomcapital.com/"},
-        ],
-        "evidence_note": "Geography and stages reflect the firm's published portfolio filters; no cheque-size range is stated here.",
-    },
-    {
-        "name": "Novastar Ventures",
-        "aliases": ("Novastar",),
-        "focus": "Africa-focused venture capital backing founders building consequential businesses for everyday needs and enduring value.",
-        "geographies": ["Africa"],
-        "stages": [],
-        "sectors": [],
-        "ticket_size": None,
-        "checked_on": "2026-12-19",
-        "sources": [
-            {"label": "How we invest", "url": "https://www.novastarventures.com/how-we-invest/"},
-            {"label": "Official firm homepage", "url": "https://www.novastarventures.com/"},
-        ],
-        "evidence_note": "The cited pages describe the firm's investing principles; they do not state a stage or cheque-size limit.",
-    },
-    {
-        "name": "Ventures Platform",
-        "aliases": (),
-        "focus": "Pan-African venture investing in companies addressing non-consumption, infrastructure gaps, and barriers to access.",
-        "geographies": ["Africa"],
-        "stages": [],
-        "sectors": [],
-        "ticket_size": None,
-        "checked_on": "2026-12-19",
-        "sources": [
-            {"label": "Official firm homepage and investment thesis", "url": "https://www.venturesplatform.com/"},
-        ],
-        "evidence_note": "The firm describes its thesis and African focus; specific stage and cheque-size limits are not stated on this page.",
-    },
-)
+_PATH = Path(__file__).resolve().parent.parent / "data" / "investor_mandates.json"
+
+ROUTES = ("pitch_form", "programme_application", "contact_page", "no_unsolicited", "not_stated")
 
 
 def _key(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.casefold())
 
 
+def _load() -> tuple[dict, ...]:
+    with _PATH.open(encoding="utf-8") as handle:
+        return tuple(json.load(handle))
+
+
+_MANDATES = _load()
+
 _BY_NAME = {
     _key(name): mandate
     for mandate in _MANDATES
-    for name in (mandate["name"], *mandate["aliases"])
+    for name in (mandate["name"], *mandate.get("aliases", ()))
 }
+
+
+def all_mandates() -> list[dict]:
+    """Every curated entry, as copies."""
+    return [get(m["name"]) for m in _MANDATES]
 
 
 def get(name: str) -> dict | None:
     """Return a copy of the source-backed mandate, if one is curated."""
     mandate = _BY_NAME.get(_key(name))
-    return {**mandate, "sources": list(mandate["sources"])} if mandate else None
+    if not mandate:
+        return None
+    approach = mandate.get("approach")
+    return {**mandate,
+            "aliases": list(mandate.get("aliases", [])),
+            "geographies": list(mandate.get("geographies", [])),
+            "stages": list(mandate.get("stages", [])),
+            "sectors": list(mandate.get("sectors", [])),
+            "sources": [dict(s) for s in mandate["sources"]],
+            "approach": dict(approach) if approach else None}

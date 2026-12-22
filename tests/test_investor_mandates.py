@@ -37,3 +37,58 @@ def test_investor_fit_endpoint_attaches_only_curated_mandates(monkeypatch):
 
     assert response["results"][0]["name"] == "TLcom Capital"
     assert response["results"][0]["mandate"]["name"] == "TLcom Capital"
+    approach = response["results"][0]["mandate"]["approach"]
+    assert approach["route"] == "pitch_form" and approach["url"].startswith("https://")
+
+
+def test_every_curated_entry_is_complete_and_source_linked():
+    import re
+
+    entries = investor_mandates.all_mandates()
+    assert len(entries) >= 20
+    names = set()
+    for m in entries:
+        assert m["name"] not in names, m["name"]
+        names.add(m["name"])
+        assert m["focus"].strip()
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", m["checked_on"]), m["name"]
+        assert m["sources"], m["name"]
+        assert all(s["url"].startswith("https://") and s["label"].strip() for s in m["sources"]), m["name"]
+        assert m["evidence_note"].strip()
+        # The cheque size is only ever the firm's own words, never a number we derived.
+        assert m["ticket_size"] is None
+
+
+def test_approach_routes_are_firm_published_and_carry_no_personal_contacts():
+    import re
+
+    for m in investor_mandates.all_mandates():
+        approach = m["approach"]
+        assert approach is not None, m["name"]
+        assert approach["route"] in investor_mandates.ROUTES, m["name"]
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", approach["checked_on"]), m["name"]
+        if approach["route"] == "not_stated":
+            assert approach["url"] is None, m["name"]
+        else:
+            assert approach["url"].startswith("https://"), m["name"]
+        text = " ".join([approach["note"], m["focus"], m["evidence_note"], m.get("ticket_text") or ""])
+        assert "@" not in text, m["name"]
+        assert not re.search(r"\+?\d[\d\s().-]{8,}\d", approach["note"]), m["name"]
+
+
+def test_curated_text_has_no_em_or_en_dashes():
+    import json
+
+    raw = json.dumps(investor_mandates.all_mandates(), ensure_ascii=False)
+    assert "\u2014" not in raw and "\u2013" not in raw
+
+
+def test_aliases_resolve_to_the_curated_entry():
+    assert investor_mandates.get("Catalyst Fund (by BFA Global)")["name"] == "Catalyst Fund"
+    assert investor_mandates.get("YC")["name"] == "Y Combinator"
+    assert investor_mandates.get("Launch Africa")["name"] == "Launch Africa Ventures"
+    assert investor_mandates.get("tlcom")["approach"]["route"] == "pitch_form"
+    # Returned entries are copies, so callers cannot change the curated data.
+    copy = investor_mandates.get("Madica")
+    copy["sources"].clear()
+    assert investor_mandates.get("Madica")["sources"]

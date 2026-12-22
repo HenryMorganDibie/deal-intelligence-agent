@@ -6,6 +6,7 @@ import { Container } from "../../../../components/primitives";
 import { ErrorNote, Loading, PageHeader, Table, Td, usd, words } from "../../../../components/app/ui";
 import { ApiError } from "../../../../lib/api";
 import { SECTORS, get } from "../../../../lib/market";
+import { APPROACH_FOOTNOTE, APPROACH_LABELS, type InvestorApproach } from "../../../../lib/investor-approach";
 
 const STAGES = ["pre-seed", "seed", "series a", "series b", "series c", "series d", "growth", "bridge"];
 const FACTOR_LABELS: Record<string, string> = {
@@ -23,6 +24,8 @@ type Mandate = {
   stages: string[];
   sectors: string[];
   ticket_size: number | null;
+  ticket_text?: string | null;
+  approach?: InvestorApproach | null;
   sources: { label: string; url: string }[];
 };
 type FitResult = {
@@ -120,7 +123,7 @@ export default function InvestorFitPage() {
       {results !== null && !busy && (
         <div className="mt-6">
           <p className="mb-3 text-xs leading-relaxed text-[color:var(--muted)]">
-            Reported round sizes describe rounds an investor joined; they are not its cheque size. Public mandates are linked to firm sources and are shown only when curated. Missing history is not evidence that an investor is unsuitable.
+            Reported round sizes describe rounds an investor joined; they are not its cheque size. Public mandates are linked to firm sources and are shown only when curated. {APPROACH_FOOTNOTE} Missing history is not evidence that an investor is unsuitable.
           </p>
           {results.length ? (
             <Table head={["Investor", "Evidence-fit score", "Why it matched", "Public mandate", "Typical reported round", "Last seen", "Recent reported activity"]}>
@@ -160,6 +163,20 @@ export default function InvestorFitPage() {
                             result.mandate.sectors.length ? `Sectors: ${result.mandate.sectors.join(", ")}` : "",
                           ].filter(Boolean).join(" · ")}
                         </p>
+                        {result.mandate.ticket_text && (
+                          <p className="mt-1 text-[0.7rem] text-[color:var(--muted)]">Cheque size, as the firm states it: {result.mandate.ticket_text}</p>
+                        )}
+                        {result.mandate.approach && (
+                          <p className="mt-1 text-[0.7rem]">
+                            <span className="text-[color:var(--muted)]">How to approach: </span>
+                            {result.mandate.approach.url ? (
+                              <a className="text-verified hover:underline" href={result.mandate.approach.url} target="_blank" rel="noreferrer">
+                                {APPROACH_LABELS[result.mandate.approach.route]} ↗
+                              </a>
+                            ) : <span>{APPROACH_LABELS[result.mandate.approach.route]}</span>}
+                            <span className="block text-[color:var(--dim)]">{result.mandate.approach.note} Checked {result.mandate.approach.checked_on}.</span>
+                          </p>
+                        )}
                         <a className="mt-1 inline-block text-[0.7rem] text-verified hover:underline"
                           href={result.mandate.sources[0]?.url} target="_blank" rel="noreferrer">
                           {result.mandate.sources[0]?.label ?? "Firm source"} ↗

@@ -6,6 +6,7 @@ import { Container } from "../../../../components/primitives";
 import { ErrorNote, Loading, PageHeader, Stat, Table, Td, usd, words } from "../../../../components/app/ui";
 import { ApiError } from "../../../../lib/api";
 import { get } from "../../../../lib/market";
+import { APPROACH_FOOTNOTE, APPROACH_LABELS, type InvestorApproach } from "../../../../lib/investor-approach";
 
 type Profile = {
   name: string;
@@ -17,6 +18,8 @@ type Profile = {
     stages: string[];
     sectors: string[];
     ticket_size: number | null;
+    ticket_text?: string | null;
+    approach?: InvestorApproach | null;
     checked_on: string;
     sources: { label: string; url: string }[];
     evidence_note: string;
@@ -116,6 +119,22 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
               {p.mandate.stages.length > 0 && <div><dt className="text-[color:var(--dim)]">Stages shown by the firm</dt><dd>{p.mandate.stages.join(", ")}</dd></div>}
               {p.mandate.sectors.length > 0 && <div><dt className="text-[color:var(--dim)]">Sectors</dt><dd>{p.mandate.sectors.join(", ")}</dd></div>}
               {p.mandate.ticket_size != null && <div><dt className="text-[color:var(--dim)]">Published ticket size</dt><dd>{usd(p.mandate.ticket_size)}</dd></div>}
+              {p.mandate.ticket_text && <div><dt className="text-[color:var(--dim)]">Cheque size, as the firm states it</dt><dd>{p.mandate.ticket_text}</dd></div>}
+              {p.mandate.approach && (
+                <div className="sm:col-span-2">
+                  <dt className="text-[color:var(--dim)]">How to approach this investor</dt>
+                  <dd>
+                    {p.mandate.approach.url ? (
+                      <a href={p.mandate.approach.url} target="_blank" rel="noreferrer" className="text-verified hover:underline">
+                        {APPROACH_LABELS[p.mandate.approach.route]} ↗
+                      </a>
+                    ) : <span>{APPROACH_LABELS[p.mandate.approach.route]}</span>}
+                    <span className="block text-xs text-[color:var(--muted)]">
+                      {p.mandate.approach.note} Checked {p.mandate.approach.checked_on}. {APPROACH_FOOTNOTE}
+                    </span>
+                  </dd>
+                </div>
+              )}
             </dl>
             <p className="mt-2 text-xs text-[color:var(--muted)]">
               {p.mandate.evidence_note} Sources checked {p.mandate.checked_on}.

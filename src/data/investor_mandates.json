@@ -1,0 +1,448 @@
+[
+  {
+    "name": "TLcom Capital",
+    "aliases": ["TLcom"],
+    "focus": "Africa-focused venture investing in founders with potential to scale globally, from seed through growth.",
+    "geographies": ["Africa"],
+    "stages": ["Pre-seed", "Seed", "Series A", "Series B"],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-19",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://tlcomcapital.com/work-with-us",
+      "note": "The firm's Work with us page has a Pitch Us form for people building a tech-enabled, scalable business in Africa.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Official portfolio and investment-stage filters", "url": "https://www.tlcomcapital.com/portfolio"},
+      {"label": "Official firm homepage", "url": "https://www.tlcomcapital.com/"},
+      {"label": "Work with us (pitch route)", "url": "https://tlcomcapital.com/work-with-us"}
+    ],
+    "evidence_note": "Geography and stages reflect the firm's published portfolio filters; no cheque-size range is stated here."
+  },
+  {
+    "name": "Novastar Ventures",
+    "aliases": ["Novastar"],
+    "focus": "Africa-focused venture capital backing founders building consequential businesses for everyday needs and enduring value.",
+    "geographies": ["Africa"],
+    "stages": [],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-19",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://www.novastarventures.com/contact/",
+      "note": "The contact page invites founders to start a pitch, says pitches are reviewed within two to three weeks, and names East and Anglophone West Africa for pitches.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "How we invest", "url": "https://www.novastarventures.com/how-we-invest/"},
+      {"label": "Official firm homepage", "url": "https://www.novastarventures.com/"},
+      {"label": "Contact (pitch route)", "url": "https://www.novastarventures.com/contact/"}
+    ],
+    "evidence_note": "The cited pages describe the firm's investing principles and pitch route; they do not state a stage or cheque-size limit."
+  },
+  {
+    "name": "Ventures Platform",
+    "aliases": [],
+    "focus": "Pan-African venture investing in companies addressing non-consumption, infrastructure gaps, and barriers to access.",
+    "geographies": ["Africa"],
+    "stages": [],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-19",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://venturesplatform.com/",
+      "note": "The homepage links a \"Tell us what you are building\" form for founders.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Official firm homepage and investment thesis", "url": "https://www.venturesplatform.com/"}
+    ],
+    "evidence_note": "The firm describes its thesis and African focus; specific stage and cheque-size limits are not stated on this page."
+  },
+  {
+    "name": "Catalyst Fund",
+    "aliases": ["Catalyst Fund (by BFA Global)", "The Catalyst Fund", "BFA Catalyst Fund"],
+    "focus": "A venture fund and venture builder backing founders who build climate adaptation and resilience solutions in Africa.",
+    "geographies": ["Africa"],
+    "stages": ["Pre-seed", "Follow-on at Seed and Series A"],
+    "sectors": ["Fintech for climate resilience", "Sustainable livelihoods (agriculture and food systems)", "Climate-smart essential services (water, cold storage, clean energy, waste, health)"],
+    "ticket_size": null,
+    "ticket_text": "Invests $200K in pre-seed startups (the pitch page describes $150k in cash and $50k in venture building).",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://www.thecatalystfund.com/pitch-to-us",
+      "note": "The pitch page says founders start an application and the team gets in touch if there is a fit.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Catalyst Fund homepage", "url": "https://www.thecatalystfund.com/"},
+      {"label": "Catalyst Fund pitch to us", "url": "https://www.thecatalystfund.com/pitch-to-us"}
+    ],
+    "evidence_note": "Stages, sectors and ticket are stated on the fund's own site; the application form itself was not opened and follow-on amounts are not stated."
+  },
+  {
+    "name": "Enza Capital",
+    "aliases": ["Enza"],
+    "focus": "A multi-stage venture investor in category-defining founders solving large problems across Africa.",
+    "geographies": ["Cote d'Ivoire", "Egypt", "Ghana", "Kenya", "Uganda", "Morocco", "Nigeria", "Rwanda", "Senegal", "South Africa"],
+    "stages": ["Pre-seed", "Seed", "Series A", "Series B"],
+    "sectors": ["Fintech", "AI", "Logistics", "Human capital", "Education", "Energy and climate", "Cybersecurity", "Healthcare"],
+    "ticket_size": null,
+    "ticket_text": "First cheque from $250k to $5m (sweet spot $500k to $2m); Enza Growth Capital up to $20m per company.",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "not_stated",
+      "url": null,
+      "note": "No pitch or contact route was found on the page read.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Enza Capital homepage", "url": "https://enza.capital/"}
+    ],
+    "evidence_note": "Focus, geographies, stages, sectors and ticket are stated on the homepage; only the homepage was read."
+  },
+  {
+    "name": "Madica",
+    "aliases": [],
+    "focus": "A structured investment programme for pre-seed companies in Africa, aimed at mission-driven founders.",
+    "geographies": ["Africa"],
+    "stages": ["Pre-seed"],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": "Up to $200,000 per company over an 18-month programme.",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "programme_application",
+      "url": "https://www.madica.vc/apply",
+      "note": "The apply page asks founders to use its form; the team follows up if there may be a good fit.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Madica homepage", "url": "https://www.madica.vc/"},
+      {"label": "Madica apply", "url": "https://www.madica.vc/apply"}
+    ],
+    "evidence_note": "No sector restriction is stated. Eligibility on the apply page mentions an MVP, ideally some paying customers, little or no institutional funding and full-time local founders. The programme and FAQ pages were not read."
+  },
+  {
+    "name": "Flourish Ventures",
+    "aliases": ["Flourish"],
+    "focus": "A global early-stage fintech fund backing ambitious founders reshaping financial services.",
+    "geographies": ["United States", "Africa", "India", "Latin America", "Southeast Asia"],
+    "stages": ["Early-stage"],
+    "sectors": ["Digital banking", "Embedded finance", "Insurtech", "Regtech", "Infrastructure"],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://flourishventures.com/contact/",
+      "note": "The contact page says the firm wants to hear from founders; it gives no pitch process or criteria.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Flourish Ventures homepage", "url": "https://flourishventures.com/"},
+      {"label": "Flourish Ventures contact", "url": "https://flourishventures.com/contact/"}
+    ],
+    "evidence_note": "The homepage states the themes and a US and emerging-markets split; ticket size and a formal pitch process are not stated."
+  },
+  {
+    "name": "Azur Innovation Fund",
+    "aliases": ["Azur Innovation Management", "Azur"],
+    "focus": "A seed fund in Morocco, run by Azur Innovation Management, partnering with Moroccan entrepreneurs.",
+    "geographies": ["Morocco"],
+    "stages": ["Seed"],
+    "sectors": ["SaaS and AI", "Fintech", "Healthcare", "HR tech", "Proptech", "Greentech", "Mobility"],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://www.azurinnov.com/contact-us/",
+      "note": "The homepage links a Looking to raise section to the contact page, which is a general enquiry page.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Azur Innovation Management homepage", "url": "https://azurinnov.com/"},
+      {"label": "Azur contact us", "url": "https://www.azurinnov.com/contact-us/"}
+    ],
+    "evidence_note": "The site is branded Azur Innovation Management. Ticket size and a formal application process are not stated."
+  },
+  {
+    "name": "Kaleo Ventures",
+    "aliases": ["Kaleo"],
+    "focus": "Backs early-stage tech founders across Africa.",
+    "geographies": ["Africa"],
+    "stages": ["Pre-seed", "Seed"],
+    "sectors": ["Any sector"],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://kaleo.vc/deal-criteria/",
+      "note": "The deal criteria page links an Apply for Funding form.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Kaleo homepage", "url": "https://kaleo.vc/"},
+      {"label": "Kaleo deal criteria", "url": "https://kaleo.vc/deal-criteria/"}
+    ],
+    "evidence_note": "The homepage says pre-seed and seed and the criteria page says pre-seed. The firm also states a preference for companies whose culture reflects excellence and their faith. No ticket size is stated."
+  },
+  {
+    "name": "Launch Africa Ventures",
+    "aliases": ["Launch Africa"],
+    "focus": "A pan-African venture fund addressing the funding gap for early-stage startups.",
+    "geographies": ["Pan-African"],
+    "stages": ["Pre-seed", "Seed", "Pre-Series A", "Series A"],
+    "sectors": ["Multi-sector (stated interest in fintech, healthtech, climate tech, agritech, edtech, logistics, e-commerce, SaaS and AI)"],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://www.launchafrica.vc/",
+      "note": "The homepage Pitch button links an application form; the FAQ says fitting applicants are contacted within two weeks.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Launch Africa homepage", "url": "https://launchafrica.vc/"},
+      {"label": "Launch Africa FAQs", "url": "https://www.launchafrica.vc/faqs"}
+    ],
+    "evidence_note": "Stages, sectors and the pitch route are stated; a traction preference is stated in the FAQ. No cheque size is given on the pages read."
+  },
+  {
+    "name": "4DX Ventures",
+    "aliases": ["4DX"],
+    "focus": "A technology investor connecting people, ideas and capital across Africa.",
+    "geographies": ["Africa", "MENA portfolio"],
+    "stages": ["Pre-seed", "Seed", "Series A"],
+    "sectors": ["Technology"],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://4dxventures.com/contact",
+      "note": "The contact form asks for Investment as the subject, a short company description and a deck link; the firm says it replies within two weeks if interested.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "4DX Ventures homepage", "url": "https://4dxventures.com/"},
+      {"label": "4DX Ventures about", "url": "https://4dxventures.com/about"},
+      {"label": "4DX Ventures contact", "url": "https://4dxventures.com/contact"}
+    ],
+    "evidence_note": "Stages, geography and the contact route are stated. No ticket size is stated, and sectors are shown only through portfolio tags."
+  },
+  {
+    "name": "Breega",
+    "aliases": [],
+    "focus": "Backs digital, climate and deep tech startups, with a scaling team supporting portfolio companies.",
+    "geographies": ["Europe", "Africa (partners in main tech hubs)"],
+    "stages": ["Pre-seed to Series A+"],
+    "sectors": ["Digital", "Climate", "Deep tech"],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://www.breega.com/",
+      "note": "The homepage links a Submit a deck form.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Breega homepage", "url": "https://www.breega.com/"}
+    ],
+    "evidence_note": "Only the homepage was read. Offices are in London and Paris and no ticket size is stated."
+  },
+  {
+    "name": "Oxano Capital",
+    "aliases": ["Oxano"],
+    "focus": "An investment company focused on Sub-Saharan Africa, co-investing in and supporting businesses for measurable impact.",
+    "geographies": ["Sub-Saharan Africa"],
+    "stages": ["Businesses past the start-up phase, with minimum turnover of EUR 300,000"],
+    "sectors": ["Manufacturing", "Agri-processing", "Technology"],
+    "ticket_size": null,
+    "ticket_text": "EUR 500,000 to EUR 1 million per participation (equity based, minimum 20% stake).",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://oxano.capital/contact",
+      "note": "The homepage invites companies seeking capital to make contact; the contact page describes no application process.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Oxano homepage", "url": "https://oxano.capital/"},
+      {"label": "Oxano investment criteria", "url": "https://oxano.capital/investment-criteria"},
+      {"label": "Oxano contact", "url": "https://oxano.capital/contact"}
+    ],
+    "evidence_note": "Ticket size, sectors, exclusions and the turnover minimum are stated on the criteria page. The investment process page was not read."
+  },
+  {
+    "name": "Antler",
+    "aliases": ["Antler Africa"],
+    "focus": "An early-stage fund that backs founders through a residency programme in Africa, sector agnostic, with innovation and scalability as the main criteria.",
+    "geographies": ["Nairobi, Kenya", "Lagos, Nigeria"],
+    "stages": ["Pre-product founders accepted; first investment at pre-seed, follow-on through Series C"],
+    "sectors": ["Sector agnostic"],
+    "ticket_size": null,
+    "ticket_text": "Up to $250k: $100k for 10% equity plus $150k pre-committed to match the next VC-led round.",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "programme_application",
+      "url": "https://www.antler.co/pitch",
+      "note": "Antler's Kenya and Nigeria pages direct founders to apply at this address; individuals submit a profile or CV and teams submit a deck, followed by interviews. The apply page itself was not read.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Antler Kenya page", "url": "https://africa.antler.co/kenya"},
+      {"label": "Antler Nigeria page", "url": "https://africa.antler.co/nigeria"}
+    ],
+    "evidence_note": "Programme length differs between the Kenya and Nigeria pages and is not stated here."
+  },
+  {
+    "name": "Knife Capital",
+    "aliases": ["Knife"],
+    "focus": "Accelerates the international expansion of African innovation-driven businesses by combining knowledge, networks and funding.",
+    "geographies": ["South Africa (primary)", "Sub-Saharan Africa also considered"],
+    "stages": ["Series A", "Expansion (Knife Fund III)"],
+    "sectors": ["Enterprise technology", "Hardware and deep tech", "Healthcare", "Educational technology", "Financial technology"],
+    "ticket_size": null,
+    "ticket_text": "From $600k (ZAR 10m) for Series A; up to $8m for the Knife Fund III expansion fund.",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://knifecap.com/funding/",
+      "note": "The funding page asks founders to submit the application form; the team aims to respond within two weeks where there is a mandate fit.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Knife Capital homepage", "url": "https://knifecap.com/"},
+      {"label": "Knife Capital funding", "url": "https://knifecap.com/funding/"},
+      {"label": "Knife Capital approach", "url": "https://knifecap.com/approach/"}
+    ],
+    "evidence_note": "The sector list is stated as including but not limited to those named. Fund III has a pan-African mandate with a predominant focus on South African companies."
+  },
+  {
+    "name": "Invenfin",
+    "aliases": [],
+    "focus": "The venture and growth capital division of Remgro, backing founders building fast-growing businesses in the industries of the future.",
+    "geographies": [],
+    "stages": [],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://invenfin.com/contact.html",
+      "note": "The contact page lists general contact channels and gives no pitch guidance.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Invenfin homepage", "url": "https://invenfin.com/"},
+      {"label": "Invenfin ethos", "url": "https://invenfin.com/ethos.html"},
+      {"label": "Invenfin contact", "url": "https://invenfin.com/contact.html"}
+    ],
+    "evidence_note": "The firm invests from its own balance sheet. Stages, sectors, geographies and ticket size are not stated on the pages read."
+  },
+  {
+    "name": "Partech",
+    "aliases": ["Partech Africa", "Partech Partners"],
+    "focus": "Backs African tech champions and seeks category leaders across the continent, as lead or co-lead with a team on the ground.",
+    "geographies": ["Pan-African"],
+    "stages": ["Seed to Series C"],
+    "sectors": ["Tech-enabled businesses across sectors"],
+    "ticket_size": null,
+    "ticket_text": "Initial cheques from EUR 1m to EUR 15m.",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "not_stated",
+      "url": null,
+      "note": "The contact page routes only investor and media enquiries; no founder pitch process was found.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Partech funds page", "url": "https://partechpartners.com/funds"},
+      {"label": "Partech contact", "url": "https://partechpartners.com/contact"}
+    ],
+    "evidence_note": "Focus, stages, geography and cheque range are stated on the funds page."
+  },
+  {
+    "name": "Saviu Ventures",
+    "aliases": ["Saviu"],
+    "focus": "An Africa-focused growth capital fund investing in early-stage tech and tech-enabled companies, preferring a limited number of exceptional teams.",
+    "geographies": ["Africa", "Francophone Africa (stated sweet spot)"],
+    "stages": ["Early-stage"],
+    "sectors": ["Tech and tech-enabled companies"],
+    "ticket_size": null,
+    "ticket_text": "Cheques from EUR 500k to EUR 1.5m.",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "pitch_form",
+      "url": "https://saviu.vc/contact",
+      "note": "The contact page asks founders to send a deck through its online form.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Saviu homepage", "url": "https://saviu.vc/"},
+      {"label": "Saviu about us", "url": "https://saviu.vc/about-us"},
+      {"label": "Saviu contact", "url": "https://saviu.vc/contact"}
+    ],
+    "evidence_note": "The About page states criteria such as a B2B or B2B2C model, a clear path to profitability and high ESG standards. The form itself was not opened."
+  },
+  {
+    "name": "Atlantica Ventures",
+    "aliases": [],
+    "focus": "An Africa-focused early-stage investor in tech and tech-enabled startups, acting as a long-term growth partner through to exit.",
+    "geographies": ["Africa"],
+    "stages": ["Seed to Series B"],
+    "sectors": ["Telecom", "Fintech", "Agribusiness", "Logistics", "Digital security", "Enterprise SaaS", "Internet of things", "Applications of AI"],
+    "ticket_size": null,
+    "ticket_text": null,
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "contact_page",
+      "url": "https://atlanticaventures.com/contact/",
+      "note": "The contact page offers a message form and does not mention a pitch process.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "Atlantica homepage", "url": "https://atlanticaventures.com/"},
+      {"label": "Atlantica our approach", "url": "https://atlanticaventures.com/our-approach/"},
+      {"label": "Atlantica contact", "url": "https://atlanticaventures.com/contact/"}
+    ],
+    "evidence_note": "The homepage states Seed to Series B; the approach page names no specific rounds. No ticket size is stated."
+  },
+  {
+    "name": "Y Combinator",
+    "aliases": ["YC"],
+    "focus": "Runs a three-month programme four times a year that invests in startups at many stages, from before launch onward.",
+    "geographies": [],
+    "stages": ["All stages, from founders who have not started working yet to companies launched for a year or more"],
+    "sectors": [],
+    "ticket_size": null,
+    "ticket_text": "$500k per company: $125k for 7% on a post-money SAFE plus $375k on an uncapped MFN SAFE.",
+    "checked_on": "2026-12-22",
+    "approach": {
+      "route": "programme_application",
+      "url": "https://www.ycombinator.com/apply",
+      "note": "Founders apply online and promising applicants are invited to interview. Deadlines change each batch, so check the page.",
+      "checked_on": "2026-12-22"
+    },
+    "sources": [
+      {"label": "YC apply", "url": "https://www.ycombinator.com/apply"},
+      {"label": "YC deal", "url": "https://www.ycombinator.com/deal"},
+      {"label": "YC about", "url": "https://www.ycombinator.com/about"}
+    ],
+    "evidence_note": "No sector list and no geographic eligibility rule were found on the pages read."
+  }
+]
