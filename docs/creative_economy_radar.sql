@@ -3,9 +3,11 @@
 -- Read-only. Run against the deals table, then read each candidate against its sources before it is sent to anyone.
 -- Nothing here changes a record, and a candidate is not a verified transaction until it has been read in full.
 --
--- Known limit (22 December 2026): the filter is precise but thin. Over 60 days it surfaced 3 creative-sector
--- transactions, all genuine and all already in the creative-economy register. Most creative-sector deals are not
--- reaching the database at all, so the first job of the pilot is adding creative-sector trade-press sources.
+-- Known limit (22 December 2026): until that date the daily collection ran no creative-sector searches, and over 60 days
+-- this filter found 3 creative-sector transactions. 18 creative-sector searches were then added; in a 12-month test
+-- they surfaced 8 of the 18 company-level events in one public creative-economy directory, against 6 held before.
+-- General news searches will not reach the rest, so the first job of a pilot is adding named trade-press and
+-- investor-release sources and a weekly manual read. A weekly list may be short.
 --
 -- Change the date for each run. The sector tag media_tech is deliberately not used: it also holds AI, robotics,
 -- cybersecurity and HR start-ups.

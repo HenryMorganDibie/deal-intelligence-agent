@@ -524,8 +524,10 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
                 <b className="text-[color:var(--text)]">A 90-day creative-economy radar.</b> Each week Deal Intelligence sends your team a list of candidate creative-economy
                 transactions, each with source links and an evidence label (source count, corroboration, conflicts). The list comes from our daily collection of African deal
                 announcements plus manual reading of creative-sector trade press. Your team verifies and publishes under its own standards, which stay final. It is free for the
-                90 days, and either side can stop at any time. One limit to be plain about: our automated collection is precise but thin for this sector (in the 60 days to 22 December it
-                surfaced three creative-sector transactions, all real and all already in this register), so the pilot&apos;s first job is adding creative-sector sources.
+                90 days, and either side can stop at any time. One limit to be plain about: until 22 December our automated collection ran no creative-sector searches, and in the 60 days before it held only three
+                creative-sector transactions. We then added 18 creative-sector searches. In a 12-month test on 22 December they surfaced 8 of your 18 events in news results, against the 6 our database held.
+                General news searches will not reach the rest, and some searches are sparse by nature (ticketing returns one or two articles a year). The first 30 days of the pilot would therefore go to adding named trade-press and investor-release
+                sources and a weekly manual read, and a weekly list may be short.
               </li>
               <li>
                 <b className="text-[color:var(--text)]">A two-way benchmark, repeated.</b> The benchmark above is the baseline. We would repeat it at 30 and 90 days and share the result either way,
