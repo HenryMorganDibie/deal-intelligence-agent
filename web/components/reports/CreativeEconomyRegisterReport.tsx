@@ -62,6 +62,73 @@ function SetAside({ items }: { items: string[] }) {
   );
 }
 
+const chipLabel = (name: string) => name.replace(/\s*\(.*\)$/, "").replace(/, 2026 cohort$/, "");
+
+function Chip({ name, found }: { name: string; found: boolean }) {
+  return (
+    <li
+      className="flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs text-[color:var(--text)]"
+      style={{
+        borderColor: found ? "var(--line-strong)" : "rgb(var(--verified-rgb) / 0.6)",
+        background: found ? "transparent" : "rgb(var(--verified-rgb) / 0.1)",
+        printColorAdjust: "exact",
+        WebkitPrintColorAdjust: "exact",
+      }}
+    >
+      <span
+        aria-hidden="true"
+        className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
+        style={{
+          border: "1.5px solid var(--verified)",
+          background: found ? "transparent" : "var(--verified)",
+          printColorAdjust: "exact",
+          WebkitPrintColorAdjust: "exact",
+        }}
+      />
+      <span>{chipLabel(name)}</span>
+      <span className="sr-only">{found ? ", found by name in the public database" : ", not found by name in the public database"}</span>
+    </li>
+  );
+}
+
+function RecordStrip() {
+  const groups: [string, string[]][] = [
+    [`Financings (${CE_FINANCINGS.length})`, CE_FINANCINGS.map((f) => f.company)],
+    [`Ownership changes (${CE_OWNERSHIP.length})`, CE_OWNERSHIP.map((o) => o.target)],
+  ];
+  return (
+    <figure className="mt-8 rounded-xl border hairline p-5" aria-label="Which records were found by name in the public database">
+      <figcaption className="text-sm text-[color:var(--text)]">
+        <b>{CE_NOT_IN_THEIR_DB} of {CE_OUR_DATABASE.of} records were not found by name</b> in the public Africa Creative Economy Database.
+      </figcaption>
+      <div className="mt-4 space-y-4">
+        {groups.map(([label, names]) => (
+          <div key={label}>
+            <p className="text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">{label}</p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {names.map((n) => <Chip key={n} name={n} found={!!CE_IN_THEIR_DB[n]} />)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[color:var(--muted)]">
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--verified)", border: "1.5px solid var(--verified)", printColorAdjust: "exact", WebkitPrintColorAdjust: "exact" }} />
+          Not found by name
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full" style={{ border: "1.5px solid var(--verified)" }} />
+          Found by name
+        </span>
+        <span>
+          Title match only, against {CE_MATCH_ENTRIES_READ} public transactions on {CE_READ_DATE}. A record may exist under a different name, and
+          amounts, dates and round types were not compared.
+        </span>
+      </p>
+    </figure>
+  );
+}
+
 export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal" | "standard" }) {
   const proposal = variant === "proposal";
   const t = CE_THEIR_DATABASE;
@@ -116,6 +183,8 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             </div>
           ))}
         </div>
+
+        <RecordStrip />
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
           <a className="btn" href={proposal ? pdfProposal : pdfStandard} download>Download the report (PDF)</a>
