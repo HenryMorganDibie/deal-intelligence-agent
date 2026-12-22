@@ -41,6 +41,11 @@ _STUDENT_LOAN_PAYOUT = re.compile(r"(?i)\bnelfund\b.{0,60}\b(?:disburs\w+|releas
 # amount and a group of people, not a company being funded. A pension fund as an investor is left alone.
 _PENSION_PAYOUT = re.compile(r"(?i)\b(?:retirees?|pensioners?)\b|\b(?:enhanced|monthly|minimum)\s+pensions?\b|"
                              r"\bgratuit(?:y|ies)\b|\bpension\s+arrears\b")
+# A group of people or a public facility named as the "target" ("Fidelity Bank deepens investment in Staff", "invests in
+# Gwira Banso Police Station renovation") is a staff programme or a community project, not a company being financed.
+_PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:staff|employees|workers|teachers|lecturers|nurses|students|youths?|women|"
+                            r"civil\s+servants|beneficiaries|households|residents|communities|veterans)$")
+_FACILITY_TARGET = re.compile(r"(?i)\b(?:police|fire|bus)\s+(?:station|post)\b|\bborehole\b|\bclassroom\s+block\b")
 _INVESTITURE = re.compile(r"(?i)\binvesti(?:t|r|e|ture)\b.{0,90}\bchef\b|\bchef\s+(?:central|supérieur|de\s+canton|"
                           r"traditionnel|coutumier)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
@@ -186,6 +191,10 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a student-loan payout, not a company financing")
     if _PENSION_PAYOUT.search(h):
         return _excluded("a pension or gratuity payout to retirees, not a company financing")
+    if target and _PEOPLE_TARGET.search(target.strip()):
+        return _excluded("a group of people, not a company")
+    if target and _FACILITY_TARGET.search(target):
+        return _excluded("a community facility project, not a company financing")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")
     if _GUIDE.search(h):

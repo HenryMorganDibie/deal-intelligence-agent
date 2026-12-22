@@ -169,6 +169,16 @@ def test_pension_payouts_to_retirees_are_not_deals():
                       "target": "Acme Bank", "investors": ["Stanbic Pension Fund"]}) is None
 
 
+def test_staff_programmes_and_community_facilities_are_not_deals():
+    from src.engines import deal_quality as dq
+    assert dq.review({"headline": "Fidelity Bank Deepens Investment in Staff With The Launch of Ultramodern Business School",
+                      "deal_type": "equity_funding", "target": "Staff"}) is not None
+    assert dq.review({"headline": "Betterland Ghana Ltd invests GH¢500,000 in Gwira Banso Police Station renovation",
+                      "deal_type": "equity_funding", "target": "Gwira Banso Police Station"}) is not None
+    assert dq.review({"headline": "Acme Ventures invests $2M in Staffwise", "deal_type": "equity_funding",
+                      "target": "Staffwise", "investors": ["Acme Ventures"]}) is None
+
+
 def test_company_backfill_country_places_a_deal_but_other_history_checks_still_apply():
     head = "KNOT Technologies raises $1 million pre-seed led by A15"
     assert deals.history_exclusion(head) == "historical quality gate: no African market in the headline or its source"
