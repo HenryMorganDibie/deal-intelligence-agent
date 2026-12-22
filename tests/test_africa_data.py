@@ -2606,3 +2606,73 @@ def test_investor_lists_read_from_real_sentences_keep_every_name_and_stop_at_a_d
     assert r["participants"] == ["Impacc", "DOB Equity"]
     # A dash inside a name is not a break.
     assert extract("The round was led by the China\u2013Africa Development Fund.", "Sailun", 2025)["lead"] == ["China\u2013Africa Development Fund"]
+
+
+_MODEL_ARTICLE = ("Lagos-based Acme raised $3 million in a seed round. The round was backed by Orchid Capital and "
+                  "Birch Ventures, with Cedar Fund as the lead. Acme previously raised money from Old Backers Ltd in 2021.")
+
+
+def _model_says(items):
+    import json
+    return lambda system, user: json.dumps(items)
+
+
+def test_the_model_reader_keeps_only_investors_whose_quoted_sentence_is_in_the_article():
+    from src.engines import round_parties as rp
+    items = [
+        {"name": "Orchid Capital", "role": "participant", "sentence": "The round was backed by Orchid Capital and Birch Ventures, with Cedar Fund as the lead."},
+        {"name": "Cedar Fund", "role": "lead", "sentence": "with Cedar Fund as the lead."},
+        {"name": "Invented Partners", "role": "participant", "sentence": "Invented Partners also joined the round."},       # not in the article
+        {"name": "Old Backers Ltd", "role": "participant", "sentence": "Acme previously raised money from Old Backers Ltd in 2021."},  # earlier round
+        {"name": "Zinc Group", "role": "participant", "sentence": "The round was backed by Orchid Capital and Birch Ventures, with Cedar Fund as the lead."},  # name not in sentence
+    ]
+    out = rp.read_with_model(_MODEL_ARTICLE, "Acme", 2025, "Acme raises $3M", call=_model_says(items))
+    assert out["lead"] == ["Cedar Fund"] and out["participants"] == ["Orchid Capital"]
+    assert {e["name"] for e in out["evidence"]} == {"Cedar Fund", "Orchid Capital"}
+    assert all(e["method"] == "model" and e["sentence"] in _MODEL_ARTICLE for e in out["evidence"])
+
+
+def test_the_model_reader_returns_nothing_when_the_model_fails_or_replies_badly():
+    from src.engines import round_parties as rp
+    empty = {"lead": [], "participants": [], "round": None, "evidence": []}
+
+    def broken(system, user):
+        raise RuntimeError("no language model API key is configured.")
+    assert rp.read_with_model(_MODEL_ARTICLE, "Acme", 2025, call=broken) == empty
+    assert rp.read_with_model(_MODEL_ARTICLE, "Acme", 2025, call=lambda s, u: "not json") == empty
+    assert rp.read_with_model(_MODEL_ARTICLE, "Acme", 2025, call=lambda s, u: '{"name": "x"}') == empty
+    assert rp.read_with_model("", "Acme", 2025, call=_model_says([])) == empty
+
+
+def test_a_report_found_by_search_must_name_the_company_in_the_quoted_sentence():
+    from src.engines import round_parties as rp
+    text = "Beta Labs closed a seed round. The funding round was led by Cedar Fund and backed by Orchid Capital."
+    items = [{"name": "Cedar Fund", "role": "lead", "sentence": "The funding round was led by Cedar Fund and backed by Orchid Capital."}]
+    assert rp.read_with_model(text, "Acme", 2025, strict=True, call=_model_says(items))["lead"] == []
+    assert rp.read_with_model(text, "Acme", 2025, strict=False, call=_model_says(items))["lead"] == ["Cedar Fund"]
+
+
+def test_enrich_uses_the_model_reader_only_when_given_one_and_only_where_the_patterns_found_nothing():
+    from src.engines import round_parties as rp
+    deal = {"id": "m1", "deal_type": "equity_funding", "announced": "2025-03-01", "target": "Acme", "headline": "Acme raises $3M",
+            "sources": [{"url": "https://pub.example/acme", "title": "Acme raises $3M"}]}
+    page = {"content_status": "article_text_retrieved", "content_text": _MODEL_ARTICLE.replace("backed by", "with money from")}
+    fetch = lambda item: page    # noqa: E731
+    out, status = rp.enrich(deal, None, fetch=fetch, search=lambda d, c, t: [])
+    assert status == "no_investors_named"
+    reads = []
+
+    def read(text, target, year, headline, strict):
+        reads.append((target, year, strict))
+        return rp.read_with_model(text, target, year, headline, strict, call=_model_says([
+            {"name": "Orchid Capital", "role": "participant", "sentence": "The round was with money from Orchid Capital and Birch Ventures, with Cedar Fund as the lead."}]))
+    out, status = rp.enrich(deal, None, fetch=fetch, search=lambda d, c, t: [], read=read)
+    assert status == "investors_found" and "Orchid Capital" in out["investors"] and reads[0] == ("Acme", 2025, False)
+    assert out["parties_checked"]["model_read"] is True
+    assert all(e.get("method") == "model" for e in out["investor_evidence"])
+    # A round the patterns already read is not sent to the model.
+    text = "Acme raised $3 million in a seed round led by Cedar Fund, with participation from Orchid Capital."
+    reads.clear()
+    rp.enrich(deal, None, fetch=lambda i: {"content_status": "article_text_retrieved", "content_text": text},
+              search=lambda d, c, t: [], read=read)
+    assert reads == []

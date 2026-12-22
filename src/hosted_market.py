@@ -3675,7 +3675,7 @@ async def cron_enrich_rounds(request: Request, limit: int = Query(40, ge=1, le=8
 
     def work(deal: dict) -> tuple[dict, str]:
         with httpx.Client(timeout=20, follow_redirects=True) as client:
-            return round_parties.enrich(deal, client)
+            return round_parties.enrich(deal, client, read=round_parties.read_with_model)
 
     async def one(deal: dict) -> Optional[tuple[dict, str]]:
         async with sem:

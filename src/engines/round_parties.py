@@ -82,7 +82,7 @@ _NOT_A_NAME = {"however", "also", "meanwhile", "additionally", "moreover", "this
                "ceo", "founder", "founders", "co-founder", "management", "the company", "the startup", "both"}
 MAX_NAMES_PER_SENTENCE = 10
 # Raised when extraction improves, so rounds left without investors, or with only one or two, are read again.
-EXTRACTOR_VERSION = 5
+EXTRACTOR_VERSION = 6
 # A round that names fewer investors than this is read further: one article often names only the lead,
 # and another report of the same round names the rest of the syndicate. Reading stops once a round has this many.
 THIN_ROUND_INVESTORS = 5
@@ -245,6 +245,72 @@ def extract(text: str, target: str, deal_year: Optional[int] = None, strict: boo
     return {"lead": lead, "participants": participants, "round": stage, "evidence": evidence}
 
 
+MODEL_READ_CHARS = 7000
+_MODEL_SYSTEM = (
+    "You read one news article about a company's funding round and list the investors that took part in THAT round "
+    "(the round the headline reports). For each investor give its name, its role (\"lead\" or \"participant\") and "
+    "the exact sentence from the article that names it, copied word for word. Do not list investors of earlier or "
+    "later rounds, investors only described as previous backers, people who are not firms or funds, or lenders of "
+    "debt unless the article calls them investors in this round. If the article names no investor in this round, "
+    "reply []. Reply with a JSON array of {\"name\", \"role\", \"sentence\"} objects and nothing else.")
+
+
+def _default_model_call(system: str, user: str) -> str:
+    from src.agents.signal_agent import _call_llm, _get_llm_client
+    client, provider = _get_llm_client()
+    return _call_llm(client, provider, system, user, max_tokens=1500)
+
+
+def read_with_model(text: str, target: str, deal_year: Optional[int] = None, headline: str = "",
+                    strict: bool = False, call=None) -> dict:
+    """Investors read from an article by a language model, in the same shape as extract(). The model is a reader
+    only: an investor is kept only when the sentence it quotes is a real sentence of the article, names the
+    investor, is about a round (not an earlier one), and, for a report found by search, names the company. Every
+    kept investor carries that sentence and method "model", so each attribution can be checked against the page."""
+    empty: dict = {"lead": [], "participants": [], "round": None, "evidence": []}
+    body = re.sub(r"\s+", " ", text or "").strip()[:MODEL_READ_CHARS]
+    if not body or not target:
+        return empty
+    try:
+        reply = (call or _default_model_call)(_MODEL_SYSTEM, f"Company: {target}\nHeadline: {headline}\n\nArticle:\n{body}")
+        start, end = reply.find("["), reply.rfind("]")
+        items = json.loads(reply[start:end + 1]) if start >= 0 and end > start else None
+    except Exception as e:                              # no key, provider down, unreadable reply
+        log.info("model reading unavailable: %r", e)
+        return empty
+    if not isinstance(items, list):
+        return empty
+    sentences = _sentences(body)
+    first_word = (inv.normalise_name(target).split() or [""])[0]
+    lead: list[str] = []
+    participants: list[str] = []
+    evidence: list[dict] = []
+    for item in items[:20]:
+        if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not isinstance(item.get("sentence"), str):
+            continue
+        quoted = re.sub(r"\s+", " ", item["sentence"]).strip()
+        host = next((x for x in sentences if quoted and quoted in x), None)
+        if host is None or item["name"].strip().lower() not in host.lower():
+            continue                                    # not a sentence of the article, or it does not name the investor
+        if not _ROUND_WORDS.search(host) or _OTHER_ROUND.search(host):
+            continue
+        years = {int(y) for y in re.findall(r"\b(20\d{2})\b", host)}
+        if deal_year and years and deal_year not in years:
+            continue
+        if strict and first_word and first_word not in inv.normalise_name(host):
+            continue                                    # a report found by search may be about another company
+        role = "lead" if str(item.get("role")).lower() == "lead" else "participant"
+        for name in _names(item["name"].strip(), target):
+            if name in lead or name in participants:
+                continue
+            (lead if role == "lead" else participants).append(name)
+            evidence.append({"name": name, "role": role, "sentence": host[:400], "method": "model"})
+    if len(lead) > MAX_LEADS:
+        participants, lead = lead + participants, []
+        evidence = [{**e, "role": "participant"} for e in evidence]
+    return {"lead": lead, "participants": participants, "round": None, "evidence": evidence}
+
+
 _ARTICLE_CLIENT: Optional[httpx.Client] = None
 
 
@@ -317,9 +383,10 @@ def _article_client() -> httpx.Client:
     return _ARTICLE_CLIENT
 
 
-def enrich(deal: dict, client: httpx.Client, fetch=None, search=None) -> tuple[dict, str]:
+def enrich(deal: dict, client: httpx.Client, fetch=None, search=None, read=None) -> tuple[dict, str]:
     """The deal with investors read from its articles, and a status. The deal's own sources (up to two) are read
-    first; when none is readable or names an investor, other reports of the same round are read."""
+    first; when none is readable or names an investor, other reports of the same round are read. `read`, when given
+    (text, target, year, headline, strict), reads an article the pattern extractor found no investor in."""
     from src.engines.research import _fetch_article_content
     if fetch is None:
         def fetch(item: dict) -> dict:                  # noqa: E306
@@ -337,7 +404,7 @@ def enrich(deal: dict, client: httpx.Client, fetch=None, search=None) -> tuple[d
     tried = {s["url"] for s in own}
     queue, searched = list(own), False
     acc: dict = {"lead": [], "names": [], "evidence": list(deal.get("investor_evidence") or []), "round": None,
-                 "articles": 0, "other": False}   # earlier evidence is kept; a re-read adds to it
+                 "articles": 0, "other": False, "model": False}   # earlier evidence is kept; a re-read adds to it
 
     def enough() -> bool:
         """The round names a full syndicate, so no further report needs reading."""
@@ -360,6 +427,8 @@ def enrich(deal: dict, client: httpx.Client, fetch=None, search=None) -> tuple[d
             checked["via"] = "other_coverage"
         if acc["articles"] > 1:
             checked["articles"] = acc["articles"]
+        if acc["model"]:
+            checked["model_read"] = True
         out["parties_checked"] = checked
         return out, "investors_found"
 
@@ -378,6 +447,9 @@ def enrich(deal: dict, client: httpx.Client, fetch=None, search=None) -> tuple[d
             status = "article_unreadable" if status != "no_investors_named" else status
             continue
         found = extract(page.get("content_text") or "", deal.get("target") or "", year, strict=searched)
+        if read is not None and not (found["lead"] or found["participants"]):
+            found = read(page.get("content_text") or "", deal.get("target") or "", year, headline, searched)
+            acc["model"] = acc["model"] or bool(found["lead"] or found["participants"])
         if not (found["lead"] or found["participants"]):
             status = "no_investors_named"
             continue
