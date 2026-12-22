@@ -186,3 +186,29 @@ def test_a_name_before_a_colon_is_the_company_not_its_description():
 def test_a_company_round_with_a_colon_headline_is_left_alone():
     d = {"headline": "Acme: Lagos Startup Raises $2 Million", "deal_type": "equity_funding", "target": "Lagos Startup"}
     assert (deal_quality.review(d) or {}).get("deal_type", "equity_funding") == "equity_funding"
+
+
+HONOUR_HEADLINE = "CIS invests Sanwo-Olu as Fellow, governor pledges support for capital market growth"
+HONOUR_SNIPPET = ("The Chartered Institute of Stockbrokers (CIS) has invested Lagos State Governor, Babajide Sanwo-Olu, "
+                  "as a Fellow of the Institute, with the governor pledging stronger collaboration to deepen Nigeria's "
+                  "capital market.")
+
+
+def test_an_honour_conferred_on_a_person_is_not_funding():
+    """Nairametrics, 22 December 2026: the Chartered Institute of Stockbrokers invested the Lagos governor as a Fellow.
+    It was stored as an equity round into a company called "Sanwo-Olu"."""
+    assert dl.extract_deal(HONOUR_HEADLINE, HONOUR_SNIPPET, published="2026-12-22", publisher="Nairametrics",
+                           url="https://example.com/a") is None
+    assert deal_quality.review({"headline": HONOUR_HEADLINE, "deal_type": "equity_funding", "target": "Sanwo-Olu",
+                                "investors": ["CIS"]}) == {
+        "excluded": "reviewed: an honour conferred on a person (investiture), not an investment"}
+
+
+@pytest.mark.parametrize("headline", [
+    "Goldman invests $5m in Paystack as lead investor",
+    "Norfund invests in Kenyan solar firm as chief backer",
+    "Helios invests in Flutterwave as the largest shareholder",
+    "British International Investment invests US$20m in Acme as a member of the club deal",
+])
+def test_funding_headlines_are_not_mistaken_for_an_honour(headline):
+    assert not deal_quality.HONOUR_INVESTITURE.search(headline)

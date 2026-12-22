@@ -1921,6 +1921,9 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         return None
     if _NOT_A_DEAL.search(title) or _NON_TRANSACTION.search(title) or _CHARITABLE.search(title):
         return None
+    from src.engines.deal_quality import HONOUR_INVESTITURE
+    if HONOUR_INVESTITURE.search(title) or HONOUR_INVESTITURE.search(snippet or ""):
+        return None                               # an honour conferred on a person ("invests X as Fellow"), not funding
     if (_INDIAN_MARKET.search(title) or _YEARLY_SPEND.search(title) or _AGGREGATE_STAT.search(title)
             or _PAYOUT.search(title) or _COLON_COMMENTARY.search(title)):
         return None

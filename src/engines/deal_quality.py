@@ -53,6 +53,14 @@ _FOOTBALL_STORY = re.compile(r"(?i)\b(?:NPFL|CAF\s+awards?|AFCON|premier\s+leagu
                              r"super\s+eagles|super\s+falcons)\b")
 _INVESTITURE = re.compile(r"(?i)\binvesti(?:t|r|e|ture)\b.{0,90}\bchef\b|\bchef\s+(?:central|supérieur|de\s+canton|"
                           r"traditionnel|coutumier)\b")
+# "CIS invests Sanwo-Olu as Fellow": to invest a person is to confer an honour or office on them, not to fund a
+# company. The honour or office must follow, and no money figure may sit between the verb and it, so
+# "Fund invests $5m in X as lead investor" is untouched.
+HONOUR_INVESTITURE = re.compile(
+    r"(?i)\binvest(?:s|ed|ing)\b(?![^.;:]{0,80}?(?:US\$|\$|€|£|₦|USD|EUR|NGN)\s?\d)[^.;:]{0,100}?"
+    r"\bas\s+(?:an?\s+|the\s+)?(?:honou?rary\s+|distinguished\s+|life\s+)?"
+    r"(?:fellows?|patron|chancellor|ambassador|chief(?!\s+(?:backer|investor|financier|sponsor|shareholder|funder|lender|partner))|knight|member\s+of\s+the\s+(?:institute|order))\b"
+    r"|\binvestiture\s+(?:ceremony|of)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
 _COMMENTARY = re.compile(r"(?i)\b(?:claims?|alleges?|accuses?|slams?|denies|blasts)\b.{0,60}['‘’\"“”]|"
                          r"\bmust\s+be\s+judged\b|\bshould\s+be\s+judged\b|\bop-?ed\b|\bopinion\s*:")
@@ -207,6 +215,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a community facility project, not a company financing")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")
+    if HONOUR_INVESTITURE.search(h):
+        return _excluded("an honour conferred on a person (investiture), not an investment")
     if _GUIDE.search(h):
         return _excluded("an explainer or guide, not a transaction")
     if _COMMENTARY.search(h):
