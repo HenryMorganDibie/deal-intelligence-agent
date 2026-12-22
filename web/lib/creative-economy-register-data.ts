@@ -325,6 +325,39 @@ export const CE_FINANCING_KIND: Record<string, string> = {
   "Sinai.ai": "Counted: stated USD figure and African location",
 };
 
+export type CeBenchmarkStatus = "Held" | "Held, excluded" | "Not held";
+export type CeBenchmarkRow = { event: string; theirs: string; status: CeBenchmarkStatus; note: string };
+
+/**
+ * Reverse benchmark, 22 December 2026. All 237 entries of Communique's public transactions directory were read (14 pages).
+ * 57 are dated 2025 or 2026; 31 of those are grants to individual creators and projects, which the Deal Intelligence
+ * database is not built to hold. The other 26 are non-grant entries; nine of them are the development slate of one fund
+ * (Next Narrative Africa Fund), counted here as one event, which gives 18 events. Each was matched by company name against
+ * the targets and headlines of the Deal Intelligence database from 1 January 2025. A record held under an unrelated name
+ * would be missed. "Held, excluded" means the record exists but our ingest rules excluded it.
+ */
+export const CE_BENCHMARK: CeBenchmarkRow[] = [
+  { event: "Aktivate (Aries Media Ventures)", theirs: "2026, Nigeria, investment, announced, undisclosed", status: "Not held", note: "" },
+  { event: "Book Mahali (Aries Media Ventures)", theirs: "2026, Kenya, investment, announced, undisclosed", status: "Not held", note: "" },
+  { event: "MultiChoice (Canal+)", theirs: "2025, South Africa, acquisition, completed, undisclosed", status: "Held", note: "Held as four separate records for the stages of one deal; counted once." },
+  { event: "Vallesse Éditions (CDC-CI Capital)", theirs: "2025, Côte d'Ivoire, financing agreement, signed, XOF 800m", status: "Not held", note: "" },
+  { event: "Storipod (FourthMainland Fund)", theirs: "2026, Nigeria, investment, announced, undisclosed", status: "Not held", note: "Our creative-economy register set it aside because its only source could not be read in full." },
+  { event: "Google Play Indie Games Fund Africa", theirs: "2026, fund commitment, announced, $1m", status: "Held, excluded", note: "Excluded under our rule that a fund launch is not a capital raise." },
+  { event: "HustleSasa (Impacc)", theirs: "2026, Kenya, investment, completed, undisclosed", status: "Not held", note: "" },
+  { event: "Royal Apparel Group (IFC and Canada GROW)", theirs: "2026, Kenya, debt financing, completed, $15m", status: "Not held", note: "An apparel manufacturer, so possibly outside a narrow creative definition." },
+  { event: "Filmmakers Mart (IFC and Sony Innovation Fund)", theirs: "2025, Nigeria, investment, announced, undisclosed", status: "Not held", note: "" },
+  { event: "Mdundo", theirs: "2026, Kenya, rights issue, completed, DKK 8.9m", status: "Held", note: "" },
+  { event: "Next Narrative Africa Fund development slate", theirs: "2026, nine project entries, announced, undisclosed", status: "Not held", note: "Nine entries counted as one event." },
+  { event: "Popcorn AI Studio", theirs: "2026, pre-seed funding package, announced, $1m", status: "Held", note: "Our creative-economy register sets it aside because its headquarters is in Dubai." },
+  { event: "Rise of Fearless (Epic Edges Capital)", theirs: "2026, SAFE, announced, $1m", status: "Held, excluded", note: "Excluded by an automatic check on the company name." },
+  { event: "Twiva (Sony Innovation Fund)", theirs: "2025, Kenya, investment, announced, undisclosed", status: "Not held", note: "" },
+  { event: "Stitches Africa", theirs: "2025, Nigeria, programme financing, signed, $50m", status: "Held", note: "Held from a French-language report." },
+  { event: "Vatar (Lagos Life)", theirs: "2026, Nigeria, angel round, completed, $500K", status: "Held", note: "Held as three records for one round; counted once." },
+  { event: "Vibe Jungle", theirs: "2026, Nigeria, investment package, announced, $400K", status: "Held", note: "" },
+  { event: "Africori (Warner Music)", theirs: "2025, South Africa, acquisition, completed, undisclosed", status: "Not held", note: "" },
+];
+export const CE_BENCHMARK_SCOPE = { entries: 237, in_window: 57, grants: 31, nonGrant: 26, slateEntries: 9 };
+
 /** Names that appear on more than one row of this register (checked against the rows above). */
 export const CE_REPEAT_NAMES = [
   { name: "Renew Capital", rows: "Beemi (named by one outlet) and Hypeo Ai" },

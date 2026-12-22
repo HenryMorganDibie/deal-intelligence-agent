@@ -5,6 +5,8 @@ import {
   CE_COUNTED_RAISES,
   CE_FINANCINGS,
   CE_FINANCINGS_SET_ASIDE,
+  CE_BENCHMARK,
+  CE_BENCHMARK_SCOPE,
   CE_FINANCING_KIND,
   CE_REPEAT_NAMES,
   CE_WIDER_SEARCH_NOTE,
@@ -165,8 +167,8 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
             <p className="eyebrow">Proposed collaboration with Communiqué</p>
             <p className="h2 mt-4 !text-[clamp(1.6rem,1.1rem+2vw,2.5rem)]">An evidence layer for the creative economy&apos;s capital record</p>
             <p className="lede mt-4 max-w-2xl">
-              A pilot in which Deal Intelligence supplies source-linked transaction records, labelled by source support, that sit beside
-              your public database, and the two teams agree whether a joint report or a data arrangement is worth
+              A 90-day pilot in which Deal Intelligence sends a weekly list of source-linked candidate transactions, labelled by source support
+              and measured against your public database, and the two teams decide whether a joint quarterly review is worth
               building.
             </p>
             <p role="note" className="mt-6 rounded-lg border border-[color:var(--line-strong)] px-4 py-3 text-xs leading-5 text-[color:var(--muted)]">
@@ -310,6 +312,36 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
 
         {proposal && (
           <>
+            <Part id="benchmark" title="Benchmark: your 2025 and 2026 transactions against our database">
+              <p>
+                The comparison so far asked whether our records are in your database. This asks the reverse. On 22 December 2026 all {CE_BENCHMARK_SCOPE.entries} entries in your public transactions directory
+                were read. {CE_BENCHMARK_SCOPE.in_window} are dated 2025 or 2026, and {CE_BENCHMARK_SCOPE.grants} of those are grants to individual creators and projects, which our database is not built to hold.
+                The other {CE_BENCHMARK_SCOPE.nonGrant} are company-level entries; {CE_BENCHMARK_SCOPE.slateEntries} of them are the development slate of one fund, counted as one event, which gives {CE_BENCHMARK.length} events.
+              </p>
+              <p>
+                <b className="text-[color:var(--text)]">
+                  Our database holds {CE_BENCHMARK.filter((r) => r.status === "Held").length} of the {CE_BENCHMARK.length} as live records, holds {CE_BENCHMARK.filter((r) => r.status === "Held, excluded").length} that our rules excluded,
+                  and does not hold {CE_BENCHMARK.filter((r) => r.status === "Not held").length}.
+                </b>{" "}
+                In plain terms, our automated collection currently finds about a third of your 2025 and 2026 company-level transactions, while the register above found {CE_NOT_IN_THEIR_DB} records that your database does not hold.
+                Neither side sees the whole sector, which is the case for comparing notes.
+              </p>
+              <Table heads={["Event", "Your entry", "Our database", "Note"]} min={900}>
+                {CE_BENCHMARK.map((r) => (
+                  <tr key={r.event}>
+                    <td className="px-4 py-3 align-top font-medium text-[color:var(--text)]">{r.event}</td>
+                    <td className="max-w-72 px-4 py-3 align-top text-xs leading-5">{r.theirs}</td>
+                    <td className="whitespace-nowrap px-4 py-3 align-top text-xs"><b className="text-[color:var(--text)]">{r.status}</b></td>
+                    <td className="max-w-72 px-4 py-3 align-top text-xs leading-5">{r.note}</td>
+                  </tr>
+                ))}
+              </Table>
+              <p className="text-xs">
+                Method: each event was matched by company name against the targets and headlines in the Deal Intelligence database from 1 January 2025. A record held under an unrelated name would be missed.
+                &quot;Held, excluded&quot; means the record exists but our ingest rules excluded it. Matched records were not compared field by field.
+              </p>
+            </Part>
+
             <Part id="leads" title={`Leads for the public database: ${leads.length} records not found`}>
               <p>
                 These {leads.length} records were not found in the public database by name, investor, acquirer or key word. They are listed newest first, each with the evidence label and the pages
@@ -386,12 +418,30 @@ export function CreativeEconomyRegisterReport({ variant }: { variant: "proposal"
         )}
 
         {proposal ? (
-          <Part id="proposal" title="A proposed pilot">
-            <ol className="list-decimal space-y-2 pl-5">
-              <li><b className="text-[color:var(--text)]">Check the match together.</b> Review the name match above, compare amounts, dates and round types on the records both sides hold, and confirm the records on each side that the other lacks. The register file (CSV) lists all {CE_FINANCINGS.length + CE_OWNERSHIP.length} records with their sources and a column for the name match, so your team can filter it.</li>
-              <li><b className="text-[color:var(--text)]">Agree evidence labels.</b> Decide whether a source-count label and a reason for every uncounted row would be useful beside your existing reviewed values.</li>
-              <li><b className="text-[color:var(--text)]">Pick one output.</b> For example a joint, co-branded capital report, a recurring verified-transactions feed, or contributions through your existing submission route.</li>
-              <li><b className="text-[color:var(--text)]">Discuss commercial terms last.</b> If a joint report or data arrangement is worth doing, the parties decide whether any referral, revenue-share or licence terms apply. No rate is proposed or assumed here, and any agreement would need legal review.</li>
+          <Part id="proposal" title="A proposed pilot: three offers">
+            <ol className="list-decimal space-y-3 pl-5">
+              <li>
+                <b className="text-[color:var(--text)]">A 90-day creative-economy radar.</b> Each week Deal Intelligence sends your team a list of candidate creative-economy
+                transactions, each with source links and an evidence label (source count, corroboration, conflicts). The list comes from our daily collection of African deal
+                announcements plus manual reading of creative-sector trade press. Your team verifies and publishes under its own standards, which stay final. It is free for the
+                90 days, and either side can stop at any time. One limit to be plain about: our automated collection is precise but thin for this sector (in the 60 days to 22 December it
+                surfaced three creative-sector transactions, all real and all already in this register), so the pilot&apos;s first job is adding creative-sector sources.
+              </li>
+              <li>
+                <b className="text-[color:var(--text)]">A two-way benchmark, repeated.</b> The benchmark above is the baseline. We would repeat it at 30 and 90 days and share the result either way,
+                so both sides can see whether the radar is adding records your database lacks. The register file (CSV) lists all {CE_FINANCINGS.length + CE_OWNERSHIP.length} records with their sources and a
+                column for the name match, so your team can filter it.
+              </li>
+              <li>
+                <b className="text-[color:var(--text)]">Check the match and agree labels together.</b> Review the {leads.length} leads and the {differences.length} differences above, and decide whether a
+                source-count label and a reason for every uncounted row would be useful beside your reviewed values. Any correction you send will be recorded in the next edition.
+              </li>
+              <li>
+                <b className="text-[color:var(--text)]">A possible destination: a co-branded quarterly review.</b> If the pilot works, a quarterly Africa creative-economy capital review under your
+                brand: capital by segment, ownership changes, source-labelled tables, a short methods note and a log of differences with your database. Communiqué would lead editorially and on
+                distribution, and Deal Intelligence would supply the data layer and verification support. The first edition could cover January to March 2027.
+              </li>
+              <li><b className="text-[color:var(--text)]">Discuss commercial terms last.</b> If a joint review or data arrangement is worth doing, the parties decide whether any referral, revenue-share or licence terms apply. No rate is proposed or assumed here, and any agreement would need legal review.</li>
             </ol>
             <p>No funding commitment, endorsement or partnership is assumed.</p>
           </Part>
