@@ -212,3 +212,12 @@ def test_an_honour_conferred_on_a_person_is_not_funding():
 ])
 def test_funding_headlines_are_not_mistaken_for_an_honour(headline):
     assert not deal_quality.HONOUR_INVESTITURE.search(headline)
+
+
+def test_an_investor_name_run_into_the_next_clause_is_cut_at_the_dash():
+    from src.engines.deal_quality import review
+    deal = {"deal_type": "equity_funding", "headline": "PaidHR raises $1.8M seed round", "target": "PaidHR",
+            "investors": ["Accion Venture Lab", "Zedcrest Capital\u2014also", "Zedcrest Capital", "China\u2013Africa Development Fund"]}
+    assert review(deal)["investors"] == ["Accion Venture Lab", "Zedcrest Capital", "China\u2013Africa Development Fund"]
+    clean = {**deal, "investors": ["Accion Venture Lab", "Zedcrest Capital"]}
+    assert review(clean) is None

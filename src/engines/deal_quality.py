@@ -365,4 +365,9 @@ def review(deal: dict) -> Optional[dict]:
             and re.search(r"(?i)\b(?:investment|expansion)\b", h) \
             and not re.search(r"(?i)\b(?:financ\w*|loan|credit|lève|raises?|secures?|bonds?)\b", h):
         return _excluded("spending on an asset, not a transaction")
+    # A name an earlier reader ran into the next clause ("Zedcrest Capital\u2014also") is cut at the dash.
+    names = deal.get("investors")
+    if isinstance(names, list) and any(isinstance(n, str) and "\u2014" in n for n in names):
+        cleaned = [n.split("\u2014")[0].strip() for n in names if isinstance(n, str)]
+        fix["investors"] = [n for n in dict.fromkeys(cleaned) if n]
     return fix or None
