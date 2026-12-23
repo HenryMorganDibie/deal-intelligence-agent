@@ -44,6 +44,40 @@
     "last_read": "2026-12-23",
     "status": "ok"
   },
+  "https://anzisha.org/about-us/": {
+    "http_status": null,
+    "last_read": "2026-12-23",
+    "status": "unreachable"
+  },
+  "https://anzisha.org/apply/": {
+    "http_status": null,
+    "last_read": "2026-12-23",
+    "status": "unreachable"
+  },
+  "https://anzisha.org/fellowship/": {
+    "http_status": null,
+    "last_read": "2026-12-23",
+    "status": "unreachable"
+  },
+  "https://awief.org/": {
+    "http_status": 200,
+    "last_read": "2026-12-23",
+    "status": "blocked"
+  },
+  "https://cchub.africa/startups/": {
+    "baseline": "02c2d7c126ffab96",
+    "baseline_on": "2026-12-23",
+    "fingerprint": "02c2d7c126ffab96",
+    "http_status": 200,
+    "last_ok": "2026-12-23",
+    "last_read": "2026-12-23",
+    "status": "ok"
+  },
+  "https://ecobankfintechchallenge.com/": {
+    "http_status": null,
+    "last_read": "2026-12-23",
+    "status": "unreachable"
+  },
   "https://engageforchange.orange.com/programs/151c2dba-5cd9-4f3e-844e-99f35e8c2cac": {
     "baseline": "87213235bd0b2b08",
     "baseline_on": "2026-12-23",
@@ -79,6 +113,11 @@
     "last_ok": "2026-12-23",
     "last_read": "2026-12-23",
     "status": "ok"
+  },
+  "https://gogettaz.africa/": {
+    "http_status": null,
+    "last_read": "2026-12-23",
+    "status": "unreachable"
   },
   "https://halcyonaccelerator.org/programs/africa-food-climate-fellowship-2026/": {
     "baseline": "e9c9f650679352d7",
@@ -116,10 +155,24 @@
     "last_read": "2026-12-23",
     "status": "ok"
   },
+  "https://smartafrica.org/innovate-africa-challenge/about-the-innovate-africa-challenge/": {
+    "http_status": null,
+    "last_read": "2026-12-23",
+    "status": "unreachable"
+  },
   "https://startup.google.com/programs/accelerator/africa/": {
     "baseline": "61106dcc560c210b",
     "baseline_on": "2026-12-23",
     "fingerprint": "61106dcc560c210b",
+    "http_status": 200,
+    "last_ok": "2026-12-23",
+    "last_read": "2026-12-23",
+    "status": "ok"
+  },
+  "https://startupbootcamp.org/accelerator/afritech": {
+    "baseline": "372f5c2b91d6d501",
+    "baseline_on": "2026-12-23",
+    "fingerprint": "372f5c2b91d6d501",
     "http_status": 200,
     "last_ok": "2026-12-23",
     "last_read": "2026-12-23",
@@ -151,6 +204,20 @@
     "last_ok": "2026-12-23",
     "last_read": "2026-12-23",
     "status": "ok"
+  },
+  "https://www.africaninnovation.org/": {
+    "baseline": "02eb7404f81dd2c1",
+    "baseline_on": "2026-12-23",
+    "fingerprint": "02eb7404f81dd2c1",
+    "http_status": 200,
+    "last_ok": "2026-12-23",
+    "last_read": "2026-12-23",
+    "status": "ok"
+  },
+  "https://www.anzisha.org/": {
+    "http_status": null,
+    "last_read": "2026-12-23",
+    "status": "unreachable"
   },
   "https://www.foundersfactory.africa/build": {
     "baseline": "71665db8221bc481",
@@ -192,6 +259,15 @@
     "http_status": 403,
     "last_read": "2026-12-23",
     "status": "blocked"
+  },
+  "https://www.thecatalystfund.com/": {
+    "baseline": "fc52eb595de3732f",
+    "baseline_on": "2026-12-23",
+    "fingerprint": "fc52eb595de3732f",
+    "http_status": 200,
+    "last_ok": "2026-12-23",
+    "last_read": "2026-12-23",
+    "status": "ok"
   },
   "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme": {
     "baseline": "08fe07fb6b68143a",
