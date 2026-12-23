@@ -3932,7 +3932,8 @@ def _fold_restated(visible: list[dict], out: dict[str, dict]) -> None:
     stored on the fuller record quotes the other record's figure. The other record points at the fuller one. A sale
     reported from the seller's side within three days of the purchase (a government selling its stake) folds the same way."""
     rows = [out.get(d["id"], d) for d in visible]
-    rows = [r for r in rows if not (r.get("merged_into") or r.get("excluded") or r.get("reviewed_on"))
+    # A reviewed record is never folded into another, but an unreviewed duplicate is folded into it.
+    rows = [r for r in rows if not (r.get("merged_into") or r.get("excluded"))
             and r.get("deal_type") in ("acquisition", "merger", "exit") and r.get("announced")]
     rows.sort(key=lambda r: (-len(r.get("sources") or []), r["id"]))
     absorbed: set[str] = set()
@@ -3942,7 +3943,7 @@ def _fold_restated(visible: list[dict], out: dict[str, dict]) -> None:
         kt = deals_mod._name_tokens(keep.get("target")) - {"group", "holdings", "plc", "limited"}
         titles = [x.get("title") or "" for x in keep.get("sources") or []] + [keep.get("headline") or ""]
         for other in rows[i + 1:]:
-            if other["id"] in absorbed or other["id"] == keep["id"]:
+            if other["id"] in absorbed or other["id"] == keep["id"] or other.get("reviewed_on"):
                 continue
             gap = _days_apart(keep, other)
             ot = deals_mod._name_tokens(other.get("target")) - {"group", "holdings", "plc", "limited"}
@@ -3962,7 +3963,7 @@ def _fold_restated(visible: list[dict], out: dict[str, dict]) -> None:
                 have = out.get(keep["id"], keep)
                 known = {x.get("url") for x in have.get("sources") or []}
                 extra = [x for x in other.get("sources") or [] if x.get("url") not in known]
-                if extra:
+                if extra and not have.get("reviewed_on"):
                     out[keep["id"]] = {**have, "sources": [*(have.get("sources") or []), *extra]}
                 out[other["id"]] = {**other, "merged_into": keep["id"]}
                 absorbed.add(other["id"])

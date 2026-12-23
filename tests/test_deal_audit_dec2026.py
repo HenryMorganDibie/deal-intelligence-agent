@@ -384,3 +384,19 @@ def test_one_price_converted_on_two_days_is_one_deal():
     out = {}
     hosted_market._fold_restated([a, c], out)
     assert out == {}
+
+
+def test_an_unreviewed_restatement_folds_into_a_reviewed_record_but_never_the_reverse():
+    from src import hosted_market
+    big = {"id": "a", "announced": "2026-02-17", "deal_type": "acquisition", "target": "IHS Towers", "buyer": "MTN", "amount_usd": 6.2e9,
+           "reviewed_on": "2026-10-27", "headline": "MTN buys IHS",
+           "sources": [{"url": "u1", "title": "MTN Group to acquire IHS Towers in $2.2 billion deal"}, {"url": "u2", "title": "MTN buys IHS at $6.2bn"}]}
+    small = {"id": "b", "announced": "2026-05-19", "deal_type": "acquisition", "target": "IHS", "buyer": "MTN", "amount_usd": 2.2e9,
+             "headline": "MTN's IHS acquisition", "sources": [{"url": "u3", "title": "x"}]}
+    out: dict = {}
+    hosted_market._fold_restated([big, small], out)
+    assert out == {"b": {**small, "merged_into": "a"}}
+    reviewed_small = {**small, "reviewed_on": "2026-10-01"}
+    out = {}
+    hosted_market._fold_restated([big, reviewed_small], out)
+    assert out == {}
