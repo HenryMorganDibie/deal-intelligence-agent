@@ -53,11 +53,16 @@ type Profile = {
   related?: { name: string; relation: string }[];
 };
 
+type TabId = "overview" | "portfolio" | "transactions" | "funds";
+const ALL_TABS: [TabId, string][] = [["overview", "Overview"], ["portfolio", "Portfolio"], ["transactions", "Transactions"], ["funds", "Funds"]];
+const TAB_IDS: TabId[] = ["overview", "portfolio", "transactions", "funds"];
+
 export default function InvestorPage(props: { params: Promise<{ name: string }> }) {
   const params = use(props.params);
   const name = decodeURIComponent(params.name);
   const [p, setP] = useState<Profile | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tab, setTab] = useState<TabId>("overview");
 
   useEffect(() => {
     get<Profile>(`/api/investors/${encodeURIComponent(name)}`)
@@ -65,8 +70,26 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
       .catch((err) => setError(err instanceof ApiError ? err.message : "Could not load the profile."));
   }, [name]);
 
+  useEffect(() => {
+    const follow = () => {
+      const h = window.location.hash.replace("#", "");
+      if (TAB_IDS.includes(h as TabId)) setTab(h as TabId);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
+
   if (error) return <Container className="py-14"><ErrorNote message={error} /></Container>;
   if (!p) return <Container className="py-14"><Loading /></Container>;
+  const hasPortfolio = Boolean(p.published_portfolio?.length || p.portfolio?.length);
+  const hasFunds = Boolean(p.fund_lifecycle || p.fund_activity?.length);
+  const tabs = ALL_TABS.filter(([id]) => (id === "portfolio" ? hasPortfolio : id === "funds" ? hasFunds : true));
+  const active: TabId = tabs.some(([id]) => id === tab) ? tab : "overview";
+  const pick = (id: TabId) => {
+    setTab(id);
+    try { window.history.replaceState(null, "", `#${id}`); } catch { /* ignore */ }
+  };
   const top = (o?: Record<string, number>) => Object.entries(o ?? {}).map(([k, v]) => `${words(k)} (${v})`).join(", ") || "n/a";
   return (
     <Container className="max-w-5xl py-10 lg:py-14">
@@ -109,6 +132,22 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
         <Stat label="Activity by year" value={Object.entries(p.activity_by_year ?? {}).slice(-1).map(([y, n]) => `${n} in ${y}`)[0] ?? "n/a"}
           note={Object.entries(p.activity_by_year ?? {}).slice(-5).map(([y, n]) => `${y}: ${n}`).join(" · ")} />
       </div>
+      {p.source_coverage && (
+        <p className="mt-4 text-[0.8125rem] text-[color:var(--muted)]">
+          Source URLs for {p.source_coverage.deals_with_sources.toLocaleString()} of {p.source_coverage.deal_records.toLocaleString()} linked deal records ({p.source_coverage.pct}%). Deal values are round sizes, not this investor’s cheque. Full note under Overview.
+        </p>
+      )}
+      <div role="tablist" aria-label="Investor profile" className="-mx-1 mt-6 mb-2 flex gap-6 overflow-x-auto border-b hairline px-1">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={active === id} onClick={() => pick(id)}
+                  className={`-mb-px shrink-0 border-b-2 pb-2.5 text-[0.9375rem] transition-colors ${
+                    active === id ? "border-[color:var(--text)] text-[color:var(--text)]" : "border-transparent text-[color:var(--muted)] hover:text-[color:var(--text)]"}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {active === "overview" && (
+        <div role="tabpanel" id="panel-overview">
       <section className="panel mt-6 p-4" aria-labelledby="investor-mandate">
         <h2 id="investor-mandate" className="eyebrow">Firm-published investment focus</h2>
         {p.mandate ? (
@@ -164,22 +203,15 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
           </p>
         </div>
       )}
-      {p.fund_lifecycle && (
-        <div className="panel mt-6 p-5">
-          <h2 className="eyebrow">Latest fund</h2>
-          <p className="mt-2 text-[0.9375rem]">
-            {p.fund_lifecycle.fund ?? "Fund"}, announced {p.fund_lifecycle.announced}
-            {p.fund_lifecycle.amount_usd ? `, ${usd(p.fund_lifecycle.amount_usd)}` : ""}.{" "}
-            Likely <strong>{p.fund_lifecycle.phase}</strong> ({p.fund_lifecycle.years_since} years since the announcement).
-          </p>
-          <p className="mt-1 text-[0.8125rem] text-[color:var(--muted)]">{p.fund_lifecycle.note}</p>
-        </div>
-      )}
       <p className="mt-6 text-[0.875rem] text-[color:var(--muted)]">Sectors: {top(p.sectors)}</p>
       <p className="mt-1 text-[0.875rem] text-[color:var(--muted)]">Countries: {top(p.countries)}</p>
       {p.rounds_by_stage && Object.keys(p.rounds_by_stage).length > 0 && (
         <p className="mt-1 text-[0.875rem] text-[color:var(--muted)]">Rounds by stage: {top(p.rounds_by_stage)}</p>
       )}
+        </div>
+      )}
+      {active === "portfolio" && (
+        <div role="tabpanel" id="panel-portfolio">
       {p.published_portfolio && p.published_portfolio.length > 0 && (
         <>
           <h2 className="eyebrow mt-10">Listed on the firm’s portfolio page</h2>
@@ -232,6 +264,21 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
           </div>
         </>
       )}
+        </div>
+      )}
+      {active === "funds" && (
+        <div role="tabpanel" id="panel-funds">
+      {p.fund_lifecycle && (
+        <div className="panel mt-6 p-5">
+          <h2 className="eyebrow">Latest fund</h2>
+          <p className="mt-2 text-[0.9375rem]">
+            {p.fund_lifecycle.fund ?? "Fund"}, announced {p.fund_lifecycle.announced}
+            {p.fund_lifecycle.amount_usd ? `, ${usd(p.fund_lifecycle.amount_usd)}` : ""}.{" "}
+            Likely <strong>{p.fund_lifecycle.phase}</strong> ({p.fund_lifecycle.years_since} years since the announcement).
+          </p>
+          <p className="mt-1 text-[0.8125rem] text-[color:var(--muted)]">{p.fund_lifecycle.note}</p>
+        </div>
+      )}
       {p.fund_activity && p.fund_activity.length > 0 && (
         <>
           <h2 className="eyebrow mt-10">Fund relationships</h2>
@@ -260,6 +307,10 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
           </div>
         </>
       )}
+        </div>
+      )}
+      {active === "transactions" && (
+        <div role="tabpanel" id="panel-transactions">
       <h2 className="eyebrow mt-10">Recent transactions</h2>
       <div className="mt-4">
         <Table head={["Date", "Role", "Type", "Counterparty", "Amount", "Country"]}>
@@ -286,6 +337,8 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
           ))}
         </Table>
       </div>
+        </div>
+      )}
     </Container>
   );
 }
