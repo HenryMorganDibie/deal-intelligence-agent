@@ -41,9 +41,9 @@ const CARDS: Record<Kind, { title: string; sub: string; version: string; path: s
   "financial-inclusion": {
     title: "Nigeria SME Credit: The Last-Mile Proof Gap",
     sub: "Following disclosed SME-credit facilities to what the public record can, and cannot, prove",
-    version: "Version 1, 19 Dec 2026",
+    version: "Version 2, 23 Dec 2026",
     path: "/reports/financial-inclusion-capital-trace-2026",
-    tiles: [["$267M", "across four announcements"], ["$207M", "in three that target SMEs"], ["$15M", "reserved for women and youth firms"]],
+    tiles: [["10", "disclosed commitments traced"], ["0 of 10", "publish drawdown or borrower reach"], ["2 of 10", "reach a lender project page"]],
   },
   nigeria: {
     title: "Nigeria Capital Evidence Report",

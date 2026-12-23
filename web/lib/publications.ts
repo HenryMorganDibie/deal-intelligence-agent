@@ -57,12 +57,18 @@ export const PUBLICATIONS = [
     title: INCLUSION_TITLE,
     description: INCLUSION_DESCRIPTION,
     publishedAt: "2026-12-19",
-    version: "Version 1",
+    version: "Version 2",
     href: "/reports/financial-inclusion-capital-trace-2026",
-    pdf: "/reports/financial-inclusion-capital-trace-2026-v1.pdf",
-    csv: "/reports/financial-inclusion-capital-trace-v1.csv",
-    previousVersions: [],
-    coverage: "Disclosed Nigerian SME-credit facilities",
+    pdf: "/reports/financial-inclusion-capital-trace-2026-v2.pdf",
+    csv: "/reports/financial-inclusion-capital-trace-v2.csv",
+    previousVersions: [
+      {
+        label: "Version 1",
+        pdf: "/reports/financial-inclusion-capital-trace-2026-v1.pdf",
+        csv: "/reports/financial-inclusion-capital-trace-v1.csv",
+      },
+    ],
+    coverage: "Disclosed SME-credit facilities, Nigeria and comparison cases",
   },
   {
     title: NIGERIA_TITLE,
