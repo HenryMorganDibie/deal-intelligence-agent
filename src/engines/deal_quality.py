@@ -50,6 +50,10 @@ _PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:(?:nigerian|african|local|young
 _PUBLIC_TRANSFER = re.compile(r"(?i)^\s*(?:fg|federal\s+government|state\s+government|govt?|governor\s+\w+)\s+(?:takes?\s+over|hands?\s+over|"
                               r"transfers?|converts?|cedes?)\b.{0,80}\b(?:hospital|clinic|school|college|campus|stadium)\b.{0,60}"
                               r"\bfor\s+(?:the\s+)?(?:a\s+)?(?:federal|state)?\s*(?:varsity|universit\w+|polytechnic|college)\b")
+# An executive's pay is a governance story, not a transaction ("MTN South Africa CEO receives R18 million pay package").
+_EXEC_PAY = re.compile(r"(?i)\b(?:ceo|chief\s+executive|managing\s+director|chairman|executives?|directors?)\b.{0,50}\b(?:pay\s+package|"
+                       r"remuneration|salary|salaries|bonus(?:es)?|compensation|earns?|paid)\b|"
+                       r"\b(?:pay\s+package|remuneration)\b.{0,40}\b(?:ceo|chief\s+executive|managing\s+director|chairman)\b")
 _FACILITY_TARGET = re.compile(r"(?i)\b(?:police|fire|bus)\s+(?:station|post)\b|\bborehole\b|\bclassroom\s+block\b")
 # A quoted statement with an attribution ("'One day, NPFL players will win CAF Awards' – Rangers CEO backs Nigerian talent")
 # is an interview or a comment piece, and football league stories reuse "backs" for support, not funding.
@@ -225,6 +229,9 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a community facility project, not a company financing")
     if dtype in ("acquisition", "merger") and _PUBLIC_TRANSFER.search(h):
         return _excluded("a government handing a public facility to another public body, not a transaction")
+    if _EXEC_PAY.search(h) and dtype in ("equity_funding", "acquisition", "debt_financing") and deal.get("amount_usd") is None \
+            and not deal.get("investors"):
+        return _excluded("executive pay, not a company transaction")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")
     if HONOUR_INVESTITURE.search(h):
@@ -382,6 +389,16 @@ def review(deal: dict) -> Optional[dict]:
     # Investor names an earlier reader left unclean: a name run into the next clause ("Zedcrest Capital\u2014also") is
     # cut at the dash; a fragment ("Development"), a name another entry extends ("QED" beside "QED Investors") and
     # an investor whose only evidence is a loan or grant sentence read by the model are dropped.
+    # A buyer that is only a nationality or an amount word ("Dutch" from "Dutch lender", "Million" from "$40 Million") names nobody.
+    b = deal.get("buyer")
+    if isinstance(b, str) and _NOT_AN_INVESTOR.match(b.strip()):
+        fix["buyer"] = None
+    # No country on a deal whose target is a company with a known home ("MTN's fintech business"): the home country.
+    if "country" in deal and not deal.get("country") and not fix.get("country") and target:
+        from src.engines import investor_origin as _io
+        home = _io._hq_country(_io._company_home(target))
+        if home:
+            fix["country"] = home
     names = deal.get("investors")
     if isinstance(names, list) and names:
         fixed = _clean_investor_names(names, deal.get("investor_evidence"), fix.get("target", target), dtype)
@@ -398,7 +415,7 @@ _FRAGMENTS = {"development", "capital", "ventures", "fund", "funds", "bank", "pa
               "holdings", "management", "finance", "investment", "investments"}
 
 
-_NOT_AN_INVESTOR = re.compile(r"(?i)^(?:jointly|together|alongside|also|others?|existing|new|small\s+share\s+of\s+\w+(?:\s+\w+)?|(?:pre-?)?seed|series\s+[a-z]|round)$")
+_NOT_AN_INVESTOR = re.compile(r"(?i)^(?:jointly|together|alongside|also|others?|existing|new|small\s+share\s+of\s+\w+(?:\s+\w+)?|(?:pre-?)?seed|series\s+[a-z]|round|million|billion|trillion|dutch|german|french|british|swiss|danish|swedish|norwegian|finnish|chinese|american|european)$")
 _DANGLING_TAIL = re.compile(r"(?i)\s+(?:the|and|of|with|for|to|a|an)$")
 _COMPOUND = re.compile(r"\s(?:and|&)\s")
 

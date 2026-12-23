@@ -592,6 +592,13 @@ def registry_entry(name: str) -> Optional[Investor]:
     return _ALIAS.get(normalise_name(c)) if c else None
 
 
+def company_home(name: str) -> Optional[str]:
+    """Head office of a company that invests but is a company first (MTN, Sanlam), from the curated home list. Such
+    names stay out of the registry; their type and head office are known, not inferred."""
+    from src.engines import investor_origin
+    return investor_origin._company_home(name)
+
+
 def parties(deal: dict) -> list[tuple[str, str]]:
     """(canonical name, role) for every party of a deal."""
     t = deal.get("deal_type")
@@ -758,6 +765,7 @@ def filter_deals(deals: Iterable[dict], sector: Optional[str] = None, country: O
 
 def _profile(name: str, rows: list[tuple[dict, str]]) -> dict:
     entry = registry_entry(name)
+    home = None if entry else company_home(name)
     roles = Counter(role for _, role in rows)
     disclosed = [d["amount_usd"] for d, _ in rows if d.get("amount_usd")]
     aliases = list(dict.fromkeys([
@@ -779,9 +787,9 @@ def _profile(name: str, rows: list[tuple[dict, str]]) -> dict:
     return {
         "name": name,
         "related": _RELATED.get(name, []),
-        "type": entry.kind if entry else _inferred_kind(name, roles),
-        "type_inferred": entry is None,
-        "hq": entry.hq if entry else None,
+        "type": entry.kind if entry else ("corporate" if home else _inferred_kind(name, roles)),
+        "type_inferred": entry is None and not home,
+        "hq": entry.hq if entry else home,
         "in_registry": entry is not None,
         "aliases": aliases,
         "deal_count": len({d["id"] for d, _ in rows}),
@@ -965,8 +973,8 @@ def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[s
                        "basis": "sector and country" if sector and country else ("sector" if sector else "country")}
         results.append({
             "name": name,
-            "type": (registry_entry(name).kind if registry_entry(name) else _inferred_kind(name, Counter({"investor": len(rows)}))),
-            "hq": registry_entry(name).hq if registry_entry(name) else None,
+            "type": (registry_entry(name).kind if registry_entry(name) else ("corporate" if company_home(name) else _inferred_kind(name, Counter({"investor": len(rows)})))),
+            "hq": registry_entry(name).hq if registry_entry(name) else company_home(name),
             "fit_score": score,
             "deal_count": len({str(d.get("id") or id(d)) for d in rows}),
             "typical_round_usd": typical,

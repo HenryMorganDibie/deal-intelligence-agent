@@ -3887,11 +3887,35 @@ def _fund_house_name(kept: Optional[str], other: Optional[str]) -> dict:
     return out
 
 
+def _fold_republished(visible: list[dict], out: dict[str, dict]) -> None:
+    """One article stored twice under two dates (a feed that re-dates a page): the same headline, type, target and
+    buyer. The earliest report keeps the deal and the later one points at it. A reviewer's decision stands."""
+    groups: dict[tuple, list[dict]] = {}
+    for d in visible:
+        current = out.get(d["id"], d)
+        if current.get("merged_into") or current.get("excluded") or current.get("reviewed_on"):
+            continue
+        headline = deals_mod.normalise_name(current.get("headline"))
+        if len(headline) < 25 or not current.get("announced"):
+            continue
+        key = (headline, current.get("deal_type"), deals_mod.normalise_name(current.get("target")),
+               deals_mod.normalise_name(current.get("buyer")))
+        groups.setdefault(key, []).append(current)
+    for rows in groups.values():
+        if len(rows) < 2 or len({r["announced"] for r in rows}) < 2:
+            continue
+        keep = min(rows, key=lambda r: (r["announced"], r["id"]))
+        for r in rows:
+            if r["id"] != keep["id"]:
+                out[r["id"]] = {**r, "merged_into": keep["id"]}
+
+
 def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict], existing: dict[str, dict] | None = None) -> None:
     """Stored records that are two reports of one transaction (deals.strong_same_report): the fuller record
     keeps both reports' sources and the other points at it. A reviewer's decision stands: a reviewed record is
     never folded into another, though an unreviewed duplicate is folded into it."""
     from collections import defaultdict as _dd
+    _fold_republished(visible, out)
     # A loan already folded under its lender's name takes the borrower the folded report named.
     stored = existing or {}
     for folded in stored.values():

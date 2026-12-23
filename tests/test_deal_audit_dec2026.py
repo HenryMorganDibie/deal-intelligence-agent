@@ -292,3 +292,50 @@ def test_a_government_handover_of_a_hospital_to_a_university_is_not_a_deal():
     assert "excluded" in review(d)
     ok = {**d, "target": "Acme Hospitals", "headline": "Acme Group acquires Acme Hospitals for $20 million", "amount_usd": 2e7}
     assert "excluded" not in (review(ok) or {})
+
+
+def test_a_nationality_or_amount_word_is_not_a_buyer():
+    from src.engines.deal_quality import review
+    d = {"deal_type": "debt_financing", "target": "Sidian Bank", "buyer": "Dutch", "investors": ["Dutch"], "country": "KE",
+         "sector": "banking", "amount_usd": 2e7, "announced": "2024-01-01", "headline": "Kenya's Sidian Bank receives $20m loan from Dutch lender"}
+    fixed = review(d)
+    assert fixed["buyer"] is None and fixed["investors"] == []
+    m = {"deal_type": "acquisition", "target": "Habari", "buyer": "Million", "country": "TZ", "sector": "telecom",
+         "announced": "2024-01-01", "headline": "Mawingu Secures $15 Million to Acquire Tanzanian ISP Habari"}
+    assert review(m)["buyer"] is None
+
+
+
+
+def test_a_company_that_invests_shows_its_head_office_and_is_not_marked_inferred():
+    from src.engines import investors
+    deals = [{"id": "a", "deal_type": "acquisition", "buyer": "MTN", "target": "Ayoba", "announced": "2024-01-01",
+              "country": "ZA", "sector": "tech", "headline": "MTN buys Ayoba"}]
+    p = investors.profile(deals, "MTN")
+    assert p["hq"] == "Johannesburg, South Africa" and p["type"] == "corporate" and p["type_inferred"] is False
+    assert investors.company_home("Hyperion Orange") is None
+
+
+def test_executive_pay_is_not_a_deal():
+    from src.engines.deal_quality import review
+    d = {"deal_type": "equity_funding", "target": "MTN South Africa", "country": "ZA", "sector": "telecom",
+         "announced": "2026-04-29", "headline": "MTN South Africa CEO receives R18 million pay package"}
+    assert "excluded" in review(d)
+
+
+def test_a_deal_with_no_country_takes_its_target_companys_home():
+    from src.engines.deal_quality import review
+    d = {"deal_type": "acquisition", "target": "MTN", "buyer": "Mastercard", "country": None, "sector": "fintech",
+         "announced": "2023-08-14", "headline": "Mastercard to buy stake in MTN's $5.2B fintech business"}
+    assert review(d)["country"] == "ZA"
+
+
+def test_one_article_stored_under_two_dates_is_folded_into_the_earliest():
+    from src import hosted_market
+    a = {"id": "old", "announced": "2020-12-25", "deal_type": "acquisition", "target": "MTN", "buyer": "Ascent Capital",
+         "headline": "Ascent Capital buys stake in Ugandan-based MTN agency"}
+    b = {**a, "id": "new", "announced": "2026-06-04", "deal_type": "equity_funding"}
+    c = {**a, "id": "new2", "announced": "2026-06-04"}
+    out: dict = {}
+    hosted_market._fold_republished([a, b, c], out)
+    assert out == {"new2": {**c, "merged_into": "old"}}
