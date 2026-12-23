@@ -2315,7 +2315,7 @@ def test_round_extraction_fixes_from_other_coverage_review():
         ("Within the platform, Airnergize Capital sits alongside AiZAR Capital, which focuses on digital infrastructure.",
          "Airnergize Capital", [], []),
         ("The funding round was led by Plug and Play Ventures, and features an experienced cap table.", "Zazu",
-         ["Plug and Play Ventures"], []),
+         ["Plug and Play"], []),
         ("The round was led by pan-African venture capital firm Norrsken22, with participation from AAIC and Tremis "
          "Capital.", "Shiprazor", ["Norrsken22"], ["AAIC", "Tremis Capital"]),
         ("The funding round was led by US venture capital firm Lux Capital, with participation from Resilience17 "

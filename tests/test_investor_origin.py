@@ -97,27 +97,27 @@ def test_descriptions_in_sentences_place_investors():
 
 def test_stored_countries_win_and_none_means_no_single_country():
     try:
-        io.use_homes([{"name_key": io.name_key("Madica"), "country": "KE"},
+        io.use_homes([{"name_key": io.name_key("Zorvex Capital"), "country": "KE"},
                       {"name_key": io.name_key("British International Investment"), "country": None}])
-        assert io.deal_investor_countries(deal("Madica backs Acme", investors=["Madica"])) == {"KE"}
+        assert io.deal_investor_countries(deal("Zorvex Capital backs Acme", investors=["Zorvex Capital"])) == {"KE"}
         bii = deal("BII backs Acme", buyer="British International Investment")
         assert io.deal_investor_countries(bii) == set()
-        assert all(r["name"] != "Madica" for r in io.unplaced_investors([deal("Madica backs Beta", investors=["Madica"])]))
+        assert all(r["name"] != "Zorvex Capital" for r in io.unplaced_investors([deal("Zorvex Capital backs Beta", investors=["Zorvex Capital"])]))
     finally:
         io.use_homes([])
 
 
 def test_article_reader_records_only_unambiguous_descriptions():
-    page = "<html><body><p>The round was led by Madica, a Nairobi-based investment programme. Acme will expand.</p></body></html>"
+    page = "<html><body><p>The round was led by Zorvex Capital, a Nairobi-based investment programme. Acme will expand.</p></body></html>"
     mixed = "<p>Saviu, a Paris-based fund, led. Saviu, an Abidjan-based fund, joined.</p>"
-    deals = [{**deal("Acme raises $2m", investors=["Madica"]), "sources": [{"url": "https://news.google.com/rss/articles/x"},
+    deals = [{**deal("Acme raises $2m", investors=["Zorvex Capital"]), "sources": [{"url": "https://news.google.com/rss/articles/x"},
                                                                           {"url": "https://example.com/a"}]},
              {**deal("Beta raises $1m", investors=["Saviu"], target="Beta"), "sources": [{"url": "https://example.com/b"}]}]
     fetched, recorded = [], []
     pages = {"https://example.com/a": page, "https://example.com/b": mixed}
     result = io.read_articles(deals, lambda u: fetched.append(u) or pages.get(u), lambda *a: recorded.append(a))
     assert fetched == ["https://news.google.com/rss/articles/x", "https://example.com/a", "https://example.com/b"]
-    assert [(r[1], r[2]) for r in recorded] == [("Madica", "KE")]                  # conflicting Saviu left to the owner
+    assert [(r[1], r[2]) for r in recorded] == [("Zorvex Capital", "KE")]                  # conflicting Saviu left to the owner
     assert "Nairobi-based" in recorded[0][3] and result == {"fetched": 3, "recorded": 1}
 
 
