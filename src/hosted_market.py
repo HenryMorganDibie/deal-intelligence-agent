@@ -1162,9 +1162,11 @@ async def investor_fit(sector: Optional[str] = None, country: Optional[str] = No
 async def founder_programmes() -> dict:
     """Grants, accelerators and prizes open to African founders, from each programme's own pages."""
     from src.engines import founder_programmes as fp
-    return {"programmes": fp.all_programmes(),
+    return {"programmes": fp.all_with_review(),
             "note": "Described from each programme's own pages on the date shown. Deadlines and whether a call is "
-                    "open are not recorded because they change: check the programme's page before you apply."}
+                    "open are not recorded because they change: check the programme's page before you apply. Each page is read "
+                    "weekly; an entry whose page changed, or that was last reviewed over 60 days ago, is marked as "
+                    "being re-verified."}
 
 
 @router.get("/api/investors/{name}")

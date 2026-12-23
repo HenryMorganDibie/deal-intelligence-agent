@@ -27,3 +27,12 @@ _PROGRAMMES = _load()
 def all_programmes() -> list[dict]:
     """Every curated programme, as copies."""
     return [{**p, "sources": [dict(s) for s in p["sources"]]} for p in _PROGRAMMES]
+
+
+def all_with_review(today: str | None = None) -> list[dict]:
+    """Every programme with its freshness: entries that are due a re-check or whose page changed go last."""
+    from src.engines import founder_programme_checks as checks
+
+    stored = checks.load()
+    rows = [{**p, "review": checks.review_state(p, stored, today)} for p in all_programmes()]
+    return sorted(rows, key=lambda r: r["review"]["state"] == "reverify")

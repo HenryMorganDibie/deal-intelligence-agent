@@ -120,3 +120,44 @@ def test_new_mandate_batch_resolves_by_name_and_alias():
     assert investor_mandates.get("Acumen Fund")["name"] == "Acumen"
     assert investor_mandates.get("Ingressive Capital")["approach"]["route"] == "pitch_form"
     assert investor_mandates.get("Endeavor Catalyst")["approach"]["route"] == "not_stated"
+
+
+def test_founder_programme_checks_classify_pages_and_flag_reviews():
+    from src.engines import founder_programme_checks as c
+
+    body = "<html><head><title>x</title><script>var a=1</script></head><body>" + ("Apply for the programme today. " * 30) + "</body></html>"
+    ok = c.classify("https://www.example.org/a", 200, "https://example.org/a", body)
+    assert ok["status"] == "ok" and ok["chars"] > 400
+    assert "var a" not in c.visible_text(body)
+    assert c.classify("https://example.org/a", 403, None, "")["status"] == "blocked"
+    assert c.classify("https://example.org/a", 200, None, "<html>Just a moment</html>")["status"] == "blocked"
+    assert c.classify("https://example.org/a", 404, None, "")["status"] == "gone"
+    assert c.classify("https://example.org/a", None, None, "")["status"] == "unreachable"
+    assert c.classify("https://example.org/a", 200, "https://other.com/a", body)["status"] == "moved"
+
+    first = c.record(None, ok, "2026-12-01")
+    assert first["baseline"] == first["fingerprint"] and "changed_on" not in first
+    altered = {**ok, "fingerprint": "different"}
+    second = c.record(first, altered, "2026-12-08")
+    assert second["changed_on"] == "2026-12-08"
+    assert c.record(second, altered, "2026-12-15")["changed_on"] == "2026-12-08"      # kept until accepted
+    assert c.record(second, ok, "2026-12-15").get("changed_on") is None
+    checks = {"https://u.org/p": dict(second)}
+    assert c.accept(checks, "https://u.org/p", "2026-12-16") and "changed_on" not in checks["https://u.org/p"]
+
+    programme = {"checked_on": "2026-12-01", "url": "https://u.org/p", "sources": [{"url": "https://u.org/p"}]}
+    assert c.review_state(programme, {}, "2026-12-20")["state"] == "current"
+    old = c.review_state(programme, {}, "2027-03-01")
+    assert old["state"] == "reverify" and "days ago" in old["reasons"][0]
+    changed = c.review_state(programme, {"https://u.org/p": second}, "2026-12-20")
+    assert changed["state"] == "reverify" and "changed" in changed["reasons"][0]
+    gone = c.review_state(programme, {"https://u.org/p": {"status": "gone", "last_read": "2026-12-20"}}, "2026-12-20")
+    assert gone["state"] == "reverify"
+
+
+def test_founder_programmes_endpoint_orders_entries_due_a_recheck_last():
+    from src.engines import founder_programmes as fp
+
+    rows = fp.all_with_review("2027-06-01")                 # every entry is more than 60 days old
+    assert rows and all(r["review"]["state"] == "reverify" for r in rows)
+    assert all(r["review"]["state"] == "current" for r in fp.all_with_review("2026-12-23"))
