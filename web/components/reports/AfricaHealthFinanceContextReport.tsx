@@ -45,7 +45,8 @@ function slug(text: string) {
 }
 
 function Table({ rows, right, header }: { rows: string[][]; right: number[]; header: boolean }) {
-  const [head, ...body] = header ? rows : [null, ...rows];
+  const head: string[] | null = header ? (rows[0] ?? null) : null;
+  const body = header ? rows.slice(1) : rows;
   const cols = rows[0]?.length ?? 0;
   const wide = cols >= 6;
   return (
