@@ -221,3 +221,17 @@ def test_an_investor_name_run_into_the_next_clause_is_cut_at_the_dash():
     assert review(deal)["investors"] == ["Accion Venture Lab", "Zedcrest Capital", "China\u2013Africa Development Fund"]
     clean = {**deal, "investors": ["Accion Venture Lab", "Zedcrest Capital"]}
     assert review(clean) is None
+
+
+def test_unclean_investor_names_are_dropped_by_the_quality_review():
+    from src.engines.deal_quality import review
+    deal = {"deal_type": "equity_funding", "headline": "Acme raises $3M seed round", "target": "Acme",
+            "investors": ["European Bank for Reconstruction", "Development", "QED", "QED Investors", "Octerra Capital", "EIB"],
+            "lead_investors": ["QED"],
+            "investor_evidence": [{"name": "EIB", "role": "participant", "method": "model",
+                                   "sentence": "The package comprises a $380m loan from the EIB."},
+                                  {"name": "Octerra Capital", "role": "participant", "method": "model",
+                                   "sentence": "Acme added $1 million in new money from Octerra Capital in its round."}]}
+    fixed = review(deal)
+    assert fixed["investors"] == ["European Bank for Reconstruction", "QED Investors", "Octerra Capital"]
+    assert fixed["lead_investors"] == []

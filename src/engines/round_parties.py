@@ -246,6 +246,10 @@ def extract(text: str, target: str, deal_year: Optional[int] = None, strict: boo
 
 
 MODEL_READ_CHARS = 7000
+# A loan, grant or guarantee is not an equity investor: "a $380m loan from the EIB and a $90m grant from the European
+# Commission" names lenders and funders, not investors in the round.
+DEBT_SENTENCE = re.compile(r"(?i)\b(?:loans?|credit\s+(?:facility|line)|grants?|overdraft|lend(?:s|ing|ers?)|debt|"
+                           r"bonds?|guarantees?|securiti[sz]ation|financing\s+facility)\b")
 _MODEL_SYSTEM = (
     "You read one news article about a company's funding round and list the investors that took part in THAT round "
     "(the round the headline reports). For each investor give its name, its role (\"lead\" or \"participant\") and "
@@ -294,17 +298,26 @@ def read_with_model(text: str, target: str, deal_year: Optional[int] = None, hea
             continue                                    # not a sentence of the article, or it does not name the investor
         if not _ROUND_WORDS.search(host) or _OTHER_ROUND.search(host):
             continue
+        if DEBT_SENTENCE.search(host) and not re.search(r"(?i)\bequity\b", host):
+            continue                                    # a lender or grant-maker, not an investor in the round
         years = {int(y) for y in re.findall(r"\b(20\d{2})\b", host)}
         if deal_year and years and deal_year not in years:
             continue
         if strict and first_word and first_word not in inv.normalise_name(host):
             continue                                    # a report found by search may be about another company
         role = "lead" if str(item.get("role")).lower() == "lead" else "participant"
-        for name in _names(item["name"].strip(), target):
-            if name in lead or name in participants:
-                continue
-            (lead if role == "lead" else participants).append(name)
-            evidence.append({"name": name, "role": role, "sentence": host[:400], "method": "model"})
+        name = item["name"].strip(" ,.;:")
+        # One name per item, as the model gives it: splitting on "and" cuts "European Bank for Reconstruction and
+        # Development" in two. A name the sentence continues ("Nyle Investment" in "Nyle Investment Group") is cut short.
+        if not name or len(name.split()) > 7 or not name[0].isupper() or name == target:
+            continue
+        at = host.lower().find(name.lower())
+        if re.match(r"\s+[A-Z]", host[at + len(name):]):
+            continue
+        if name in lead or name in participants:
+            continue
+        (lead if role == "lead" else participants).append(name)
+        evidence.append({"name": name, "role": role, "sentence": host[:400], "method": "model"})
     if len(lead) > MAX_LEADS:
         participants, lead = lead + participants, []
         evidence = [{**e, "role": "participant"} for e in evidence]

@@ -2676,3 +2676,17 @@ def test_enrich_uses_the_model_reader_only_when_given_one_and_only_where_the_pat
     rp.enrich(deal, None, fetch=lambda i: {"content_status": "article_text_retrieved", "content_text": text},
               search=lambda d, c, t: [], read=read)
     assert reads == []
+
+
+def test_the_model_reader_keeps_a_name_whole_and_skips_lenders_and_cut_short_names():
+    from src.engines import round_parties as rp
+    text = ("The European Bank for Reconstruction and Development (EBRD) made an equity investment in Acme. "
+            "Nyle Investment Group invested in the round for Acme. "
+            "Acme also took a $380m loan from the European Investment Bank as part of the financing round.")
+    items = [
+        {"name": "European Bank for Reconstruction and Development", "role": "participant", "sentence": "The European Bank for Reconstruction and Development (EBRD) made an equity investment in Acme."},
+        {"name": "Nyle Investment", "role": "lead", "sentence": "Nyle Investment Group invested in the round for Acme."},
+        {"name": "European Investment Bank", "role": "participant", "sentence": "Acme also took a $380m loan from the European Investment Bank as part of the financing round."},
+    ]
+    out = rp.read_with_model(text, "Acme", None, call=_model_says(items))
+    assert out["participants"] == ["European Bank for Reconstruction and Development"] and out["lead"] == []

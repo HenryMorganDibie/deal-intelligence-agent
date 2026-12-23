@@ -365,9 +365,34 @@ def review(deal: dict) -> Optional[dict]:
             and re.search(r"(?i)\b(?:investment|expansion)\b", h) \
             and not re.search(r"(?i)\b(?:financ\w*|loan|credit|lève|raises?|secures?|bonds?)\b", h):
         return _excluded("spending on an asset, not a transaction")
-    # A name an earlier reader ran into the next clause ("Zedcrest Capital\u2014also") is cut at the dash.
+    # Investor names an earlier reader left unclean: a name run into the next clause ("Zedcrest Capital\u2014also") is
+    # cut at the dash; a fragment ("Development"), a name another entry extends ("QED" beside "QED Investors") and
+    # an investor whose only evidence is a loan or grant sentence read by the model are dropped.
     names = deal.get("investors")
-    if isinstance(names, list) and any(isinstance(n, str) and "\u2014" in n for n in names):
-        cleaned = [n.split("\u2014")[0].strip() for n in names if isinstance(n, str)]
-        fix["investors"] = [n for n in dict.fromkeys(cleaned) if n]
+    if isinstance(names, list) and names:
+        fixed = _clean_investor_names(names, deal.get("investor_evidence"))
+        if fixed != names:
+            fix["investors"] = fixed
+            if isinstance(deal.get("lead_investors"), list):
+                leads = [n for n in deal["lead_investors"] if n in fixed]
+                if leads != deal["lead_investors"]:
+                    fix["lead_investors"] = leads
     return fix or None
+
+
+_FRAGMENTS = {"development", "capital", "ventures", "fund", "funds", "bank", "partners", "investors", "group",
+              "holdings", "management", "finance", "investment", "investments"}
+
+
+def _clean_investor_names(names: list, evidence) -> list:
+    from src.engines.round_parties import DEBT_SENTENCE
+    cleaned = [n.split("\u2014")[0].strip() for n in names if isinstance(n, str)]
+    debt_only = set()
+    for n in cleaned:
+        ev = [e for e in (evidence or []) if isinstance(e, dict) and e.get("name") == n]
+        if ev and all(e.get("method") == "model" and DEBT_SENTENCE.search(e.get("sentence") or "")
+                      and not re.search(r"(?i)\bequity\b", e.get("sentence") or "") for e in ev):
+            debt_only.add(n)
+    cleaned = [n for n in dict.fromkeys(cleaned) if n and n.lower() not in _FRAGMENTS and n not in debt_only]
+    return [n for n in cleaned
+            if not any(o != n and o.lower().startswith(n.lower() + " ") for o in cleaned)]
