@@ -5003,6 +5003,78 @@
     "paramus": {
       "name": "Paramus",
       "kind": "organization"
+    },
+    "maroc telecom": {
+      "name": "Maroc Telecom",
+      "kind": "organization"
+    },
+    "francophone africa soc operator dataprotect": {
+      "name": "Francophone Africa SOC Operator Dataprotect",
+      "kind": "organization"
+    },
+    "stabyl": {
+      "name": "Stabyl",
+      "kind": "organization"
+    },
+    "lighthouse fx": {
+      "name": "Lighthouse FX",
+      "kind": "organization"
+    },
+    "shroders": {
+      "name": "Shroders",
+      "kind": "organization"
+    },
+    "blueorchard": {
+      "name": "Blueorchard",
+      "kind": "organization"
+    },
+    "strides pharma": {
+      "name": "Strides Pharma",
+      "kind": "organization"
+    },
+    "sandoz": {
+      "name": "Sandoz",
+      "kind": "organization"
+    },
+    "kcb group plc": {
+      "name": "KCB Group PLC",
+      "kind": "organization"
+    },
+    "len blavatnik": {
+      "name": "Len Blavatnik",
+      "kind": "organization"
+    },
+    "cnbc": {
+      "name": "CNBC",
+      "kind": "organization"
+    },
+    "mslgroup poised": {
+      "name": "MSLGroup Poised",
+      "kind": "organization"
+    },
+    "epic communications": {
+      "name": "Epic Communications",
+      "kind": "organization"
+    },
+    "dataprotect": {
+      "name": "Dataprotect",
+      "kind": "organization"
+    },
+    "cybers curit maroc telecom": {
+      "name": "Cybersécurité. Maroc Telecom",
+      "kind": "organization"
+    },
+    "ooni": {
+      "name": "Ooni",
+      "kind": "organization"
+    },
+    "global push to turn nigeria into gold gemstone investment hub": {
+      "name": "global push to turn Nigeria into gold, gemstone investment hub",
+      "kind": "organization"
+    },
+    "edo": {
+      "name": "Edo",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -17187,6 +17259,11 @@
           "title": "Nexamont Acquires 21.4% Interest In Royal Exchange",
           "publisher": "MarketForces Africa",
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQbjh2ZDQ2VFMyQUhZdDNtcU5LeEdRdEZySklyV1pUYlVUNnMxYUhpNkEyWTczLU5KNmhhY21tQlZoQ213YVhUbDlRV001Y19YRXRkdzlmTk5wZ2VvSFhaMnVnUE9fRGNlclR1WG5kdFBXRTB3TlVsQWtFVThXd1NxUlRn?oc=5"
+        },
+        {
+          "title": "Nexamont acquires 21.4% stake in Royal Exchange",
+          "publisher": "Realnews Magazine",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWmFwTkx2eElnbjNLV3J1Ri1JajFGdllwbUtMdVRYOVpsc3RYaER6WXJoMzVDZWV4VFFKNzJPb2J4U3pPQVh2dG1OTGZqbDVDY1VGS3lQSk5ONzBXdXl5eGN2UXBLSVlnSmZPb3p3c29kR1Z4Q3ZWckRZaHhGQWg3WGRR?oc=5"
         }
       ]
     },
@@ -17505,6 +17582,11 @@
           "title": "HH Capital acquires 35.94% stake in Transcorp",
           "publisher": "Punch Newspapers",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9TdFBTbmRmdWVsMFlJLUR2OV80RzlWLVRXaFRVTmVNdW9FX3VWejRacDYzb3c4blNsT3ZpMXE0djNjZ3I4STJfOUMtMHhlTGJMc1c2Yl84VXV1dnZQNHpWczJBT2dfZUs4LW9EcGZRQ05BVkE?oc=5"
+        },
+        {
+          "title": "HH Capital Acquires 35.94% Stake in Transcorp, Announces Tender Offer",
+          "publisher": "Techeconomy",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNYmhkN3R0SXd5WHhVMi14NGtvQ2xQTTkxeS1RODd3NjhaRW1kZm9MQmxSMjFfWUtnVWRBaVptamVTWXMzZk16bHJrOWpkUDZZdHNwLTZoWW9fTk1Nd0xMclhjQlpzU1JHUVZDTG9LdmNUOE9Fc2JjZm10ZTBvS3lFMy1KMkFVZGxfLWxuM3l1NXhTYVVj?oc=5"
         }
       ]
     },
@@ -18509,6 +18591,11 @@
           "title": "Pika Insights bought by Omni to track informal shop sales",
           "publisher": "DNE Africa",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5ubkdOMGFMSzQtclFFdUpSazhFeDMxWDRMbmpXVkJjSjRlRkJ0WlFNMXk3akt0SWdMdzJhMTZYbEZzeG1NTHZSb00xNVpZd2xnYWM4TnFRN0JCcWFpczBSMkNJTVhwRmI1NEFFSGJxZVNDXzA?oc=5"
+        },
+        {
+          "title": "Omni Buys Pika Insights to Reach Sales Data From Informal Retailers",
+          "publisher": "Tech In Africa",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVlpJSVB2RlVvUEN1a3BWUE1qWjhUeTlQQldhdDZib3RYUEVqYXlQSkg4YWdjME9td1JLdURqdU5oS1VRRldBeGs2WE5LS19FWjYwX09pSHE5Um5pZXV0V0JKMUtiSnBmY1Z4eWN0Tjk2eW45WGlDY0VGWmRsQnRRVklRUTZzV0VUTmJ0aEFITG15MWVZLWwwYXg1MDU0QQ?oc=5"
         }
       ]
     },
@@ -18523,6 +18610,11 @@
           "title": "OmniRetail Acquires Pika Insights as Africa’s Retail-Tech Consolidation Accelerates",
           "publisher": "Launch Base Africa",
           "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcVhUZHlXR2k1d2hTZnNLd3J0QkxqdVJkVkNRMFZqZFNoN0ZqY0RSUFV5U0RRenl2RWxTTG1CdElWUG9Eb1l5dEJpT3NfSDZhdWhPSFFRMXJDZDg2X2l5TVRIT3g4a01MWDI1UXZOZG83YnpZNEZJNnVUOE82cXpzM3pydGhybzlpSnczWVFJWWpTTW5RWklReHVRTEQyOTFRUEpjN3ZobmVFQnJ0Q0MzcEVPek5NOE96aGliTEdCdVA?oc=5"
+        },
+        {
+          "title": "OmniRetail Acquires Pika Insights as Africa’s Retail-Tech Consolidation Accelerates",
+          "publisher": "Launch Base Africa",
+          "url": "https://launchbaseafrica.com/2026/12/21/omniretail-acquires-pika-insights-as-africas-retail-tech-consolidation-accelerates/?utm_source=rss&utm_medium=rss&utm_campaign=omniretail-acquires-pika-insights-as-africas-retail-tech-consolidation-accelerates"
         }
       ]
     },
@@ -18646,6 +18738,21 @@
           "title": "KCB Acquires Stake in Pesapal to Expand Digital Payments Across Africa",
           "publisher": "Techeconomy",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE91alpaSHRIMkNVRWhXM2JpSVktM3l1dGc0VFluUmFwY1J4SEJsWHRGRkFlR2RUakJrX19LTi1Sb1RXQkg4S1F2LUdiMExUM0h3UnFuQkR6Zm5OOGtmd3FFSjJB?oc=5"
+        },
+        {
+          "title": "KCB completes acquisition of minority stake in Pesapal to expand digital payments",
+          "publisher": "Nairametrics",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWDdwa3hDSFEzYWdGUXRQQWNFYUM1SnUzdUR4WjRYTWhaa3RWZlJnNVBqaGtKMWg4TGhFNnV0b0t6ZmpMSVFyTXhqMTZyVTJNQmNEcmJSckgyNWtZaWcwdU9YQkduQ3BnbzJ0VlcxZGVSM1FaMzJvRUVUSXZBR0hZUzZDbTJNaGNfYTZOc05KVk9jMTNNNjdyU0VUYlR4eU1Jb0RtTnhQVDBCcFBlUFpVbV9fREx5SXNvdVE?oc=5"
+        },
+        {
+          "title": "KCB completes acquisition of 22.2pc stake in Pesapal",
+          "publisher": "Bizna Kenya",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBBQjBRODl0ZFpocWtVdFVsdlEwZ2UxSGlaUW15N1RKc3JMMDN0TVdCRVBENlZfeW5SWHVHUExod1JhdjhMNHRUUG1YWmVqbHk4ZjJGb1hZd09Cb192MzZfOVRiLVRfbXlKNGNkQV9aYU9haVk3dFJnZg?oc=5"
+        },
+        {
+          "title": "KCB Acquires 22.2% of Pesapal in Regional Fintech Push",
+          "publisher": "Serrari Group",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOcTBRN2hqUHY4T3lLaWJmWkdxTEREY19kM2RkNEI5Uk5LdE1UXzg2a0NoUV81X0hENklkYjdGXzJzdVRzTWk0TjlsYmZNSWQzZF95RmgwVXJaRm9qZWVGM2k3eFVxV3BGOGJVcUJ5akpKZG9waENLQ0RlamNhR3lCQUFoLWYydw?oc=5"
         }
       ]
     },
@@ -18679,6 +18786,11 @@
           "title": "EBRD invests EGP 15 billion in QNB Egypt sustainability bonds",
           "publisher": "EBRD",
           "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQd1gzcG9OSXlfdHVNRzJsTTNOTWNFWkg2Yml0T1hUcDhGb19vY3RWVXZuSzM4QkVrUk9XVGtEUndlSHVYRldUN01aYjdNSUFXaEVTdXVxOVhLUVlRcUM4dUk1cWFYYzZlU0ZOM3VvRW9XRVNSbTBGdlZEdXhQeVEwZHlMUnZpOUxaX2lXb3F0S2tocGUwQmlCc0RhTE9ORFdoNmNIZHU5SnNsVzJvMjU4NThzVUZVcGZGLVE?oc=5"
+        },
+        {
+          "title": "EBRD invests EGP 15 billion in QNB Egypt sustainability bonds",
+          "publisher": "Frontier Africa Reports",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdnVzbjdKcHl3RXpNSl9Ha2xySDVPN2JMQVlYRkp4MW03OWNLQVlZSkctMktmak10X2tadGJHX3RQYU5yMTZRODl3Y3Jod1Q2MG5lekFKS0VGWjcyYWcwX3ZXSHIwX3gxb08tTkJWdFJlcDBGejlpeU5Qd1hkVi0yci16VHFDUDlPLVE?oc=5"
         }
       ]
     },
@@ -18875,6 +18987,11 @@
           "title": "Blaaiz Acquires Knit to Strengthen Payments, Settlement Infrastructure",
           "publisher": "Business Post Nigeria",
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSVBSVV9NQ0pkWHpaNEUxM1ZNZ1hLaHhsMDdfZVg5ejNTSmcwdVd1QjgwQTRQRktESFFSREZVLXNraWNFa2dVV3ZOcTRGSU1Zdy1vNzBLakd0bDU4N19KOVl0VUFlRnNlYjdGcEJFVzRrWDdETTZtbVpYekhBRXBwZk9Eb0ZvMWlvSU5RV2RTdEpxYjZQTFlEa0VwU01nWkRXeFZ1dQ?oc=5"
+        },
+        {
+          "title": "Blaaiz Acquires Toronto’s Knit to Bring Stablecoin Infrastructure In-House",
+          "publisher": "Tech In Africa",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQd2l0WlRlQU40bFZlbXBrcW54eFpWdmRYOXVZd3RUVE1tNERicDNwSzJVWmp5WjRRUW94YXVINTFTWkE3d0tnWW8wM01xcGUxSUFhX1JONENDY3p3cXhxUWNJMjBGVFJnTG1jMjRlN2lhdUJaWlh0MzF6eWsyZnhLSjU4STZSV1hScXMzOGZYVmtEZEFlZzN1dDhPUGJpVGk1ZFJjVE93?oc=5"
         }
       ]
     },
@@ -18905,7 +19022,195 @@
           "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQY2xyTE56TVN6VE5kd1E2ZDBkTEhWQTJ5NlV4NXhuZUlyWkdNQXRPaEhXb1V3M005UHVudEFjc1dlakl0dThuNl9mOHNOUjMwLVRhT2FCcWVOaTVfaFZ5bTA0MTJQLWRhMGNtYVp1ODMtMU1ENUVMUGY2LTh1dGlJNkExeS1CZmhvc0U4UGx0WHNXdldM?oc=5"
         }
       ]
+    },
+    "eb202ef524e734cf24e1": {
+      "id": "eb202ef524e734cf24e1",
+      "from": "maroc telecom",
+      "to": "francophone africa soc operator dataprotect",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "Maroc Telecom to Buy Francophone Africa SOC Operator Dataprotect",
+          "publisher": "Launch Base Africa",
+          "url": "https://launchbaseafrica.com/2026/12/23/maroc-telecom-to-buy-francophone-africa-soc-operator-dataprotect/?utm_source=rss&utm_medium=rss&utm_campaign=maroc-telecom-to-buy-francophone-africa-soc-operator-dataprotect"
+        }
+      ]
+    },
+    "83d726aa17153bad241a": {
+      "id": "83d726aa17153bad241a",
+      "from": "stabyl",
+      "to": "lighthouse fx",
+      "type": "acquisition",
+      "first_seen": "2026-12-22",
+      "sources": [
+        {
+          "title": "Stabyl buys London-based two-person payments firm, Lighthouse FX",
+          "publisher": "Benjamindada",
+          "url": "https://thecondia.com/stabyl-buys-london-based-two-person-payments-firm-lighthouse-fx/"
+        }
+      ]
+    },
+    "455624e8f7e96b550ef9": {
+      "id": "455624e8f7e96b550ef9",
+      "from": "shroders",
+      "to": "blueorchard",
+      "type": "acquisition",
+      "first_seen": "2026-12-22",
+      "sources": [
+        {
+          "title": "Impact Links: Morgan Stanley Impact Quotient; Shroders Acquires Blueorchard; Morning Star Sustainable Fund Data; Africa Lags In Sdgs Progress; Forest Sector Roadmap; Climate Change And The Global Economy; Sea Rise Threatens 800,000 U.S. Homes.",
+          "publisher": "Legal 500",
+          "url": "https://news.google.com/rss/articles/CBMiugNBVV95cUxOWlhlTEhhaUE3bFJ1QkkxX3R4aVpBd3hoMGpfYnJNZjlqUGZ4UUt1X1EtMjducF9GSUhzUlUydllWdjZmVENnZ245czB6eG9lTFkyWFFkRGhKaHFpOWdOZm84M19fRHB6cFJONmZ3dWZyWnd6OUNHTzhSbHJiSnNfTE56TExYWTdFcWNXcUUxaWFNb1hreXBrVzZ1WHZwbkhYbkhjeFRhekdrVHppWnhlZ3JwNjM5blZZcEVwWUVraGRNd0FnbVRqT2R1Nk1FdTRBNHZXeEtwcUg5VkNmbDllRS0tckNTWmZJVFpUNHBMTmExekk5UnhWVEV1RlhuclFjbncya011M1JhZmVCYXNsR0tCMHltUUhrTEV0QkZFVXNNT2dLZkJJVFM5cG1GU2JKQ21Ja2Fxa3U2dWh3elF1MWZzV3hzbGlQWGxBNjZmeXc4ZFlwbXNTS1VsTWpUUTJpRVd4ZHY3TFR2YnJ5ZWkwNUpzcGRzS0F5R1hsRlItWEQ2YlZNZ3Fmd2hPYlpBSHVINDJRbi1WTG0wWkZvc3NJc3pLQVROZDZmUERaeW9ELTBMV2dzc2VadENn?oc=5"
+        }
+      ]
+    },
+    "42e9c97a3d8d8809133c": {
+      "id": "42e9c97a3d8d8809133c",
+      "from": "african development bank",
+      "to": "expand electricity access",
+      "type": "debt_financing",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "African Development Bank Approves 400 Million Dollar Loan to Expand Electricity Access in Nigeria",
+          "publisher": "The Daily Scrum News",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOamliWGdJUElUaHBBV0pQbWNzOXdkeDNSN0hYZDVIeWZIZmUwQldvUnpCX1lFUmVSaXR4b0RadXVvdXZ1Z3ZpREJkRktJak9LWm52cGtVZXlCTW9LdW95VHRfMDdNU3lWYnYzajR5WWFQYlRBWF9YbFBFdGNiSk5OVHBSdFJrQlRBTWlVMElyRUROWHEyVTA0U29TNHlUOXpNeUw1R05FY2xPYmdpdVplMnp2eHZTcnpzbFhwa19VRnVFWVYxYkRMSWdvX2E?oc=5"
+        }
+      ]
+    },
+    "5af8376a670df2394915": {
+      "id": "5af8376a670df2394915",
+      "from": "strides pharma",
+      "to": "sandoz",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "Strides Pharma completes acquisition of Sandoz branded generics portfolio in Sub-Saharan Africa",
+          "publisher": "Express Pharma",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUzZUWTJYbDBsa0xJUG9vM1V3eXA3bzR1NGF5V1dEanZDdkotQjdCa2p3Um1QT29SQURHUUF4RjMtRkZoTFdkSG1ieTBBRVRVdEJwLTZqbjNGX3pOVFBnUFppUnAtQ3lvQWl1LXZHNUdKSktQVmNlS1gwdlgyVllFZzVhdXNMUzJGZmlYeUxtX2J6NDNxZUZZNXdfWE94MG1mZEk5ZUpUbHFOczJrX3ZrNGxmV0pKSFZRZVBMMkpEUS1MLVE?oc=5"
+        }
+      ]
+    },
+    "92b7c6ffb54b56804217": {
+      "id": "92b7c6ffb54b56804217",
+      "from": "kcb group plc",
+      "to": "pesapal",
+      "type": "acquisition",
+      "first_seen": "2026-12-22",
+      "sources": [
+        {
+          "title": "KCB Group PLC completes acquisition of PesaPal stake| The New Times",
+          "publisher": "The New Times",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPMUFoeUg0QmI0VGl6MktJN1J1TExCUlp6bUxzLXFYTnVleFhkQnZKUmZ5dElrSXJKb2xuVUJBY2RDRjEwOHhHb1VlSk9GMWdaQ1J1dmdpSXpGYzlyekp0bXhWb2hGaTJWZWhmYVA3U1JVR1B3aDBGcjlwSHBfRzJRblVrT25FUnVmZ2RZUDBTZEwxd2dGdXloYXZhZEJFYmFzdnJkOWM1Zk9PTEHSAbABQVVfeXFMTTNMdnNja2wwR3M5SEpWNno0TFRFSVpFbHRXQXdiX2Nya3RVRlg4cUxKYzZDcGY2SHYyUWFKM3BYbDlZRTlwSVlydVpOREVENzJQVEtHOEdNRVFwdTJKQlMzT3luSXZ5bGtYNjZSTTFBUUxjY20xc3RGb3VRa3hxRHhOVjJ6SkphaE1zamFXTjJMYnZRNVJmYzkwd3d5emNUZHBUMUVMV1dMSVByOHZyQW8?oc=5"
+        },
+        {
+          "title": "KCB Group PLC Completes Acquisition of PesaPal Stake",
+          "publisher": "newstrends.co.ke",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTDVmUVQ3eGw3d3g4d3U4d2dLQ1g3SGlsZ1U5S0JydjZyLVlCN0FjWGNVQ3FmUnBrSzIwVGJwaFdGQkNVaUlFYVVsUEJyR21aT29pcU5IQ1pBVS1ESExJb3AtUTFpZEZKTVZPV3Ywcy1LcmZmUU4xdnBSb296R3hQMzNpMXA?oc=5"
+        }
+      ]
+    },
+    "d69a6a729bb27c7ae358": {
+      "id": "d69a6a729bb27c7ae358",
+      "from": "len blavatnik",
+      "to": "cnbc",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "American billionaire Len Blavatnik buys Comcast boss's stake in CNBC owner Versant",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPdzdSMzhIVXM1d01xZ3lPVHBnOXVLQjN6TkdIYjlmQXV4dEV5dkd1WHN4c09sbmFfdjY0ejBESlFOaUh1ZnVLSDc4LVBGX3NjZUFUTWhmZ0t2UEl6b0VtQ09Cb1RNd055c3dKOFpYMVh6bmJocWhkY0lMOEFuanZGVVF2YWt1YWtlcXp2ODA5dlhPTHppa0RkOFNXWERFeUlid05uaVNHejlDc2JJQXNNWDdUd3k3YTFCaTJhV2dQdWdJemc?oc=5"
+        }
+      ]
+    },
+    "551c27e4f1811602fdfc": {
+      "id": "551c27e4f1811602fdfc",
+      "from": "mslgroup poised",
+      "to": "epic communications",
+      "type": "acquisition",
+      "first_seen": "2026-12-22",
+      "sources": [
+        {
+          "title": "MSLGroup Poised To Acquire South Africa’s Epic Communications",
+          "publisher": "Provoke Media",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTjk3QzltbG9Ma1Uwdzc5NFVqTzAxN18zMkpyZUdPYlZvNWlNYXJtWExFYlBWV0dFWHEwWnZ1NVNvY2tHZmZ2TVp2MElyWWRUYVlaT1M4b3NwLWFRcmdJQkFsUFNFR0V0UVoxQmUtdzExT1ZZcnpjQVlJWDA5RWlVN3I0eC1fMHYyYnVpeDRFajBSWTYyNF82VUlKRWlobWc?oc=5"
+        }
+      ]
+    },
+    "8cb5c5923dc59d5ba279": {
+      "id": "8cb5c5923dc59d5ba279",
+      "from": "maroc telecom",
+      "to": "dataprotect",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "Cybersécurité: Maroc Telecom acquiert Dataprotect",
+          "publisher": "H24info",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQR1NoaWJRb05UTUY3ZDY5TXlkSUlHUVMwU3VaUTlLbUROYktqSnZkZzZEQWlPWjVGNV9qZkQ0TEQ4UDNKRUFhVEd4c1F3WG54b0pvZkl3YlI0Zkp4WU1hMm9vUWFfZzk1a0FSUFVOUy1zcThhRVJIaURzZzFWM3Z6LTI5WQ?oc=5"
+        },
+        {
+          "title": "Maroc Telecom acquiert 100% de Dataprotect",
+          "publisher": "laquotidienne.ma",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQck5OOHhoaDZJUVp4MXFBZmpqQVRDTjZJb2dDNU5vZHVZVEF4bHNNLVMzbDYzMGJnZFBITnQ4THVHV2d0U3JpS21YWnlMZko2STVaOGpVU3hUSlpHR1JsaXI4eEZ5ZU14ZGtJSXhwaFNuM0xCa1h0M1JVZEYyLVEzLTN2VTlUR3Y3MVZLdUtaaFREMHkxcWNlTTY2MTNJQk8w?oc=5"
+        },
+        {
+          "title": "Maroc Telecom acquiert Dataprotect et renforce son positionnement dans la cybersécurité",
+          "publisher": "Lebrief",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNcWJ6YVI3N0cyXzBTa3F4OGs1NDB3LU5QNXZPeG1weUhiMVoweW9NcHJadGtNUGRoWWYtTnNPODZ1QmhZUi1uZElmNGNmeUItUDVRS1hnSFdseFQxZ1cwQ0RrNk1vbjNKaHYyOE9lSHQ3QnJ1ekZDLTF4bllMcFdQd2RhSXpDZlBpOE1OOXZGcnQ2cHh2X0twUlpmQVhNTWVHSWswWm5JUTZyRGZYYk9HMkhZU0NlbnlQNFRuSEhR?oc=5"
+        },
+        {
+          "title": "Maroc Telecom acquiert 75 % de Dataprotect et renforce ses activités dans la cybersécurité",
+          "publisher": "Tunisie Haut Debit",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOOWdDRUxCUV9QdmVRd0VKTlJWWjhrTHgwSHFXRlIzYk82V0dUalctbTJmSzZQT19MZVNDS2JaOF9WSE5Ic1YxMFgtTzdhTFo1SkhNM1l2MnRDb2NTOVhCM3JjWUxBcV9SYWJaU3BCY09sUWZrWUNYMGJBR3Q0MWZOaG5neXdneTM2dEpoS1NLdEMxMTRtMDBaVmFHUFNqVjRES1JDeFJqQUdMM19V?oc=5"
+        }
+      ]
+    },
+    "e76ea3f2f0ade4770fc3": {
+      "id": "e76ea3f2f0ade4770fc3",
+      "from": "cybers curit maroc telecom",
+      "to": "dataprotect",
+      "type": "acquisition",
+      "first_seen": "2026-12-22",
+      "sources": [
+        {
+          "title": "Cybersécurité. Maroc Telecom prend le contrôle de Dataprotect | L'observateur",
+          "publisher": "L'observateur",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYy1WU2xmVVBaejZueUNXY3gxY25KUGFCb29jNGF2OVdnaDE1aGJIcHBYTENYSTI4Qk43ZkJYenRNYnh0eENPcmc1ZEFGN1VZWVhsOTIycHo4MTJyNXZTV3ZYVGRJcl9FNWR0MC1yNEF1RWpXYTVJY3prUlkzdmkxVWpWSm96VXNfWEJwbTF5NDUyWjFYVEdCT0ZabUhpQ0wyXzVoaFVtOVJ0bGFnWFkw0gFWQVVfeXFMUGo0VE9XT2x0LUp2d091WDdHdmJUYVpZZHV3QWxsTWhFS1ptUTM5Y1YzLWNBM2ZmRHRBZkVNQndjM2xGMGN0LWFtaFR3TkhJbHp3cUNsZ0E?oc=5"
+        }
+      ]
+    },
+    "6b1a619353bb0c112b2d": {
+      "id": "6b1a619353bb0c112b2d",
+      "from": "ooni",
+      "to": "global push to turn nigeria into gold gemstone investment hub",
+      "type": "equity_funding",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "Ooni backs global push to turn Nigeria into gold, gemstone investment hub",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTVhSSlhYX3U0SmtYOGhZbjhramxQdWpqWmxleV9sRG1SVldPYndZZ01UQk41MG1lZDBINWpFdnpTMnp0c1ZWc0tZQmlRdFZjbzA0eUgxRjUwbkxqNEt5bkViTUdremY3MnpBS0VoZ2xWbGhtNTFZWnRYM1FQYWE3bHI2VXdxNWZ1MEt4QlZIUEVsSXJuV1BCbTdSMG5LNm5KdUMxbERWeldfVVJCcnlwYmtjV3dwMmJ1?oc=5"
+        }
+      ]
+    },
+    "7b53fd7d322d2f4556db": {
+      "id": "7b53fd7d322d2f4556db",
+      "from": "guinness nigeria",
+      "to": "edo",
+      "type": "equity_funding",
+      "first_seen": "2026-12-22",
+      "sources": [
+        {
+          "title": "Guinness Nigeria invests N3bn in Edo",
+          "publisher": "The Nigerian Observer",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRkVvUlRONE9OSGxMTm13WWxBcC1sWGVrM3lwNWdEOVZRLWU4b3VzWlVkOVB5dEFGNmxhbXUtVVFiZ3k4b1c5OHdYZXRPT1oyVDFRRXU1X2VOQ3BaNUpZNV80VHRkeUQ2Sm9XYzRCRGUxTkZCa0xaeTh1VHphdG10c0wzYXhES3ZsYjFZbmp3dXA?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-22T20:30:59.555337+00:00"
+  "updated_at": "2026-12-23T11:47:30.976574+00:00"
 }
