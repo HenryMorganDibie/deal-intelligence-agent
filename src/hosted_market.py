@@ -1802,6 +1802,83 @@ async def country_report(code: str, request: Request) -> dict:
     return {**result, "result_id": str(uuid.uuid4())}
 
 
+_FULL_REPORTS: dict[str, tuple[float, dict]] = {}
+_FULL_REPORT_TTL = 600
+
+
+async def _full_country_report(c: ac.Country) -> dict:
+    """The data-driven country report, built by rule from the datasets the Countries page already uses. It is cached for
+    ten minutes so the page, the PDF and the CSV tables of one request are the same report."""
+    hit = _FULL_REPORTS.get(c.iso2)
+    if hit and time.time() - hit[0] < _FULL_REPORT_TTL:
+        return hit[1]
+    from src.engines import country_intelligence as ci
+    from src.engines import country_report as full_report
+    ds, es = deals(), events()
+    dashboard = await _country_dashboard(c, ds, await _country_parts([c.iso2]))
+    risk = await run_in_threadpool(country_risk.assess, c)
+    current = await run_in_threadpool(country_risk.current_macro_signals, c)
+    intel = await run_in_threadpool(ci.build, c.iso2, c.iso3, ds, es, risk, current, dashboard)
+    cdeals = deals_mod.search(ds, country=c.iso2, limit=max(len(ds), 1))
+    report = await run_in_threadpool(full_report.build, c, intel, risk, cdeals, current)
+    _FULL_REPORTS[c.iso2] = (time.time(), report)
+    return report
+
+
+@router.get("/api/reports/country/{code}/full")
+async def country_full_report(code: str, request: Request) -> dict:
+    c = _country_or_404(code)
+    run_id = await _reserve(request, f"[report] full country {c.iso2}")
+    try:
+        report = await _full_country_report(c)
+    finally:
+        await _finish(run_id)
+    return {"title": report["title"], "generated": report["generated"], "blocks": report["blocks"],
+            "screening": report["screening"], "tables": sorted(report["tables"]), "pdf_available": _pdf_available()}
+
+
+def _pdf_available() -> bool:
+    try:
+        import reportlab  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+@router.get("/api/reports/country/{code}/pdf")
+async def country_full_report_pdf(code: str, request: Request) -> Response:
+    from src.engines import report_pdf
+    c = _country_or_404(code)
+    run_id = await _reserve(request, f"[report] full country pdf {c.iso2}")
+    try:
+        report = await _full_country_report(c)
+        data = await run_in_threadpool(report_pdf.render, report)
+    except ImportError:
+        raise HTTPException(503, "PDF export is not available on this server. The page and the CSV tables are.")
+    finally:
+        await _finish(run_id)
+    return Response(data, media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="{c.iso2.lower()}-country-report-{report["generated"]}.pdf"',
+                             "Cache-Control": "no-store, private"})
+
+
+@router.get("/api/reports/country/{code}/csv/{name}")
+async def country_full_report_csv(code: str, name: str, request: Request) -> Response:
+    from src.engines import report_pdf
+    c = _country_or_404(code)
+    run_id = await _reserve(request, f"[report] full country csv {c.iso2}")
+    try:
+        report = await _full_country_report(c)
+    finally:
+        await _finish(run_id)
+    rows = report["tables"].get(name)
+    if rows is None:
+        raise HTTPException(404, "Unknown table.")
+    return Response(report_pdf.csv_bytes(rows), media_type="text/csv",
+                    headers={"Content-Disposition": f'attachment; filename="{c.iso2.lower()}-{re.sub(r"[^a-z_]", "", name)}-{report["generated"]}.csv"',
+                             "Cache-Control": "no-store, private"})
+
+
 @router.post("/api/reports/sector/{sector}")
 async def sector_report(sector: str, request: Request, country: Optional[str] = None) -> dict:
     if sector not in {s for s, _ in deals_mod.SECTORS}:

@@ -6,6 +6,7 @@ import { Container } from "../../../../components/primitives";
 import { DealRows, ErrorNote, Loading, PageHeader, Pagination, Pill, Stat, Table, Td, num, words } from "../../../../components/app/ui";
 import { ResultFeedback } from "../../../../components/app/ResultFeedback";
 import { CountryDashboard } from "../../../../components/app/CountryDashboard";
+import { FullCountryReport } from "../../../../components/app/FullCountryReport";
 import { ApiError } from "../../../../lib/api";
 import { get, post, type CountryRisk, type CoverageRow, type CurrencyRisk, type Deal, type Event, type EvidenceItem, type InvestorRow } from "../../../../lib/market";
 
@@ -251,6 +252,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           Alerts for {c.name}
         </Link>
       </div>
+      <FullCountryReport code={params.code} />
       {error && <ErrorNote message={error} />}
       {report && (
         <>

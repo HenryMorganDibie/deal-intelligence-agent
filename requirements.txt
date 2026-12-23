@@ -9,3 +9,4 @@ fastapi>=0.115.0
 pypdf>=4.0
 pypdfium2>=4.30
 PyJWT[crypto]>=2.8.0
+reportlab>=4.0   # PDF export of the country research report; imported lazily, so the API still runs without it

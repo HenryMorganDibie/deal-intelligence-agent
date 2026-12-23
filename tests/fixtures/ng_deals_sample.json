@@ -1,0 +1,250 @@
+[
+ {
+  "id": "c0e9f8a4b2dbcd8d",
+  "announced": "2026-12-23",
+  "deal_type": "equity_funding",
+  "country": "NG",
+  "sector": "oil_gas",
+  "target": "First Floating LNG Project",
+  "amount_usd": 2500000000,
+  "headline": "Nigeria's First Floating LNG Project Gets $2.5B Green Light",
+  "round": null,
+  "investors": [],
+  "buyer": null,
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/c0e9f8a4b2dbcd8d/0"
+   }
+  ]
+ },
+ {
+  "id": "a337501c1e51fd41",
+  "announced": "2026-12-22",
+  "deal_type": "debt_financing",
+  "country": "NG",
+  "sector": null,
+  "target": "Homeport",
+  "amount_usd": 29100000,
+  "headline": "Homeport raises $29.1M in commercial paper on Nigeria's FMDQ",
+  "round": null,
+  "investors": [],
+  "buyer": null,
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/a337501c1e51fd41/0"
+   }
+  ]
+ },
+ {
+  "id": "99501acbf590abd3",
+  "announced": "2026-12-22",
+  "deal_type": "equity_funding",
+  "country": "NG",
+  "sector": "oil_gas",
+  "target": "Palm",
+  "amount_usd": 4610174,
+  "headline": "FCMB backs Nigeria’s Palm oil production with ₦7bn financing for JB Farms",
+  "round": null,
+  "investors": [
+   "FCMB"
+  ],
+  "buyer": "FCMB",
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/99501acbf590abd3/0"
+   }
+  ]
+ },
+ {
+  "id": "a3d9d5384e1cfa06",
+  "announced": "2026-12-22",
+  "deal_type": "acquisition",
+  "country": "NG",
+  "sector": null,
+  "target": "Paramus",
+  "amount_usd": 375000000,
+  "headline": "United Capital acquires Paramus wealth practice with $375 million in assets",
+  "round": null,
+  "investors": [],
+  "buyer": "United Capital",
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/a3d9d5384e1cfa06/0"
+   }
+  ]
+ },
+ {
+  "id": "ec500e8a65d927b1",
+  "announced": "2026-12-22",
+  "deal_type": "equity_funding",
+  "country": "NG",
+  "sector": "manufacturing",
+  "target": "Police Retirees",
+  "amount_usd": 1844070,
+  "headline": "PenCom: 14,883 Police Retirees Get N2.8bn Enhanced Pensions",
+  "round": null,
+  "investors": [],
+  "buyer": null,
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/ec500e8a65d927b1/0"
+   }
+  ]
+ },
+ {
+  "id": "18b7190d48cf8a49",
+  "announced": "2026-12-21",
+  "deal_type": "acquisition",
+  "country": "NG",
+  "sector": null,
+  "target": "Archives",
+  "amount_usd": null,
+  "headline": "Vote buying Archives",
+  "round": null,
+  "investors": [],
+  "buyer": "Vote",
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/18b7190d48cf8a49/0"
+   }
+  ]
+ },
+ {
+  "id": "4ab10df2faf641d9",
+  "announced": "2026-12-18",
+  "deal_type": "equity_funding",
+  "country": "NG",
+  "sector": "banking",
+  "target": "Staff",
+  "amount_usd": null,
+  "headline": "Fidelity Bank Deepens Investment in Staff With The Launch of Ultramodern Business School",
+  "round": null,
+  "investors": [
+   "Fidelity Bank Deepens"
+  ],
+  "buyer": "Fidelity Bank Deepens",
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/4ab10df2faf641d9/0"
+   }
+  ]
+ },
+ {
+  "id": "83c4f185430f8dc6",
+  "announced": "2026-12-17",
+  "deal_type": "debt_financing",
+  "country": "NG",
+  "sector": null,
+  "target": "Lagos SMEs Urged",
+  "amount_usd": 261133414,
+  "headline": "Lagos SMEs Urged to Secure Structured Financing Ahead of ₦396.5bn Detty December Rush",
+  "round": null,
+  "investors": [],
+  "buyer": null,
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/83c4f185430f8dc6/0"
+   }
+  ]
+ },
+ {
+  "id": "83c2c2dd3c27867a",
+  "announced": "2026-12-17",
+  "deal_type": "debt_financing",
+  "country": "NG",
+  "sector": "banking",
+  "target": "Keystone Bank",
+  "amount_usd": 13106065,
+  "headline": "Keystone Bank secures N19.9bn judgement against five debtors",
+  "round": null,
+  "investors": [],
+  "buyer": null,
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/83c2c2dd3c27867a/0"
+   }
+  ]
+ },
+ {
+  "id": "5557cbb00330531a",
+  "announced": "2026-12-14",
+  "deal_type": "equity_funding",
+  "country": "NG",
+  "sector": null,
+  "target": "Credlock",
+  "amount_usd": 108000,
+  "headline": "Credlock secures $108,000 from GIZ to expand device-backed credit in Nigeria",
+  "round": null,
+  "investors": [
+   "GIZ"
+  ],
+  "buyer": "GIZ",
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/5557cbb00330531a/0"
+   }
+  ]
+ },
+ {
+  "id": "774fc2daed7c0c92",
+  "announced": "2026-12-11",
+  "deal_type": "acquisition",
+  "country": "NG",
+  "sector": "banking",
+  "target": "Jaiz Bank",
+  "amount_usd": 21206799,
+  "headline": "Dangote raises stake in Jaiz Bank to 18.05% with N32.2 billion share purchase",
+  "round": null,
+  "investors": [],
+  "buyer": "Dangote",
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/774fc2daed7c0c92/0"
+   },
+   {
+    "publisher": "p1",
+    "url": "https://example.com/774fc2daed7c0c92/1"
+   },
+   {
+    "publisher": "p2",
+    "url": "https://example.com/774fc2daed7c0c92/2"
+   },
+   {
+    "publisher": "p3",
+    "url": "https://example.com/774fc2daed7c0c92/3"
+   }
+  ]
+ },
+ {
+  "id": "9be8bae29ff5de64",
+  "announced": "2026-12-11",
+  "deal_type": "equity_funding",
+  "country": "NG",
+  "sector": null,
+  "target": "Theatre",
+  "amount_usd": null,
+  "headline": "Preserving Nigerian Stories Through Investment in Theatre",
+  "round": null,
+  "investors": [
+   "Preserving Nigerian Stories Through"
+  ],
+  "buyer": "Preserving Nigerian Stories Through",
+  "sources": [
+   {
+    "publisher": "p0",
+    "url": "https://example.com/9be8bae29ff5de64/0"
+   }
+  ]
+ }
+]
