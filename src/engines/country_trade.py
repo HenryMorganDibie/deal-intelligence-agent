@@ -187,7 +187,7 @@ def profile(iso3: str, snapshot: Optional[dict] = None) -> dict:
     entry = (snap.get("countries") or {}).get(iso3)
     sources = [{"name": "UN Comtrade", "url": "https://comtradeplus.un.org/"}]
     if not entry:
-        reason = ("UN Comtrade holds no annual goods trade declaration from this country for the last eight years, "
+        reason = ("UN Comtrade holds no annual goods trade declaration from this country for its latest four years, "
                   "and no figure is estimated or taken from other countries' reports."
                   if iso3 in (snap.get("no_declaration") or []) else
                   "Trade data for this country has not been loaded yet.")
