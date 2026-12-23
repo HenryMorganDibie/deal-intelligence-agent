@@ -144,7 +144,7 @@ export default function InvestorFitPage() {
         </label>
         <label className="text-xs text-[color:var(--muted)]">
           Target reported round size (USD)
-          <input type="number" min="1" step="100000" value={roundSize}
+          <input type="number" inputMode="numeric" min="1" step="any" value={roundSize}
             onChange={(event) => setRoundSize(event.target.value)} placeholder="e.g. 5000000" className="field mt-1 w-full" />
         </label>
         <div className="flex items-end sm:col-span-2 lg:col-span-4">
