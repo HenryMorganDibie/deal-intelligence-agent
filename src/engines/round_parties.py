@@ -249,13 +249,16 @@ MODEL_READ_CHARS = 7000
 # A loan, grant or guarantee is not an equity investor: "a $380m loan from the EIB and a $90m grant from the European
 # Commission" names lenders and funders, not investors in the round.
 DEBT_SENTENCE = re.compile(r"(?i)\b(?:loans?|credit\s+(?:facility|line)|grants?|overdraft|lend(?:s|ing|ers?)|debt|"
-                           r"bonds?|guarantees?|securiti[sz]ation|financing\s+facility)\b")
+                           r"bonds?|guarantees?|securiti[sz]ation|facilit(?:y|ies)|working\s+capital|financiers?|"
+                           r"(?:financing|funding)\s+(?:was|is|will\s+be)\s+provided|providing\s+up\s+to)\b")
+# An adviser is not an investor: "partnered with Epic Edges, an international advisory firm", "du cabinet Chazai Wamba".
+ADVISER_NEAR = re.compile(r"(?i)\b(?:advis(?:ory|er|or|ors|ers)|law\s+firm|cabinet|counsel|consultancy)\b")
 _MODEL_SYSTEM = (
     "You read one news article about a company's funding round and list the investors that took part in THAT round "
     "(the round the headline reports). For each investor give its name, its role (\"lead\" or \"participant\") and "
     "the exact sentence from the article that names it, copied word for word. Do not list investors of earlier or "
     "later rounds, investors only described as previous backers, people who are not firms or funds, or lenders of "
-    "debt unless the article calls them investors in this round. If the article names no investor in this round, "
+    "debt unless the article calls them investors in this round, lenders of a facility, advisers and law firms, funders of a fund's first close (limited partners), and companies that only supply or partner with the company. If the article names no investor in this round, "
     "reply []. Reply with a JSON array of {\"name\", \"role\", \"sentence\"} objects and nothing else.")
 
 
@@ -313,6 +316,8 @@ def read_with_model(text: str, target: str, deal_year: Optional[int] = None, hea
             continue
         at = host.lower().find(name.lower())
         if re.match(r"\s+[A-Z]", host[at + len(name):]):
+            continue
+        if ADVISER_NEAR.search(host[max(0, at - 20):at]) or ADVISER_NEAR.search(host[at + len(name):at + len(name) + 35]):
             continue
         if name in lead or name in participants:
             continue

@@ -235,3 +235,12 @@ def test_unclean_investor_names_are_dropped_by_the_quality_review():
     fixed = review(deal)
     assert fixed["investors"] == ["European Bank for Reconstruction", "QED Investors", "Octerra Capital"]
     assert fixed["lead_investors"] == []
+
+
+def test_an_officials_interest_in_a_company_is_not_a_deal():
+    from src.engines.deal_quality import review
+    deal = {"deal_type": "acquisition", "target": "Ajaokuta Steel", "buyer": "Tinubu", "stage": "announced",
+            "headline": "Tinubu takes personal interest in Ajaokuta Steel revival \u2014 Gov Ododo"}
+    assert review(deal) == {"excluded": "reviewed: an official's interest in a company, not a transaction"}
+    real = {**deal, "headline": "Dangote takes personal interest in Ajaokuta Steel, buys 51% stake for $200m", "amount_usd": 200e6}
+    assert review(real) is None or "excluded" not in review(real)

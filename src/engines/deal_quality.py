@@ -61,6 +61,11 @@ HONOUR_INVESTITURE = re.compile(
     r"\bas\s+(?:an?\s+|the\s+)?(?:honou?rary\s+|distinguished\s+|life\s+)?"
     r"(?:fellows?|patron|chancellor|ambassador|chief(?!\s+(?:backer|investor|financier|sponsor|shareholder|funder|lender|partner))|knight|member\s+of\s+the\s+(?:institute|order))\b"
     r"|\binvestiture\s+(?:ceremony|of)\b")
+# "Tinubu takes personal interest in Ajaokuta Steel revival": an official's attention to a company, with no
+# transaction, amount or counterparty.
+_OFFICIAL_INTEREST = re.compile(
+    r"(?i)\b(?:takes?|taking|took|shows?|showing|has|have|expresse[sd]?)\s+(?:a\s+)?(?:personal|keen|close|special|great)\s+"
+    r"interest\s+in\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
 _COMMENTARY = re.compile(r"(?i)\b(?:claims?|alleges?|accuses?|slams?|denies|blasts)\b.{0,60}['‘’\"“”]|"
                          r"\bmust\s+be\s+judged\b|\bshould\s+be\s+judged\b|\bop-?ed\b|\bopinion\s*:")
@@ -231,6 +236,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a cumulative total over years, not one transaction")
     if _HEDGE.search(h):
         return _excluded("a currency or rate hedge, not funding")
+    if _OFFICIAL_INTEREST.search(h) and not deal.get("amount_usd") and not (deal.get("investors") or []):
+        return _excluded("an official's interest in a company, not a transaction")
     if _PAYMENT_RECEIPT.search(h) and dtype in ("equity_funding", "debt_financing", "fund_raise", None):
         return _excluded("payment under a commercial contract, not a funding transaction")
     for name in (target, buyer):

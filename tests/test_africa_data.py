@@ -2690,3 +2690,18 @@ def test_the_model_reader_keeps_a_name_whole_and_skips_lenders_and_cut_short_nam
     ]
     out = rp.read_with_model(text, "Acme", None, call=_model_says(items))
     assert out["participants"] == ["European Bank for Reconstruction and Development"] and out["lead"] == []
+
+
+def test_the_model_reader_skips_facilities_and_advisers():
+    from src.engines import round_parties as rp
+    text = ("Two additional financiers, Danish IFU and Austrian OeEB, have joined the FMO arranged working capital facility in the round for Acme. "
+            "The round for Acme was led by the fund Saviu Ventures with the support of Emsy Capital and the law firm Chazai Wamba. "
+            "Acme partnered with Epic Edges, an international advisory firm, in its funding round.")
+    items = [
+        {"name": "Danish IFU", "role": "participant", "sentence": "Two additional financiers, Danish IFU and Austrian OeEB, have joined the FMO arranged working capital facility in the round for Acme."},
+        {"name": "Saviu Ventures", "role": "lead", "sentence": "The round for Acme was led by the fund Saviu Ventures with the support of Emsy Capital and the law firm Chazai Wamba."},
+        {"name": "Chazai Wamba", "role": "participant", "sentence": "The round for Acme was led by the fund Saviu Ventures with the support of Emsy Capital and the law firm Chazai Wamba."},
+        {"name": "Epic Edges", "role": "participant", "sentence": "Acme partnered with Epic Edges, an international advisory firm, in its funding round."},
+    ]
+    out = rp.read_with_model(text, "Acme", None, call=_model_says(items))
+    assert out["lead"] == ["Saviu Ventures"] and out["participants"] == []
