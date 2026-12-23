@@ -348,3 +348,39 @@ def test_a_received_loan_stored_as_a_purchase_is_retyped_and_a_real_purchase_is_
     assert deals.reclassify(loan)["deal_type"] == "debt_financing"
     buy = {**loan, "target": "Acme", "headline": "Acme Group acquires stake in Acme after $20m loan secured", "buyer": "Acme Group"}
     assert not deals.reclassify(buy) or deals.reclassify(buy).get("deal_type") != "debt_financing"
+
+
+def test_one_purchase_reported_with_two_figures_and_a_seller_side_report_are_folded():
+    from src import hosted_market
+    big = {"id": "a", "announced": "2026-02-17", "deal_type": "acquisition", "target": "IHS Towers", "buyer": "MTN", "amount_usd": 6.2e9,
+           "headline": "MTN Moves Closer to $6.2 Billion IHS Acquisition",
+           "sources": [{"url": "u1", "title": "MTN Group to acquire IHS Towers in $2.2 billion deal"}, {"url": "u2", "title": "MTN buys IHS at $6.2bn"}]}
+    small = {"id": "b", "announced": "2026-05-19", "deal_type": "acquisition", "target": "IHS", "buyer": "MTN", "amount_usd": 2.2e9,
+             "headline": "MTN's IHS acquisition could change who controls connectivity", "sources": [{"url": "u3", "title": "x"}]}
+    other = {"id": "c", "announced": "2026-05-19", "deal_type": "acquisition", "target": "IHS", "buyer": "Airtel", "amount_usd": 2.2e9,
+             "headline": "Airtel eyes IHS", "sources": [{"url": "u4", "title": "x"}]}
+    out: dict = {}
+    hosted_market._fold_restated([big, small, other], out)
+    assert out["b"]["merged_into"] == "a" and "c" not in out
+    buy = {"id": "d", "announced": "2011-10-06", "deal_type": "acquisition", "target": "MTN Rwanda", "buyer": "MTN",
+           "headline": "MTN acquires additional 25% stake in MTN Rwanda from the Government of Rwanda", "sources": [{"url": "u5", "title": "x"}]}
+    sale = {"id": "e", "announced": "2011-10-07", "deal_type": "exit", "target": "MTN", "seller": "Gov\u2019t", "country": "ZA",
+            "headline": "Gov\u2019t sells its stake in MTN | The New Times", "sources": [{"url": "u6", "title": "y"}]}
+    out = {}
+    hosted_market._fold_restated([buy, sale], out)
+    assert out["e"]["merged_into"] == "d"
+
+
+def test_one_price_converted_on_two_days_is_one_deal():
+    from src import hosted_market
+    a = {"id": "a", "announced": "2026-04-28", "deal_type": "acquisition", "target": "MoMo", "buyer": "MTN Group", "amount_usd": 62566644,
+         "headline": "MTN Group to acquire 60% stake in MTN Nigeria's MoMo", "sources": [{"url": "1", "title": "x"}]}
+    b = {"id": "b", "announced": "2026-04-30", "deal_type": "acquisition", "target": "MoMo and Y\u2019ello Digital", "buyer": "MTN Group",
+         "amount_usd": 62895942, "headline": "MTN Group to acquire 60% stake in MoMo and Y\u2019ello Digital", "sources": [{"url": "2", "title": "y"}]}
+    out: dict = {}
+    hosted_market._fold_restated([a, b], out)
+    assert out["b"]["merged_into"] == "a" and "merged_into" not in out.get("a", {})
+    c = {**b, "id": "c", "amount_usd": 9e7}
+    out = {}
+    hosted_market._fold_restated([a, c], out)
+    assert out == {}

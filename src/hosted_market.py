@@ -3909,12 +3909,72 @@ def _fold_republished(visible: list[dict], out: dict[str, dict]) -> None:
                 out[r["id"]] = {**r, "merged_into": keep["id"]}
 
 
+def _days_apart(a: dict, b: dict) -> Optional[int]:
+    try:
+        return abs((date.fromisoformat(a["announced"][:10]) - date.fromisoformat(b["announced"][:10])).days)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _figure_in_titles(amount: Optional[float], titles: list[str]) -> bool:
+    """Whether a report's own headlines quote this amount ("$2.2 billion", "US$6.2bn", "$40 million")."""
+    if not amount:
+        return False
+    unit, word = (1e9, r"(?:billion|bn|b)") if amount >= 1e9 else (1e6, r"(?:million|mln|mn|m)")
+    figure = f"{amount / unit:g}".replace(".", r"\.")
+    pattern = re.compile(rf"(?i)(?<![\d.]){figure}\s*{word}\b")
+    return any(pattern.search(t or "") for t in titles)
+
+
+def _fold_restated(visible: list[dict], out: dict[str, dict]) -> None:
+    """One purchase reported with two figures (a stake's price and the target's whole value: MTN and IHS, "$2.2 billion"
+    and "$6.2 billion"). Two unreviewed acquisitions by one buyer of one target within a year are one deal when a report
+    stored on the fuller record quotes the other record's figure. The other record points at the fuller one. A sale
+    reported from the seller's side within three days of the purchase (a government selling its stake) folds the same way."""
+    rows = [out.get(d["id"], d) for d in visible]
+    rows = [r for r in rows if not (r.get("merged_into") or r.get("excluded") or r.get("reviewed_on"))
+            and r.get("deal_type") in ("acquisition", "merger", "exit") and r.get("announced")]
+    rows.sort(key=lambda r: (-len(r.get("sources") or []), r["id"]))
+    absorbed: set[str] = set()
+    for i, keep in enumerate(rows):
+        if keep["id"] in absorbed:
+            continue
+        kt = deals_mod._name_tokens(keep.get("target")) - {"group", "holdings", "plc", "limited"}
+        titles = [x.get("title") or "" for x in keep.get("sources") or []] + [keep.get("headline") or ""]
+        for other in rows[i + 1:]:
+            if other["id"] in absorbed or other["id"] == keep["id"]:
+                continue
+            gap = _days_apart(keep, other)
+            ot = deals_mod._name_tokens(other.get("target")) - {"group", "holdings", "plc", "limited"}
+            if gap is None or not kt & ot:
+                continue
+            restated = (keep.get("deal_type") in ("acquisition", "merger") and other.get("deal_type") in ("acquisition", "merger")
+                        and gap <= 365 and keep.get("buyer") and deals_mod.normalise_name(keep.get("buyer")) == deals_mod.normalise_name(other.get("buyer"))
+                        and other.get("amount_usd") and (
+                            _figure_in_titles(other["amount_usd"], titles)
+                            # The same price converted on two days ("N95.5 billion" as $62.57M and $62.90M).
+                            or (gap <= 7 and keep.get("amount_usd")
+                                and abs(keep["amount_usd"] - other["amount_usd"]) <= 0.02 * max(keep["amount_usd"], other["amount_usd"]))))
+            seller_side = (gap <= 3 and {keep.get("deal_type"), other.get("deal_type")} == {"acquisition", "exit"}
+                           and "stake" in ((keep.get("headline") or "") + " " + (other.get("headline") or "")).lower()
+                           and other.get("deal_type") == "exit")
+            if restated or seller_side:
+                have = out.get(keep["id"], keep)
+                known = {x.get("url") for x in have.get("sources") or []}
+                extra = [x for x in other.get("sources") or [] if x.get("url") not in known]
+                if extra:
+                    out[keep["id"]] = {**have, "sources": [*(have.get("sources") or []), *extra]}
+                out[other["id"]] = {**other, "merged_into": keep["id"]}
+                absorbed.add(other["id"])
+
+
 def _merge_stored_duplicates(visible: list[dict], out: dict[str, dict], existing: dict[str, dict] | None = None) -> None:
     """Stored records that are two reports of one transaction (deals.strong_same_report): the fuller record
     keeps both reports' sources and the other points at it. A reviewer's decision stands: a reviewed record is
     never folded into another, though an unreviewed duplicate is folded into it."""
     from collections import defaultdict as _dd
     _fold_republished(visible, out)
+    _fold_restated(visible, out)
     # A loan already folded under its lender's name takes the borrower the folded report named.
     stored = existing or {}
     for folded in stored.values():
