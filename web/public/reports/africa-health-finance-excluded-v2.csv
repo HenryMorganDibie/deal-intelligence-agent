@@ -1,0 +1,16 @@
+record,country,amount_as_recorded,reason_left_out
+Boots,Nigeria,$8.9bn acquisition filed under Nigeria,"A global retail transaction, not a Nigerian health investment"
+Walgreens Boots Alliance,Nigeria,"Acquisition, no amount",Same transaction as above
+Health Textiles Nigeria,Nigeria,$13M debt,"A textile business, not health"
+curb medical tourism,Nigeria,Investment opportunity,"A headline fragment, not a company"
+NIMR Foundation,Nigeria,$0.33M,"The backer is the institute itself, so not an outside investment"
+Gold Fields,Ghana,$1.76M,"A corporate donation of equipment, not a funding round"
+Dr. Agarwal’s eye hospital chain,Mozambique,$80M,"The raise is by an Indian chain, not a Mozambican company"
+Hexaware subsidiary,Mauritius,$1M,"An IT services company, not health"
+MIDROC Investment Group,Ethiopia,$80M,A conglomerate loan; the headline does not state a health purpose
+Hlayisani Capital,South Africa,$30M,"A multi-sector fund covering finance, health and education"
+ABA Life,Morocco,$42.8M,The headline does not confirm a health business
+OYE Therapeutics,Kenya,$5M,The source does not confirm the Kenyan attribution
+Blue Rock,Sudan,$0.23M,"A medical mission fundraiser, not a company round"
+US and Uganda health agreement,Uganda,$1.7bn over several years,A government to government commitment (reported separately below)
+Nabilatuk health facilities loan,Uganda,$0.48M,A public sector loan (reported separately below)

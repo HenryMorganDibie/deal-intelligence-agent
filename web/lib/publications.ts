@@ -29,11 +29,17 @@ export const PUBLICATIONS = [
     title: HEALTH_FINANCE_TITLE,
     description: HEALTH_FINANCE_DESCRIPTION,
     publishedAt: "2026-12-23",
-    version: "Version 1",
+    version: "Version 2",
     href: "/reports/africa-health-finance-context-2026",
-    pdf: "/reports/africa-health-finance-context-2026-v1.pdf",
-    csv: "/reports/africa-health-finance-countries-v1.csv",
-    previousVersions: [],
+    pdf: "/reports/africa-health-finance-context-2026-v2.pdf",
+    csv: "/reports/africa-health-finance-countries-v2.csv",
+    previousVersions: [
+      {
+        label: "Version 1",
+        pdf: "/reports/africa-health-finance-context-2026-v1.pdf",
+        csv: "/reports/africa-health-finance-countries-v1.csv",
+      },
+    ],
     coverage: "Nigeria and 54 African countries: debt, trade, risk and private health funding",
   },
   {

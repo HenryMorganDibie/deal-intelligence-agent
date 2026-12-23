@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <AfricaHealthFinanceContextReport variant="standard" blocks={data.blocks as ReportBlock[]} pdf="/reports/africa-health-finance-context-2026-v1.pdf" />;
+  return <AfricaHealthFinanceContextReport variant="standard" blocks={data.blocks as ReportBlock[]} pdf="/reports/africa-health-finance-context-2026-v2.pdf" />;
 }

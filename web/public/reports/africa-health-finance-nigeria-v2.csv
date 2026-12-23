@@ -1,0 +1,188 @@
+metric,period,value,unit,source
+Inflation,2015,9.00943498007706,,World Bank WDI
+Real GDP growth,2015,2.65269329541779,,World Bank WDI
+"Official exchange rate, LCU per US$",2015,192.440333333333,,World Bank WDI
+Reserves in months of imports,2015,4.06769256756331,,World Bank WDI
+"Current account balance, % of GDP",2015,-3.13140101186134,,World Bank WDI
+"External debt stocks, % of GNI",2015,17.3245823110874,,World Bank WDI
+"Total debt service, % of exports",2015,4.78478331429924,,World Bank WDI
+Inflation,2016,15.6968126387972,,World Bank WDI
+Real GDP growth,2016,-1.61686894903467,,World Bank WDI
+"Official exchange rate, LCU per US$",2016,253.492,,World Bank WDI
+Reserves in months of imports,2016,6.16907128225613,,World Bank WDI
+"Current account balance, % of GDP",2016,1.25472098152786,,World Bank WDI
+"External debt stocks, % of GNI",2016,17.8792157405726,,World Bank WDI
+"Total debt service, % of exports",2016,12.8052870936587,,World Bank WDI
+Inflation,2017,16.5022662139641,,World Bank WDI
+Real GDP growth,2017,0.805886619091581,,World Bank WDI
+"Official exchange rate, LCU per US$",2017,305.790109160004,,World Bank WDI
+Reserves in months of imports,2017,7.99776517285897,,World Bank WDI
+"Current account balance, % of GDP",2017,3.60982550121523,,World Bank WDI
+"External debt stocks, % of GNI",2017,24.1189368620854,,World Bank WDI
+"Total debt service, % of exports",2017,7.40192484224032,,World Bank WDI
+Inflation,2018,12.0951065173431,,World Bank WDI
+Real GDP growth,2018,1.92275734199798,,World Bank WDI
+"Official exchange rate, LCU per US$",2018,306.083688245234,,World Bank WDI
+Reserves in months of imports,2018,6.05210554378925,,World Bank WDI
+"Current account balance, % of GDP",2018,1.72693303668361,,World Bank WDI
+"External debt stocks, % of GNI",2018,23.1500601808484,,World Bank WDI
+"Total debt service, % of exports",2018,8.458409954694,,World Bank WDI
+Inflation,2019,11.3964223378114,,World Bank WDI
+Real GDP growth,2019,2.20842927835211,,World Bank WDI
+"Official exchange rate, LCU per US$",2019,306.920951495222,,World Bank WDI
+Reserves in months of imports,2019,4.20823395263946,,World Bank WDI
+"Current account balance, % of GDP",2019,-2.0480110074494,,World Bank WDI
+"External debt stocks, % of GNI",2019,16.0041297200228,,World Bank WDI
+"Total debt service, % of exports",2019,9.2395609952642,,World Bank WDI
+Inflation,2020,13.2460234276598,,World Bank WDI
+Real GDP growth,2020,-6.36889840468527,,World Bank WDI
+"Official exchange rate, LCU per US$",2020,358.810797258297,,World Bank WDI
+Reserves in months of imports,2020,5.80242492927343,,World Bank WDI
+"Current account balance, % of GDP",2020,-2.67061135743946,,World Bank WDI
+"External debt stocks, % of GNI",2020,18.8146659116955,,World Bank WDI
+"Total debt service, % of exports",2020,13.0932325770039,,World Bank WDI
+Inflation,2021,16.9528457221607,,World Bank WDI
+Real GDP growth,2021,1.109252540249,,World Bank WDI
+"Official exchange rate, LCU per US$",2021,401.152029220779,,World Bank WDI
+Reserves in months of imports,2021,6.4228056688618,,World Bank WDI
+"Current account balance, % of GDP",2021,-0.534215770600622,,World Bank WDI
+"External debt stocks, % of GNI",2021,19.992264230245,,World Bank WDI
+"Total debt service, % of exports",2021,15.1117221603696,,World Bank WDI
+Inflation,2022,18.8471877843274,,World Bank WDI
+Real GDP growth,2022,4.31882949157136,,World Bank WDI
+"Official exchange rate, LCU per US$",2022,425.979158066857,,World Bank WDI
+Reserves in months of imports,2022,4.82273022445492,,World Bank WDI
+"Current account balance, % of GDP",2022,0.15744623858689,,World Bank WDI
+"External debt stocks, % of GNI",2022,19.9502471839271,,World Bank WDI
+"Total debt service, % of exports",2022,12.0378878675832,,World Bank WDI
+Inflation,2023,24.6595502031139,,World Bank WDI
+Real GDP growth,2023,3.3159036811381,,World Bank WDI
+"Official exchange rate, LCU per US$",2023,645.194067883201,,World Bank WDI
+Reserves in months of imports,2023,5.11997312993286,,World Bank WDI
+"Current account balance, % of GDP",2023,1.31788745938512,,World Bank WDI
+"External debt stocks, % of GNI",2023,26.593874756981,,World Bank WDI
+"Total debt service, % of exports",2023,15.4163707760535,,World Bank WDI
+Inflation,2024,33.2416590552748,,World Bank WDI
+Real GDP growth,2024,4.07106650143501,,World Bank WDI
+"Official exchange rate, LCU per US$",2024,1478.96519740023,,World Bank WDI
+Reserves in months of imports,2024,7.20884197072517,,World Bank WDI
+"Current account balance, % of GDP",2024,7.54413457345489,,World Bank WDI
+"External debt stocks, % of GNI",2024,55.1424143043407,,World Bank WDI
+"Total debt service, % of exports",2024,17.5851309564808,,World Bank WDI
+Inflation,2025,23.0101235833333,,World Bank WDI
+Real GDP growth,2025,4.01336180702789,,World Bank WDI
+"Official exchange rate, LCU per US$",2025,1518.38094813367,,World Bank WDI
+Reserves in months of imports,2025,7.11796797049567,,World Bank WDI
+"Current account balance, % of GDP",2025,4.82784315736377,,World Bank WDI
+"External debt stocks, % of GNI",2025,51.4779331143407,,World Bank WDI
+"Total debt service, % of exports",2025,19.2695370939271,,World Bank WDI
+IMF real GDP growth,2025,4,%,IMF WEO
+IMF real GDP growth,2026,4.2,%,IMF WEO
+IMF real GDP growth,2027,4.3,%,IMF WEO
+IMF inflation,2025,23,%,IMF WEO
+IMF inflation,2026,15.6,%,IMF WEO
+IMF inflation,2027,14.7,%,IMF WEO
+IMF government gross debt % GDP,2025,36.1,%,IMF WEO
+IMF government gross debt % GDP,2026,34.6,%,IMF WEO
+IMF government gross debt % GDP,2027,32.8,%,IMF WEO
+IMF current account % GDP,2025,4.8,%,IMF WEO
+IMF current account % GDP,2026,7,%,IMF WEO
+IMF current account % GDP,2027,4.4,%,IMF WEO
+"Consumer price inflation, year on year (Africa API)",2026-10,14.06,percent,Africa API: cbn_ng_signals
+Policy rate (Africa API),2026-11-01,23.0,percent,Africa API: cbn_ng_signals
+"Official exchange rate, naira per US$ (Africa API)",2026-12-14,1397.0317,lcu_per_usd,Africa API: cbn_ng_signals
+"Daily exchange rate, naira per US$ (Africa API)",2026-12-15,1387.1926,NGN per USD,Africa API: fx_usd_daily
+"Debt service, PPG external debt",2015,397181921.7,US$,World Bank WDI
+"Debt service, PPG external debt",2016,354770627.0,US$,World Bank WDI
+"Debt service, PPG external debt",2017,344087915.0,US$,World Bank WDI
+"Debt service, PPG external debt",2018,1433691879.4,US$,World Bank WDI
+"Debt service, PPG external debt",2019,1390618802.9,US$,World Bank WDI
+"Debt service, PPG external debt",2020,1566092776.8,US$,World Bank WDI
+"Debt service, PPG external debt",2021,2646079443.6,US$,World Bank WDI
+"Debt service, PPG external debt",2022,2912996906.1,US$,World Bank WDI
+"Debt service, PPG external debt",2023,3568835671.6,US$,World Bank WDI
+"Debt service, PPG external debt",2024,3862851577.7,US$,World Bank WDI
+"Debt service, PPG external debt",2025,5174756863.0,US$,World Bank WDI
+Public and publicly guaranteed external debt,2025,56884060832.3,US$,World Bank WDI
+IBRD loans and IDA credits (World Bank),2025,19917978000.0,US$,World Bank WDI
+Use of IMF credit,2025,5516224499.9,US$,World Bank WDI
+Short-term external debt,2025,28139180346.8,US$,World Bank WDI
+"Central government debt, total",2024Q2,44.6588039157384,% of GDP,World Bank QPSD
+"Central government debt, domestic creditors",2024Q2,26.5461014918896,% of GDP,World Bank QPSD
+"Central government debt, external creditors",2024Q2,18.1127024238489,% of GDP,World Bank QPSD
+"Central government debt, foreign currency",2024Q2,18.1127024238489,% of GDP,World Bank QPSD
+"Central government debt, debt securities",2024Q2,35.3581510188753,% of GDP,World Bank QPSD
+"Central government debt, loans",2024Q2,9.30065289686316,% of GDP,World Bank QPSD
+"Central government debt, short term",2024Q2,4.68146777230001,% of GDP,World Bank QPSD
+"Central government debt, long term due within a year",2024Q2,2.39251076257948,% of GDP,World Bank QPSD
+"Central government debt, long term due after a year",2024Q2,37.584825380859,% of GDP,World Bank QPSD
+"Central government debt, total",2016Q4,12.3409353929885,% of GDP,World Bank QPSD
+"Central government debt, total",2017Q1,13.5359404972298,% of GDP,World Bank QPSD
+"Central government debt, total",2017Q2,13.3039605815223,% of GDP,World Bank QPSD
+"Central government debt, total",2017Q3,13.4376555514273,% of GDP,World Bank QPSD
+"Central government debt, total",2017Q4,14.2353696954234,% of GDP,World Bank QPSD
+"Central government debt, total",2018Q1,14.643744627174,% of GDP,World Bank QPSD
+"Central government debt, total",2018Q2,13.710179532497,% of GDP,World Bank QPSD
+"Central government debt, total",2018Q3,13.2817948684547,% of GDP,World Bank QPSD
+"Central government debt, total",2018Q4,14.0582427852827,% of GDP,World Bank QPSD
+"Central government debt, total",2019Q1,14.0113364352166,% of GDP,World Bank QPSD
+"Central government debt, total",2024Q1,42.1097115341987,% of GDP,World Bank QPSD
+"Central government debt, total",2024Q2,44.6588039157384,% of GDP,World Bank QPSD
+Goods exports,2025,56063265928.563,US$,UN Comtrade
+Goods imports,2025,44354013636.384,US$,UN Comtrade
+Goods exports,2024,52361700787.283,US$,UN Comtrade
+Goods imports,2024,40967693021.417,US$,UN Comtrade
+Goods exports,2023,65129007547.867,US$,UN Comtrade
+Goods imports,2023,65047894217.899,US$,UN Comtrade
+Goods exports,2022,63416711381.605,US$,UN Comtrade
+Goods imports,2022,60671382373.661,US$,UN Comtrade
+Goods exports,2021,47231712930.364,US$,UN Comtrade
+Goods imports,2021,52068286983.145,US$,UN Comtrade
+Goods exports,2020,34900471091.314,US$,UN Comtrade
+Goods imports,2020,55455401890.467,US$,UN Comtrade
+Goods exports,2019,53617812190.3,US$,UN Comtrade
+Goods imports,2019,47369076912.28,US$,UN Comtrade
+Goods exports,2018,62399696340.418,US$,UN Comtrade
+Goods imports,2018,43011519138.034,US$,UN Comtrade
+Top export partner: India,2025,5868636733.069,US$,UN Comtrade
+Top export partner: Spain,2025,4905404616.207,US$,UN Comtrade
+Top export partner: Netherlands,2025,4854151575.375,US$,UN Comtrade
+Top export partner: France,2025,4009873578.723,US$,UN Comtrade
+Top export partner: USA,2025,3238014487.723,US$,UN Comtrade
+Top export partner: Canada,2025,2835660494.609,US$,UN Comtrade
+Top export partner: Indonesia,2025,2534481041.525,US$,UN Comtrade
+Top export partner: Italy,2025,2477053490.421,US$,UN Comtrade
+Top export partner: Côte d'Ivoire,2025,1893697604.927,US$,UN Comtrade
+Top export partner: China,2025,1831844411.289,US$,UN Comtrade
+Top export product: Mineral fuels and oils,2025,48160498296.508,US$,UN Comtrade
+Top export product: Cocoa and cocoa preparations,2025,2368251851.585,US$,UN Comtrade
+Top export product: Fertilizers,2025,2172380632.468,US$,UN Comtrade
+"Top export product: Ships, boats and floating structures",2025,711200076.229,US$,UN Comtrade
+"Top export product: Fruit and nuts, edible",2025,533893656.111,US$,UN Comtrade
+Top export product: Oil seeds and oleaginous fruits,2025,404526881.166,US$,UN Comtrade
+"Top export product: Pearls, precious stones and metals",2025,230777822.041,US$,UN Comtrade
+Top export product: Aluminium and articles thereof,2025,225605947.198,US$,UN Comtrade
+Top import partner: China,2025,13032803089.048,US$,UN Comtrade
+Top import partner: USA,2025,5575946157.319,US$,UN Comtrade
+Top import partner: India,2025,4342631238.384,US$,UN Comtrade
+Top import partner: Netherlands,2025,2204186555.984,US$,UN Comtrade
+Top import partner: Belgium,2025,2076685873.323,US$,UN Comtrade
+Top import partner: United Arab Emirates,2025,1869119488.66,US$,UN Comtrade
+Top import partner: Brazil,2025,1412907018.483,US$,UN Comtrade
+Top import partner: United Kingdom,2025,1204451855.399,US$,UN Comtrade
+Top import partner: Spain,2025,1025738814.12,US$,UN Comtrade
+Top import partner: Germany,2025,829812087.896,US$,UN Comtrade
+Top import product: Mineral fuels and oils,2025,14717971054.228,US$,UN Comtrade
+Top import product: Machinery and mechanical appliances,2025,5101269620.382,US$,UN Comtrade
+Top import product: Vehicles,2025,3242057228.55,US$,UN Comtrade
+Top import product: Electrical machinery and equipment and parts thereof,2025,2715090975.905,US$,UN Comtrade
+Top import product: Plastics and articles thereof,2025,2153091741.392,US$,UN Comtrade
+Top import product: Cereals,2025,1405431074.547,US$,UN Comtrade
+Top import product: Chemical products n.e.c.,2025,1288421268.38,US$,UN Comtrade
+Top import product: Iron or steel articles,2025,937973148.191,US$,UN Comtrade
+Scenario score: Inflation repeats its worst jump,latest inputs,51.1,0 to 100,Deal Intelligence risk model
+Scenario score: Growth repeats its worst fall,latest inputs,53.7,0 to 100,Deal Intelligence risk model
+Scenario score: Currency repeats its worst year,latest inputs,60.8,0 to 100,Deal Intelligence risk model
+Scenario score: Reserves repeat their worst fall,latest inputs,48.7,0 to 100,Deal Intelligence risk model
+Scenario score: External debt repeats its biggest rise,latest inputs,49.4,0 to 100,Deal Intelligence risk model
+Scenario score: All of these at once,latest inputs,77.3,0 to 100,Deal Intelligence risk model
