@@ -517,30 +517,30 @@
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-09", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46498_GUINEA_INSURANCE_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_MARCH_2026.pdf", "status": "collected", "ticker": "GUINEAINS.LG"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-12-23", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Listings-site/corporate-disclosure-site/Documents/Guinness_Nigeria_-_Audited_Financial_Statement.pdf", "status": "collected", "ticker": "GUINNESS.LG"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "GWEB.GH"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HAFR.NR"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HAFR.NR"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HAR.JO"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HBL.NR"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HBL.NR"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HCI.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HDBK.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HDC.JO"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HEL.NR"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-23", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Homeboyz-Entertainment-Plc-Audited-Results-for-the-Year-Ended-31-Dec-2023.pdf", "status": "collected", "ticker": "HEL.NR"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HELI.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HET.JO"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HFCK.NR"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HIL.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-23", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/HF-Group-Plc-Un-audited-Financial-Statements-and-other-Disclosures-for-the-Period-Ended-31-Mar-2026.pdf", "status": "collected", "ticker": "HFCK.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HIL.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HLM.JO"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-09", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/Haldane_-_2025_AFS.pdf", "status": "collected", "ticker": "HMCALL.LG"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HMN.JO"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-09", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47086_HONEYWELL_FLOUR_MILL_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2026_FINANCIAL_STATEMENTS_MAY_2026.pdf", "status": "collected", "ticker": "HONYFLOUR.LG"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HORDS.GH"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HPA.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HPR.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-09", "market": "africa", "status": "no_annual_data_returned", "ticker": "HPS.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HORDS.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HPA.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HPR.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HPS.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-10", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HRHO.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-10", "market": "africa", "status": "no_annual_data_returned", "ticker": "HSP.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HSP.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-10", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HUG.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-10", "market": "africa", "status": "no_annual_data_returned", "ticker": "HUL.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-10", "market": "africa", "status": "no_annual_data_returned", "ticker": "HWA.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HUL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-23", "market": "africa", "status": "no_annual_data_returned", "ticker": "HWA.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-10", "market": "africa", "status": "no_annual_data_returned", "ticker": "HWN.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-10", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "HYP.JO"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-10", "market": "africa", "status": "no_annual_data_returned", "ticker": "IAINSURE.LG"}
