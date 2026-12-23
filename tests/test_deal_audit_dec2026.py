@@ -283,3 +283,12 @@ def test_investor_cleanup_keeps_a_lender_target_and_a_sole_name_and_cuts_a_trail
               "announced": "2020-01-01", "headline": "Gokada raises $5 million",
               "investors": ["Gokada", "Rise Capital", "Series A"]}
     assert review(gokada)["investors"] == ["Rise Capital"]
+
+
+def test_a_government_handover_of_a_hospital_to_a_university_is_not_a_deal():
+    from src.engines.deal_quality import review
+    d = {"deal_type": "acquisition", "target": "Yariman Bakura Hospital", "country": "NG", "sector": "healthcare",
+         "announced": "2026-12-23", "headline": "FG takes over Yariman Bakura Hospital for federal varsity"}
+    assert "excluded" in review(d)
+    ok = {**d, "target": "Acme Hospitals", "headline": "Acme Group acquires Acme Hospitals for $20 million", "amount_usd": 2e7}
+    assert "excluded" not in (review(ok) or {})

@@ -45,6 +45,11 @@ _PENSION_PAYOUT = re.compile(r"(?i)\b(?:retirees?|pensioners?)\b|\b(?:enhanced|m
 # Gwira Banso Police Station renovation") is a staff programme or a community project, not a company being financed.
 _PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:(?:nigerian|african|local|young|home-?grown)\s+)?(?:talents?|players?|athletes?|footballers?|staff|employees|workers|teachers|lecturers|nurses|students|youths?|women|"
                             r"civil\s+servants|beneficiaries|households|residents|communities|veterans)$")
+# A government taking a public facility over for another public body ("FG takes over Yariman Bakura Hospital for
+# federal varsity") is a transfer between public bodies, not a sale or a financing.
+_PUBLIC_TRANSFER = re.compile(r"(?i)^\s*(?:fg|federal\s+government|state\s+government|govt?|governor\s+\w+)\s+(?:takes?\s+over|hands?\s+over|"
+                              r"transfers?|converts?|cedes?)\b.{0,80}\b(?:hospital|clinic|school|college|campus|stadium)\b.{0,60}"
+                              r"\bfor\s+(?:the\s+)?(?:a\s+)?(?:federal|state)?\s*(?:varsity|universit\w+|polytechnic|college)\b")
 _FACILITY_TARGET = re.compile(r"(?i)\b(?:police|fire|bus)\s+(?:station|post)\b|\bborehole\b|\bclassroom\s+block\b")
 # A quoted statement with an attribution ("'One day, NPFL players will win CAF Awards' – Rangers CEO backs Nigerian talent")
 # is an interview or a comment piece, and football league stories reuse "backs" for support, not funding.
@@ -218,6 +223,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a group of people, not a company")
     if target and _FACILITY_TARGET.search(target):
         return _excluded("a community facility project, not a company financing")
+    if dtype in ("acquisition", "merger") and _PUBLIC_TRANSFER.search(h):
+        return _excluded("a government handing a public facility to another public body, not a transaction")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")
     if HONOUR_INVESTITURE.search(h):
