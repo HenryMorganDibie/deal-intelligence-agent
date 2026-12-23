@@ -269,3 +269,17 @@ def test_deal_parties_carry_their_source_sentence_and_article():
     rows = {r["name"]: r for r in hosted_market._party_payload(d)}
     assert rows["MaC Venture Capital"]["evidence"]["url"] == "https://techcabal.com/a"
     assert rows["HoaQ"]["evidence"]["url"] is None
+
+
+def test_investor_cleanup_keeps_a_lender_target_and_a_sole_name_and_cuts_a_trailing_connective():
+    from src.engines.deal_quality import review
+    kudi = {"deal_type": "equity_funding", "target": "Kudi", "country": "NG", "sector": "fintech", "amount_usd": 2e6,
+            "announced": "2019-01-01", "headline": "Kudi raises $2 million", "investors": ["Partech and", "Michael Seibel"]}
+    assert review(kudi)["investors"] == ["Partech", "Michael Seibel"]
+    loan = {"deal_type": "debt_financing", "target": "Afreximbank", "country": "NG", "sector": "banking", "amount_usd": 5e7,
+            "announced": "2024-01-01", "headline": "Afreximbank signs $50 million facility", "investors": ["Afreximbank", "DBSA"]}
+    assert "Afreximbank" in ((review(loan) or {}).get("investors") or ["Afreximbank", "DBSA"])
+    gokada = {"deal_type": "equity_funding", "target": "Gokada", "country": "NG", "sector": "mobility", "amount_usd": 5e6,
+              "announced": "2020-01-01", "headline": "Gokada raises $5 million",
+              "investors": ["Gokada", "Rise Capital", "Series A"]}
+    assert review(gokada)["investors"] == ["Rise Capital"]

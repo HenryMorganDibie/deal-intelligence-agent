@@ -377,7 +377,7 @@ def review(deal: dict) -> Optional[dict]:
     # an investor whose only evidence is a loan or grant sentence read by the model are dropped.
     names = deal.get("investors")
     if isinstance(names, list) and names:
-        fixed = _clean_investor_names(names, deal.get("investor_evidence"), fix.get("target", target))
+        fixed = _clean_investor_names(names, deal.get("investor_evidence"), fix.get("target", target), dtype)
         if fixed != names:
             fix["investors"] = fixed
             if isinstance(deal.get("lead_investors"), list):
@@ -391,19 +391,23 @@ _FRAGMENTS = {"development", "capital", "ventures", "fund", "funds", "bank", "pa
               "holdings", "management", "finance", "investment", "investments"}
 
 
-_NOT_AN_INVESTOR = re.compile(r"(?i)^(?:jointly|together|alongside|also|others?|existing|new|small\s+share\s+of\s+\w+(?:\s+\w+)?)$")
+_NOT_AN_INVESTOR = re.compile(r"(?i)^(?:jointly|together|alongside|also|others?|existing|new|small\s+share\s+of\s+\w+(?:\s+\w+)?|(?:pre-?)?seed|series\s+[a-z]|round)$")
 _DANGLING_TAIL = re.compile(r"(?i)\s+(?:the|and|of|with|for|to|a|an)$")
 _COMPOUND = re.compile(r"\s(?:and|&)\s")
 
 
-def _clean_investor_names(names: list, evidence, target: str = "") -> list:
+def _clean_investor_names(names: list, evidence, target: str = "", dtype: str = "") -> list:
     from src.engines import investors as _inv
     from src.engines.round_parties import DEBT_SENTENCE
     cleaned = [n.split("\u2014")[0].strip() for n in names if isinstance(n, str)]
-    # The company raising the money is not its own investor; a run-on tail ("Africa The"), a connective or a stray word
-    # ("Jointly", "Small Share of Global") is not a firm name.
+    # An equity round's own company is not its investor (kept when it is the only name, and for loans, where the
+    # target field itself is often the lender); a connective left on the end of a name ("Partech and") is cut off;
+    # a stray word ("Jointly", "Small Share of Global", "Series A") is not a firm name.
     own = (target or "").strip().lower()
-    cleaned = [n for n in cleaned if n and n.lower() != own and not _NOT_AN_INVESTOR.match(n) and not _DANGLING_TAIL.search(n)]
+    cleaned = [_DANGLING_TAIL.sub("", n).strip() for n in cleaned if n and not _NOT_AN_INVESTOR.match(n)]
+    cleaned = [n for n in cleaned if n and not _NOT_AN_INVESTOR.match(n)]
+    if dtype == "equity_funding" and own and any(n.lower() != own for n in cleaned):
+        cleaned = [n for n in cleaned if n.lower() != own]
     # The same firm under two spellings ("MaC VC", "MaC Venture Capital") is listed once, under its registry name.
     best: dict = {}
     for n in cleaned:
