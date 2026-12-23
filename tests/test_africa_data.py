@@ -2109,7 +2109,6 @@ def test_same_buyer_and_seller_in_different_markets_are_different_deals():
 
 
 def test_investor_names_are_cleaned_and_unregistered_types_inferred():
-    from collections import Counter
     from src.engines import investors as inv
     cases = {"Billionaire Joe Lonsdale": ["Joe Lonsdale"], "South African PE Firm Harith": ["Harith"],
              "African VC LoftyInc Capital": ["LoftyInc Capital"], "Total": ["TotalEnergies"],
@@ -2118,9 +2117,7 @@ def test_investor_names_are_cleaned_and_unregistered_types_inferred():
              "Kenya-based": [], "Kenya Power": ["Kenya Power"], "Ethiopian Airlines": ["Ethiopian Airlines"]}
     for raw, expected in cases.items():
         assert inv.split_names(raw) == expected, raw
-    assert inv._inferred_kind("Base10 Partners", Counter()) == "investment_firm"
-    assert inv._inferred_kind("Equity Bank", Counter()) == "bank"
-    assert inv._inferred_kind("Shell", Counter()) == "corporate"
+    assert inv.profiles([{"id": "1", "deal_type": "equity_funding", "buyer": "Zzyzx Partners", "target": "A"}])["Zzyzx Partners"]["type"] is None
     assert inv.registry_entry("AgDevCo").kind == "dfi"
 
 

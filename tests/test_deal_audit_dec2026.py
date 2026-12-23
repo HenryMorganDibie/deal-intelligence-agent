@@ -400,3 +400,14 @@ def test_an_unreviewed_restatement_folds_into_a_reviewed_record_but_never_the_re
     out = {}
     hosted_market._fold_restated([big, reviewed_small], out)
     assert out == {}
+
+
+def test_a_us_wealth_manager_named_united_capital_is_not_the_nigerian_group():
+    from src.engines import deal_quality
+    for h in ("United Capital Acquires Virginia Advisory Firm", "United Capital acquires Ocean Place Resort in NJ",
+              "United Capital Buys Texas RIA Managing $4 Billion", "United Capital Acquires Claris Advisors, a New Jersey Wealth Practice"):
+        out = deal_quality.review({"id": "x", "deal_type": "acquisition", "headline": h, "buyer": "United Capital", "target": "T", "country": "NG"})
+        assert out and out.get("excluded"), h
+    ok = deal_quality.review({"id": "y", "deal_type": "acquisition", "headline": "Elumelu's United Capital buys 5% of Nigerian Exchange",
+                              "buyer": "United Capital", "target": "Nigerian Exchange", "country": "NG"})
+    assert "excluded" not in (ok or {})

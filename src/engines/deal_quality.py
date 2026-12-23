@@ -51,6 +51,8 @@ _PUBLIC_TRANSFER = re.compile(r"(?i)^\s*(?:fg|federal\s+government|state\s+gover
                               r"transfers?|converts?|cedes?)\b.{0,80}\b(?:hospital|clinic|school|college|campus|stadium)\b.{0,60}"
                               r"\bfor\s+(?:the\s+)?(?:a\s+)?(?:federal|state)?\s*(?:varsity|universit\w+|polytechnic|college)\b")
 # An executive's pay is a governance story, not a transaction ("MTN South Africa CEO receives R18 million pay package").
+_US_WEALTH_BUYER = re.compile(r"(?i)\bunited\s+capital\b.{0,60}\b(?:RIA|advis(?:ory|ors?)|wealth|financial\s+(?:partners|advisors)|"
+                              r"practice|shopping\s+center|resort|new\s+jersey|\bNJ\b|miami|texas|virginia|us-based|flexscore|claris)\b")
 _EXEC_PAY = re.compile(r"(?i)\b(?:ceo|chief\s+executive|managing\s+director|chairman|executives?|directors?)\b.{0,50}\b(?:pay\s+package|"
                        r"remuneration|salary|salaries|bonus(?:es)?|compensation|earns?|paid)\b|"
                        r"\b(?:pay\s+package|remuneration)\b.{0,40}\b(?:ceo|chief\s+executive|managing\s+director|chairman)\b")
@@ -229,6 +231,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a community facility project, not a company financing")
     if dtype in ("acquisition", "merger") and _PUBLIC_TRANSFER.search(h):
         return _excluded("a government handing a public facility to another public body, not a transaction")
+    if dtype in ("acquisition", "merger") and _US_WEALTH_BUYER.search(h):
+        return _excluded("a United States wealth manager's purchase, not Nigeria's United Capital Plc and not an African deal")
     if _EXEC_PAY.search(h) and dtype in ("equity_funding", "acquisition", "debt_financing") and not deal.get("investors") \
             and not deal.get("buyer"):
         return _excluded("executive pay, not a company transaction")

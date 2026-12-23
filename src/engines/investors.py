@@ -180,6 +180,29 @@ REGISTRY: tuple[Investor, ...] = (
     Investor("MaC Venture Capital", "venture_capital", "Los Angeles, United States", ("Mac VC", "MaC VC")),
     Investor("Verod-Kepple Africa Ventures", "venture_capital", "Lagos, Nigeria"),
     Investor("Kepple Africa Ventures", "venture_capital", "Nairobi, Kenya"),
+    Investor("Alumni Ventures", "venture_capital", "Manchester, United States"),
+    Investor("Rebel Fund", "venture_capital", "San Francisco, United States"),
+    Investor("Chui Ventures", "venture_capital", "Nairobi, Kenya"),
+    Investor("Seedstars Ventures", "venture_capital", "Geneva, Switzerland", ("Seedstars",)),
+    Investor("Bonfire Ventures", "venture_capital", "Los Angeles, United States"),
+    Investor("MetaProp VC", "venture_capital", "New York, United States", ("Metaprop",)),
+    Investor("Invenfin", "venture_capital", "Stellenbosch, South Africa"),
+    Investor("DisrupTech Ventures", "venture_capital", "Giza, Egypt"),
+    Investor("Raed Ventures", "venture_capital", "Riyadh, Saudi Arabia"),
+    Investor("Voltron Capital", "venture_capital", "Lagos, Nigeria"),
+    Investor("4Di Capital", "venture_capital", "Cape Town, South Africa"),
+    Investor("Newfund Capital", "venture_capital", "Paris, France"),
+    Investor("Soma Capital", "venture_capital", "San Francisco, United States"),
+    Investor("500 Global", "venture_capital", "San Francisco, United States", ("500 Startups",)),
+    Investor("Oikocredit", "impact", "Amersfoort, Netherlands"),
+    Investor("Orange Ventures", "corporate_venture", "Paris, France"),
+    Investor("Salesforce Ventures", "corporate_venture", "San Francisco, United States"),
+    Investor("Maersk Growth", "corporate_venture", "Copenhagen, Denmark"),
+    Investor("Impact Fund Denmark", "dfi", "Copenhagen, Denmark", ("IFU",)),
+    Investor("Speedinvest", "venture_capital", "Vienna, Austria"),
+    Investor("Twin Path Ventures", "venture_capital", "London, United Kingdom"),
+    Investor("Fuel Ventures", "venture_capital", "London, United Kingdom"),
+    Investor("Acumen Resilient Agriculture Fund", "impact", "Nairobi, Kenya", ("ARAF",)),
     Investor("LoftyInc Capital", "venture_capital", "Lagos, Nigeria", ("LoftyInc",)),
     Investor("Microtraction", "venture_capital", "Lagos, Nigeria"),
     Investor("Launch Africa Ventures", "venture_capital", "Port Louis, Mauritius", ("Launch Africa",)),
@@ -644,19 +667,6 @@ def profiles(deals: Iterable[dict]) -> dict[str, dict]:
     return out
 
 
-_INVESTMENT_FIRM = re.compile(r"(?i)\b(capital|ventures?|partners|fund|private\s+equity|equity\s+partners|"
-                              r"investments?|asset\s+management|angels?|accelerator|vc)\b")
-_BANK = re.compile(r"(?i)\b(bank|banque|banco)\b")
-
-
-def _inferred_kind(name: str, roles: Counter) -> str:
-    """Unregistered parties: an investment firm when the name says so, else a corporate (strategic buyer,
-    seller or borrower). Marked as inferred, never presented as registry data."""
-    if _BANK.search(name) and not _INVESTMENT_FIRM.search(name):
-        return "bank"
-    return "investment_firm" if _INVESTMENT_FIRM.search(name) else "corporate"
-
-
 def _median(values: list[float]) -> Optional[float]:
     if not values:
         return None
@@ -787,8 +797,8 @@ def _profile(name: str, rows: list[tuple[dict, str]]) -> dict:
     return {
         "name": name,
         "related": _RELATED.get(name, []),
-        "type": entry.kind if entry else ("corporate" if home else _inferred_kind(name, roles)),
-        "type_inferred": entry is None and not home,
+        "type": entry.kind if entry else ("corporate" if home else None),   # a type is shown only when it is known
+        "type_inferred": False,
         "hq": entry.hq if entry else home,
         "in_registry": entry is not None,
         "aliases": aliases,
@@ -973,7 +983,7 @@ def fit(deals: Iterable[dict], sector: Optional[str] = None, country: Optional[s
                        "basis": "sector and country" if sector and country else ("sector" if sector else "country")}
         results.append({
             "name": name,
-            "type": (registry_entry(name).kind if registry_entry(name) else ("corporate" if company_home(name) else _inferred_kind(name, Counter({"investor": len(rows)})))),
+            "type": (registry_entry(name).kind if registry_entry(name) else ("corporate" if company_home(name) else None)),
             "hq": registry_entry(name).hq if registry_entry(name) else company_home(name),
             "fit_score": score,
             "deal_count": len({str(d.get("id") or id(d)) for d in rows}),

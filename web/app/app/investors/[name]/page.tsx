@@ -97,7 +97,7 @@ export default function InvestorPage(props: { params: Promise<{ name: string }> 
         ← All investors
       </Link>
       <div className="mt-4">
-        <PageHeader eyebrow={(words(p.type) || "Party") + (p.type_inferred ? " (inferred)" : "")} title={p.name}>
+        <PageHeader eyebrow={words(p.type) || "Party"} title={p.name}>
           {p.hq ? `Headquarters: ${p.hq}. ` : ""}
           {p.first_seen ? `Active in the database from ${p.first_seen} to ${p.last_seen}.` : "No recorded deals yet."}
         </PageHeader>

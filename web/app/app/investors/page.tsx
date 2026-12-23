@@ -442,10 +442,7 @@ export default function InvestorsPage() {
                   {r.hq && <span className="block text-[0.75rem] text-[color:var(--dim)]">{r.hq}</span>}
                 </Td>
                 <Td>
-                  {words(r.type) || "n/a"}
-                  {r.type_inferred && (
-                    <span className="block text-[0.75rem] text-[color:var(--dim)]" title="Not in the curated investor registry; inferred from the name">inferred</span>
-                  )}
+                  {words(r.type)}
                 </Td>
                 <Td>{r.deal_count}</Td>
                 <Td>{r.lead_count ? r.lead_count : ""}</Td>
