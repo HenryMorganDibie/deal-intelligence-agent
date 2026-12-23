@@ -1227,6 +1227,10 @@ def _without_borrowed_investors(deal: dict) -> dict:
     return {"investors": [], "lead_investors": [], "investor_evidence": []}
 
 
+_LOAN_RECEIVED = re.compile(r"(?i)\b(?:receives?|secures?|lands?|gets?|obtains?|raises?)\b[^.;]{0,40}\b(?:loan|credit\s+facility|term\s+facility)\b")
+_TAKEOVER_WORDS = re.compile(r"(?i)\b(?:acquir\w*|buys?|bought|stake|takeover|take\s+over|merg\w*|purchase\w*|divest\w*|sells?)\b")
+
+
 def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
     if reason := not_a_deal(headline, deal.get("target"), deal.get("deal_type")):
         return {"excluded": f"reclassified: {reason}"}
@@ -1252,6 +1256,9 @@ def _reclassify_type(deal: dict, headline: str) -> Optional[dict]:
         return {"deal_type": kind, "round": None, **(_without_borrowed_investors(deal) if kind == "debt_financing" else {})}
     if deal.get("deal_type") == "debt_financing" and round_kind(headline) == "debt_financing":
         return _without_borrowed_investors(deal) or None        # retyped earlier, with its borrowed investors left on
+    if deal.get("deal_type") in ("acquisition", "merger") and _LOAN_RECEIVED.search(headline or "") \
+            and not _TAKEOVER_WORDS.search(headline or ""):
+        return {"deal_type": "debt_financing", **_without_borrowed_investors(deal)}   # "receives $20m loan", stored as a purchase
     return None
 
 

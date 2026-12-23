@@ -229,8 +229,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a community facility project, not a company financing")
     if dtype in ("acquisition", "merger") and _PUBLIC_TRANSFER.search(h):
         return _excluded("a government handing a public facility to another public body, not a transaction")
-    if _EXEC_PAY.search(h) and dtype in ("equity_funding", "acquisition", "debt_financing") and deal.get("amount_usd") is None \
-            and not deal.get("investors"):
+    if _EXEC_PAY.search(h) and dtype in ("equity_funding", "acquisition", "debt_financing") and not deal.get("investors") \
+            and not deal.get("buyer"):
         return _excluded("executive pay, not a company transaction")
     if _INVESTITURE.search(h):
         return _excluded("an enthronement (investir un chef), not an investment")

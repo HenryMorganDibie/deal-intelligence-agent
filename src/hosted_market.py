@@ -3888,8 +3888,7 @@ def _fund_house_name(kept: Optional[str], other: Optional[str]) -> dict:
 
 
 def _fold_republished(visible: list[dict], out: dict[str, dict]) -> None:
-    """One article stored twice under two dates (a feed that re-dates a page): the same headline, type, target and
-    buyer. The earliest report keeps the deal and the later one points at it. A reviewer's decision stands."""
+    """One article stored twice under two dates (a feed that re-dates a page): the same headline, target and buyer. The earliest report keeps the deal and the later one points at it. A reviewer's decision stands."""
     groups: dict[tuple, list[dict]] = {}
     for d in visible:
         current = out.get(d["id"], d)
@@ -3898,7 +3897,7 @@ def _fold_republished(visible: list[dict], out: dict[str, dict]) -> None:
         headline = deals_mod.normalise_name(current.get("headline"))
         if len(headline) < 25 or not current.get("announced"):
             continue
-        key = (headline, current.get("deal_type"), deals_mod.normalise_name(current.get("target")),
+        key = (headline, deals_mod.normalise_name(current.get("target")),
                deals_mod.normalise_name(current.get("buyer")))
         groups.setdefault(key, []).append(current)
     for rows in groups.values():

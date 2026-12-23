@@ -338,4 +338,13 @@ def test_one_article_stored_under_two_dates_is_folded_into_the_earliest():
     c = {**a, "id": "new2", "announced": "2026-06-04"}
     out: dict = {}
     hosted_market._fold_republished([a, b, c], out)
-    assert out == {"new2": {**c, "merged_into": "old"}}
+    assert out == {"new": {**b, "merged_into": "old"}, "new2": {**c, "merged_into": "old"}}
+
+
+def test_a_received_loan_stored_as_a_purchase_is_retyped_and_a_real_purchase_is_not():
+    from src.engines import deals
+    loan = {"id": "x", "deal_type": "acquisition", "target": "Sidian Bank", "buyer": None, "country": "KE", "amount_usd": 2e7,
+            "headline": "Kenya's Sidian Bank receives $20m loan from Dutch lender", "announced": "2026-06-04"}
+    assert deals.reclassify(loan)["deal_type"] == "debt_financing"
+    buy = {**loan, "target": "Acme", "headline": "Acme Group acquires stake in Acme after $20m loan secured", "buyer": "Acme Group"}
+    assert not deals.reclassify(buy) or deals.reclassify(buy).get("deal_type") != "debt_financing"
