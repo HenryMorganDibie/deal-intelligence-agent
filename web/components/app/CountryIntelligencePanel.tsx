@@ -8,6 +8,27 @@ type Metric = {
   history: { year: number; value: number }[];
   more_recent?: { value: number | null; period: string | null; frequency: string | null; source: string | null; unit: string | null; out_of_date?: boolean; estimate_kind?: "estimate" | "projection" } | null;
 };
+type Split = { [key: string]: number | null };
+type SovereignDebt = {
+  status: string;
+  annual: { code: string; label: string; unit: string; latest: { period: string; value: number }; history: { period: string; value: number }[]; source: string }[];
+  imf_gross_debt: { label: string; unit: string; values: Record<string, number | null>; projected_from: string | null; source: string } | null;
+  quarterly: { period: string; unit: string; basis: string; total: number | null; by_creditor: Split; by_currency: Split;
+    by_instrument: Split; by_maturity: Split; history: { period: string; total: number | null; domestic: number | null; external: number | null }[];
+    note: string; source: string } | null;
+  quarterly_reason: string | null;
+  not_covered: { item: string; reason: string }[];
+  retrieved?: string | null;
+};
+type Partner = { name: string; iso3: string; value: number; share: number | null };
+type Product = { code: string; name: string; value: number; share: number | null };
+type TradeProfile = {
+  status: string; reason?: string; latest_year?: number;
+  series?: { year: number; exports?: number; imports?: number }[]; balance_usd?: number | null;
+  partners?: { exports: Partner[]; imports: Partner[] }; products?: { exports: Product[]; imports: Product[] };
+  basis?: string; note?: string; retrieved?: string;
+};
+
 export type CountryIntelligenceData = {
   generated_at: string;
   macro: { source: string; retrieved: string | null; coverage: { available: number; expected: number; share: number };
@@ -38,9 +59,11 @@ export type CountryIntelligenceData = {
   coverage: { macro_indicators_available: number; macro_indicators_expected: number; macro_coverage: number;
     missing_macro_indicators: string[]; risk_score_partial: boolean; risk_missing_components: string[];
     dashboard_datasets: Record<string, boolean>; note: string };
-  trade: { status: string; reason: string };
-  sovereign_debt: { status: string; available: string[]; missing: string[] };
-  scenarios: { available: boolean; baseline_score?: number; scenarios?: { name: string; assumed_score_change: number; illustrative_score: number }[];
+  trade: TradeProfile;
+  sovereign_debt: SovereignDebt;
+  scenarios: { available: boolean; baseline_score?: number; baseline_tier?: string; from_year?: number;
+    scenarios?: { key: string; name: string; evidence: string; now: number | null; after: number | null; unit: string | null;
+      score: number; score_change: number; tier: string }[];
     reason?: string; methodology?: string };
   imf_outlook: { years: string[]; projected_from: string; source: string; source_url: string;
     rows: { indicator: string; label: string; values: Record<string, number | null> }[] } | null;
@@ -55,6 +78,40 @@ const usd = (value: number | null | undefined) =>
 const pct = (value: number | null | undefined) => value == null ? "n/a" : `${(value * 100).toFixed(1)}%`;
 const titleCase = (value: string) => value.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
+const QUARTER_LABEL = (p: string) => p.replace(/^(\d{4})Q(\d)$/, "Q$2 $1");
+const debtValue = (unit: string, v: number) => unit.startsWith("%") ? `${number(v)}% of GDP` : usd(v);
+
+/** One bar split into published parts, each as a share of the published total. The parts are not forced to add up. */
+function SplitBar({ title, total, parts }: { title: string; total: number | null; parts: { label: string; value: number | null; tone: string }[] }) {
+  const shown = parts.filter((p) => p.value != null);
+  if (!total || shown.length === 0) return null;
+  return <div>
+    <p className="text-xs text-[color:var(--muted)]">{title}</p>
+    <div className="mt-1 flex h-2 overflow-hidden rounded-full bg-white/[0.06]" role="img"
+      aria-label={shown.map((p) => `${p.label} ${number(p.value)}% of GDP`).join(", ")}>
+      {shown.map((p) => <span key={p.label} className={p.tone} style={{ width: `${Math.min(100, ((p.value as number) / total) * 100)}%` }} />)}
+    </div>
+    <div className="mt-1 flex flex-wrap gap-x-4 text-xs text-[color:var(--dim)]">
+      {shown.map((p) => <span key={p.label}>{p.label} <strong className="kbd text-[color:var(--text)]">{number(p.value)}%</strong></span>)}
+    </div>
+  </div>;
+}
+
+function ShareList({ title, rows }: { title: string; rows: { key: string; name: string; value: number; share: number | null }[] }) {
+  if (rows.length === 0) return null;
+  const top = Math.max(...rows.map((r) => r.share ?? 0), 0.0001);
+  return <div>
+    <p className="text-xs text-[color:var(--muted)]">{title}</p>
+    <ul className="mt-1 space-y-1">
+      {rows.map((r) => <li key={r.key} className="text-xs">
+        <div className="flex justify-between gap-3"><span className="truncate" title={r.name}>{r.name}</span>
+          <span className="kbd shrink-0 text-[color:var(--muted)]">{usd(r.value)}{r.share != null ? ` · ${(r.share * 100).toFixed(1)}%` : ""}</span></div>
+        <div className="mt-0.5 h-1 rounded-full bg-white/[0.06]"><div className="h-1 rounded-full bg-[color:var(--accent,#7dd3a8)]" style={{ width: `${((r.share ?? 0) / top) * 100}%` }} /></div>
+      </li>)}
+    </ul>
+  </div>;
+}
+
 function Panel({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return <section className="panel p-4 sm:p-5">
     <h3 className="font-medium">{title}</h3>
@@ -66,6 +123,8 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
 export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceData }) {
   const current = data.capital_flows.current_period;
   const scenario = data.scenarios;
+  const debt = data.sovereign_debt;
+  const trade = data.trade;
 
   return <section className="mt-12 space-y-4" aria-label="Expanded country intelligence">
     <div>
@@ -114,28 +173,78 @@ export function CountryIntelligencePanel({ data }: { data: CountryIntelligenceDa
         <p className="mt-3 text-xs text-[color:var(--dim)]">{data.capital_flows.methodology}</p>
     </Panel>
 
-    <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Sovereign debt and trade" note="Only source-backed data is shown.">
-        <p className="text-sm font-medium">Sovereign debt: {titleCase(data.sovereign_debt.status)}</p>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[color:var(--muted)]">
-          {data.sovereign_debt.available.map((item) => <li key={item}>{item}</li>)}
-          {data.sovereign_debt.missing.map((item) => <li key={item}>Not yet covered: {item}</li>)}
-        </ul>
-        <p className="mt-3 text-sm font-medium">Trade intelligence: Not yet available</p>
-        <p className="mt-1 text-xs text-[color:var(--muted)]">{data.trade.reason}</p>
-      </Panel>
+    <Panel title="Sovereign debt" note="World Bank and IMF figures as published, each with its year or quarter. Nothing is estimated.">
+      {debt.annual.length === 0 && !debt.imf_gross_debt && !debt.quarterly ? <p className="text-sm text-[color:var(--muted)]">No published sovereign debt figures are loaded for this country.</p> : <>
+        <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+          {debt.annual.map((a) => <div key={a.code} className="flex justify-between gap-3 text-sm">
+            <dt className="text-[color:var(--muted)]">{a.label}</dt>
+            <dd className="kbd text-right">{debtValue(a.unit, a.latest.value)} <span className="text-xs text-[color:var(--dim)]">{Number(a.latest.period) < Number(data.generated_at.slice(0, 4)) - 4 ? `last published ${a.latest.period}` : a.latest.period}</span></dd>
+          </div>)}
+          {debt.imf_gross_debt && <div className="flex justify-between gap-3 text-sm sm:col-span-2">
+            <dt className="text-[color:var(--muted)]">{debt.imf_gross_debt.label} ({debt.imf_gross_debt.source})</dt>
+            <dd className="kbd text-right">{Object.entries(debt.imf_gross_debt.values).filter(([, v]) => v != null).map(([y, v]) =>
+              <span key={y} className="ml-3">{y}{debt.imf_gross_debt?.projected_from && Number(y) >= Number(debt.imf_gross_debt.projected_from) ? " (projection)" : ""}: {number(v as number)}% of GDP</span>)}</dd>
+          </div>}
+        </dl>
+        {debt.quarterly ? <div className="mt-5 space-y-3 border-t hairline pt-4">
+          <p className="text-sm font-medium">Central government debt, {QUARTER_LABEL(debt.quarterly.period)}: {number(debt.quarterly.total)}% of GDP</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SplitBar title="Who it is owed to" total={debt.quarterly.total} parts={[
+              { label: "Domestic creditors", value: debt.quarterly.by_creditor.domestic, tone: "bg-emerald-400/70" },
+              { label: "External creditors", value: debt.quarterly.by_creditor.external, tone: "bg-sky-400/70" }]} />
+            <SplitBar title="Currency" total={debt.quarterly.total} parts={[
+              { label: "Domestic currency", value: debt.quarterly.by_currency.domestic, tone: "bg-emerald-400/70" },
+              { label: "Foreign currency", value: debt.quarterly.by_currency.foreign, tone: "bg-sky-400/70" }]} />
+            <SplitBar title="Instrument" total={debt.quarterly.total} parts={[
+              { label: "Debt securities", value: debt.quarterly.by_instrument.debt_securities, tone: "bg-emerald-400/70" },
+              { label: "Loans", value: debt.quarterly.by_instrument.loans, tone: "bg-sky-400/70" }]} />
+            <SplitBar title="Maturity" total={debt.quarterly.total} parts={[
+              { label: "Short term", value: debt.quarterly.by_maturity.short_term, tone: "bg-amber-400/70" },
+              { label: "Long term, due within a year", value: debt.quarterly.by_maturity.long_term_due_within_year, tone: "bg-orange-400/70" },
+              { label: "Long term, due after a year", value: debt.quarterly.by_maturity.long_term_due_after_year, tone: "bg-sky-400/70" }]} />
+          </div>
+          <p className="text-xs text-[color:var(--dim)]">{debt.quarterly.basis}, as a share of GDP. {debt.quarterly.note} Source: {debt.quarterly.source}.</p>
+        </div> : <p className="mt-4 border-t hairline pt-3 text-xs text-[color:var(--muted)]">{debt.quarterly_reason}</p>}
+      </>}
+      <ul className="mt-4 space-y-1 text-xs text-[color:var(--dim)]">
+        {debt.not_covered.map((n) => <li key={n.item}><strong className="font-medium text-[color:var(--muted)]">Not covered: {n.item}.</strong> {n.reason}</li>)}
+      </ul>
+    </Panel>
 
-      <Panel title="Scenario sensitivity" note={scenario.methodology ?? scenario.reason}>
-        {scenario.available ? <>
-          <p className="text-xs text-[color:var(--muted)]">Baseline structural risk: {number(scenario.baseline_score)}/100</p>
-          <div className="mt-2 space-y-2">{(scenario.scenarios ?? []).map((item) => <div key={item.name} className="flex justify-between gap-3 text-sm">
-            <span>{item.name} ({item.assumed_score_change > 0 ? "+" : ""}{item.assumed_score_change})</span>
-            <strong className="kbd">{number(item.illustrative_score)}/100</strong>
-          </div>)}</div>
-        </> : <p className="text-sm text-[color:var(--muted)]">{scenario.reason}</p>}
-        <p className="mt-3 text-xs text-[color:var(--dim)]">Illustrative arithmetic only: assumed point changes are not calibrated economic scenarios, forecasts or probabilities.</p>
-      </Panel>
-    </div>
+    <Panel title="Trade intelligence" note={trade.status === "available" ? `Goods trade as declared by the country to the UN, latest year ${trade.latest_year}. ${trade.basis ?? ""}` : "Goods trade as declared to the UN Comtrade database."}>
+      {trade.status !== "available" ? <p className="text-sm text-[color:var(--muted)]">{trade.reason}</p> : <>
+        <div className="overflow-x-auto"><table className="w-full min-w-[22rem] text-left text-xs">
+          <thead><tr className="border-b hairline text-[color:var(--dim)]"><th className="py-1.5 pr-3 font-normal">Year</th><th className="pr-3 font-normal">Exports</th><th className="pr-3 font-normal">Imports</th><th className="font-normal">Exports less imports</th></tr></thead>
+          <tbody>{[...(trade.series ?? [])].reverse().map((r) => <tr key={r.year} className="border-b hairline">
+            <td className="py-1.5 pr-3 kbd">{r.year}</td>
+            <td className="pr-3 kbd">{r.exports != null ? usd(r.exports) : "not declared"}</td>
+            <td className="pr-3 kbd">{r.imports != null ? usd(r.imports) : "not declared"}</td>
+            <td className="kbd">{r.exports != null && r.imports != null ? usd(r.exports - r.imports) : ""}</td></tr>)}</tbody>
+        </table></div>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <ShareList title={`Top export partners, ${trade.latest_year}`} rows={(trade.partners?.exports ?? []).map((p) => ({ key: p.iso3, name: p.name, value: p.value, share: p.share }))} />
+          <ShareList title={`Top import partners, ${trade.latest_year}`} rows={(trade.partners?.imports ?? []).map((p) => ({ key: p.iso3, name: p.name, value: p.value, share: p.share }))} />
+          <ShareList title="Top exports by commodity chapter" rows={(trade.products?.exports ?? []).map((p) => ({ key: p.code, name: p.name, value: p.value, share: p.share }))} />
+          <ShareList title="Top imports by commodity chapter" rows={(trade.products?.imports ?? []).map((p) => ({ key: p.code, name: p.name, value: p.value, share: p.share }))} />
+        </div>
+        <p className="mt-3 text-xs text-[color:var(--dim)]">{trade.note} Source: UN Comtrade, retrieved {trade.retrieved}.</p>
+      </>}
+    </Panel>
+
+    <Panel title="Scenario sensitivity" note={scenario.methodology ?? scenario.reason}>
+      {scenario.available ? <>
+        <p className="text-xs text-[color:var(--muted)]">Baseline structural risk: <strong className="text-[color:var(--text)]">{number(scenario.baseline_score)}/100</strong> ({scenario.baseline_tier}). Each row repeats a move this country has already made since {scenario.from_year}.</p>
+        <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[30rem] text-left text-xs">
+          <thead><tr className="border-b hairline text-[color:var(--dim)]"><th className="py-1.5 pr-3 font-normal">Scenario</th><th className="pr-3 font-normal">Input, now to scenario</th><th className="pr-3 font-normal">Score</th><th className="font-normal">Change</th></tr></thead>
+          <tbody>{(scenario.scenarios ?? []).map((r) => <tr key={r.key} className="border-b hairline align-top">
+            <td className="py-2 pr-3"><span className="block text-sm">{r.name}</span><span className="block text-[color:var(--dim)]">{r.evidence}</span></td>
+            <td className="pr-3 kbd">{r.now != null && r.after != null ? `${number(r.now)} to ${number(r.after)} ${r.unit ?? ""}` : "all of the above"}</td>
+            <td className="pr-3 kbd">{number(r.score)}/100 <span className="block text-[color:var(--dim)]">{r.tier}</span></td>
+            <td className="kbd">{r.score_change > 0 ? "+" : ""}{number(r.score_change)}</td></tr>)}</tbody>
+        </table></div>
+      </> : <p className="text-sm text-[color:var(--muted)]">{scenario.reason}</p>}
+      <p className="mt-3 text-xs text-[color:var(--dim)]">These rescore the country through its own risk formulas using episodes it has already had. They are not forecasts, carry no probability and are not investment advice.</p>
+    </Panel>
 
     <div className="flex flex-wrap gap-3 text-xs text-[color:var(--muted)]">
       {data.sources.map((source) => <a key={source.name} href={source.url} target="_blank" rel="noreferrer noopener" className="underline underline-offset-2">{source.name}</a>)}

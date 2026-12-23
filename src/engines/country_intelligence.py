@@ -12,6 +12,8 @@ from collections import Counter
 from datetime import date, timedelta
 from typing import Any
 
+from src.engines import country_debt, country_trade
+
 MACRO_INDICATORS = {
     "NY.GDP.MKTP.KD.ZG": {"label": "Real GDP growth", "unit": "%", "direction": "higher_better"},
     "FP.CPI.TOTL.ZG": {"label": "Consumer price inflation", "unit": "%", "direction": "lower_better"},
@@ -235,21 +237,115 @@ def data_coverage(iso3: str, macro: dict, risk: dict | None = None) -> dict:
         ],
     }
 
-def stress_scenarios(risk: dict | None) -> dict:
-    """A transparent score-sensitivity illustration; it is not a probability forecast."""
-    score = (risk or {}).get("score")
-    if not isinstance(score, (int, float)):
+SCENARIO_FROM_YEAR = 2000
+
+
+def _annual(series: dict | None) -> list[tuple[int, float]]:
+    out = []
+    for year, value in (series or {}).items():
+        try:
+            out.append((int(year), float(value)))
+        except (TypeError, ValueError):
+            continue
+    return sorted(out)
+
+
+def _largest_move(points: list[tuple[int, float]], rising: bool, since: int, relative: bool = False):
+    """The largest one-year move between consecutive years, from `since` on: (size, year, from, to), or None.
+    `relative` measures the percentage change instead of the difference."""
+    best = None
+    for (y0, v0), (y1, v1) in zip(points, points[1:]):
+        if y1 != y0 + 1 or y1 < since:
+            continue
+        if relative:
+            if v0 <= 0:
+                continue
+            move = (v1 / v0 - 1) * 100
+        else:
+            move = v1 - v0
+        move = move if rising else -move
+        if move > 0 and (best is None or move > best[0]):
+            best = (move, y1, v0, v1)
+    return best
+
+
+def historical_scenarios(iso3: str, snapshot: dict | None = None, since: int = SCENARIO_FROM_YEAR) -> dict:
+    """The country's own worst years put through the real risk score.
+
+    Each scenario repeats the largest one-year move one input made since `since` (inflation's biggest jump, the
+    steepest fall in growth or reserves, the sharpest depreciation, the biggest rise in external debt), on top of
+    today's value, and rescores the country with the same formulas and weights as its risk score. The combined
+    scenario repeats all of them at once. This shows how exposed the score is to episodes the country has already had;
+    it is not a forecast and gives no probability."""
+    from src.engines import country_risk as cr
+    snap = snapshot if snapshot is not None else cr.load_snapshot()
+    ind = cr.latest_indicators(iso3, snap)
+    usable = {k: dict(v) for k, v in ind.items() if not v.get("stale") and v.get("value") is not None}
+    baseline, base_components, _ = cr.score_indicators(usable)
+    if baseline is None:
         return {"available": False, "reason": "A baseline country risk score is unavailable."}
-    shocks = [
-        {"name": "Illustrative score increase", "assumed_score_change": 5},
-        {"name": "Illustrative score increase", "assumed_score_change": 10},
-        {"name": "Illustrative score decrease", "assumed_score_change": -5},
+    series = snap.get("series", {})
+    base_risk = {c["name"]: c["risk"] for c in base_components}
+
+    def points(code: str) -> list[tuple[int, float]]:
+        return _annual((series.get(code) or {}).get(iso3))
+    fx, _ = cr.fx_series_after_break((series.get("PA.NUS.FCRF") or {}).get(iso3) or {})
+    # (key, name, indicator, score component, annual points, rises?, % change?, new value, unit written after a value)
+    defs = [
+        ("inflation", "Inflation repeats its worst jump", "FP.CPI.TOTL.ZG", "inflation", points("FP.CPI.TOTL.ZG"), True, False,
+         lambda now, size: now + size, "%"),
+        ("growth", "Growth repeats its worst fall", "NY.GDP.MKTP.KD.ZG", "growth", points("NY.GDP.MKTP.KD.ZG"), False, False,
+         lambda now, size: now - size, "%"),
+        ("currency", "Currency repeats its worst year", "fx_depreciation", "currency", _annual(fx), True, True,
+         lambda now, size: max(now, size), "%"),
+        ("reserves", "Reserves repeat their worst fall", "FI.RES.TOTL.MO", "external", points("FI.RES.TOTL.MO"), False, False,
+         lambda now, size: max(0.0, now - size), " months of imports"),
+        ("external_debt", "External debt repeats its biggest rise", "DT.DOD.DECT.GN.ZS", "external_debt",
+         points("DT.DOD.DECT.GN.ZS"), True, False, lambda now, size: now + size, "% of GNI"),
     ]
-    return {"available": True, "baseline_score": score,
-            "scenarios": [{"name": s["name"], "assumed_score_change": s["assumed_score_change"],
-                           "illustrative_score": round(max(0, min(100, score + s["assumed_score_change"])), 1)}
-                          for s in shocks],
-            "methodology": "Mechanical sensitivity to an assumed change in the existing 0–100 score. These shocks are user-independent illustrations, not modelled macroeconomic forecasts, probabilities or investment recommendations."}
+    shocked_all = {k: dict(v) for k, v in usable.items()}
+    rows = []
+    for key, name, code, component, pts, rising, relative, apply, unit in defs:
+        if code not in usable:
+            continue
+        move = _largest_move(pts, rising, since, relative)
+        if move is None:
+            continue
+        size, year, v0, v1 = move
+        now = usable[code]["value"]
+        new = round(apply(now, size), 2)
+        shocked = {k: dict(v) for k, v in usable.items()}
+        shocked[code]["value"] = new
+        shocked_all[code]["value"] = new
+        score, comps, _ = cr.score_indicators(shocked)
+        if relative:
+            evidence = f"Sharpest annual depreciation against the dollar since {since}: {size:.1f}% in {year}."
+        else:
+            evidence = (f"Largest one-year {'rise' if rising else 'fall'} since {since}: {size:.1f} "
+                        f"{'months' if 'months' in unit else 'points'} in {year} ({v0:.1f}{unit} to {v1:.1f}{unit}).")
+        rows.append({
+            "key": key, "name": name, "component": component, "evidence": evidence,
+            "now": round(now, 2), "after": new, "unit": unit.strip(),
+            "score": score, "score_change": round(score - baseline, 1) if score is not None else None,
+            "component_risk_before": base_risk.get(component),
+            "component_risk_after": {c["name"]: c["risk"] for c in comps}[component],
+        })
+    if not rows:
+        return {"available": False, "reason": "Too few years of history to repeat a past episode."}
+    combined, comps, _ = cr.score_indicators(shocked_all)
+    rows.append({"key": "combined", "name": "All of these at once", "component": None,
+                 "evidence": "Every shock above applied together to today's values.",
+                 "now": None, "after": None, "unit": None, "score": combined,
+                 "score_change": round(combined - baseline, 1) if combined is not None else None,
+                 "component_risk_before": None, "component_risk_after": None})
+    for r in rows:
+        r["tier"] = cr.tier(r["score"]) if r["score"] is not None else None
+    return {"available": True, "baseline_score": baseline, "baseline_tier": cr.tier(baseline), "from_year": since,
+            "scenarios": rows,
+            "methodology": "Each row repeats the country's own largest one-year move in one input since "
+                           f"{since}, on top of today's value, and rescores the country with the same formulas and weights as "
+                           "its risk score. It shows exposure to episodes the country has already had. It is not a forecast, "
+                           "carries no probability and is not investment advice."}
 
 
 def opportunity_signals(iso2: str, deals: list[dict], today: date) -> dict:
@@ -350,15 +446,16 @@ def build(iso2: str, iso3: str, deals: list[dict], events: list[dict], risk: dic
         "opportunities": opportunity_signals(iso2, deals, today),
         "political": political,
         "coverage": coverage,
-        "trade": {"status": "not_available", "reason": "No validated country-normalised bilateral trade time series is currently ingested. No trade values are estimated."},
-        "sovereign_debt": {"status": "partial", "available": ["World Bank external debt stocks (% of GNI)", "IMF government gross debt (% of GDP) where available"],
-                           "missing": ["Sovereign bond issuance and maturity schedules", "Debt-service calendar", "Domestic versus external issuance breakdown"]},
-        "scenarios": stress_scenarios(risk),
+        "trade": country_trade.profile(iso3),
+        "sovereign_debt": country_debt.profile(iso3, outlook=dashboard.get("outlook")),
+        "scenarios": historical_scenarios(iso3, snapshot),
         "imf_outlook": dashboard.get("outlook"),
         "sources": [
             {"name": "World Bank World Development Indicators", "url": "https://data.worldbank.org/"},
             {"name": "World Bank Worldwide Governance Indicators", "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators"},
             {"name": "IMF World Economic Outlook", "url": "https://www.imf.org/en/Publications/WEO"},
+            {"name": "World Bank Quarterly Public Sector Debt database", "url": "https://www.worldbank.org/en/programs/debt-statistics/qpsd"},
+            {"name": "UN Comtrade", "url": "https://comtradeplus.un.org/"},
             {"name": "Deal Intelligence transaction records", "url": "/deals"},
         ],
     }

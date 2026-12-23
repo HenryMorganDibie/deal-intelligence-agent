@@ -497,12 +497,9 @@ def current_macro_signals(country: Country, fetch: Optional[Callable[[Country], 
     }
 
 
-def assess(country: Country, snapshot: Optional[dict] = None,
-           fx: Optional[Callable[[str], Optional[float]]] = None) -> dict:
-    """Country risk profile: score, tier, every component with its formula and inputs."""
-    ind = latest_indicators(country.iso3, snapshot)
-    # Stale inputs and a missing post-redenomination change are not scored.
-    usable = {k: v for k, v in ind.items() if not v.get("stale") and v.get("value") is not None}
+def score_indicators(usable: dict) -> tuple[Optional[float], list[dict], float]:
+    """(score, components, coverage) from a country's usable indicators: the weighted mean of the component risks
+    that have data. assess() and the historical scenarios both score through this one function."""
     components = []
     total = weight = 0.0
     for name, w, formula, fn in COMPONENTS:
@@ -512,7 +509,16 @@ def assess(country: Country, snapshot: Optional[dict] = None,
             total += w * risk
             weight += w
     coverage = round(weight / sum(w for _, w, _, _ in COMPONENTS), 2)
-    score = round(total / weight, 1) if weight else None
+    return (round(total / weight, 1) if weight else None), components, coverage
+
+
+def assess(country: Country, snapshot: Optional[dict] = None,
+           fx: Optional[Callable[[str], Optional[float]]] = None) -> dict:
+    """Country risk profile: score, tier, every component with its formula and inputs."""
+    ind = latest_indicators(country.iso3, snapshot)
+    # Stale inputs and a missing post-redenomination change are not scored.
+    usable = {k: v for k, v in ind.items() if not v.get("stale") and v.get("value") is not None}
+    score, components, coverage = score_indicators(usable)
     missing = [c["name"] for c in components if c["risk"] is None]
     snap = snapshot if snapshot is not None else load_snapshot()
     labels = snap.get("labels", {})

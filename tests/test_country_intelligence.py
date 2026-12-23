@@ -27,12 +27,45 @@ def test_macro_missing_values_are_not_zero():
     assert all(row["latest"] is None and row["trend"] == "insufficient_history" for row in out["rows"])
 
 
-def test_stress_scenarios_are_clamped_and_labelled_as_sensitivity():
-    out = ci.stress_scenarios({"score": 98})
-    assert out["scenarios"][1]["illustrative_score"] == 100
-    assert "not modelled" in out["methodology"]
-    assert out["scenarios"][0]["name"].startswith("Illustrative score increase")
-    assert ci.stress_scenarios({})["available"] is False
+def test_historical_scenarios_repeat_the_countrys_own_worst_years_through_the_real_score():
+    from src.engines import country_risk as cr
+    base = {
+        "GOV_WGI_PV.EST": {"2024": -0.5}, "GOV_WGI_GE.EST": {"2024": -0.5},
+        "FP.CPI.TOTL.ZG": {"2018": 5.0, "2019": 6.0, "2020": 18.0, "2021": 10.0, "2022": 11.0, "2023": 12.0, "2024": 10.0},
+        "NY.GDP.MKTP.KD.ZG": {"2018": 5.0, "2019": 5.0, "2020": -2.0, "2021": 4.0, "2022": 4.0, "2023": 3.0, "2024": 3.0},
+        "PA.NUS.FCRF": {"2022": 100.0, "2023": 130.0, "2024": 140.0},
+        "FI.RES.TOTL.MO": {"2022": 6.0, "2023": 5.0, "2024": 4.0},
+        "BN.CAB.XOKA.GD.ZS": {"2024": -2.0}, "DT.DOD.DECT.GN.ZS": {"2020": 20.0, "2021": 30.0, "2024": 35.0},
+    }
+    snap = {"series": {k: {"XXX": v} for k, v in base.items()}, "retrieved": "2026-01-01"}
+    out = ci.historical_scenarios("XXX", snap, since=2000)
+    assert out["available"] is True
+    base_score, _, _ = cr.score_indicators({k: {"value": v[max(v)], "year": int(max(v))} for k, v in base.items()
+                                            if k != "PA.NUS.FCRF"} | {"fx_depreciation": {"value": (140 / 130 - 1) * 100, "year": 2024}})
+    assert out["baseline_score"] == base_score
+    by = {r["key"]: r for r in out["scenarios"]}
+    assert by["inflation"]["after"] == 22.0            # 10 now plus the 12 point jump of 2020
+    assert "2020" in by["inflation"]["evidence"] and "12.0 points" in by["inflation"]["evidence"]
+    assert by["growth"]["after"] == 3.0 - 7.0          # the fall from 5 to -2 in 2020
+    assert by["currency"]["after"] == 30.0             # the 30% depreciation of 2023 against 7.7% now
+    assert by["reserves"]["after"] == 3.0
+    assert all(r["score_change"] > 0 for r in out["scenarios"])
+    assert by["combined"]["score"] > max(r["score"] for r in out["scenarios"] if r["key"] != "combined")
+    assert "not a forecast" in out["methodology"]
+
+
+def test_historical_scenarios_need_a_baseline_and_history():
+    assert ci.historical_scenarios("XXX", {"series": {}})["available"] is False
+    one_year = {"series": {"FP.CPI.TOTL.ZG": {"XXX": {"2024": 9.0}}, "GOV_WGI_PV.EST": {"XXX": {"2024": 0.0}}}}
+    assert ci.historical_scenarios("XXX", one_year)["available"] is False       # no past episode to repeat
+
+
+def test_largest_move_uses_consecutive_years_only():
+    pts = [(2010, 1.0), (2012, 9.0), (2013, 10.0)]
+    assert ci._largest_move(pts, True, 2000)[:2] == (1.0, 2013)               # 2010 to 2012 is not one year
+    assert ci._largest_move(pts, False, 2000) is None
+    assert ci._largest_move(pts, True, 2014) is None
+
 
 
 def test_data_coverage_exposes_missing_indicators():
@@ -186,3 +219,58 @@ def test_aid_indicators_read_rising_or_falling_and_missing_stays_missing():
     assert rows["DT.TDS.DECT.EX.ZS"]["trend"] == "improving"  # lower debt service is better
     revenue = rows["GC.REV.XGRT.GD.ZS"]
     assert revenue["latest"] is None and revenue["trend"] == "insufficient_history"  # missing is not zero
+
+
+def test_sovereign_debt_profile_shows_published_figures_and_says_when_a_split_is_missing():
+    from src.engines import country_debt as cd
+    snap = {"retrieved": "2026-12-01",
+            "wdi": {"DT.DOD.DPPG.CD": {"AAA": {"2023": 5e9, "2024": 6e9}}, "GC.DOD.TOTL.GD.ZS": {"AAA": {"2019": 50.0}}},
+            "qpsd": {"total": {"AAA": {"2024Q1": 40.0, "2024Q2": 44.0}},
+                     "domestic_creditors": {"AAA": {"2024Q1": 25.0, "2024Q2": 26.0}},
+                     "external_creditors": {"AAA": {"2024Q1": 15.0, "2024Q2": 18.0}},
+                     "short_term": {"AAA": {"2024Q2": 4.0}}}}
+    out = cd.profile("AAA", snap, outlook={"rows": [{"indicator": "GGXWDG_NGDP", "values": {"2026": 60.0}}], "projected_from": "2026"})
+    assert out["status"] == "available"
+    assert out["annual"][0]["latest"] == {"period": "2024", "value": 6e9}
+    q = out["quarterly"]
+    assert q["period"] == "2024Q2" and q["total"] == 44.0
+    assert q["by_creditor"] == {"domestic": 26.0, "external": 18.0}
+    assert q["by_maturity"]["short_term"] == 4.0 and q["by_maturity"]["long_term_due_after_year"] is None   # not filled in
+    assert [h["period"] for h in q["history"]] == ["2024Q1", "2024Q2"]
+    assert out["imf_gross_debt"]["values"]["2026"] == 60.0
+    other = cd.profile("BBB", snap)
+    assert other["status"] == "not_available" and other["quarterly"] is None and "does not report" in other["quarterly_reason"]
+    assert {n["item"] for n in out["not_covered"]} == {"Bond-by-bond issuance and maturity schedule", "Debt-service calendar"}
+
+
+def test_trade_profile_reports_a_declaration_or_the_reason_there_is_none():
+    from src.engines import country_trade as ct
+    snap = {"retrieved": "2026-12-01", "basis": "Current US$.", "no_declaration": ["CCC"],
+            "countries": {"AAA": {"latest_year": 2024, "series": [{"year": 2023, "exports": 5.0, "imports": 9.0},
+                                                                  {"year": 2024, "exports": 6.0, "imports": 8.0}],
+                                  "partners": {"exports": [], "imports": []}, "products": {"exports": [], "imports": []}}}}
+    out = ct.profile("AAA", snap)
+    assert out["status"] == "available" and out["balance_usd"] == -2.0 and out["latest_year"] == 2024
+    gone = ct.profile("CCC", snap)
+    assert gone["status"] == "not_available" and "no annual goods trade declaration" in gone["reason"]
+    assert "not been loaded" in ct.profile("DDD", snap)["reason"]
+
+
+def test_trade_refresh_never_replaces_a_country_whose_read_failed(tmp_path, monkeypatch):
+    import json
+
+    from src.engines import country_trade as ct
+    path = tmp_path / "trade.json"
+    path.write_text(json.dumps({"countries": {"AAA": {"latest_year": 2023}}, "no_declaration": []}))
+    monkeypatch.setattr(ct, "reporter_codes", lambda client: {"AAA": 1, "BBB": 2})
+    monkeypatch.setattr(ct, "_partner_names", lambda client: {})
+    monkeypatch.setattr(ct, "_chapter_names", lambda client: {})
+
+    def fake(client, iso3, code, names, chapters, this_year):
+        if iso3 == "AAA":
+            raise RuntimeError("rate limited")
+        return None                                           # BBB has no declaration
+    monkeypatch.setattr(ct, "_reporter", fake)
+    out = ct.refresh(path=path, this_year=2026)
+    assert out["countries"]["AAA"]["latest_year"] == 2023 and out["failed_last_run"] == ["AAA"]
+    assert out["no_declaration"] == ["BBB"]

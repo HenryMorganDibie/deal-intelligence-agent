@@ -1,0 +1,3803 @@
+{
+"basis": "Current US$. Exports FOB, imports CIF, as Comtrade publishes them.",
+"countries": {
+"AGO": {
+"iso3": "AGO",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.4299,
+"value": 14489491137.68
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.108,
+"value": 3640823347.843
+},
+{
+"iso3": "IDN",
+"name": "Indonesia",
+"share": 0.0584,
+"value": 1967171894.931
+},
+{
+"iso3": "ESP",
+"name": "Spain",
+"share": 0.056,
+"value": 1885981763.471
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0537,
+"value": 1809224319.823
+},
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.0381,
+"value": 1284107922.168
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.026,
+"value": 874885084.517
+},
+{
+"iso3": "ZAF",
+"name": "South Africa",
+"share": 0.0206,
+"value": 694936378.627
+},
+{
+"iso3": "CIV",
+"name": "C\u00f4te d'Ivoire",
+"share": 0.0203,
+"value": 684779887.03
+},
+{
+"iso3": "COD",
+"name": "Dem. Rep. of the Congo",
+"share": 0.0174,
+"value": 587882094.34
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.2038,
+"value": 3421016910.65
+},
+{
+"iso3": "PRT",
+"name": "Portugal",
+"share": 0.0979,
+"value": 1643419476.53
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0622,
+"value": 1043849886.36
+},
+{
+"iso3": "GBR",
+"name": "United Kingdom",
+"share": 0.06,
+"value": 1006332070.32
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0555,
+"value": 930993313.7
+},
+{
+"iso3": "KOR",
+"name": "Rep. of Korea",
+"share": 0.048,
+"value": 805860995.95
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0407,
+"value": 683366600.82
+},
+{
+"iso3": "BRA",
+"name": "Brazil",
+"share": 0.0371,
+"value": 623038122.0
+},
+{
+"iso3": "ARG",
+"name": "Argentina",
+"share": 0.0339,
+"value": 569191093.42
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0311,
+"value": 521352703.06
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.8342,
+"value": 28114683870.316
+},
+{
+"code": "89",
+"name": "Ships, boats and floating structures",
+"share": 0.0832,
+"value": 2802313397.59
+},
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.0529,
+"value": 1781510939.22
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.008,
+"value": 270129635.81
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0067,
+"value": 227219101.42
+},
+{
+"code": "73",
+"name": "Iron or steel articles",
+"share": 0.0022,
+"value": 73597735.29
+},
+{
+"code": "90",
+"name": "Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",
+"share": 0.0014,
+"value": 47927428.12
+},
+{
+"code": "03",
+"name": "Fish and crustaceans, molluscs and other aquatic invertebrates",
+"share": 0.0013,
+"value": 44699361.31
+}
+],
+"imports": [
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.1711,
+"value": 2871834954.49
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.1638,
+"value": 2748728639.52
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0848,
+"value": 1422836006.92
+},
+{
+"code": "73",
+"name": "Iron or steel articles",
+"share": 0.0635,
+"value": 1066293516.04
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0609,
+"value": 1022738467.37
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0515,
+"value": 864731463.74
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.032,
+"value": 537468832.5
+},
+{
+"code": "90",
+"name": "Optical, photographic, cinematographic, measuring, checking, medical or surgical instruments and apparatus; parts and accessories",
+"share": 0.0277,
+"value": 465634555.4
+}
+]
+},
+"reporter_code": 24,
+"series": [
+{
+"exports": 41651716643.361,
+"imports": 16549641599.36,
+"year": 2018
+},
+{
+"exports": 35198251385.824,
+"imports": 13967552830.69,
+"year": 2019
+},
+{
+"exports": 22004317640.278,
+"imports": 9223139696.64,
+"year": 2020
+},
+{
+"exports": 34984377894.345,
+"imports": 11505173904.63,
+"year": 2021
+},
+{
+"exports": 51269687952.265,
+"imports": 17533754603.09,
+"year": 2022
+},
+{
+"exports": 38731586575.049,
+"imports": 15572268065.94,
+"year": 2023
+},
+{
+"exports": 39371634396.552,
+"imports": 15002678672.72,
+"year": 2024
+},
+{
+"exports": 33701805349.816,
+"imports": 16784309825.42,
+"year": 2025
+}
+]
+},
+"BDI": {
+"iso3": "BDI",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "COD",
+"name": "Dem. Rep. of the Congo",
+"share": 0.1536,
+"value": 51053528.639
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0661,
+"value": 21979445.309
+},
+{
+"iso3": "CHE",
+"name": "Switzerland",
+"share": 0.0501,
+"value": 16659166.571
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0394,
+"value": 13096823.236
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0391,
+"value": 12991821.937
+},
+{
+"iso3": "SDN",
+"name": "Sudan",
+"share": 0.0314,
+"value": 10442748.585
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.027,
+"value": 8971497.494
+},
+{
+"iso3": "CAN",
+"name": "Canada",
+"share": 0.0178,
+"value": 5905402.417
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0134,
+"value": 4455416.06
+},
+{
+"iso3": "TZA",
+"name": "United Rep. of Tanzania",
+"share": 0.0129,
+"value": 4284073.137
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.2117,
+"value": 274721098.205
+},
+{
+"iso3": "TZA",
+"name": "United Rep. of Tanzania",
+"share": 0.1246,
+"value": 161625866.592
+},
+{
+"iso3": "SAU",
+"name": "Saudi Arabia",
+"share": 0.093,
+"value": 120664887.093
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0841,
+"value": 109145469.351
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0688,
+"value": 89276950.564
+},
+{
+"iso3": "UGA",
+"name": "Uganda",
+"share": 0.0552,
+"value": 71562067.84
+},
+{
+"iso3": "KEN",
+"name": "Kenya",
+"share": 0.046,
+"value": 59674046.079
+},
+{
+"iso3": "JPN",
+"name": "Japan",
+"share": 0.0451,
+"value": 58540359.755
+},
+{
+"iso3": "COD",
+"name": "Dem. Rep. of the Congo",
+"share": 0.0294,
+"value": 38209229.095
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0263,
+"value": 34132229.121
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.4195,
+"value": 139400430.517
+},
+{
+"code": "09",
+"name": "Coffee, tea, mate and spices",
+"share": 0.2867,
+"value": 95259564.669
+},
+{
+"code": "26",
+"name": "Ores, slag and ash",
+"share": 0.0591,
+"value": 19644749.819
+},
+{
+"code": "22",
+"name": "Beverages, spirits and vinegar",
+"share": 0.0586,
+"value": 19489845.504
+},
+{
+"code": "24",
+"name": "Tobacco and manufactured tobacco substitutes; products, whether or not containing nicotine, intended for inhalation without combustion; other nicotine containing products intended for the intake of nicotine into the human body",
+"share": 0.0368,
+"value": 12223547.993
+},
+{
+"code": "11",
+"name": "Products of the milling industry; malt, starches, inulin, wheat gluten",
+"share": 0.0275,
+"value": 9152375.917
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.016,
+"value": 5302633.626
+},
+{
+"code": "08",
+"name": "Fruit and nuts, edible; peel of citrus fruit or melons",
+"share": 0.0154,
+"value": 5106226.38
+}
+],
+"imports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.1239,
+"value": 160823408.213
+},
+{
+"code": "31",
+"name": "Fertilizers",
+"share": 0.1063,
+"value": 137950428.011
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0802,
+"value": 103995619.665
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.05,
+"value": 64878537.316
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0497,
+"value": 64448540.158
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.0467,
+"value": 60547448.111
+},
+{
+"code": "30",
+"name": "Pharmaceutical products",
+"share": 0.0422,
+"value": 54779054.529
+},
+{
+"code": "93",
+"name": "Arms and ammunition; parts and accessories thereof",
+"share": 0.0377,
+"value": 48888498.733
+}
+]
+},
+"reporter_code": 108,
+"series": [
+{
+"exports": 180204373.304,
+"imports": 793483604.703,
+"year": 2018
+},
+{
+"exports": 180850693.901,
+"imports": 887729043.379,
+"year": 2019
+},
+{
+"exports": 161435827.836,
+"imports": 909784642.443,
+"year": 2020
+},
+{
+"exports": 163656476.675,
+"imports": 1025017811.213,
+"year": 2021
+},
+{
+"exports": 207868668.533,
+"imports": 1260470568.441,
+"year": 2022
+},
+{
+"exports": 169530157.87,
+"imports": 1150467701.457,
+"year": 2023
+},
+{
+"exports": 165090262.635,
+"imports": 1091399932.104,
+"year": 2024
+},
+{
+"exports": 332314360.95,
+"imports": 1297488072.853,
+"year": 2025
+}
+]
+},
+"BEN": {
+"iso3": "BEN",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "BGD",
+"name": "Bangladesh",
+"share": 0.4006,
+"value": 337453487.255
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0806,
+"value": 67896522.255
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0646,
+"value": 54370876.902
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0486,
+"value": 40944897.914
+},
+{
+"iso3": "TCD",
+"name": "Chad",
+"share": 0.0377,
+"value": 31715253.709
+},
+{
+"iso3": "NGA",
+"name": "Nigeria",
+"share": 0.0376,
+"value": 31650566.651
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.033,
+"value": 27820882.124
+},
+{
+"iso3": "TGO",
+"name": "Togo",
+"share": 0.0255,
+"value": 21448568.589
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.024,
+"value": 20186408.199
+},
+{
+"iso3": "BFA",
+"name": "Burkina Faso",
+"share": 0.0226,
+"value": 19015744.431
+}
+],
+"imports": [
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.1972,
+"value": 1416258363.009
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.1629,
+"value": 1169928120.235
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.1231,
+"value": 883805227.787
+},
+{
+"iso3": "NGA",
+"name": "Nigeria",
+"share": 0.0679,
+"value": 487424453.594
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0556,
+"value": 399220952.145
+},
+{
+"iso3": "UKR",
+"name": "Ukraine",
+"share": 0.0494,
+"value": 354661308.171
+},
+{
+"iso3": "RUS",
+"name": "Russian Federation",
+"share": 0.0359,
+"value": 257595522.149
+},
+{
+"iso3": "TUR",
+"name": "T\u00fcrkiye",
+"share": 0.0301,
+"value": 216054926.515
+},
+{
+"iso3": "SGP",
+"name": "Singapore",
+"share": 0.0283,
+"value": 203543145.133
+},
+{
+"iso3": "MAR",
+"name": "Morocco",
+"share": 0.0199,
+"value": 142690726.863
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "52",
+"name": "Cotton",
+"share": 0.495,
+"value": 416929356.892
+},
+{
+"code": "23",
+"name": "Food industries, residues and wastes thereof; prepared animal fodder",
+"share": 0.0991,
+"value": 83478768.81
+},
+{
+"code": "12",
+"name": "Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",
+"share": 0.0613,
+"value": 51642252.718
+},
+{
+"code": "08",
+"name": "Fruit and nuts, edible; peel of citrus fruit or melons",
+"share": 0.0547,
+"value": 46048486.779
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.0537,
+"value": 45231387.682
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.0425,
+"value": 35761544.69
+},
+{
+"code": "15",
+"name": "Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+"share": 0.0353,
+"value": 29745333.828
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0305,
+"value": 25699539.595
+}
+],
+"imports": [
+{
+"code": "89",
+"name": "Ships, boats and floating structures",
+"share": 0.2178,
+"value": 1564350068.336
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.1799,
+"value": 1292195236.981
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.1288,
+"value": 925091499.536
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.1123,
+"value": 806291338.986
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0501,
+"value": 359484770.606
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0404,
+"value": 290044854.079
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.031,
+"value": 222538615.898
+},
+{
+"code": "30",
+"name": "Pharmaceutical products",
+"share": 0.0247,
+"value": 177179498.71
+}
+]
+},
+"reporter_code": 204,
+"series": [
+{
+"exports": 950955697.743,
+"imports": 3348856325.971,
+"year": 2018
+},
+{
+"exports": 850663257.893,
+"imports": 2907372147.165,
+"year": 2019
+},
+{
+"exports": 846059922.535,
+"imports": 2654129183.111,
+"year": 2020
+},
+{
+"exports": 1025544254.258,
+"imports": 3421838432.052,
+"year": 2021
+},
+{
+"exports": 899184556.106,
+"imports": 3845858822.924,
+"year": 2022
+},
+{
+"exports": 1052210913.543,
+"imports": 3904898286.01,
+"year": 2023
+},
+{
+"exports": 1130000836.343,
+"imports": 3714033001.393,
+"year": 2024
+},
+{
+"exports": 842305458.9,
+"imports": 7181986313.156,
+"year": 2025
+}
+]
+},
+"BFA": {
+"iso3": "BFA",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.5221,
+"value": 5780022968.859
+},
+{
+"iso3": "CHE",
+"name": "Switzerland",
+"share": 0.3842,
+"value": 4253314682.85
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0178,
+"value": 197094165.104
+},
+{
+"iso3": "GHA",
+"name": "Ghana",
+"share": 0.0149,
+"value": 165081056.586
+},
+{
+"iso3": "TGO",
+"name": "Togo",
+"share": 0.0116,
+"value": 128581105.869
+},
+{
+"iso3": "MLI",
+"name": "Mali",
+"share": 0.0082,
+"value": 91151719.767
+},
+{
+"iso3": "CIV",
+"name": "C\u00f4te d'Ivoire",
+"share": 0.0074,
+"value": 81621528.226
+},
+{
+"iso3": "SGP",
+"name": "Singapore",
+"share": 0.0062,
+"value": 69051519.212
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0039,
+"value": 42815572.678
+},
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.0031,
+"value": 34187239.835
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.1997,
+"value": 1474959475.699
+},
+{
+"iso3": "RUS",
+"name": "Russian Federation",
+"share": 0.1253,
+"value": 925187498.29
+},
+{
+"iso3": "CIV",
+"name": "C\u00f4te d'Ivoire",
+"share": 0.1136,
+"value": 839134447.456
+},
+{
+"iso3": "GHA",
+"name": "Ghana",
+"share": 0.0874,
+"value": 645664197.322
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0529,
+"value": 390674966.667
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0388,
+"value": 286306418.833
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0376,
+"value": 277806508.468
+},
+{
+"iso3": "VNM",
+"name": "Viet Nam",
+"share": 0.0201,
+"value": 148729653.931
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0191,
+"value": 141008694.184
+},
+{
+"iso3": "JPN",
+"name": "Japan",
+"share": 0.0191,
+"value": 140749670.433
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.9153,
+"value": 10133017317.453
+},
+{
+"code": "08",
+"name": "Fruit and nuts, edible; peel of citrus fruit or melons",
+"share": 0.0269,
+"value": 297931187.177
+},
+{
+"code": "52",
+"name": "Cotton",
+"share": 0.0152,
+"value": 168106971.236
+},
+{
+"code": "12",
+"name": "Oil seeds and oleaginous fruits; miscellaneous grains, seeds and fruit, industrial or medicinal plants; straw and fodder",
+"share": 0.0097,
+"value": 106883815.63
+},
+{
+"code": "15",
+"name": "Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+"share": 0.0064,
+"value": 71261052.518
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0042,
+"value": 46988620.357
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.0036,
+"value": 40079019.998
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.0029,
+"value": 32442648.62
+}
+],
+"imports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.3249,
+"value": 2399719822.898
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0887,
+"value": 655078601.128
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.082,
+"value": 605202802.046
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.072,
+"value": 531693462.332
+},
+{
+"code": "30",
+"name": "Pharmaceutical products",
+"share": 0.0399,
+"value": 294689257.755
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0367,
+"value": 271282650.194
+},
+{
+"code": "73",
+"name": "Iron or steel articles",
+"share": 0.0349,
+"value": 257614338.029
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.0319,
+"value": 235235811.248
+}
+]
+},
+"reporter_code": 854,
+"series": [
+{
+"exports": 3267574544.55,
+"imports": 4396268961.314,
+"year": 2018
+},
+{
+"exports": 3261104826.818,
+"imports": 4259319002.143,
+"year": 2019
+},
+{
+"exports": 4374631844.748,
+"imports": 4178962967.218,
+"year": 2020
+},
+{
+"exports": 5060027958.95,
+"imports": 4709930446.832,
+"year": 2021
+},
+{
+"exports": 4556026146.944,
+"imports": 5647110848.988,
+"year": 2022
+},
+{
+"exports": 4458757137.217,
+"imports": 5880261677.507,
+"year": 2023
+},
+{
+"exports": 5642319696.589,
+"imports": 6428761846.688,
+"year": 2024
+},
+{
+"exports": 11070650646.799,
+"imports": 7384993295.279,
+"year": 2025
+}
+]
+},
+"BWA": {
+"iso3": "BWA",
+"latest_year": 2024,
+"partners": {
+"exports": [
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.2688,
+"value": 1053587995.515
+},
+{
+"iso3": "ZAF",
+"name": "South Africa",
+"share": 0.1528,
+"value": 598720513.17
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.1355,
+"value": 531032099.513
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.1064,
+"value": 417196769.685
+},
+{
+"iso3": "AUS",
+"name": "Australia",
+"share": 0.0907,
+"value": 355546762.848
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0873,
+"value": 341990804.521
+},
+{
+"iso3": "ISR",
+"name": "Israel",
+"share": 0.0345,
+"value": 135052161.751
+},
+{
+"iso3": "NAM",
+"name": "Namibia",
+"share": 0.0331,
+"value": 129754087.057
+},
+{
+"iso3": "ZWE",
+"name": "Zimbabwe",
+"share": 0.0229,
+"value": 89937457.349
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0103,
+"value": 40331010.371
+}
+],
+"imports": [
+{
+"iso3": "ZAF",
+"name": "South Africa",
+"share": 0.5986,
+"value": 4258680890.266
+},
+{
+"iso3": "NAM",
+"name": "Namibia",
+"share": 0.1394,
+"value": 991940047.157
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0439,
+"value": 312256021.116
+},
+{
+"iso3": "CAN",
+"name": "Canada",
+"share": 0.0301,
+"value": 214044257.856
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.025,
+"value": 177773193.796
+},
+{
+"iso3": "MOZ",
+"name": "Mozambique",
+"share": 0.0215,
+"value": 152713869.461
+},
+{
+"iso3": "ZMB",
+"name": "Zambia",
+"share": 0.0149,
+"value": 105647678.507
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0141,
+"value": 100007811.546
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0114,
+"value": 81127816.94
+},
+{
+"iso3": "JPN",
+"name": "Japan",
+"share": 0.0106,
+"value": 75111926.762
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.6394,
+"value": 2505769872.721
+},
+{
+"code": "26",
+"name": "Ores, slag and ash",
+"share": 0.1884,
+"value": 738349572.79
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0444,
+"value": 173882537.397
+},
+{
+"code": "28",
+"name": "Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",
+"share": 0.0189,
+"value": 74094542.744
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.0118,
+"value": 46246614.373
+},
+{
+"code": "01",
+"name": "Animals; live",
+"share": 0.0099,
+"value": 38915060.728
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0099,
+"value": 38674026.774
+},
+{
+"code": "02",
+"name": "Meat and edible meat offal",
+"share": 0.0093,
+"value": 36479878.122
+}
+],
+"imports": [
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.1827,
+"value": 1299847788.123
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.1741,
+"value": 1238844243.435
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0873,
+"value": 621368841.267
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0728,
+"value": 517979888.768
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0591,
+"value": 420098338.265
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0287,
+"value": 204513194.245
+},
+{
+"code": "22",
+"name": "Beverages, spirits and vinegar",
+"share": 0.0253,
+"value": 180251396.084
+},
+{
+"code": "73",
+"name": "Iron or steel articles",
+"share": 0.025,
+"value": 177709151.021
+}
+]
+},
+"reporter_code": 72,
+"series": [
+{
+"exports": 6717737225.215,
+"imports": 6460540582.469,
+"year": 2018
+},
+{
+"exports": 5312907010.645,
+"imports": 6657430605.349,
+"year": 2019
+},
+{
+"exports": 4376456237.842,
+"imports": 6605141603.255,
+"year": 2020
+},
+{
+"exports": 7474891657.999,
+"imports": 8462769246.193,
+"year": 2021
+},
+{
+"exports": 8414813595.923,
+"imports": 8114914546.663,
+"year": 2022
+},
+{
+"exports": 5502716523.754,
+"imports": 6417467724.96,
+"year": 2023
+},
+{
+"exports": 3919198250.708,
+"imports": 7114053253.409,
+"year": 2024
+}
+]
+},
+"CAF": {
+"iso3": "CAF",
+"latest_year": 2024,
+"partners": {
+"exports": [
+{
+"iso3": "PAK",
+"name": "Pakistan",
+"share": 0.3039,
+"value": 62153974.08
+},
+{
+"iso3": "TUN",
+"name": "Tunisia",
+"share": 0.1963,
+"value": 40145185.41
+},
+{
+"iso3": "LKA",
+"name": "Sri Lanka",
+"share": 0.0744,
+"value": 15218553.37
+},
+{
+"iso3": "EGY",
+"name": "Egypt",
+"share": 0.0572,
+"value": 11692405.9
+},
+{
+"iso3": "PRT",
+"name": "Portugal",
+"share": 0.0344,
+"value": 7026163.51
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0288,
+"value": 5881396.93
+},
+{
+"iso3": "MRT",
+"name": "Mauritania",
+"share": 0.0251,
+"value": 5125574.81
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0229,
+"value": 4690277.28
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0011,
+"value": 223200.5
+},
+{
+"iso3": "LBN",
+"name": "Lebanon",
+"share": 0.001,
+"value": 200742.18
+}
+],
+"imports": [
+{
+"iso3": "CMR",
+"name": "Cameroon",
+"share": 0.2642,
+"value": 205912807.49
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.2463,
+"value": 191961813.47
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0843,
+"value": 65688336.96
+},
+{
+"iso3": "JPN",
+"name": "Japan",
+"share": 0.0499,
+"value": 38905996.12
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0446,
+"value": 34732677.29
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0352,
+"value": 27460023.26
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.033,
+"value": 25692746.13
+},
+{
+"iso3": "MLI",
+"name": "Mali",
+"share": 0.0166,
+"value": 12936871.35
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0162,
+"value": 12663395.39
+},
+{
+"iso3": "DNK",
+"name": "Denmark",
+"share": 0.014,
+"value": 10912060.33
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "88",
+"name": "Aircraft, spacecraft, and parts thereof",
+"share": 0.5003,
+"value": 102316974.99
+},
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.2197,
+"value": 44935879.76
+},
+{
+"code": "83",
+"name": "Metal; miscellaneous products of base metal",
+"share": 0.1004,
+"value": 20537123.08
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0692,
+"value": 14161617.18
+},
+{
+"code": "44",
+"name": "Wood and articles of wood; wood charcoal",
+"share": 0.0551,
+"value": 11259797.92
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0404,
+"value": 8261284.37
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0055,
+"value": 1134961.31
+},
+{
+"code": "52",
+"name": "Cotton",
+"share": 0.0048,
+"value": 973254.16
+}
+],
+"imports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.2648,
+"value": 206435622.85
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.1208,
+"value": 94174532.5
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.1041,
+"value": 81175388.47
+},
+{
+"code": "30",
+"name": "Pharmaceutical products",
+"share": 0.0827,
+"value": 64474154.01
+},
+{
+"code": "04",
+"name": "Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",
+"share": 0.0605,
+"value": 47182842.64
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0589,
+"value": 45890498.96
+},
+{
+"code": "02",
+"name": "Meat and edible meat offal",
+"share": 0.0258,
+"value": 20097711.41
+},
+{
+"code": "21",
+"name": "Miscellaneous edible preparations",
+"share": 0.0226,
+"value": 17653737.58
+}
+]
+},
+"reporter_code": 140,
+"series": [
+{
+"exports": 54264098.0,
+"imports": 384386438.0,
+"year": 2018
+},
+{
+"exports": 123969756.256,
+"imports": 567831533.822,
+"year": 2019
+},
+{
+"exports": 40532170.038,
+"imports": 544916439.295,
+"year": 2020
+},
+{
+"exports": 57725502.927,
+"imports": 485045021.133,
+"year": 2021
+},
+{
+"exports": 115541406.355,
+"imports": 623380390.016,
+"year": 2022
+},
+{
+"exports": 113284670.25,
+"imports": 742447514.231,
+"year": 2023
+},
+{
+"exports": 204503822.28,
+"imports": 779481167.772,
+"year": 2024
+}
+]
+},
+"CIV": {
+"iso3": "CIV",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "CHE",
+"name": "Switzerland",
+"share": 0.145,
+"value": 4267284513.229
+},
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.1262,
+"value": 3714944598.246
+},
+{
+"iso3": "MLI",
+"name": "Mali",
+"share": 0.0569,
+"value": 1674918595.924
+},
+{
+"iso3": "VNM",
+"name": "Viet Nam",
+"share": 0.0537,
+"value": 1579742462.89
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0534,
+"value": 1573005581.61
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0511,
+"value": 1502937826.032
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.046,
+"value": 1354665460.429
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0406,
+"value": 1195111109.961
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0386,
+"value": 1136021106.434
+},
+{
+"iso3": "ESP",
+"name": "Spain",
+"share": 0.0316,
+"value": 931448891.691
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.1918,
+"value": 3755526467.417
+},
+{
+"iso3": "NGA",
+"name": "Nigeria",
+"share": 0.0995,
+"value": 1949144394.128
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0638,
+"value": 1249749650.683
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0548,
+"value": 1073615659.309
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0487,
+"value": 954325145.673
+},
+{
+"iso3": "VNM",
+"name": "Viet Nam",
+"share": 0.0379,
+"value": 742140274.822
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0246,
+"value": 482336929.576
+},
+{
+"iso3": "EGY",
+"name": "Egypt",
+"share": 0.0244,
+"value": 478544485.191
+},
+{
+"iso3": "RUS",
+"name": "Russian Federation",
+"share": 0.0228,
+"value": 447314348.511
+},
+{
+"iso3": "TUR",
+"name": "T\u00fcrkiye",
+"share": 0.0222,
+"value": 434015806.175
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "18",
+"name": "Cocoa and cocoa preparations",
+"share": 0.4034,
+"value": 11871706577.487
+},
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.1596,
+"value": 4697161055.205
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.1258,
+"value": 3702510443.998
+},
+{
+"code": "40",
+"name": "Rubber and articles thereof",
+"share": 0.1185,
+"value": 3487427658.974
+},
+{
+"code": "08",
+"name": "Fruit and nuts, edible; peel of citrus fruit or melons",
+"share": 0.0844,
+"value": 2485364998.621
+},
+{
+"code": "33",
+"name": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+"share": 0.0122,
+"value": 360020553.914
+},
+{
+"code": "15",
+"name": "Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+"share": 0.0102,
+"value": 299258537.313
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.0099,
+"value": 292586118.808
+}
+],
+"imports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.2252,
+"value": 4410506207.469
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.101,
+"value": 1978795836.742
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.075,
+"value": 1467846493.044
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0743,
+"value": 1455853866.721
+},
+{
+"code": "03",
+"name": "Fish and crustaceans, molluscs and other aquatic invertebrates",
+"share": 0.0542,
+"value": 1062332829.393
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.049,
+"value": 958841016.209
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.039,
+"value": 763792353.926
+},
+{
+"code": "30",
+"name": "Pharmaceutical products",
+"share": 0.0306,
+"value": 598946192.706
+}
+]
+},
+"reporter_code": 384,
+"series": [
+{
+"exports": 11820908494.011,
+"imports": 10969606774.708,
+"year": 2018
+},
+{
+"exports": 12717851545.967,
+"imports": 10482560553.171,
+"year": 2019
+},
+{
+"exports": 12454042069.069,
+"imports": 10526972093.252,
+"year": 2020
+},
+{
+"exports": 15356712092.292,
+"imports": 13996212322.555,
+"year": 2021
+},
+{
+"exports": 16428707005.015,
+"imports": 17888544321.56,
+"year": 2022
+},
+{
+"exports": 18356186057.741,
+"imports": 18834792632.189,
+"year": 2023
+},
+{
+"exports": 20500663538.607,
+"imports": 17219302729.887,
+"year": 2024
+},
+{
+"exports": 29432666115.651,
+"imports": 19583421272.797,
+"year": 2025
+}
+]
+},
+"CMR": {
+"iso3": "CMR",
+"latest_year": 2023,
+"partners": {
+"exports": [
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.2321,
+"value": 1152959357.89
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.1238,
+"value": 615012972.47
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0957,
+"value": 475507176.409
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0776,
+"value": 385441912.627
+},
+{
+"iso3": "TCD",
+"name": "Chad",
+"share": 0.0499,
+"value": 247855268.257
+},
+{
+"iso3": "ITA",
+"name": "Italy",
+"share": 0.0443,
+"value": 220275542.967
+},
+{
+"iso3": "BGD",
+"name": "Bangladesh",
+"share": 0.0425,
+"value": 211255291.599
+},
+{
+"iso3": "IDN",
+"name": "Indonesia",
+"share": 0.039,
+"value": 193697632.935
+},
+{
+"iso3": "ESP",
+"name": "Spain",
+"share": 0.0333,
+"value": 165362348.402
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0332,
+"value": 164941445.714
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.1896,
+"value": 1572718973.507
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.1157,
+"value": 959886844.082
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0762,
+"value": 632408639.182
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0483,
+"value": 400945572.693
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0443,
+"value": 367234961.794
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0307,
+"value": 254528459.427
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0255,
+"value": 211207952.794
+},
+{
+"iso3": "NOR",
+"name": "Norway",
+"share": 0.0227,
+"value": 188077224.433
+},
+{
+"iso3": "GBR",
+"name": "United Kingdom",
+"share": 0.0219,
+"value": 181692826.421
+},
+{
+"iso3": "JPN",
+"name": "Japan",
+"share": 0.0215,
+"value": 178383224.729
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.5407,
+"value": 2686007509.329
+},
+{
+"code": "18",
+"name": "Cocoa and cocoa preparations",
+"share": 0.1741,
+"value": 864621492.051
+},
+{
+"code": "44",
+"name": "Wood and articles of wood; wood charcoal",
+"share": 0.0965,
+"value": 479193411.438
+},
+{
+"code": "52",
+"name": "Cotton",
+"share": 0.0495,
+"value": 245831938.699
+},
+{
+"code": "76",
+"name": "Aluminium and articles thereof",
+"share": 0.0207,
+"value": 102734692.854
+},
+{
+"code": "34",
+"name": "Soap, organic surface-active agents; washing, lubricating, polishing or scouring preparations; artificial or prepared waxes, candles and similar articles, modelling pastes, dental waxes and dental preparations with a basis of plaster",
+"share": 0.0186,
+"value": 92619746.167
+},
+{
+"code": "21",
+"name": "Miscellaneous edible preparations",
+"share": 0.0108,
+"value": 53566377.886
+},
+{
+"code": "08",
+"name": "Fruit and nuts, edible; peel of citrus fruit or melons",
+"share": 0.0106,
+"value": 52640763.293
+}
+],
+"imports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.2418,
+"value": 2006234564.793
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0846,
+"value": 701703916.332
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0777,
+"value": 644393767.021
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0658,
+"value": 545773415.302
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0468,
+"value": 388496187.506
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.0374,
+"value": 310364759.985
+},
+{
+"code": "03",
+"name": "Fish and crustaceans, molluscs and other aquatic invertebrates",
+"share": 0.0367,
+"value": 304259201.91
+},
+{
+"code": "30",
+"name": "Pharmaceutical products",
+"share": 0.0334,
+"value": 276995424.661
+}
+]
+},
+"reporter_code": 120,
+"series": [
+{
+"exports": 3804792058.905,
+"imports": 6133556703.244,
+"year": 2018
+},
+{
+"exports": 4076568061.084,
+"imports": 6561572963.703,
+"year": 2019
+},
+{
+"exports": 3152853063.23,
+"imports": 5610413588.94,
+"year": 2020
+},
+{
+"exports": 4294055976.357,
+"imports": 6966293016.781,
+"year": 2021
+},
+{
+"exports": 5622985686.322,
+"imports": 7926780025.424,
+"year": 2022
+},
+{
+"exports": 4967511895.978,
+"imports": 8296875048.587,
+"year": 2023
+}
+]
+},
+"COD": {
+"iso3": "COD",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.5761,
+"value": 23282327686.316
+},
+{
+"iso3": "ZAF",
+"name": "South Africa",
+"share": 0.0991,
+"value": 4004578567.218
+},
+{
+"iso3": "HKG",
+"name": "China, Hong Kong SAR",
+"share": 0.0573,
+"value": 2317767075.875
+},
+{
+"iso3": "TZA",
+"name": "United Rep. of Tanzania",
+"share": 0.0457,
+"value": 1847258509.672
+},
+{
+"iso3": "SGP",
+"name": "Singapore",
+"share": 0.0441,
+"value": 1781476253.679
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0362,
+"value": 1462546786.453
+},
+{
+"iso3": "MOZ",
+"name": "Mozambique",
+"share": 0.0242,
+"value": 978405638.958
+},
+{
+"iso3": "VNM",
+"name": "Viet Nam",
+"share": 0.0242,
+"value": 976263951.77
+},
+{
+"iso3": "IDN",
+"name": "Indonesia",
+"share": 0.017,
+"value": 686337740.664
+},
+{
+"iso3": "CHE",
+"name": "Switzerland",
+"share": 0.014,
+"value": 565651802.508
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.3436,
+"value": 4775557060.3
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.1209,
+"value": 1679588531.416
+},
+{
+"iso3": "ZAF",
+"name": "South Africa",
+"share": 0.062,
+"value": 862133766.912
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0485,
+"value": 673811426.759
+},
+{
+"iso3": "ZMB",
+"name": "Zambia",
+"share": 0.0372,
+"value": 516408379.205
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0252,
+"value": 350471169.585
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0221,
+"value": 307694417.747
+},
+{
+"iso3": "JPN",
+"name": "Japan",
+"share": 0.0181,
+"value": 251408480.709
+},
+{
+"iso3": "TZA",
+"name": "United Rep. of Tanzania",
+"share": 0.0174,
+"value": 242092202.49
+},
+{
+"iso3": "KWT",
+"name": "Kuwait",
+"share": 0.0159,
+"value": 221487150.755
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "74",
+"name": "Copper and articles thereof",
+"share": 0.7451,
+"value": 30114988598.377
+},
+{
+"code": "26",
+"name": "Ores, slag and ash",
+"share": 0.0957,
+"value": 3867627514.413
+},
+{
+"code": "71",
+"name": "Natural, cultured pearls; precious, semi-precious stones; precious metals, metals clad with precious metal, and articles thereof; imitation jewellery; coin",
+"share": 0.0735,
+"value": 2969972135.611
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.0349,
+"value": 1411980469.637
+},
+{
+"code": "28",
+"name": "Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",
+"share": 0.0251,
+"value": 1012845281.773
+},
+{
+"code": "18",
+"name": "Cocoa and cocoa preparations",
+"share": 0.0165,
+"value": 667364597.173
+},
+{
+"code": "44",
+"name": "Wood and articles of wood; wood charcoal",
+"share": 0.0018,
+"value": 73344771.159
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.0014,
+"value": 57294646.387
+}
+],
+"imports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.2062,
+"value": 2865244034.093
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.1609,
+"value": 2235386517.29
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.0917,
+"value": 1274262836.727
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0883,
+"value": 1227591771.183
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0741,
+"value": 1029101597.162
+},
+{
+"code": "73",
+"name": "Iron or steel articles",
+"share": 0.0488,
+"value": 677964255.061
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.028,
+"value": 388579506.573
+},
+{
+"code": "28",
+"name": "Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",
+"share": 0.0247,
+"value": 342895992.456
+}
+]
+},
+"reporter_code": 180,
+"series": [
+{
+"exports": 20004284687.096,
+"imports": 7930392931.705,
+"year": 2018
+},
+{
+"exports": 13382299169.305,
+"imports": 8824801939.34,
+"year": 2019
+},
+{
+"exports": 14230247255.874,
+"imports": 6938042132.222,
+"year": 2020
+},
+{
+"exports": 24060823240.254,
+"imports": 7315327761.512,
+"year": 2021
+},
+{
+"exports": 30479979342.901,
+"imports": 13019524255.538,
+"year": 2022
+},
+{
+"exports": 27726829372.841,
+"imports": 25529166293.5,
+"year": 2023
+},
+{
+"exports": 37395099696.052,
+"imports": 13593836238.852,
+"year": 2024
+},
+{
+"exports": 40415671654.997,
+"imports": 13896854103.265,
+"year": 2025
+}
+]
+},
+"COG": {
+"iso3": "COG",
+"latest_year": 2024,
+"partners": {
+"exports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.5357,
+"value": 3943888428.227
+},
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.1074,
+"value": 790465621.617
+},
+{
+"iso3": "SGP",
+"name": "Singapore",
+"share": 0.0705,
+"value": 518929647.628
+},
+{
+"iso3": "ITA",
+"name": "Italy",
+"share": 0.061,
+"value": 449306880.989
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0516,
+"value": 379522481.054
+},
+{
+"iso3": "MYS",
+"name": "Malaysia",
+"share": 0.0389,
+"value": 286412501.101
+},
+{
+"iso3": "THA",
+"name": "Thailand",
+"share": 0.0312,
+"value": 229563995.541
+},
+{
+"iso3": "TGO",
+"name": "Togo",
+"share": 0.0223,
+"value": 164191997.771
+},
+{
+"iso3": "ROU",
+"name": "Romania",
+"share": 0.0202,
+"value": 148609368.284
+},
+{
+"iso3": "ISR",
+"name": "Israel",
+"share": 0.0099,
+"value": 73075405.019
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.2483,
+"value": 1596019011.963
+},
+{
+"iso3": "NAM",
+"name": "Namibia",
+"share": 0.118,
+"value": 758408721.043
+},
+{
+"iso3": "HKG",
+"name": "China, Hong Kong SAR",
+"share": 0.1042,
+"value": 669895273.972
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0648,
+"value": 416583500.951
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0474,
+"value": 304759835.439
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0441,
+"value": 283399149.171
+},
+{
+"iso3": "GAB",
+"name": "Gabon",
+"share": 0.0287,
+"value": 184242355.146
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0211,
+"value": 135879724.924
+},
+{
+"iso3": "BRA",
+"name": "Brazil",
+"share": 0.0198,
+"value": 127233557.084
+},
+{
+"iso3": "GNQ",
+"name": "Equatorial Guinea",
+"share": 0.0188,
+"value": 120550612.93
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.9299,
+"value": 6845641290.391
+},
+{
+"code": "44",
+"name": "Wood and articles of wood; wood charcoal",
+"share": 0.0325,
+"value": 239259959.255
+},
+{
+"code": "74",
+"name": "Copper and articles thereof",
+"share": 0.0089,
+"value": 65732541.84
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.0063,
+"value": 46539309.728
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0045,
+"value": 33289170.188
+},
+{
+"code": "89",
+"name": "Ships, boats and floating structures",
+"share": 0.0042,
+"value": 30999445.051
+},
+{
+"code": "64",
+"name": "Footwear; gaiters and the like; parts of such articles",
+"share": 0.0014,
+"value": 10405453.03
+},
+{
+"code": "03",
+"name": "Fish and crustaceans, molluscs and other aquatic invertebrates",
+"share": 0.0013,
+"value": 9423772.205
+}
+],
+"imports": [
+{
+"code": "89",
+"name": "Ships, boats and floating structures",
+"share": 0.3003,
+"value": 1930072176.191
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.1288,
+"value": 827838676.47
+},
+{
+"code": "73",
+"name": "Iron or steel articles",
+"share": 0.0681,
+"value": 437620330.361
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0617,
+"value": 396677235.64
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0523,
+"value": 335898955.578
+},
+{
+"code": "02",
+"name": "Meat and edible meat offal",
+"share": 0.0511,
+"value": 328431289.093
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.0326,
+"value": 209368290.182
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0251,
+"value": 161462967.383
+}
+]
+},
+"reporter_code": 178,
+"series": [
+{
+"exports": 11155029324.834,
+"imports": 3485609079.512,
+"year": 2018
+},
+{
+"exports": 5575942320.199,
+"imports": 2242427608.618,
+"year": 2019
+},
+{
+"exports": 4893092486.75,
+"imports": 1908347758.09,
+"year": 2020
+},
+{
+"exports": 2362230161.01,
+"imports": 2351503115.336,
+"year": 2021
+},
+{
+"exports": 8869991465.844,
+"imports": 3631590933.964,
+"year": 2022
+},
+{
+"exports": 9465032954.694,
+"imports": 4698065598.699,
+"year": 2023
+},
+{
+"exports": 7361473328.709,
+"imports": 6427325720.502,
+"year": 2024
+}
+]
+},
+"COM": {
+"iso3": "COM",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.5554,
+"value": 17451500.021
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.147,
+"value": 4617915.181
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.1078,
+"value": 3387658.061
+},
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.0524,
+"value": 1646566.917
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0273,
+"value": 858083.896
+},
+{
+"iso3": "PAK",
+"name": "Pakistan",
+"share": 0.0186,
+"value": 584706.3
+},
+{
+"iso3": "EGY",
+"name": "Egypt",
+"share": 0.0129,
+"value": 404028.151
+},
+{
+"iso3": "GBR",
+"name": "United Kingdom",
+"share": 0.0096,
+"value": 302972.026
+},
+{
+"iso3": "ZAF",
+"name": "South Africa",
+"share": 0.008,
+"value": 250792.189
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0069,
+"value": 218352.656
+}
+],
+"imports": [
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.1549,
+"value": 48315394.2
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.1452,
+"value": 45290159.445
+},
+{
+"iso3": "PAK",
+"name": "Pakistan",
+"share": 0.114,
+"value": 35553448.488
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.1085,
+"value": 33836235.607
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.1046,
+"value": 32629724.683
+},
+{
+"iso3": "VNM",
+"name": "Viet Nam",
+"share": 0.0601,
+"value": 18732638.665
+},
+{
+"iso3": "TUR",
+"name": "T\u00fcrkiye",
+"share": 0.0507,
+"value": 15827430.478
+},
+{
+"iso3": "TZA",
+"name": "United Rep. of Tanzania",
+"share": 0.0354,
+"value": 11043122.342
+},
+{
+"iso3": "MYS",
+"name": "Malaysia",
+"share": 0.0246,
+"value": 7660033.3
+},
+{
+"iso3": "POL",
+"name": "Poland",
+"share": 0.024,
+"value": 7472515.531
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "09",
+"name": "Coffee, tea, mate and spices",
+"share": 0.8035,
+"value": 25246328.806
+},
+{
+"code": "33",
+"name": "Essential oils and resinoids; perfumery, cosmetic or toilet preparations",
+"share": 0.1433,
+"value": 4501695.755
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0122,
+"value": 384343.397
+},
+{
+"code": "73",
+"name": "Iron or steel articles",
+"share": 0.0091,
+"value": 284565.494
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.008,
+"value": 252470.595
+},
+{
+"code": "92",
+"name": "Musical instruments; parts and accessories of such articles",
+"share": 0.0044,
+"value": 138768.425
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0035,
+"value": 111169.975
+},
+{
+"code": "89",
+"name": "Ships, boats and floating structures",
+"share": 0.0032,
+"value": 101588.27
+}
+],
+"imports": [
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.1595,
+"value": 49762517.37
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.1071,
+"value": 33418946.149
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.0981,
+"value": 30592672.03
+},
+{
+"code": "02",
+"name": "Meat and edible meat offal",
+"share": 0.0863,
+"value": 26926736.554
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0712,
+"value": 22218865.495
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.0524,
+"value": 16333950.267
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0408,
+"value": 12740750.081
+},
+{
+"code": "11",
+"name": "Products of the milling industry; malt, starches, inulin, wheat gluten",
+"share": 0.0376,
+"value": 11728970.839
+}
+]
+},
+"reporter_code": 174,
+"series": [
+{
+"exports": 45971237.586,
+"imports": 208856434.456,
+"year": 2018
+},
+{
+"exports": 48962230.372,
+"imports": 203585921.43,
+"year": 2019
+},
+{
+"exports": 20683101.307,
+"imports": 229588274.751,
+"year": 2020
+},
+{
+"exports": 34222278.682,
+"imports": 326486668.102,
+"year": 2021
+},
+{
+"exports": 54637915.639,
+"imports": 228665077.135,
+"year": 2022
+},
+{
+"exports": 28529797.76,
+"imports": 273141564.971,
+"year": 2023
+},
+{
+"exports": 13905989.471,
+"imports": 274185366.295,
+"year": 2024
+},
+{
+"exports": 31419948.427,
+"imports": 311947681.6,
+"year": 2025
+}
+]
+},
+"CPV": {
+"iso3": "CPV",
+"latest_year": 2025,
+"partners": {
+"exports": [
+{
+"iso3": "ESP",
+"name": "Spain",
+"share": 0.7517,
+"value": 60822230.256
+},
+{
+"iso3": "ITA",
+"name": "Italy",
+"share": 0.1337,
+"value": 10815953.348
+},
+{
+"iso3": "PRT",
+"name": "Portugal",
+"share": 0.1033,
+"value": 8360833.166
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.008,
+"value": 645485.679
+},
+{
+"iso3": "LBY",
+"name": "Libya",
+"share": 0.0018,
+"value": 143306.921
+},
+{
+"iso3": "ISR",
+"name": "Israel",
+"share": 0.0011,
+"value": 89082.064
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0004,
+"value": 30894.205
+},
+{
+"iso3": "BEN",
+"name": "Benin",
+"share": 0.0,
+"value": 1277.526
+}
+],
+"imports": [
+{
+"iso3": "PRT",
+"name": "Portugal",
+"share": 0.4762,
+"value": 528043653.663
+},
+{
+"iso3": "ESP",
+"name": "Spain",
+"share": 0.1066,
+"value": 118213907.584
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0772,
+"value": 85575857.245
+},
+{
+"iso3": "BRA",
+"name": "Brazil",
+"share": 0.045,
+"value": 49872861.001
+},
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.0334,
+"value": 37043330.656
+},
+{
+"iso3": "TGO",
+"name": "Togo",
+"share": 0.0292,
+"value": 32410635.464
+},
+{
+"iso3": "ITA",
+"name": "Italy",
+"share": 0.0257,
+"value": 28450687.289
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0203,
+"value": 22550120.912
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0189,
+"value": 20910231.066
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0156,
+"value": 17330116.961
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "16",
+"name": "Meat, fish, crustaceans, molluscs or other aquatic invertebrates, or insects; preparations thereof",
+"share": 0.8722,
+"value": 70569174.583
+},
+{
+"code": "61",
+"name": "Apparel and clothing accessories; knitted or crocheted",
+"share": 0.0408,
+"value": 3302694.215
+},
+{
+"code": "64",
+"name": "Footwear; gaiters and the like; parts of such articles",
+"share": 0.0394,
+"value": 3186392.917
+},
+{
+"code": "62",
+"name": "Apparel and clothing accessories; not knitted or crocheted",
+"share": 0.0188,
+"value": 1524286.49
+},
+{
+"code": "95",
+"name": "Toys, games and sports requisites; parts and accessories thereof",
+"share": 0.0149,
+"value": 1204985.04
+},
+{
+"code": "23",
+"name": "Food industries, residues and wastes thereof; prepared animal fodder",
+"share": 0.0122,
+"value": 988635.185
+},
+{
+"code": "15",
+"name": "Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+"share": 0.0016,
+"value": 125927.316
+},
+{
+"code": "65",
+"name": "Headgear and parts thereof",
+"share": 0.0001,
+"value": 4665.676
+}
+],
+"imports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.1222,
+"value": 135532122.041
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0727,
+"value": 80575239.244
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0721,
+"value": 79960589.585
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0712,
+"value": 78929996.975
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0429,
+"value": 47620917.024
+},
+{
+"code": "04",
+"name": "Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",
+"share": 0.0382,
+"value": 42389021.396
+},
+{
+"code": "02",
+"name": "Meat and edible meat offal",
+"share": 0.0379,
+"value": 42007288.183
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.0309,
+"value": 34263219.918
+}
+]
+},
+"reporter_code": 132,
+"series": [
+{
+"exports": 75270566.06,
+"imports": 814604296.77,
+"year": 2018
+},
+{
+"exports": 344727131.679,
+"imports": 1390725479.84,
+"year": 2019
+},
+{
+"exports": 53090793.391,
+"imports": 1131399155.386,
+"year": 2020
+},
+{
+"exports": 234911997.789,
+"imports": 1281883198.877,
+"year": 2021
+},
+{
+"exports": 309805836.993,
+"imports": 1772369095.081,
+"year": 2022
+},
+{
+"exports": 281684067.383,
+"imports": 1758896767.736,
+"year": 2023
+},
+{
+"exports": 68245098.952,
+"imports": 915655237.107,
+"year": 2024
+},
+{
+"exports": 80909063.165,
+"imports": 1108976064.003,
+"year": 2025
+}
+]
+},
+"DJI": {
+"iso3": "DJI",
+"latest_year": 2023,
+"partners": {
+"exports": [
+{
+"iso3": "ETH",
+"name": "Ethiopia",
+"share": 0.835,
+"value": 3995002544.061
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.0464,
+"value": 221977768.265
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0242,
+"value": 115903496.199
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0176,
+"value": 84347226.911
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0159,
+"value": 76016270.758
+},
+{
+"iso3": "YEM",
+"name": "Yemen",
+"share": 0.0138,
+"value": 66164522.0
+},
+{
+"iso3": "SOM",
+"name": "Somalia",
+"share": 0.0113,
+"value": 53985840.285
+},
+{
+"iso3": "OMN",
+"name": "Oman",
+"share": 0.0079,
+"value": 37885596.855
+},
+{
+"iso3": "TUR",
+"name": "T\u00fcrkiye",
+"share": 0.0065,
+"value": 31303304.79
+},
+{
+"iso3": "CAN",
+"name": "Canada",
+"share": 0.0046,
+"value": 22211279.242
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.1768,
+"value": 935978165.893
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.1449,
+"value": 766990398.561
+},
+{
+"iso3": "ARE",
+"name": "United Arab Emirates",
+"share": 0.1144,
+"value": 605929033.665
+},
+{
+"iso3": "TUR",
+"name": "T\u00fcrkiye",
+"share": 0.0926,
+"value": 490570728.771
+},
+{
+"iso3": "SAU",
+"name": "Saudi Arabia",
+"share": 0.0854,
+"value": 451982594.264
+},
+{
+"iso3": "IDN",
+"name": "Indonesia",
+"share": 0.0555,
+"value": 293692519.353
+},
+{
+"iso3": "MYS",
+"name": "Malaysia",
+"share": 0.0424,
+"value": 224316869.085
+},
+{
+"iso3": "JPN",
+"name": "Japan",
+"share": 0.0409,
+"value": 216564801.268
+},
+{
+"iso3": "OMN",
+"name": "Oman",
+"share": 0.0407,
+"value": 215623736.958
+},
+{
+"iso3": "SGP",
+"name": "Singapore",
+"share": 0.0269,
+"value": 142690327.094
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "15",
+"name": "Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+"share": 0.2117,
+"value": 1012898516.254
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.1674,
+"value": 801011110.378
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.1283,
+"value": 614000911.828
+},
+{
+"code": "17",
+"name": "Sugars and sugar confectionery",
+"share": 0.0843,
+"value": 403143827.222
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.063,
+"value": 301609141.534
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.056,
+"value": 268150909.18
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0443,
+"value": 211958784.409
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0274,
+"value": 131200948.351
+}
+],
+"imports": [
+{
+"code": "15",
+"name": "Animal, vegetable or microbial fats and oils and their cleavage products; prepared edible fats; animal or vegetable waxes",
+"share": 0.1617,
+"value": 856233213.447
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.1467,
+"value": 776593862.895
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.107,
+"value": 566503915.315
+},
+{
+"code": "17",
+"name": "Sugars and sugar confectionery",
+"share": 0.0819,
+"value": 433847893.008
+},
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.0791,
+"value": 418613174.979
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.0581,
+"value": 307738811.916
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.0565,
+"value": 299090873.962
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0353,
+"value": 187050458.182
+}
+]
+},
+"reporter_code": 262,
+"series": [
+{
+"exports": 3829300040.253,
+"imports": 3971928231.423,
+"year": 2021
+},
+{
+"exports": 4608302379.859,
+"imports": 5091386246.072,
+"year": 2022
+},
+{
+"exports": 4784715682.322,
+"imports": 5294939996.122,
+"year": 2023
+}
+]
+},
+"DZA": {
+"iso3": "DZA",
+"latest_year": 2024,
+"partners": {
+"exports": [
+{
+"iso3": "ITA",
+"name": "Italy",
+"share": 0.2398,
+"value": 12435692363.447
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.1459,
+"value": 7565152815.413
+},
+{
+"iso3": "ESP",
+"name": "Spain",
+"share": 0.1234,
+"value": 6399012909.095
+},
+{
+"iso3": "TUR",
+"name": "T\u00fcrkiye",
+"share": 0.0666,
+"value": 3455273090.437
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.05,
+"value": 2594098929.643
+},
+{
+"iso3": "NLD",
+"name": "Netherlands",
+"share": 0.0465,
+"value": 2409825292.026
+},
+{
+"iso3": "COG",
+"name": "Congo",
+"share": 0.0419,
+"value": 2172901157.895
+},
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.0383,
+"value": 1987064772.979
+},
+{
+"iso3": "TUN",
+"name": "Tunisia",
+"share": 0.0365,
+"value": 1892259483.035
+},
+{
+"iso3": "BEL",
+"name": "Belgium",
+"share": 0.0281,
+"value": 1458906153.292
+}
+],
+"imports": [
+{
+"iso3": "CHN",
+"name": "China",
+"share": 0.2233,
+"value": 10578719064.0
+},
+{
+"iso3": "ITA",
+"name": "Italy",
+"share": 0.067,
+"value": 3171962705.0
+},
+{
+"iso3": "FRA",
+"name": "France",
+"share": 0.0657,
+"value": 3110514773.0
+},
+{
+"iso3": "BRA",
+"name": "Brazil",
+"share": 0.0639,
+"value": 3025180990.0
+},
+{
+"iso3": "TUR",
+"name": "T\u00fcrkiye",
+"share": 0.0542,
+"value": 2568714094.0
+},
+{
+"iso3": "DEU",
+"name": "Germany",
+"share": 0.0484,
+"value": 2294055019.0
+},
+{
+"iso3": "RUS",
+"name": "Russian Federation",
+"share": 0.0427,
+"value": 2024593279.0
+},
+{
+"iso3": "USA",
+"name": "USA",
+"share": 0.0292,
+"value": 1382863359.0
+},
+{
+"iso3": "CAN",
+"name": "Canada",
+"share": 0.0256,
+"value": 1213663344.0
+},
+{
+"iso3": "IND",
+"name": "India",
+"share": 0.0245,
+"value": 1160062431.0
+}
+]
+},
+"products": {
+"exports": [
+{
+"code": "27",
+"name": "Mineral fuels, mineral oils and products of their distillation; bituminous substances; mineral waxes",
+"share": 0.9314,
+"value": 48297902481.559
+},
+{
+"code": "31",
+"name": "Fertilizers",
+"share": 0.0182,
+"value": 941683755.639
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.0135,
+"value": 701722631.892
+},
+{
+"code": "28",
+"name": "Inorganic chemicals; organic and inorganic compounds of precious metals; of rare earth metals, of radio-active elements and of isotopes",
+"share": 0.0115,
+"value": 596872587.7
+},
+{
+"code": "25",
+"name": "Salt; sulphur; earths, stone; plastering materials, lime and cement",
+"share": 0.01,
+"value": 520496114.913
+},
+{
+"code": "08",
+"name": "Fruit and nuts, edible; peel of citrus fruit or melons",
+"share": 0.0017,
+"value": 89064595.893
+},
+{
+"code": "17",
+"name": "Sugars and sugar confectionery",
+"share": 0.0016,
+"value": 85029512.39
+},
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.0013,
+"value": 69596956.907
+}
+],
+"imports": [
+{
+"code": "84",
+"name": "Machinery and mechanical appliances, boilers, nuclear reactors; parts thereof",
+"share": 0.1401,
+"value": 6636041768.0
+},
+{
+"code": "10",
+"name": "Cereals",
+"share": 0.097,
+"value": 4594832435.0
+},
+{
+"code": "85",
+"name": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+"share": 0.0667,
+"value": 3161587546.0
+},
+{
+"code": "39",
+"name": "Plastics and articles thereof",
+"share": 0.0656,
+"value": 3106475074.0
+},
+{
+"code": "87",
+"name": "Vehicles; other than railway or tramway rolling stock, and parts and accessories thereof",
+"share": 0.0623,
+"value": 2951455791.0
+},
+{
+"code": "30",
+"name": "Pharmaceutical products",
+"share": 0.0416,
+"value": 1970323880.0
+},
+{
+"code": "72",
+"name": "Iron and steel",
+"share": 0.0375,
+"value": 1776493133.0
+},
+{
+"code": "04",
+"name": "Dairy produce; birds' eggs; natural honey; edible products of animal origin, not elsewhere specified or included",
+"share": 0.033,
+"value": 1563334268.0
+}
+]
+},
+"reporter_code": 12,
+"series": [
+{
+"exports": 51857425110.978,
+"imports": 47375924718.0,
+"year": 2024
+}
+]
+}
+},
+"failed_last_run": [
+"EGY",
+"ERI",
+"ETH",
+"GAB",
+"GHA",
+"GIN",
+"GMB",
+"GNB",
+"GNQ",
+"KEN",
+"LBR",
+"LBY",
+"LSO",
+"MAR",
+"MDG",
+"MLI",
+"MOZ",
+"MRT",
+"MUS",
+"MWI",
+"NAM",
+"NER",
+"NGA",
+"RWA",
+"SDN",
+"SEN",
+"SLE",
+"SOM",
+"SSD",
+"STP",
+"SWZ",
+"SYC",
+"TCD",
+"TGO",
+"TUN",
+"TZA",
+"UGA",
+"ZAF",
+"ZMB",
+"ZWE"
+],
+"no_declaration": [],
+"retrieved": "2026-12-23",
+"source": "UN Comtrade (public API), goods, HS classification, annual, as declared by each reporter"
+}

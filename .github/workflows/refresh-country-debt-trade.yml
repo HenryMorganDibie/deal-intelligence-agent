@@ -1,0 +1,107 @@
+name: Refresh country sovereign debt and trade data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-country-debt-trade.yml"
+      - "src/engines/country_debt.py"
+      - "src/engines/country_trade.py"
+  schedule:
+    # World Bank debt series update quarterly and UN Comtrade annually; a monthly read is enough.
+    - cron: "41 4 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: country-debt-trade-refresh
+  cancel-in-progress: false
+
+jobs:
+  debt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install data refresh dependency
+        run: python -m pip install --disable-pip-version-check httpx
+
+      - name: Refresh World Bank sovereign debt series
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from src.engines.country_debt import refresh
+          snapshot = refresh()
+          print("Retrieved:", snapshot["retrieved"])
+          print("Annual series:", {k: len(v) for k, v in snapshot["wdi"].items()})
+          print("Quarterly reporters:", len(snapshot["qpsd"]["total"]))
+          PY
+
+      - name: Commit refreshed debt data when changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/country_debt.json
+          if git diff --cached --quiet; then
+            echo "Debt data unchanged; no commit required."
+          else
+            git commit -m "Refresh country sovereign debt data"
+            bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
+          fi
+
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    needs: debt
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install data refresh dependency
+        run: python -m pip install --disable-pip-version-check httpx
+
+      - name: Refresh UN Comtrade goods trade (one year per call, throttled)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from src.engines.country_trade import refresh
+          snapshot = refresh()
+          print("Retrieved:", snapshot["retrieved"])
+          print("Countries with a declaration:", len(snapshot["countries"]))
+          print("No declaration:", snapshot["no_declaration"])
+          print("Kept previous data after a failed read:", snapshot["failed_last_run"])
+          PY
+
+      - name: Commit refreshed trade data when changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/country_trade.json
+          if git diff --cached --quiet; then
+            echo "Trade data unchanged; no commit required."
+          else
+            git commit -m "Refresh country trade data"
+            bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
+          fi
