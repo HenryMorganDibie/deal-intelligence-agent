@@ -360,5 +360,62 @@
     ],
     "evidence_note": "Offer, eligibility and route are stated. The page does not mention equity, and says the fellowship is independent of Acumen's investment activities and provides no stipend. It covers East Africa only.",
     "checked_on": "2026-12-23"
+  },
+  {
+    "name": "Catalyst Fund",
+    "kind": "fund",
+    "run_by": "Catalyst Fund (BFA Global is general partner and venture-building provider)",
+    "offer_text": "Calls itself a \"VC fund and Venture Builder\" that invests $200K in pre-seed startups and follows on at Seed and Series A. The page says the team spends \"400+ hours with startups to accelerate growth\" and connects them to a network of 250+ investors and ecosystem partners.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Founders building tech solutions for climate adaptation and resilience in Africa. Focus areas listed: Fintech for Climate Resilience (insurance, carbon finance, climate data); Sustainable Livelihoods (agriculture and food systems, fishery management, land restoration); Climate-smart Essential Services (water management, cold storage, clean energy, waste management, health).",
+    "route": "programme_application",
+    "url": "https://www.thecatalystfund.com/",
+    "note": "The older bfaglobal.com/catalyst-fund page now redirects to thecatalystfund.com. Earlier descriptions of the offer (such as $100K cash plus venture building support) are out of date. Use the Submit your interest button, which leads to the Pitch to Us page.",
+    "sources": [
+      {
+        "label": "Catalyst Fund",
+        "url": "https://www.thecatalystfund.com/"
+      }
+    ],
+    "evidence_note": "The page states the $200K pre-seed investment, follow-on at Seed and Series A, focus areas, and the interest submission route. It does not state equity terms or percentage, detailed eligibility beyond focus area, or application steps beyond the interest button. The Pitch to Us page was not opened.",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "name": "Startupbootcamp AfriTech Accelerator",
+    "kind": "accelerator",
+    "run_by": "Startupbootcamp (AfriTech, South Africa)",
+    "offer_text": "An intense 3-month accelerator with an initial investment per startup, mentors with industry-specific knowledge, access to a global network of investors, VCs and angels, partner deals from technology providers, and pitching events ending in an Impact Day.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Startups and scaleups building impact and sustainability businesses. Focus areas listed: digital health, insurtech, AI and machine learning, agritech, food supply, IoT and connectivity, fintech, clean and climate tech, blockchain. The programme is based in South Africa. No revenue, team size or company age criteria are listed.",
+    "route": "programme_application",
+    "url": "https://startupbootcamp.org/accelerator/afritech",
+    "note": "Apply through the 'Apply here' link on the page, which goes to a VC4A form. Selection steps listed: intro call with the scouting team, meeting with the programme director, light due diligence, then a Selection Week pitch.",
+    "sources": [
+      {
+        "label": "Startupbootcamp AfriTech",
+        "url": "https://startupbootcamp.org/accelerator/afritech"
+      }
+    ],
+    "evidence_note": "Offer, focus areas, selection steps and route are stated. The size of the initial investment and any equity terms are not stated. The page does not set out detailed eligibility beyond the focus areas.",
+    "checked_on": "2026-12-23"
+  },
+  {
+    "name": "CcHUB Pre-Incubation, Incubation and Acceleration programmes",
+    "kind": "accelerator",
+    "run_by": "Co-Creation Hub (CcHUB)",
+    "offer_text": "Pre-Incubation: 6 months, with a $5,000 cash investment, mentoring and product development support. Incubation: 12 months, up to $25k during the programme, access to follow-on funding of up to $250k from Growth Capital, free office space, partner product credits and business support. Acceleration: 12-week programmes on product development, financial management, investment readiness and business modelling.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Pre-Incubation: a web or mobile solution, a researched problem with a clear target segment, a team of 1 to 3 able to commit full time for 6 months. Incubation: revenue already being generated, a working tech product with users or customers, at least 6 months in operation, a management team of up to 3 with a technical lead. The Incubation programme targets founders growing in Africa, particularly Nigeria, and startups must be based in CcHUB's Lagos space during the programme. No eligibility is listed for Acceleration.",
+    "route": "contact_page",
+    "url": "https://cchub.africa/startups/",
+    "note": "The page links no application form and gives a general CcHUB contact. Ask CcHUB which of these programmes is currently taking applications.",
+    "sources": [
+      {
+        "label": "CcHUB startups",
+        "url": "https://cchub.africa/startups/"
+      }
+    ],
+    "evidence_note": "Offer and eligibility for Pre-Incubation and Incubation are stated. Equity terms are not stated; the page calls the Pre-Incubation money a cash investment without saying what CcHUB takes. The page is undated and describes no application process, so it may not reflect the current programme.",
+    "checked_on": "2026-12-23"
   }
 ]
