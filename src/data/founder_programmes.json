@@ -417,5 +417,36 @@
     ],
     "evidence_note": "Offer and eligibility for Pre-Incubation and Incubation are stated. Equity terms are not stated; the page calls the Pre-Incubation money a cash investment without saying what CcHUB takes. The page is undated and describes no application process, so it may not reflect the current programme.",
     "checked_on": "2026-12-23"
+  },
+  {
+    "name": "Anzisha Prize (Anzisha Fellowship)",
+    "kind": "fellowship",
+    "run_by": "African Leadership Academy in partnership with the Mastercard Foundation",
+    "offer_text": "A multi-year fellowship for young African entrepreneurs, described as \"designed to strengthen their ventures, accelerate growth, and increase their ability to create jobs.\" The fellowship page lists milestone-based funding tied to business progress, targeted financial support to build investor-ready materials, shadowing of high-performing entrepreneurs, self-paced digital courses with live sessions and coaching, and a peer network. It also lists \"$40 000 USD Worth of Prizes\" awarded at the end of the second year across four categories: Job Creation, Revenue Growth, Storytelling and Systems of Delivery.",
+    "equity_taken": "not_stated",
+    "who_can_apply": "Aged 15 to 22 with a valid national ID or passport. Citizen of an African country. Founder or founding member leading a business or project that has already started (not just an idea), with customers, revenue or beneficiaries; the business must operate in Africa and serve African customers or beneficiaries. Spending 20 or more hours per week on it. Any sector. The business does not need to be formally registered.",
+    "route": "programme_application",
+    "url": "https://anzisha.org/fellowship/",
+    "note": "Apply through the Apply Now button on anzisha.org/apply. The Application Guide linked there lists eligibility requirements, documents and images needed, and is offered in English, Arabic, French and Portuguese. Check the apply page for the current intake.",
+    "sources": [
+      {
+        "label": "Anzisha Fellowship overview",
+        "url": "https://anzisha.org/fellowship/"
+      },
+      {
+        "label": "Anzisha apply page",
+        "url": "https://anzisha.org/apply/"
+      },
+      {
+        "label": "About Anzisha",
+        "url": "https://anzisha.org/about-us/"
+      },
+      {
+        "label": "Anzisha home page",
+        "url": "https://www.anzisha.org/"
+      }
+    ],
+    "evidence_note": "The pages state who runs it, the support and prize offer, age, citizenship, business-stage and time-commitment criteria, and where to apply. They do not state a cash amount per fellow or the size of the milestone-based funding, and they do not mention equity. Fellowship page and home page figures about fellow numbers differ, so none are recorded here.",
+    "checked_on": "2026-12-23"
   }
 ]

@@ -161,3 +161,28 @@ def test_founder_programmes_endpoint_orders_entries_due_a_recheck_last():
     rows = fp.all_with_review("2027-06-01")                 # every entry is more than 60 days old
     assert rows and all(r["review"]["state"] == "reverify" for r in rows)
     assert all(r["review"]["state"] == "current" for r in fp.all_with_review("2026-12-23"))
+
+
+def test_founder_programme_watchlist_retries_only_temporary_failures():
+    import json
+    import re
+
+    from src.engines import founder_programme_checks as c
+    from src.engines import founder_programmes as fp
+
+    entries = c.watchlist()
+    assert entries and len({e["name"] for e in entries}) == len(entries)
+    listed = {p["name"].casefold() for p in fp.all_programmes()}
+    for e in entries:
+        assert e["mode"] in c.WATCH_MODES and e["reason"].strip() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", e["added_on"]), e["name"]
+        assert e["name"].casefold() not in listed, e["name"]                # listed entries are checked as entries
+        if e["mode"] == "retry":
+            assert e["url"].startswith("https://"), e["name"]
+        else:
+            assert e["url"] is None, e["name"]                              # refused pages are never fetched
+    raw = json.dumps(entries, ensure_ascii=False)
+    assert "\u2014" not in raw and "\u2013" not in raw and "@" not in raw
+    targets = c.retry_targets(entries)
+    assert targets and all(t["mode"] == "retry" for t in targets)
+    stored = {targets[0]["url"]: {"status": "ok"}, targets[1]["url"]: {"status": "unreachable"}}
+    assert [e["name"] for e in c.now_readable(entries, stored)] == [targets[0]["name"]]

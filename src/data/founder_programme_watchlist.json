@@ -1,0 +1,93 @@
+[
+  {
+    "name": "Innovation Prize for Africa",
+    "url": "https://www.africaninnovation.org/",
+    "mode": "retry",
+    "added_on": "2026-12-23",
+    "reason": "Timed out after 30 seconds; search found no current official page for the prize itself."
+  },
+  {
+    "name": "Ecobank Fintech Challenge",
+    "url": "https://ecobankfintechchallenge.com/",
+    "mode": "retry",
+    "added_on": "2026-12-23",
+    "reason": "Returned HTTP 503."
+  },
+  {
+    "name": "GoGettaz Agripreneur Prize",
+    "url": "https://gogettaz.africa/",
+    "mode": "retry",
+    "added_on": "2026-12-23",
+    "reason": "Returned HTTP 503."
+  },
+  {
+    "name": "Smart Africa Innovate Africa Challenge",
+    "url": "https://smartafrica.org/innovate-africa-challenge/about-the-innovate-africa-challenge/",
+    "mode": "retry",
+    "added_on": "2026-12-23",
+    "reason": "Returned HTTP 503."
+  },
+  {
+    "name": "AWIEF Pitch n Grow",
+    "url": "https://awief.org/",
+    "mode": "retry",
+    "added_on": "2026-12-23",
+    "reason": "The organiser's pages returned empty content; the programme's own page was not reached."
+  },
+  {
+    "name": "ECOWAS Startup Awards",
+    "url": null,
+    "mode": "needs_address",
+    "added_on": "2026-12-23",
+    "reason": "The application portal returned 503 twice; the portal address was not recorded. Find the official address in the next research pass."
+  },
+  {
+    "name": "GSMA Innovation Fund",
+    "url": null,
+    "mode": "refused",
+    "added_on": "2026-12-23",
+    "reason": "The official page returned 403 Forbidden. Not retried by the job; check the page by hand."
+  },
+  {
+    "name": "Flat6Labs",
+    "url": null,
+    "mode": "refused",
+    "added_on": "2026-12-23",
+    "reason": "The programmes page showed a bot check. Not retried by the job; check the page by hand."
+  },
+  {
+    "name": "UNDP timbuktoo Launchpad for HealthTech",
+    "url": null,
+    "mode": "refused",
+    "added_on": "2026-12-23",
+    "reason": "The page returned 403. Not retried by the job; check the page by hand."
+  },
+  {
+    "name": "Mozilla Africa Mradi IRL Fund",
+    "url": null,
+    "mode": "refused",
+    "added_on": "2026-12-23",
+    "reason": "The page returned 403. Not retried by the job; check the page by hand."
+  },
+  {
+    "name": "Mindcapital Founders Fellowship",
+    "url": null,
+    "mode": "no_page",
+    "added_on": "2026-12-23",
+    "reason": "No current official fellowship page was found; only third-party listings of a past cohort."
+  },
+  {
+    "name": "Seedstars Africa programmes",
+    "url": null,
+    "mode": "no_page",
+    "added_on": "2026-12-23",
+    "reason": "The official pages describe only past programmes (2020 to 2023)."
+  },
+  {
+    "name": "Katapult Africa Accelerator (agritech and climate)",
+    "url": null,
+    "mode": "no_page",
+    "added_on": "2026-12-23",
+    "reason": "The official page is a group homepage with no offer or eligibility."
+  }
+]

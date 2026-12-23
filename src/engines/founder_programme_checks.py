@@ -82,6 +82,30 @@ def classify(url: str, http_status: Optional[int], final_url: Optional[str], htm
     return {"status": "ok", "http_status": http_status, "fingerprint": fingerprint(text), "chars": len(text)}
 
 
+_WATCHLIST = Path(__file__).resolve().parent.parent / "data" / "founder_programme_watchlist.json"
+WATCH_MODES = ("retry", "needs_address", "refused", "no_page")
+
+
+def watchlist() -> list[dict]:
+    """Programmes that could not be read in full when they were researched.
+
+    Only `retry` entries are read again, because their failure (a timeout, a 503 or an empty page) is often temporary.
+    `refused` entries returned a 403 or a bot check and are never fetched by the job. When a retried page becomes
+    readable the job reports it for a person to research; it never adds an entry to the directory.
+    """
+    with _WATCHLIST.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def retry_targets(entries: list[dict]) -> list[dict]:
+    return [e for e in entries if e.get("mode") == "retry" and (e.get("url") or "").startswith("https://")]
+
+
+def now_readable(entries: list[dict], stored: dict) -> list[dict]:
+    """Watchlist entries whose page the latest read could open in full."""
+    return [e for e in retry_targets(entries) if (stored.get(e["url"]) or {}).get("status") == "ok"]
+
+
 def load() -> dict:
     try:
         with _PATH.open(encoding="utf-8") as handle:

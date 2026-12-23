@@ -9,6 +9,7 @@ manual check; it is not retried another way. Exits 1 only when a page no longer 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -65,6 +66,23 @@ def main() -> int:
                     print(f"::error::{programme['name']}: official page no longer exists at {url}")
                 elif state["status"] in ("moved",) or state.get("changed_on"):
                     print(f"::warning::{programme['name']}: re-verify against {url}")
+    watch = checks.watchlist()
+    with httpx.Client(timeout=25, follow_redirects=True) as client:
+        for entry in checks.retry_targets(watch):
+            result = read_page(client, entry["url"])
+            stored[entry["url"]] = checks.record(stored.get(entry["url"]), result, today)
+            print(f"Watchlist: {entry['name']}: {entry['url']} -> {stored[entry['url']]['status']}")
+    readable = checks.now_readable(watch, stored)
+    for entry in readable:
+        print(f"::warning::{entry['name']} can now be read in full at {entry['url']}; research it before listing it.")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        lines = ["### Founder programme watchlist", ""]
+        lines += [f"- Now readable, needs research: {e['name']} ({e['url']})" for e in readable] or ["- No watchlist page is readable yet."]
+        skipped = [e["name"] for e in watch if e["mode"] in ("refused", "needs_address", "no_page")]
+        lines += ["", f"Not retried by the job (refused, no address or no official page): {', '.join(skipped) or 'none'}."]
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
     checks.save(stored)
     review = [(p["name"], checks.review_state(p, stored)) for p in programmes]
     due = [name for name, r in review if r["state"] == "reverify"]

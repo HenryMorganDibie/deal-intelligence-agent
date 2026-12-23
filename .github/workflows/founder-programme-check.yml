@@ -3,7 +3,9 @@ name: Founder programme page check
 # Weekly: reads each grant, accelerator and prize page listed for African founders and records whether it could be
 # read, moved, disappeared or changed its text since it was reviewed. The curated entries are never rewritten; the
 # founder page marks an entry as being re-verified when its page changed or its review is over 60 days old. A failed
-# run means an official page no longer exists.
+# run means an official page no longer exists. It also retries the watchlist of programmes that could not be read
+# in full when researched (timeouts and 503s only, never a 403 or bot check) and lists any that can now be read, for
+# a person to research.
 on:
   push:
     branches:
@@ -11,6 +13,7 @@ on:
     paths:
       - "src/engines/founder_programme_checks.py"
       - "scripts/check_founder_programmes.py"
+      - "src/data/founder_programme_watchlist.json"
       - ".github/workflows/founder-programme-check.yml"
   schedule:
     - cron: "41 5 * * 1"            # Mondays
