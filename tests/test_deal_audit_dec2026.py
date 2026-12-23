@@ -244,3 +244,18 @@ def test_an_officials_interest_in_a_company_is_not_a_deal():
     assert review(deal) == {"excluded": "reviewed: an official's interest in a company, not a transaction"}
     real = {**deal, "headline": "Dangote takes personal interest in Ajaokuta Steel, buys 51% stake for $200m", "amount_usd": 200e6}
     assert review(real) is None or "excluded" not in review(real)
+
+
+def test_investor_cleanup_drops_self_stray_words_and_variant_spellings():
+    from src.engines.deal_quality import review
+    trella = {"deal_type": "equity_funding", "target": "Trella", "country": "EG", "sector": "logistics", "amount_usd": 8e6,
+              "announced": "2026-11-29", "headline": "Trella raises $8 million",
+              "investors": ["Beltone Venture Capital and Verod-Kepple Africa The", "Beltone VC & Verod-Kepple", "Trella",
+                            "Beltone and Verod-Kepple", "Beltone Venture Capital and Verod-Kepple Africa Ventures"]}
+    assert review(trella)["investors"] == ["Beltone Venture Capital and Verod-Kepple Africa Ventures"]
+    ports = {"deal_type": "equity_funding", "target": "Red Sea Ports", "country": "EG", "sector": "logistics", "amount_usd": 5e6,
+             "announced": "2018-06-18", "headline": "Red Sea Ports raises $5 million", "investors": ["Jointly", "Small Share of Global"]}
+    assert not (review(ports) or {}).get("investors")
+    spleet = {"deal_type": "equity_funding", "target": "Spleet", "country": "NG", "sector": "real estate", "amount_usd": 2.6e6,
+              "announced": "2022-10-04", "headline": "Spleet raises $2.6 million seed", "investors": ["MaC VC", "MaC Venture Capital", "MetaProp VC"]}
+    assert review(spleet)["investors"] == ["MaC Venture Capital", "MetaProp VC"]

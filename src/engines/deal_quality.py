@@ -377,7 +377,7 @@ def review(deal: dict) -> Optional[dict]:
     # an investor whose only evidence is a loan or grant sentence read by the model are dropped.
     names = deal.get("investors")
     if isinstance(names, list) and names:
-        fixed = _clean_investor_names(names, deal.get("investor_evidence"))
+        fixed = _clean_investor_names(names, deal.get("investor_evidence"), fix.get("target", target))
         if fixed != names:
             fix["investors"] = fixed
             if isinstance(deal.get("lead_investors"), list):
@@ -391,9 +391,30 @@ _FRAGMENTS = {"development", "capital", "ventures", "fund", "funds", "bank", "pa
               "holdings", "management", "finance", "investment", "investments"}
 
 
-def _clean_investor_names(names: list, evidence) -> list:
+_NOT_AN_INVESTOR = re.compile(r"(?i)^(?:jointly|together|alongside|also|others?|existing|new|small\s+share\s+of\s+\w+(?:\s+\w+)?)$")
+_DANGLING_TAIL = re.compile(r"(?i)\s+(?:the|and|of|with|for|to|a|an)$")
+_COMPOUND = re.compile(r"\s(?:and|&)\s")
+
+
+def _clean_investor_names(names: list, evidence, target: str = "") -> list:
+    from src.engines import investors as _inv
     from src.engines.round_parties import DEBT_SENTENCE
     cleaned = [n.split("\u2014")[0].strip() for n in names if isinstance(n, str)]
+    # The company raising the money is not its own investor; a run-on tail ("Africa The"), a connective or a stray word
+    # ("Jointly", "Small Share of Global") is not a firm name.
+    own = (target or "").strip().lower()
+    cleaned = [n for n in cleaned if n and n.lower() != own and not _NOT_AN_INVESTOR.match(n) and not _DANGLING_TAIL.search(n)]
+    # The same firm under two spellings ("MaC VC", "MaC Venture Capital") is listed once, under its registry name.
+    best: dict = {}
+    for n in cleaned:
+        key = _inv.canonical(n).lower()
+        if key not in best or len(n) > len(best[key]):
+            best[key] = n
+    cleaned = list(best.values())
+    # Several shorthand spellings of one joint name ("Beltone and Verod-Kepple") give way to the longest.
+    pairs = [n for n in cleaned if _COMPOUND.search(n)]
+    drop = {n for n in pairs if any(o != n and len(o) > len(n) and o.split()[0].lower() == n.split()[0].lower() for o in pairs)}
+    cleaned = [n for n in cleaned if n not in drop]
     debt_only = set()
     for n in cleaned:
         ev = [e for e in (evidence or []) if isinstance(e, dict) and e.get("name") == n]
