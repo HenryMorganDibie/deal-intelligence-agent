@@ -1341,6 +1341,12 @@ async def company(name: str = Query(..., min_length=1, max_length=120), ticker: 
                                       deals(), cik, None, listing, None, False)
     await _statements_fallback(profile, listing)
     profile["valuation"] = market_risk.valuation_view(profile.get("name") or name, deals(), profile)
+    from src.engines import company_directory
+    try:
+        profile["peers"] = company_directory.peers(await run_in_threadpool(_directory), profile.get("name") or name)
+    except Exception as e:                      # peers are an extra: the profile never fails because of them
+        log.info("company peers unavailable: %s", e)
+        profile["peers"] = []
     # Official records naming the company: competition-authority merger decisions and development-finance
     # investment disclosures (dated, linked to the publisher's own document).
     from src.engines import official_records
@@ -4913,13 +4919,43 @@ async def companies_directory(
     country: Optional[str] = Query(None, max_length=60), sector: Optional[str] = Query(None, max_length=60),
     sort: Literal["recent", "raised", "size", "deals", "name"] = "recent",
     limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0, le=100000),
+    stage: Optional[str] = Query(None, max_length=40), investor: Optional[str] = Query(None, max_length=80),
+    min_raised: Optional[float] = Query(None, ge=0), max_raised: Optional[float] = Query(None, ge=0),
+    since: Optional[str] = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"),
 ) -> dict:
-    """Every company on record: listed shares on 17 exchanges and private companies from the deals database."""
+    """Every company on record: listed shares on 17 exchanges and private companies from the deals database.
+    Private companies can also be filtered by last round (`stage`), backer (`investor`), dollars raised
+    (`min_raised`, `max_raised`) and latest transaction (`since`)."""
     from src.engines import company_directory
     code = _country_or_404(country).iso2 if country else None
     rows = await run_in_threadpool(_directory)
     return company_directory.query(rows, q=q, kind=kind, country=code, sector=sector, sort=sort, limit=limit,
-                                   offset=offset)
+                                   offset=offset, stage=stage, investor=investor, min_raised=min_raised,
+                                   max_raised=max_raised, since=since)
+
+
+@router.get("/api/companies/directory/export")
+async def companies_directory_export(
+    q: Optional[str] = Query(None, max_length=80), country: Optional[str] = Query(None, max_length=60),
+    sector: Optional[str] = Query(None, max_length=60),
+    sort: Literal["recent", "raised", "size", "deals", "name"] = "recent",
+    stage: Optional[str] = Query(None, max_length=40), investor: Optional[str] = Query(None, max_length=80),
+    min_raised: Optional[float] = Query(None, ge=0), max_raised: Optional[float] = Query(None, ge=0),
+    since: Optional[str] = Query(None, pattern=r"^\d{4}-\d{2}-\d{2}$"),
+) -> Response:
+    """The private companies a search matches, as a CSV file of up to 2,000 rows."""
+    from src.engines import company_directory
+    code = _country_or_404(country).iso2 if country else None
+    rows = await run_in_threadpool(_directory)
+    found = company_directory.query([r for r in rows if r.get("kind") == "private"], q=q, kind="private", country=code,
+                                    sector=sector, sort=sort, limit=2000, offset=0, stage=stage, investor=investor,
+                                    min_raised=min_raised, max_raised=max_raised, since=since)
+    # query() hides the full backer list from API rows; the export names every backer.
+    full = {r["key"]: r for r in rows if r.get("kind") == "private"}
+    body = company_directory.to_csv([full.get(r.get("key"), r) for r in found["rows"]])
+    return Response(content=body, media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="african-private-companies.csv"',
+                             "Cache-Control": "public, max-age=300"})
 
 
 # ── Price history ─────────────────────────────────────────────────────────────

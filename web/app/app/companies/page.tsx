@@ -7,13 +7,57 @@ import { CompanySubmittedSection, type CompanySubmitted } from "../../../compone
 import { Container } from "../../../components/primitives";
 import { DealRows, ErrorNote, Field, Loading, Pill, Stat, Table, Td, num, usd, words } from "../../../components/app/ui";
 import { ApiError } from "../../../lib/api";
-import { get, type Comparables, type Deal } from "../../../lib/market";
+import { get, post, type Comparables, type Deal } from "../../../lib/market";
 import { CompanyGovernance, type Governance, type Identity, type Web } from "../../../components/app/CompanyGovernance";
 import { PriceHistoryChart } from "../../../components/app/PriceHistoryChart";
 
 type OfficialRecord = { kind: string; authority: string; title: string; date: string | null; url: string | null;
   amount_usd?: number | null; detail?: string | null; countries?: string[] };
 type Item = { current: number; prior?: number; line?: string };
+type TimelineEntry = { announced: string | null; deal_type: string; round: string | null; amount_usd: number | null;
+  investors: string[]; days_since_previous: number | null; step_up: number | null; deal_id?: string };
+type Peer = { name: string; country: string | null; last_round: string | null; equity_raised_usd: number | null;
+  last_deal_date: string | null; shared_investors: number };
+
+const WATCH_KEY = "deal-intel:watchlists";
+
+/** Creates a watchlist for this company so a new round, acquisition or event reaches the person's alerts. */
+function WatchCompany({ name }: { name: string }) {
+  const [state, setState] = useState<"idle" | "busy" | "done">("idle");
+  const [id, setId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const watch = async () => {
+    setState("busy");
+    setError(null);
+    try {
+      const r = await post<{ id: string }>("/api/watchlists", {
+        name: `${name} alerts`.slice(0, 80), companies: [name], countries: [], signal_types: [], include_deals: true,
+        delivery_frequency: "daily",
+      });
+      try {
+        const rows = JSON.parse(localStorage.getItem(WATCH_KEY) || "[]");
+        localStorage.setItem(WATCH_KEY, JSON.stringify([{ id: r.id, name: `${name} alerts`, created_at: new Date().toISOString() }, ...rows]));
+      } catch { /* storage unavailable: the watchlist still exists */ }
+      setId(r.id);
+      setState("done");
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "The alert could not be created.");
+      setState("idle");
+    }
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-[0.8125rem]">
+      {state === "done" && id ? (
+        <span>Alerts on for {name}. <Link href={`/watchlists/${id}`} className="underline">Open the watchlist</Link></span>
+      ) : (
+        <button type="button" className="btn btn-ghost h-9" disabled={state === "busy"} onClick={watch}>
+          {state === "busy" ? "Creating alert…" : "Alert me about this company"}
+        </button>
+      )}
+      {error && <span className="text-[color:var(--muted)]">{error}</span>}
+    </div>
+  );
+}
 type Financials = {
   source: string;
   source_url?: string;
@@ -57,8 +101,10 @@ type Profile = {
     last_round: string | null;
     valuations: { announced: string; usd: number; basis: string }[];
     investors_and_lenders: string[];
+    timeline?: TimelineEntry[];
     deals: Deal[];
   };
+  peers?: Peer[];
   valuation: {
     latest_mark: { valuation_usd: number; basis: string; announced: string } | null;
     comparables: Comparables;
@@ -410,6 +456,27 @@ export default function CompaniesPage() {
               <Stat label="Debt raised" value={usd(p.private_markets.debt_raised_usd)} />
               <Stat label="Last round" value={p.private_markets.last_round ? words(p.private_markets.last_round) : "n/a"} />
             </div>
+            {p.private_markets.deal_count > 0 && <div className="mt-3"><WatchCompany name={p.name} /></div>}
+            {(p.private_markets.timeline?.length ?? 0) > 1 && (
+              <div className="mt-5">
+                <h4 className="text-[0.8125rem] text-[color:var(--dim)]">Funding timeline</h4>
+                <Table head={["Date", "Event", "Round", "Amount", "Step-up", "Since previous", "Backers"]} minWidth="44rem">
+                  {p.private_markets.timeline!.map((t, i) => (
+                    <tr key={`${t.deal_id ?? i}`}>
+                      <Td className="kbd">{t.announced ?? <span className="font-sans text-xs text-[color:var(--dim)]">not reported</span>}</Td>
+                      <Td className="text-xs">{words(t.deal_type)}</Td>
+                      <Td className="text-xs">{t.round ? words(t.round) : <span className="font-sans text-xs text-[color:var(--dim)]">not reported</span>}</Td>
+                      <Td className="kbd">{t.amount_usd ? usd(t.amount_usd) : <span className="font-sans text-xs text-[color:var(--dim)]">not reported</span>}</Td>
+                      <Td className="kbd">
+                        {t.step_up ? <span title="This equity round over the previous equity round, when both amounts were reported">{`${t.step_up}x`}</span> : ""}
+                      </Td>
+                      <Td className="text-xs text-[color:var(--dim)]">{t.days_since_previous != null ? `${t.days_since_previous.toLocaleString()} days` : ""}</Td>
+                      <Td className="text-xs text-[color:var(--muted)]">{t.investors.join(", ")}</Td>
+                    </tr>
+                  ))}
+                </Table>
+              </div>
+            )}
             {p.private_markets.investors_and_lenders.length > 0 && (
               <p className="mt-4 text-[0.875rem] text-[color:var(--muted)]">
                 Investors and lenders:{" "}
@@ -429,6 +496,27 @@ export default function CompaniesPage() {
               </div>
             )}
           </section>
+
+          {(p.peers?.length ?? 0) > 0 && (
+            <section id="peers" className="scroll-mt-24">
+              <h3 className="eyebrow">Similar private companies</h3>
+              <p className="mt-2 text-[0.8125rem] text-[color:var(--dim)]">
+                Same sector, nearest first by country, shared backers and number of transactions.
+              </p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                {p.peers!.map((x) => (
+                  <Link key={x.name} href={`/companies?${new URLSearchParams({ name: x.name, ...(x.country ? { country: x.country } : {}) })}`}
+                    className="rounded-lg border hairline p-3 text-[0.8125rem] hover:bg-white/[0.03]">
+                    <span className="block truncate">{x.name}</span>
+                    <span className="kbd text-[color:var(--muted)]">
+                      {x.last_round ? words(x.last_round) : "round not reported"}{x.equity_raised_usd ? ` · ${usd(x.equity_raised_usd)}` : ""}
+                    </span>
+                    {x.shared_investors > 0 && <span className="block text-xs text-[color:var(--dim)]">{x.shared_investors} shared {x.shared_investors === 1 ? "backer" : "backers"}</span>}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {p.official_records?.length ? (
             <div id="official-records" className="scroll-mt-24">

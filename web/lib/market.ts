@@ -34,6 +34,20 @@ export async function postFile(path: string, body: unknown): Promise<{ blob: Blo
   return { blob: await resp.blob(), filename: name };
 }
 
+/** GET that returns a file (e.g. a CSV export): the bytes and the server's file name. */
+export async function getFile(path: string, params?: Record<string, string | number | undefined | null>): Promise<{ blob: Blob; filename: string }> {
+  if (!API_CONFIGURED && typeof window === "undefined") throw new ApiError("The API is not configured.", 503);
+  let resp: Response;
+  try {
+    resp = await fetch(baseApiUrl(path + query(params)), { headers: apiHeaders() });
+  } catch {
+    throw new ApiError("Could not reach the service. Check your connection and try again.", 0);
+  }
+  if (!resp.ok) throw new ApiError("The file could not be prepared. Try again.", resp.status);
+  const name = /filename="([^"]+)"/.exec(resp.headers.get("content-disposition") || "")?.[1] || "download.csv";
+  return { blob: await resp.blob(), filename: name };
+}
+
 export async function del<T>(path: string): Promise<T> {
   return request<T>(path, { method: "DELETE" });
 }

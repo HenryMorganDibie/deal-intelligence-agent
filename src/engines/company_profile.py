@@ -43,6 +43,31 @@ def _company_deals(name: str, deals: Iterable[dict]) -> list[dict]:
     return sorted(out, key=lambda d: d.get("announced") or "", reverse=True)
 
 
+def funding_timeline(as_target: list[dict]) -> list[dict]:
+    """The company's transactions oldest first. `days_since_previous` counts from the previous transaction and
+    `step_up` is an equity round's amount over the previous equity round's, only when both amounts were reported."""
+    out, prior_equity = [], None
+    for d in sorted(as_target, key=lambda d: d.get("announced") or ""):
+        day = (d.get("announced") or "")[:10]
+        prev = out[-1]["announced"] if out else None
+        gap = None
+        if day and prev:
+            try:
+                gap = (datetime.fromisoformat(day) - datetime.fromisoformat(prev)).days
+            except ValueError:
+                gap = None
+        amount = d.get("amount_usd")
+        step = None
+        if d.get("deal_type") == "equity_funding" and amount:
+            if prior_equity:
+                step = round(amount / prior_equity, 1)
+            prior_equity = amount
+        out.append({"announced": day or None, "deal_type": d.get("deal_type"), "round": d.get("round") or d.get("stage"),
+                    "amount_usd": amount, "investors": [n for n, role in parties(d) if role in ("investor", "lender", "acquirer")][:6],
+                    "days_since_previous": gap, "step_up": step, "deal_id": d.get("id")})
+    return out
+
+
 def private_market_summary(name: str, deals: Iterable[dict]) -> dict:
     """Funding and M&A history for a company from the deals database."""
     rows = _company_deals(name, deals)
@@ -59,6 +84,7 @@ def private_market_summary(name: str, deals: Iterable[dict]) -> dict:
             if role in ("investor", "lender", "acquirer") and n not in investors:
                 investors.append(n)
     return {
+        "timeline": funding_timeline(as_target),
         "deal_count": len(rows),
         "as_target": len(as_target),
         "total_raised_usd": round(sum(d["amount_usd"] for d in raised)) if raised else None,

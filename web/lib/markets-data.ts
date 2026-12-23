@@ -64,6 +64,8 @@ export type DirectoryRow = {
   acquired?: boolean;
   investors?: string[];
   investor_count?: number;
+  aliases?: string[];
+  missing?: string[];
 };
 
 export type Directory = { total: number; offset: number; rows: DirectoryRow[]; counts: { listed: number; private: number } };

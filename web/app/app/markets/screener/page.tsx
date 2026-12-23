@@ -9,7 +9,7 @@ import { ProBadge } from "../../../../components/app/PlanLinks";
 import { ApiError } from "../../../../lib/api";
 import { usePlan } from "../../../../lib/plan";
 import { AFRICAN_COUNTRIES } from "../../../../lib/countries";
-import { get } from "../../../../lib/market";
+import { get, getFile } from "../../../../lib/market";
 import { asOf, companyHref, directoryHref, quoteWhen, pct, price, tone, type Directory, type Screener } from "../../../../lib/markets-data";
 
 const EXCHANGES: [string, string][] = [
@@ -26,6 +26,17 @@ const PRIVATE_SORTS: [string, string][] = [["recent", "Latest activity"], ["rais
   ["size", "Latest valuation"], ["deals", "Most deals"], ["name", "Name"]];
 const SECTOR_GROUPS = ["Financials", "Telecom", "Technology", "Oil & Gas", "Utilities", "Health Care", "Agriculture",
   "Basic Materials", "Consumer Goods", "Consumer Services", "Industrials", "Real Estate"];
+
+const STAGES = ["Pre-seed", "Seed", "Series A", "Series B", "Series C", "Debt"];
+const RAISED: [string, string][] = [["", "Any amount raised"], ["1000000", "$1m+"], ["10000000", "$10m+"],
+  ["50000000", "$50m+"], ["100000000", "$100m+"]];
+
+function monthsAgo(n: number): string {
+  const d = new Date();
+  d.setMonth(d.getMonth() - n);
+  return d.toISOString().slice(0, 10);
+}
+const ACTIVE: [string, string][] = [["", "Any time"], ["3", "Last 3 months"], ["12", "Last 12 months"], ["24", "Last 2 years"]];
 
 const COUNTRY_NAME = new Map(AFRICAN_COUNTRIES);
 
@@ -45,10 +56,43 @@ function MoreFilters({ active, children }: { active: number; children: ReactNode
   );
 }
 
-type PrivateFilters = { q: string; country: string; sector: string; sort: string };
+type PrivateFilters = { q: string; country: string; sector: string; sort: string; stage: string; investor: string; min_raised: string; active: string };
+const PRIVATE_EMPTY: PrivateFilters = { q: "", country: "", sector: "", sort: "recent", stage: "", investor: "", min_raised: "", active: "" };
+const SAVED = "deal-intel:private-company-searches";
 
 function PrivateCompanies() {
-  const [f, setF] = useState<PrivateFilters>({ q: "", country: "", sector: "", sort: "recent" });
+  const [f, setF] = useState<PrivateFilters>(PRIVATE_EMPTY);
+  const [saved, setSaved] = useState<{ name: string; f: PrivateFilters }[]>([]);
+  const [exporting, setExporting] = useState(false);
+  useEffect(() => {
+    // Read after the first paint: the server render has no saved searches, so the two must start equal.
+    const t = setTimeout(() => {
+      try { setSaved(JSON.parse(localStorage.getItem(SAVED) || "[]")); } catch { setSaved([]); }
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+  const persist = (rows: { name: string; f: PrivateFilters }[]) => {
+    setSaved(rows);
+    try { localStorage.setItem(SAVED, JSON.stringify(rows)); } catch { /* storage unavailable: the search is just not kept */ }
+  };
+  const apiParams = (x: PrivateFilters) => {
+    const { active, ...rest } = x;
+    return Object.fromEntries(Object.entries({ ...rest, since: active ? monthsAgo(Number(active)) : "" }).filter(([, v]) => v));
+  };
+  const exportCsv = async () => {
+    setExporting(true);
+    try {
+      const { blob, filename } = await getFile("/api/companies/directory/export", apiParams(f));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "The export could not be prepared.");
+    } finally {
+      setExporting(false);
+    }
+  };
   const [offset, setOffset] = useState(0);
   const [limit, setLimit] = useState(50);
   const [data, setData] = useState<Directory | null>(null);
@@ -56,7 +100,7 @@ function PrivateCompanies() {
 
   useEffect(() => {
     let active = true;
-    const params = Object.fromEntries(Object.entries(f).filter(([, v]) => v));
+    const params = apiParams(f);
     const t = setTimeout(() => {
       get<Directory>("/api/companies/directory", { ...params, kind: "private", limit, offset })
         .then((d) => { if (active) { setData(d); setError(null); } })
@@ -72,7 +116,7 @@ function PrivateCompanies() {
         <Field label="Search">
           <input value={f.q} onChange={set("q")} placeholder="Company name" className="field" />
         </Field>
-        <MoreFilters active={[f.country, f.sector, f.sort !== "recent" ? f.sort : ""].filter(Boolean).length}>
+        <MoreFilters active={[f.country, f.sector, f.stage, f.investor, f.min_raised, f.active, f.sort !== "recent" ? f.sort : ""].filter(Boolean).length}>
         <Field label="Country">
           <select value={f.country} onChange={set("country")} className="field">
             <option value="">All countries</option>
@@ -85,6 +129,25 @@ function PrivateCompanies() {
             {SECTOR_GROUPS.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
         </Field>
+        <Field label="Last round">
+          <select value={f.stage} onChange={set("stage")} className="field">
+            <option value="">Any stage</option>
+            {STAGES.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </Field>
+        <Field label="Backed by">
+          <input value={f.investor} onChange={set("investor")} placeholder="Investor name" className="field" />
+        </Field>
+        <Field label="Raised">
+          <select value={f.min_raised} onChange={set("min_raised")} className="field">
+            {RAISED.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </Field>
+        <Field label="Latest transaction">
+          <select value={f.active} onChange={set("active")} className="field">
+            {ACTIVE.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </Field>
         <Field label="Sort by">
           <select value={f.sort} onChange={set("sort")} className="field">
             {PRIVATE_SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -92,6 +155,22 @@ function PrivateCompanies() {
         </Field>
         </MoreFilters>
       </form>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" className="btn btn-ghost h-9" onClick={() => {
+          const name = [f.q, f.country, f.sector, f.stage, f.investor].filter(Boolean).join(" ") || "All private companies";
+          persist([{ name, f }, ...saved.filter((x) => x.name !== name)].slice(0, 12));
+        }}>Save this search</button>
+        <button type="button" className="btn btn-ghost h-9" disabled={exporting} onClick={exportCsv}>
+          {exporting ? "Preparing CSV…" : "Export CSV"}
+        </button>
+        {saved.map((x) => (
+          <span key={x.name} className="inline-flex items-center gap-1 rounded-full border hairline px-3 py-1">
+            <button type="button" className="hover:underline" onClick={() => { setOffset(0); setF(x.f); }}>{x.name}</button>
+            <button type="button" aria-label={`Remove saved search ${x.name}`} className="text-[color:var(--dim)]"
+              onClick={() => persist(saved.filter((y) => y.name !== x.name))}>x</button>
+          </span>
+        ))}
+      </div>
       {error && <ErrorNote message={error} />}
       {!data && !error && <Loading label="Loading private companies…" />}
       {data && (
@@ -102,9 +181,9 @@ function PrivateCompanies() {
               <tr key={r.name + (r.country ?? "")}>
                 <Td><Link href={directoryHref(r)} className="hover:underline">{r.name}</Link>{r.acquired ? <span className="block text-xs text-[color:var(--dim)]">acquired</span> : null}</Td>
                 <Td className="text-xs">{COUNTRY_NAME.get(r.country ?? "") ?? r.country ?? ""}</Td>
-                <Td className="text-xs text-[color:var(--muted)]">{r.sector ?? ""}</Td>
+                <Td className="text-xs text-[color:var(--muted)]">{r.sector ?? <span className="font-sans text-xs text-[color:var(--dim)]">not reported</span>}</Td>
                 <Td className="kbd">{r.deal_count}</Td>
-                <Td className="kbd">{r.equity_raised_usd ? usd(r.equity_raised_usd) : ""}</Td>
+                <Td className="kbd">{r.equity_raised_usd ? usd(r.equity_raised_usd) : <span className="font-sans text-xs text-[color:var(--dim)]">not reported</span>}</Td>
                 <Td className="kbd">{r.debt_raised_usd ? usd(r.debt_raised_usd) : ""}</Td>
                 <Td className="text-xs">{r.last_round ? words(r.last_round) : r.last_deal_type ? words(r.last_deal_type) : ""}</Td>
                 <Td className="kbd">{r.valuation_usd ? <span title={r.valuation_date ?? undefined}>{usd(r.valuation_usd)}</span> : ""}</Td>

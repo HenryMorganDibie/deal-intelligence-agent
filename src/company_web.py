@@ -27,7 +27,7 @@ log = logging.getLogger(__name__)
 
 PAGES_PER_SITE = 16
 SEARCHES_PER_RUN = 1                    # guarded by a database-wide one-search-per-hour claim
-SITES_PER_RUN = 8                         # bounded batch; independent sites run concurrently
+SITES_PER_RUN = 12                        # bounded batch; independent sites run concurrently
 APPLY_CONCURRENCY = 2
 INCLUDE = [r"(?i)/(about|about-us|who-we-are|our-company|company|corporate|profile|overview|history|leadership|"
            r"management|team|executive|board|directors|governance|subsidiar|group|structure|businesses|our-businesses|"
@@ -96,9 +96,10 @@ def _wikidata(params: dict) -> dict:
         return json.loads(r.read())
 
 
-def wikidata_website(name: str, country: Optional[str] = None) -> Optional[str]:
+def wikidata_website(name: str, country: Optional[str] = None, unique: bool = False) -> Optional[str]:
     """The official website Wikidata records for the company: a company item whose name matches ours (and whose
-    country does, when we know it). None when there is no confident match."""
+    country does, when we know it). None when there is no confident match. With `unique`, two company items that
+    carry different websites under the name are an ambiguity and give None (used when no country is known)."""
     try:
         found = _wikidata({"action": "wbsearchentities", "search": name, "language": "en", "type": "item", "limit": 5})
         ids = [x["id"] for x in found.get("search", [])]
@@ -110,6 +111,7 @@ def wikidata_website(name: str, country: Optional[str] = None) -> Optional[str]:
         log.info("wikidata lookup failed for %s: %s", name, e)
         return None
     want = name_key(name)
+    found_sites: list[str] = []
 
     def values(e: dict, prop: str) -> list:
         return [c["mainsnak"].get("datavalue", {}).get("value") for c in e.get("claims", {}).get(prop, [])]
@@ -125,9 +127,11 @@ def wikidata_website(name: str, country: Optional[str] = None) -> Optional[str]:
             continue
         sites = [v for v in values(e, "P856") if isinstance(v, str)]
         site = normalise_site(sites[0]) if sites else None
-        if site:
+        if site and not unique:
             return site
-    return None
+        if site:
+            found_sites.append(site)
+    return found_sites[0] if len(set(found_sites)) == 1 else None
 
 
 def _country_matches(claims: list, country: str) -> bool:
@@ -255,7 +259,14 @@ def crawl_config(output_path: str, limit: int = SITES_PER_RUN) -> tuple[dict, li
     r = hm._rpc_sync("company_web_take", {"p_limit": limit, "p_search_enabled": bool(os.environ.get("TAVILY_API_KEY"))}, 15)
     companies = r.json() if r.status_code == 200 and isinstance(r.json(), list) else []
     searches = 0
-    for c in companies:                 # no website known: look for the official one (licensed search API)
+    for c in companies:                 # no website known: Wikidata first (free; an ambiguous name is skipped)
+        if not c.get("website") and not c.get("filing_url"):
+            found = wikidata_website(c["name"], unique=True)
+            if found:
+                c["website"], c["website_source"] = found, "Wikidata"
+                hm._rpc_sync("company_web_request", {"p_name_key": c["name_key"], "p_name": c["name"],
+                                                     "p_website": found}, 10)
+    for c in companies:                 # still none: look for the official one (licensed search API)
         if not c.get("website") and searches < SEARCHES_PER_RUN and c.get("search_allowed"):
             searches += 1
             found = search_website(c["name"])
