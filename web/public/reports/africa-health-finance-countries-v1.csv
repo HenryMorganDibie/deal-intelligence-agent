@@ -1,0 +1,55 @@
+country,iso3,region,risk_score,combined_shock_score,worst_single_shock,debt_service_2020_usd,debt_service_2025_usd,debt_service_pct_exports,external_debt_pct_gni,imf_gross_debt_pct_gdp_2025,inflation_latest_pct,growth_latest_pct,reserves_months,quarterly_debt_breakdown,trade_loaded,trade_year,goods_exports_usd,goods_imports_usd
+South Sudan,SSD,Eastern Africa,86.3,86.5,Reserves repeat their worst fall,,,,,64.2,91.441,-10.793,0.175,False,True,2025,3279886520.542,868080060.706
+Sudan,SDN,Northern Africa,79.9,90.2,Growth repeats its worst fall,67631856.9,67608348.4,3.602,41.258,204.4,138.808,3.064,0.186,False,False,,,
+Somalia,SOM,Eastern Africa,66.2,87.5,Growth repeats its worst fall,480864257.1,8157982.1,0.531,13.808,,,3.081,,False,False,,,
+Democratic Republic of the Congo,COD,Middle Africa,60.1,84.7,Growth repeats its worst fall,221264373.1,238926060.8,1.174,17.503,20.4,2.886,5.711,1.69,False,True,2025,40415671654.997,13896854103.265
+Zimbabwe,ZWE,Eastern Africa,60.0,80.3,Growth repeats its worst fall,41579799.1,251658414.8,18.856,31.594,38,104.705,8.287,0.519,False,False,,,
+Ethiopia,ETH,Eastern Africa,58.5,73.9,Inflation repeats its worst jump,1990473782.6,1023675793.7,7.257,31.688,43.3,13.23,9.772,1.781,False,False,,,
+Burundi,BDI,Eastern Africa,57.6,75.4,Currency repeats its worst year,14141375.9,30391675.8,6.772,31.217,42,34.134,4.261,0.74,False,True,2025,332314360.95,1297488072.853
+Sierra Leone,SLE,Western Africa,55.6,74.2,Growth repeats its worst fall,53205479.7,43085059.0,7.567,31.928,51.4,7.488,4.609,1.75,False,False,,,
+Malawi,MWI,Eastern Africa,55.3,74.4,Currency repeats its worst year,72046911.1,125608311.5,11.335,27.433,96.6,28.37,2.462,1.915,False,True,2025,913791157.37,4051254756.966
+Eritrea,ERI,Eastern Africa,54.3,67.1,Currency repeats its worst year,18850472.0,15252387.6,4.286,51.483,,,8.68,0.85,False,False,,,
+Mozambique,MOZ,Eastern Africa,54.3,81.1,Currency repeats its worst year,453823114.0,500187463.6,47.437,366.45,90.3,4.368,-0.169,3.44,False,True,2025,7794151344.419,9449883015.182
+Nigeria,NGA,Western Africa,46.6,77.3,Currency repeats its worst year,1566092776.8,5174756863.0,19.27,51.478,36.1,23.01,4.013,7.118,True,True,2025,56063265928.563,44354013636.384
+Egypt,EGY,Northern Africa,43.6,70.6,Currency repeats its worst year,11442127715.0,16126358197.3,29.806,47.013,86.8,14.074,4.392,4.36,False,True,2025,51391290394.801,101003754652.057
+Mali,MLI,Western Africa,42.8,62.6,Growth repeats its worst fall,231620940.5,353915387.9,5.886,25.097,40.3,3.278,5.604,,False,True,2024,3614209623.45,6092584486.793
+Angola,AGO,Middle Africa,42.6,78.5,Currency repeats its worst year,6965538841.1,9082184967.9,32.636,54.355,52.9,20.162,3.134,5.292,False,True,2025,33701805349.816,16784309825.42
+Equatorial Guinea,GNQ,Middle Africa,42.5,51.3,Currency repeats its worst year,194489877.5,132352048.8,5.002,9.5,35.4,2.367,-5.847,0.012,False,False,,,
+Zambia,ZMB,Eastern Africa,42.4,63.6,Currency repeats its worst year,702892301.3,578799101.4,19.474,108.817,100.6,13.91,5.386,3.293,True,False,,,
+Liberia,LBR,Western Africa,42.2,67.6,Growth repeats its worst fall,30921928.7,71582163.4,8.173,50.565,55.1,8.316,5.048,1.229,False,True,2025,469096137.28,2887604558.21
+Mauritania,MRT,Western Africa,42.1,58.5,Growth repeats its worst fall,273231947.1,320952891.5,7.92,39.639,40.4,1.548,3.564,5.414,False,True,2025,4499253100.604,6042699068.896
+Guinea,GIN,Western Africa,41.6,53.3,Inflation repeats its worst jump,77810969.9,360249668.5,3.675,24.095,36.3,3.571,7.27,1.277,False,False,,,
+Libya,LBY,Northern Africa,41.4,77.9,Currency repeats its worst year,,,,,153.8,2.126,15.872,31.57,False,False,,,
+Guinea-Bissau,GNB,Western Africa,41.2,64.9,Growth repeats its worst fall,41005294.4,41312112.2,13.71,60.07,75.1,0.875,5.739,,False,False,,,
+Senegal,SEN,Western Africa,41.1,54.7,Currency repeats its worst year,822328261.4,3009503737.4,34.06,131.448,127.7,1.459,6.471,,True,True,2025,10008070420.318,11981557111.937
+Central African Republic,CAF,Middle Africa,40.8,63.5,Growth repeats its worst fall,5558125.0,9686901.5,13.167,34.34,42.6,1.005,5.509,9.626,False,True,2024,204503822.28,779481167.772
+Niger,NER,Western Africa,39.9,56.5,Growth repeats its worst fall,174190796.7,252522952.1,10.851,30.107,45.5,-4.455,6.893,,False,True,2025,2125401920.966,2118567260.093
+Rwanda,RWA,Eastern Africa,39.8,58.8,Growth repeats its worst fall,114131004.8,292923135.4,12.41,90.858,64.7,5.913,9.376,3.72,True,True,2025,2221176387.772,5350202096.28
+Cameroon,CMR,Middle Africa,39.6,53.9,Currency repeats its worst year,951905415.4,1617000087.5,22.134,30.296,40.5,3.404,3.465,5.275,False,True,2023,4967511895.978,8296875048.587
+Republic of the Congo,COG,Middle Africa,39.6,60.8,Growth repeats its worst fall,643866633.5,500627413.3,7.499,52.81,100.4,2.401,3.083,1.604,False,True,2024,7361473328.709,6427325720.502
+Eswatini,SWZ,Southern Africa,39.6,59.7,Growth repeats its worst fall,59128231.9,112310757.4,7.616,33.214,44.8,2.598,4.841,1.909,False,False,,,
+Tunisia,TUN,Northern Africa,39.2,55.0,Growth repeats its worst fall,2407239341.4,3388610868.7,19.907,73.972,81.7,5.151,2.493,4.342,False,False,,,
+Burkina Faso,BFA,Western Africa,39.1,57.0,Currency repeats its worst year,158535696.5,438106964.9,8.574,43.564,53.2,-0.586,5.295,,False,True,2025,11070650646.799,7384993295.279
+São Tomé and Príncipe,STP,Middle Africa,38.4,58.2,Currency repeats its worst year,2184285.1,2966316.0,3.633,35.369,59.1,11.047,1.028,2.937,False,False,,,
+Djibouti,DJI,Eastern Africa,38.3,50.4,Inflation repeats its worst jump,53457364.7,180788300.7,3.619,79.255,31.3,-0.314,4.851,1.488,False,True,2023,4784715682.322,5294939996.122
+Madagascar,MDG,Eastern Africa,38.2,68.7,Currency repeats its worst year,104839048.5,230593932.3,9.035,40.5,47.7,8.051,3.003,5.546,False,True,2025,2481009237.466,5217908586.404
+Uganda,UGA,Eastern Africa,37.3,57.4,Currency repeats its worst year,389813327.6,1661414814.0,13.058,39.456,53.2,3.581,6.332,2.345,True,False,,,
+Gambia,GMB,Western Africa,37.1,66.8,Currency repeats its worst year,33781408.7,73099945.5,13.386,70.041,73.7,11.561,5.732,4.79,False,True,2024,49641899.473,988450219.396
+Chad,TCD,Middle Africa,36.8,61.7,Growth repeats its worst fall,184859546.5,197784423.2,4.791,16.864,33.3,-3.912,5.91,2.273,False,False,,,
+Benin,BEN,Western Africa,35.4,46.9,Currency repeats its worst year,209276781.5,1086899131.6,29.186,69.54,59.3,1.102,8.072,,False,True,2025,842305458.9,7181986313.156
+Togo,TGO,Western Africa,34.7,52.2,Growth repeats its worst fall,88486388.6,407415274.8,22.182,47.438,64.9,0.433,6.31,,False,False,,,
+Kenya,KEN,Eastern Africa,34.5,53.3,Inflation repeats its worst jump,2460293098.3,4498532132.1,22.635,34.612,71.3,4.069,4.633,4.632,True,True,2025,8623195184.82,21714893835.693
+Tanzania,TZA,Eastern Africa,34.4,43.3,Currency repeats its worst year,1332244678.6,2073860237.6,15.193,43.952,49.8,3.327,5.943,5.391,False,False,,,
+Côte d'Ivoire,CIV,Western Africa,33.6,52.1,Growth repeats its worst fall,1897623719.7,4364112447.6,17.332,48.039,57.1,0.125,6.5,,False,True,2025,29432666115.651,19583421272.797
+Gabon,GAB,Middle Africa,32.7,51.8,Growth repeats its worst fall,1409433327.7,777365467.2,15.407,37.763,84.2,1.768,3.232,4.247,False,True,2023,12694967528.557,4217063693.134
+Algeria,DZA,Northern Africa,32.3,46.6,Currency repeats its worst year,99331685.8,100036585.7,0.801,2.743,52.1,1.418,3.816,11.621,False,True,2024,51857425110.978,47375924718.0
+South Africa,ZAF,Southern Africa,31.7,48.0,Currency repeats its worst year,11115245988.3,12316766355.9,17.038,49.247,78.4,3.206,0.946,6.225,True,False,,,
+Comoros,COM,Eastern Africa,31.5,49.8,Growth repeats its worst fall,7867710.9,15026453.4,12.854,24.372,30.5,3.249,3.7,7.611,False,True,2025,31419948.427,311947681.6
+Lesotho,LSO,Southern Africa,31.5,62.6,Inflation repeats its worst jump,59818360.7,81482118.9,5.213,62.965,49.4,4.27,3.874,5.533,False,True,2024,1004752519.401,1878577393.347
+Namibia,NAM,Southern Africa,31.4,49.3,Currency repeats its worst year,,,,,67.5,3.511,1.73,3.315,False,True,2025,6540159565.484,7989797866.308
+Mauritius,MUS,Eastern Africa,30.9,47.8,Growth repeats its worst fall,368092547.8,770548179.4,5.83,126.542,86.8,3.674,3.51,5.161,True,True,2025,1646378839.899,6937144330.818
+Morocco,MAR,Northern Africa,30.3,49.1,Growth repeats its worst fall,4325166541.3,6095694848.1,11.749,44.767,66.6,0.702,4.859,5.927,True,True,2024,80568883408.529,97953428557.317
+Ghana,GHA,Western Africa,30.3,66.2,Currency repeats its worst year,2454010566.3,1251959026.9,4.776,36.22,48.8,14.205,5.954,3.832,False,True,2025,31975161923.111,20166910856.186
+Cabo Verde,CPV,Western Africa,24.1,43.4,Growth repeats its worst fall,60256845.3,147218063.4,13.217,88.27,115.4,2.343,6.297,8.685,False,True,2025,80909063.165,1108976064.003
+Botswana,BWA,Southern Africa,23.0,39.0,Growth repeats its worst fall,169056752.5,269532189.0,4.232,12.83,34,2.66,-0.734,4.71,False,True,2024,3919198250.708,7114053253.409
+Seychelles,SYC,Eastern Africa,19.9,59.3,Currency repeats its worst year,,,,,51.2,0.298,5.798,3.667,True,False,,,

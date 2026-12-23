@@ -19,6 +19,44 @@ export type ReportEntry = {
 
 export const REPORTS: ReportEntry[] = [
   {
+    id: "africa-health-finance-context",
+    title: "Public finance, trade and private capital context for health financing in Africa",
+    topic: "Africa, sovereign debt, trade and private health funding",
+    published: "23 December 2026",
+    version: "Version 1",
+    headline: "Nigeria in depth and 54 African countries compared on external debt, debt service, trade concentration and structural risk, with 32 screened private health funding rounds (about $230M) and 15 records left out with reasons.",
+    proposal: {
+      label: "BroadImpact (prepared, not sent)",
+      path: "/reports/africa-health-finance-context",
+      pdf: "/reports/africa-health-finance-context-v1.pdf",
+    },
+    standard: {
+      path: "/reports/africa-health-finance-context-2026",
+      pdf: "/reports/africa-health-finance-context-2026-v1.pdf",
+    },
+    csv: "/reports/africa-health-finance-countries-v1.csv",
+    files: [
+      "web/components/reports/AfricaHealthFinanceContextReport.tsx",
+      "web/lib/africa-health-finance-context-standard.json",
+      "web/lib/africa-health-finance-context-proposal.json",
+      "web/app/reports/africa-health-finance-context/page.tsx",
+      "web/app/reports/africa-health-finance-context-2026/page.tsx",
+      "web/public/reports/africa-health-finance-context-v1.pdf",
+      "web/public/reports/africa-health-finance-context-2026-v1.pdf",
+      "web/public/reports/africa-health-finance-nigeria-v1.csv",
+      "web/public/reports/africa-health-finance-countries-v1.csv",
+      "web/public/reports/africa-health-finance-debt-service-v1.csv",
+      "web/public/reports/africa-health-finance-funding-rounds-v1.csv",
+      "web/public/reports/africa-health-finance-excluded-v1.csv",
+    ],
+    notes: [
+      "Built from World Bank WDI and Quarterly Public Sector Debt data, IMF World Economic Outlook, UN Comtrade and Deal Intelligence's own deal records, all retrieved 23 December 2026.",
+      "Trade data is loaded for 34 of 54 countries; nine have no declaration in their latest four years and 11 returned errors on the last refresh. Quarterly creditor splits exist for 10 countries. Missing figures are shown as missing, never estimated.",
+      "Of the health funding records, 15 were left out after reading the headline (for example a global retail deal filed under Nigeria); each is listed with its reason. Investors are named only where the headline names them.",
+      "The proposal variant adds the BroadImpact framing and a partnership section with no prices. It is not reviewed or endorsed by BroadImpact, and nothing has been sent to them. The report does not cover health budgets, disease burden or donor disbursements.",
+    ],
+  },
+  {
     id: "nigeria-2027-economic-promises",
     title: "Nigeria 2027: Promises, Price Tags & Proof",
     topic: "Nigeria, presidential election and economic commitments",

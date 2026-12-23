@@ -1,5 +1,9 @@
 import { REPORT_DESCRIPTION as ENERGY_DESCRIPTION, REPORT_TITLE as ENERGY_TITLE } from "../components/reports/EnergyCapitalFlowsReport";
 import {
+  REPORT_DESCRIPTION as HEALTH_FINANCE_DESCRIPTION,
+  REPORT_TITLE as HEALTH_FINANCE_TITLE,
+} from "../components/reports/AfricaHealthFinanceContextReport";
+import {
   REPORT_DESCRIPTION as INCLUSION_DESCRIPTION,
   REPORT_TITLE as INCLUSION_TITLE,
 } from "../components/reports/FinancialInclusionCapitalTraceReport";
@@ -21,6 +25,17 @@ import {
 } from "../components/reports/CreativeEconomyRegisterReport";
 
 export const PUBLICATIONS = [
+  {
+    title: HEALTH_FINANCE_TITLE,
+    description: HEALTH_FINANCE_DESCRIPTION,
+    publishedAt: "2026-12-23",
+    version: "Version 1",
+    href: "/reports/africa-health-finance-context-2026",
+    pdf: "/reports/africa-health-finance-context-2026-v1.pdf",
+    csv: "/reports/africa-health-finance-countries-v1.csv",
+    previousVersions: [],
+    coverage: "Nigeria and 54 African countries: debt, trade, risk and private health funding",
+  },
   {
     title: FUND_MANAGERS_TITLE,
     description: FUND_MANAGERS_DESCRIPTION,

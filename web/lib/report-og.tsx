@@ -13,7 +13,7 @@ import {
 /* Link-preview cards (1200x630) for the published research reports. The figures are fixed with the report, so a card
  * never depends on the API. Proposal pages show a "proposal for discussion" pill and no counterparty name. */
 
-type Kind = "education" | "creative-economy" | "nigeria" | "energy" | "financial-inclusion" | "fund-managers" | "inclusion";
+type Kind = "education" | "creative-economy" | "nigeria" | "energy" | "financial-inclusion" | "fund-managers" | "inclusion" | "health-finance";
 
 const CARDS: Record<Kind, { title: string; sub: string; version: string; path: string; tiles: [string, string][] }> = {
   education: {
@@ -44,6 +44,13 @@ const CARDS: Record<Kind, { title: string; sub: string; version: string; path: s
     version: "Version 2, 23 Dec 2026",
     path: "/reports/financial-inclusion-capital-trace-2026",
     tiles: [["10", "disclosed commitments traced"], ["0 of 10", "publish drawdown or borrower reach"], ["2 of 10", "reach a lender project page"]],
+  },
+  "health-finance": {
+    title: "Health Financing Context for Africa",
+    sub: "Debt, trade, risk and screened private health funding, Nigeria in depth and 54 countries compared",
+    version: "Version 1, 23 Dec 2026",
+    path: "/reports/africa-health-finance-context-2026",
+    tiles: [["3.3x", "Nigeria external debt service, 2020 to 2025"], ["54", "African countries compared"], ["32", "screened health funding rounds"]],
   },
   nigeria: {
     title: "Nigeria Capital Evidence Report",
