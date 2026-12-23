@@ -19,7 +19,15 @@ import { VerificationPanel } from "../../../components/app/Verification";
 // another in the API, so a page is rebuilt at most every six hours (a correction shows within that time).
 export const revalidate = 21600;
 
-type DealResponse = { deal: Deal; parties: { name: string; role: string }[]; verification?: Verification; field_accuracy?: FieldAccuracy | null };
+type DealResponse = { deal: Deal; parties: { name: string; role: string; evidence?: { sentence: string; url: string | null } }[]; verification?: Verification; field_accuracy?: FieldAccuracy | null };
+
+function hostOf(u: string): string {
+  try {
+    return new URL(u).hostname.replace(/^www\./, "");
+  } catch {
+    return "source";
+  }
+}
 
 async function load(id: string): Promise<DealResponse | null> {
   try {
@@ -136,10 +144,25 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
         {parties.length > 0 && (
           <>
             <h2 className="eyebrow mt-10">Parties</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-3 space-y-3">
               {parties.map((p) => (
-                <li key={p.name + p.role} className="inline-flex rounded-full border hairline px-3 py-1.5 text-[0.8125rem]">
-                  {p.name} <span className="ml-2 text-[color:var(--dim)]">{p.role}</span>
+                <li key={p.name + p.role} className="text-[0.875rem]">
+                  <span className="inline-flex rounded-full border hairline px-3 py-1.5 text-[0.8125rem]">
+                    {p.name} <span className="ml-2 text-[color:var(--dim)]">{p.role}</span>
+                  </span>
+                  {p.evidence ? (
+                    <p className="mt-1.5 max-w-2xl text-[color:var(--muted)]">
+                      &ldquo;{p.evidence.sentence}&rdquo;
+                      {p.evidence.url ? (
+                        <>
+                          {" "}
+                          <a href={p.evidence.url} target="_blank" rel="noopener noreferrer nofollow" className="text-[color:var(--dim)] hover:underline">
+                            {hostOf(p.evidence.url)}
+                          </a>
+                        </>
+                      ) : null}
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

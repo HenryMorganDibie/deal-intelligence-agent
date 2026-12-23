@@ -259,3 +259,13 @@ def test_investor_cleanup_drops_self_stray_words_and_variant_spellings():
     spleet = {"deal_type": "equity_funding", "target": "Spleet", "country": "NG", "sector": "real estate", "amount_usd": 2.6e6,
               "announced": "2022-10-04", "headline": "Spleet raises $2.6 million seed", "investors": ["MaC VC", "MaC Venture Capital", "MetaProp VC"]}
     assert review(spleet)["investors"] == ["MaC Venture Capital", "MetaProp VC"]
+
+
+def test_deal_parties_carry_their_source_sentence_and_article():
+    from src import hosted_market
+    d = {"deal_type": "equity_funding", "target": "Spleet", "investors": ["MaC Venture Capital", "HoaQ"],
+         "investor_evidence": [{"name": "MaC VC", "sentence": "Spleet raised a seed round led by MaC Venture Capital.", "url": "https://techcabal.com/a"},
+                               {"name": "HoaQ", "sentence": "HoaQ also participated.", "url": "javascript:alert(1)"}]}
+    rows = {r["name"]: r for r in hosted_market._party_payload(d)}
+    assert rows["MaC Venture Capital"]["evidence"]["url"] == "https://techcabal.com/a"
+    assert rows["HoaQ"]["evidence"]["url"] is None

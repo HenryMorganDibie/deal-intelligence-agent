@@ -1044,6 +1044,23 @@ def _one_deal(deal_id: str) -> Optional[dict]:
     return None
 
 
+def _party_payload(d: dict) -> list[dict]:
+    """Parties of a deal, each with the sentence and article it was read from when the record keeps that evidence."""
+    found: dict = {}
+    for e in d.get("investor_evidence") or []:
+        if isinstance(e, dict) and isinstance(e.get("name"), str) and isinstance(e.get("sentence"), str):
+            found.setdefault(investors.canonical(e["name"]).lower(), e)
+    out = []
+    for n, r in investors.parties(d):
+        row = {"name": n, "role": r}
+        e = found.get(n.lower())
+        if e and e["sentence"].strip():
+            url = e.get("url") if isinstance(e.get("url"), str) and e["url"].startswith(("https://", "http://")) else None
+            row["evidence"] = {"sentence": e["sentence"].strip()[:400], "url": url}
+        out.append(row)
+    return out
+
+
 @router.get("/api/deals/{deal_id}")
 async def deal(deal_id: str, comparables: bool = True) -> dict:
     from src.engines import provenance
@@ -1055,7 +1072,7 @@ async def deal(deal_id: str, comparables: bool = True) -> dict:
             if not d or not deals_mod.is_visible(d) or deals_mod.is_investment_opportunity(d):
                 raise HTTPException(404, "Deal not found.")
             return {"deal": d, "verification": provenance.verify(d), "field_accuracy": _field_accuracy(),
-                    "parties": [{"name": n, "role": r} for n, r in investors.parties(d)], "comparables": []}
+                    "parties": _party_payload(d), "comparables": []}
     stored = {d.get("id"): d for d in deals()}
     d = stored.get(deal_id)
     if d is None and _configured():
@@ -1071,7 +1088,7 @@ async def deal(deal_id: str, comparables: bool = True) -> dict:
     from src.engines import deal_sanity
     return {"deal": {**d, "quality_signals": deal_sanity.display_flags(d, deals())}, "verification": provenance.verify(d),
             "field_accuracy": _field_accuracy(),
-            "parties": [{"name": n, "role": r} for n, r in investors.parties(d)],
+            "parties": _party_payload(d),
             "comparables": deals_mod.comparables(deals(), sector=d.get("sector"), country=d.get("country"),
                                                  deal_type=d.get("deal_type"), amount_usd=d.get("amount_usd"),
                                                  exclude_id=d["id"], limit=10) if comparables else []}
