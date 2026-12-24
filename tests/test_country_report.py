@@ -41,6 +41,7 @@ def test_screening_excludes_non_transactions_with_a_reason(deals):
     assert "Archives" in reasons and "archive" in reasons["Archives"]
     assert "Police Retirees" in reasons and "pension" in reasons["Police Retirees"]
     assert "Paramus" in reasons
+    assert "court judgement" in reasons["Keystone Bank"] and "advice to borrowers" in reasons["Lagos SMEs Urged"]
     assert all(r for r in reasons.values())
 
 
@@ -48,7 +49,7 @@ def test_counted_records_need_no_flag_and_two_sources(deals):
     s = rep.screen_deals(deals)
     assert [k["deal"]["target"] for k in s["counted"]] == ["Jaiz Bank"]
     flagged = {k["deal"]["target"]: k["checks"] for k in s["flagged"]}
-    assert any("court judgement" in c for c in flagged["Keystone Bank"])
+    assert "Keystone Bank" not in flagged and "Lagos SMEs Urged" not in flagged      # the ingest rules now exclude both outright
     assert any("single source" in c for c in flagged["First Floating LNG Project"])
     assert "Palm" not in flagged and all(k["deal"]["target"] != "Palm" for k in s["counted"])   # one source, so not counted
 

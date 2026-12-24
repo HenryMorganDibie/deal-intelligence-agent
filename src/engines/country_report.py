@@ -54,7 +54,6 @@ def _label(key: str) -> str:
 # Headlines that read like a financing but are something else. These raise a flag (the record is shown, kept out of
 # the totals), because a pattern on a headline is a reason to look, not a verdict.
 _NOT_FINANCING = [
-    (re.compile(r"(?i)\b(judg(e)?ment|court (orders?|awards?)|recover(s|y|ed)? (of )?(debts?|loans?))\b"), "reads as a court judgement or debt recovery, not a financing"),
     (re.compile(r"(?i)\b(urged to|ahead of|calls? (on|for)|woos?|seeks?)\b"), "reads as advice, a call for investment or a forecast, not a completed transaction"),
 ]
 MIN_SOURCES = 2

@@ -77,6 +77,12 @@ HONOUR_INVESTITURE = re.compile(
 _OFFICIAL_INTEREST = re.compile(
     r"(?i)\b(?:takes?|taking|took|shows?|showing|has|have|expresse[sd]?)\s+(?:a\s+)?(?:personal|keen|close|special|great)\s+"
     r"interest\s+in\b")
+# A court awarding a bank money against its debtors is debt recovery, not a financing the bank received ("Keystone Bank
+# secures N19.9bn judgement against five debtors"). Advice to borrowers is not a loan either ("Lagos SMEs urged to secure
+# structured financing ahead of the festive rush").
+_COURT_JUDGEMENT = re.compile(r"(?i)\bjudg(?:e)?ments?\b\s+(?:against|over)\b|\bjudg(?:e)?ments?\b.{0,30}\bagainst\b")
+_ADVICE_TO_BORROW = re.compile(r"(?i)\b(?:urged|urges|advised|advises|encouraged|encourages)\s+(?:to|businesses\s+to|smes\s+to)\s+"
+                               r"(?:secure|access|seek|obtain|borrow|raise|get|take)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
 _COMMENTARY = re.compile(r"(?i)\b(?:claims?|alleges?|accuses?|slams?|denies|blasts)\b.{0,60}['‘’\"“”]|"
                          r"\bmust\s+be\s+judged\b|\bshould\s+be\s+judged\b|\bop-?ed\b|\bopinion\s*:")
@@ -248,6 +254,11 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a funding roundup, not one transaction")
     if dtype == "investment_opportunity":
         return None                              # solicitations follow their own rules
+    if _COURT_JUDGEMENT.search(h) and dtype in ("debt_financing", "equity_funding", "fund_raise", None):
+        return _excluded("a court judgement or debt recovery, not a financing")
+    if _ADVICE_TO_BORROW.search(h) and not deal.get("investors") and not deal.get("buyer") \
+            and dtype in ("debt_financing", "equity_funding", "fund_raise", None):
+        return _excluded("advice to borrowers, not a completed financing")
     if _SOCIAL.search(h) or (re.search(r"(?i)\bstadium\b", h) and dtype != "debt_financing"):
         return _excluded("social spending or sponsorship, not a transaction")
     if _CUMULATIVE.search(h):

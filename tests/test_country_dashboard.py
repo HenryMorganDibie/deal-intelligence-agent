@@ -171,3 +171,21 @@ def _check_window(cd):
     after = cd.imf_outlook("NGA", datetime.date(2027, 1, 2))
     assert before["years"] == after["years"] == ["2025", "2026", "2027"]
     assert after["projected_from"] == "2026"
+
+
+def test_nigeria_election_dates_come_from_one_source_and_flip_to_held():
+    import datetime
+
+    from src.data import elections_ng_2027 as ng
+    from src.engines import country_dashboard as cd
+
+    def dates(day):
+        block = next(e for e in cd.elections("NG", day) if e["key"] == "ng-2027")
+        return block, [(x["date"], x["past"]) for x in block["dates"]]
+
+    block, before = dates(datetime.date(2026, 12, 24))
+    assert before == [(str(ng.PRESIDENTIAL_DAY), False), (str(ng.GOVERNORSHIP_DAY), False)]
+    assert dates(datetime.date(2027, 1, 17))[1] == [("2027-01-16", True), ("2027-02-06", False)]
+    after, held = dates(datetime.date(2027, 2, 7))
+    assert all(past for _, past in held)
+    assert after["page"] == "/elections/nigeria"                              # the results page stays linked after the vote

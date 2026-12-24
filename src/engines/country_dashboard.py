@@ -141,9 +141,10 @@ def elections(code: str, today: date) -> list[dict]:
     from src.data.election_profiles import PROFILES
     out = []
     profiles = dict(PROFILES)
+    from src.data import elections_ng_2027 as ng       # the one place Nigeria's election days are written down
     profiles.setdefault("ng-2027", {"iso": "NG", "label": "Nigeria: 2027 general election",
-                                    "dates": [("2027-01-16", "Presidential and National Assembly"),
-                                              ("2027-02-06", "Governorship and state assembly")]})
+                                    "dates": [(str(ng.PRESIDENTIAL_DAY), "Presidential and National Assembly"),
+                                              (str(ng.GOVERNORSHIP_DAY), "Governorship and state assembly")]})
     for key, p in profiles.items():
         if p.get("iso") != code:
             continue
