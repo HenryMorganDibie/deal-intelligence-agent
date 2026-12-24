@@ -138,6 +138,18 @@ def deal_amount(text: str) -> Optional[tuple[float, str]]:
     return pick[1] if pick else None
 
 
+def currency_country(text: str) -> Optional[str]:
+    """The one African country whose own currency an amount in the text is in ("GHS1.65bn": Ghana). None for the
+    dollar, euro or pound, and for a currency that several countries share."""
+    owners: dict[str, list[str]] = {}
+    for c in COUNTRIES:
+        owners.setdefault(c.currency, []).append(c.iso2)
+    for _, cur in parse_amounts(text or ""):
+        if cur not in ("USD", "EUR", "GBP") and len(owners.get(cur, [])) == 1:
+            return owners[cur][0]
+    return None
+
+
 def parse_amounts(text: str) -> list[tuple[float, str]]:
     """Every money amount in the text as (value, ISO currency), in order."""
     out = []
@@ -1468,6 +1480,9 @@ def _debt_placed_by_lender(deal_type: str, title: str, country_hint) -> bool:
 
 
 _EQUITY_WORDS = re.compile(r"(?i)\b(?:equity|stakes?|shares?|shareholding|seed|series|pre-?seed|valuation|round|venture|investors?)\b")
+_IPO_PLANNED = re.compile(r"(?i)\b(?:prepar\w*|plann\w*|plans?|ahead\s+of|before|eyes?|eyeing|set\s+to|nears?|considering|mulls?|"
+                          r"files?\s+for|intends?|ready\s+for)\b.{0,40}\b(?:ipo|initial\s+public\s+offering)\b")   # not yet listed
+_IPO_WORDS = re.compile(r"(?i)\b(?:ipo|initial\s+public\s+offering)\b")      # a bank listing its shares is not borrowing
 _LENDER_SUBJECT = re.compile(r"(?i)\b(?:bank|banque|banco|bancorp|microfinance|mortgage\s+(?:bank|company))\b")
 _PROJECT_RAISE = re.compile(r"(?i)\b(?:pour\s+(?:le\s+|la\s+|l['’]\s*)?(?:projet|financement)|for\s+(?:the\s+)?(?:\S+\s+){0,3}?project"
                             r"|to\s+(?:fund|finance)\s+(?:the\s+)?(?:\S+\s+){0,3}?project)\b")
@@ -1481,7 +1496,8 @@ def _lender_or_project_raise(subj: str, title: str) -> bool:
     """A bank or an infrastructure project that "raises" or "secures" money is borrowing unless the headline says equity.
 
     Mining and oil juniors raise equity "for the exploration project", so exploration and placement wording is equity."""
-    if _EQUITY_WORDS.search(title) or _EXPLORATION_RAISE.search(title):
+    if _EQUITY_WORDS.search(title) or _EXPLORATION_RAISE.search(title) or (
+            _IPO_WORDS.search(title) and not _IPO_PLANNED.search(title)):
         return False
     return bool(_LENDER_SUBJECT.search(subj or "") or _PROJECT_RAISE.search(title))
 
@@ -2321,6 +2337,10 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         from src.data.african_companies import countries_of_companies
         countries = countries_of_companies(title)
         primary_country = primary_country or (countries[0] if countries else None)
+        # "Fidelity Bank raises GHS1.65bn" is Ghana's bank, not the Nigerian one of the same name: the amount's own
+        # currency outranks a company name that two markets share.
+        if (cur := currency_country(title)) and countries and cur not in countries:
+            countries, primary_country = [cur], cur
     if not countries and not (africa_source or publisher_has_african_context
                               or re.search(r"\bafrica|\bafrique|\báfrica", text, re.IGNORECASE)
                               or _debt_placed_by_lender(deal_type, title, country_hint)):

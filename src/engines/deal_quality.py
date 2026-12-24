@@ -372,11 +372,26 @@ def review(deal: dict) -> Optional[dict]:
     # Deal types.
     if _IPO.search(h) and dtype in ("equity_funding", "fund_raise"):
         fix["deal_type"] = "ipo"
+    elif dtype == "debt_financing" and dl._IPO_WORDS.search(h) and not dl._DEBT_WORDS.search(h) \
+            and not dl._PRE_IPO.search(h) and not dl._IPO_PLANNED.search(h):
+        fix["deal_type"] = "ipo"                          # a bank listing its shares "raises", but it is not borrowing
     elif dtype == "equity_funding" and _FUND_CLOSE.search(h):
         fix["deal_type"] = "fund_raise"
     elif dtype == "equity_funding" and _BANK_FINANCING.search(h) and (
             _FROM_BANK.search(h) or (buyer and _LENDER_NAME.search(buyer))):
         fix["deal_type"] = "debt_financing"
+    # A national-currency amount names the market of a listing: where one story says "raises GHS1.65bn" (Ghana) and a stray market
+    # came only from a company name shared with another country, the markets the titles and the currency support stay.
+    titles = [h, *(str(x.get("title") or "") for x in deal.get("sources") or [] if isinstance(x, dict))]
+    cur = next((c for c in (dl.currency_country(t) for t in titles) if c), None)
+    have = list(deal.get("countries") or [])
+    if cur and cur in have and len(have) > 1 and fix.get("deal_type", dtype) == "ipo":     # a listing belongs to one market
+        named = {c.iso2 for t in titles for c in dl.countries_in_text(t)}
+        keep = [c for c in have if c == cur or c in named]
+        if keep != have:
+            fix["countries"] = keep
+            if deal.get("country") not in keep:
+                fix["country"] = keep[0]
     if _PLANNED.search(h) and deal.get("stage") != "rumoured" and fix.get("deal_type", dtype) in (
             "equity_funding", "debt_financing", "fund_raise"):
         fix["stage"] = "rumoured"
