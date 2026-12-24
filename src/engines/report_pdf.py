@@ -78,6 +78,22 @@ def render(report: dict) -> bytes:
         t.setStyle(TableStyle(style))
         return t
 
+    def bars(block):
+        """A horizontal bar chart drawn as a table: label, a filled cell sized to the value, and the shown figure."""
+        top = max([r["value"] for r in block["rows"]] + [1])
+        track = width * 0.42
+        data = [[Paragraph(markup(block["title"]), cellh), "", ""]]
+        for r in block["rows"]:
+            fill = max(track * r["value"] / top, 1.5)
+            bar = Table([[""]], colWidths=[fill], rowHeights=[5])
+            bar.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), accent)]))
+            data.append([Paragraph(markup(r["label"]), cell), bar, Paragraph(markup(r["display"]), cellr)])
+        t = Table(data, colWidths=[width * 0.38, track, width - width * 0.38 - track], hAlign="LEFT")
+        t.setStyle(TableStyle([("SPAN", (0, 0), (-1, 0)), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LINEBELOW", (0, 0), (-1, -1), 0.3, rule),
+                               ("ALIGN", (1, 1), (1, -1), "LEFT"), ("TOPPADDING", (0, 0), (-1, -1), 2.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+                               ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3)]))
+        return t
+
     story = [Spacer(1, 14 * mm), Paragraph("Country research report", ParagraphStyle("k", parent=note, fontName="Helvetica-Bold", fontSize=10, textColor=accent)),
              Paragraph(markup(report["title"]), title),
              Paragraph(markup(f"Deal Intelligence. Generated {report.get('generated')}. Every figure carries its source and period, and a figure the sources do not carry is shown as n/a, never estimated."), note),
@@ -92,6 +108,8 @@ def render(report: dict) -> bytes:
             story += [Paragraph(markup(x), base, bulletText="\u2022") for x in blk["items"]]
         elif kind == "table":
             story += [table(blk), Spacer(1, 4)]
+        elif kind == "bars":
+            story += [bars(blk), Spacer(1, 4)]
         elif kind == "pb":
             story.append(PageBreak())
 

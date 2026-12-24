@@ -6,6 +6,7 @@ export type ReportBlock =
   | { t: "p"; x: string; note: boolean }
   | { t: "ul"; items: string[] }
   | { t: "table"; rows: string[][]; right: number[]; header: boolean }
+  | { t: "bars"; title: string; rows: { label: string; value: number; display: string }[] }
   | { t: "pb" };
 
 /** The generated text carries only <b> emphasis. Render it as elements, never as raw HTML. */
@@ -90,6 +91,26 @@ export function renderBlocks(blocks: ReportBlock[]): ReactNode[] {
             <li key={j} className="[overflow-wrap:anywhere]"><Rich text={it} /></li>
           ))}
         </ul>,
+      );
+      return;
+    }
+    if (b.t === "bars") {
+      const max = Math.max(...b.rows.map((r) => r.value), 1);
+      out.push(
+        <figure key={i} className="mt-4 max-w-3xl rounded-xl border hairline p-4">
+          <figcaption className="text-xs font-medium uppercase tracking-[0.1em] text-[color:var(--dim)]">{b.title}</figcaption>
+          <ul className="mt-3 space-y-2">
+            {b.rows.map((r) => (
+              <li key={r.label} className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_auto] items-center gap-3 text-[0.8125rem] tabular-nums">
+                <span className="truncate text-[color:var(--muted)]">{r.label}</span>
+                <span className="h-2.5 rounded-sm bg-[color:var(--line)]" role="img" aria-label={`${r.label}: ${r.display}`}>
+                  <span className="block h-full rounded-sm bg-[color:var(--accent,#1f6f5c)]" style={{ width: `${Math.max((r.value / max) * 100, 1)}%` }} />
+                </span>
+                <span className="text-right text-[color:var(--text)]">{r.display}</span>
+              </li>
+            ))}
+          </ul>
+        </figure>,
       );
       return;
     }

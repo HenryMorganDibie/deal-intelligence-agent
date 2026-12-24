@@ -6,7 +6,7 @@
    "t": "cover",
    "title": "Where infrastructure projects get financed, and where they wait: project preparation and development evidence for Africa",
    "sub": "A year of disclosed financing and open investment calls, set against what official sources say about project preparation",
-   "byline": "Deal Intelligence. Version 1, 24 December 2026.",
+   "byline": "Deal Intelligence. Version 2, 24 December 2026.",
    "scope": "This report combines three bodies of evidence: Deal Intelligence records of disclosed infrastructure financing and open investment calls, official and multilateral publications on project preparation, and the public private partnership frameworks of six countries as far as their official texts could be read. Every figure carries its source and period. Where a source could not be read in full, the report says so and shows no estimate."
   },
   {
@@ -20,11 +20,18 @@
     "<b>The records show where money lands, not how projects were prepared.</b> After a hand screen of 145 candidate records from the twelve months to 17 December 2026, 54 are financings of infrastructure assets or infrastructure developers, worth US$9.51bn across the 48 that state an amount.",
     "<b>Money concentrates in power.</b> Power generation and storage account for 43% of the dollars; transport and logistics assets for 31%. The five largest records are 37% of the total.",
     "<b>Visible preparation finance is very small.</b> Two records, US$30m in total (0.3% of the dollars), are project preparation or project development finance: an Afreximbank and DBSA facility to prepare infrastructure projects in Southern Africa, and Proparco's investment in Africa50's AGIA-PD fund, described in its headline as accelerating green infrastructure development. Each rests on one source and is classified from its headline.",
-    "<b>Calls for investment are not quantified in the records.</b> 24 records are governments or utilities seeking investors or partners for infrastructure. None carries a structured amount, and only four headlines quote a figure (three in US dollars, one in Kenya shillings), which is an ask or a funding gap, not a commitment.",
-    "<b>Official pipelines are mostly at feasibility.</b> Ghana's Ministry of Finance lists 13 planned PPP projects for 2026 (GH 5.59 billion), 10 of them at feasibility stage. Nigeria's ICRC lists 8 live opportunities, 2 at feasibility. Stage definitions differ by country, so the counts are not comparable.",
+    "<b>Development finance is named in a large share of the dollars.</b> A development finance institution, multilateral bank or government development agency is named in the headline of 21 of the 54 financings, worth US$4,027m or 42% of the disclosed dollars.",
+    "<b>Calls for investment are not quantified in the records.</b> The platform records open calls only from 18 October 2026, so the 24 calls in the screen cover eight weeks, not a year. None carries a structured amount, and only four headlines quote a figure (three in US dollars, one in Kenya shillings), which is an ask or a funding gap, not a commitment.",
+    "<b>In those same eight weeks, calls lean to transport and water.</b> There were 7 transport and logistics calls against 1 financing, and 3 water calls against 1, while power had 10 calls against 15 financings. The counts are small and describe the records only.",
+    "<b>Official pipelines are mostly at feasibility.</b> Ghana's Ministry of Finance lists 13 planned PPP projects for 2026 (GH¢5.59 billion), 10 of them at feasibility stage. Nigeria's ICRC lists 8 live opportunities, 2 at feasibility. Stage definitions differ by country, so the counts are not comparable.",
     "<b>Preparation support is real but its results are reported unevenly.</b> NEPAD-IPPF reports 114 approved grants totalling $124.67 million and more than $13 billion of downstream investment. Its own sources give different project counts and dates, and no independent verification was possible. PIDA has launched a mid-term review of its second action plan to examine the causes of delays and prolonged stagnation.",
-    "<b>Much official material could not be read in full in this review</b>, including several facility pages, the Ghana and Kenya Act texts and the OECD and Global Infrastructure Hub preparation studies. Section 8 lists each one. Conclusions here are limited to what was read."
+    "<b>Much official material could not be read in full in this review</b>, including several facility pages, the Ghana and Kenya Act texts and the OECD and Global Infrastructure Hub preparation studies. Section 20 lists each one. Conclusions here are limited to what was read."
    ]
+  },
+  {
+   "t": "p",
+   "x": "Version 2 corrects the window for open calls, which are recorded only from 18 October 2026 and so cover eight weeks, not twelve months. It adds financier, timing, evidence quality and robustness sections, a same window comparison of calls and financings, a stage crosswalk across the six frameworks, and an evidence grade for each finding.",
+   "note": true
   },
   {
    "t": "h",
@@ -96,6 +103,11 @@
   },
   {
    "t": "p",
+   "x": "Window for open calls: the platform began recording open investment calls in October 2026, and the earliest call in the screen is dated 18 October 2026. Financings are screened over the full twelve months. Calls are therefore an eight week view, 18 October to 17 December 2026, and are compared with financings only inside that same window (section 8).",
+   "note": false
+  },
+  {
+   "t": "p",
    "x": "The left out records, with the reason for each, are in the CSV file of excluded records. Duplicates are counted once: an Anzana and Azana US$20 million hydropower debt facility appears twice and is counted once, and two pairs of open calls (a Tegbe renewable energy access call, and a Vodacom AI data centre call) are counted once each.",
    "note": false
   },
@@ -161,14 +173,14 @@
      "4",
      "4",
      "US$51m",
-     "1%"
+     "0.5%"
     ],
     [
      "Project preparation and development",
      "2",
      "2",
      "US$30m",
-     "0%"
+     "0.3%"
     ]
    ],
    "right": [
@@ -297,16 +309,133 @@
   {
    "t": "h",
    "l": 2,
-   "x": "4. Countries"
+   "x": "4. Who financed, and when"
+  },
+  {
+   "t": "p",
+   "x": "Financier is read from each headline and its listed investors. A record counts as development finance named when a development finance institution, multilateral bank or government development agency appears in the headline: the AfDB, Afreximbank, IFC, Proparco, BII, FMO, EBRD, the New Development Bank, DBSA, the Africa Finance Corporation, EAAIF, or a United States government backed loan. It is a statement about what the headline names, not about who ultimately funded the project. A record where none is named may still have one in its full terms.",
+   "note": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Financier signal in the headline",
+     "Records",
+     "Disclosed amount",
+     "Share of dollars"
+    ],
+    [
+     "Development finance institution named",
+     "21",
+     "US$4,027m",
+     "42%"
+    ],
+    [
+     "None named in the headline",
+     "33",
+     "US$5,485m",
+     "58%"
+    ]
+   ],
+   "right": [
+    1,
+    2,
+    3
+   ],
+   "header": true
+  },
+  {
+   "t": "bars",
+   "title": "Disclosed financing by quarter of announcement, US$m (2026 Q4 runs to 17 December)",
+   "rows": [
+    {
+     "label": "2025 Q4",
+     "value": 603000000.0,
+     "display": "US$603m, 2 records"
+    },
+    {
+     "label": "2026 Q1",
+     "value": 2198956722.0,
+     "display": "US$2,199m, 7 records"
+    },
+    {
+     "label": "2026 Q2",
+     "value": 1243386957.0,
+     "display": "US$1,243m, 10 records"
+    },
+    {
+     "label": "2026 Q3",
+     "value": 1995234061.0,
+     "display": "US$1,995m, 14 records"
+    },
+    {
+     "label": "2026 Q4",
+     "value": 3471205874.0,
+     "display": "US$3,471m, 21 records"
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Records per quarter rise from 2 to 21. That is consistent with more activity and also with wider source coverage by the platform over the year, so this report does not treat it as a trend.",
+   "note": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "5. How firm the numbers are"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Evidence basis",
+     "Records",
+     "Disclosed amount",
+     "Share of dollars"
+    ],
+    [
+     "Two or more sources",
+     "23",
+     "US$4,794m",
+     "50%"
+    ],
+    [
+     "One source",
+     "31",
+     "US$4,718m",
+     "50%"
+    ]
+   ],
+   "right": [
+    1,
+    2,
+    3
+   ],
+   "header": true
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The median disclosed financing is US$95m. Setting aside the five largest records, the median is US$64m and the remaining total is US$5.95bn.",
+    "Power and off-grid energy are 52% of the disclosed dollars once funds and capital vehicles are set aside (US$4.15bn of US$8.00bn), so the finding that money concentrates in power does not depend on counting funds.",
+    "About half the dollars rest on a single source. Figures in this report are therefore announcement level and should be cited as such."
+   ]
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "6. Countries"
   },
   {
    "t": "table",
    "rows": [
     [
      "Country",
-     "Financings",
+     "Financings (12 months)",
      "Disclosed amount",
-     "Open calls"
+     "Open calls (8 weeks)"
     ],
     [
      "Nigeria",
@@ -420,7 +549,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "5. Open calls for investors"
+   "x": "7. Open calls for investors, 18 October to 17 December 2026"
   },
   {
    "t": "p",
@@ -567,7 +696,67 @@
   {
    "t": "h",
    "l": 2,
-   "x": "6. Preparation finance visible in the records"
+   "x": "8. Calls compared with financings in the same eight weeks"
+  },
+  {
+   "t": "p",
+   "x": "Both are shown for 18 October to 17 December 2026 only, so the windows match: 20 financings and 24 calls.",
+   "note": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Sector",
+     "Open calls",
+     "Financings"
+    ],
+    [
+     "Power",
+     "10",
+     "15"
+    ],
+    [
+     "Transport and logistics",
+     "7",
+     "1"
+    ],
+    [
+     "Water",
+     "3",
+     "1"
+    ],
+    [
+     "Digital",
+     "3",
+     "2"
+    ],
+    [
+     "Gas pipeline",
+     "1",
+     "0"
+    ],
+    [
+     "Funds and capital vehicles",
+     "0",
+     "1"
+    ]
+   ],
+   "right": [
+    1,
+    2
+   ],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "Transport and water show more calls than financings, and power the reverse. The counts are small, calls and financings are different projects, and a call may be a headline about an existing programme. Treat this as a description of the records and not as a measure of conversion.",
+   "note": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "9. Preparation finance visible in the records"
   },
   {
    "t": "table",
@@ -601,7 +790,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "7. Limits of the records"
+   "x": "10. Limits of the records"
   },
   {
    "t": "ul",
@@ -610,7 +799,7 @@
     "An announcement is not a disbursement. Amounts are commitments or facilities as reported.",
     "Records that describe funds and platforms are shown as a separate category because they finance future projects. They overlap in purpose with project level financings and are not added to a project count.",
     "Open calls are announcements of intent. Whether any converted into a financing is not observable in these records.",
-    "The World Bank's PPI database measures something narrower (private participation at financial close, section 9), so its totals and ours are not comparable."
+    "The World Bank's PPI database measures something narrower (private participation at financial close, section 13), so its totals and ours are not comparable."
    ]
   },
   {
@@ -624,7 +813,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "8. The preparation system"
+   "x": "11. The preparation system"
   },
   {
    "t": "p",
@@ -639,7 +828,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "9. Facilities and programmes that could be read"
+   "x": "12. Facilities and programmes that could be read"
   },
   {
    "t": "table",
@@ -692,7 +881,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "10. Private participation at financial close"
+   "x": "13. Private participation at financial close"
   },
   {
    "t": "p",
@@ -744,7 +933,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "11. Investment level"
+   "x": "14. Investment level"
   },
   {
    "t": "p",
@@ -762,7 +951,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "12. What the official sources say"
+   "x": "15. What the official sources say"
   },
   {
    "t": "table",
@@ -806,7 +995,7 @@
      "Ghana",
      "Public Private Partnership Act, 2020 (Act 1039). The annual report is submitted to Parliament under section 84",
      "Annual report status labels: feasibility stage, procurement stage, contract negotiation",
-     "2026 plan: 13 projects, GH 5.59 billion: 10 feasibility, 2 procurement, 1 contract negotiation; 9 unsolicited, 4 solicited. One project (about US$5 million) undertaken in 2025",
+     "2026 plan: 13 projects, GH¢5.59 billion (about US$535 million at the report's own conversion of GH¢52.25 million to US$5 million): 10 feasibility, 2 procurement, 1 contract negotiation; 9 unsolicited, 4 solicited. One project (about US$5 million) undertaken in 2025",
      "Annual report read; Act text not read"
     ],
     [
@@ -823,7 +1012,96 @@
   {
    "t": "h",
    "l": 2,
-   "x": "13. What the comparison supports"
+   "x": "16. A common stage language"
+  },
+  {
+   "t": "p",
+   "x": "The frameworks use different words. This crosswalk places what each source states against common topics. A cell reads not stated where the pages or texts read did not say, which is different from the framework lacking the step.",
+   "note": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Topic",
+     "Nigeria (ICRC)",
+     "Kenya (Act 2021)",
+     "Ghana (annual report)",
+     "Senegal (Law 2021-23)",
+     "South Africa (Treasury)"
+    ],
+    [
+     "Identification and prioritisation",
+     "Stage named Identification",
+     "s.30 identification, selection and prioritisation; s.25 to s.26 project lists",
+     "Not stated",
+     "Prior evaluation required before opinions (summary page)",
+     "Not stated"
+    ],
+    [
+     "Preparation and feasibility",
+     "Stage named Development; authorities deliver feasibility studies and business cases",
+     "s.31 preparation; s.32 feasibility studies; s.33 approval of feasibility reports",
+     "Status label Feasibility Stage",
+     "Not stated",
+     "Approvals I, IIA, IIB and III named; what each covers is not defined in the statement read"
+    ],
+    [
+     "Approval before procurement",
+     "Approval appears as a stage in live opportunities",
+     "Not stated in the table of contents read",
+     "Not stated",
+     "Art. 10: favourable opinions of the Conseil des Infrastructures and the Finance Minister, and Prime Minister authorisation",
+     "Smaller projects exempt from Approvals IIA and IIB under a gazetted threshold"
+    ],
+    [
+     "Procurement",
+     "Stage named Procurement; RFP and prequalification statuses",
+     "Part V, s.37 to s.62",
+     "Status label Procurement Stage",
+     "Two stage international tender with prequalification is the standard route (summary page)",
+     "Not stated"
+    ],
+    [
+     "Approval before signing",
+     "Not stated",
+     "s.59 to s.60 Committee approval; s.61 execution",
+     "Status label Contract Negotiation",
+     "Not stated",
+     "Approval III named"
+    ],
+    [
+     "Parliament",
+     "Not stated",
+     "s.63 ratification by Parliament",
+     "Act text not read",
+     "Not stated",
+     "Not stated"
+    ],
+    [
+     "Fiscal risk",
+     "Thresholds document listed, not read",
+     "s.36 limitation of contingent liabilities",
+     "Not stated",
+     "Finance Minister opinion covers budget implications and long term sustainability (Art. 10)",
+     "Fiscal commitment and contingent liability reporting at approvals I, IIB and III"
+    ],
+    [
+     "Preparation funding",
+     "Not stated",
+     "s.29 recoverable project development costs; s.81 Project Facilitation Fund",
+     "Not stated",
+     "National PPP support committee named; a fund is not stated",
+     "Not stated"
+    ]
+   ],
+   "right": [],
+   "header": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "17. What the comparison supports"
   },
   {
    "t": "ul",
@@ -842,7 +1120,12 @@
   {
    "t": "h",
    "l": 2,
-   "x": "14. Findings, and the limits on each"
+   "x": "18. Findings, with an evidence grade for each"
+  },
+  {
+   "t": "p",
+   "x": "Grades: A means a primary document or official page was read, or two or more independent sources agree. B means one source, an organisation's own communication, or records with partial corroboration. C means inference from headlines, a small count, or a secondary citation.",
+   "note": false
   },
   {
    "t": "table",
@@ -850,41 +1133,61 @@
     [
      "Finding",
      "Evidence",
+     "Grade",
      "Limit"
     ],
     [
      "Disclosed financing goes mostly to power projects and developers",
-     "Part A: 43% of dollars in power generation and storage",
-     "Announcement based; not a census"
+     "Power generation and storage are 43% of dollars, and 52% once funds are set aside",
+     "B",
+     "Announcement based; about half the dollars rest on one source; not a census"
+    ],
+    [
+     "Development finance is named in a large share of the dollars",
+     "21 of 54 financings, 42% of dollars, name a development finance institution in the headline",
+     "C",
+     "Read from headlines only; does not show who ultimately funded a project"
     ],
     [
      "Project preparation finance is a very small visible share",
-     "Part A: two records, US$30m, 0.3% of dollars",
-     "Facilities fund many projects over time; the records show announcements only"
+     "Two records, US$30m, 0.3% of dollars",
+     "C",
+     "Classified from headlines, one source each; facilities fund many projects over time"
     ],
     [
      "Calls for investment are rarely quantified",
-     "Part A: 24 calls, none with a structured amount",
-     "Headline based; amounts may exist in full texts"
+     "24 calls, none with a structured amount",
+     "B",
+     "Eight week window; headline based; amounts may exist in full texts"
+    ],
+    [
+     "Calls lean to transport and water compared with financings",
+     "Same eight weeks: transport 7 calls to 1 financing, water 3 to 1, power 10 to 15",
+     "C",
+     "Very small counts; different projects; not a conversion measure"
     ],
     [
      "Published pipelines sit largely before procurement",
-     "Ghana 10 of 13 at feasibility; Nigeria 2 of 8 at feasibility",
+     "Ghana: 10 of 13 at feasibility. Nigeria: 2 of 8 at feasibility",
+     "A",
      "Two countries; different stage definitions"
     ],
     [
      "The preparation system is large and fragmented",
      "ODI citing GI Hub: at least 130 facilities",
-     "Secondary citation"
+     "C",
+     "Secondary citation; the underlying study could not be read"
     ],
     [
      "Facilities report downstream investment well above their grant size",
      "NEPAD-IPPF: $124.67 million of grants and more than $13 billion downstream",
+     "B",
      "Own communications; mobilisation is not causation; counts differ across statements"
     ],
     [
      "Delay is recognised as a problem at continental level",
      "PIDA PAP 2 mid-term review to examine delays and stagnation",
+     "A",
      "Review findings not yet published in the sources read"
     ]
    ],
@@ -894,7 +1197,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "15. Evidence a project development team would need to add"
+   "x": "19. Evidence a project development team would need to add"
   },
   {
    "t": "ul",
@@ -904,6 +1207,43 @@
     "The Act and regulation texts behind the framework summaries, read in full, especially approval thresholds and fiscal commitment tests.",
     "The ICA, OECD and Global Infrastructure Hub material that could not be read in this review, so that figures on typical preparation cost and time to financial close can be cited rather than left out."
    ]
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "How a project development team could use this"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Indicator to track",
+     "Why it matters",
+     "Where it can come from"
+    ],
+    [
+     "Stage and date of every named pipeline project",
+     "Shows how long projects wait at each step",
+     "ICRC investor centre, Ghana annual report, similar unit publications"
+    ],
+    [
+     "Preparation grants per project and downstream financing",
+     "Tests whether preparation spend converts",
+     "Facility annual reports, matched to financing announcements"
+    ],
+    [
+     "Share of calls that later appear as financings",
+     "Measures conversion of open calls",
+     "Deal Intelligence records over a longer window than eight weeks"
+    ],
+    [
+     "Fiscal commitment approvals",
+     "Shows where projects stall at the treasury",
+     "Treasury and PPP unit notices, regulation texts"
+    ]
+   ],
+   "right": [],
+   "header": true
   },
   {
    "t": "pb"
@@ -916,7 +1256,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "16. Pages and documents not read in full"
+   "x": "20. Pages and documents not read in full"
   },
   {
    "t": "p",
@@ -983,7 +1323,7 @@
   {
    "t": "h",
    "l": 2,
-   "x": "17. Sources read"
+   "x": "21. Sources read"
   },
   {
    "t": "ul",

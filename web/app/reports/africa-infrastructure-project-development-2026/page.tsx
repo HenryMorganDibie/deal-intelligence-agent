@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProjectDevelopmentReport blocks={data.blocks as ReportBlock[]} pdf="/reports/africa-infrastructure-project-development-2026-v1.pdf" />;
+  return <ProjectDevelopmentReport blocks={data.blocks as ReportBlock[]} pdf="/reports/africa-infrastructure-project-development-2026-v2.pdf" />;
 }
