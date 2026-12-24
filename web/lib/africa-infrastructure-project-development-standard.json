@@ -787,6 +787,8 @@
     "The records are built from public announcements and the platform's reading of them. They are not a census of African infrastructure financing, and the screen is a hand screen of a keyword and sector candidate set, so a relevant record without those markers may be missing.",
     "An announcement is not a disbursement. Amounts are commitments or facilities as reported.",
     "Records that describe funds and platforms are shown as a separate category because they finance future projects. They overlap in purpose with project level financings and are not added to a project count.",
+    "Fund closes and fund raises are counted by design under the first rule above and are reported as their own category, so that the totals can be read with and without them (section 5 gives the result without them). Some are targets or first closes and carry their stage in the records.",
+    "One record rests on unnamed sources. The US$470m Jindal Power loan for Botswana is counted, and the one report read in full attributes it to individuals familiar with the transaction, reporting through Bloomberg. Jindal and the three banks named declined to comment, and no company or lender release was found. The count of publishers for this record is not a count of independent sources. Read it as reported and not confirmed by a party.",
     "Open calls are announcements of intent. Whether any converted into a financing is not observable in these records.",
     "The World Bank's PPI database measures something narrower (private participation at financial close, section 13), so its totals and ours are not comparable."
    ]
