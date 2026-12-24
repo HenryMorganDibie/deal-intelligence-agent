@@ -17,10 +17,10 @@
   {
    "t": "ul",
    "items": [
-    "<b>The records show where money lands, not how projects were prepared.</b> After a hand screen of 145 candidate records from the twelve months to 17 December 2026, 54 are financings of infrastructure assets or infrastructure developers, worth US$9.51bn across the 48 that state an amount.",
-    "<b>Money concentrates in power.</b> Power generation and storage account for 43% of the dollars; transport and logistics assets for 31%. The five largest records are 37% of the total.",
-    "<b>Visible preparation finance is very small.</b> Two records, US$30m in total (0.3% of the dollars), are project preparation or project development finance: an Afreximbank and DBSA facility to prepare infrastructure projects in Southern Africa, and Proparco's investment in Africa50's AGIA-PD fund, described in its headline as accelerating green infrastructure development. Each rests on one source and is classified from its headline.",
-    "<b>Development finance is named in a large share of the dollars.</b> A development finance institution, multilateral bank or government development agency is named in the headline of 21 of the 54 financings, worth US$4,027m or 42% of the disclosed dollars.",
+    "<b>The records show where money lands, not how projects were prepared.</b> After a hand screen of 145 candidate records from the twelve months to 17 December 2026, 51 are financings of infrastructure assets or infrastructure developers, worth US$8.92bn across the 46 that state an amount.",
+    "<b>Money concentrates in power.</b> Power generation and storage account for 42% of the dollars; transport and logistics assets for 33%. The five largest records are 40% of the total.",
+    "<b>Visible preparation finance is very small.</b> One record, US$10m in total (0.1% of the dollars), is project preparation or project development finance: Proparco's investment in Africa50's AGIA-PD fund, described in its headline as accelerating green infrastructure development. It rests on one source and is classified from its headline. A second facility, between Afreximbank and DBSA, is not counted: its announcement says US$20m, but the body states up to US$10m per institution as a ceiling, not a committed amount.",
+    "<b>Development finance is named in a large share of the dollars.</b> A development finance institution, multilateral bank or government development agency is named in the headline of 20 of the 51 financings, worth US$4,007m or 45% of the disclosed dollars.",
     "<b>Calls for investment are not quantified in the records.</b> The platform records open calls only from 18 October 2026, so the 24 calls in the screen cover eight weeks, not a year. None carries a structured amount, and only four headlines quote a figure (three in US dollars, one in Kenya shillings), which is an ask or a funding gap, not a commitment.",
     "<b>In those same eight weeks, calls lean to transport and water.</b> There were 7 transport and logistics calls against 1 financing, and 3 water calls against 1, while power had 10 calls against 15 financings. The counts are small and describe the records only.",
     "<b>Official pipelines are mostly at feasibility.</b> Ghana's Ministry of Finance lists 13 planned PPP projects for 2026 (GH¢5.59 billion), 10 of them at feasibility stage. Nigeria's ICRC lists 8 live opportunities, 2 at feasibility. Stage definitions differ by country, so the counts are not comparable.",
@@ -85,7 +85,7 @@
     ],
     [
      "Financings counted (Part A tables)",
-     "54"
+     "51"
     ],
     [
      "Open calls counted",
@@ -93,7 +93,7 @@
     ],
     [
      "Left out, with a reason for each",
-     "67"
+     "70"
     ]
    ],
    "right": [
@@ -128,31 +128,31 @@
     ],
     [
      "Power generation and storage",
-     "27",
+     "26",
      "24",
-     "US$4,096m",
-     "43%"
+     "US$3,775m",
+     "42%"
     ],
     [
      "Transport and logistics assets",
      "5",
      "4",
      "US$2,922m",
-     "31%"
+     "33%"
     ],
     [
      "Funds and capital vehicles",
-     "10",
-     "8",
-     "US$1,507m",
-     "16%"
+     "9",
+     "7",
+     "US$1,257m",
+     "14%"
     ],
     [
      "Digital infrastructure",
      "3",
      "3",
      "US$494m",
-     "5%"
+     "6%"
     ],
     [
      "Water",
@@ -173,14 +173,14 @@
      "4",
      "4",
      "US$51m",
-     "0.5%"
+     "0.6%"
     ],
     [
      "Project preparation and development",
-     "2",
-     "2",
-     "US$30m",
-     "0.3%"
+     "1",
+     "1",
+     "US$10m",
+     "0.1%"
     ]
    ],
    "right": [
@@ -193,7 +193,7 @@
   },
   {
    "t": "p",
-   "x": "Amounts are as stored by the platform in US dollars. 48 of the 54 financings state an amount. Shares are of the US$9.51bn disclosed.",
+   "x": "Amounts are as stored by the platform in US dollars. 46 of the 51 financings state an amount. Shares are of the US$8.92bn disclosed.",
    "note": true
   },
   {
@@ -206,13 +206,13 @@
     ],
     [
      "Debt financing",
-     "29",
-     "US$6,125m"
+     "27",
+     "US$5,784m"
     ],
     [
      "Equity funding",
-     "19",
-     "US$2,495m"
+     "18",
+     "US$2,245m"
     ],
     [
      "Fund raise",
@@ -295,10 +295,10 @@
      "US$436m"
     ],
     [
-     "2026-01-28",
-     "Nigeria",
-     "NBET raises N501bn in first tranche of N4trn power sector bond",
-     "US$330m"
+     "2026-05-13",
+     "Madagascar",
+     "Yas Parent AXIAN Secures €300M Proparco Deal for African Digital, Energy Expansion",
+     "US$326m"
     ]
    ],
    "right": [
@@ -327,15 +327,15 @@
     ],
     [
      "Development finance institution named",
-     "21",
-     "US$4,027m",
-     "42%"
+     "20",
+     "US$4,007m",
+     "45%"
     ],
     [
      "None named in the headline",
-     "33",
-     "US$5,485m",
-     "58%"
+     "31",
+     "US$4,914m",
+     "55%"
     ]
    ],
    "right": [
@@ -356,8 +356,8 @@
     },
     {
      "label": "2026 Q1",
-     "value": 2198956722.0,
-     "display": "US$2,199m, 7 records"
+     "value": 1619000000.0,
+     "display": "US$1,619m, 5 records"
     },
     {
      "label": "2026 Q2",
@@ -366,8 +366,8 @@
     },
     {
      "label": "2026 Q3",
-     "value": 1995234061.0,
-     "display": "US$1,995m, 14 records"
+     "value": 1984354061.0,
+     "display": "US$1,984m, 13 records"
     },
     {
      "label": "2026 Q4",
@@ -399,13 +399,13 @@
      "Two or more sources",
      "23",
      "US$4,794m",
-     "50%"
+     "54%"
     ],
     [
      "One source",
-     "31",
-     "US$4,718m",
-     "50%"
+     "28",
+     "US$4,127m",
+     "46%"
     ]
    ],
    "right": [
@@ -418,8 +418,8 @@
   {
    "t": "ul",
    "items": [
-    "The median disclosed financing is US$95m. Setting aside the five largest records, the median is US$64m and the remaining total is US$5.95bn.",
-    "Power and off-grid energy are 52% of the disclosed dollars once funds and capital vehicles are set aside (US$4.15bn of US$8.00bn), so the finding that money concentrates in power does not depend on counting funds.",
+    "The median disclosed financing is US$73m. Setting aside the five largest records, the median is US$64m and the remaining total is US$5.36bn.",
+    "Power and off-grid energy are 50% of the disclosed dollars once funds and capital vehicles are set aside (US$3.83bn of US$7.66bn), so the finding that money concentrates in power does not depend on counting funds.",
     "About half the dollars rest on a single source. Figures in this report are therefore announcement level and should be cited as such."
    ]
   },
@@ -439,14 +439,14 @@
     ],
     [
      "Nigeria",
-     "11",
-     "US$2,314m",
+     "10",
+     "US$1,984m",
      "7"
     ],
     [
      "South Africa",
      "8",
-     "US$1,211m",
+     "US$1,221m",
      "1"
     ],
     [
@@ -529,8 +529,8 @@
     ],
     [
      "Not tied to one country",
-     "12",
-     "US$965m",
+     "10",
+     "US$695m",
      "0"
     ]
    ],
@@ -767,11 +767,6 @@
      "Amount"
     ],
     [
-     "2026-09-21",
-     "Afreximbank and DBSA Sign $20 Million Facility to Prepare Infrastructure Projects in Southern Africa",
-     "US$20m"
-    ],
-    [
      "2026-09-16",
      "Proparco Invests USD $10 Million in Africa50's AGIA-PD fund to Accelerate Green Infrastructure Development Across Africa",
      "US$10m"
@@ -784,7 +779,7 @@
   },
   {
    "t": "p",
-   "x": "These two records total US$30m, which is 0.3% of the US$9.51bn of disclosed financing. Both are classified from their headlines, each has one source, and both are announcements of facilities or fund investments, not of the projects those facilities later prepare. The records do not show how many projects either one prepared.",
+   "x": "This record is US$10m, which is 0.1% of the US$8.92bn of disclosed financing. It is classified from its headline, has one source, and is an announcement of a fund investment, not of the projects the fund later prepares. The record does not show how many projects it prepared. The Afreximbank and DBSA project preparation framework, signed in September 2026 with ceilings of up to US$10m per institution, is listed with the records left out.",
    "note": false
   },
   {
@@ -927,7 +922,7 @@
   },
   {
    "t": "p",
-   "x": "DEFI is Development and Export Finance Institution support, as defined in the report. Sub-Saharan Africa is one of three regions where the 2025 figure is above the five year average. The $9.6 billion in this table and the US$9.51bn in Part A are different measures: PPI counts private participation projects at financial close, and Part A counts disclosed financing announcements of several kinds including funds and debt.",
+   "x": "DEFI is Development and Export Finance Institution support, as defined in the report. Sub-Saharan Africa is one of three regions where the 2025 figure is above the five year average. The $9.6 billion in this table and the US$8.92bn in Part A are different measures: PPI counts private participation projects at financial close, and Part A counts disclosed financing announcements of several kinds including funds and debt.",
    "note": true
   },
   {
@@ -1138,21 +1133,21 @@
     ],
     [
      "Disclosed financing goes mostly to power projects and developers",
-     "Power generation and storage are 43% of dollars, and 52% once funds are set aside",
+     "Power generation and storage are 42% of dollars, and 50% once funds are set aside",
      "B",
      "Announcement based; about half the dollars rest on one source; not a census"
     ],
     [
      "Development finance is named in a large share of the dollars",
-     "21 of 54 financings, 42% of dollars, name a development finance institution in the headline",
+     "20 of 51 financings, 45% of dollars, name a development finance institution in the headline",
      "C",
      "Read from headlines only; does not show who ultimately funded a project"
     ],
     [
      "Project preparation finance is a very small visible share",
-     "Two records, US$30m, 0.3% of dollars",
+     "One record, US$10m, 0.1% of dollars",
      "C",
-     "Classified from headlines, one source each; facilities fund many projects over time"
+     "Classified from the headline, one source; facilities fund many projects over time"
     ],
     [
      "Calls for investment are rarely quantified",
@@ -1343,6 +1338,11 @@
     "Senegal Law 2021-23: https://www.vie-publique.sn/documents/8822/loi-2021-23-contrats-partenariat-public-prive-senegal-2021",
     "Deal Intelligence deal records, window 18 December 2025 to 17 December 2026, read on 24 December 2026"
    ]
+  },
+  {
+   "t": "p",
+   "x": "Correction, 24 December 2026: this edition removes three records from the earlier count after their sources were read again: a Nigerian power sector bond whose proceeds settle arrears owed to generation companies (US$330m, refinancing and not new financing of an asset), a fund raise of US$250m for an initiative that includes a US$180m debt fund (a pool and not a project financing), and an Afreximbank and DBSA framework announced at US$20m whose body states ceilings of up to US$10m per institution. One amount stated in its source was added (US$9.12m for a South African mezzanine loan). The count falls from 54 to 51 financings and the total from US$9.51bn to US$8.92bn. The records left out rise from 67 to 70.",
+   "note": true
   },
   {
    "t": "p",

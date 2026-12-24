@@ -202,7 +202,7 @@ export const REPORTS: ReportEntry[] = [
     topic: "Africa, infrastructure project preparation and PPP frameworks",
     published: "24 December 2026",
     version: "Version 2",
-    headline: "54 screened financings worth $9.51bn, 24 open calls over eight weeks with no structured amount, 42% of dollars with a development finance institution named in the headline, 0.3% visibly in project preparation, set against official sources on preparation facilities and six PPP frameworks.",
+    headline: "51 screened financings worth $8.92bn, 24 open calls over eight weeks with no structured amount, 45% of dollars with a development finance institution named in the headline, 0.1% visibly in project preparation, set against official sources on preparation facilities and six PPP frameworks.",
     standard: { path: "/reports/africa-infrastructure-project-development-2026", pdf: "/reports/africa-infrastructure-project-development-2026-v2.pdf" },
     csv: "/reports/africa-infrastructure-project-development-financed-v2.csv",
     files: [
@@ -214,7 +214,7 @@ export const REPORTS: ReportEntry[] = [
     notes: [
       "Standard version only by design: no counterparty and no proposal variant.",
       "Part B and C use only pages and documents that could be read. Section 20 lists everything that could not be read in full, and no figure from those is used.",
-      "Version 2 corrects the open calls window to eight weeks (18 October to 17 December 2026) and adds financier, timing, evidence quality, a same window calls comparison, a stage crosswalk and graded findings. Part A is a hand screen of 145 candidate records. The CSV of excluded records gives a reason for each of the 67 left out.",
+      "Version 2 corrects the open calls window to eight weeks (18 October to 17 December 2026) and adds financier, timing, evidence quality, a same window calls comparison, a stage crosswalk and graded findings. Part A is a hand screen of 145 candidate records. The CSV of excluded records gives a reason for each of the 70 left out. A correction on 24 December 2026 removed three records (a power sector arrears bond, a fund raise and a framework with ceilings) and added one stated amount, taking the count from 54 to 51 and the total from $9.51bn to $8.92bn.",
     ],
   },
   {
