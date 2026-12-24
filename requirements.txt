@@ -10,3 +10,4 @@ pypdf>=4.0
 pypdfium2>=4.30
 PyJWT[crypto]>=2.8.0
 reportlab>=4.0   # PDF export of the country research report; imported lazily, so the API still runs without it
+rapidocr-onnxruntime>=1.2.3   # reads statement pages that are pictures; optional, skipped when memory is short

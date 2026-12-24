@@ -382,6 +382,149 @@ def _pdf_text(data: bytes, max_pages: int = 45) -> str:
     return "\n".join(pages)
 
 
+# ── Scanned statements ───────────────────────────────────────────────────────
+# Some filings print a statement as a picture: there is no text to parse. Those pages are read with an OCR engine
+# when one is installed (rapidocr-onnxruntime). The reading is accepted only if assets, liabilities and equity tie,
+# so a misread digit cannot reach a model.
+
+_BALANCE_FIELDS = ("ppe", "right_of_use", "inventory", "receivables", "payables", "total_assets", "total_liabilities",
+                   "total_equity", "total_debt", "lease_liabilities", "cash")
+_POSITION_PAGE = re.compile(r"(?i)financial\s*position|balance\s*sheet")        # OCR may drop spaces
+_DEBT_LABEL = re.compile(r"(?i)^\s*(?:financial\s*liabilities|(?:loans\s*and\s*)?borrowings|interest[- ]bearing\s*(?:loans\s*and\s*)?borrowings)\b")
+_OCR_ENGINE: list = []
+
+
+def _ocr_engine():
+    if not _OCR_ENGINE:
+        try:
+            from rapidocr_onnxruntime import RapidOCR
+            _OCR_ENGINE.append(RapidOCR())
+        except Exception:                       # not installed, or no runtime for this platform: scans stay unread
+            _OCR_ENGINE.append(None)
+    return _OCR_ENGINE[0]
+
+
+def ocr_rows(boxes: list) -> list[str]:
+    """Text lines from OCR boxes ([corners, text, confidence]): boxes on one visual row are joined left to right."""
+    items = []
+    for box, text, *_ in boxes or []:
+        ys = [pt[1] for pt in box]
+        xs = [pt[0] for pt in box]
+        items.append(((min(ys) + max(ys)) / 2, max(ys) - min(ys), min(xs), str(text).strip()))
+    if not items:
+        return []
+    items.sort()
+    tol = 0.6 * sorted(h for _, h, _, _ in items)[len(items) // 2]
+    rows: list[list] = []
+    for it in items:
+        if rows and abs(it[0] - rows[-1][-1][0]) <= tol:
+            rows[-1].append(it)
+        else:
+            rows.append([it])
+    return ["   ".join(t for _, _, _, t in sorted(r, key=lambda i: i[2])) for r in rows]
+
+
+def _scanned_pages(data: bytes, max_pages: int = 60, limit: int = 6) -> list[int]:
+    """Indexes of pages with no text layer, which is how a pasted picture of a statement looks."""
+    from pypdf import PdfReader
+    reader = PdfReader(io.BytesIO(data))
+    out = []
+    for i, page in enumerate(reader.pages[:max_pages]):
+        try:
+            blank = len((page.extract_text() or "").strip()) < 40
+        except Exception:
+            continue
+        try:
+            has_image = bool(page.images)
+        except Exception:
+            has_image = False
+        if blank and has_image:
+            out.append(i)
+        if len(out) >= limit:
+            break
+    return out
+
+
+OCR_MIN_AVAILABLE_MB = 900
+
+
+def _available_memory_mb() -> float:
+    try:
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) / 1024
+    except OSError:
+        pass
+    return float("inf")                          # no /proc (macOS, Windows): the caller's own judgement stands
+
+
+def _scanned_debt(lines: list[str]) -> Optional[dict]:
+    """Borrowings from a scanned balance sheet: the borrowing lines under current and non-current liabilities, added.
+    On a scanned page the label is read as the company prints it (many Nigerian filers say "Financial liabilities")."""
+    cur = pri = 0.0
+    found = 0
+    in_liabilities = False
+    for line in lines:
+        if re.match(r"(?i)\s*liabilities\s*$", line):
+            in_liabilities = True
+        if in_liabilities and _DEBT_LABEL.match(line):
+            nums = _line_numbers(_DEBT_LABEL.sub("", line, count=1))
+            figures = [n for n in nums if abs(n) >= 1000]
+            if len(figures) >= 2:
+                cur += figures[0]
+                pri += figures[1]
+                found += 1
+    return {"current": cur, "prior": pri, "line": f"sum of {found} borrowing line(s) on a scanned balance sheet"} if found else None
+
+
+def balance_from_scans(data: bytes) -> dict:
+    """Balance sheet lines read by OCR from scanned pages, or {} when none can be read or they do not tie."""
+    if _available_memory_mb() < OCR_MIN_AVAILABLE_MB:        # an OCR pass peaks near 600 MB: not on a nearly full host
+        log.info("scanned statement left unread: not enough free memory")
+        return {}
+    engine = _ocr_engine()
+    if engine is None:
+        return {}
+    try:
+        pages = _scanned_pages(data)
+        if not pages:
+            return {}
+        import numpy as np
+        import pypdfium2 as pdfium
+        pdf = pdfium.PdfDocument(data)
+        for i in pages:
+            image = pdf[i].render(scale=150 / 72).to_pil().convert("RGB")
+            width, height = image.size
+            head, _ = engine(np.array(image.crop((0, 0, width, int(height * 0.2)))))     # the heading alone, which is quick
+            if not _POSITION_PAGE.search(" ".join(ocr_rows(head))):
+                continue
+            boxes, _ = engine(np.array(image))
+            lines = ocr_rows(boxes)
+            parsed = parse_statement_text("\n".join(lines))
+            if "total_debt" not in parsed["items"]:
+                debt = _scanned_debt(lines)
+                if debt:
+                    parsed["items"]["total_debt"] = debt
+            items = {k: dict(v, line="read from a scanned page: " + str(v.get("line", ""))[:120])
+                     for k, v in parsed["items"].items() if k in _BALANCE_FIELDS}
+            if not ({"total_assets", "total_liabilities", "total_equity"} <= set(items)):
+                continue
+            ta, tl, te = items["total_assets"], items["total_liabilities"], items["total_equity"]
+            if all(abs(ta[c] - tl[c] - te[c]) <= 0.002 * abs(ta[c]) for c in ("current", "prior")):
+                # A line that is a note reference read as an amount (15 beside "Property, plant and equipment") is
+                # absurdly small beside the totals: it is left out, and the model flags the gap, not a wrong number.
+                floor = 0.0005 * abs(ta["current"])
+                for field in [k for k in items if k not in ("total_assets", "total_liabilities", "total_equity")]:
+                    if abs(items[field]["current"]) < floor or abs(items[field]["current"]) > abs(ta["current"]):
+                        items.pop(field)
+                items["_scan"] = {"unit": parsed.get("unit"), "multiplier": parsed.get("multiplier")}
+                return items
+    except Exception as e:                      # noqa: BLE001 - a scan that cannot be read is simply not used
+        log.warning("scanned statement unreadable: %s", e)
+    return {}
+
+
 _pdf_cache: dict[str, bytes] = {}
 
 
@@ -397,14 +540,14 @@ def pdf_bytes(url: str) -> bytes:
     return data
 
 
-def statement_from_pdf(url: str, fetch: Optional[Callable[[str], bytes]] = None) -> Optional[dict]:
+def statement_from_pdf(url: str, fetch: Optional[Callable[[str], bytes]] = None, scan: bool = False) -> Optional[dict]:
     """Parse one statement PDF; None when it cannot be read or holds no statement lines."""
     try:
         data = fetch(url) if fetch else pdf_bytes(url)
     except Exception as e:
         log.warning("statement %s unreadable: %s", url, e)
         return None
-    return statement_from_bytes(data, url)
+    return statement_from_bytes(data, url, scan=scan)
 
 
 # The reporting currency from a statement's unit line ("N'million", "KShs'000", "R'm", "£000").
@@ -424,7 +567,7 @@ def currency_from_unit(unit: Optional[str]) -> Optional[str]:
     return None
 
 
-def statement_from_bytes(data: bytes, url: str) -> Optional[dict]:
+def statement_from_bytes(data: bytes, url: str, scan: bool = False) -> Optional[dict]:
     """Parse statements from an already downloaded PDF (an annual report read for its governance pages too)."""
     try:
         text = _pdf_text(data)
@@ -439,6 +582,15 @@ def statement_from_bytes(data: bytes, url: str) -> Optional[dict]:
     parsed = parse_statement_text(rows + "\n" + text if rows else text)
     if len(parsed["items"]) < 2:
         return None
+    if scan and "total_assets" not in parsed["items"]:
+        scanned = balance_from_scans(data)
+        if scanned:
+            scan = scanned.pop("_scan")
+            # The scan's own unit line is often garbled by OCR; the filing's unit then applies to its statements.
+            same_unit = not scan.get("unit") or scan.get("multiplier") == parsed.get("multiplier")
+            if same_unit:
+                parsed["items"].update(scanned)
+                parsed["scanned"] = sorted(scanned)
     parsed["dropped"] = drop_inconsistent_balance(parsed["items"])
     parsed["checks"] = verify(parsed["items"])
     parsed["verified"] = bool(parsed["checks"]) and all(c["passed"] for c in parsed["checks"])
@@ -480,6 +632,31 @@ def _scaled(items: dict, mult: float) -> tuple[dict, dict]:
            {k: (v["prior"] if k == "eps" else v["prior"] * mult) for k, v in items.items()}
 
 
+def _reconcile_scale(annual: dict) -> None:
+    """A filing whose unit line could not be read is multiplied by the default, which can leave one year a thousand
+    or a million times smaller than its neighbours. Each such year is rescaled when a power of a thousand brings its
+    revenue within a factor of five of the nearest year that is on the right scale; otherwise it is left as read."""
+    def rev(y):
+        return abs(annual[y].get("revenue") or 0)
+    ys = sorted((y for y in annual if rev(y) > 0), key=lambda y: y)
+    if len(ys) < 2:
+        return
+    ref = max(ys, key=rev)
+    for y in ys:
+        if y == ref:
+            continue
+        ratio = rev(y) / rev(ref)
+        if 0.2 <= ratio <= 5:
+            continue
+        for factor in (1e3, 1e6, 1e9):
+            if 0.2 <= ratio * factor <= 5:
+                for k, v in list(annual[y].items()):
+                    if isinstance(v, (int, float)) and k != "eps":
+                        annual[y][k] = v * factor
+                annual[y]["_rescaled"] = factor
+                break
+
+
 def statement_history(docs: list[dict], fetch: Optional[Callable[[str], bytes]] = None, default_mult: float = 1.0,
                       max_annual: int = 3) -> dict:
     """Up to `max_annual` audited annual filings and the latest interim after them, parsed and merged by year.
@@ -494,7 +671,8 @@ def statement_history(docs: list[dict], fetch: Optional[Callable[[str], bytes]] 
     targets = annual_docs + ([interim_doc] if interim_doc else [])
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=4) as pool:
-        parsed = list(pool.map(lambda d: statement_from_pdf(d["url"], fetch), targets))
+        # OCR is slow, and the newest report already carries two balance sheet years: only it is scanned.
+        parsed = list(pool.map(lambda t: statement_from_pdf(t[1]["url"], fetch, scan=t[0] == 0), enumerate(targets)))
     annual: dict[str, dict] = {}
     used = []
     for doc, st in zip(annual_docs, parsed[:len(annual_docs)]):
@@ -516,7 +694,9 @@ def statement_history(docs: list[dict], fetch: Optional[Callable[[str], bytes]] 
                                                     and not 1 / 20 <= abs(v / cur[k]) <= 20)}
         annual.setdefault(prior_end, {**pri, "_source": doc["url"], "_as_prior_year": True})
         used.append({"title": doc.get("title"), "url": doc["url"], "read": True, "period_end": end,
-                     "checks_passed": all(c["passed"] for c in st.get("checks", []))})
+                     "checks_passed": all(c["passed"] for c in st.get("checks", [])),
+                     **({"scanned": st["scanned"]} if st.get("scanned") else {})})
+    _reconcile_scale(annual)
     interim = None
     if interim_doc and parsed[-1]:
         st = parsed[-1]

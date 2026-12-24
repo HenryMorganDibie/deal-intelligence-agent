@@ -27,6 +27,7 @@ export default function FinancialModelPage() {
   const [error, setError] = useState<string | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
   const [lookup, setLookup] = useState({ name: "", ticker: "", country: "" });
+  const [reports, setReports] = useState({ urls: "", currency: "", price: "", shares: "" });
   const [seeding, setSeeding] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [scale, setScale] = useState("1e9");
@@ -92,6 +93,32 @@ export default function FinancialModelPage() {
     }
   }
 
+  async function seedFromReports() {
+    const urls = reports.urls.split(/\s+/).map((u) => u.trim()).filter(Boolean).slice(0, 3);
+    if (!lookup.name.trim() || !/^[A-Za-z]{3}$/.test(reports.currency.trim()) || urls.length === 0) {
+      setError("Enter the company name, its three letter reporting currency (for example GHS) and at least one report link.");
+      return;
+    }
+    setSeeding(true);
+    setError(null);
+    try {
+      const num = (v: string) => (v.trim() && Number(v) > 0 ? Number(v) : undefined);
+      const res = await post<{ inputs: Partial<ModelInputs>; notes: string[] }>("/api/valuation/model/seed-reports", {
+        name: lookup.name.trim(), currency: reports.currency.trim().toUpperCase(), urls, country: lookup.country.trim() || undefined,
+        price: num(reports.price), shares: num(reports.shares),
+      });
+      const next = completeInputs(res.inputs);
+      setInputs(next);
+      setNotes(res.notes);
+      setTab("assumptions");
+      await run(next);
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "The reports could not be read.");
+    } finally {
+      setSeeding(false);
+    }
+  }
+
   async function download() {
     setDownloading(true);
     setError(null);
@@ -145,6 +172,29 @@ export default function FinancialModelPage() {
           <button type="button" className="btn btn-secondary" onClick={seed} disabled={seeding}>{seeding ? "Loading…" : "Load financials"}</button>
           <button type="button" className="btn btn-ghost" onClick={() => { const ex = exampleInputs(); setInputs(ex); setNotes([]); void run(ex); }}>Illustrative company</button>
         </div>
+        <details className="mt-3 text-[0.8125rem]">
+          <summary className="cursor-pointer text-[color:var(--muted)]">Company not found, or on an exchange without a filings feed? Load it from its annual reports</summary>
+          <div className="mt-3 grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
+            <Labeled id="fm-rep-urls" label="Report links, newest first (up to 3, one per line)">
+              <textarea id="fm-rep-urls" className="field" rows={3} value={reports.urls} placeholder="https://…/annual-report-2025.pdf"
+                onChange={(e) => setReports({ ...reports, urls: e.target.value })} />
+            </Labeled>
+            <Labeled id="fm-rep-ccy" label="Reporting currency (3 letters)">
+              <input id="fm-rep-ccy" className="field" maxLength={3} value={reports.currency} placeholder="GHS"
+                onChange={(e) => setReports({ ...reports, currency: e.target.value })} />
+            </Labeled>
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
+              <Labeled id="fm-rep-price" label="Share price (optional)">
+                <input id="fm-rep-price" className="field" inputMode="decimal" value={reports.price} onChange={(e) => setReports({ ...reports, price: e.target.value })} />
+              </Labeled>
+              <Labeled id="fm-rep-shares" label="Shares outstanding (optional)">
+                <input id="fm-rep-shares" className="field" inputMode="decimal" value={reports.shares} onChange={(e) => setReports({ ...reports, shares: e.target.value })} />
+              </Labeled>
+            </div>
+            <button type="button" className="btn btn-secondary" onClick={seedFromReports} disabled={seeding}>{seeding ? "Reading…" : "Load from reports"}</button>
+          </div>
+          <p className="mt-2 text-[color:var(--muted)]">Each report gives two years, so three give four. Links must be public https PDFs. Uses the Company and Country fields above.</p>
+        </details>
         {notes.length > 0 && (
           <ul className="mt-3 list-disc space-y-1 pl-5 text-[0.8125rem] text-[color:var(--muted)]">{notes.map((n) => <li key={n}>{n}</li>)}</ul>
         )}

@@ -28,7 +28,7 @@ def history_for(company: str) -> dict:
             for k in names]
     by_url = {DOCS[k]["url"]: k for k in names}
 
-    def fake(url, fetch=None):
+    def fake(url, fetch=None, **_):
         st = parsed(by_url[url])
         st["checks"] = fin.verify(st["items"])
         return st
@@ -225,3 +225,81 @@ def test_balance_lines_that_break_the_accounting_identity_are_dropped():
     good = {"total_assets": {"current": 500.0, "prior": 450.0}, "total_liabilities": {"current": 300.0, "prior": 280.0},
             "total_equity": {"current": 200.0, "prior": 170.0}}
     assert f.drop_inconsistent_balance(good) == [] and len(good) == 3
+
+
+def test_a_year_left_unscaled_is_rescaled_to_its_neighbours():
+    from src.engines import financials as f
+    annual = {"2025-12-31": {"revenue": 4_306_704e6, "eps": 59.86}, "2024-12-31": {"revenue": 3_580_550e6},
+              "2022-12-31": {"revenue": 1_618_323.0, "total_assets": 301_373.0, "eps": 10.0}}
+    f._reconcile_scale(annual)
+    assert annual["2022-12-31"]["revenue"] == pytest.approx(1_618_323e6) and annual["2022-12-31"]["eps"] == 10.0
+    assert annual["2022-12-31"]["total_assets"] == pytest.approx(301_373e6) and "_rescaled" not in annual["2024-12-31"]
+    odd = {"2025": {"revenue": 100.0}, "2024": {"revenue": 3.0}}
+    f._reconcile_scale(odd)
+    assert odd["2024"]["revenue"] == 3.0                                    # no power of a thousand fits: untouched
+
+
+def test_the_exchange_comes_from_the_profile_or_the_filing_host():
+    from src import hosted_market as hm
+    assert hm.statement_exchange({"exchange": "Nairobi Securities Exchange (NSE)"}) == "nse"
+    assert hm.statement_exchange({"exchange": "Nigerian Exchange (NGX)"}) == "ngx"
+    assert hm.statement_exchange({"filings": [{"url": "https://doclib.ngxgroup.com/x.pdf"}]}) == "ngx"
+    assert hm.statement_exchange({"exchange": "Johannesburg Stock Exchange"}) is None
+
+
+def test_ocr_boxes_become_rows_left_to_right():
+    from src.engines import financials as f
+    def box(x, y, text):
+        return [[[x, y], [x + 80, y], [x + 80, y + 14], [x, y + 14]], text, 0.99]
+    boxes = [box(480, 101, "3,917,363"), box(80, 100, "Property, plant and equipment"), box(390, 102, "15"),
+             box(80, 140, "Total assets"), box(480, 141, "6,040,727")]
+    rows = f.ocr_rows(boxes)
+    assert len(rows) == 2 and rows[0].startswith("Property, plant and equipment") and rows[0].endswith("3,917,363")
+
+
+def test_a_scanned_balance_sheet_is_used_only_when_it_ties(monkeypatch):
+    from src.engines import financials as f
+    good = ["CONSOLIDATED STATEMENTS OF FINANCIAL POSITION", "Total assets   6,000   5,000", "Total liabilities   4,000   3,500",
+            "Total equity   2,000   1,500"]
+    bad = [good[0], "Total assets   6,000   5,000", "Total liabilities   1,000   3,500", "Total equity   2,000   1,500"]
+
+    class Engine:
+        def __init__(self, lines):
+            self.lines = lines
+        def __call__(self, image):
+            return [[[[0, i * 20], [90, i * 20], [90, i * 20 + 12], [0, i * 20 + 12]], t, 0.9] for i, t in enumerate(self.lines)], None
+
+    class Img:
+        size = (100, 100)
+        def crop(self, box): return self
+        def convert(self, mode): return self
+        def __array__(self, dtype=None, copy=None):
+            import numpy
+            return numpy.zeros((10, 10, 3))
+
+    class Bitmap:
+        def to_pil(self): return Img()
+
+    class Page:
+        def render(self, scale): return Bitmap()
+
+    class Doc:
+        def __init__(self, data): pass
+        def __getitem__(self, i): return Page()
+
+    import pypdfium2
+    monkeypatch.setattr(pypdfium2, "PdfDocument", Doc)
+    monkeypatch.setattr(f, "_scanned_pages", lambda data, **k: [0])
+    for lines, expect in ((good, True), (bad, False)):
+        monkeypatch.setattr(f, "_ocr_engine", lambda lines=lines: Engine(lines))
+        out = f.balance_from_scans(b"%PDF")
+        assert bool(out) is expect
+
+
+def test_report_links_must_be_public_https():
+    import pytest as _pytest
+    from fastapi import HTTPException
+    from src import hosted_market as hm
+    for url in ("http://example.com/a.pdf", "https://127.0.0.1/a.pdf", "https://localhost/a.pdf"):
+        with _pytest.raises(HTTPException):
+            hm._fetch_public_pdf(url)

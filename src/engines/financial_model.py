@@ -1445,6 +1445,9 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
                    "90th percentiles of these spreads, weighted 30, 40 and 30.")
     placeholders = sorted(k for k, a in assumptions.items() if a.get("basis") == "Placeholder")
     notes.append(f"Historicals from {source}: {len(hist)} year(s), {hist[0]['year']} to {hist[-1]['year']}.")
+    if any(d.get("scanned") for d in (fin.get("documents") or []) if isinstance(d, dict)):
+        notes.append("The balance sheet was a scanned picture and was read by OCR. Its totals tie (assets equal liabilities plus equity "
+                     "in both years) and a line that looked misread was left out, but check the line items against the filing.")
     notes.append(f"Drivers are the company's own averages over {span_txt} where its statements give the lines; "
                  f"revenue growth starts at the historical compound rate ({cagr:.1%}) and fades to {end_growth:.1%}.")
     if placeholders:

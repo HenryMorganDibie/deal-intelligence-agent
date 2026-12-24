@@ -1599,13 +1599,106 @@ async def valuation_model_seed(request: Request, name: str = Query(..., min_leng
     return seeded
 
 
+def statement_exchange(profile: dict) -> Optional[str]:
+    """"nse" or "ngx" for a company whose filings are read from those exchanges, from the listing, the profile's
+    exchange name or, failing both, the host its filings are served from. Any other exchange gives None."""
+    text = " ".join(str(x or "") for x in ((profile.get("listing") or {}).get("exchange"), profile.get("exchange"))).lower()
+    if "nse" in text.split() or "nairobi" in text or "(nse)" in text:
+        return "nse"
+    if "ngx" in text or "nigerian exchange" in text or "nigerian stock" in text:
+        return "ngx"
+    hosts = " ".join(str(d.get("url") or "") for d in (profile.get("filings") or [])[:12]).lower()
+    if "nse.co.ke" in hosts:
+        return "nse"
+    if "ngxgroup.com" in hosts:
+        return "ngx"
+    return None
+
+
+def _fetch_public_pdf(url: str) -> bytes:
+    """A PDF from a public https address: every hop must resolve to public addresses, redirects are followed by hand
+    (at most three) and the file is capped, so the route cannot be pointed at the server's own network."""
+    cur = url
+    for _ in range(4):
+        if urlparse(cur).scheme != "https" or not _public_host(cur):
+            raise HTTPException(400, "Report links must be public https addresses.")
+        try:
+            with httpx.stream("GET", cur, headers={"User-Agent": "Mozilla/5.0 (compatible; DealIntelligence)"},
+                              timeout=45, follow_redirects=False) as r:
+                if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("location"):
+                    cur = str(httpx.URL(cur).join(r.headers["location"]))
+                    continue
+                if r.status_code != 200:
+                    raise HTTPException(400, f"A report link answered {r.status_code}. Check that it opens a PDF.")
+                buf = bytearray()
+                for chunk in r.iter_bytes():
+                    buf += chunk
+                    if len(buf) > 30_000_000:
+                        raise HTTPException(413, "A report is larger than 30 MB. Use the audited statements only.")
+        except httpx.HTTPError:
+            raise HTTPException(400, "A report link could not be downloaded. Check that it opens a PDF.") from None
+        if not bytes(buf[:5]).startswith(b"%PDF"):
+            raise HTTPException(400, "A report link did not return a PDF.")
+        return bytes(buf)
+    raise HTTPException(400, "A report link redirected too many times.")
+
+
+class SeedReportsBody(BaseModel):
+    name: str = Field(..., min_length=1, max_length=120)
+    currency: str = Field(..., min_length=3, max_length=3, pattern="^[A-Za-z]{3}$")
+    urls: list[str] = Field(..., min_length=1, max_length=3)
+    country: Optional[str] = Field(None, max_length=60)
+    price: Optional[float] = Field(None, gt=0)
+    shares: Optional[float] = Field(None, gt=0)
+
+
+@router.post("/api/valuation/model/seed-reports")
+async def valuation_model_seed_reports(request: Request, body: SeedReportsBody) -> dict:
+    """Financial model inputs drafted from annual report PDFs the user names, for a company on an exchange the
+    platform has no feed for. Each report gives two years, so three give four; scanned statement pages are read by
+    OCR when an engine is installed. Newest report first."""
+    import asyncio
+    from src import plans
+    from src.engines import financial_model as fm
+    from src.engines.financials import statement_history
+    pdfs: dict[str, bytes] = {}
+    for i, url in enumerate(body.urls):
+        pdfs[f"report://{i}"] = await run_in_threadpool(_fetch_public_pdf, url.strip())
+    docs = [{"audited": True, "url": key, "filed": str(9 - i), "title": f"Annual report {i + 1}"} for i, key in enumerate(pdfs)]
+    hist = await asyncio.wait_for(run_in_threadpool(lambda: statement_history(docs, fetch=pdfs.__getitem__, default_mult=1.0)), timeout=150)
+    if not hist["annual"]:
+        raise HTTPException(422, "No annual statements could be read from those reports.")
+    currency = body.currency.upper()
+    profile = {"name": body.name.strip(), "country": body.country,
+               "market": {"price": body.price, "currency": currency, **({"shares_outstanding": body.shares} if body.shares else {})},
+               "financials": {"annual": hist["annual"], "currency": currency, "period": {"end": max(hist["annual"]), "months": 12},
+                              "source": f"Annual reports supplied by the user ({sum(1 for d in hist['documents'] if d.get('read'))} read)"}}
+    coe = None
+    if body.country:
+        try:
+            coe = market_risk.cost_of_equity(_country_or_404(body.country))
+        except HTTPException:
+            coe = None
+    snap = await run_in_threadpool(_market_snapshot)
+    rates = (snap.get("fx") or {}).get("rates") or {}
+    usd_rate = 1.0 if currency == "USD" else rates.get(currency)
+    try:
+        seeded = await run_in_threadpool(lambda: fm.seed_from_profile(profile, coe, [], usd_rate=usd_rate))
+    except fm.ModelError as e:
+        raise HTTPException(422, str(e)) from None
+    seeded.setdefault("notes", []).append("Peers and precedent deals are not loaded for a company drafted from its own reports: "
+                                          "beta is the sector average until you add comparables.")
+    await plans.use_model_load(request)
+    return seeded
+
+
 def _with_statement_history(profile: dict) -> dict:
     """For a Nairobi or Lagos listing, several years of statements from the filings (up to three audited annual
     results and the interim since), in place of the single filing the profile reads. Unchanged when fewer than two
     years can be read."""
     from src.engines import financials as fin_mod
-    exchange = (profile.get("listing") or {}).get("exchange")
     docs = profile.get("filings") or []
+    exchange = statement_exchange(profile)
     if exchange not in ("nse", "ngx") or not docs:
         return profile
     try:
