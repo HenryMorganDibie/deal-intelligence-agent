@@ -45,7 +45,7 @@ LINE_ITEMS: tuple[tuple[str, str], ...] = (
     ("profit_before_tax", r"(?:profit|\(loss\)/profit|profit/\(loss\))\s+before\s+(?:income\s+)?tax(?:ation)?"),
     ("income_tax", r"income\s+tax\s+(?:expense|credit)|taxation|tax\s+expense"),
     ("profit_after_tax", r"profit\s+for\s+the\s+(?:year|period)(?:/year)?|profit\s+after\s+tax(?:ation)?|profit/\(loss\)\s+for\s+the\s+(?:year|period)"),
-    ("eps", r"(?:basic\s+)?earnings\s+per\s+share(?:,?\s+basic(?:\s+and\s+diluted)?)?"),
+    ("eps", r"(?:basic\s+and\s+diluted\s+|basic\s+)?earnings\s+per\s+share(?:,?\s+basic(?:\s+and\s+diluted)?)?"),
     ("total_assets", r"total\s+assets"),
     ("total_liabilities", r"total\s+liabilities"),
     ("total_equity", r"total\s+(?:shareholders['’]?\s+)?equity(?!\s+and)(?:\s+attributable)?"),
@@ -76,6 +76,13 @@ _PERIOD = re.compile(r"(?:for\s+the\s+)?(year|half[- ]year|six\s+months|nine\s+m
 _MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                         "september", "october", "november", "december"], 1)}
 _SEPARATOR_ONLY = re.compile(r"^[\s\-–—]*$")
+# A cash flow statement lists the year's movement in receivables, inventory and payables under a "Changes in:" heading.
+# Those lines carry the same labels as the balance sheet but are movements, not balances, so they are not read.
+_MOVEMENT_START = re.compile(r"^(?:changes|movements?)\s+in(?:\s+working\s+capital)?\s*:?\s*$|"
+                             r"^\(?(?:increase|decrease)\)?\s*/?\s*\(?(?:increase|decrease)?\)?\s+in\s*:?\s*$|"
+                             r"^working\s+capital\s+(?:changes|movements)\s*:?\s*$", re.IGNORECASE)
+_MOVEMENT_END = re.compile(r"^(?:income\s+tax(?:es)?\s+paid|(?:net\s+)?cash\s+(?:generated|used|from|provided)|taxes?\s+paid)", re.IGNORECASE)
+_MOVEMENT_FIELDS = ("receivables", "inventory", "payables")
 
 
 def _value(token: str) -> Optional[float]:
@@ -163,16 +170,23 @@ def parse_statement_text(text: str) -> dict:
     # Borrowings are classed current or non-current by the section total that follows them.
     pending: list[tuple[float, float]] = []
     by_section: dict[str, list[tuple[float, float]]] = {"current": [], "noncurrent": []}
+    movements = False
     for raw in text.splitlines():
         line = _unspace(raw.strip())
         if not line or _SEPARATOR_ONLY.match(line):
             continue
+        if _MOVEMENT_START.match(line):
+            movements = True
+        elif movements and _MOVEMENT_END.match(line):
+            movements = False
         sec = _SECTION_TOTAL.match(line)
         if sec and len(_line_numbers(line[sec.end():])) >= 2:
             by_section["current" if sec.group(1).lower() == "current" else "noncurrent"].extend(pending)
             pending = []
         for field, rx in _ITEM_RES:
             if field in items or not rx.match(line):
+                continue
+            if movements and field in _MOVEMENT_FIELDS:
                 continue
             nums = _line_numbers(line[rx.match(line).end():])
             figures = _NUM.findall(line[rx.match(line).end():])
@@ -203,6 +217,34 @@ def parse_statement_text(text: str) -> dict:
             items[field] = {"current": sum(abs(c) for c, _ in parts), "prior": sum(abs(p) for _, p in parts),
                             "line": f"borrowings in {'current' if section == 'current' else 'non-current'} liabilities"}
     return {"period": period, "unit": unit, "multiplier": mult, "items": items}
+
+
+_NONNEGATIVE_BALANCES = ("ppe", "inventory", "receivables", "payables", "total_assets", "total_liabilities",
+                         "total_debt", "lease_liabilities", "right_of_use")
+
+
+def drop_inconsistent_balance(items: dict, tolerance: float = 0.05) -> list[str]:
+    """Remove balance sheet lines that cannot be right, and say which. A balance line with a negative sign is a
+    movement read as a balance; assets, liabilities and equity that break the identity in either column mean the
+    layout was misread, and a wrong balance sheet is worse than a missing one. Returns the fields removed."""
+    removed: list[str] = []
+    for f in _NONNEGATIVE_BALANCES:
+        it = items.get(f)
+        if it and ((it.get("current") or 0) < 0 or (it.get("prior") or 0) < 0):
+            items.pop(f); removed.append(f)
+    ta, tl, te = (items.get(k) for k in ("total_assets", "total_liabilities", "total_equity"))
+    if ta and tl and te:
+        for col in ("current", "prior"):
+            gap = abs(ta[col] - tl[col] - te[col])
+            if gap > tolerance * abs(ta[col]) and abs(te[col] - 0) < abs(ta[col]):
+                for k in ("total_assets", "total_liabilities", "total_equity"):
+                    if k in items:
+                        items.pop(k); removed.append(k)
+                break
+    elif ta and tl and any(tl[c] > ta[c] for c in ("current", "prior")):
+        for k in ("total_assets", "total_liabilities"):
+            items.pop(k, None); removed.append(k)
+    return removed
 
 
 def verify(items: dict, tolerance: float = 0.01) -> list[dict]:
@@ -397,6 +439,7 @@ def statement_from_bytes(data: bytes, url: str) -> Optional[dict]:
     parsed = parse_statement_text(rows + "\n" + text if rows else text)
     if len(parsed["items"]) < 2:
         return None
+    parsed["dropped"] = drop_inconsistent_balance(parsed["items"])
     parsed["checks"] = verify(parsed["items"])
     parsed["verified"] = bool(parsed["checks"]) and all(c["passed"] for c in parsed["checks"])
     parsed["status"] = item_status(parsed["items"], parsed["checks"])

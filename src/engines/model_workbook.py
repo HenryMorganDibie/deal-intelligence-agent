@@ -638,7 +638,8 @@ def _monte_carlo(s: Sheet, out: dict) -> None:
     s.set(1, 1, "Monte Carlo simulation", "title")
     sp = mc["spec"]
     s.set(2, 1, f"{mc['valid']} valid runs of {mc['runs']}; growth sd {sp['growth_sd']:.1%}, margin sd {sp['margin_sd']:.1%}, "
-                f"WACC sd {sp['wacc_sd']:.1%}, terminal growth sd {sp['terminal_sd']:.2%}; seed {sp['seed']}", "note")
+                f"WACC sd {sp['wacc_sd']:.1%}, terminal growth sd {sp['terminal_sd']:.2%}; seed {sp['seed']}; "
+                f"{'independent shocks' if sp.get('independent') else 'correlated shocks (growth and margin ' + format(sp['correlation']['growth_margin'], '+.2f') + ', growth and WACC ' + format(sp['correlation']['growth_wacc'], '+.2f') + ')'}", "note")
     r = 4
     for k, v in (("Mean", mc["mean"]), ("Standard deviation", mc["sd"])):
         s.set(r, 1, k)

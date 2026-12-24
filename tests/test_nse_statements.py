@@ -196,3 +196,32 @@ def test_engine_interest_matches_the_tranches_exactly():
 def test_bad_tranches_are_ignored():
     assert ds.tranches([{"amount": -5, "rate": 0.1, "maturity_years": 2}, {"amount": 5, "rate": 2, "maturity_years": 2},
                         {"amount": 5, "rate": 0.1, "maturity_years": 0}, "x"]) == []
+
+
+def test_working_capital_movements_in_a_cash_flow_statement_are_not_read_as_balances():
+    from src.engines import financials as f
+    text = "\n".join([
+        "Revenue 1,000,000 900,000",
+        "Basic and diluted earnings per share (EPS) 2.39 1.74",
+        "Changes in:",
+        "Inventories 32.2.1 (88,406) (275,135)",
+        "Trade and other receivables 32.2.2 (109,043) (46,762)",
+        "Trade and other payables 32.2.3 (57,585) 372,322",
+        "Income tax paid (159,584) (174,458)",
+        "Net cash generated from operating activities 1,710,762 821,184",
+    ])
+    items = f.parse_statement_text(text)["items"]
+    assert "receivables" not in items and "inventory" not in items and "payables" not in items
+    assert items["eps"]["current"] == 2.39
+
+
+def test_balance_lines_that_break_the_accounting_identity_are_dropped():
+    from src.engines import financials as f
+    items = {"total_assets": {"current": 5000.0, "prior": 3200.0}, "total_liabilities": {"current": 2400.0, "prior": 4200.0},
+             "total_equity": {"current": -89.0, "prior": -137.0}, "ppe": {"current": -320.0, "prior": -65.0},
+             "revenue": {"current": 100.0, "prior": 90.0}}
+    removed = f.drop_inconsistent_balance(items)
+    assert set(removed) >= {"ppe", "total_assets", "total_liabilities", "total_equity"} and "revenue" in items
+    good = {"total_assets": {"current": 500.0, "prior": 450.0}, "total_liabilities": {"current": 300.0, "prior": 280.0},
+            "total_equity": {"current": 200.0, "prior": 170.0}}
+    assert f.drop_inconsistent_balance(good) == [] and len(good) == 3

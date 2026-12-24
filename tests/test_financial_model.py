@@ -171,7 +171,7 @@ def test_scenarios_are_probability_weighted():
     assert [r["name"] for r in sc["rows"]] == ["Bear", "Base", "Bull"]
     bear, base, bull = (r["per_share"] for r in sc["rows"])
     assert bear < base < bull
-    assert sc["weighted_per_share"] == pytest.approx(0.25 * bear + 0.5 * base + 0.25 * bull)
+    assert sc["weighted_per_share"] == pytest.approx(0.3 * bear + 0.4 * base + 0.3 * bull)
 
 
 def test_monte_carlo_is_reproducible_and_centred_on_the_base_case():
@@ -347,3 +347,112 @@ def test_api_seed_route(monkeypatch):
     assert body["inputs"]["historicals"][-1]["revenue"] == 1000.0
     assert body["inputs"]["drivers"]["revenue_growth"][0] == pytest.approx(0.25)
     assert math.isclose(body["inputs"]["capital"]["marginal_tax"], 0.30)
+
+
+# ── Correlated simulation, volatility based scenarios, and share derivation ──────
+
+def test_correlation_matrix_is_valid_and_the_cholesky_factor_reproduces_it():
+    mat = fm.correlation_matrix(fm.DEFAULT_CORRELATION)
+    low = fm.cholesky(mat)
+    for i in range(4):
+        for j in range(4):
+            assert sum(low[i][k] * low[j][k] for k in range(4)) == pytest.approx(mat[i][j], abs=1e-9)
+
+
+def test_inconsistent_correlations_are_refused():
+    raw = rich()
+    raw["monte_carlo"] = {"runs": 50, "correlation": {"growth_margin": 0.9, "growth_wacc": -0.9, "margin_wacc": 0.9}}
+    with pytest.raises(fm.ModelError, match="correlation"):
+        fm.build(raw)
+
+
+def test_correlated_and_independent_runs_differ_and_both_are_reported():
+    raw = rich()
+    raw["monte_carlo"] = {"runs": 1000}
+    cor = fm.build(raw)["monte_carlo"]
+    raw["monte_carlo"] = {"runs": 1000, "independent": True}
+    ind = fm.build(raw)["monte_carlo"]
+    assert cor["correlated"] is True and ind["correlated"] is False
+    assert cor["comparison"]["label"] == "Independent" and ind["comparison"]["label"] == "Correlated"
+    # The comparison column of one run is the same simulation as the main column of the other.
+    assert cor["comparison"]["mean"] == pytest.approx(ind["mean"], rel=1e-9)
+    assert cor["comparison"]["sd"] == pytest.approx(ind["sd"], rel=1e-9)
+    assert cor["sd"] != pytest.approx(ind["sd"], rel=1e-6)
+
+
+def test_independent_with_zero_correlations_matches_the_independent_simulation():
+    raw = rich()
+    raw["monte_carlo"] = {"runs": 300, "independent": True}
+    a = fm.build(raw)["monte_carlo"]
+    raw["monte_carlo"] = {"runs": 300, "correlation": {k: 0.0 for k in fm.DEFAULT_CORRELATION}}
+    b = fm.build(raw)["monte_carlo"]
+    assert a["mean"] == pytest.approx(b["mean"], rel=1e-9) and a["sd"] == pytest.approx(b["sd"], rel=1e-9)
+
+
+def test_default_scenarios_sit_at_the_10th_and_90th_percentiles_of_the_simulation_spreads():
+    raw = rich()
+    raw["monte_carlo"] = {"runs": 0, "growth_sd": 0.05, "margin_sd": 0.01, "wacc_sd": 0.02}
+    rows = {r["name"]: r for r in fm.build(raw)["scenarios"]["rows"]}
+    assert rows["Bear"]["growth_shift"] == pytest.approx(-1.2816 * 0.05, abs=1e-4)
+    assert rows["Bull"]["margin_shift"] == pytest.approx(1.2816 * 0.01, abs=1e-4)
+    assert rows["Bear"]["wacc_shift"] == pytest.approx(1.2816 * 0.02, abs=1e-4)
+    assert [rows[n]["probability"] for n in ("Bear", "Base", "Bull")] == [0.3, 0.4, 0.3]
+
+
+def _hist_profile(years, eps=None):
+    annual = {f"{y}-12-31": {"revenue": r, "operating_profit": r * 0.2, "profit_after_tax": r * 0.1, "income_tax": r * 0.04,
+                             "profit_before_tax": r * 0.14, "total_equity": r, "cash": r * 0.1}
+              for y, r in years.items()}
+    if eps:
+        annual[f"{max(years)}-12-31"]["eps"] = eps
+    return {"name": "Hist Co", "market": {"price": 10.0}, "financials": {"source": "test", "currency": "KES",
+            "period": {"end": f"{max(years)}-12-31", "months": 12}, "annual": annual}}
+
+
+def test_seed_measures_spreads_from_four_years_and_flags_defaults_for_fewer():
+    coe = {"country": "KE", "risk_free_usd": 0.042, "mature_equity_premium": 0.046, "country_premium": 0.06,
+           "local_inflation": 0.05, "us_inflation": 0.025}
+    four = fm.seed_from_profile(_hist_profile({2022: 100.0, 2023: 130.0, 2024: 140.0, 2025: 180.0}), coe, [])
+    assert four["inputs"]["monte_carlo"]["growth_sd"] not in (0.03, 0.0)
+    assert "monte_carlo_spreads" not in four["placeholders"] or "margin" in str(four["notes"])
+    two = fm.seed_from_profile(_hist_profile({2024: 100.0, 2025: 130.0}), coe, [])
+    assert two["inputs"]["monte_carlo"]["growth_sd"] == 0.03 and "monte_carlo_spreads" in two["placeholders"]
+    assert two["inputs"]["monte_carlo"]["wacc_sd"] == pytest.approx(0.015)          # a quarter of the 6% premium
+    assert [r["probability"] for r in two["inputs"]["scenarios"]] == [0.3, 0.4, 0.3]
+
+
+def test_seed_derives_shares_from_eps_when_no_share_count_is_given():
+    seeded = fm.seed_from_profile(_hist_profile({2024: 100.0, 2025: 130.0}, eps=0.5), None, [])
+    shares = seeded["inputs"]["bridge"]["shares_basic"]
+    assert shares == round(130.0 * 0.1 / 0.5)
+    assert any("derived from earnings per share" in n for n in seeded["notes"])
+    none = fm.seed_from_profile(_hist_profile({2024: 100.0, 2025: 130.0}), None, [])
+    assert none["inputs"]["bridge"]["shares_basic"] is None and "shares_basic" in none["placeholders"]
+
+
+def test_terminal_growth_follows_local_inflation_instead_of_a_fixed_ceiling():
+    coe = {"country": "NG", "risk_free_usd": 0.043, "mature_equity_premium": 0.045, "country_premium": 0.079,
+           "local_inflation": 0.23, "us_inflation": 0.027}
+    profile = _hist_profile({2024: 100.0, 2025: 130.0})
+    seeded = fm.seed_from_profile(profile, coe, [])
+    expected = fm.to_local(0.043, 0.23, 0.027) - 0.01
+    assert seeded["inputs"]["terminal"]["growth"] == pytest.approx(expected, abs=1e-4) and expected > 0.08
+
+
+def test_a_minority_line_that_is_a_profit_attribution_is_not_deducted_in_the_bridge():
+    profile = _hist_profile({2024: 100.0, 2025: 130.0})
+    for items in profile["financials"]["annual"].values():
+        items.update({"total_assets": 500.0, "total_liabilities": 300.0, "total_equity": 200.0, "minority_interest": -20.0})
+    seeded = fm.seed_from_profile(profile, None, [])
+    assert "minority_interest" not in seeded["inputs"]["bridge"]
+    assert any("profit attributed to minorities" in n for n in seeded["notes"])
+    assert all(v["minority_interest"] == 0 for v in seeded["inputs"]["historicals_reported"].values())
+
+
+def test_derived_shares_use_profit_attributable_to_owners_when_the_minority_line_is_a_loss_share():
+    profile = _hist_profile({2024: 100.0, 2025: 130.0}, eps=0.6)
+    for items in profile["financials"]["annual"].values():
+        items.update({"total_assets": 500.0, "total_liabilities": 300.0, "total_equity": 200.0, "minority_interest": -20.0})
+    profile["financials"]["annual"]["2025-12-31"].update({"profit_after_tax": 13.0, "eps": 0.6})
+    seeded = fm.seed_from_profile(profile, None, [])
+    assert seeded["inputs"]["bridge"]["shares_basic"] == round((13.0 + 20.0) / 0.6)

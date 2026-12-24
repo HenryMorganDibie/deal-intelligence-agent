@@ -15,6 +15,17 @@ export type HistYear = { year: number } & Partial<Record<HistKey, number>>;
 export type Multiples = { name: string; ev_ebitda?: number | null; ev_sales?: number | null; pe?: number | null; pb?: number | null };
 export type ScenarioInput = { name: string; probability: number; growth_shift: number; margin_shift: number; wacc_shift: number };
 
+export type CorrelationKey = "growth_margin" | "growth_wacc" | "margin_wacc" | "growth_terminal" | "margin_terminal" | "wacc_terminal";
+/** The correlations between the simulation's shocks. A few annual observations cannot estimate them, so they are stated
+ * judgements, and every one can be edited. They mirror DEFAULT_CORRELATION in the engine. */
+export const DEFAULT_CORRELATION: Record<CorrelationKey, number> = {
+  growth_margin: 0.4, growth_wacc: -0.3, margin_wacc: -0.2, growth_terminal: 0.3, margin_terminal: 0.1, wacc_terminal: 0.4,
+};
+export const CORRELATION_LABELS: [CorrelationKey, string][] = [
+  ["growth_margin", "Growth and margin"], ["growth_wacc", "Growth and WACC"], ["margin_wacc", "Margin and WACC"],
+  ["growth_terminal", "Growth and terminal growth"], ["margin_terminal", "Margin and terminal growth"], ["wacc_terminal", "WACC and terminal growth"],
+];
+
 export type ModelInputs = {
   company: string;
   currency: string;
@@ -38,7 +49,8 @@ export type ModelInputs = {
     options?: { count: number; strike: number }[];
   };
   scenarios: ScenarioInput[];
-  monte_carlo: { runs: number; seed: number; growth_sd: number; margin_sd: number; wacc_sd: number; terminal_sd: number };
+  monte_carlo: { runs: number; seed: number; growth_sd: number; margin_sd: number; wacc_sd: number; terminal_sd: number;
+    correlation: Record<CorrelationKey, number>; independent: boolean };
   comps: Multiples[];
   precedents: Multiples[];
   /** Where each assumption came from (seeded models fill this; the register shows it). */
@@ -104,6 +116,7 @@ export type ModelOutput = {
   };
   scenarios: { rows: (ScenarioInput & { wacc: Num; enterprise_value: Num; per_share: Num; revenue_final: Num; ebitda_margin_final: Num })[]; probability_total: number; weighted_per_share: Num };
   monte_carlo: null | { runs: number; valid: number; failed: number; mean?: number; sd?: number; percentiles?: Record<string, number>;
+    correlated?: boolean; comparison?: null | { label: string; mean: number; sd: number; p5: number; p50: number; p95: number };
     probability_above_price?: Num; histogram?: { start: number; width: number; counts: number[] } };
   relative: {
     net_claims: number; metric_basis?: string;
@@ -258,7 +271,8 @@ export function exampleInputs(today = new Date()): ModelInputs {
       { name: "Base", probability: 0.5, growth_shift: 0, margin_shift: 0, wacc_shift: 0 },
       { name: "Bull", probability: 0.25, growth_shift: 0.04, margin_shift: 0.03, wacc_shift: -0.01 },
     ],
-    monte_carlo: { runs: 1000, seed: 7, growth_sd: 0.03, margin_sd: 0.02, wacc_sd: 0.01, terminal_sd: 0.005 },
+    monte_carlo: { runs: 1000, seed: 7, growth_sd: 0.03, margin_sd: 0.02, wacc_sd: 0.01, terminal_sd: 0.005,
+      correlation: { ...DEFAULT_CORRELATION }, independent: false },
     comps: [
       { name: "Peer A", ev_ebitda: 4.8, pe: 7.5, pb: 1.3 }, { name: "Peer B", ev_ebitda: 6.2, pe: 9.8, pb: 1.9 },
       { name: "Peer C", ev_ebitda: 5.5, pe: 8.6, pb: 1.5 }, { name: "Peer D", ev_ebitda: 7.1, pe: 11.2, pb: 2.2 },
@@ -291,7 +305,7 @@ export function completeInputs(raw: Partial<ModelInputs>): ModelInputs {
     terminal: { ...ex.terminal, ...(raw.terminal || {}) },
     bridge: { ...ex.bridge, cash: null, debt: null, leases: 0, ...(raw.bridge || {}) },
     scenarios: raw.scenarios?.length ? raw.scenarios : ex.scenarios,
-    monte_carlo: { ...ex.monte_carlo, ...(raw.monte_carlo || {}) },
+    monte_carlo: { ...ex.monte_carlo, ...(raw.monte_carlo || {}), correlation: { ...DEFAULT_CORRELATION, ...(raw.monte_carlo?.correlation || {}) } },
     comps: raw.comps ?? [], precedents: raw.precedents ?? [],
     lbo: raw.lbo === undefined ? { ...ex.lbo!, enabled: false } : raw.lbo,
     bank: raw.bank ?? null,

@@ -8,7 +8,7 @@ import { ProBadge, SeePlansLink } from "../../../../components/app/PlanLinks";
 import { ApiError } from "../../../../lib/api";
 import { get, post, postFile } from "../../../../lib/market";
 import {
-  DRIVERS, HIST_ROWS, MULTIPLE_NAMES, SCALES, amount, autoScale, completeInputs, exampleInputs, fade, mult, pct, perShare,
+  CORRELATION_LABELS, DRIVERS, HIST_ROWS, MULTIPLE_NAMES, SCALES, amount, autoScale, completeInputs, exampleInputs, fade, mult, pct, perShare,
   resizeDrivers, type DriverKey, type HistKey, type ModelInputs, type ModelOutput, type Multiples, type ProjYear, type RegisterRow,
   type Tranche,
 } from "../../../../lib/financial-model";
@@ -449,7 +449,7 @@ function Assumptions({ m, update, div }: { m: ModelInputs; update: (fn: (m: Mode
               </tr>))}</tbody>
           </table>
         </Panel>
-        <Panel title="Monte Carlo simulation" hint="Normal shocks to growth, margin, WACC and terminal growth; a fixed seed makes runs repeatable.">
+        <Panel title="Monte Carlo simulation" hint="Correlated normal shocks to growth, margin, WACC and terminal growth; a fixed seed makes runs repeatable. Bear and bull in the scenarios use the same spreads.">
           <div className="grid gap-3 sm:grid-cols-3">
             <Labeled label="Runs"><NumInput label="Runs" value={m.monte_carlo.runs} onChange={(v) => update((x) => ({ ...x, monte_carlo: { ...x.monte_carlo, runs: Math.round(v ?? 0) } }))} /></Labeled>
             <Labeled label="Growth sd (%)"><NumInput label="Growth sd" value={m.monte_carlo.growth_sd} scale={100} onChange={(v) => update((x) => ({ ...x, monte_carlo: { ...x.monte_carlo, growth_sd: v ?? 0 } }))} /></Labeled>
@@ -458,6 +458,18 @@ function Assumptions({ m, update, div }: { m: ModelInputs; update: (fn: (m: Mode
             <Labeled label="Terminal growth sd (%)"><NumInput label="Terminal sd" value={m.monte_carlo.terminal_sd} scale={100} onChange={(v) => update((x) => ({ ...x, monte_carlo: { ...x.monte_carlo, terminal_sd: v ?? 0 } }))} /></Labeled>
             <Labeled label="Seed"><NumInput label="Seed" value={m.monte_carlo.seed} onChange={(v) => update((x) => ({ ...x, monte_carlo: { ...x.monte_carlo, seed: Math.round(v ?? 0) } }))} /></Labeled>
           </div>
+          <p className="mt-4 text-xs text-[color:var(--muted)]">Correlations between the shocks (-0.95 to 0.95). A few annual observations cannot estimate these, so they are stated judgements: edit them to your view.</p>
+          <div className="mt-2 grid gap-3 sm:grid-cols-3">
+            {CORRELATION_LABELS.map(([key, label]) => (
+              <Labeled key={key} label={label}>
+                <NumInput label={`Correlation ${label}`} value={m.monte_carlo.correlation[key]} onChange={(v) => update((x) => ({ ...x, monte_carlo: { ...x.monte_carlo, correlation: { ...x.monte_carlo.correlation, [key]: Math.max(-0.95, Math.min(0.95, v ?? 0)) } } }))} />
+              </Labeled>
+            ))}
+          </div>
+          <label className="mt-3 flex items-center gap-2 text-xs text-[color:var(--muted)]">
+            <input type="checkbox" checked={m.monte_carlo.independent} onChange={(e) => update((x) => ({ ...x, monte_carlo: { ...x.monte_carlo, independent: e.target.checked } }))} />
+            Run with independent shocks (ignore the correlations)
+          </label>
         </Panel>
       </div>
     </div>
@@ -679,6 +691,13 @@ function Risk({ out, price }: { out: ModelOutput; price: number | null }) {
                 Mean {perShare(mc.mean)}, 95th percentile {perShare(mc.percentiles["95"])}.
                 {mc.probability_above_price != null && ` Probability the value exceeds the share price: ${pct(mc.probability_above_price, 0)}.`}
               </p>
+              {mc.comparison && (
+                <p className="mt-1 text-[0.75rem] text-[color:var(--muted)]">
+                  {mc.correlated ? "Shocks are correlated. " : "Shocks are independent. "}
+                  {mc.comparison.label} shocks, same seed: mean {perShare(mc.comparison.mean)}, 5th to 95th percentile {perShare(mc.comparison.p5)} to {perShare(mc.comparison.p95)}
+                  (this run: {perShare(mc.percentiles["5"])} to {perShare(mc.percentiles["95"])}).
+                </p>
+              )}
             </>
           ) : <p className="text-sm text-[color:var(--muted)]">Set runs above zero to simulate.</p>}
         </Panel>

@@ -34,6 +34,60 @@ MAX_YEARS = 10
 MIN_YEARS = 3
 MC_MAX_RUNS = 5000
 
+# The four things the simulation shocks, in the order of the correlation matrix.
+MC_VARS = ("growth", "margin", "wacc", "terminal")
+# Correlations between the shocks. A few annual observations cannot estimate these, so they are stated judgements and
+# every one can be edited: growth and margin move together (operating leverage); a downturn in growth and margin comes
+# with a higher country risk and discount rate; a higher discount rate and higher terminal growth share an inflation
+# driver; terminal growth leans on near-term growth.
+DEFAULT_CORRELATION = {"growth_margin": 0.4, "growth_wacc": -0.3, "margin_wacc": -0.2,
+                       "growth_terminal": 0.3, "margin_terminal": 0.1, "wacc_terminal": 0.4}
+# Bear and bull sit at the 10th and 90th percentiles of the same spreads the simulation uses, weighted 30/40/30
+# (Swanson's rule, the standard three-point approximation of a normal distribution).
+SWANSON_Z = 1.2816
+SWANSON_WEIGHTS = (0.3, 0.4, 0.3)
+
+
+def correlation_matrix(corr: dict) -> list[list[float]]:
+    """The 4x4 matrix in MC_VARS order from the pairwise values."""
+    n = len(MC_VARS)
+    mat = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for a in range(n):
+        for b in range(a + 1, n):
+            v = float(corr.get(f"{MC_VARS[a]}_{MC_VARS[b]}", 0.0))
+            mat[a][b] = mat[b][a] = v
+    return mat
+
+
+def cholesky(mat: list[list[float]]) -> list[list[float]]:
+    """Lower triangular L with L x L-transpose equal to mat; ModelError when mat is not a valid correlation matrix."""
+    n = len(mat)
+    low = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1):
+            acc = mat[i][j] - sum(low[i][k] * low[j][k] for k in range(j))
+            if i == j:
+                if acc <= 1e-9:
+                    raise ModelError("The simulation correlations are not consistent with each other (they do not form "
+                                     "a valid correlation matrix). Reduce the largest ones.")
+                low[i][j] = math.sqrt(acc)
+            else:
+                low[i][j] = acc / low[j][j]
+    return low
+
+
+def swanson_scenarios(mc: dict) -> list[dict]:
+    """Bear, base and bull set from the simulation's own spreads: the 10th and 90th percentiles, weighted 30/40/30."""
+    z = SWANSON_Z
+    r = lambda x: round(x, 4)   # noqa: E731
+    return [
+        {"name": "Bear", "probability": SWANSON_WEIGHTS[0], "growth_shift": r(-z * mc["growth_sd"]),
+         "margin_shift": r(-z * mc["margin_sd"]), "wacc_shift": r(z * mc["wacc_sd"])},
+        {"name": "Base", "probability": SWANSON_WEIGHTS[1], "growth_shift": 0, "margin_shift": 0, "wacc_shift": 0},
+        {"name": "Bull", "probability": SWANSON_WEIGHTS[2], "growth_shift": r(z * mc["growth_sd"]),
+         "margin_shift": r(z * mc["margin_sd"]), "wacc_shift": r(-z * mc["wacc_sd"])},
+    ]
+
 # Synthetic rating from interest cover (EBIT / interest), with the default spread over the risk-free rate. Damodaran's
 # table for large non-financial firms (approximate, January 2026); used only when no pre-tax cost of debt is given.
 SYNTHETIC_RATINGS: tuple[tuple[float, str, float], ...] = (
@@ -298,19 +352,6 @@ def normalise(raw: dict) -> dict:
     except ValueError:
         raise ModelError("base_period_end must be YYYY-MM-DD") from None
 
-    scen = []
-    for s in (raw.get("scenarios") or [
-        {"name": "Bear", "probability": 0.25, "growth_shift": -0.04, "margin_shift": -0.03, "wacc_shift": 0.01},
-        {"name": "Base", "probability": 0.5, "growth_shift": 0, "margin_shift": 0, "wacc_shift": 0},
-        {"name": "Bull", "probability": 0.25, "growth_shift": 0.04, "margin_shift": 0.03, "wacc_shift": -0.01},
-    ])[:6]:
-        if isinstance(s, dict):
-            scen.append({"name": str(s.get("name") or "Scenario")[:30],
-                         "probability": _num(s.get("probability"), "scenario probability", 0, 1, 0.0),
-                         "growth_shift": _num(s.get("growth_shift"), "scenario growth shift", -0.5, 0.5, 0.0),
-                         "margin_shift": _num(s.get("margin_shift"), "scenario margin shift", -0.5, 0.5, 0.0),
-                         "wacc_shift": _num(s.get("wacc_shift"), "scenario WACC shift", -0.2, 0.2, 0.0)})
-
     mc_raw = raw.get("monte_carlo") or {}
     mc = {"runs": int(_num(mc_raw.get("runs"), "Monte Carlo runs", 0, MC_MAX_RUNS, 1000)),
           "seed": int(_num(mc_raw.get("seed"), "Monte Carlo seed", 0, 2**31, 7)),
@@ -318,6 +359,20 @@ def normalise(raw: dict) -> dict:
           "margin_sd": _num(mc_raw.get("margin_sd"), "margin standard deviation", 0, 0.5, 0.02),
           "wacc_sd": _num(mc_raw.get("wacc_sd"), "WACC standard deviation", 0, 0.2, 0.01),
           "terminal_sd": _num(mc_raw.get("terminal_sd"), "terminal growth standard deviation", 0, 0.1, 0.005)}
+    cor_raw = mc_raw.get("correlation") if isinstance(mc_raw.get("correlation"), dict) else {}
+    mc["correlation"] = {k: _num(cor_raw.get(k), f"correlation {k.replace('_', ' and ')}", -0.95, 0.95, d)
+                         for k, d in DEFAULT_CORRELATION.items()}
+    mc["independent"] = bool(mc_raw.get("independent"))
+    cholesky(correlation_matrix(mc["correlation"]))          # refuses a set that cannot all hold at once
+
+    scen = []
+    for s in (raw.get("scenarios") or swanson_scenarios(mc))[:6]:
+        if isinstance(s, dict):
+            scen.append({"name": str(s.get("name") or "Scenario")[:30],
+                         "probability": _num(s.get("probability"), "scenario probability", 0, 1, 0.0),
+                         "growth_shift": _num(s.get("growth_shift"), "scenario growth shift", -0.5, 0.5, 0.0),
+                         "margin_shift": _num(s.get("margin_shift"), "scenario margin shift", -0.5, 0.5, 0.0),
+                         "wacc_shift": _num(s.get("wacc_shift"), "scenario WACC shift", -0.2, 0.2, 0.0)})
 
     def multiples(rows: Any, keys: tuple[str, ...]) -> list[dict]:
         out = []
@@ -694,22 +749,21 @@ def scenarios(m: dict) -> dict:
     return {"rows": rows, "probability_total": total_p, "weighted_per_share": weighted}
 
 
-def monte_carlo(m: dict) -> Optional[dict]:
+def _simulate(m: dict, runs: int, chol: list[list[float]], seed: int) -> tuple[list[float], int]:
+    """Values per share from correlated shocks: independent standard normals, mixed by the Cholesky factor of the
+    correlation matrix, then scaled by each variable's standard deviation."""
     spec = m["monte_carlo"]
-    if spec["runs"] <= 0:
-        return None
-    rng = random.Random(spec["seed"])
+    sds = (spec["growth_sd"], spec["margin_sd"], spec["wacc_sd"], spec["terminal_sd"])
+    rng = random.Random(seed)
+    base_w = cost_of_capital(m, project(m))["wacc"]
     values: list[float] = []
     failed = 0
-    base_w = None
-    for _ in range(spec["runs"]):
-        gs = rng.gauss(0, spec["growth_sd"])
-        ms = rng.gauss(0, spec["margin_sd"])
-        ws = rng.gauss(0, spec["wacc_sd"])
-        ts = rng.gauss(0, spec["terminal_sd"])
+    n = len(sds)
+    for _ in range(runs):
+        z = [rng.gauss(0, 1) for _ in range(n)]
+        shock = [sds[i] * sum(chol[i][j] * z[j] for j in range(i + 1)) for i in range(n)]
+        gs, ms, ws, ts = shock
         p = project(m, gs, ms)
-        if base_w is None:
-            base_w = cost_of_capital(m, project(m))["wacc"]
         w = base_w + ws
         g = min(m["terminal"]["growth"] + ts, w - 0.01)
         if w <= 0.01:
@@ -720,6 +774,16 @@ def monte_carlo(m: dict) -> Optional[dict]:
             failed += 1
             continue
         values.append(ps)
+    return values, failed
+
+
+def monte_carlo(m: dict) -> Optional[dict]:
+    spec = m["monte_carlo"]
+    if spec["runs"] <= 0:
+        return None
+    ident = [[1.0 if i == j else 0.0 for j in range(len(MC_VARS))] for i in range(len(MC_VARS))]
+    matrix = ident if spec["independent"] else correlation_matrix(spec["correlation"])
+    values, failed = _simulate(m, spec["runs"], cholesky(matrix), spec["seed"])
     if not values:
         return {"runs": spec["runs"], "valid": 0, "failed": failed}
     mean = sum(values) / len(values)
@@ -732,10 +796,20 @@ def monte_carlo(m: dict) -> Optional[dict]:
         if lo <= v <= hi:
             counts[min(bins - 1, int((v - lo) / width))] += 1
     price = m["bridge"]["price"]
+    # The same simulation with independent shocks, so the effect of the correlations is visible on every run.
+    other_matrix = correlation_matrix(spec["correlation"]) if spec["independent"] else ident
+    ov, _ = _simulate(m, min(spec["runs"], 1000), cholesky(other_matrix), spec["seed"])
+    comparison = None
+    if ov:
+        om = sum(ov) / len(ov)
+        comparison = {"label": "Correlated" if spec["independent"] else "Independent", "mean": om,
+                      "sd": math.sqrt(sum((v - om) ** 2 for v in ov) / max(1, len(ov) - 1)),
+                      "p5": _pct(ov, 0.05), "p50": _pct(ov, 0.5), "p95": _pct(ov, 0.95)}
     return {"runs": spec["runs"], "valid": len(values), "failed": failed, "mean": mean, "sd": sd,
             "percentiles": {str(q): _pct(values, q / 100) for q in (5, 10, 25, 50, 75, 90, 95)},
             "probability_above_price": (sum(1 for v in values if v > price) / len(values)) if price else None,
-            "histogram": {"start": lo, "width": width, "counts": counts}, "spec": spec}
+            "histogram": {"start": lo, "width": width, "counts": counts}, "spec": spec,
+            "correlated": not spec["independent"], "comparison": comparison}
 
 
 def relative_valuation(m: dict, proj: dict) -> dict:
@@ -1079,7 +1153,7 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
             if isinstance(v, (int, float)) and math.isfinite(v) and dst not in row:
                 row[dst] = abs(v) if dst in _POSITIVE else v
         for k in ("total_assets", "total_liabilities", "gross_profit", "operating_profit", "ebitda", "profit_before_tax",
-                  "minority_interest", "shares", "lease_liabilities", "debt_current", "debt_noncurrent"):
+                  "minority_interest", "shares", "lease_liabilities", "debt_current", "debt_noncurrent", "eps"):
             v = items.get(k)
             if isinstance(v, (int, float)) and math.isfinite(v):
                 row.setdefault(f"_{k}", v)
@@ -1102,6 +1176,7 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
 
     estimated: dict[int, list[str]] = {}
     reported: dict[int, dict] = {}
+    minority_in_equity = False
     for h in hist:
         rev, est = h["revenue"], estimated.setdefault(h["year"], [])
         # Tax as the statements' own difference where both profits are given: filings print the charge in brackets.
@@ -1117,6 +1192,13 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
         if ebit is not None:
             h["opex"] = max(0.0, rev - h.get("cogs", 0.0) - ebit - h.get("da", 0.0))
         ta, tl, te = h.get("_total_assets"), h.get("_total_liabilities"), h.get("equity")
+        # Total equity already includes minorities when assets equal liabilities plus equity. A "non-controlling
+        # interests" line in that case is the profit attributed to minorities, not a further claim on the balance sheet.
+        mi_line = h.get("_minority_interest")
+        if mi_line and None not in (ta, tl, te) and abs(ta - tl - te) < 0.25 * abs(mi_line):
+            h["_minority_interest"] = None
+            h["_minority_profit_share"] = mi_line         # still needed to turn profit into profit attributable to owners
+            minority_in_equity = True
         if te is None and ta is not None and tl is not None:
             h["equity"] = te = ta - tl
     # Working-capital days the company reported, averaged; the placeholder only where it reported none.
@@ -1218,7 +1300,9 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
     currency = (fin.get("currency") or "").upper()
     local = bool(coe) and currency not in ("", "USD") and infl is not None
     rf_local = to_local((coe or {}).get("risk_free_usd", 0.042), infl, (coe or {}).get("us_inflation", 0.025)) if local else (coe or {}).get("risk_free_usd", 0.042)
-    g_term = min(0.08, max(0.02, rf_local - 0.01)) if local else 0.025
+    # Terminal growth rides the same inflation as the discount rate. A fixed ceiling would discount naira cash flows
+    # at a rate that carries 23% inflation while growing them at 8%, which undervalues the company by construction.
+    g_term = max(0.02, rf_local - 0.01) if local else 0.025
     sector = ((profile.get("identity") or {}).get("sector") or (profile.get("identity") or {}).get("industry"))
     yrs = 5
     end_growth = max(g_term, min(cagr, g_term + 0.04))
@@ -1228,6 +1312,19 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
     shares = (profile.get("market") or {}).get("shares_outstanding") or base.get("_shares")
     if not shares and price and (profile.get("market") or {}).get("market_cap"):
         shares = profile["market"]["market_cap"] / price
+    shares_derived = False
+    if not shares:
+        # Neither the profile nor the exchange gives a share count: attributable profit over basic earnings per share.
+        eps_b, ni_b = base.get("_eps"), base.get("net_income")
+        nci_b = base.get("_minority_interest") or base.get("_minority_profit_share") or 0.0
+        if eps_b and eps_b > 0 and ni_b and ni_b - nci_b > 0:
+            shares = round((ni_b - nci_b) / eps_b)
+            shares_derived = True
+            assumptions["shares_basic"] = {"basis": "Derived from earnings per share", "source": source,
+                                           "detail": f"Profit attributable to owners {ni_b - nci_b:,.0f} over basic EPS {eps_b:g}; "
+                                                     "rounded EPS makes this approximate, so check the filing's share count"}
+        else:
+            assumptions["shares_basic"] = {"basis": "Placeholder", "detail": "No share count or earnings per share read: enter basic shares in the equity bridge"}
     peer_cap = ev.peer_capital(capital_peers or [], t_stat)
     if peer_cap and peer_cap["betas"] >= 3:
         beta_u = round(peer_cap["median_unlevered_beta"], 3)
@@ -1257,7 +1354,7 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
             assumptions[key] = {"basis": label, "source": coe.get("source") or "Country cost-of-equity build",
                                 "detail": f"{country or ''} cost of equity, as of {coe.get('as_of') or 'latest'}"}
     assumptions["terminal_growth"] = {"basis": "Risk-free rate in the model currency, less 1 point" if local else "Long-run dollar growth",
-                                      "detail": f"{g_term:.2%}, capped between 2% and 8%"}
+                                      "detail": f"{g_term:.2%}, floored at 2%; tied to the same inflation as the discount rate"}
 
     # Comparables: P/E and P/B from listed peers; EV/EBITDA and EV/Sales from peers with statements.
     comps = []
@@ -1323,6 +1420,29 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
     if ltm:
         notes.append(f"Trailing twelve months to {ltm['period_end']}: revenue {ltm['items']['revenue']:,.0f} ({ltm.get('basis')}).")
 
+    # Spreads for the simulation and the scenarios: the company's own dispersion where four years allow it.
+    import statistics
+    revs = [(h["year"], h["revenue"]) for h in hist]
+    g_obs = [b / a - 1 for (ya, a), (yb, b) in zip(revs, revs[1:]) if a > 0 and yb - ya == 1]
+    m_obs = [1 - (h.get("cogs", 0.0) + h["opex"]) / h["revenue"] for h in hist if "opex" in h and h["revenue"] > 0]
+
+    def spread(obs: list[float], default: float, floor: float, cap: float, need: int) -> tuple[float, bool]:
+        if len(obs) >= need:
+            return round(min(cap, max(floor, statistics.stdev(obs))), 4), True
+        return default, False
+    g_sd, g_meas = spread(g_obs, 0.03, 0.01, 0.15, 3)
+    m_sd, m_meas = spread(m_obs, 0.02, 0.005, 0.10, 4)
+    w_sd = round(max(0.005, 0.25 * (coe or {}).get("country_premium", 0.0)), 4)
+    mc_spec = {"runs": 1000, "seed": 7, "growth_sd": g_sd, "margin_sd": m_sd, "wacc_sd": w_sd, "terminal_sd": 0.005}
+    sd_defaults = [n for n, ok in (("growth", g_meas), ("margin", m_meas)) if not ok]
+    if sd_defaults:
+        assumptions["monte_carlo_spreads"] = {"basis": "Placeholder", "detail": f"Default {' and '.join(sd_defaults)} spread: "
+                                              f"{len(hist)} filed year(s) are too few to measure it (four are needed)"}
+    spread_note = (f"Simulation and scenario spreads: growth {g_sd:.1%} ({'measured from ' + str(len(g_obs)) + ' annual changes' if g_meas else 'default, history too short'}), "
+                   f"margin {m_sd:.1%} ({'measured from ' + str(len(m_obs)) + ' years' if m_meas else 'default, history too short'}), "
+                   f"WACC {w_sd:.1%} (a quarter of the country risk premium, minimum 0.5%), terminal growth 0.5%. "
+                   "Shocks are correlated (growth with margin +0.4, with WACC -0.3; all editable). Bear and bull are the 10th and "
+                   "90th percentiles of these spreads, weighted 30, 40 and 30.")
     placeholders = sorted(k for k, a in assumptions.items() if a.get("basis") == "Placeholder")
     notes.append(f"Historicals from {source}: {len(hist)} year(s), {hist[0]['year']} to {hist[-1]['year']}.")
     notes.append(f"Drivers are the company's own averages over {span_txt} where its statements give the lines; "
@@ -1330,6 +1450,19 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
     if placeholders:
         notes.append("Placeholders to replace: " + ", ".join(placeholders) + ".")
     notes.append(f"Unlevered beta {beta_u:.2f}: {assumptions['unlevered_beta']['basis']}.")
+    notes.append(spread_note)
+    if shares_derived:
+        notes.append("Basic shares were derived from earnings per share, not read from a share register: check the filing.")
+    if base.get("debt") is None and base.get("interest_expense"):
+        notes.append("Borrowings were not read from the statements: enter debt in the equity bridge before relying on the equity value.")
+        if "bridge_debt" not in assumptions:
+            placeholders = sorted(set(placeholders) | {"bridge_debt"})
+    if minority_in_equity and not base.get("_minority_interest"):
+        notes.append("The statements' only minority line is the profit attributed to minorities, and total equity already includes "
+                     "them, so no minority interest is deducted in the equity bridge: enter the balance sheet figure if you have it.")
+    elif base.get("_minority_interest"):
+        notes.append("Minority interest is the first line the statements name so, which is often the profit attributable to minorities: "
+                     "replace it with the balance sheet figure if they differ.")
     if ebitda_peers:
         notes.append(f"{len(ebitda_peers)} peer(s) have EV/EBITDA from their statements.")
     raw = {
@@ -1346,6 +1479,7 @@ def seed_from_profile(profile: dict, coe: Optional[dict], peers: list[dict], tod
                     "country_default_spread": round((coe or {}).get("country_premium", 0.0) / 1.4, 4),
                     "local_inflation": infl if local else None, "us_inflation": (coe or {}).get("us_inflation", 0.025)},
         "terminal": {"method": "gordon", "growth": round(g_term, 4), "ronic": None, "exit_multiple": exit_mult},
+        "monte_carlo": mc_spec, "scenarios": swanson_scenarios(mc_spec),
         "bridge": {"shares_basic": shares, "price": price, "cash": base.get("cash"), "debt": base.get("debt"),
                    **({"minority_interest": abs(base["_minority_interest"])} if base.get("_minority_interest") else {})},
         "comps": comps, "precedents": precedents, "capital_peers": capital_peers or [],
