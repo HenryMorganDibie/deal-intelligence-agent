@@ -1,6 +1,8 @@
 """Three kinds of record the project development register counted as financings and that are not: an arrears bond, a
 pool of blended capital and a ceiling per institution. The confirmation pass flags them from the article's own sentence and
 the review excludes them once that sentence is stored. Nothing is hand edited."""
+import pytest
+
 from src.engines import deal_confirm, deal_quality
 
 
@@ -57,7 +59,8 @@ def test_review_excludes_a_record_whose_confirmation_carries_the_sentence():
 
 def test_review_ignores_a_flag_with_no_sentence():
     flag = {"check": "refinancing_arrears", "quote": "", "detail": "x"}
-    out = deal_quality.review(_deal(confirmation={"status": "conflict", "flags": [flag]}))
+    out = deal_quality.review(_deal(headline="Acme Power raises N40bn in a bond to build a plant", target="Acme Power",
+                                    confirmation={"status": "conflict", "flags": [flag]}))
     assert not (out and out.get("excluded"))
 
 
@@ -116,3 +119,32 @@ def test_a_page_that_gives_the_amount_without_naming_the_company_is_still_compar
     out = _checked(_deal(), text)
     assert out["confirmation"]["status"] == "conflict"
     assert any(f["check"] == "target_not_named" for f in out["confirmation"]["flags"])
+
+
+# ---- the two platform records the project development report removed -------------------------------------------------
+def test_an_nbet_bond_headline_is_excluded_as_arrears_refinancing():
+    out = deal_quality.review({"headline": "NBET raises N501bn in first tranche of N4trn power sector bond",
+                               "deal_type": "debt_financing", "target": "NBET", "amount_usd": 3.3e8})
+    assert out and out["excluded"].startswith("reviewed:") and "arrears" in out["excluded"]
+
+
+def test_a_bond_headline_that_does_not_name_nbet_stands():
+    out = deal_quality.review({"headline": "Sun Power raises N40bn bond to build a 30 MW solar plant",
+                               "deal_type": "debt_financing", "target": "Sun Power", "amount_usd": 2.6e7})
+    assert not (out and out.get("excluded"))
+
+
+def test_a_pool_raised_for_a_theme_and_region_is_a_fund_raise_not_an_equity_round():
+    out = deal_quality.review({"headline": "In brief: Acumen raises $250m for solar energy in sub-Saharan Africa",
+                               "deal_type": "equity_funding", "target": "Acumen", "amount_usd": 2.5e8, "investors": []})
+    assert out and out.get("deal_type") == "fund_raise" and not out.get("excluded")
+
+
+@pytest.mark.parametrize("headline,extra", [
+    ("Sun King raises $50m Series C for solar in sub-Saharan Africa", {"investors": []}),
+    ("Sun King raises $50m for solar in sub-Saharan Africa", {"investors": ["Investor A"]}),
+    ("Sun King raises $50m for expansion in Kenya", {"investors": []}),
+])
+def test_a_company_round_is_not_reclassified_as_a_pool(headline, extra):
+    out = deal_quality.review({"headline": headline, "deal_type": "equity_funding", "target": "Sun King", "amount_usd": 5e7, **extra})
+    assert not (out and out.get("deal_type") == "fund_raise")

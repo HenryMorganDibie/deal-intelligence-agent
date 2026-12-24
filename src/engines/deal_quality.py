@@ -83,6 +83,16 @@ _OFFICIAL_INTEREST = re.compile(
 _COURT_JUDGEMENT = re.compile(r"(?i)\bjudg(?:e)?ments?\b\s+(?:against|over)\b|\bjudg(?:e)?ments?\b.{0,30}\bagainst\b")
 _ADVICE_TO_BORROW = re.compile(r"(?i)\b(?:urged|urges|advised|advises|encouraged|encourages)\s+(?:to|businesses\s+to|smes\s+to)\s+"
                                r"(?:secure|access|seek|obtain|borrow|raise|get|take)\b")
+# Bonds issued under Nigeria's power sector arrears programme ("NBET raises N501bn in first tranche of N4trn power sector
+# bond"): the issue is made to generation companies in settlement of what they are owed, so it refinances sector debt and
+# finances no asset. Read from the issuer's own reporting; the headline names NBET and a bond.
+_ARREARS_BOND = re.compile(r"(?i)\bnbet\b[^.;]{0,80}\bbonds?\b|\bbonds?\b[^.;]{0,80}\bnbet\b|"
+                           r"\bnigeria\s+bulk\s+electricity\b[^.;]{0,80}\bbonds?\b|\bpower\s+sector\s+debt\s+(?:reduction|clearance)\b")
+# "Acumen raises $250m for solar energy in sub-Saharan Africa": money raised for a theme across a region, with no
+# round wording and no named investor, is a pool to be deployed (a fund or initiative), not an equity round into a company.
+_POOLED_RAISE = re.compile(r"(?i)\braises?\s+(?:[$€£]|US\$)\s?[\d.,]+\s?(?:m|mn|million|b|bn|billion)\s+for\s+(?:[\w-]+\s+){1,4}"
+                           r"(?:in|across)\s+(?:sub-saharan\s+africa|(?:west|east|southern|north|central)\s+africa|africa)\b")
+_ROUND_WORDS = re.compile(r"(?i)\b(?:seed|pre-?seed|series\s+[a-z]|round|equity|stake|valuation|ipo|listing)\b")
 _HEDGE = re.compile(r"(?i)\b(?:hedge|hedging|currency\s+swap|cross[- ]currency\s+swap|interest[- ]rate\s+swap)\b")
 _COMMENTARY = re.compile(r"(?i)\b(?:claims?|alleges?|accuses?|slams?|denies|blasts)\b.{0,60}['‘’\"“”]|"
                          r"\bmust\s+be\s+judged\b|\bshould\s+be\s+judged\b|\bop-?ed\b|\bopinion\s*:")
@@ -266,6 +276,8 @@ def review(deal: dict) -> Optional[dict]:
     for f in ((deal.get("confirmation") or {}).get("flags") or []):
         if f.get("check") in _EXCLUDING_FLAGS and (f.get("quote") or "").strip():
             return _excluded(_EXCLUDING_FLAGS[f["check"]])
+    if _ARREARS_BOND.search(h) and dtype in ("debt_financing", "fund_raise", None):
+        return _excluded("a bond that settles sector arrears, refinancing and not new financing of an asset")
     if _COURT_JUDGEMENT.search(h) and dtype in ("debt_financing", "equity_funding", "fund_raise", None):
         return _excluded("a court judgement or debt recovery, not a financing")
     if _ADVICE_TO_BORROW.search(h) and not deal.get("investors") and not deal.get("buyer") \
@@ -389,6 +401,9 @@ def review(deal: dict) -> Optional[dict]:
         fix["deal_type"] = "ipo"                          # a bank listing its shares "raises", but it is not borrowing
     elif dtype == "equity_funding" and _FUND_CLOSE.search(h):
         fix["deal_type"] = "fund_raise"
+    elif dtype == "equity_funding" and _POOLED_RAISE.search(h) and not _ROUND_WORDS.search(h) \
+            and not (deal.get("investors") or []) and not buyer:
+        fix["deal_type"] = "fund_raise"                   # a pool raised for a theme and a region, not a company round
     elif dtype == "equity_funding" and _BANK_FINANCING.search(h) and (
             _FROM_BANK.search(h) or (buyer and _LENDER_NAME.search(buyer))):
         fix["deal_type"] = "debt_financing"
