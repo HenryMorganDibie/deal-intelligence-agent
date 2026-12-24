@@ -149,3 +149,25 @@ def test_a_policy_rate_alert_needs_a_real_change_or_a_dated_decision():
     # A page re-dated without a change of rate, and not a decision date, is not news.
     same = {"NG": {"name": "Nigeria", "policy": {"rate": 23.0, "previous": 23.0, "date": "2026-11-24", "recent": False}}}
     assert watch.country_signals(wl, same, "2026-11-24") == []
+
+
+def test_imf_window_follows_the_saved_edition_across_new_year():
+    """On 1 January the October edition still treats the old current year as a projection, so the table must not roll forward."""
+
+    from src.engines import country_dashboard as cd
+
+    real = cd._saved_outlook()
+    cd._saved_cache["v"] = {**real, "retrieved": "2026-11-24"}               # pin the October 2026 edition, whatever is saved now
+    try:
+        _check_window(cd)
+    finally:
+        cd._saved_cache["v"] = real
+
+
+def _check_window(cd):
+    import datetime
+
+    before = cd.imf_outlook("NGA", datetime.date(2026, 12, 23))
+    after = cd.imf_outlook("NGA", datetime.date(2027, 1, 2))
+    assert before["years"] == after["years"] == ["2025", "2026", "2027"]
+    assert after["projected_from"] == "2026"

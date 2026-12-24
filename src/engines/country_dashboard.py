@@ -205,8 +205,15 @@ def _saved_outlook() -> dict:
 def imf_outlook(iso3: str, today: date, client: Optional[httpx.Client] = None) -> Optional[dict]:
     """Last year, this year and next year for each IMF indicator; the years from this one on are IMF projections.
     Read from the saved file; the live API only when the file has no series for the country."""
-    years = [str(today.year - 1), str(today.year), str(today.year + 1)]
     saved = _saved_outlook() if client is None else {}
+    # The window follows the edition the saved figures come from, not the calendar. Until the April edition is saved, a
+    # file retrieved in 2026 still treats 2026 as a projection, so the table must not present it as a settled year on 1 January.
+    anchor = today.year
+    try:
+        anchor = min(today.year, int(str(saved.get("retrieved") or "")[:4]))
+    except ValueError:
+        pass
+    years = [str(anchor - 1), str(anchor), str(anchor + 1)]
     rows = []
     for indicator, label in IMF_INDICATORS.items():
         series = ((saved.get("series") or {}).get(indicator) or {}).get(iso3) or _imf_series(indicator, client).get(iso3) or {}
@@ -215,7 +222,7 @@ def imf_outlook(iso3: str, today: date, client: Optional[httpx.Client] = None) -
             rows.append({"indicator": indicator, "label": label, "values": values})
     if not rows:
         return None
-    return {"years": years, "projected_from": str(today.year), "rows": rows, "source": "IMF World Economic Outlook",
+    return {"years": years, "projected_from": str(anchor), "rows": rows, "source": "IMF World Economic Outlook",
             "retrieved": saved.get("retrieved"),
             "source_url": f"https://www.imf.org/external/datamapper/profile/{iso3}"}
 
