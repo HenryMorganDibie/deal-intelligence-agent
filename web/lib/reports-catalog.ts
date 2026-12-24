@@ -197,6 +197,28 @@ export const REPORTS: ReportEntry[] = [
     ],
   },
   {
+    id: "africa-infrastructure-project-development",
+    title: "Where infrastructure projects get financed, and where they wait: project preparation and development evidence for Africa",
+    topic: "Africa, infrastructure project preparation and PPP frameworks",
+    published: "24 December 2026",
+    version: "Version 1",
+    status: "Local draft, not yet published",
+    headline: "54 screened financings worth $9.51bn, 24 open calls with no structured amount, 0.3% of dollars visibly in project preparation, set against official sources on preparation facilities and six PPP frameworks.",
+    standard: { path: "/reports/africa-infrastructure-project-development-2026", pdf: "/reports/africa-infrastructure-project-development-2026-v1.pdf" },
+    csv: "/reports/africa-infrastructure-project-development-financed-v1.csv",
+    files: [
+      "web/components/reports/ProjectDevelopmentReport.tsx",
+      "web/lib/africa-infrastructure-project-development-standard.json",
+      "web/app/reports/africa-infrastructure-project-development-2026/page.tsx",
+      "web/public/reports/africa-infrastructure-project-development-2026-v1.pdf",
+    ],
+    notes: [
+      "Standard version only by design: no counterparty and no proposal variant.",
+      "Part B and C use only pages and documents that could be read. Section 16 lists everything that could not be read in full, and no figure from those is used.",
+      "Part A is a hand screen of 145 candidate records. The CSV of excluded records gives a reason for each of the 67 left out.",
+    ],
+  },
+  {
     id: "african-energy-capital-flows",
     title: "Where the money went: disclosed financing into African energy and infrastructure",
     topic: "Africa, energy and infrastructure",

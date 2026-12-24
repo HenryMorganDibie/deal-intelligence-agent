@@ -1,0 +1,1013 @@
+{
+ "variant": "standard",
+ "title": "Where infrastructure projects get financed, and where they wait: project preparation and development evidence for Africa",
+ "blocks": [
+  {
+   "t": "cover",
+   "title": "Where infrastructure projects get financed, and where they wait: project preparation and development evidence for Africa",
+   "sub": "A year of disclosed financing and open investment calls, set against what official sources say about project preparation",
+   "byline": "Deal Intelligence. Version 1, 24 December 2026.",
+   "scope": "This report combines three bodies of evidence: Deal Intelligence records of disclosed infrastructure financing and open investment calls, official and multilateral publications on project preparation, and the public private partnership frameworks of six countries as far as their official texts could be read. Every figure carries its source and period. Where a source could not be read in full, the report says so and shows no estimate."
+  },
+  {
+   "t": "h",
+   "l": 1,
+   "x": "Summary"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "<b>The records show where money lands, not how projects were prepared.</b> After a hand screen of 145 candidate records from the twelve months to 17 December 2026, 54 are financings of infrastructure assets or infrastructure developers, worth US$9.51bn across the 48 that state an amount.",
+    "<b>Money concentrates in power.</b> Power generation and storage account for 43% of the dollars; transport and logistics assets for 31%. The five largest records are 37% of the total.",
+    "<b>Visible preparation finance is very small.</b> Two records, US$30m in total (0.3% of the dollars), are project preparation or project development finance: an Afreximbank and DBSA facility to prepare infrastructure projects in Southern Africa, and Proparco's investment in Africa50's AGIA-PD fund, described in its headline as accelerating green infrastructure development. Each rests on one source and is classified from its headline.",
+    "<b>Calls for investment are not quantified in the records.</b> 24 records are governments or utilities seeking investors or partners for infrastructure. None carries a structured amount, and only four headlines quote a figure (three in US dollars, one in Kenya shillings), which is an ask or a funding gap, not a commitment.",
+    "<b>Official pipelines are mostly at feasibility.</b> Ghana's Ministry of Finance lists 13 planned PPP projects for 2026 (GH 5.59 billion), 10 of them at feasibility stage. Nigeria's ICRC lists 8 live opportunities, 2 at feasibility. Stage definitions differ by country, so the counts are not comparable.",
+    "<b>Preparation support is real but its results are reported unevenly.</b> NEPAD-IPPF reports 114 approved grants totalling $124.67 million and more than $13 billion of downstream investment. Its own sources give different project counts and dates, and no independent verification was possible. PIDA has launched a mid-term review of its second action plan to examine the causes of delays and prolonged stagnation.",
+    "<b>Much official material could not be read in full in this review</b>, including several facility pages, the Ghana and Kenya Act texts and the OECD and Global Infrastructure Hub preparation studies. Section 8 lists each one. Conclusions here are limited to what was read."
+   ]
+  },
+  {
+   "t": "h",
+   "l": 1,
+   "x": "1. What this report is, and what it is not"
+  },
+  {
+   "t": "p",
+   "x": "Project development, as the literature defines project preparation, covers the steps from conceptualisation of a project to contract award, including project definition, feasibility analysis, deal structuring and transaction support (ODI, October 2024, citing Kortekaas 2015). Deal Intelligence records announcements of financing. A financing announcement shows that a project reached a funder, not what happened before. For that reason the report has three parts. Part A reads what the records can show. Part B reads what official sources say about the preparation system. Part C compares the PPP frameworks of six countries.",
+   "note": false
+  },
+  {
+   "t": "p",
+   "x": "It is not a ranking of countries, a forecast, an assessment of any named project, or investment advice. It does not estimate the size of the preparation gap, because no source read for this report gives a usable estimate.",
+   "note": true
+  },
+  {
+   "t": "h",
+   "l": 1,
+   "x": "Part A. The records"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "2. Method and screen"
+  },
+  {
+   "t": "p",
+   "x": "The window is 18 December 2025 to 17 December 2026, the same twelve months used in the other reports in this series. Candidates were records not merged into another record and not excluded, of the types debt financing, equity funding, fund raise and investment opportunity, tagged to infrastructure related sectors (energy, infrastructure, logistics, telecom, and oil and gas where the headline names a pipeline, terminal or LNG facility) or untagged with an infrastructure keyword in the headline. That gave 145 candidates. Each was read by hand against four rules.",
+   "note": false
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A financing counts if it funds an identifiable infrastructure asset, an infrastructure developer or operator, a fund or platform that invests in infrastructure, or project preparation. Start-ups selling software, e-commerce or services are left out even when the headline uses the word infrastructure.",
+    "A credit line to a bank for on-lending to small businesses is left out, because no infrastructure asset is named.",
+    "Upstream oil and gas exploration financing, public own-budget spending and contract awards are left out.",
+    "An open call is a government, utility or company announcing that it seeks investors or partners for infrastructure. General investment promotion with no infrastructure need is left out."
+   ]
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Group",
+     "Records"
+    ],
+    [
+     "Candidates read",
+     "145"
+    ],
+    [
+     "Financings counted (Part A tables)",
+     "54"
+    ],
+    [
+     "Open calls counted",
+     "24"
+    ],
+    [
+     "Left out, with a reason for each",
+     "67"
+    ]
+   ],
+   "right": [
+    1
+   ],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "The left out records, with the reason for each, are in the CSV file of excluded records. Duplicates are counted once: an Anzana and Azana US$20 million hydropower debt facility appears twice and is counted once, and two pairs of open calls (a Tegbe renewable energy access call, and a Vodacom AI data centre call) are counted once each.",
+   "note": false
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "3. Where the financing landed"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Category",
+     "Records",
+     "With amount",
+     "Disclosed amount",
+     "Share of dollars"
+    ],
+    [
+     "Power generation and storage",
+     "27",
+     "24",
+     "US$4,096m",
+     "43%"
+    ],
+    [
+     "Transport and logistics assets",
+     "5",
+     "4",
+     "US$2,922m",
+     "31%"
+    ],
+    [
+     "Funds and capital vehicles",
+     "10",
+     "8",
+     "US$1,507m",
+     "16%"
+    ],
+    [
+     "Digital infrastructure",
+     "3",
+     "3",
+     "US$494m",
+     "5%"
+    ],
+    [
+     "Water",
+     "2",
+     "2",
+     "US$262m",
+     "3%"
+    ],
+    [
+     "Gas and LNG infrastructure",
+     "1",
+     "1",
+     "US$150m",
+     "2%"
+    ],
+    [
+     "Off-grid and mini-grid energy",
+     "4",
+     "4",
+     "US$51m",
+     "1%"
+    ],
+    [
+     "Project preparation and development",
+     "2",
+     "2",
+     "US$30m",
+     "0%"
+    ]
+   ],
+   "right": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "Amounts are as stored by the platform in US dollars. 48 of the 54 financings state an amount. Shares are of the US$9.51bn disclosed.",
+   "note": true
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Instrument",
+     "Records",
+     "Disclosed amount"
+    ],
+    [
+     "Debt financing",
+     "29",
+     "US$6,125m"
+    ],
+    [
+     "Equity funding",
+     "19",
+     "US$2,495m"
+    ],
+    [
+     "Fund raise",
+     "6",
+     "US$892m"
+    ]
+   ],
+   "right": [
+    1,
+    2
+   ],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "The ten largest records:",
+   "note": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Date",
+     "Country",
+     "Record",
+     "Amount"
+    ],
+    [
+     "2026-01-06",
+     "Nigeria",
+     "FAB, Afreximbank back Nigeria’s Lekki Port connectivity with USD 1.1 bn facility",
+     "US$1,100m"
+    ],
+    [
+     "2026-07-03",
+     "Angola",
+     "US-backed Lobito Corridor project set for construction as AFC secures $753m",
+     "US$753m"
+    ],
+    [
+     "2026-11-13",
+     "Egypt",
+     "Egypt’s Shokeir Wind Energy signs $588mln loan deal",
+     "US$588m"
+    ],
+    [
+     "2026-10-20",
+     "Egypt",
+     "Infinity Power-HAU Energy JV secures $566mln debt for Nefer Minya Solar PV project in Egypt",
+     "US$566m"
+    ],
+    [
+     "2025-12-19",
+     "Angola",
+     "U.S. Backs Lobito Corridor With USD 553 Mn Loan To Revive Angola’s Benguela Railway",
+     "US$553m"
+    ],
+    [
+     "2026-04-28",
+     "Nigeria",
+     "Reps approve Tinubu’s $516.3m loan for Sokoto-Badagry highway",
+     "US$516m"
+    ],
+    [
+     "2026-11-13",
+     "Botswana",
+     "Jindal Power gets $470 million loan for Botswana project",
+     "US$470m"
+    ],
+    [
+     "2026-12-02",
+     "South Africa",
+     "Vodacom gets $470m as Europe takes on China’s digital Silk Road in Africa",
+     "US$470m"
+    ],
+    [
+     "2026-11-09",
+     "Egypt",
+     "Alcazar Energy secures $436 million financing for Egypt’s wind farms",
+     "US$436m"
+    ],
+    [
+     "2026-01-28",
+     "Nigeria",
+     "NBET raises N501bn in first tranche of N4trn power sector bond",
+     "US$330m"
+    ]
+   ],
+   "right": [
+    3
+   ],
+   "header": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "4. Countries"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Country",
+     "Financings",
+     "Disclosed amount",
+     "Open calls"
+    ],
+    [
+     "Nigeria",
+     "11",
+     "US$2,314m",
+     "7"
+    ],
+    [
+     "South Africa",
+     "8",
+     "US$1,211m",
+     "1"
+    ],
+    [
+     "Egypt",
+     "6",
+     "US$2,046m",
+     "2"
+    ],
+    [
+     "Kenya",
+     "5",
+     "US$81m",
+     "4"
+    ],
+    [
+     "Angola",
+     "2",
+     "US$1,306m",
+     "0"
+    ],
+    [
+     "Benin",
+     "1",
+     "US$34m",
+     "0"
+    ],
+    [
+     "Botswana",
+     "1",
+     "US$470m",
+     "0"
+    ],
+    [
+     "Cameroon",
+     "1",
+     "US$21m",
+     "0"
+    ],
+    [
+     "Ethiopia",
+     "1",
+     "US$110m",
+     "0"
+    ],
+    [
+     "Ghana",
+     "1",
+     "US$18m",
+     "3"
+    ],
+    [
+     "Morocco",
+     "1",
+     "US$243m",
+     "0"
+    ],
+    [
+     "Madagascar",
+     "1",
+     "US$326m",
+     "0"
+    ],
+    [
+     "Mauritius",
+     "1",
+     "US$62m",
+     "0"
+    ],
+    [
+     "Mozambique",
+     "1",
+     "US$150m",
+     "0"
+    ],
+    [
+     "Zimbabwe",
+     "1",
+     "US$156m",
+     "1"
+    ],
+    [
+     "Not tied to one country",
+     "12",
+     "US$965m",
+     "0"
+    ]
+   ],
+   "right": [
+    1,
+    2,
+    3
+   ],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "Countries with open calls and no financing record in the screen: DR Congo, Rwanda, Senegal, Tanzania. This is a statement about the records, not about the countries: financing may exist that the sources did not report.",
+   "note": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "5. Open calls for investors"
+  },
+  {
+   "t": "p",
+   "x": "All 24 calls are shown. None carries a structured amount in the record.",
+   "note": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Date",
+     "Country",
+     "Call (headline as recorded)"
+    ],
+    [
+     "2026-12-14",
+     "Nigeria",
+     "Why Nigeria courts investors for $2bn sugar-to-power push"
+    ],
+    [
+     "2026-12-11",
+     "Zimbabwe",
+     "Zimbabwe opens Zesa power lines to private investors"
+    ],
+    [
+     "2026-12-11",
+     "Egypt",
+     "Egypt to offer stake in 6th of October dry port to investors in January"
+    ],
+    [
+     "2026-12-11",
+     "Kenya",
+     "Kenya invites investors to develop Water, Sanitation and Irrigation infrastructure"
+    ],
+    [
+     "2026-12-09",
+     "Senegal",
+     "Senegal seeks partners to fund its water security plan"
+    ],
+    [
+     "2026-12-09",
+     "Egypt",
+     "Egypt seeks international financing for over 70 water projects - Foreign Affairs"
+    ],
+    [
+     "2026-12-03",
+     "Tanzania",
+     "Tarura seeks private investment to bridge Sh6.47 trillion road funding gap"
+    ],
+    [
+     "2026-12-03",
+     "Nigeria",
+     "Nigeria seeks partners for $1.6bn fibre-network expansion"
+    ],
+    [
+     "2026-12-01",
+     "Ghana",
+     "Ghana seeks private investment in 3205km railway network"
+    ],
+    [
+     "2026-11-30",
+     "Ghana",
+     "REFA 2026: Tegbe seeks private investment to expand renewable energy access |"
+    ],
+    [
+     "2026-11-26",
+     "Tanzania",
+     "Tanzania seeks investors to accelerate clean transport shift"
+    ],
+    [
+     "2026-11-25",
+     "Ghana",
+     "GRDA seeks private investment to develop additional railway corridors"
+    ],
+    [
+     "2026-11-18",
+     "Kenya",
+     "KenGen seeks investors for 5,540MW renewable energy expansion"
+    ],
+    [
+     "2026-11-18",
+     "DR Congo",
+     "DR Congo Seeks Funding for Three Strategic Digital Infrastructure Projects"
+    ],
+    [
+     "2026-11-12",
+     "South Africa",
+     "Vodacom Seeks Partners to Build AI Data Centres in South Africa and Kenya"
+    ],
+    [
+     "2026-11-11",
+     "Nigeria",
+     "Lagos estimates electricity needs at 12,000MW, seeks investors in power generation"
+    ],
+    [
+     "2026-11-11",
+     "Nigeria",
+     "Edo seeks private investment to boost electricity supply"
+    ],
+    [
+     "2026-11-09",
+     "Nigeria",
+     "Lekki port hits capacity as NPA seeks fresh investors for Nigeria's seaports"
+    ],
+    [
+     "2026-11-08",
+     "Nigeria",
+     "Nigeria seeks investors for Morocco Gas Pipeline"
+    ],
+    [
+     "2026-11-05",
+     "Kenya",
+     "Kenya seeks private capital to expand transport and energy infrastructure"
+    ],
+    [
+     "2026-11-04",
+     "Nigeria",
+     "Nigeria, UK seek private investment in three hydropower projects"
+    ],
+    [
+     "2026-11-04",
+     "DR Congo",
+     "Congo Seeks Investors for $12 Billion to Fix Power Shortages"
+    ],
+    [
+     "2026-10-30",
+     "Kenya",
+     "Kenya seeks private investment in electricity transmission"
+    ],
+    [
+     "2026-10-18",
+     "Rwanda",
+     "Rwanda seeks investors for 200MW solar project on Lake Sake"
+    ]
+   ],
+   "right": [],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "Four headlines quote a figure: US$2bn (Nigeria, sugar to power), US$1.6bn (Nigeria, fibre network), US$12 billion (Congo, power shortages) and Sh6.47 trillion (a Kenyan road funding gap). These describe an ask or a need. None is a commitment.",
+   "note": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "6. Preparation finance visible in the records"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Date",
+     "Record",
+     "Amount"
+    ],
+    [
+     "2026-09-21",
+     "Afreximbank and DBSA Sign $20 Million Facility to Prepare Infrastructure Projects in Southern Africa",
+     "US$20m"
+    ],
+    [
+     "2026-09-16",
+     "Proparco Invests USD $10 Million in Africa50's AGIA-PD fund to Accelerate Green Infrastructure Development Across Africa",
+     "US$10m"
+    ]
+   ],
+   "right": [
+    2
+   ],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "These two records total US$30m, which is 0.3% of the US$9.51bn of disclosed financing. Both are classified from their headlines, each has one source, and both are announcements of facilities or fund investments, not of the projects those facilities later prepare. The records do not show how many projects either one prepared.",
+   "note": false
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "7. Limits of the records"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The records are built from public announcements and the platform's reading of them. They are not a census of African infrastructure financing, and the screen is a hand screen of a keyword and sector candidate set, so a relevant record without those markers may be missing.",
+    "An announcement is not a disbursement. Amounts are commitments or facilities as reported.",
+    "Records that describe funds and platforms are shown as a separate category because they finance future projects. They overlap in purpose with project level financings and are not added to a project count.",
+    "Open calls are announcements of intent. Whether any converted into a financing is not observable in these records.",
+    "The World Bank's PPI database measures something narrower (private participation at financial close, section 9), so its totals and ours are not comparable."
+   ]
+  },
+  {
+   "t": "pb"
+  },
+  {
+   "t": "h",
+   "l": 1,
+   "x": "Part B. What official sources say about project preparation"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "8. The preparation system"
+  },
+  {
+   "t": "p",
+   "x": "The most recent comprehensive overview cited by ODI identifies at least 130 project preparation facilities worldwide, 53% led by multilateral development banks, and over 80% of MDB led facilities created after 2015 (ODI, October 2024, citing the Global Infrastructure Hub 2021 and 2019). ODI describes remaining challenges as including underfunding of project preparation activities and high fragmentation of the project preparation system. These figures are ODI's citations of earlier work. The Global Infrastructure Hub source itself could not be read in this review.",
+   "note": false
+  },
+  {
+   "t": "p",
+   "x": "ODI also describes cost recovery models. In its social business model, recovery usually covers 100% of preparation costs, typically only on financial closure of a project, and it notes that the Asia Pacific Project Preparation Facility and the Global Infrastructure Facility use this model. Africa50 Project Development is described as using a venture capital model, which is for profit.",
+   "note": false
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "9. Facilities and programmes that could be read"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Source",
+     "What it states",
+     "Date",
+     "Read"
+    ],
+    [
+     "NEPAD-IPPF (AfDB hosted, multi-donor)",
+     "114 grants approved totalling $124.67 million since inception; more than $13 billion in downstream investment across transport, energy, water and ICT; highest annual disbursement since 2020 reached in 2025",
+     "7 July 2026",
+     "AfDB statement via AllAfrica"
+    ],
+    [
+     "NEPAD-IPPF, earlier statement",
+     "113 regional projects supported; over $124 million committed; more than $13 billion in investment commitments; a donor representative said half of more than 60 prepared projects had reached financial closure; 2026 work programme of USD 16 million",
+     "Meeting of 27 October 2025",
+     "AfDB statement via Zawya"
+    ],
+    [
+     "DBSA project preparation",
+     "Expertise and funding for early stage preparation, with the project between concept and financial close; no size or projects prepared figure stated",
+     "Page copyright 2026",
+     "DBSA page"
+    ],
+    [
+     "PIDA PAP 1",
+     "Investment commitments reached US$82 billion by end 2020, US$14 billion or 20 per cent above the initial estimate",
+     "6 October 2026",
+     "African Union Commission release"
+    ],
+    [
+     "PIDA PAP 2",
+     "2021 to 2030, 69 regional projects estimated at US$160.7 billion; the Mid-Term Review will examine the status of projects, the causes of delays and prolonged stagnation, and produce a portfolio showing preparation needs, implementation readiness and financing gaps",
+     "6 October 2026",
+     "African Union Commission release"
+    ]
+   ],
+   "right": [],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "The two NEPAD-IPPF statements differ: 114 grants against 113 projects, and the financial close statement appears only in the earlier one. Both are the facility's own communications and were not independently verified. Downstream investment is a mobilisation claim, not evidence that the grants caused it.",
+   "note": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "10. Private participation at financial close"
+  },
+  {
+   "t": "p",
+   "x": "The World Bank's PPI database records projects with private participation in low and middle income countries when they reach financial close, and attributes the full disclosed commitment to that year. It excludes refinancings, mergers and acquisitions, and projects only announced, planned or tendered. The 2025 annual report states global PPI of $71.7 billion across 221 projects in 2025, down from $106.5 billion in 2024.",
+   "note": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Region",
+     "2025 ($B)",
+     "2024 ($B)",
+     "5 year average ($B)",
+     "DEFI support 2025",
+     "DEFI 2020 to 2024"
+    ],
+    [
+     "Sub-Saharan Africa",
+     "9.6",
+     "7.1",
+     "5.9",
+     "64%",
+     "65%"
+    ],
+    [
+     "All regions",
+     "71.7",
+     "106.5",
+     "82.9",
+     "42%",
+     "30%"
+    ]
+   ],
+   "right": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "header": true
+  },
+  {
+   "t": "p",
+   "x": "DEFI is Development and Export Finance Institution support, as defined in the report. Sub-Saharan Africa is one of three regions where the 2025 figure is above the five year average. The $9.6 billion in this table and the US$9.51bn in Part A are different measures: PPI counts private participation projects at financial close, and Part A counts disclosed financing announcements of several kinds including funds and debt.",
+   "note": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "11. Investment level"
+  },
+  {
+   "t": "p",
+   "x": "The AfDB's infrastructure page, last updated 5 December 2026, states: Africa invests only 4% of its GDP in infrastructure, compared with 14% in China, and that bridging the infrastructure gap could increase GDP growth by an estimated 2 percentage points a year. The page does not give a dollar figure for the annual gap or for annual needs, and no figure of that kind was read in this review.",
+   "note": false
+  },
+  {
+   "t": "pb"
+  },
+  {
+   "t": "h",
+   "l": 1,
+   "x": "Part C. PPP frameworks in six countries"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "12. What the official sources say"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Country",
+     "Law and approving bodies, as read",
+     "Stages and tests named",
+     "Published pipeline",
+     "Depth of reading"
+    ],
+    [
+     "Nigeria",
+     "ICRC Act (listed as February 2005) and PPP Regulations 2014 (library listing). The ICRC regulates the PPP lifecycle and issues certificates of compliance",
+     "Four stages: Identification, Development, Procurement, Implementation. A document titled Approval Thresholds for PPP Projects (July 2025, version 1.4) is listed but was not read",
+     "Investor centre lists 8 live opportunities: 2 RFP, 2 prequalification, 2 feasibility, 2 approval. Headline figures 100+ projects and N10T+ pipeline as displayed",
+     "Website pages read; Act and thresholds not read"
+    ],
+    [
+     "Kenya",
+     "Public Private Partnerships Act, No. 14 of 2021. Section 59 refers to approval of project and financial risk assessment reports by the Committee; section 63 to ratification by Parliament",
+     "Part IV: identification, selection and prioritisation (s.30); preparation and implementation (s.31); feasibility studies (s.32); approval of feasibility reports (s.33); limitation of contingent liabilities (s.36). Section 29 covers success fees and recoverable project development costs; section 81 a Project Facilitation Fund",
+     "National list and priority list of projects (s.26)",
+     "Table of contents of the scanned Act read; section text not read"
+    ],
+    [
+     "South Africa",
+     "Treasury Regulation 16 under the Public Finance Management Act, amended by Gazette Notice 5841 (statement of 13 February 2025)",
+     "Threshold exempts smaller projects from Treasury Approvals IIA and IIB; fiscal commitments and contingent liabilities reported at approvals I, IIB and III",
+     "Not stated",
+     "Treasury statement read; rand threshold, effective date and regulation text not read"
+    ],
+    [
+     "Egypt",
+     "IMF reports the PPP Supreme Committee as responsible for approving PPP projects, and an amended law pending parliamentary approval at January 2022",
+     "IMF proposals for affordability assessment and budget linkage are drafts, not enacted rules",
+     "Not stated",
+     "IMF report read; current law and World Bank profile not read"
+    ],
+    [
+     "Ghana",
+     "Public Private Partnership Act, 2020 (Act 1039). The annual report is submitted to Parliament under section 84",
+     "Annual report status labels: feasibility stage, procurement stage, contract negotiation",
+     "2026 plan: 13 projects, GH 5.59 billion: 10 feasibility, 2 procurement, 1 contract negotiation; 9 unsolicited, 4 solicited. One project (about US$5 million) undertaken in 2025",
+     "Annual report read; Act text not read"
+    ],
+    [
+     "Senegal",
+     "Law 2021-23 of 2 March 2021. Article 10: procurement may start only after favourable opinions of the Conseil des Infrastructures and the Finance Minister and authorisation of the Prime Minister on referral by the national PPP support committee",
+     "Finance Minister's opinion covers budget policy conformity, budget implications and long term sustainability. The Vie-Publique summary cites a 50 billion FCFA threshold in the implementing decree for unsolicited offers",
+     "Not stated",
+     "Article 10 read; remainder via official summary page"
+    ]
+   ],
+   "right": [],
+   "header": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "13. What the comparison supports"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Where the stage lists could be read (Nigeria, Kenya, Ghana), preparation steps such as identification, development or feasibility come before procurement. Senegal's Article 10 adds central opinions and a Prime Minister authorisation before procurement can start, and South Africa's amended regulation retains fiscal commitment reporting at three approval points.",
+    "Only Nigeria and Ghana publish stage by stage pipelines in the pages read. In both, many listed projects sit before procurement: 10 of 13 in Ghana and 4 of 8 in Nigeria at feasibility or approval.",
+    "Stage labels differ, so counts across countries cannot be added or compared as if they measured the same thing.",
+    "Ghana's own annual report records one PPP project undertaken in 2025 against a plan of thirteen for 2026. Many of the thirteen are unsolicited proposals. This is a statement about the pipeline and its sources, not a forecast of how many will close."
+   ]
+  },
+  {
+   "t": "h",
+   "l": 1,
+   "x": "Part D. What the evidence supports together"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "14. Findings, and the limits on each"
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Finding",
+     "Evidence",
+     "Limit"
+    ],
+    [
+     "Disclosed financing goes mostly to power projects and developers",
+     "Part A: 43% of dollars in power generation and storage",
+     "Announcement based; not a census"
+    ],
+    [
+     "Project preparation finance is a very small visible share",
+     "Part A: two records, US$30m, 0.3% of dollars",
+     "Facilities fund many projects over time; the records show announcements only"
+    ],
+    [
+     "Calls for investment are rarely quantified",
+     "Part A: 24 calls, none with a structured amount",
+     "Headline based; amounts may exist in full texts"
+    ],
+    [
+     "Published pipelines sit largely before procurement",
+     "Ghana 10 of 13 at feasibility; Nigeria 2 of 8 at feasibility",
+     "Two countries; different stage definitions"
+    ],
+    [
+     "The preparation system is large and fragmented",
+     "ODI citing GI Hub: at least 130 facilities",
+     "Secondary citation"
+    ],
+    [
+     "Facilities report downstream investment well above their grant size",
+     "NEPAD-IPPF: $124.67 million of grants and more than $13 billion downstream",
+     "Own communications; mobilisation is not causation; counts differ across statements"
+    ],
+    [
+     "Delay is recognised as a problem at continental level",
+     "PIDA PAP 2 mid-term review to examine delays and stagnation",
+     "Review findings not yet published in the sources read"
+    ]
+   ],
+   "right": [],
+   "header": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "15. Evidence a project development team would need to add"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A stage tagged register of named projects, with the date of each stage change, so that conversion from call to financial close can be measured. The records here do not hold that.",
+    "Preparation spend per project, which no source read for this report reports.",
+    "The Act and regulation texts behind the framework summaries, read in full, especially approval thresholds and fiscal commitment tests.",
+    "The ICA, OECD and Global Infrastructure Hub material that could not be read in this review, so that figures on typical preparation cost and time to financial close can be cited rather than left out."
+   ]
+  },
+  {
+   "t": "pb"
+  },
+  {
+   "t": "h",
+   "l": 1,
+   "x": "Part E. What could not be read, and sources"
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "16. Pages and documents not read in full"
+  },
+  {
+   "t": "p",
+   "x": "The following could not be read in full in this review. No figure from them is used. Where a section above notes a gap, it refers to this list.",
+   "note": false
+  },
+  {
+   "t": "table",
+   "rows": [
+    [
+     "Source",
+     "Used for",
+     "Status"
+    ],
+    [
+     "AfDB NEPAD-IPPF facility page and Africa Investment Forum page",
+     "Facility description and counts",
+     "Could not be read in full; the AfDB statements via AllAfrica and Zawya were used instead"
+    ],
+    [
+     "Africa50, InfraCo Africa, Africa Legal Support Facility, Global Infrastructure Facility",
+     "Facility size and results",
+     "Could not be read in full in this review"
+    ],
+    [
+     "Infrastructure Consortium for Africa financing trends, latest edition",
+     "Total commitments by source",
+     "Could not be read in full in this review"
+    ],
+    [
+     "Global Infrastructure Hub project preparation document; OECD Africa's Development Dynamics 2025 chapter",
+     "Preparation cost share, cost and timeline differences",
+     "Could not be read in full in this review; ODI's citations are used for the facility counts"
+    ],
+    [
+     "PIDA PAP 2 investment prospectus; PIDA progress report page",
+     "Preparation stage share of projects",
+     "Could not be read in full in this review"
+    ],
+    [
+     "Kenya PPP Act body text; Ghana Act 1039 text; Egypt amended law and World Bank country profile; Senegal law articles other than Article 10",
+     "Stage rules and thresholds",
+     "Could not be read in full in this review"
+    ],
+    [
+     "South Africa gazetted rand threshold and effective date",
+     "Approval exemption level",
+     "Not read"
+    ],
+    [
+     "ICRC Approval Thresholds for PPP Projects",
+     "Nigeria approval thresholds",
+     "Listed by title only; not read"
+    ],
+    [
+     "PPI 2025 report regional project counts for Sub-Saharan Africa",
+     "Number of projects",
+     "Not stated in the pages read"
+    ]
+   ],
+   "right": [],
+   "header": true
+  },
+  {
+   "t": "h",
+   "l": 2,
+   "x": "17. Sources read"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "World Bank, Private Participation in Infrastructure 2025 Annual Report: https://ppi.worldbank.org/en/ppi",
+    "African Development Bank statement via AllAfrica, 7 July 2026: https://allafrica.com/stories/202607080466.html",
+    "African Development Bank statement via Zawya (meeting of 27 October 2025): https://www.zawya.com/en/press-release/africa-press-releases/new-partnership-for-africas-development-infrastructure-project-preparation-facility-nepad-ippf-marks-20-years-sj2ebwaz",
+    "African Union Commission press release, 6 October 2026: https://au.int/sites/default/files/PIDA%20Steering%20Committee%20MTR%20Launch%20Press%20Release%20.pdf",
+    "African Development Bank infrastructure page: https://www.afdb.org/en/topics-and-sectors/sectors/infrastructure",
+    "DBSA project preparation: https://www.dbsa.org/solutions/project-preparation",
+    "ODI, Scaling up high quality project pipelines, October 2024: https://media.odi.org/documents/Scaling_up_high-quality_project_pipelines.pdf",
+    "Nigeria ICRC: https://www.icrc.gov.ng/ppp-framework/ and https://www.icrc.gov.ng/investor-centre/",
+    "Kenya Public Private Partnerships Act, No. 14 of 2021 (scanned): https://newsite.treasury.go.ke/sites/default/files/ThePublicPrivatePartnershipsAct_No.14of2021_2.pdf",
+    "South Africa National Treasury statement, 13 February 2025: https://www.gov.za/news/media-statements/minister-enoch-godongwana-amends-national-treasury-regulation-16-relation",
+    "IMF Country Report 22/62, Egypt, January 2022: https://www.imf.org/-/media/files/publications/cr/2022/english/1egyea2022001.pdf.md",
+    "Ghana Ministry of Finance, 2025 Annual Report on PPP Projects: https://www.mofep.gov.gh/sites/default/files/reports/economic/2025-Annual-Report-on-PPP-Projects.pdf",
+    "Senegal Law 2021-23: https://www.vie-publique.sn/documents/8822/loi-2021-23-contrats-partenariat-public-prive-senegal-2021",
+    "Deal Intelligence deal records, window 18 December 2025 to 17 December 2026, read on 24 December 2026"
+   ]
+  },
+  {
+   "t": "p",
+   "x": "All external pages were read on 24 December 2026. The accompanying CSV files list the financings, the open calls, the records left out with reasons, and each external figure with its source.",
+   "note": true
+  }
+ ]
+}

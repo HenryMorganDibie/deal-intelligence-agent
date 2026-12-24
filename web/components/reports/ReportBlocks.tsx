@@ -87,7 +87,7 @@ export function renderBlocks(blocks: ReportBlock[]): ReactNode[] {
       out.push(
         <ul key={i} className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-[color:var(--muted)] marker:text-[color:var(--dim)]">
           {b.items.map((it, j) => (
-            <li key={j}><Rich text={it} /></li>
+            <li key={j} className="[overflow-wrap:anywhere]"><Rich text={it} /></li>
           ))}
         </ul>,
       );
