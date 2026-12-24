@@ -411,3 +411,14 @@ def test_a_us_wealth_manager_named_united_capital_is_not_the_nigerian_group():
     ok = deal_quality.review({"id": "y", "deal_type": "acquisition", "headline": "Elumelu's United Capital buys 5% of Nigerian Exchange",
                               "buyer": "United Capital", "target": "Nigerian Exchange", "country": "NG"})
     assert "excluded" not in (ok or {})
+
+
+def test_a_payout_to_many_member_associations_is_a_grant_programme_not_a_deal():
+    h = "FIFA Funding Bonanza: SAFA Among 211 Associations Set to Receive Over R450 Million"
+    assert dl.not_a_deal(h, "Associations", "equity_funding")
+    # The stored record is reviewed by reclassification, which now excludes it.
+    out = dl._reclassify_type({"id": "z", "deal_type": "equity_funding", "target": "Associations", "country": "ZA"}, h)
+    assert out and "grant programme" in out["excluded"]
+    # A funding round, or an acquisition in a dozen markets, is left to the deal patterns.
+    assert not dl.not_a_deal("Startup raises $5m seed round led by Partech", "Startup", "equity_funding")
+    assert not dl.not_a_deal("Sanlam acquires stake in Allianz units across 12 associations markets", "Allianz", "acquisition")

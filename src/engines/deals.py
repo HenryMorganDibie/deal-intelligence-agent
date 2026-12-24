@@ -678,6 +678,14 @@ _PUBLIC_CAPEX_COMMITMENT = re.compile(
 _PUBLIC_ASSET = re.compile(r"(?i)\b(?:resort|hotel|airport|road|bridge|hospital|stadium|railway|school|port|dam)\b")
 
 
+# "among 211 associations set to receive", "to 54 federations receive": a headcount of associations, federations,
+# leagues or similar bodies as the recipients of one payout.
+_MEMBER_BODIES_RECEIVE = re.compile(
+    r"(?i)\b(?:among|to|for|across)\s+\d[\d,]*\s+(?:\w+\s+){0,2}(?:associations|federations|leagues)\b.{0,60}"
+    r"\b(?:receive|receiving|share|sharing|benefit|get)\b"
+    r"|\b\d[\d,]*\s+(?:\w+\s+){0,2}(?:associations|federations|leagues)\b.{0,40}\b(?:set\s+to\s+|to\s+|will\s+)receive\b")
+
+
 def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = None) -> Optional[str]:
     """Why a headline the deal patterns matched is not a company transaction, or None."""
     h = headline or ""
@@ -719,6 +727,10 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
         return "investment ambition, prize or spending plan, not a transaction"
     if re.search(r"(?i)\bcommit\w*\b.{0,70}\bto\s+boost\s+investment\s+in\b", h):
         return "programme funding for a broad beneficiary group, not a company transaction"
+    # A governing body paying out development money to its members ("SAFA Among 211 Associations Set to Receive Over
+    # R450 Million") is a grant programme with many recipients, not a company raising capital.
+    if _MEMBER_BODIES_RECEIVE.search(h):
+        return "funding distributed to many member associations, a grant programme and not a company transaction"
     t = (target or "").strip()
     if normalise_name(t) in {"pacific nations", "african mineral processing"}:
         return "the target is a broad region or industry, not a named company or fund"
