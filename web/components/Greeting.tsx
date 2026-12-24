@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { HOME_MARKETS, HOME_MARKET_EVENT, HOME_MARKET_KEY, isHomeMarket, localDay, marketForTimezone } from "../lib/home-strip";
 import { holidayGreeting } from "../lib/national-days";
+import { seasonalGreeting } from "../lib/seasonal-greeting";
 
 /** Time-of-day greeting from the visitor's own clock, so it is right in Lagos, Nairobi, Cairo or Johannesburg alike.
  * The server cannot know the visitor's time, so it renders an empty reserved line and the browser fills it in. */
@@ -72,7 +73,8 @@ export function Greeting() {
   }, []);
 
   const country = HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? "";
-  const holiday = stamp ? holidayGreeting(market, country, stamp.day) : null;
+  // A national day wins; otherwise the festive greeting (Christmas, New Year's Eve, New Year) when it is that day.
+  const holiday = stamp ? (holidayGreeting(market, country, stamp.day) ?? seasonalGreeting(market, stamp.day, name)) : null;
 
   return (
     <div className="mb-8 min-h-[5rem]" aria-live="off">
