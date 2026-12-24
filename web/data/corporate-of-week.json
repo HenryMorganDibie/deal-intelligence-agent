@@ -1,40 +1,108 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T22:58:49.831781+00:00",
+  "updated_at": "2026-12-24T15:01:16.329478+00:00",
   "current": {
-    "company": "Guinness Nigeria",
-    "company_url": "/companies?name=Guinness%20Nigeria",
-    "headline": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
-    "deal_type": "leadership_change",
+    "company": "Naspers",
+    "company_url": "/companies?name=Naspers",
+    "headline": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+    "deal_type": "insider_activity",
     "amount_usd": null,
-    "country": "NG",
-    "sector": null,
-    "announced": "2026-12-21",
-    "score": 56.52,
+    "country": "ZA",
+    "sector": "hospitality",
+    "announced": "2026-12-23",
+    "score": 57.5,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: leadership change",
-      "Event rule confidence: 0.90",
+      "Corporate signal: insider activity",
+      "Event rule confidence: 0.85",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "Nairametrics",
-        "title": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
-        "url": "https://nairametrics.com/2026/12/21/guinness-nigeria-names-prakash-todi-finance-director-as-kabra-resigns/",
-        "date": "2026-12-21",
+        "publisher": "Moneyweb",
+        "title": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+        "url": "https://www.moneyweb.co.za/news/south-africa/naspers-chairs-trust-sells-r1-03bn-of-stock-to-build-hotels/",
+        "date": "2026-12-23",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-16",
-    "period_end": "2026-12-22",
-    "selected_at": "2026-12-23T22:58:49.828386+00:00",
+    "period_start": "2026-12-17",
+    "period_end": "2026-12-23",
+    "selected_at": "2026-12-24T15:01:16.326888+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "Naspers",
+        "company_url": "/companies?name=Naspers",
+        "headline": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+        "deal_type": "insider_activity",
+        "amount_usd": null,
+        "country": "ZA",
+        "sector": "hospitality",
+        "announced": "2026-12-23",
+        "score": 57.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Moneyweb",
+            "title": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+            "url": "https://www.moneyweb.co.za/news/south-africa/naspers-chairs-trust-sells-r1-03bn-of-stock-to-build-hotels/",
+            "date": "2026-12-23",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-17",
+        "period_end": "2026-12-23",
+        "selected_at": "2026-12-24T15:01:16.326888+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Dangote Cement",
+        "company_url": "/companies?name=Dangote%20Cement",
+        "headline": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
+        "deal_type": "insider_activity",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": "manufacturing",
+        "announced": "2026-12-23",
+        "score": 57.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "BusinessDay Nigeria",
+            "title": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
+            "url": "https://businessday.ng/markets/article/dangote-cement-director-buys-n1-07bn-shares-amid-strong-ytd-rally/",
+            "date": "2026-12-23",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-17",
+        "period_end": "2026-12-23",
+        "selected_at": "2026-12-24T15:01:16.326888+00:00",
+        "selection_version": 6
+      },
       {
         "company": "Guinness Nigeria",
         "company_url": "/companies?name=Guinness%20Nigeria",
@@ -44,7 +112,7 @@
         "country": "NG",
         "sector": null,
         "announced": "2026-12-21",
-        "score": 56.52,
+        "score": 55.09,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-16",
-        "period_end": "2026-12-22",
-        "selected_at": "2026-12-23T22:58:49.828386+00:00",
+        "period_start": "2026-12-17",
+        "period_end": "2026-12-23",
+        "selected_at": "2026-12-24T15:01:16.326888+00:00",
         "selection_version": 6
       },
       {
@@ -78,7 +146,7 @@
         "country": "EG",
         "sector": "real_estate",
         "announced": "2026-12-21",
-        "score": 52.47,
+        "score": 51.04,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-16",
-        "period_end": "2026-12-22",
-        "selected_at": "2026-12-23T22:58:49.828386+00:00",
+        "period_start": "2026-12-17",
+        "period_end": "2026-12-23",
+        "selected_at": "2026-12-24T15:01:16.326888+00:00",
         "selection_version": 6
       },
       {
@@ -112,7 +180,7 @@
         "country": "ZA",
         "sector": null,
         "announced": "2026-12-21",
-        "score": 51.57,
+        "score": 50.14,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,105 +200,37 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-16",
-        "period_end": "2026-12-22",
-        "selected_at": "2026-12-23T22:58:49.828386+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Auto Hall",
-        "company_url": "/companies?name=Auto%20Hall",
-        "headline": "Auto Hall lève 300 MDH via une émission obligataire - Médias24 - Numéro un de l'information économique marocaine",
-        "deal_type": "debt_restructuring",
-        "amount_usd": null,
-        "country": "CF",
-        "sector": null,
-        "announced": "2026-12-21",
-        "score": 51.27,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.72",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Medias24",
-            "title": "Auto Hall lève 300 MDH via une émission obligataire - Médias24 - Numéro un de l'information économique marocaine",
-            "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSks5R240anRUd0tBdHkxNXVuS3U0a0NmZzlzSWxDMk80WGJmc0dmTy1RQ0tVRFJQVlhROXBtc0pSRFBKVldCU1hHMkJHM0FLTzVZYzF3Z1hsVEdia0prY0xzNWpBS0duS0pjam8zMHc0MTMzTFQ5N1MtWG5OeUJpR3VQdWVBYm80VF9yNy10X1VGbTFOTzJZ?oc=5",
-            "date": "2026-12-21",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-16",
-        "period_end": "2026-12-22",
-        "selected_at": "2026-12-23T22:58:49.828386+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Nation Media Group",
-        "company_url": "/companies?name=Nation%20Media%20Group",
-        "headline": "Nation Media Group stock hit by 2026 profit warning",
-        "deal_type": "earnings_surprise",
-        "amount_usd": null,
-        "country": "RW",
-        "sector": "media_tech",
-        "announced": "2026-12-21",
-        "score": 50.97,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.88",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "AD HOC NEWS",
-            "title": "Nation Media Group stock hit by 2026 profit warning",
-            "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNeWRjZjNJLUJzdV9BTzdaRV81b0FJbU1WaEp6cU9zYjlnend0eTNnWXIyeFYxd08tOFVvVGZka0dUSENmeUNZTHZLSTVRRncyanZMcWFuM05RZ0k4SW1DV1RlWFUxNWtBNDdLdXB6NlVwWTVqMkZQQW43RzVHcUFlRVRmTDM5ajJiOGlBUjZDNjJsRExXTGRSLVpuQWNYMi1xRWpPUnZZRm9HZUFzaGlB?oc=5",
-            "date": "2026-12-21",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-16",
-        "period_end": "2026-12-22",
-        "selected_at": "2026-12-23T22:58:49.828386+00:00",
+        "period_start": "2026-12-17",
+        "period_end": "2026-12-23",
+        "selected_at": "2026-12-24T15:01:16.326888+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
+        "company": "Auto Hall",
+        "score": 49.84,
+        "reasons": [
+          "Corporate signal: debt restructuring",
+          "Event rule confidence: 0.72",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
+        "company": "Nation Media Group",
+        "score": 49.54,
+        "reasons": [
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.88",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
         "company": "NCC Threatens Telecom",
-        "score": 51.04,
+        "score": 49.61,
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Equity Bank",
-        "score": 50.14,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Botala Energy",
-        "score": 45.64,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -13389,6 +13389,241 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Naspers",
+      "company_url": "/companies?name=Naspers",
+      "headline": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+      "deal_type": "insider_activity",
+      "amount_usd": null,
+      "country": "ZA",
+      "sector": "hospitality",
+      "announced": "2026-12-23",
+      "score": 57.5,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: insider activity",
+        "Event rule confidence: 0.85",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Moneyweb",
+          "title": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+          "url": "https://www.moneyweb.co.za/news/south-africa/naspers-chairs-trust-sells-r1-03bn-of-stock-to-build-hotels/",
+          "date": "2026-12-23",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-17",
+      "period_end": "2026-12-23",
+      "selected_at": "2026-12-24T15:01:16.326888+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "Naspers",
+          "company_url": "/companies?name=Naspers",
+          "headline": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "hospitality",
+          "announced": "2026-12-23",
+          "score": 57.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Moneyweb",
+              "title": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+              "url": "https://www.moneyweb.co.za/news/south-africa/naspers-chairs-trust-sells-r1-03bn-of-stock-to-build-hotels/",
+              "date": "2026-12-23",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-17",
+          "period_end": "2026-12-23",
+          "selected_at": "2026-12-24T15:01:16.326888+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Dangote Cement",
+          "company_url": "/companies?name=Dangote%20Cement",
+          "headline": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "manufacturing",
+          "announced": "2026-12-23",
+          "score": 57.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay Nigeria",
+              "title": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
+              "url": "https://businessday.ng/markets/article/dangote-cement-director-buys-n1-07bn-shares-amid-strong-ytd-rally/",
+              "date": "2026-12-23",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-17",
+          "period_end": "2026-12-23",
+          "selected_at": "2026-12-24T15:01:16.326888+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Guinness Nigeria",
+          "company_url": "/companies?name=Guinness%20Nigeria",
+          "headline": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": null,
+          "announced": "2026-12-21",
+          "score": 55.09,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
+              "url": "https://nairametrics.com/2026/12/21/guinness-nigeria-names-prakash-todi-finance-director-as-kabra-resigns/",
+              "date": "2026-12-21",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-17",
+          "period_end": "2026-12-23",
+          "selected_at": "2026-12-24T15:01:16.326888+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Arab Real Estate Investment",
+          "company_url": "/companies?name=Arab%20Real%20Estate%20Investment",
+          "headline": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "EG",
+          "sector": "real_estate",
+          "announced": "2026-12-21",
+          "score": 51.04,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "AD HOC NEWS",
+              "title": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbGw1eHViR0dXX3lFLWpHN204QzU5OVQyNUtWNnBVQnBjclJjNUJra3ZRU29pZmJnWV92LW1sV19Ocm12YTAwRDhaRENUc0p6NHZ0c1NuWTh4TlktcjBKamlZaTkzQXVmdlZSZ3dEZG9iVGFBbElXLXUxamRTZUdrMmZBbEI5aFROQW9fS19WNDI3SF9NbGtnRndOOU5qZVVHWmdLUXlwZUZOVmQ5V2ZmbFlmN1NyTTMxWXUwRk8tQQ?oc=5",
+              "date": "2026-12-21",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-17",
+          "period_end": "2026-12-23",
+          "selected_at": "2026-12-24T15:01:16.326888+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Metals One PLC",
+          "company_url": "/companies?name=Metals%20One%20PLC",
+          "headline": "REG - Metals One PLC - Update re Barbrook Business Rescue Plan",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-21",
+          "score": 50.14,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "TradingView",
+              "title": "REG - Metals One PLC - Update re Barbrook Business Rescue Plan",
+              "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONWNCZ0otRm8zWXhRcjRYRjAyMnRiQm5vYUhJTkJFejB0TGlRbFg2VUx4VnpBbDVLb053ZWNfWlhvLTctang4NWM0ZV9sTWN0V1hDZW1xWXlPMEZ4MmItdU1Ibk5PdDBweWdyLU9WX1I2MUJzbkstb1NwUTJ5b3RMbEo2emhGZjZZYTlVRkc2ZUdjSjFZQ1dfN2JjajRKcmh1U0NuNmltbk85ZlZqTnJpWVJObFpnMUlMVWxabkVZS0wwaUlQZWtXdkNlR1RnWk0?oc=5",
+              "date": "2026-12-21",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-17",
+          "period_end": "2026-12-23",
+          "selected_at": "2026-12-24T15:01:16.326888+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Auto Hall",
+          "score": 49.84,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Nation Media Group",
+          "score": 49.54,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "NCC Threatens Telecom",
+          "score": 49.61,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
