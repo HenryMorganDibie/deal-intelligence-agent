@@ -5111,6 +5111,70 @@
     "eastern region power network improvements": {
       "name": "Eastern Region Power Network Improvements",
       "kind": "organization"
+    },
+    "holcim maroc": {
+      "name": "Holcim Maroc",
+      "kind": "organization"
+    },
+    "sadet and sable et mortier maroc": {
+      "name": "SADET and Sable et Mortier Maroc",
+      "kind": "organization"
+    },
+    "nearly": {
+      "name": "Nearly",
+      "kind": "organization"
+    },
+    "sanlam": {
+      "name": "Sanlam",
+      "kind": "organization"
+    },
+    "remaining shares": {
+      "name": "Remaining Shares",
+      "kind": "organization"
+    },
+    "reliance": {
+      "name": "Reliance",
+      "kind": "organization"
+    },
+    "network18": {
+      "name": "Network18",
+      "kind": "organization"
+    },
+    "sbin": {
+      "name": "SBIN",
+      "kind": "organization"
+    },
+    "browse gas project": {
+      "name": "Browse Gas Project",
+      "kind": "organization"
+    },
+    "utopia": {
+      "name": "UTOPIA",
+      "kind": "organization"
+    },
+    "accra this boxing day": {
+      "name": "Accra This Boxing Day",
+      "kind": "organization"
+    },
+    "tetfund": {
+      "name": "TETFund",
+      "kind": "organization"
+    },
+    "afued": {
+      "name": "AFUED",
+      "kind": "organization"
+    },
+    "european lenders": {
+      "name": "European Lenders",
+      "kind": "organization"
+    },
+    "afg bank cameroun": {
+      "name": "AFG Bank Cameroun",
+      "kind": "organization"
+    },
+    "champion breweries plc": {
+      "name": "Champion Breweries Plc",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8780,6 +8844,11 @@
           "title": "NGX Group acquires 10% stake in Nairobi Securities Exchange",
           "publisher": "Tribune Online",
           "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUW82cXdGNTdDVDhSRm5Bd0Y4ZXFPdmtValhiQUZOYk5jdWpnckY5dXZQUGtKVHFWZXdjQnd4eHJUSjFISFc1N3JTb2JMZjZ5ODk3SHNHY2ZvQjktOVhOQU9UQ2MxSUdnZDlzeHdodktXRHdyejVnUkZIOUk3NGZHSUlVSHlmNFlOcVJOUUpUV20?oc=5"
+        },
+        {
+          "title": "NGX Group Acquires 10% Strategic Stake In Nairobi Securities Exchange To Drive Pan-African Growth",
+          "publisher": "Independent Newspaper Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYkFBZG4ybGFlZE5OYlp0bVVrdktYc3NiLXNESGdUSkZ2Mk9fVDhtWXJHV2lKV0gwcnVrUnRUYjZKSHBoejZwcnBYNGh2M2kzUDVmbHVyM0JIQ3RWcFlWV0xSMGZQQl9USEw4SC1fS1J0ODNNcEpUYm1iaExkckN4TXFSU0Y2cVlZOXNsV3BXQnJkMU96Z1FhUmlVdVFDVXY5LWhLZjBmWE5ZRWFQS3BQT3FUX2dMR2N4eUItNg?oc=5"
         }
       ]
     },
@@ -17061,6 +17130,11 @@
           "title": "United Capital acquires 5% stake in NGX Group",
           "publisher": "Peoples Gazette Nigeria",
           "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1qaTRuVWtWVUM2Z0NkaGQyM1ZNS09TZDgyQzRJUXVCMG5ieGxxWURoSzJobkhLSWE5d3dURFRHdzNXWEJ6enp6U29ET2Uzb0NvLU10b1hHSm1NMldhRG5xWWhjR0hKX2pqZzQzOVRhRmVzcFl6UXhV?oc=5"
+        },
+        {
+          "title": "United Capital Acquires 5% Stake in NGX Group, Deepens Presence in Nigeria’s Capital Market",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQX2Rsc3RUaUoxd1VmOUNOaTdhMHFZR0ZzTzBYcmxsT0dzYmE4QTZmQ1lJRmZPZjMxd3JQTEtfOXc0RGQzNlBWdHdnU2d6R1B0b094cFRrWlpIcWtmQXpOT0Z0SzNNR2xMQXFKclJpeE9BYmJtRDU0UDNrZXVReEozc1A5bktzUlhEUDhHeUQ5SUNVVVBPUHpXd1h4ajR4eGRTYml5U1NpRGxEdDZ5bXFUR3lqYnNUR2Q2STlORFFha3ZFMk9hVHFPUXBCaGZTVC1DZzFLRGlic3p2RGx5MWVSak9uaURLVk0yek1WaXBvRU5kOHgxVENVVU1MMlM4QlhoU1ZwdFd6YUU0bE4yT0FnSm9Yc3FhUQ?oc=5"
         }
       ]
     },
@@ -18084,6 +18158,11 @@
           "title": "Nigeria’s Zenith Bank acquires Paramount Bank in CBK-approved deal",
           "publisher": "Capital FM Africa",
           "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQc2ljamtWQ0ltOGdCb2JpUjN2azlpeHBEUkpRWDFBQTExdU9SSkVBVTFIWGNMajRENkg4MU55ZjRpa2w3SlRmUDdNZy1HbFBzMXJudExtSWhXRzYxekJOMFJMc1ZmSUZWRVF2UHhZcFVoQ1hyenhKaWpzTGhSWE5mMXpZVnk2XzBYV3JhN3lPeHhmdGpOUXc?oc=5"
+        },
+        {
+          "title": "Zenith Bank Bought Paramount Bank for KSh3.47bn",
+          "publisher": "The Kenyan Wallstreet",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMEx0RHI5azZJcGF5UzRSY0dSbUExWjBQZjJObm1PZWMzZ3JfMjhuM19KajlxZ095SDhvNTUtRzdFcnNjZXJOSW9SY3FYSXNKZ2lCa3RmOFBIbjN6ZF83WWcya3pEU0RoSGMyeWxmb2JBc2Q5UFc2ZGl2dlZMWUdiSFZzbWdjQQ?oc=5"
         }
       ]
     },
@@ -19354,6 +19433,16 @@
           "title": "Bénin : Maroc Telecom rachète Celtiis (SBIN)",
           "publisher": "Socialnetlink",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNk15bHFscUNZaENGTzVOSWZwN0phWTNPU3ZoQVU2ZXZrV0gtc09vWWVDRXUyN0NxckZCWXBCcVZMaWk5X3A3RGU1LWR5VFQ3VGV1VElFVUgwX0dKLXM0U0g1RlZ0aXNkR3k5V29mRzh0dHNsbVpzbDBDTHdPRGNVd2RSTWZtT2ZOUWNMT3JhTUdwV3R4ckVac2lpLUotaVFScHZF?oc=5"
+        },
+        {
+          "title": "Benin: Maroc Telecom buys Celtiis operator SBIN ahead of a merger with Moov Africa",
+          "publisher": "Socialnetlink",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZ2Y0LXo1ZlZrdGZSMzJIWF9YZG80Z3BCYWFvMk1XNE1fdFdWaGQ1TW5nMWZHeXpaaDg1YnRPSlFxZXFyWVBLVENOM1l5dHlGcjcwXzRCREQ0dGcyeDhVYkpaZUhGdDVrTk5CLWdsUlBxdEhCNEF2ZWJ5ZTZOTEIwamtzNUVZaDlodjEyNUI4SWkxcTMtZUlDY0lHWF81UDA?oc=5"
+        },
+        {
+          "title": "Bénin : Maroc Telecom rachète Celtiis et prépare sa fusion avec Moov Africa",
+          "publisher": "Socialnetlink",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNk15bHFscUNZaENGTzVOSWZwN0phWTNPU3ZoQVU2ZXZrV0gtc09vWWVDRXUyN0NxckZCWXBCcVZMaWk5X3A3RGU1LWR5VFQ3VGV1VElFVUgwX0dKLXM0U0g1RlZ0aXNkR3k5V29mRzh0dHNsbVpzbDBDTHdPRGNVd2RSTWZtT2ZOUWNMT3JhTUdwV3R4ckVac2lpLUotaVFScHZF?oc=5"
         }
       ]
     },
@@ -19384,7 +19473,189 @@
           "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE52U29xeThRNWNGZ3VMNVJETUJCaThTQ3Z2eWs5OWFWbGEwTXdUc0d3NG5PclZNQTRkM013bjNuOWFVOGx3NFQ0T0FKc19CbXpHOWdoUVB1LUFMRlNCX2VJb0U2TdIBXEFVX3lxTE1MNXV6bS1yQVlXc1VUdXk5YndUYVpKVUg5bDFhRWgtS21MSUdkZXVMOUJ3dWlzVzVqcGlDTkZ0bEsyeDRva3lOZUMtOVp3TWhQQmhhOXhKaVJjaVRB?oc=5"
         }
       ]
+    },
+    "400fd70a2e41706dbcc6": {
+      "id": "400fd70a2e41706dbcc6",
+      "from": "holcim maroc",
+      "to": "sadet and sable et mortier maroc",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "Holcim Maroc Moves to Acquire SADET and Sable et Mortier Maroc",
+          "publisher": "Morocco World News",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPV21mUkVPSTFPR19MaWdsUE1OSHhoY3RtckQwRHh1YmxtU25jd2gtZmZDWkhvY3BvRU83OTBrRFdReWhseFdNWmhBbkxVWENmTFZqeWE3enJrUEJ0ZktCTExfY0dwT2Jkd005WUJJR3dQU0trckJQWEFtR1AycmdJVThSUWFhWnFNajYzWFRjc3dQcXBHNWVrTDZHbmdDbndYVVhOclRLZV9Ya0JFcVdrag?oc=5"
+        }
+      ]
+    },
+    "dbffc11b10b1969fe775": {
+      "id": "dbffc11b10b1969fe775",
+      "from": "afdb",
+      "to": "nearly",
+      "type": "equity_funding",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "AfDB Commits Nearly €1 Billion to Morocco in 2026",
+          "publisher": "Tech In Africa",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQZjhKVXQ0YXhrb1lXZFpYVzdNaWhPZFpRbGlXYko1UTFWakhqaVpVaDcydWszWm1zcDNkMEUtV2RleHg4elJkNENUU3VHWUdwb2NsX3NoLXNEWlduamlkeDZoRG1xXzF0Y1lRSTdJYWhGSExUTHNkUW1EVTZtLTFpMWJlLWhpdw?oc=5"
+        }
+      ]
+    },
+    "2dc35b2428ce12e54207": {
+      "id": "2dc35b2428ce12e54207",
+      "from": "sanlam",
+      "to": "remaining shares",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "South Africa: Sanlam Completes Acquisition of Remaining Shares in Santam",
+          "publisher": "Financial Afrik",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOenJYY0RRRlg3Y2ppNGx1SklKRVdkSjhhWTNRNkRqNVZVMndRM3o5enF0b1JlbmNvbWpHaWhsSUNITkFiZE41VnliVENkTmg5ajhTV1Btei1xUmpBbXBQX0NZLTRJbnhBaGxhQ09TdzRpanAyQkczRWRVakp2VGdEUlYza0hLaWlPdHRCcTJUSG56YVFQamx5Y1E2dzEtb0phUFBjdnFfam1XdzhSVXVyRElyd3NQLWta?oc=5"
+        }
+      ]
+    },
+    "675069596ea9cb88df09": {
+      "id": "675069596ea9cb88df09",
+      "from": "reliance",
+      "to": "network18",
+      "type": "acquisition",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "Indian billionaire Mukesh Ambani's Reliance buys 50.94% of Network18 for $191 million",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPWHpEOHhGT19xTkpkMU9jbmxfcDd4X3ctSmtRUFVKUFF1YWRmRjB3dlZodjhuMkk0T3FqNjdhUGUwYnBmM0M3OFlpRHFVMzJlOFplQVdGX05KZ2hkNURSSU96SHRBMUNHN2U1QS05eTVaUEtwZ0t4cVRYUXNrSDEzUUNjYjhlTWpzT2w3ZlgtM0FJRldxdDRrWGJ3TXg3cjd4ODdnQmNjZzREYnFYZWxlMGpZVERQeTNxVXdLUkNqOTcycXpR?oc=5"
+        }
+      ]
+    },
+    "17c9e6e32dd1959b57ac": {
+      "id": "17c9e6e32dd1959b57ac",
+      "from": "maroc telecom",
+      "to": "sbin",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "Maroc Telecom acquires Benin’s SBIN in landmark merger to take on MTN Benin",
+          "publisher": "Technext24.com",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4tX0s0a0g0Qjl1WmpkRlpwZ0Y5dU5nMGk2X08ycm5ZX2FzVDdKMkZldjdacDh2X1o3VmhGM1ZOTGZwbFlYcTMwUUY2eHJPZFlaR0ZyQ1lnaEt3RlQxM1Y0SEFjejNfZlVWSzFwbW1HZjc?oc=5"
+        }
+      ]
+    },
+    "8631009e41d55505251c": {
+      "id": "8631009e41d55505251c",
+      "from": "xrg",
+      "to": "browse gas project",
+      "type": "acquisition",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "UAE’s XRG Acquires 10.67% Stake in Australia’s Browse Gas Project",
+          "publisher": "Egypt Oil & Gas",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaDRmT2M1Yl9SaEJqSGdjTy1DU09SdWF4M2U4NnJrTGRWZkR6TVlVQjYzTzFvUzNORHFnWHBISzlKQXVhVFYyMG9xZkJKRGl0alNKZjU1NFFpb0xTb3lDdUU3b0pjUnViXzJvOWNKRmViaEFYUERfZU5PRWJmNGYyXzZDNndiMV9lWW5YOUJqblE3VTZxbnhBYQ?oc=5"
+        }
+      ]
+    },
+    "06870fdd0cca08afcd8a": {
+      "id": "06870fdd0cca08afcd8a",
+      "from": "afc",
+      "to": "banque misr",
+      "type": "debt_financing",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "Egypt's Banque Misr secures $500mln loan from AFC to support SMEs, trade",
+          "publisher": "Zawya",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMFhkWUNLLTd2QUtaaFhkUnRNTlU0bld0OTdwYjgyRDZ4MUtQU2VGblhUem9TbVBWcGRIeVp3bVB1WHdfM3ZVYjFZLU5fZ3RaU2hJR2xXR1pqUUwtSTY1MG5uZGlzODlaX0x5dTZNay1FNW5TMWhTNy1kNXNoUmlrVGlqUUZZa09BR0RqZ3pUYzUxTDJlQkRuNHhrUmhtMVB4THFjLUpCdmJibEJZbWNlMV9fREZVTzFpTkE?oc=5"
+        }
+      ]
+    },
+    "7344c212e2f3441dcf1e": {
+      "id": "7344c212e2f3441dcf1e",
+      "from": "utopia",
+      "to": "accra this boxing day",
+      "type": "acquisition",
+      "first_seen": "2026-12-23",
+      "sources": [
+        {
+          "title": "UTOPIA Takes Over Accra This Boxing Day With Kojo Blak Live At Luna Rooftop",
+          "publisher": "NewsGhana",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWmtaY0lkeG1UWXlPN29hOUxkR1phWklRbDBxSU8xNXlTTEw3LXhmbDIzUm4xbFpjRWx2X1RKTU1YbEx2bEIyS005R3ZXRmdmRGxkeV9GVWsyZUVBd1FZWTI0RUNPTV81bnEwRkllSy1mS0EzWTlFa0pYS3BmQjhWdVE2QlcxdE42LUIyc0c5aXhhRm1PWVBkZmdSYmtPUFlKNm1r?oc=5"
+        }
+      ]
+    },
+    "c468ea7cb5008629d50d": {
+      "id": "c468ea7cb5008629d50d",
+      "from": "tetfund",
+      "to": "afued",
+      "type": "equity_funding",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "TETFund injects N132.2m into AFUED skills acquisition scheme",
+          "publisher": "The Guardian Nigeria News",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQY2Q5ZFU3YS13RExscldNTmpoaHJEZ29paWd3cFRxYTJ6TXZkYktaa0NmUUdOZjhCYzNLZXRadnZ1Q3B3bUd5bjRuZWZMM1Jpc1NKdTZWV213bkZ6M1NBU0lUY3pJTEtwS1MxUVRjeHpEOFJMUV9tVWE1a0RJSi1jTmJna05HTm5ZRWNfRVNSTVBYcUJENmc?oc=5"
+        }
+      ]
+    },
+    "27b7d53e801d1c50d88a": {
+      "id": "27b7d53e801d1c50d88a",
+      "from": "european lenders",
+      "to": "afg bank cameroun",
+      "type": "debt_financing",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "AFG Bank Cameroun Raises €65 Million From European Lenders for SMEs, With 30% Earmarked for Women-Led Firms",
+          "publisher": "Cameroon Concord",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNc0Y0VjdDV29aRGhxZTBrQUcwZUJuTzloR3lJNlFoV1gwc1diQXpQb3RQdkRwWGpKbTlHdHY4dzJzWFhaQmdBOXJOREVseWpVVjNuN1lOQzlXclVGcjJ0MlQ4YVdIUXdrMmZGenB2emp4dG9fVW9WRksyTDd0UGJYRHVlN2VMaFVLcG84THdMWWN1bGtQZHNRZGd1UmVwejFmMzUw?oc=5"
+        }
+      ]
+    },
+    "cfa806b42af7d77cd154": {
+      "id": "cfa806b42af7d77cd154",
+      "from": "enjoycorp limited",
+      "to": "champion breweries plc",
+      "type": "acquisition",
+      "first_seen": "2024-02-29",
+      "sources": [
+        {
+          "title": "EnjoyCorp Limited to acquire 86.5% stake in Champion Breweries Plc",
+          "publisher": "Nairametrics",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPR09vd0NRQzFTc3c0VHctUXlsZEdRTE1kR3RVemlaTDVCVjZ1cDFCV29PYnV3aF8weDNpZ1g3djlSZDJXN3lxZG1UOGF4SFFPUm1VMXRkR3V2M3dXZmRtSkZfbF9FMWNxNkFmZkpvZ1JiT01hSkVWWmVfcTZCY0RBWGJPbG9LZXM0NXNxSnVtNkd5eVZNS0tRSmJQUWdEcWUzYjdfaA?oc=5"
+        }
+      ]
+    },
+    "ec370bc5912774a25cc6": {
+      "id": "ec370bc5912774a25cc6",
+      "from": "mtn nigeria",
+      "to": "momo",
+      "type": "acquisition",
+      "first_seen": "2024-08-07",
+      "sources": [
+        {
+          "title": "MTN Nigeria acquires stake in MoMo for N6.95bn",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZl9WQ0NuclJTV05pa1lQVlFDNHJndFJGVFgzci1SUVNFbDBZNk9lWkd2R2owS2pZZkRyeUFNaGZpel83QUptbjV3UlRjOGh0VTdjSjlxT0xUeUZpNFUwWE5LZFM0Q3doUk1iUmVvcmNjSjZHM1BBdHlwYUxWTksxeXROVk41M0pvR3FqS3BhZHFoZHc?oc=5"
+        }
+      ]
+    },
+    "2033e1ebd55fca996137": {
+      "id": "2033e1ebd55fca996137",
+      "from": "mtn",
+      "to": "visafone",
+      "type": "acquisition",
+      "first_seen": "2016-01-07",
+      "sources": [
+        {
+          "title": "Nigeria: MTN Acquires Visafone, NCC Okays Deal",
+          "publisher": "allAfrica.com",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE82X0NYY3pkNWVJR25pMDRjMmdvanBJUHhjc2xSTmpZdk9PaXhJTFJhYzNUcXBFZ2JFTDgtZjUtMzNrYTF6NlVNTjl0QzE0M2NIZkVqNk9IVkM4cEE?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-23T20:12:06.422229+00:00"
+  "updated_at": "2026-12-24T12:02:36.543974+00:00"
 }
