@@ -72,3 +72,97 @@ def test_current_sharenet_layout_is_parsed(tmp_path):
     log = tmp_path / "log.jsonl"
     assert sl.capture(log, _Client(CURRENT_PAGE), day) == {"added": 3, "total": 3}
     assert sl.capture(log, _Client(CURRENT_PAGE), day) == {"added": 0, "total": 3}
+
+
+def _nuxt(page_key, date, days, items, stated=None):
+    """A page whose data sits in a Nuxt payload: one flat array, every value linked by index."""
+    arr = []
+
+    def add(v):
+        i = len(arr)
+        arr.append(None)
+        if isinstance(v, dict):
+            arr[i] = {k: add(x) for k, x in v.items()}
+        elif isinstance(v, list):
+            arr[i] = [add(x) for x in v]
+        else:
+            arr[i] = v
+        return i
+
+    top = add({page_key: {"date": date, "days": days, "items": items,
+                          "stats": {"announcements": stated if stated is not None else len(items)}}})
+    assert top == 0
+    import json
+    return f'<html><script type="application/json" id="__NUXT_DATA__">{json.dumps(arr)}</script></html>'
+
+
+def _item(day, seq, hhmm, code, headline):
+    return {"sensId": f"{day.replace('-', '')}{seq:04d}A", "datetime": f"{day} {hhmm}:00", "code": code,
+            "company": f"{code} Limited", "headline": headline}
+
+
+class _Pages:
+    def __init__(self, pages):
+        self.pages, self.asked = pages, []
+
+    def get(self, url):
+        self.asked.append(url)
+        page = self.pages[url]
+        if isinstance(page, int):
+            import httpx
+            req = httpx.Request("GET", url)
+            err = httpx.HTTPStatusError("no SENS", request=req, response=httpx.Response(page, request=req))
+
+            class R:
+                text = ""
+
+                def raise_for_status(self):
+                    raise err
+            return R()
+
+        class R:
+            text = page
+
+            def raise_for_status(self):
+                pass
+        return R()
+
+    def close(self):
+        pass
+
+
+def test_payload_holds_every_announcement_not_just_the_first_html_page():
+    items = [_item("2026-12-24", n, f"{9 + n // 10:02d}:{n % 10:02d}", "SDO", f"Notice {n}") for n in range(1, 37)]
+    page = _nuxt("sensPage", "2026-12-24", ["2026-12-24"], items)
+    got = sl.parse_feed(page)
+    assert len(got) == 36 and got[0]["id"] == "20261224-1" and got[0]["url"].endswith("/sens/202612240001A")
+
+
+def test_capture_recovers_missed_days_and_refetches_the_latest_one(tmp_path):
+    today = [_item("2026-12-24", 1, "09:00", "MTN", "Trading statement")]
+    days = ["2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21"]
+    pages = {
+        sl.SENS_FEED: _nuxt("sensPage", "2026-12-24", days, today),
+        f"{sl.SENS_FEED}?date=2026-12-23": _nuxt("sensPage:2026-12-23", "2026-12-23", days,
+                                                 [_item("2026-12-23", 2, "10:00", "AGL", "Update")]),
+        f"{sl.SENS_FEED}?date=2026-12-22": _nuxt("sensPage:2026-12-22", "2026-12-22", days,
+                                                 [_item("2026-12-22", 3, "11:00", "SOL", "Notice")]),
+        f"{sl.SENS_FEED}?date=2026-12-21": 404,                       # a day with no SENS is skipped, not an error
+    }
+    log = tmp_path / "log.jsonl"
+    client = _Pages(pages)
+    day = datetime(2026, 12, 24, 20, 0, tzinfo=timezone.utc)
+    out = sl.capture(log, client, day)
+    assert out["added"] == 3 and out["backfilled"] == ["2026-12-22", "2026-12-23"]
+    assert {e["date"] for e in sl.load(log)} == {"2026-12-22", "2026-12-23", "2026-12-24"}
+    again = sl.capture(log, _Pages(pages), day)                       # only the latest earlier day is asked again
+    assert again["added"] == 0 and again.get("backfilled") == ["2026-12-23"]
+
+
+def test_a_partial_day_is_never_recorded_as_whole(tmp_path):
+    items = [_item("2026-12-24", n, "09:00", "SDO", f"Notice {n}") for n in range(1, 4)]
+    page = _nuxt("sensPage", "2026-12-24", ["2026-12-24"], items, stated=36)
+    day = datetime(2026, 12, 24, 20, 0, tzinfo=timezone.utc)
+    with pytest.raises(RuntimeError):
+        sl.capture(tmp_path / "log.jsonl", _Pages({sl.SENS_FEED: page}), day)
+    assert not (tmp_path / "log.jsonl").exists()

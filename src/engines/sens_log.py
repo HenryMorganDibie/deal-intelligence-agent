@@ -32,6 +32,10 @@ LOG_PATH = Path(__file__).resolve().parents[1] / "data" / "sens_announcements.js
 _HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) deal-intelligence-agent/1.0 (research; SENS headlines)"}
 
 _LINK = re.compile(r'href="(/v3/sens_display\.php\?tdate=(\d{8})(\d{4})\d*&(?:amp;)?seq=(\d+)[^"]*)"')
+_NUXT_DATA = re.compile(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', re.S)
+_SENS_ID = re.compile(r"(\d{8})(\d{3,5})[A-Z]*")
+_DAY_SELECT = re.compile(r'<select[^>]*class="[^"]*snp__day[^"]*"[^>]*value="(\d{4}-\d{2}-\d{2})"')
+_DAY_OPTION = re.compile(r'<option value="(\d{4}-\d{2}-\d{2})"')
 _NEW_LINK = re.compile(r'href="(/sens/(\d{8})(\d{3,5})[A-Z]*)"')
 _NEW_TIME = re.compile(r'<td[^>]*class="[^"]*snt__time[^"]*"[^>]*>\s*(\d{1,2}):(\d{2})\s*</td>')
 _NEW_CODE = re.compile(r'<a[^>]*class="[^"]*snt__code[^"]*"[^>]*>([^<]*)</a>')
@@ -89,6 +93,90 @@ def _clean(fragment: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
 
 
+_REF_TAGS = {"ShallowReactive", "Reactive", "Ref", "ShallowRef", "EmptyRef", "EmptyShallowRef"}
+
+
+def _resolve(arr: list, i: int, depth: int = 0):
+    """Read one value out of a Nuxt payload, which stores every value in a flat array and links by index."""
+    if i < 0 or i >= len(arr) or depth > 12:
+        return None
+    v = arr[i]
+    if isinstance(v, dict):
+        return {k: (_resolve(arr, x, depth + 1) if isinstance(x, int) else x) for k, x in v.items()}
+    if isinstance(v, list):
+        if len(v) == 2 and v[0] in _REF_TAGS and isinstance(v[1], int):
+            return _resolve(arr, v[1], depth + 1)
+        return [_resolve(arr, x, depth + 1) if isinstance(x, int) else x for x in v]
+    return v
+
+
+def _sens_page_data(text: str) -> Optional[dict]:
+    """The page's own data: the day shown, every announcement on it and the days the page offers. The HTML
+    renders only the first 25 rows (the rest sit behind a pager), but this payload carries all of them."""
+    m = _NUXT_DATA.search(text)
+    if not m:
+        return None
+    try:
+        arr = json.loads(m.group(1))
+    except ValueError:
+        return None
+    for el in arr:                                  # key is "sensPage", or "sensPage:<date>" on a dated page
+        if not isinstance(el, dict):
+            continue
+        for key, ref in el.items():
+            if key.split(":")[0] == "sensPage" and isinstance(ref, int):
+                page = _resolve(arr, ref)
+                if isinstance(page, dict) and isinstance(page.get("items"), list):
+                    return page
+    return None
+
+
+def _page_meta(text: str) -> tuple[Optional[str], list[str]]:
+    """The day the page shows and the days it offers (newest first)."""
+    page = _sens_page_data(text)
+    if page and page.get("date"):
+        return page["date"], [d for d in (page.get("days") or []) if isinstance(d, str)]
+    m = _DAY_SELECT.search(text)
+    return (m.group(1) if m else None), _DAY_OPTION.findall(text)
+
+
+_SHOWING = re.compile(r"of\s+(\d+)\s+announcements")
+
+
+def _stated_total(text: str) -> Optional[int]:
+    """How many announcements the page says it holds (from its data, else its \"Showing 1 to 25 of N\" line)."""
+    page = _sens_page_data(text)
+    stats = (page or {}).get("stats")
+    if isinstance(stats, dict) and isinstance(stats.get("announcements"), int):
+        return stats["announcements"]
+    m = _SHOWING.search(html.unescape(re.sub(r"<[^>]+>", " ", text)))
+    return int(m.group(1)) if m else None
+
+
+def _parse_payload(text: str) -> list[dict]:
+    page = _sens_page_data(text)
+    out, seen = [], set()
+    for item in (page or {}).get("items", []):
+        if not isinstance(item, dict):
+            continue
+        sid = _SENS_ID.fullmatch(str(item.get("sensId") or ""))
+        when = re.match(r"\d{4}-\d{2}-\d{2}[ T](\d{2}:\d{2})", str(item.get("datetime") or ""))
+        if not (sid and when):
+            continue
+        day, seq = sid.groups()
+        ident = f"{day}-{int(seq)}"
+        if ident in seen:
+            continue
+        seen.add(ident)
+        code = str(item.get("code") or "")
+        out.append({"id": ident, "date": f"{day[:4]}-{day[4:6]}-{day[6:]}", "time": when.group(1),
+                    "issuer": " ".join(str(item.get("company") or "").split()),
+                    "code": code if re.fullmatch(r"[A-Z0-9]{2,8}", code) else None,
+                    "headline": " ".join(str(item.get("headline") or "").split()),
+                    "url": f"{SHARENET_BASE}/sens/{item['sensId']}"})
+    return sorted(out, key=lambda e: (e["date"], e["time"], int(e["id"].split("-")[1])))
+
+
 def _parse_current_layout(text: str) -> list[dict]:
     """The page as Sharenet now serves it: one table row per announcement, the day taken from the link
     (/sens/<yyyymmdd><sequence><suffix>) and the time, share code, issuer and headline from labelled cells."""
@@ -115,7 +203,7 @@ def _parse_current_layout(text: str) -> list[dict]:
 def parse_feed(text: str) -> list[dict]:
     """Announcements on one SENS page, oldest first. Reads the current layout, and the earlier one if that is
     what the page still looks like."""
-    current = _parse_current_layout(text)
+    current = _parse_payload(text) or _parse_current_layout(text)
     if current:
         return current
     out, seen = [], set()
@@ -151,6 +239,37 @@ def _jse_publishing(now: Optional[datetime] = None) -> bool:
     return local.weekday() < 5 and local.hour >= 8
 
 
+def _check_complete(text: str, entries: list[dict], label: str) -> None:
+    """Never record a partial day as if it were whole: the page says how many announcements it holds."""
+    total = _stated_total(text)
+    if total is not None and len(entries) < total:
+        raise RuntimeError(f"SENS {label} states {total} announcements but {len(entries)} could be read")
+
+
+def _append(path: Path, entries: list[dict], known: set[str]) -> int:
+    new = [e for e in entries if e["id"] not in known]
+    if new:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as fh:
+            for e in new:
+                fh.write(json.dumps(e, ensure_ascii=False) + "\n")
+        known.update(e["id"] for e in new)
+    return len(new)
+
+
+def _days_to_fetch(page_day: Optional[str], offered: list[str], held_days: set[str]) -> list[str]:
+    """Earlier days the page still offers that the log lacks, plus the latest earlier day again (the evening
+    run can precede its last announcements). The page lists only the current day by default, so this is what
+    makes a missed run recoverable."""
+    if not page_day:
+        return []
+    earlier = sorted((d for d in offered if d < page_day), reverse=True)
+    wanted = [d for d in earlier if d not in held_days]
+    if earlier and earlier[0] not in wanted:
+        wanted.append(earlier[0])
+    return sorted(wanted)
+
+
 def capture(path: Optional[Path] = None, client: Optional[httpx.Client] = None,
             now: Optional[datetime] = None) -> dict:
     """Append announcements not yet in the log. Raises if the page cannot be read or parsed, so a broken
@@ -158,27 +277,47 @@ def capture(path: Optional[Path] = None, client: Optional[httpx.Client] = None,
     path = path or LOG_PATH
     own = client is None
     client = client or httpx.Client(timeout=30, follow_redirects=True, headers=_HEADERS)
+    backfilled: list[str] = []
+    failed: list[str] = []
     try:
         r = client.get(SENS_FEED)
         r.raise_for_status()
         entries = parse_feed(r.text)
+        _check_complete(r.text, entries, "the current page")
+        if not entries and not _jse_publishing(now):
+            return {"added": 0, "total": len(_read(path)), "note": "page empty outside JSE publishing hours"}
+        if not entries:
+            raise RuntimeError("SENS page returned no announcements; the page layout may have changed")
+        existing = _read(path)
+        known = {e["id"] for e in existing}
+        added = _append(path, entries, known)
+        page_day, offered = _page_meta(r.text)
+        for day in _days_to_fetch(page_day, offered, {e["date"] for e in existing}):
+            try:
+                resp = client.get(f"{SENS_FEED}?date={day}")
+                resp.raise_for_status()
+                day_entries = parse_feed(resp.text)
+                _check_complete(resp.text, day_entries, day)
+                added += _append(path, day_entries, known)
+                backfilled.append(day)
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code != 404:             # 404 is the site saying that day has no SENS
+                    failed.append(day)
+                    log.warning("SENS %s could not be read: %s", day, exc)
+            except (httpx.HTTPError, RuntimeError) as exc:
+                failed.append(day)
+                log.warning("SENS %s could not be read: %s", day, exc)
     finally:
         if own:
             client.close()
-    if not entries and not _jse_publishing(now):
-        return {"added": 0, "total": len(_read(path)), "note": "page empty outside JSE publishing hours"}
-    if not entries:
-        raise RuntimeError("SENS page returned no announcements; the page layout may have changed")
-    known = {e["id"] for e in _read(path)}
-    new = [e for e in entries if e["id"] not in known]
-    if new:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as fh:
-            for e in new:
-                fh.write(json.dumps(e, ensure_ascii=False) + "\n")
     global _LOG
     _LOG = None
-    return {"added": len(new), "total": len(known) + len(new)}
+    if failed:
+        raise RuntimeError(f"SENS capture wrote today's page but could not read {', '.join(failed)}")
+    out = {"added": added, "total": len(known)}
+    if backfilled:
+        out["backfilled"] = backfilled
+    return out
 
 
 def _read(path: Path) -> list[dict]:
