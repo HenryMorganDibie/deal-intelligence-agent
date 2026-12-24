@@ -113,6 +113,13 @@ function ResearchReport({ markdown }: { markdown: string }) {
 // Shown elsewhere on the page: the policy rate under Rates and currency, the daily rate under Currency, and the two
 // figures with an annual twin in the macroeconomic table. An inconsistent figure is not placed there, so it stays listed.
 const SIGNALS_SHOWN_ELSEWHERE = new Set(["policy_rate_pct", "fx_usd_daily", "inflation_cpi_latest_yoy_pct", "official_exchange_rate_latest_lcu_per_usd"]);
+const COUNTRY_TABS = [["overview", "Overview"], ["economy", "Economy"], ["deals", "Deals"], ["risk", "Risk"], ["report", "Report"], ["sources", "Sources"]] as const;
+type CountryTab = (typeof COUNTRY_TABS)[number][0];
+const tabFromHash = (): CountryTab => {
+  const h = typeof window === "undefined" ? "" : window.location.hash.slice(1);
+  return COUNTRY_TABS.some(([k]) => k === h) ? (h as CountryTab) : "overview";
+};
+
 const SHOWN_IN_MACRO_TABLE = new Set(["NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "PA.NUS.FCRF", "FI.RES.TOTL.MO", "BN.CAB.XOKA.GD.ZS", "DT.DOD.DECT.GN.ZS", "NY.GDP.PCAP.CD", "DT.ODA.ODAT.GN.ZS", "DT.ODA.ODAT.PC.ZS", "DT.TDS.DECT.EX.ZS", "GC.REV.XGRT.GD.ZS"]);
 
 export default function CountryPage(props: { params: Promise<{ code: string }> }) {
@@ -121,6 +128,16 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<{ markdown: string; result_id: string; evidence: EvidenceItem[] } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<CountryTab>(tabFromHash);
+  useEffect(() => {
+    const onHash = () => setTab(tabFromHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  function pickTab(k: CountryTab) {
+    setTab(k);
+    window.history.replaceState(null, "", `#${k}`);
+  }
   const [dealOffset, setDealOffset] = useState(0);
   const [dealLimit, setDealLimit] = useState(25);
   const [eventOffset, setEventOffset] = useState(0);
@@ -193,6 +210,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
     setBusy(true);
     setError(null);
     try {
+      pickTab("report");
       setReport(await post<{ markdown: string; result_id: string; evidence: EvidenceItem[] }>(`/api/reports/country/${encodeURIComponent(params.code)}`));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "The report could not be generated.");
@@ -215,27 +233,11 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           News languages: {c.languages.join(", ")}.
         </PageHeader>
       </div>
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Country risk" value={risk.score ?? "n/a"} note={<><Pill value={risk.tier} />{risk.partial ? <span className="ml-2 text-xs text-[color:var(--dim)]">Partial: {Math.round(risk.coverage * 100)}% of inputs recent</span> : null}</>} />
         <Stat label="Currency risk" value={cur.score ?? "n/a"} note={<Pill value={cur.tier} />} />
         <Stat label="Coverage tier" value={cov.tier} note={cov.prices ? "Listing data available" : "News, deals and risk"} />
         <Stat label="Deals recorded" value={cov.deals} note={`${cov.events} corporate events`} />
-      </div>
-
-      <div className="panel mt-5 p-4">
-        <h2 className="text-sm font-medium">Official-source verification</h2>
-        <p className="mt-1 text-xs leading-relaxed text-[color:var(--muted)]">{d.source_quality.verification_scope}</p>
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <Stat label="Official publisher hosts matched" value={d.source_quality.official_host_matched_links} note={`of ${d.source_quality.source_links_checked} source links checked`} />
-          <Stat label="Recognised news publishers" value={d.source_quality.recognised_news_publisher_source_urls ?? "n/a"} note="Explicit news-domain registry; not official institutions" />
-          <Stat label="Other publisher hosts" value={d.source_quality.unverified_publisher_source_urls ?? d.source_quality.unverified_or_invalid_source_urls} note="Valid HTTPS hosts not yet recognised in either registry" />
-          <Stat label="Google News publisher hosts checked" value={d.source_quality.news_wrapper_publisher_hosts_checked ?? "n/a"} note="Uses publisher-domain metadata from the RSS feed" />
-          <Stat label="Unresolved Google News links" value={d.source_quality.unresolved_news_wrapper_source_urls ?? "n/a"} note="No publisher-domain metadata available" />
-          <Stat label="Invalid or non-HTTPS URLs" value={d.source_quality.invalid_or_non_https_source_urls ?? "n/a"} note="Malformed or non-HTTPS links" />
-          <Stat label="Missing source URLs" value={d.source_quality.records_without_source_url} note="Deal/event records without a source URL" />
-          <Stat label="Deals with official-host evidence" value={d.source_quality.deal_records_with_official_host} note={`of ${d.source_quality.deal_records} recorded deals`} />
-        </div>
-        <p className="mt-3 text-xs text-[color:var(--dim)]">Registry status: {d.source_quality.registry_status.replaceAll("_", " ")}. A host match verifies the publisher domain against the configured registry, not every claim on the page. Unmatched records remain unverified, not automatically false.</p>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-3">
@@ -252,19 +254,34 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           Alerts for {c.name}
         </Link>
       </div>
-      <FullCountryReport code={params.code} />
-      {error && <ErrorNote message={error} />}
-      {report && (
-        <>
-          <p className="mt-3 text-[0.8125rem] text-[color:var(--dim)]">
-            Report evidence: {report.evidence.length} items. Dates shown in the report are source dates, not refresh timestamps.
-          </p>
-          <ResearchReport markdown={report.markdown} />
-          <ResultFeedback resultType="country_report" resultId={report.result_id} />
-        </>
-      )}
+      <div role="tablist" aria-label="Country sections" className="mt-8 flex gap-6 overflow-x-auto border-b hairline">
+        {COUNTRY_TABS.map(([k, label]) => (
+          <button key={k} type="button" role="tab" id={`tabbtn-${k}`} aria-selected={tab === k} aria-controls={`tab-${k}`} onClick={() => pickTab(k)}
+                  className={`-mb-px shrink-0 border-b-2 pb-2.5 text-[0.9375rem] transition-colors ${
+                    tab === k ? "border-[color:var(--text)] text-[color:var(--text)]" : "border-transparent text-[color:var(--muted)] hover:text-[color:var(--text)]"}`}>
+            {label}
+          </button>
+        ))}
+      </div>
 
-      <CountryDashboard code={c.iso2} name={c.name} />
+      <div role="tabpanel" id="tab-overview" aria-labelledby="tabbtn-overview" hidden={tab !== "overview"}>
+      <CountryDashboard part="overview" code={c.iso2} name={c.name} />
+      </div>
+      <div role="tabpanel" id="tab-economy" aria-labelledby="tabbtn-economy" hidden={tab !== "economy"}>
+      <CountryDashboard part="economy" code={c.iso2} name={c.name} />
+
+      <h2 className="eyebrow mt-12">Currency: {cur.currency}</h2>
+      <p className="mt-2 text-[0.875rem] text-[color:var(--muted)]">
+        {words(cur.regime)}. {cur.regime_note}. Spot {cur.spot_per_usd ? num(cur.spot_per_usd, 2) : "n/a"} per USD
+        {cur.official_per_usd ? `; official average ${num(cur.official_per_usd.value, 2)} (${cur.official_per_usd.year})` : ""}
+        {cur.spot_vs_official_pct != null ? `; spot vs official ${cur.spot_vs_official_pct}%` : ""}. Depreciation last year{" "}
+        {cur.last_year_depreciation_pct ?? "n/a"}%, five-year annualised {cur.five_year_annualised_depreciation_pct ?? "n/a"}%,
+        volatility {cur.volatility_pct ?? "n/a"} points.
+      </p>
+      <p className="mt-2 text-[0.75rem] text-[color:var(--dim)]">{cur.method}</p>
+      </div>
+      <div role="tabpanel" id="tab-deals" aria-labelledby="tabbtn-deals" hidden={tab !== "deals"}>
+      <CountryDashboard part="deals" code={c.iso2} name={c.name} />
 
       <h2 className="eyebrow mt-12">Market activity{profile?.first_year ? ` since ${profile.first_year}` : ""}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--muted)]">
@@ -400,6 +417,54 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
         </>
       )}
 
+      <h2 className="eyebrow mt-12">Recent deals</h2>
+      <div className="mt-4">
+        {d.deals.length ? (
+          <>
+            <DealRows deals={d.deals} />
+            <Pagination total={d.deals_total} offset={dealOffset} limit={dealLimit}
+              onPageChange={(next) => loadDeals(next, dealLimit)}
+              onPageSizeChange={(next) => loadDeals(0, next)} />
+          </>
+        ) : <p className="text-sm text-[color:var(--muted)]">No deals recorded yet.</p>}
+      </div>
+
+      <h2 className="eyebrow mt-12">Corporate events</h2>
+      <ul className="mt-3 space-y-2 text-[0.8125rem]">
+        {d.events.length === 0 && <li className="text-[color:var(--muted)]">No events recorded yet.</li>}
+        {d.events.map((e) => (
+          <li key={e.id} className="border-b hairline pb-2">
+            <span className="kbd mr-2 text-[0.75rem] text-[color:var(--dim)]">{e.day}</span>
+            <Pill value={e.signal_type} />{" "}
+            <a href={e.url} target="_blank" rel="noreferrer" className="hover:underline">
+              {e.headline}
+            </a>{" "}
+            <span className="text-[color:var(--dim)]">{e.publisher}</span>
+          </li>
+        ))}
+      </ul>
+      {d.events.length > 0 && (
+        <Pagination total={d.events_total} offset={eventOffset} limit={eventLimit}
+          onPageChange={(next) => loadEvents(next, eventLimit)}
+          onPageSizeChange={(next) => loadEvents(0, next)} />
+      )}
+
+      {d.investors.length > 0 && (
+        <>
+          <h2 className="eyebrow mt-12">Most active parties</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {d.investors.map((i) => (
+              <li key={i.name}>
+                <Link href={`/investors/${encodeURIComponent(i.name)}`} className="inline-flex rounded-full border hairline px-3 py-1.5 text-[0.8125rem] hover:text-verified">
+                  {i.name} <span className="ml-2 text-[color:var(--dim)]">{i.deal_count}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      </div>
+      <div role="tabpanel" id="tab-risk" aria-labelledby="tabbtn-risk" hidden={tab !== "risk"}>
       <h2 className="eyebrow mt-12">Historical country risk</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--muted)]">
         Reconstructed from World Bank observations, not archived historical scores. Coverage is the share of weighted risk components with usable inputs, not an official data-quality measure. Only years with a complete composite score are plotted; years without a valid annual point are omitted so the chart starts at this country&apos;s first complete year. Input years can differ within a row.
@@ -467,16 +532,36 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
           ))}
         </Table>
       </div>
-
-      <h2 className="eyebrow mt-12">Currency: {cur.currency}</h2>
-      <p className="mt-2 text-[0.875rem] text-[color:var(--muted)]">
-        {words(cur.regime)}. {cur.regime_note}. Spot {cur.spot_per_usd ? num(cur.spot_per_usd, 2) : "n/a"} per USD
-        {cur.official_per_usd ? `; official average ${num(cur.official_per_usd.value, 2)} (${cur.official_per_usd.year})` : ""}
-        {cur.spot_vs_official_pct != null ? `; spot vs official ${cur.spot_vs_official_pct}%` : ""}. Depreciation last year{" "}
-        {cur.last_year_depreciation_pct ?? "n/a"}%, five-year annualised {cur.five_year_annualised_depreciation_pct ?? "n/a"}%,
-        volatility {cur.volatility_pct ?? "n/a"} points.
-      </p>
-      <p className="mt-2 text-[0.75rem] text-[color:var(--dim)]">{cur.method}</p>
+      </div>
+      <div role="tabpanel" id="tab-report" aria-labelledby="tabbtn-report" hidden={tab !== "report"}>
+      <FullCountryReport code={params.code} />
+      {error && <ErrorNote message={error} />}
+      {report && (
+        <>
+          <p className="mt-3 text-[0.8125rem] text-[color:var(--dim)]">
+            Report evidence: {report.evidence.length} items. Dates shown in the report are source dates, not refresh timestamps.
+          </p>
+          <ResearchReport markdown={report.markdown} />
+          <ResultFeedback resultType="country_report" resultId={report.result_id} />
+        </>
+      )}
+      </div>
+      <div role="tabpanel" id="tab-sources" aria-labelledby="tabbtn-sources" hidden={tab !== "sources"}>
+      <div className="panel mt-5 p-4">
+        <h2 className="text-sm font-medium">Official-source verification</h2>
+        <p className="mt-1 text-xs leading-relaxed text-[color:var(--muted)]">{d.source_quality.verification_scope}</p>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <Stat label="Official publisher hosts matched" value={d.source_quality.official_host_matched_links} note={`of ${d.source_quality.source_links_checked} source links checked`} />
+          <Stat label="Recognised news publishers" value={d.source_quality.recognised_news_publisher_source_urls ?? "n/a"} note="Explicit news-domain registry; not official institutions" />
+          <Stat label="Other publisher hosts" value={d.source_quality.unverified_publisher_source_urls ?? d.source_quality.unverified_or_invalid_source_urls} note="Valid HTTPS hosts not yet recognised in either registry" />
+          <Stat label="Google News publisher hosts checked" value={d.source_quality.news_wrapper_publisher_hosts_checked ?? "n/a"} note="Uses publisher-domain metadata from the RSS feed" />
+          <Stat label="Unresolved Google News links" value={d.source_quality.unresolved_news_wrapper_source_urls ?? "n/a"} note="No publisher-domain metadata available" />
+          <Stat label="Invalid or non-HTTPS URLs" value={d.source_quality.invalid_or_non_https_source_urls ?? "n/a"} note="Malformed or non-HTTPS links" />
+          <Stat label="Missing source URLs" value={d.source_quality.records_without_source_url} note="Deal/event records without a source URL" />
+          <Stat label="Deals with official-host evidence" value={d.source_quality.deal_records_with_official_host} note={`of ${d.source_quality.deal_records} recorded deals`} />
+        </div>
+        <p className="mt-3 text-xs text-[color:var(--dim)]">Registry status: {d.source_quality.registry_status.replaceAll("_", " ")}. A host match verifies the publisher domain against the configured registry, not every claim on the page. Unmatched records remain unverified, not automatically false.</p>
+      </div>
 
       <h2 className="eyebrow mt-12">Data coverage and verification</h2>
       <ul className="mt-3 space-y-1 text-[0.875rem] text-[color:var(--muted)]">
@@ -488,53 +573,7 @@ export default function CountryPage(props: { params: Promise<{ code: string }> }
         </li>
         <li>Regulators matched: {cov.regulators.join(", ")}{cov.regulator_acronyms.length ? ` (${cov.regulator_acronyms.join(", ")})` : ""}</li>
       </ul>
-
-      <h2 className="eyebrow mt-12">Recent deals</h2>
-      <div className="mt-4">
-        {d.deals.length ? (
-          <>
-            <DealRows deals={d.deals} />
-            <Pagination total={d.deals_total} offset={dealOffset} limit={dealLimit}
-              onPageChange={(next) => loadDeals(next, dealLimit)}
-              onPageSizeChange={(next) => loadDeals(0, next)} />
-          </>
-        ) : <p className="text-sm text-[color:var(--muted)]">No deals recorded yet.</p>}
       </div>
-
-      <h2 className="eyebrow mt-12">Corporate events</h2>
-      <ul className="mt-3 space-y-2 text-[0.8125rem]">
-        {d.events.length === 0 && <li className="text-[color:var(--muted)]">No events recorded yet.</li>}
-        {d.events.map((e) => (
-          <li key={e.id} className="border-b hairline pb-2">
-            <span className="kbd mr-2 text-[0.75rem] text-[color:var(--dim)]">{e.day}</span>
-            <Pill value={e.signal_type} />{" "}
-            <a href={e.url} target="_blank" rel="noreferrer" className="hover:underline">
-              {e.headline}
-            </a>{" "}
-            <span className="text-[color:var(--dim)]">{e.publisher}</span>
-          </li>
-        ))}
-      </ul>
-      {d.events.length > 0 && (
-        <Pagination total={d.events_total} offset={eventOffset} limit={eventLimit}
-          onPageChange={(next) => loadEvents(next, eventLimit)}
-          onPageSizeChange={(next) => loadEvents(0, next)} />
-      )}
-
-      {d.investors.length > 0 && (
-        <>
-          <h2 className="eyebrow mt-12">Most active parties</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {d.investors.map((i) => (
-              <li key={i.name}>
-                <Link href={`/investors/${encodeURIComponent(i.name)}`} className="inline-flex rounded-full border hairline px-3 py-1.5 text-[0.8125rem] hover:text-verified">
-                  {i.name} <span className="ml-2 text-[color:var(--dim)]">{i.deal_count}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
     </Container>
   );
 }

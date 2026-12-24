@@ -100,11 +100,11 @@ function SplitBar({ title, total, parts }: { title: string; total: number | null
 function ShareList({ title, rows }: { title: string; rows: { key: string; name: string; value: number; share: number | null }[] }) {
   if (rows.length === 0) return null;
   const top = Math.max(...rows.map((r) => r.share ?? 0), 0.0001);
-  return <div>
+  return <div className="min-w-0">
     <p className="text-xs text-[color:var(--muted)]">{title}</p>
     <ul className="mt-1 space-y-1">
       {rows.map((r) => <li key={r.key} className="text-xs">
-        <div className="flex justify-between gap-3"><span className="truncate" title={r.name}>{r.name}</span>
+        <div className="flex justify-between gap-3"><span className="min-w-0 truncate" title={r.name}>{r.name}</span>
           <span className="kbd shrink-0 text-[color:var(--muted)]">{usd(r.value)}{r.share != null ? ` · ${(r.share * 100).toFixed(1)}%` : ""}</span></div>
         <div className="mt-0.5 h-1 rounded-full bg-white/[0.06]"><div className="h-1 rounded-full bg-[color:var(--accent,#7dd3a8)]" style={{ width: `${((r.share ?? 0) / top) * 100}%` }} /></div>
       </li>)}

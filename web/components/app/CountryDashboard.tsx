@@ -55,23 +55,33 @@ function specialisation(intel: CountryIntelligenceData | undefined, sector: stri
   return ratio == null ? "n/a" : `${ratio.toFixed(2)}x`;
 }
 
-export function CountryDashboard({ code, name }: { code: string; name: string }) {
+const dashboardCache = new Map<string, Promise<Dashboard>>();
+
+export function CountryDashboard({ code, name, part = "all" }: { code: string; name: string; part?: "all" | "overview" | "economy" | "deals" }) {
   const [d, setD] = useState<Dashboard | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    get<Dashboard>(`/api/countries/${encodeURIComponent(code)}/dashboard`).then(setD).catch(() => setFailed(true));
+    // The three parts on the country page share one request.
+    let request = dashboardCache.get(code);
+    if (!request) {
+      request = get<Dashboard>(`/api/countries/${encodeURIComponent(code)}/dashboard`);
+      dashboardCache.set(code, request);
+      request.catch(() => dashboardCache.delete(code));
+    }
+    request.then(setD).catch(() => setFailed(true));
   }, [code]);
 
   if (failed) return null;
   if (!d) return <p className="mt-8 text-sm text-[color:var(--muted)]">Loading markets, rates and investors…</p>;
   const { market, rates, investor_origin: origin, benchmarks: b, elections, outlook } = d;
+  const on = (p: "overview" | "economy" | "deals") => part === "all" || part === p;
 
   return (
-    <div className="mt-10 space-y-4">
-      <h2 className="eyebrow">{name} today</h2>
+    <div className="mt-6 space-y-4">
+      {on("overview") && <h2 className="eyebrow">{name} today</h2>}
       <div className="grid gap-4 lg:grid-cols-2">
-        {market && (
+        {on("economy") && market && (
           <Block title="Stock market" note="Dollar returns are cap-weighted where market values are published, from the daily close.">
             {market.exchanges.map((x) => (
               <div key={x.exchange} className="grid grid-cols-3 gap-3 text-sm">
@@ -98,7 +108,7 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </Block>
         )}
 
-        {(rates.tbills || rates.stablecoin) && (
+        {on("economy") && (rates.tbills || rates.stablecoin) && (
           <Block title="Rates and currency" note="The policy rate is in the macroeconomic table above. Each figure carries its date. The stablecoin rate is what USDT trades for locally; its premium over the official rate is a market signal, not an official rate.">
             <div className="grid grid-cols-2 gap-3 text-sm">
               {rates.stablecoin && (
@@ -118,7 +128,7 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </Block>
         )}
 
-        {origin.origins.length > 0 && (
+        {on("deals") && origin.origins.length > 0 && (
           <Block title="Who invests here" note={`Deals since ${origin.since}: ${origin.deals_with_known_origin} of ${origin.deals} have investors whose home country is known. ${origin.note}`}>
             <p className="text-sm">{origin.foreign_share !== null ? <>Foreign investors are in <b>{pct(origin.foreign_share, 0)}</b> of known investor appearances.</> : null}</p>
             <ul className="mt-3 space-y-1.5">
@@ -134,6 +144,7 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </Block>
         )}
 
+        {on("overview") && (
         <Block title={`${name} against Africa`} note={`Last 12 months, since ${b.since}. Medians use disclosed amounts only.`}>
           <div className="grid grid-cols-3 gap-3 text-sm">
             <div><p className="text-[0.75rem] text-[color:var(--muted)]">Rank by deals</p><p className="font-semibold">{b.rank ? `${b.rank} of ${b.countries_ranked}` : "n/a"}</p><p className="text-[0.75rem] text-[color:var(--dim)]">{b.deals} of {b.africa_deals ?? "n/a"} deals</p></div>
@@ -149,8 +160,9 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
             </table>
           )}
         </Block>
+        )}
 
-        {outlook && (
+        {on("economy") && outlook && (
           <Block title="IMF outlook" note={<>Figures from {outlook.projected_from} on are IMF projections. Source: <a className="underline" href={outlook.source_url} target="_blank" rel="noreferrer">{outlook.source}</a>.</>}>
             <table className="w-full text-left text-[0.8125rem]">
               <thead className="text-[color:var(--muted)]"><tr><th className="py-1 font-normal" />{outlook.years.map((y) => <th key={y} className="py-1 font-normal">{y}{y >= outlook.projected_from ? "*" : ""}</th>)}</tr></thead>
@@ -162,7 +174,7 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </Block>
         )}
 
-        {elections.length > 0 && (
+        {on("overview") && elections.length > 0 && (
           <Block title="Elections">
             {elections.map((e) => (
               <div key={e.key} className="text-sm">
@@ -176,7 +188,7 @@ export function CountryDashboard({ code, name }: { code: string; name: string })
           </Block>
         )}
       </div>
-      <CountryIntelligencePanel data={d.intelligence} />
+      {on("economy") && <CountryIntelligencePanel data={d.intelligence} />}
     </div>
   );
 }
