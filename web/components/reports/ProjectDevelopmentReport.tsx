@@ -5,7 +5,7 @@ import { Container } from "../primitives";
 export const REPORT_TITLE =
   "Where infrastructure projects get financed, and where they wait: project preparation and development evidence for Africa";
 export const REPORT_DESCRIPTION =
-  "A hand screened register of 51 disclosed infrastructure financings over the twelve months to 17 December 2026 and 24 open investment calls from 18 October to 17 December 2026, with financier, timing and evidence grades, set against official and multilateral sources on project preparation and the PPP frameworks of six countries. Sources that could not be read in full are listed.";
+  "A hand screened register of 49 disclosed infrastructure financings over the twelve months to 17 December 2026 and 24 open investment calls from 18 October to 17 December 2026, with financier, timing and evidence grades, set against official and multilateral sources on project preparation and the PPP frameworks of six countries. Sources that could not be read in full are listed.";
 
 export type { ReportBlock } from "./ReportBlocks";
 
