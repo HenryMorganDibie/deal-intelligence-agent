@@ -5175,6 +5175,50 @@
     "champion breweries plc": {
       "name": "Champion Breweries Plc",
       "kind": "organization"
+    },
+    "first foreign": {
+      "name": "First Foreign",
+      "kind": "organization"
+    },
+    "masar destination": {
+      "name": "Masar Destination",
+      "kind": "organization"
+    },
+    "solomon buchi and wife": {
+      "name": "Solomon Buchi and Wife",
+      "kind": "organization"
+    },
+    "first home": {
+      "name": "First Home",
+      "kind": "organization"
+    },
+    "keheilan": {
+      "name": "Keheilan",
+      "kind": "organization"
+    },
+    "evraid": {
+      "name": "EVRaid",
+      "kind": "organization"
+    },
+    "eastern region": {
+      "name": "Eastern Region",
+      "kind": "organization"
+    },
+    "zrosk im": {
+      "name": "Zrosk IM",
+      "kind": "organization"
+    },
+    "mecure industries": {
+      "name": "MeCure Industries",
+      "kind": "organization"
+    },
+    "cambridge university press assessment": {
+      "name": "Cambridge University Press & Assessment",
+      "kind": "organization"
+    },
+    "cogbooks": {
+      "name": "CogBooks",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -8849,6 +8893,11 @@
           "title": "NGX Group Acquires 10% Strategic Stake In Nairobi Securities Exchange To Drive Pan-African Growth",
           "publisher": "Independent Newspaper Nigeria",
           "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYkFBZG4ybGFlZE5OYlp0bVVrdktYc3NiLXNESGdUSkZ2Mk9fVDhtWXJHV2lKV0gwcnVrUnRUYjZKSHBoejZwcnBYNGh2M2kzUDVmbHVyM0JIQ3RWcFlWV0xSMGZQQl9USEw4SC1fS1J0ODNNcEpUYm1iaExkckN4TXFSU0Y2cVlZOXNsV3BXQnJkMU96Z1FhUmlVdVFDVXY5LWhLZjBmWE5ZRWFQS3BQT3FUX2dMR2N4eUItNg?oc=5"
+        },
+        {
+          "title": "NGX Group Acquires 10% Stake in Nairobi Securities Exchange",
+          "publisher": "Nigeria Info FM",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTUFyUlg2ZzB3WHZyeHFibUJuYXpJZG9DYllRdWtHUGhZeXp2VlJMVU0wODl3eDZQZ01la2JVd0JSSDZRSDluaWc3aFdNMmtfSGV4VG5OUEI5azNYWVhxZnBidU1WMXRtYnQyblEwbUpMNG1OTTRPc1YwWDVPWmNHLXJncHFoS2RjUkFmWnRsR3NLZVhfel91cDdYQmdjSldnQzY3T1BvUmk?oc=5"
         }
       ]
     },
@@ -17219,6 +17268,11 @@
           "title": "VFD Group acquires majority stake in Nigerian Exchange Group",
           "publisher": "Vanguard News",
           "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdFRydjl4T21QS0tKS2twcVlsWWMyZlRPYktqMURBSmZuUUF4N3dLX1pROXU1ZmRVdHNaSDRBNjR4bjVRdkdCalpsSGhFbm1ZdnVuOVdRS3F1dFMyVV9Ob053cktpMER3V2hYLVFvYm14ZG9VeXMzcXJ2ajJWV3FoNlZELTNoMmRSWkdCVkZuNjZrV0FvWk5YWHg3Z2wzQdIBowFBVV95cUxQWWphWWI1WUNoU1o5b2hQcGhVNVRneVQ2Zm04ZTQ5NzJ5MTRGX2JDdUdvaTNxbWZfQjBGN1l3a0JrZzBDTHNJamZMYmJIQ0lKQlRLdi1wUnBodklKM0JGX2hidTh0azZIaDhYek4yXzhVQjhXVlQ2S0NVNGgtWkJxaE5WQXEzUlBJTDhuS0I3NkZkNTNxdHlhazVWb013eERVNnRF?oc=5"
+        },
+        {
+          "title": "VFD Group acquires majority stake in Nigerian Exchange Group",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOU5nNVYwZTR2MzBWLWxTdVItcGc5Y25kcXFKR1JCaGEzTmlwWXpvbzZnM2ZGdjdTTGJaN0FDZXdyYUtBdGhvbjQ1NnlMN0loS2FRZFQ3cVFLcW04M1lYXy1GWElkWE16OVBTaXNSSEFLWVdvaXNpTnlHUmZuek1jSTRvRmtFM3BLMTRxY2s4TDBITUxjMk80WFNRTE5HQzNXaXVqMQ?oc=5"
         }
       ]
     },
@@ -19655,7 +19709,133 @@
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE82X0NYY3pkNWVJR25pMDRjMmdvanBJUHhjc2xSTmpZdk9PaXhJTFJhYzNUcXBFZ2JFTDgtZjUtMzNrYTF6NlVNTjl0QzE0M2NIZkVqNk9IVkM4cEE?oc=5"
         }
       ]
+    },
+    "e8a98044a2e574665e8c": {
+      "id": "e8a98044a2e574665e8c",
+      "from": "first foreign",
+      "to": "masar destination",
+      "type": "equity_funding",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "Umm Al Qura Announces First Foreign Investment in Masar Destination",
+          "publisher": "Pan African Visions",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZmNPQXNkU3pRc2ppdUlwczg1aXZLcVl1QXBNTE5paTdqRkx3NGctZkZWWlAwV0pmWU1EdzBTOTJ4cENjZmhOeXk1R255SWVQVjNBQ0djOEdiU0RNN0JpS1lhU2F6VDg1X2dJejJzakZPRHpTTzNObk9uNEt4d0IwQWlvd1NXTExQSzMwbXh3djJpMkhHRlM3TG81WGtfcHNEMzFMaGdwVDE4QQ?oc=5"
+        }
+      ]
+    },
+    "48431b63eb6c588045d0": {
+      "id": "48431b63eb6c588045d0",
+      "from": "solomon buchi and wife",
+      "to": "first home",
+      "type": "acquisition",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "Solomon Buchi and Wife Buy First Home in UK, Celebrate Major Family Milestone",
+          "publisher": "realpulse.africa",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMkJRbFRCazhxRG9GZ0lZZ3YzUmxzcW8wZWk1VDNmMU5fNmNiVVhBdjVRTWZHMXNPNWRScEN4WWRRakFfWFAzMDlpWEJmM1ZPSW9lVkhkLVl4eC14R21rTFdZd05QaVh2cFJGYzFGMDM3Ni1fcUpiUUsxU3pBTG1sbktVNkZyV2Q5cktpR0VEb1hHN21oS1VMWHhXV255cHJBX0IyWQ?oc=5"
+        }
+      ]
+    },
+    "0a52c64a6aeb11d346be": {
+      "id": "0a52c64a6aeb11d346be",
+      "from": "keheilan",
+      "to": "evraid",
+      "type": "equity_funding",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "Keheilan Invests in Egypt’s EVRaid to Scale Local EV Battery Manufacturing",
+          "publisher": "Arageek",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORnNFTUgtZVl2MXJOX3VxYktPZkEtS0xVYVQ4OXhxUDEzRk5tYUFyWGM3RnJlczJsZlEzR1VwMlBOaFV5Q2syZ3hGVm0tQzBJZ2tEN1ZHNWE0bHd1TC15T0Itajk1cjBvMGFoeUJCMXpQVEZsOU5KUk81VUFQMDVXTFhXdGdMVHNhRlNDU0tkSXp3YWx5cFpSb2xLX1pudzh0N1E?oc=5"
+        }
+      ]
+    },
+    "acbb00c55bc4901d54a8": {
+      "id": "acbb00c55bc4901d54a8",
+      "from": "ecg",
+      "to": "eastern region",
+      "type": "equity_funding",
+      "first_seen": "2026-12-24",
+      "sources": [
+        {
+          "title": "ECG invests GH¢36.5m in power network upgrades in Eastern Region",
+          "publisher": "GBC Ghana Online",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9oMWtKMTJTdDc1OXFfb3EwSXhxRmQxM201LWlPU0pjRXZPYUZvNVgzakFmaXl3NTJQOFRtX3hEb0RuS0RYYmFaalRRcUtzaTVRQWpFeUhtenp1Tnk3T05UcG90b2VqeFk?oc=5"
+        }
+      ]
+    },
+    "a46565163fca52d6d010": {
+      "id": "a46565163fca52d6d010",
+      "from": "zrosk im",
+      "to": "mecure industries",
+      "type": "acquisition",
+      "first_seen": "2024-10-04",
+      "sources": [
+        {
+          "title": "Nigeria: Zrosk IM acquires stake in MeCure Industries",
+          "publisher": "Africa Private Equity News",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNczhFcDBrbERVZ0hsZVpGbDJ1S296NFdVRkV5emdwMm5FNzdSZ2FVaGM4UEtVcEdBMDBuUGRCQjN5OEdISjBmbWh2eDhWOE11ZkdLVU16RlZvM1A4cUd0OU5BWmFMbVBjcUVKZ29MVFFOdXdnbHBuLXl0cGkzdGdZN1dR?oc=5"
+        }
+      ]
+    },
+    "46c9d5b59f7f4628dde7": {
+      "id": "46c9d5b59f7f4628dde7",
+      "from": "nigerian breweries plc",
+      "to": "distell nigeria",
+      "type": "acquisition",
+      "first_seen": "2024-06-01",
+      "sources": [
+        {
+          "title": "Nigerian Breweries Plc Completes Acquisition of Distell Nigeria",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQejB0Ql9zQnV2dDNxNDhMdVROdkJnc00tWXFWSzFJTzhMU3B5SXJTSzFJYzRseWFSRXBodGJzM2VfTVNMQzBMZjZDYXUwOEhIdUl5MUlMRm40cmdLTWhaSTJkcTJTamNJY0pWV25xWXprMHUxWFE4ZU8tNFBZTjBKUTV4QVFEbXF4THFGc09pNGlHdllLMnVz?oc=5"
+        }
+      ]
+    },
+    "73d5632a76edef9bc8f6": {
+      "id": "73d5632a76edef9bc8f6",
+      "from": "nigerian breweries",
+      "to": "distell",
+      "type": "acquisition",
+      "first_seen": "2024-06-04",
+      "sources": [
+        {
+          "title": "Nigerian Breweries acquires Distell",
+          "publisher": "TheStar",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0tcl9nbWFMNDBud0lYTF9LamoxcTlpTkctR0dTcVFDcmZjZkZiTkdBanJWYWRyR0xDZHltM0FMLXNIYXh0d1hpQ002RWhGMGdSNENKWnFiS28tal9ucmc4aXZrOGM5ZTNWellr0gFwQVVfeXFMTzlTYUNkZkw0VHd4SllwVUZLTGdfeGxfRTBJTnhCSFpCMHkwVDh5OWo3ai1vQVloZTBpbEpRUGZSU2M1ZkJQaHBkd1E4ZWxDMF9Mb3hMaDZEVmxKTHR1V0xlZDVDZW5jVDhUSjNFNGlOeg?oc=5"
+        }
+      ]
+    },
+    "8a13a9818e094fe80599": {
+      "id": "8a13a9818e094fe80599",
+      "from": "uba",
+      "to": "lagride",
+      "type": "equity_funding",
+      "first_seen": "2026-02-24",
+      "sources": [
+        {
+          "title": "UBA backs Lagride vehicle ownership programme with $100m financing",
+          "publisher": "Vanguard News",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRldWV0xkRUJxc1B6V1dydVFNV0JYZjl1M3BEbVRWMGh0RVdXVWw0YVJFbmlUNkdFb2kxQlpIYnF6WEM4eHF3UHQwVXZzaGwyYjFzMF9KYnBCSG9wMjAwNWl0b2lWUEVtak9WcVc3VE5oU0s0V1JsUmhpdXpxTkRlY083M1RFRGs5bkJCSVdhcVNOUXo4N0pDYzZtYjFtUFQySnNYd9IBqgFBVV95cUxOOTBDbFd1NnpBQnhBYXA4ektEYm1aZ3Q5MGFMMXV0TzF0Zks3QkFGMzYyQUZKTnJWNTR0QVlVRDF1WGVzZkJLSGdYVExXeFI2YU5aWG9FVEl2bU85MW9rVGZzWHJ5MVlIb0g5QWp6TEtHMDBOeldwWVVlT29jS1pHMllLeHI0U1BFRjcyVVM5OElnUEZ2cWl2MmFtbVU5ekNlRVdUUjVybkdFdw?oc=5"
+        }
+      ]
+    },
+    "b5950d495393474a1f8f": {
+      "id": "b5950d495393474a1f8f",
+      "from": "cambridge university press assessment",
+      "to": "cogbooks",
+      "type": "acquisition",
+      "first_seen": "2021-09-09",
+      "sources": [
+        {
+          "title": "Cambridge University Press & Assessment acquires CogBooks",
+          "publisher": "The Bookseller",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPc1YxcWNrZGpHZElMV0N1NmpGV2NpMExjS3pWM0JKWW9BVDdaa0R4SUtCWDMwSlhBX21lQmgyWWQtUVdpenI4bEdJTy1rODBWSThSc1h4OGdwemhzVWVnY3lCWFFWTF9UaXB5YjEtTEhlcHBLcl9CVnI5N3JTbVFNTUxwSV9FTVcwNU1zTUtEX0dUYVBlUWtNUjA4ZHpONHc?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-24T12:02:36.543974+00:00"
+  "updated_at": "2026-12-24T20:15:58.596019+00:00"
 }
