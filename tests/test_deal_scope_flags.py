@@ -67,3 +67,52 @@ def test_an_ordinary_loan_stands():
     out = deal_confirm.confirm(deal, text)
     assert out == {"status": "confirmed", "flags": []}
     assert not (deal_quality.review({**deal, "confirmation": out}) or {}).get("excluded")
+
+
+# ---- a page that does not discuss the record is unreadable, never a conflict -------------------------------------
+BOILERPLATE = ("Get breaking news, exclusive stories, and live updates delivered straight to your phone. Join thousands of "
+               "readers already following us on Whatsapp Channel and Telegram. Get live updates and exclusive stories "
+               "delivered straight to your phone. 2027: Catholic Bishop urges Nigerians to reject vote-buying in the polls.")
+
+
+def _checked(deal, text):
+    return deal_confirm.check_deal({**deal, "sources": [{"url": "https://news.example/a", "title": "t"}]}, client=None,
+                                   fetch=lambda item: {"content_status": "article_text_retrieved", "content_text": text,
+                                                       "content_url": "https://news.example/a"},
+                                   resolve=lambda url, client: url)
+
+
+def test_a_boilerplate_page_is_unreadable_not_a_conflict():
+    out = _checked(_deal(), BOILERPLATE)
+    assert out["confirmation"]["status"] == "unreadable" and out["confirmation"]["flags"] == []
+
+
+def test_a_stale_conflict_from_an_older_version_is_cleared_by_a_boilerplate_page():
+    stale = {"v": 5, "on": "2026-12-16", "status": "conflict",
+             "flags": [{"check": "target_not_named", "detail": "x", "quote": ""}]}
+    out = _checked(_deal(confirmation=stale), BOILERPLATE)
+    assert out["confirmation"]["status"] == "unreadable" and out["confirmation"]["flags"] == []
+
+
+def test_a_current_version_conflict_is_kept_when_a_later_page_is_boilerplate():
+    kept = {"v": deal_confirm.CONFIRM_VERSION, "on": "2026-12-20", "status": "conflict",
+            "flags": [{"check": "split_round", "detail": "x", "quote": "$8 million in equity and $4 million in debt"}]}
+    out = _checked(_deal(confirmation=kept), BOILERPLATE)
+    assert out["confirmation"] == kept
+
+
+def test_a_page_that_names_the_company_but_not_the_amount_still_flags():
+    text = ("NBET said on Tuesday that it will publish the schedule for its power sector programme next month, and that the "
+            "company expects generation partners to confirm participation before the end of the quarter. A first payment "
+            "of N2.7 billion was made to one generator. " * 2)
+    out = _checked(_deal(), text)
+    assert out["confirmation"]["status"] == "conflict"
+    assert any(f["check"] == "amount_not_in_article" for f in out["confirmation"]["flags"])
+
+
+def test_a_page_that_gives_the_amount_without_naming_the_company_is_still_compared():
+    text = ("The inaugural bond issue totaled N501 billion and was oversubscribed by institutional investors, the issuer said. "
+            "The seven year notes carry a fixed coupon and are guaranteed by the federal government of the country. " * 2)
+    out = _checked(_deal(), text)
+    assert out["confirmation"]["status"] == "conflict"
+    assert any(f["check"] == "target_not_named" for f in out["confirmation"]["flags"])

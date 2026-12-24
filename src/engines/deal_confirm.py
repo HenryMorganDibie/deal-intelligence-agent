@@ -15,6 +15,10 @@ Checks (each a flag when it fails):
   ceiling_not_commitment  the article gives each party an "up to" ceiling that differs from the stored total
   pooled_capital_total    the stored figure is a total of blended capital across vehicles, not one financing
 
+A page that does not discuss the record at all (site boilerplate, a cookie wall, a different story) is never compared
+with it: it names neither the company nor the amount nor the headline's words, so every check would fail for the
+wrong reason. That read is "unreadable", not a conflict.
+
 Status: "confirmed" (the amount and the target are in the article and nothing conflicts), "conflict" (at least one
 flag), or "unconfirmed" (the article states no amount, so nothing could be compared).
 """
@@ -28,7 +32,7 @@ import httpx
 
 from src.engines import deals as deals_mod
 
-CONFIRM_VERSION = 6
+CONFIRM_VERSION = 7
 AMOUNT_TOLERANCE = 0.05             # a headline's $12M and an article's $11.75M are the same round
 LOOSE_TOLERANCE = 0.10              # "over $200,000" and an article's $217,000
 _APPROX = re.compile(r"(?i)\b(?:over|more\s+than|about|around|nearly|almost|approximately|roughly|some|up\s+to|close\s+to)\b")
@@ -76,6 +80,31 @@ def _named(target: str, text: str) -> bool:
 
 def _quote(sentence: str) -> str:
     return sentence if len(sentence) <= 280 else sentence[:277].rstrip() + "..."
+
+
+_STOP = {"raises", "raise", "secures", "secure", "million", "billion", "first", "second", "tranche", "funding", "financing",
+         "africa", "african", "from", "with", "that", "this", "their", "after", "about", "into", "over", "under", "loan", "bank"}
+
+
+def concerns_deal(deal: dict, text: str) -> bool:
+    """Whether a retrieved page discusses this record: it names the company, gives the amount, or shares at least two
+    distinctive words with the headline. A short page that does none of these is boilerplate or the wrong story."""
+    body = text or ""
+    if len(body.strip()) < 200:
+        return False
+    target = str(deal.get("target") or "")
+    if target and not target.lower().startswith("undisclosed") and _named(target, body):
+        return True
+    stored, stored_usd = deal.get("amount"), deal.get("amount_usd")
+    if stored or stored_usd:
+        for v, c in deals_mod.parse_amounts(body):
+            if (stored and _same_amount(v, float(stored))) or (stored_usd and c == "USD" and _same_amount(v, float(stored_usd))):
+                return True
+    words = {w for w in re.findall(r"[a-z]{5,}", str(deal.get("headline") or "").lower()) if w not in _STOP}
+    lowered = body.lower()
+    if sum(1 for w in words if re.search(rf"(?<![a-z]){re.escape(w)}(?![a-z])", lowered)) >= 2:
+        return True
+    return not target and not (stored or stored_usd)        # nothing to compare: keep the earlier behaviour
 
 
 def confirm(deal: dict, text: str) -> dict:
@@ -182,6 +211,7 @@ def check_deal(deal: dict, client: httpx.Client, fetch=None, resolve=None) -> di
         fetch = lambda item: _fetch_article_content(item, client=round_parties._article_client())    # noqa: E731
     resolve = resolve or round_parties.resolve_google_news
     verdicts: list[dict] = []
+    off_topic = False
     for source in (deal.get("sources") or [])[:2]:
         url = resolve(source.get("url") or "", client)
         if not url:
@@ -189,10 +219,17 @@ def check_deal(deal: dict, client: httpx.Client, fetch=None, resolve=None) -> di
         page = fetch({"url": url, "title": source.get("title")})
         if page.get("content_status") != "article_text_retrieved":
             continue
+        if not concerns_deal(deal, page.get("content_text") or ""):
+            off_topic = True
+            continue
         verdict = confirm(deal, page.get("content_text") or "")
         verdict["url"] = page.get("content_url") or url
         verdicts.append(verdict)
     prior = deal.get("confirmation") or {}
+    if not verdicts and off_topic and prior.get("v", 0) < CONFIRM_VERSION:
+        # The page that loaded does not discuss this record, so an earlier flag from reading it was not evidence.
+        return {**deal, "confirmation": {"v": CONFIRM_VERSION, "on": date.today().isoformat(), "status": "unreadable",
+                                         "flags": [], "note": "The page read did not discuss this record."}}
     if not verdicts and prior.get("status") in ("confirmed", "conflict", "unconfirmed"):
         return deal                             # a page that will not load now does not erase what an earlier read found
     if not verdicts:
