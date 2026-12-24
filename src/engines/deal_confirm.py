@@ -11,6 +11,9 @@ Checks (each a flag when it fails):
   article_describes_equity a record stored as debt whose article speaks of an equity round and no loan
   split_round             one sentence gives both an equity part and a debt part ("$8 million in equity and $4 million in debt")
   mixed_round             the article calls the round a mix of equity and debt, without the parts
+  refinancing_arrears     the sentence giving the amount says the proceeds settle arrears or existing debts
+  ceiling_not_commitment  the article gives each party an "up to" ceiling that differs from the stored total
+  pooled_capital_total    the stored figure is a total of blended capital across vehicles, not one financing
 
 Status: "confirmed" (the amount and the target are in the article and nothing conflicts), "conflict" (at least one
 flag), or "unconfirmed" (the article states no amount, so nothing could be compared).
@@ -25,7 +28,7 @@ import httpx
 
 from src.engines import deals as deals_mod
 
-CONFIRM_VERSION = 5
+CONFIRM_VERSION = 6
 AMOUNT_TOLERANCE = 0.05             # a headline's $12M and an article's $11.75M are the same round
 LOOSE_TOLERANCE = 0.10              # "over $200,000" and an article's $217,000
 _APPROX = re.compile(r"(?i)\b(?:over|more\s+than|about|around|nearly|almost|approximately|roughly|some|up\s+to|close\s+to)\b")
@@ -35,6 +38,17 @@ _DEBT = re.compile(r"(?i)\b(?:loans?|debt|credit\s+(?:facility|line)|term\s+(?:l
 _EQUITY = re.compile(r"(?i)\b(?:equity|series\s+[a-z]\b|seed|pre-?seed|pre-?series|venture\s+capital|stake|shares?)\b")
 _SPLIT_EQUITY = re.compile(r"(?i)\bequity\b")
 _SPLIT_DEBT = re.compile(r"(?i)\b(?:debt|loans?|venture\s+debt|credit)\b")
+# Money that clears what is already owed is refinancing, not new financing of an asset: a power sector bond whose
+# proceeds are issued to generation companies "in settlement agreements".
+_ARREARS = re.compile(r"(?i)\b(?:arrears|settlement\s+agreements?|in\s+settlement\s+of|to\s+(?:settle|clear|retire)\s+(?:outstanding\s+|existing\s+|legacy\s+)?"
+                      r"(?:debts?|liabilit\w+|claims|obligations|payables)|legacy\s+debts?|debt\s+(?:clearance|reduction)\s+programme)\b")
+# "each institution will be able to contribute up to US$10 million": a ceiling per party, not a committed total.
+_CEILING_PER_PARTY = re.compile(r"(?i)\b(?:each|per)\s+(?:institution|party|partner|lender|member|bank|signatory|shareholder)\b[^.;]{0,60}"
+                                r"\b(?:contribut\w+|commit\w*|provid\w+|put\s+in|fund\w*)\b|"
+                                r"\b(?:contribut\w+|commit\w*|provid\w+)\b[^.;]{0,40}\b(?:each|per)\s+(?:institution|party|partner|lender|member|bank|signatory)\b")
+_UP_TO = re.compile(r"(?i)\bup\s+to\b")
+# "secured a total of $250 million in blended capital": the sum across an initiative's vehicles.
+_POOLED = re.compile(r"(?i)\bblended\s+capital\b|\binitiative\b[^.;]{0,60}\b(?:total|target)\b[^.;]{0,40}\b(?:vehicles?|funds?|facilit\w+)\b")
 
 
 def _sentences(text: str) -> list[str]:
@@ -133,6 +147,22 @@ def confirm(deal: dict, text: str) -> dict:
             if re.search(r"(?i)\b(?:mix|combination|blend|mixture)\s+of\s+(?:\w+\s+){0,2}?(?:debt|equity)\s+and\s+(?:\w+\s+){0,2}?(?:debt|equity)\b", s):
                 flags.append({"check": "mixed_round", "detail": "The article calls the round a mix of equity and debt.", "quote": _quote(s)})
                 break
+
+    if stored:
+        stored_amounts = [float(stored)] + ([float(stored_usd)] if stored_usd else [])
+        for s_ in sentences:
+            amounts = deals_mod.parse_amounts(s_)
+            gives_total = any(_same_amount(v, a, AMOUNT_TOLERANCE) for v, _ in amounts for a in stored_amounts)
+            if gives_total and _ARREARS.search(s_) and not any(f["check"] == "refinancing_arrears" for f in flags):
+                flags.append({"check": "refinancing_arrears", "quote": _quote(s_),
+                              "detail": "The proceeds settle arrears or existing debts, which is refinancing, not new financing of an asset."})
+            if gives_total and _POOLED.search(s_) and not any(f["check"] == "pooled_capital_total" for f in flags):
+                flags.append({"check": "pooled_capital_total", "quote": _quote(s_),
+                              "detail": "The figure is a total of blended capital across vehicles, not one financing."})
+            if (_UP_TO.search(s_) and _CEILING_PER_PARTY.search(s_) and amounts and not gives_total
+                    and not any(f["check"] == "ceiling_not_commitment" for f in flags)):
+                flags.append({"check": "ceiling_not_commitment", "quote": _quote(s_),
+                              "detail": "The article gives each party an 'up to' ceiling that is not the stored total."})
 
     if flags:
         status = "conflict"

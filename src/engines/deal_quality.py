@@ -206,6 +206,15 @@ def _excluded(reason: str) -> dict:
     return {"excluded": f"reviewed: {reason}"}
 
 
+# What a confirmation flag (deal_confirm) proves once its quoted sentence is stored: the record is not new financing of
+# an asset. Only a flag that carries its sentence counts, and the sentence must have given the stored amount.
+_EXCLUDING_FLAGS = {
+    "refinancing_arrears": "refinancing of arrears or existing debts, not new financing of an asset",
+    "pooled_capital_total": "a total of pooled capital across vehicles, not one financing",
+    "ceiling_not_commitment": "a ceiling per party, not a committed total",
+}
+
+
 def review(deal: dict) -> Optional[dict]:
     """Corrections or an exclusion for one deal; None when it stands. Reviewed records are left alone."""
     if deal.get("reviewed_on"):
@@ -254,6 +263,9 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a funding roundup, not one transaction")
     if dtype == "investment_opportunity":
         return None                              # solicitations follow their own rules
+    for f in ((deal.get("confirmation") or {}).get("flags") or []):
+        if f.get("check") in _EXCLUDING_FLAGS and (f.get("quote") or "").strip():
+            return _excluded(_EXCLUDING_FLAGS[f["check"]])
     if _COURT_JUDGEMENT.search(h) and dtype in ("debt_financing", "equity_funding", "fund_raise", None):
         return _excluded("a court judgement or debt recovery, not a financing")
     if _ADVICE_TO_BORROW.search(h) and not deal.get("investors") and not deal.get("buyer") \
