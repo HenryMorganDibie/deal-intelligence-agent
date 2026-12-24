@@ -26,12 +26,17 @@ import httpx
 
 log = logging.getLogger(__name__)
 
-SENS_FEED = "https://www.sharenet.co.za/v3/sens.php?scode="
+SENS_FEED = "https://www.sharenet.co.za/sens"      # the old /v3/sens.php address now redirects here
 SHARENET_BASE = "https://www.sharenet.co.za"
 LOG_PATH = Path(__file__).resolve().parents[1] / "data" / "sens_announcements.jsonl"
 _HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) deal-intelligence-agent/1.0 (research; SENS headlines)"}
 
 _LINK = re.compile(r'href="(/v3/sens_display\.php\?tdate=(\d{8})(\d{4})\d*&(?:amp;)?seq=(\d+)[^"]*)"')
+_NEW_LINK = re.compile(r'href="(/sens/(\d{8})(\d{3,5})[A-Z]*)"')
+_NEW_TIME = re.compile(r'<td[^>]*class="[^"]*snt__time[^"]*"[^>]*>\s*(\d{1,2}):(\d{2})\s*</td>')
+_NEW_CODE = re.compile(r'<a[^>]*class="[^"]*snt__code[^"]*"[^>]*>([^<]*)</a>')
+_NEW_COMPANY = re.compile(r'<td[^>]*class="[^"]*snt__company[^"]*"[^>]*>(.*?)</td>', re.S)
+_NEW_TITLE = re.compile(r'<th[^>]*class="[^"]*snt__title[^"]*"[^>]*>(.*?)</th>', re.S)
 _STAMP = re.compile(r"\d{1,2}:\d{2}\s*-\s*\d{1,2}\s+\w{3}\s+\d{4}")
 _LOG: Optional[tuple[Path, list[dict]]] = None
 
@@ -80,8 +85,39 @@ def classify_headline(headline: str) -> set[str]:
     return {t for t, ps in _SENS_COMPILED.items() if any(p.search(text) for p in ps)}
 
 
+def _clean(fragment: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+
+def _parse_current_layout(text: str) -> list[dict]:
+    """The page as Sharenet now serves it: one table row per announcement, the day taken from the link
+    (/sens/<yyyymmdd><sequence><suffix>) and the time, share code, issuer and headline from labelled cells."""
+    out, seen = [], set()
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S):
+        link, when, title = _NEW_LINK.search(row), _NEW_TIME.search(row), _NEW_TITLE.search(row)
+        if not (link and when and title):
+            continue
+        path, day, seq = link.groups()
+        ident = f"{day}-{int(seq)}"
+        if ident in seen:
+            continue
+        seen.add(ident)
+        code_m, company_m = _NEW_CODE.search(row), _NEW_COMPANY.search(row)
+        code = _clean(code_m.group(1)) if code_m else ""
+        out.append({"id": ident, "date": f"{day[:4]}-{day[4:6]}-{day[6:]}",
+                    "time": f"{int(when.group(1)):02d}:{when.group(2)}",
+                    "issuer": _clean(company_m.group(1)) if company_m else "",
+                    "code": code if re.fullmatch(r"[A-Z0-9]{2,8}", code) else None,
+                    "headline": _clean(title.group(1)), "url": SHARENET_BASE + path})
+    return sorted(out, key=lambda e: (e["date"], e["time"], int(e["id"].split("-")[1])))
+
+
 def parse_feed(text: str) -> list[dict]:
-    """Announcements on one SENS page, oldest first."""
+    """Announcements on one SENS page, oldest first. Reads the current layout, and the earlier one if that is
+    what the page still looks like."""
+    current = _parse_current_layout(text)
+    if current:
+        return current
     out, seen = [], set()
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S):
         link = _LINK.search(row)

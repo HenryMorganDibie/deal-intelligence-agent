@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Append today's (and the previous trading day's) JSE SENS announcements to the capture log.
+"""Append today's JSE SENS announcements to the capture log.
 
-Run each weekday after the JSE close; the one-day overlap means a missed run loses nothing.
+Run each weekday after the JSE close. The free page now lists only the current day, so a missed run is a gap.
 """
 from __future__ import annotations
 

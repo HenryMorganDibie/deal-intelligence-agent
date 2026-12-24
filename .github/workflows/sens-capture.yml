@@ -2,8 +2,8 @@ name: SENS daily capture
 
 on:
   schedule:
-    # Weekdays after the JSE close (19:10 SAST). The free page also shows the previous trading day,
-    # so one missed run is recovered by the next.
+    # Weekdays after the JSE close (19:10 SAST). Since 21 Dec 2026 the free page lists only the current
+    # day, so a missed run is not recovered by the next one: a failure here is a gap in the log.
     - cron: "10 17 * * 1-5"
   workflow_dispatch:
 
