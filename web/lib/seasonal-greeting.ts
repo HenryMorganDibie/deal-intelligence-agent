@@ -10,19 +10,29 @@
 
 const NO_CHRISTMAS_HOLIDAY = new Set(["EG", "MA", "TN", "DZ"]);
 
-const FIXED: Record<string, string> = {
-  "12-25": "Merry Christmas",
-  "12-26": "Merry Christmas",
-  "12-31": "Happy New Year's Eve",
-  "01-01": "Happy New Year",
+const FIXED: Record<string, { line: string; emoji: string }> = {
+  "12-25": { line: "Merry Christmas", emoji: "\u{1F384}" },
+  "12-26": { line: "Merry Christmas", emoji: "\u{1F381}" },
+  "12-31": { line: "Happy New Year's Eve", emoji: "\u{1F942}" },
+  "01-01": { line: "Happy New Year", emoji: "\u{1F386}" },
 };
+
+function festive(iso2: string | null | undefined, day: string): { line: string; emoji: string } | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  const f = FIXED[day.slice(5)];
+  if (!f) return null;
+  if (f.line === "Merry Christmas" && iso2 && NO_CHRISTMAS_HOLIDAY.has(iso2)) return null;
+  return f;
+}
 
 /** The festive line for a day, with the visitor's first name when there is one, or null on an ordinary day. */
 export function seasonalGreeting(iso2: string | null | undefined, day: string, firstName = ""): string | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
-  const md = day.slice(5);
-  const line = FIXED[md];
-  if (!line) return null;
-  if (line === "Merry Christmas" && iso2 && NO_CHRISTMAS_HOLIDAY.has(iso2)) return null;
-  return firstName ? `${line}, ${firstName}` : line;
+  const f = festive(iso2, day);
+  if (!f) return null;
+  return firstName ? `${f.line}, ${firstName}` : f.line;
+}
+
+/** One emoji for the same days, shown after the line: tree, gift, glasses, fireworks. Null when there is no greeting. */
+export function seasonalEmoji(iso2: string | null | undefined, day: string): string | null {
+  return festive(iso2, day)?.emoji ?? null;
 }

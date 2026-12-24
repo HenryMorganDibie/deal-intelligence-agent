@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { HOME_MARKETS, HOME_MARKET_EVENT, HOME_MARKET_KEY, isHomeMarket, localDay, marketForTimezone } from "../lib/home-strip";
 import { holidayGreeting } from "../lib/national-days";
-import { seasonalGreeting } from "../lib/seasonal-greeting";
+import { seasonalEmoji, seasonalGreeting } from "../lib/seasonal-greeting";
 
 /** Time-of-day greeting from the visitor's own clock, so it is right in Lagos, Nairobi, Cairo or Johannesburg alike.
  * The server cannot know the visitor's time, so it renders an empty reserved line and the browser fills it in. */
@@ -74,7 +74,10 @@ export function Greeting() {
 
   const country = HOME_MARKETS.find((m) => m.iso2 === market)?.name ?? "";
   // A national day wins; otherwise the festive greeting (Christmas, New Year's Eve, New Year) when it is that day.
-  const holiday = stamp ? (holidayGreeting(market, country, stamp.day) ?? seasonalGreeting(market, stamp.day, name)) : null;
+  const national = stamp ? holidayGreeting(market, country, stamp.day) : null;
+  const festiveLine = stamp && !national ? seasonalGreeting(market, stamp.day, name) : null;
+  const festiveEmoji = stamp && festiveLine ? seasonalEmoji(market, stamp.day) : null;
+  const holiday = national ?? festiveLine;
 
   return (
     <div className="mb-8 min-h-[5rem]" aria-live="off">
@@ -83,6 +86,7 @@ export function Greeting() {
           {stamp.date && <p className="eyebrow">{stamp.date}</p>}
           <p className="mt-2 font-display text-[1.75rem] leading-tight tracking-tight sm:text-[2.25rem]">
             {holiday ?? `${stamp.greeting}${name ? `, ${name}` : ""}`}.
+            {festiveEmoji && <span aria-hidden="true">{" "}{festiveEmoji}</span>}
           </p>
         </>
       )}
