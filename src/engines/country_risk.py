@@ -425,6 +425,9 @@ def _period_age_days(period: Optional[str], today: date) -> Optional[int]:
     return (today - d).days
 
 
+_REFRESH_EVERY_DAYS = 7          # scripts/refresh_current_macro_signals.py asks each country at most this often
+
+
 def annotate_current_signals(country: Country, stored: dict, run_at: Optional[str] = None,
                              today: Optional[date] = None) -> dict:
     """Stored signals with a readable label per observation, an out-of-date flag (the provider's own
@@ -451,12 +454,16 @@ def annotate_current_signals(country: Country, stored: dict, run_at: Optional[st
         if o.get("metric_key") == "official_exchange_rate_latest_lcu_per_usd" and daily and o.get("value"):
             ratio = o["value"] / daily
             o["inconsistent"] = not (2 / 3 <= ratio <= 1.5)
+    # The refresh asks each country once a week and skips one fetched in the last seven days, so a figure a few days
+    # older than the run is healthy. It is "kept from an earlier refresh" only when the refresh marked it so after a
+    # failure, or when it is overdue by more than a day beyond the weekly cadence.
     retained = bool(stored.get("retained"))
-    if not retained and run_at and stored.get("generated_at"):
+    fetched = stored.get("fetched_at") or stored.get("generated_at")
+    if not retained and run_at and fetched:
         try:
             gap = datetime.fromisoformat(run_at.replace("Z", "+00:00")) - datetime.fromisoformat(
-                str(stored["generated_at"]).replace("Z", "+00:00"))
-            retained = gap.total_seconds() > 6 * 3600
+                str(fetched).replace("Z", "+00:00"))
+            retained = gap.total_seconds() > (_REFRESH_EVERY_DAYS + 1) * 86400
         except ValueError:
             pass
     return {**stored, "observations": rows, "retained": retained,

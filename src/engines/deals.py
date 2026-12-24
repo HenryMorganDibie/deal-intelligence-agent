@@ -2723,7 +2723,8 @@ def same_transaction(a: dict, b: dict) -> bool:
     except (KeyError, TypeError, ValueError):
         return False
     types = {a.get("deal_type"), b.get("deal_type")}
-    ipo_pair = types == {"ipo", "equity_funding"} and _same_transaction_type(a, b)
+    ipo_pair = (types == {"ipo", "equity_funding"} or (types == {"ipo"} and same_listing_company(a, b))) \
+        and _same_transaction_type(a, b)
     if not _same_transaction_type(a, b):
         return False
     if strong_same_report(a, b):
@@ -3156,6 +3157,23 @@ def _report_core(n):
 def _distinctive(tokens):
     return any(len(t) >= 3 and t not in _GENERIC_TARGET_WORDS for t in tokens)
 
+
+_STATUS_WORDS = {"state", "owned", "plc", "limited", "ltd"}
+
+
+def same_listing_company(a: dict, b: dict) -> bool:
+    """Two IPO reports name one company: the same name, or a name that differs only by a market or status word
+    ("Fidelity Bank" and "Fidelity Bank Ghana", "Misr Life Insurance" and "State-owned Misr Life Insurance").
+    "Dangote" and "Dangote Cement" are two companies, so an extra business word never qualifies."""
+    ta, tb = _report_core(a.get("target")), _report_core(b.get("target"))
+    if not ta or not tb:
+        return False
+    if ta == tb:
+        return True
+    small, big = (ta, tb) if len(ta) < len(tb) else (tb, ta)
+    extra = big - small
+    return small < big and _distinctive(small) and all(t in _STATUS_WORDS or bool(countries_in_text(t)) for t in extra)
+
 def _junk_party(p):
     if not p:
         return True
@@ -3532,8 +3550,9 @@ def strong_same_report(a: dict, b: dict) -> bool:
         return True
     if ta == tb == "fund_raise" and (verdict := _same_fund_close(a, b, gap)) is not None:
         return verdict
+    listing = ta == tb == "ipo" and same_listing_company(a, b)      # launch, subscription and listing reports of one IPO
     if ta == tb:
-        if gap > 14:
+        if gap > (45 if listing else 14):
             return False
     elif ta in ma and tb in ma:
         if gap > 3:
@@ -3556,7 +3575,7 @@ def strong_same_report(a: dict, b: dict) -> bool:
     alias = abbreviates(a.get("target"), b.get("target")) or abbreviates(b.get("target"), a.get("target"))
     if not alias and (not ca or not cb or not (ca <= cb or cb <= ca) or not _distinctive(ca & cb)):
         return False
-    if "ipo" in (ta, tb) and ca != cb and not alias:
+    if "ipo" in (ta, tb) and ca != cb and not alias and not listing:
         return False
     for f in ("buyer", "seller"):
         x, y = a.get(f), b.get(f)

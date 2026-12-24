@@ -1907,7 +1907,12 @@ def test_current_signals_flag_out_of_date_inconsistent_and_retained_figures():
     assert daily["label"] == "Exchange rate, daily" and not daily["out_of_date"]
     assert official["inconsistent"] and official["out_of_date"]          # 2,192 against a peg of about 585
     assert not policy["out_of_date"]                                    # in force since the last decision
-    assert r["retained"] and r["retained_since"] == "2026-10-20T10:00:00Z"
+    assert not r["retained"] and r["retained_since"] is None            # six days old on a weekly refresh is healthy
+    overdue = cr.annotate_current_signals(ac.get("CG"), stored, "2026-10-30T11:30:00Z", today=date(2026, 10, 30))
+    assert overdue["retained"] and overdue["retained_since"] == "2026-10-20T10:00:00Z"      # ten days: the refresh is overdue
+    failed = cr.annotate_current_signals(ac.get("CG"), {**stored, "retained": True, "retained_since": "2026-10-19T09:00:00Z"},
+                                         "2026-10-21T11:30:00Z", today=date(2026, 10, 21))
+    assert failed["retained"] and failed["retained_since"] == "2026-10-19T09:00:00Z"     # the refresh's own failure mark stands
 
 
 def test_merger_filings_parse_dates_and_parties_and_confirm_named_companies():
