@@ -5219,6 +5219,26 @@
     "cogbooks": {
       "name": "CogBooks",
       "kind": "organization"
+    },
+    "france": {
+      "name": "France",
+      "kind": "organization"
+    },
+    "future with 12m investment at knust": {
+      "name": "future with €12m investment at KNUST",
+      "kind": "organization"
+    },
+    "bancabc tanzania": {
+      "name": "BancABC Tanzania",
+      "kind": "organization"
+    },
+    "green dome investments": {
+      "name": "Green Dome Investments",
+      "kind": "organization"
+    },
+    "transcorp international": {
+      "name": "Transcorp International",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -17273,6 +17293,11 @@
           "title": "VFD Group acquires majority stake in Nigerian Exchange Group",
           "publisher": "Business News Nigeria",
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOU5nNVYwZTR2MzBWLWxTdVItcGc5Y25kcXFKR1JCaGEzTmlwWXpvbzZnM2ZGdjdTTGJaN0FDZXdyYUtBdGhvbjQ1NnlMN0loS2FRZFQ3cVFLcW04M1lYXy1GWElkWE16OVBTaXNSSEFLWVdvaXNpTnlHUmZuek1jSTRvRmtFM3BLMTRxY2s4TDBITUxjMk80WFNRTE5HQzNXaXVqMQ?oc=5"
+        },
+        {
+          "title": "VFD Group Buys 5% Stake in Nigerian Exchange Group",
+          "publisher": "Business Post Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSjRwclZLRGlqaGhWSkFNa0lrQ0xjNU5QYTRqMFVvQ0lWTTdEeTVEWVhiNld5X3BhOGdqcjIzQXhIMUl3V1ZnQ2Nnek1RNnNsVC1YVG1rUGlBVDhiVTMtVlRVdUNlSnhiNWZRbEtqLTF3cE1iVHRkNlRtblpKb0t0LWxtamRkQnpDNk5sQUJxNA?oc=5"
         }
       ]
     },
@@ -19835,7 +19860,49 @@
           "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPc1YxcWNrZGpHZElMV0N1NmpGV2NpMExjS3pWM0JKWW9BVDdaa0R4SUtCWDMwSlhBX21lQmgyWWQtUVdpenI4bEdJTy1rODBWSThSc1h4OGdwemhzVWVnY3lCWFFWTF9UaXB5YjEtTEhlcHBLcl9CVnI5N3JTbVFNTUxwSV9FTVcwNU1zTUtEX0dUYVBlUWtNUjA4ZHpONHc?oc=5"
         }
       ]
+    },
+    "07dbba0583fe5dce3ebc": {
+      "id": "07dbba0583fe5dce3ebc",
+      "from": "france",
+      "to": "future with 12m investment at knust",
+      "type": "equity_funding",
+      "first_seen": "2026-12-25",
+      "sources": [
+        {
+          "title": "France backs Ghana's AI future with €12m investment at KNUST",
+          "publisher": "GhanaWeb",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOODktcTAxc1hEVDlkS01weVEzOEJHMktLa1FpaEQ2OVY5b2lqN1hoNUVsa09XLWhGNU5nZURxWVlGUzlQMzc4SWxEOW1MajdSdUxLdTR1TkFXTzRXUUNxNmZ6aFFTMHhhMkM0elNMUlp2YjAxY04yREdMaGZzbEJ6aTIxSUcxUW1BWl9DNE8zVmpxWDZXNEM4T0VkbHA4YzgxeFdMaVBya1U3SHk2dWg5NzRTWUV2Wm5YX0gyckVQODJNZnc?oc=5"
+        }
+      ]
+    },
+    "6c486619636105dce2ee": {
+      "id": "6c486619636105dce2ee",
+      "from": "access bank",
+      "to": "bancabc tanzania",
+      "type": "acquisition",
+      "first_seen": "2026-06-06",
+      "sources": [
+        {
+          "title": "Access Bank completes acquisition of BancABC Tanzania, now operating as Access Bank Tanzania Limited",
+          "publisher": "The Citizen",
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQNmZFU3EzTERhTmk2YjdPVDhaQVZOQW5MTUtfWENKSXRGSi1QWE5TMzdoaEZFLUNqQVdjdFkzdkN3ZXFwWnJ5bkM1M2xtY3RsbGViU2JoREQ0RjNVS0pQdFpaZXp2bTFqcFVORFpUaUxWWFBlWTJuRXphb1dCa1l6c1BUTzA1Qkt4cWNMcGFzSVJvanJmVGMyU1M2UWdWOU9jU2J2N01WZEttbF9zaDZFT1owQTN3dk5DNU9XeDUyTHA3VGdSZVZvZEhFLVkxNEtCSWQtaUpyMW4wZER6c05jZlJYWXRScDBRRWl3?oc=5"
+        }
+      ]
+    },
+    "4534b8a92bbf5603c708": {
+      "id": "4534b8a92bbf5603c708",
+      "from": "green dome investments",
+      "to": "transcorp international",
+      "type": "acquisition",
+      "first_seen": "2025-10-22",
+      "sources": [
+        {
+          "title": "Green Dome Investments to acquire Transcorp International and expand cold-chain logistics across the GCC",
+          "publisher": "Zawya",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQdTAwZk9iOHZncHpzUDhVMnJneVpIX2lGanNWMWRNZXJUN2VyNjVLNnVNTThjdzFsaC1ZS2REazQ2RWNMTXRJb0pxZTZfWUFYNGhPaFRMUEtqM3NMVlRDRjI2X0ZTdW1DbUllcFlWSjNseXNDbGItSFNxVDg1V25iNEc2WjZPWnVPNzQ5djRzdlp4ekUxRWdpS1AxUHpPS2VhdjFYS042UVFNdmxobVFTOFlGc1h1NXR5eVlsWXpwMU5UUWY0XzdsbTJWNUk2QWpCazJKWkNaR2JlTUFRUmVNZzhwZF83am9iZlFock5WaUJSQ191NmFNZg?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-24T20:15:58.596019+00:00"
+  "updated_at": "2026-12-25T11:48:13.653127+00:00"
 }
