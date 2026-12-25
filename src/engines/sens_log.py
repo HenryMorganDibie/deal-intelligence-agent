@@ -284,10 +284,15 @@ def capture(path: Optional[Path] = None, client: Optional[httpx.Client] = None,
         r.raise_for_status()
         entries = parse_feed(r.text)
         _check_complete(r.text, entries, "the current page")
-        if not entries and not _jse_publishing(now):
+        # A page the parser recognises (it carries its own data, or states a total) that lists nothing is a
+        # genuinely empty day: a holiday, the hours before the open, or the page having already rolled over to
+        # tomorrow because a scheduled run started late. That must not stop the recovery of the days before it.
+        # Only a page that is not recognisable at all is a changed layout.
+        recognised = bool(entries) or _sens_page_data(r.text) is not None or _stated_total(r.text) is not None
+        if not recognised and not _jse_publishing(now):
             return {"added": 0, "total": len(_read(path)), "note": "page empty outside JSE publishing hours"}
-        if not entries:
-            raise RuntimeError("SENS page returned no announcements; the page layout may have changed")
+        if not recognised:
+            raise RuntimeError("SENS page could not be read; the page layout may have changed")
         existing = _read(path)
         known = {e["id"] for e in existing}
         added = _append(path, entries, known)
@@ -318,6 +323,33 @@ def capture(path: Optional[Path] = None, client: Optional[httpx.Client] = None,
     if backfilled:
         out["backfilled"] = backfilled
     return out
+
+
+# South African public holidays (Public Holidays Act), when the JSE is shut. Advisory only: it keeps a holiday
+# from being reported as a missed capture, and a missing entry here only produces a harmless extra warning.
+_SA_HOLIDAYS = {
+    "2026-01-01", "2026-04-03", "2026-04-06", "2026-04-27", "2026-05-01", "2026-06-16", "2026-08-10",
+    "2026-09-24", "2026-12-16", "2026-12-25",
+    "2027-01-01", "2027-03-22", "2027-03-26", "2027-03-29", "2027-04-27", "2027-06-16", "2027-08-09",
+    "2027-09-24", "2027-12-16", "2027-12-27",
+}
+
+
+def missing_days(logged: list[str], today: date, window: int = 21) -> list[str]:
+    """Weekdays inside the last `window` days, after the log began, that the log lacks and that were not a public
+    holiday. Today and yesterday are left out, as the next run can still recover them. A day that the page no
+    longer offers can never be recovered, so these are the permanent gaps worth knowing about."""
+    if not logged:
+        return []
+    first = date.fromisoformat(min(logged))
+    held = set(logged)
+    out = []
+    for back in range(2, window + 1):
+        d = today - timedelta(days=back)
+        iso = d.isoformat()
+        if d >= first and d.weekday() < 5 and iso not in held and iso not in _SA_HOLIDAYS:
+            out.append(iso)
+    return sorted(out)
 
 
 def _read(path: Path) -> list[dict]:

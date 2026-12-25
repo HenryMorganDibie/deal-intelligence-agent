@@ -166,3 +166,34 @@ def test_a_partial_day_is_never_recorded_as_whole(tmp_path):
     with pytest.raises(RuntimeError):
         sl.capture(tmp_path / "log.jsonl", _Pages({sl.SENS_FEED: page}), day)
     assert not (tmp_path / "log.jsonl").exists()
+
+
+def test_an_empty_current_day_still_recovers_the_day_before(tmp_path):
+    """A scheduled run that GitHub starts hours late meets the page already showing tomorrow, empty. That is a
+    quiet day, not a changed layout, and the day just ended must still be read from the day picker."""
+    days = ["2026-12-23", "2026-12-22"]
+    pages = {
+        sl.SENS_FEED: _nuxt("sensPage", "2026-12-23", days, []),
+        f"{sl.SENS_FEED}?date=2026-12-22": _nuxt("sensPage:2026-12-22", "2026-12-22", days,
+                                                 [_item("2026-12-22", 3, "11:00", "SOL", "Notice")]),
+    }
+    late = datetime(2026, 12, 22, 21, 52, tzinfo=timezone.utc)           # 23:52 SAST on a Tuesday
+    log = tmp_path / "log.jsonl"
+    out = sl.capture(log, _Pages(pages), late)
+    assert out["added"] == 1 and out["backfilled"] == ["2026-12-22"]
+    assert {e["date"] for e in sl.load(log)} == {"2026-12-22"}
+
+
+def test_an_unrecognisable_page_in_trading_hours_is_still_a_failure(tmp_path):
+    day = datetime(2026, 12, 22, 15, 0, tzinfo=timezone.utc)
+    with pytest.raises(RuntimeError):
+        sl.capture(tmp_path / "log.jsonl", _Client("<html>maintenance</html>"), day)
+
+
+def test_missing_days_skips_holidays_weekends_and_the_last_two_days():
+    from datetime import date
+    logged = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-17", "2026-12-18", "2026-12-21"]
+    # 16 Dec is a public holiday, 12 and 13 Dec a weekend; today and yesterday are inside the recovery window
+    assert sl.missing_days(logged, date(2026, 12, 23)) == []
+    assert sl.missing_days(logged, date(2026, 12, 29)) == ["2026-12-22", "2026-12-23", "2026-12-24"]
+    assert sl.missing_days([], date(2026, 12, 29)) == []
