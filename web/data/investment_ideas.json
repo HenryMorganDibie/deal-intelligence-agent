@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T11:48:16.544516+00:00",
+  "updated_at": "2026-12-25T20:04:08.070766+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 60,
+      "new_review_items_today": 44,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 3,
+      "new_review_items_today": 1,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -48,8 +48,8 @@
       "id": "financial_anomalies",
       "name": "Financial anomalies",
       "status": "collecting_data",
-      "observations_collected": 451,
-      "new_observations_today": 0,
+      "observations_collected": 452,
+      "new_observations_today": 1,
       "unreviewed_flagged_observations": 60,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 904,
-      "entities": 1310,
+      "relationships": 907,
+      "entities": 1314,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -177,28 +177,27 @@
   ],
   "financial_data_collection": {
     "universe_tickers": 2240,
-    "collected_tickers": 451,
-    "new_rows": 0,
+    "collected_tickers": 452,
+    "new_rows": 1,
     "failures": [
-      "ING.JO",
-      "INLP.JO",
-      "INV.CS",
-      "IPF.JO",
-      "IPL.JO",
-      "IPPM.CA",
-      "IPS.JO",
-      "IPWA.LG",
-      "IRAX.CA",
-      "IRON.CA",
-      "ISMA.CA",
-      "ISMQ.CA"
+      "ITSY.CA",
+      "ITU.JO",
+      "IVTP.JO",
+      "IWE.JO",
+      "JET.CS",
+      "JOSBREW.LG",
+      "JSC.JO",
+      "KABO.CA",
+      "KASA.GH",
+      "KASABF.CA",
+      "KBO.JO"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1310,
-    "relationships": 904,
-    "source_links": 1305,
+    "nodes": 1314,
+    "relationships": 907,
+    "source_links": 1312,
     "most_connected": [
       {
         "name": "EBRD",
