@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: daily-learning-pipeline
@@ -152,6 +153,10 @@ jobs:
                   owner, repo, ref: `heads/${process.env.GITHUB_REF_NAME}`, sha: commit.data.sha, force: false,
                 });
                 core.info(`Published ${tree.length} generated files to the selected branch at ${commit.data.sha}.`);
+                // A push made with GITHUB_TOKEN starts no other workflow: ask for the deploys that serve the new files.
+                for (const workflow_id of ['build-hetzner-api.yml', 'build-hetzner-web.yml']) {
+                  await github.rest.actions.createWorkflowDispatch({ owner, repo, workflow_id, ref: process.env.GITHUB_REF_NAME });
+                }
                 return;
               } catch (error) {
                 if (error.status === 422 && attempt < 5) {

@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: country-debt-trade-refresh
@@ -60,6 +61,9 @@ jobs:
           else
             git commit -m "Refresh country sovereign debt data"
             bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
+            # A push made with GITHUB_TOKEN starts no other workflow, so ask for the API deploy that serves the new file.
+            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST \
+              "repos/${GITHUB_REPOSITORY}/actions/workflows/build-hetzner-api.yml/dispatches" -f ref="${GITHUB_REF_NAME}"
           fi
 
   trade:
@@ -104,4 +108,7 @@ jobs:
           else
             git commit -m "Refresh country trade data"
             bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
+            # A push made with GITHUB_TOKEN starts no other workflow, so ask for the API deploy that serves the new file.
+            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST \
+              "repos/${GITHUB_REPOSITORY}/actions/workflows/build-hetzner-api.yml/dispatches" -f ref="${GITHUB_REF_NAME}"
           fi
