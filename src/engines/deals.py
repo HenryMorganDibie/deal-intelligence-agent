@@ -964,7 +964,8 @@ def reclassify(deal: dict) -> Optional[dict]:
             deal = {**deal, "target": cleaned}
     if deal.get("deal_type") == "equity_funding" and deal.get("target") \
             and all(normalise_name(i) == normalise_name(deal.get("buyer")) for i in deal.get("investors") or []) \
-            and _OWN_USE_POWER.search(headline) and _ANONYMOUS_ASSET.match(str(deal["target"]).strip()):
+            and _OWN_USE_POWER.search(headline) \
+            and (_ANONYMOUS_ASSET.match(str(deal["target"]).strip()) or owner_prefixed_asset(deal)):
         return {"excluded": "reclassified: power built for the buyer's own use, capital spending and not a financing"}
     if isinstance(deal.get("target"), str) and _PRAISE_PREFIX.match(deal["target"]) \
             and _PROJECT_NAME.search(_PRAISE_PREFIX.sub("", deal["target"])):
@@ -2001,6 +2002,15 @@ def name_anonymous_asset(target: Optional[str], buyer: Optional[str]) -> Optiona
     if t.lower().endswith(" pv"):
         t += " project"                                  # "185MW Solar PV" names a technology, not an asset
     return f"{buyer.strip()} {t}"
+
+
+def owner_prefixed_asset(deal: dict) -> bool:
+    """True when the target is a size-only asset already named after its buyer ("Zimplats 185MW Solar PV project")."""
+    target, buyer = deal.get("target"), deal.get("buyer")
+    if not isinstance(target, str) or not isinstance(buyer, str) or not buyer.strip():
+        return False
+    t, b = target.strip(), buyer.strip()
+    return t.lower().startswith(b.lower() + " ") and bool(_ANONYMOUS_ASSET.match(t[len(b):].strip()))
 
 
 # Headline praise and capacity in front of a project's name: "Landmark 300MW Aysha Wind Farm" -> "Aysha Wind Farm".

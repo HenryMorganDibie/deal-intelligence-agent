@@ -4082,6 +4082,13 @@ def _restore_wrongly_excluded(existing: dict[str, dict], out: dict[str, dict]) -
             if change and "excluded" not in change and "investors" in change:
                 out[d["id"]] = {**{k: v for k, v in d.items() if k != "excluded"}, **change}
             continue
+        if reason == "reclassified: the target names no company (a place, a project, an asset or a sentence)" \
+                and not d.get("reviewed_on") and d["id"] not in out and deals_mod.owner_prefixed_asset(d):
+            # A size-only asset named after its buyer was read as a non-company on a later pass; the current rules keep it.
+            change = deals_mod.reclassify({k: v for k, v in d.items() if k != "excluded"})
+            if not change or "excluded" not in change:
+                out[d["id"]] = {**{k: v for k, v in d.items() if k != "excluded"}, **(change or {})}
+            continue
         if not isinstance(reason, str) or not reason.startswith(_RESTORABLE_EXCLUSIONS) or d.get("reviewed_on"):
             continue
         if d["id"] in out or deals_mod.not_a_deal(d.get("headline") or "", d.get("target"), d.get("deal_type")):

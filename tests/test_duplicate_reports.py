@@ -203,3 +203,18 @@ def test_themes_are_added_corrected_and_left_off_reviewed_records():
     assert out["n1"]["themes"] == ["data_centres"]
     assert "themes" not in out["s1"]                         # the words no longer support the tag
     assert "r1" not in out                                    # a reviewer's record is not touched
+
+
+def test_an_owner_named_asset_wrongly_excluded_is_restored_and_own_use_power_is_excluded_after_naming():
+    import src.hosted_market as hm
+    base = {"deal_type": "equity_funding", "stage": "announced", "country": "ZW", "countries": ["ZW"], "announced": "2026-10-01",
+            "sources": [{"title": "t", "url": "https://x.example/t"}]}
+    wrong = {**base, "id": "z1", "target": "Zimplats 185MW Solar PV project", "buyer": "Zimplats", "investors": ["Zimplats"],
+             "headline": "Zimbabwe: Zimplats to Invest US$201 Million in 185MW Solar PV",
+             "excluded": "reclassified: the target names no company (a place, a project, an asset or a sentence)"}
+    own_use = {**base, "id": "r1", "target": "Rainbow Tourism Group 2MW Solar System", "buyer": "Rainbow Tourism Group",
+               "investors": ["Rainbow Tourism Group"],
+               "headline": "Zimbabwe's Rainbow Tourism Group to Invests in 2MW Solar System To Reduce Energy Costs"}
+    out = hm._reclassify_stored({"z1": wrong, "r1": own_use}, {})
+    assert "excluded" not in out["z1"] and out["z1"]["target"] == "Zimplats 185MW Solar PV project"
+    assert "own use" in out["r1"]["excluded"]
