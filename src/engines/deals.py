@@ -2365,8 +2365,6 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
             return None
         if _OWN_USE_POWER.search(title) and not external_instrument:
             return None
-    if deal_type == "equity_funding" and (named := name_anonymous_asset(target, buyer)):
-        target = named
     # Exclude non-dilutive grants, ordinary procurement contracts, and aggregate reports.
     if re.search(r"(?i)\bgrant\b", title) and not re.search(r"(?i)\b(?:loan|debt financing|credit facility)\b", title):
         return None
@@ -2608,6 +2606,8 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         if "excluded" in q:
             return None
         deal.update(q)
+    if deal.get("deal_type") == "equity_funding" and (named := name_anonymous_asset(deal.get("target"), deal.get("buyer"))):
+        deal["target"] = named                           # an asset known only by its size takes its owner's name
     if deal_scope.exclusion(title, deal):                # spending and unnamed raises, judged on the repaired record
         return None
     if deal.get("deal_type") == "debt_financing" and not deal.get("target") and (named := _borrower_after_descriptors(title)):

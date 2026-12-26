@@ -283,3 +283,16 @@ def test_power_built_for_the_buyers_own_use_is_not_a_financing():
     # a different investor is outside funding, so the record stands
     assert "excluded" not in (deals.reclassify({**stored, "investors": ["Africa50"]}) or {})
     # an investor funding a project, with an outside instrument, still counts
+
+
+def test_a_size_only_asset_named_after_its_owner_stays_live_on_every_later_pass():
+    from src.engines import deals
+    h = "Zimbabwe: Zimplats to Invest US$201 Million in 185MW Solar PV"
+    rec = {"id": "x", "deal_type": "equity_funding", "stage": "announced", "target": "185MW Solar PV project", "buyer": "Zimplats",
+           "investors": ["Zimplats"], "headline": h, "country": "ZW", "countries": ["ZW"], "announced": "2026-10-01",
+           "sources": [{"title": h, "url": "https://x.example/a"}]}
+    for _ in range(3):                                   # the record is read again by every ingestion run
+        change = deals.reclassify(rec)
+        assert change is None or "excluded" not in change
+        rec = {**rec, **(change or {})}
+    assert rec["target"] == "Zimplats 185MW Solar PV project"

@@ -186,8 +186,11 @@ def asset_deal(deal: dict) -> Optional[dict]:
     for kind, rx in _ASSET_TYPES:
         if (m := rx.search(h)):
             return {"asset_type": kind, "asset": (m.groupdict().get("n") or m.group(0)).strip()}
-    if isinstance(deal.get("target"), str) and _CAPACITY_TARGET.match(deal["target"].strip()) \
-            and (m := _CAPACITY_ASSET.search(h)):
+    target = deal.get("target").strip() if isinstance(deal.get("target"), str) else ""
+    buyer = deal.get("buyer").strip() if isinstance(deal.get("buyer"), str) else ""
+    if buyer and target.lower().startswith(buyer.lower() + " "):
+        target = target[len(buyer):].strip()        # a size-only asset already named after its owner stays an asset
+    if target and _CAPACITY_TARGET.match(target) and (m := _CAPACITY_ASSET.search(h)):
         from src.data.africa_countries import COUNTRIES
         name = re.sub(r"\s+", " ", m.group("n")).strip()
         for c in sorted(COUNTRIES, key=lambda c: -len(c.name)):          # the record's country field already says where
