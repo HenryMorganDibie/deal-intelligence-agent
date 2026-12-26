@@ -1,6 +1,90 @@
 {
-  "added": [],
+  "added": [
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "no",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "grant",
+      "name": "Startup grants in Africa (pan-African) (2026)",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "Startup grants in Africa (pan-African) (2026) Founders in all 54 African countries can apply to the Tony Elumelu Foundation Entrepreneurship Programme ($5,000 in non-refundable seed capital plus training) and the Royal Academy of Engineering's Africa Prize for Engineering Innovation. Grants and funding in Africa (pan-African)",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "startupsmap.co.in",
+      "sources": [
+        {
+          "label": "Startup grants in Africa (pan-African) (2026)",
+          "url": "https://startupsmap.co.in/startup-grants/africa"
+        }
+      ],
+      "url": "https://startupsmap.co.in/startup-grants/africa",
+      "who_can_apply": "Founders in all 54 African countries can apply to the Tony Elumelu Foundation Entrepreneurship Programme ($5,000 in non-refundable seed capital plus training) and the Royal Academy of Engineering's Africa Prize for Engineering Innovation. Founders in any of Africa's 54 countries Open to founders in any country."
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "not_stated",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "grant",
+      "name": "8 Grants Open for African Entrepreneurs and Small Businesses in 2026",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "8 Grants Open for African Entrepreneurs and Small Businesses in 2026 Accessing funding is one of the biggest challenges for African entrepreneurs. Grants offer something different, non-repayable funding that gives your business room to grow without debt.",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "Opportunities Hub 24",
+      "sources": [
+        {
+          "label": "8 Grants Open for African Entrepreneurs and Small Businesses",
+          "url": "https://ohub24.com/8-grants-open-for-african-entrepreneurs-and-small-businesses-in-2026"
+        }
+      ],
+      "url": "https://ohub24.com/8-grants-open-for-african-entrepreneurs-and-small-businesses-in-2026",
+      "who_can_apply": "8 Grants Open for African Entrepreneurs and Small Businesses in 2026 African entrepreneurs with a business idea or early-stage business The AfDB funds various grant programmes supporting African businesses in agriculture, technology, energy and financial inclusion."
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "no",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "accelerator",
+      "name": "Top Funding Opportunities for African Founders",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "Top Funding Opportunities for African Founders, Apply Before They Close A curated list of the top funding opportunities for African founders in 2025, from grants to accelerators. If you are an African founder looking to scale your business, secure investor connections, or access world-class mentorship, this week’s funding roundup is exactly what you need.",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "CortexHub",
+      "sources": [
+        {
+          "label": "Top Funding Opportunities for African Founders",
+          "url": "https://cortexhub.studio/top-funding-opportunities-for-african-founders-apply-before-they-close"
+        }
+      ],
+      "url": "https://cortexhub.studio/top-funding-opportunities-for-african-founders-apply-before-they-close",
+      "who_can_apply": "A curated list of the top funding opportunities for African founders in 2025, from grants to accelerators. Best QuickBooks Alternatives for Small Businesses in 2027 Eligibility: Early-stage tech startups in Botswana, Ghana, Kenya, Mauritius, Mozambique, Seychelles, Uganda, or Zambia"
+    }
+  ],
   "dropped": [],
   "misses": {},
-  "refreshed": {}
+  "refreshed": {
+    "Anzisha Prize (Anzisha Fellowship)": {
+      "checked_on": "2026-12-26",
+      "equity_taken": "not_stated",
+      "evidence_note": "Wording re-read automatically from the programme's official page after the page changed or the earlier review aged. It was not reviewed by a person. The earlier reviewed wording is kept in the record.",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "$40 000 USD Worth of Prizes At the end of the second year, entrepreneurs will pitch their ventures and demonstrate their growth over time, competing for a share of the prize pool. The four award categories are Job Creation, Revenue Growth, Storytelling, and Systems of Delivery.",
+      "previous": {
+        "checked_on": "2026-12-23",
+        "equity_taken": "not_stated",
+        "evidence_note": "The pages state who runs it, the support and prize offer, age, citizenship, business-stage and time-commitment criteria, and where to apply. They do not state a cash amount per fellow or the size of the milestone-based funding, and they do not mention equity. Fellowship page and home page figures about fellow numbers differ, so none are recorded here.",
+        "note": "Apply through the Apply Now button on anzisha.org/apply. The Application Guide linked there lists eligibility requirements, documents and images needed, and is offered in English, Arabic, French and Portuguese. Check the apply page for the current intake.",
+        "offer_text": "A multi-year fellowship for young African entrepreneurs, described as \"designed to strengthen their ventures, accelerate growth, and increase their ability to create jobs.\" The fellowship page lists milestone-based funding tied to business progress, targeted financial support to build investor-ready materials, shadowing of high-performing entrepreneurs, self-paced digital courses with live sessions and coaching, and a peer network. It also lists \"$40 000 USD Worth of Prizes\" awarded at the end of the second year across four categories: Job Creation, Revenue Growth, Storytelling and Systems of Delivery.",
+        "route": "programme_application",
+        "who_can_apply": "Aged 15 to 22 with a valid national ID or passport. Citizen of an African country. Founder or founding member leading a business or project that has already started (not just an idea), with customers, revenue or beneficiaries; the business must operate in Africa and serve African customers or beneficiaries. Spending 20 or more hours per week on it. Any sector. The business does not need to be formally registered."
+      },
+      "refreshed_on": "2026-12-26",
+      "route": "programme_application",
+      "who_can_apply": "Quick Eligibility Checklist Before applying, make sure you meet these requirements: Age: You are 15 to 22 years old and have a valid National ID or passport."
+    }
+  }
 }
