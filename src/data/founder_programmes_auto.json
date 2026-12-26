@@ -62,10 +62,86 @@
       ],
       "url": "https://cortexhub.studio/top-funding-opportunities-for-african-founders-apply-before-they-close",
       "who_can_apply": "A curated list of the top funding opportunities for African founders in 2025, from grants to accelerators. Best QuickBooks Alternatives for Small Businesses in 2027 Eligibility: Early-stage tech startups in Botswana, Ghana, Kenya, Mauritius, Mozambique, Seychelles, Uganda, or Zambia"
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "no",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "accelerator",
+      "name": "Tony Elumelu Foundation Entrepreneurship Programme 🚀 Accelerator",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "Try “AI credits”, “AWS Activate”, “incorporate” · Esc to close $5,000 non-refundable seed capital and business training for African entrepreneurs, no equity taken. African entrepreneurs aged 18+, with a business idea or a business under 5 years old, living and operating in Africa; must not have received a prior TEF grant and may apply only once per year's window.",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "startups.ws",
+      "sources": [
+        {
+          "label": "Tony Elumelu Foundation Entrepreneurship Programme 🚀 Acceler",
+          "url": "https://startups.ws/accelerators/tef-entrepreneurship-programme"
+        }
+      ],
+      "url": "https://startups.ws/accelerators/tef-entrepreneurship-programme",
+      "who_can_apply": "African entrepreneurs aged 18+, with a business idea or a business under 5 years old, living and operating in Africa; must not have received a prior TEF grant and may apply only once per year's window. Submit between January 1 and March 1, then check TEFConnect and email for the eligibility and selection notice. You must be 18 or older, reside in Africa, and plan to establish or run your business there."
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "no",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "grant",
+      "name": "Germany Opens 2026 develoPPP Ventures Grant for African Startups",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "Germany Opens 2026 develoPPP Ventures Grant for African Startups ) has opened applications for the 2026 cycle of its develoPPP Ventures programme, making €100,000 in non-dilutive public capital available to qualifying startups across five African markets. The €100,000 grant operates on a matching-funds model, which sets it apart from a straightforward grant.",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "TechCartel",
+      "sources": [
+        {
+          "label": "Germany Opens 2026 develoPPP Ventures Grant for African Star",
+          "url": "https://techcartel.net/developpp-ventures-cycle-for-african-startups-2026"
+        }
+      ],
+      "url": "https://techcartel.net/developpp-ventures-cycle-for-african-startups-2026",
+      "who_can_apply": "For this cycle, eligible startups must be registered, or plan to establish a legal entity before contract conclusion, in one of five target countries: Ghana, Kenya, Rwanda, South Africa, or Tanzania. These matching funds must be in place by the time the develoPPP capital is disbursed. The eligibility bar reflects the programme’s focus on startups that have moved past early-stage ideation and are beginning to demonstrate real traction."
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "yes",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "grant",
+      "name": "6 Prospective Grant Opportunities for African Startups",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "6 Prospective Grant Opportunities for African Startups DIV Fund 2026 Opens Applications with Up to $1.5M in Staged Innovation Grants Swiss Re Foundation Launches Entrepreneurs for Resilience 2027 with $1M Healthcare Fund",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "Techpression",
+      "sources": [
+        {
+          "label": "6 Prospective Grant Opportunities for African Startups",
+          "url": "https://techpression.com/6-prospective-grant-for-african-startups"
+        }
+      ],
+      "url": "https://techpression.com/6-prospective-grant-for-african-startups",
+      "who_can_apply": "Securing these grants involves meeting specific criteria, such as completing registration and providing necessary documentation. They target businesses operating in any sector with high growth potential. For your start-up to be eligible, you must be a citizen of an African nation and have a business idea or existing business (0-5 years old)."
     }
   ],
   "dropped": [],
-  "misses": {},
+  "misses": {
+    "8 Grants Open for African Entrepreneurs and Small Businesses in 2026": {
+      "failed": 0,
+      "unreadable": 0
+    },
+    "Startup grants in Africa (pan-African) (2026)": {
+      "failed": 0,
+      "unreadable": 0
+    },
+    "Top Funding Opportunities for African Founders": {
+      "failed": 0,
+      "unreadable": 0
+    }
+  },
   "refreshed": {
     "Anzisha Prize (Anzisha Fellowship)": {
       "checked_on": "2026-12-26",

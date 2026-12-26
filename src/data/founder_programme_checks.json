@@ -217,10 +217,37 @@
     "last_read": "2026-12-26",
     "status": "ok"
   },
+  "https://startups.ws/accelerators/tef-entrepreneurship-programme": {
+    "baseline": "77eb6490094f328b",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "77eb6490094f328b",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
+  },
   "https://startupsmap.co.in/startup-grants/africa": {
     "baseline": "025e999aacf48a3a",
     "baseline_on": "2026-12-26",
     "fingerprint": "025e999aacf48a3a",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
+  },
+  "https://techcartel.net/developpp-ventures-cycle-for-african-startups-2026": {
+    "baseline": "a4112747a83c3c8f",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "a4112747a83c3c8f",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
+  },
+  "https://techpression.com/6-prospective-grant-for-african-startups": {
+    "baseline": "44fdc3bcf791c37c",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "44fdc3bcf791c37c",
     "http_status": 200,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",
@@ -255,9 +282,9 @@
     "status": "ok"
   },
   "https://www.anzisha.org/": {
-    "baseline": "fe9d638429b7c9c4",
+    "baseline": "ad270f8a4d771700",
     "baseline_on": "2026-12-26",
-    "fingerprint": "fe9d638429b7c9c4",
+    "fingerprint": "ad270f8a4d771700",
     "http_status": 200,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",
