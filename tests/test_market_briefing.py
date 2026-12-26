@@ -86,7 +86,7 @@ def test_deal_searches_always_carry_research_quality_signals(monkeypatch):
     windowed = client.get("/api/deals?since=2026-11-09&until=2026-11-11", headers=h).json()["deals"][0]
     plain = client.get("/api/deals", headers=h).json()["deals"][0]
     assert windowed["quality_signals"] == plain["quality_signals"]
-    assert "sector is not classified" in plain["quality_signals"]
+    assert plain["quality_signals"] == [] and "sector is not classified" in plain["data_gaps"]
     # Posts hold back any deal with review_flags, so research-only signals must never appear there.
     assert "review_flags" not in plain
     assert "sector is not classified" not in windowed.get("review_flags", [])

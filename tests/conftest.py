@@ -19,6 +19,7 @@ _STORES = [
     ("src.engines.feed_healing",       "OVERRIDES_PATH",       "feed_overrides.json"),
     ("src.engines.sens_log",           "LOG_PATH",             "sens_announcements.jsonl"),
     ("src.engines.audit_log",          "AUDIT_PATH",           "audit_log.jsonl"),
+    ("src.engines.document_forensics", "ARCHIVE_PATH",         "document_fingerprints.jsonl"),
     ("src.agents.signal_agent",        "LLM_CACHE_PATH",       "llm_cache.json"),
     ("src.engines.backtest",           "BACKTEST_PATH",        "backtest_results.json"),
     ("src.engines.backtest",           "GROUND_TRUTH_PATH",    "ground_truth_events.json"),

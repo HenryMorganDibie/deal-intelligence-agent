@@ -68,6 +68,7 @@ from pydantic import BaseModel, Field, field_validator
 from src.data import africa_countries as ac
 from src.engines import company_profile, country_profile, coverage, country_risk, deals as deals_mod, investors, market_risk
 from src.engines import research as research_mod, watch, official_sources, email_alerts, chat_formats
+from src.engines import document_forensics
 
 log = logging.getLogger("deal_intel.market")
 router = APIRouter()
@@ -553,7 +554,7 @@ def deals() -> list[dict]:
     visible = [d for d in _load_visible("deals")
                if deals_mod.is_visible(d) and not deals_mod.is_investment_opportunity(d)]
     investors.learn_variants(visible)
-    return visible
+    return deals_mod.inherit_sectors(visible)
 
 
 def opportunities() -> list[dict]:
@@ -969,6 +970,7 @@ async def deal_search(q: str = "", country: Optional[str] = None, type: Optional
             row["review_flags"] = deal_sanity.flags(d, matching)
         # Research-facing signals for every search, in their own field so they never change which deals a post shows.
         row["quality_signals"] = deal_sanity.display_flags(row, matching)
+        row["data_gaps"] = deal_sanity.data_gaps(row)
         out.append(row)
     return {"total_in_database": len(ds), "total_matching": total_matching, "offset": offset,
             "limit": limit, "count": len(out), "deals": out}
@@ -1086,7 +1088,8 @@ async def deal(deal_id: str, comparables: bool = True) -> dict:
     if d is None or not deals_mod.is_visible(d) or deals_mod.is_investment_opportunity(d):
         raise HTTPException(404, "Deal not found.")
     from src.engines import deal_sanity
-    return {"deal": {**d, "quality_signals": deal_sanity.display_flags(d, deals())}, "verification": provenance.verify(d),
+    return {"deal": {**d, "quality_signals": deal_sanity.display_flags(d, deals()),
+                     "data_gaps": deal_sanity.data_gaps(d)}, "verification": provenance.verify(d),
             "field_accuracy": _field_accuracy(),
             "parties": _party_payload(d),
             "comparables": deals_mod.comparables(deals(), sector=d.get("sector"), country=d.get("country"),
@@ -2903,6 +2906,27 @@ async def admin_find_deals(request: Request) -> Response:
         rows = [d for d in rows if deal_sanity.display_flags(d, all_deals)]
     return Response(json.dumps([_deal_summary(d, all_deals) for d in rows[:_FIND_LIMIT]]), media_type="application/json",
                     headers={"Cache-Control": "no-store, private"})
+
+
+@router.post("/api/admin/deals/sector-queue")
+async def admin_deal_sector_queue(request: Request) -> dict:
+    """Live deals with no sector that no reviewed list or rule has placed, newest ids first by the order stored. A
+    reviewer reads the headlines and adds the ones a headline settles to src/data/deal_sector_review.json; a new
+    deal reaches this queue as soon as it is ingested without a sector."""
+    await _admin_body(request)
+    rows = await run_in_threadpool(deals)
+    queue = [{"id": d.get("id"), "headline": d.get("headline"), "target": d.get("target"), "country": d.get("country")}
+             for d in rows if not d.get("sector") and not d.get("sector_na") and d.get("deal_type") != "fund_raise"]
+    return {"count": len(queue), "of": len(rows), "queue": queue[:200]}
+
+
+@router.post("/api/admin/deals/review-rate")
+async def admin_deal_review_rate(request: Request) -> dict:
+    """What share of live deals carries an automated review signal, and how many only have data gaps (a missing
+    country or sector). The share is the work that reaches a person; the aim is to keep it at 5% or below."""
+    await _admin_body(request)
+    from src.engines import deal_sanity
+    return deal_sanity.review_rate(await run_in_threadpool(deals))
 
 
 @router.post("/api/admin/deals/update")
@@ -4901,7 +4925,10 @@ def ngx_official_indices() -> dict:
 
     def get(url: str) -> Optional[bytes]:
         r = client.get(url)
-        return r.content if r.status_code == 200 and "pdf" in r.headers.get("content-type", "") else None
+        if r.status_code == 200 and "pdf" in r.headers.get("content-type", ""):
+            document_forensics.observe(r.content, url)
+            return r.content
+        return None
 
     try:
         with httpx.Client(timeout=20, follow_redirects=True, headers={"User-Agent": "DealIntelligence/1.0"}) as client:

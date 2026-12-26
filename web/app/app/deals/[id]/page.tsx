@@ -49,6 +49,11 @@ export default function DealPage(props: { params: Promise<{ id: string }> }) {
         <Stat label="Stake" value={d.stake_pct ? `${d.stake_pct}%` : "n/a"} note={d.round ? words(d.round) : undefined} />
         <Stat label="First reported" value={d.announced ?? "n/a"} note={`${d.country ?? "Pan-African"} · ${words(d.sector) || "Sector n/a"}`} />
       </div>
+      {d.sector_basis ? (
+        <p className="mt-2 text-xs text-[color:var(--muted)]">
+          Sector: {d.sector_basis}. No source states it, so treat it as an editorial label.
+        </p>
+      ) : null}
 
       {d.quality_signals?.length ? (
         <section className="mt-8 rounded-xl border border-caution/40 p-4" aria-labelledby="deal-review-signals">

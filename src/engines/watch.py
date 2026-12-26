@@ -28,6 +28,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import httpx
 
+from src.engines import document_forensics
 from src.engines.investors import canonical as _canonical, parties
 
 
@@ -91,8 +92,10 @@ def _evidence(alert: dict, record: dict) -> dict:
         valid_sources = [{"publisher": alert.get("publisher"), "url": alert.get("url"),
                           "date": record.get("published") or record.get("day") or record.get("announced"),
                           "title": alert.get("title")}]
+    documents = document_forensics.reviews_for(s.get("url") for s in valid_sources)
     return {
         **alert,
+        **({"document_checks": documents} if documents else {}),
         "country": record.get("country"),
         "countries": record.get("countries") or ([record.get("country")] if record.get("country") else []),
         "source_count": len(valid_sources),

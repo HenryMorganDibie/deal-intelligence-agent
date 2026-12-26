@@ -1040,9 +1040,8 @@ class BriefSynthesisAgent:
             # The narrative is optional; the deterministic findings are not.
             narrative_error = str(e)
             state.errors.append(f"BriefSynthesisAgent error: {e}")
-            review_reasons = review_reasons + [
-                f"LLM narrative synthesis unavailable: {narrative_error[:200]}"
-            ]
+            # An outage is not a doubt about the findings, and no person can clear it by reading them: it is a
+            # notice on the brief (the deterministic findings stand), not a reason to require human review.
 
 
         def _text(key: str, default: str = "") -> str:
@@ -1101,6 +1100,9 @@ class BriefSynthesisAgent:
             if review_reasons:
                 compliance_flags.append(f"{len(review_reasons)} signal(s) require human review")
             compliance_flags.append("AI-generated analysis; inspect linked source evidence and review flagged attribution or low-confidence signals before acting. Not investment advice.")
+
+        if narrative_error:
+            compliance_flags.append(f"LLM narrative synthesis unavailable: {narrative_error[:200]}")
 
         state.brief = AnalystBrief(
             company_name=company, ticker=ticker,

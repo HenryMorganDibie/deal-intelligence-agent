@@ -364,8 +364,9 @@ def test_deal_sanity_flags_missing_context_and_possible_debt_misclassification()
     assert "country is not identified" not in editorial_flags
     assert "sector is not classified" not in editorial_flags
     assert "headline contains debt or project-finance language; check the deal type" not in editorial_flags
-    assert "country is not identified" in flags
-    assert "sector is not classified" in flags
+    assert "country is not identified" not in flags              # a gap in the sources, not a suspected error
+    assert "sector is not classified" not in flags
+    assert deal_sanity.data_gaps(deal) == ["country is not identified", "sector is not classified"]
     assert "headline contains debt or project-finance language; check the deal type" in flags
     assert "a 80M figure from a single source" in flags
 

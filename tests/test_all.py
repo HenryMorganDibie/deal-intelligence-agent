@@ -1112,11 +1112,12 @@ class TestBriefSynthesisAgent:
         agent = BriefSynthesisAgent()
         with patch.object(agent.client.beta.messages,"create",side_effect=Exception("LLM down")):
             r = await agent.run(s)
-        # Deterministic findings survive an LLM outage, flagged for human review.
+        # Deterministic findings survive an LLM outage, with a notice. An outage alone is not a reason for review.
         assert r.brief is not None
         assert [sig.headline for sig in r.brief.detected_signals] == ["Merger confirmed"]
         assert r.brief.overall_severity == Severity.HIGH
-        assert r.brief.requires_human_review
+        assert not r.brief.requires_human_review
+        assert any("narrative synthesis unavailable" in f for f in r.brief.compliance_flags)
         assert "LLM unavailable" in r.brief.analyst_model
         assert any("BriefSynthesisAgent" in e for e in r.errors)
 
@@ -1127,8 +1128,9 @@ class TestBriefSynthesisAgent:
         monkeypatch.delenv("ANTHROPIC_AUTH_TOKEN", raising=False)
         r = await BriefSynthesisAgent().run(self._state())
         assert "LLM unavailable" in r.brief.analyst_model
-        reasons = " ".join(r.brief.human_review_reasons)
+        reasons = " ".join(r.brief.compliance_flags)
         assert "no language model API key is configured" in reasons
+        assert not r.brief.human_review_reasons
         assert "claude" not in reasons.lower() and "anthropic" not in reasons.lower()
         assert "authentication method" not in reasons
 

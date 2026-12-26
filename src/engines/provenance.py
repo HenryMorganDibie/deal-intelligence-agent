@@ -22,6 +22,7 @@ from typing import Optional
 from src.engines.official_sources import verify_url
 
 from src.engines import deals as dl
+from src.engines import document_forensics
 from src.engines import investors as inv
 
 _STOP = {"the", "and", "for", "with", "from", "that", "this", "its", "des", "les", "pour", "dans", "une", "sur"}
@@ -148,7 +149,9 @@ def verify(deal: dict) -> dict:
             official.append(source)
     n_stories = len(groups)
     tier = ("official" if official else "corroborated" if n_stories >= 2 else "single source")
+    documents = document_forensics.reviews_for(s.get("url") for s in sources)
     return {
+        **({"document_checks": documents} if documents else {}),
         "tier": tier,
         "tier_label": {"official": "Official source host matched (document not verified)",
                        "corroborated": f"Corroborated by {n_stories} independent stories",

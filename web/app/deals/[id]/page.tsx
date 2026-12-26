@@ -121,6 +121,11 @@ export default async function PublicDealPage(props: { params: Promise<{ id: stri
         </p>
         <h1 className="h2 mt-3">{d.target ?? d.headline}</h1>
         <p className="lede mt-4 max-w-2xl">{sentence(d)}</p>
+        {d.sector_basis ? (
+          <p className="mt-2 max-w-2xl text-xs text-[color:var(--muted)]">
+            Sector: {d.sector_basis}. No source states it, so treat it as an editorial label.
+          </p>
+        ) : null}
         {d.stage_note ? (
           <p className="mt-4 max-w-2xl text-[0.9375rem] text-[color:var(--muted)]">
             <span className="eyebrow mr-2">Status</span>

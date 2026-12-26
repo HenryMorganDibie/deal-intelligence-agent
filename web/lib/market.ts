@@ -179,6 +179,10 @@ export type Deal = {
   review_flags?: string[];
   /** Deterministic data-quality signals that warrant human review; not automatic rejection, and never used to hold a deal back. */
   quality_signals?: string[];
+  /** Fields the sources did not state (a country or a sector); a gap, not a suspected error. */
+  data_gaps?: string[];
+  /** Set when the sector was read by a reviewer or a rule, not stated by a source: where it came from. */
+  sector_basis?: string;
 };
 
 export type Stats = { n: number; min: number; p25: number; median: number; p75: number; max: number } | null;

@@ -24,6 +24,7 @@ from typing import Iterable, Optional
 
 from src.data.africa_countries import Country, resolve
 from src.engines import deals as deals_mod
+from src.engines import document_forensics
 from src.engines import financials as fin
 from src.engines.investors import parties
 
@@ -407,6 +408,10 @@ def build(name: str, ticker: Optional[str] = None, country: Optional[str] = None
             elif gov:
                 profile["governance"] = gov
                 profile["sources"].append("Annual statements (governance)")
+    documents = document_forensics.reviews_for([(profile.get("financials") or {}).get("source_url"),
+                                                (profile.get("governance_source") or {}).get("url")])
+    if documents:
+        profile["document_checks"] = documents
     if listing:
         _apply_listing(profile, listing)
         profile["sources"].append("Daily exchange price list")

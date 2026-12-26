@@ -9,6 +9,8 @@ from __future__ import annotations
 from datetime import date
 from typing import Callable, Optional
 
+from src.engines import document_forensics
+
 RETAIL_AUDIENCE = "Retail investor (plain language)"
 
 # Appended to the research question and the newsletter prompt when the reader is a retail investor.
@@ -108,9 +110,12 @@ def describe(deal: dict, country_name: Callable[[str], Optional[str]]) -> dict:
     when = _long_date(deal.get("announced"))
     if when:
         facts.append(f"Announced: {when}")
+    review = document_forensics.review_lines(
+        document_forensics.reviews_for(s.get("url") for s in deal.get("sources") or [] if isinstance(s, dict)))
     return {
         "where": where,
         "summary": summary,
         "parties": {"buyer": buyer, "seller": seller, "target": target, "investors": investors[:6]},
         "facts": facts,
+        **({"document_review": review} if review else {}),
     }

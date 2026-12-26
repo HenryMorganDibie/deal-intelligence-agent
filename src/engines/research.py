@@ -37,6 +37,7 @@ from src.data.african_companies import countries_of_companies
 from src.data.africa_countries import COUNTRIES, countries_in_text, get as get_country
 from src.engines import country_risk as cr
 from src.engines import deals as deals_mod
+from src.engines import document_forensics
 from src.engines import company_profile as company_profile_mod
 from src.engines import investors as inv
 from src.engines import market_risk as mr
@@ -759,9 +760,12 @@ def retrieve(question: str, deals: Iterable[dict] = (), events: Iterable[dict] =
     def add(kind: str, title: str, text: str, url: Optional[str] = None, day: Optional[str] = None,
             source: Optional[str] = None) -> None:
         source_quality, source_quality_note = _source_assessment(kind, url, source)
-        items.append({"n": len(items) + 1, "kind": kind, "title": title, "text": text, "url": url, "date": day,
-                      "source": source, "source_quality": source_quality,
-                      "source_quality_note": source_quality_note})
+        item = {"n": len(items) + 1, "kind": kind, "title": title, "text": text, "url": url, "date": day,
+                "source": source, "source_quality": source_quality, "source_quality_note": source_quality_note}
+        documents = document_forensics.reviews_for([url])
+        if documents and documents["flagged"]:
+            item["document_review"] = documents["flagged"][0]["flags"]
+        items.append(item)
 
     # Deals: filtered by the parsed scope, ranked by term overlap then recency.
     scope = []

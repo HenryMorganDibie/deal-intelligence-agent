@@ -424,6 +424,8 @@ def _pdf_text(client: httpx.Client, url: str, pages: int = 1) -> str:
     from pypdf import PdfReader
     r = client.get(url, timeout=60)
     r.raise_for_status()
+    from src.engines import document_forensics
+    document_forensics.observe(r.content, url)
     reader = PdfReader(io.BytesIO(r.content))
     return " ".join((reader.pages[i].extract_text() or "") for i in range(min(pages, len(reader.pages))))
 

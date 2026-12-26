@@ -534,6 +534,8 @@ def pdf_bytes(url: str) -> bytes:
     if url in _pdf_cache:
         return _pdf_cache[url]
     data = httpx.get(url, headers=_HEADERS, timeout=60, follow_redirects=True).content
+    from src.engines import document_forensics
+    document_forensics.observe(data, url)
     _pdf_cache[url] = data
     while len(_pdf_cache) > 4:
         _pdf_cache.pop(next(iter(_pdf_cache)))

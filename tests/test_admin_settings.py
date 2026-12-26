@@ -203,3 +203,15 @@ def test_deal_search_rejects_empty_and_unknown_filters(monkeypatch):
     assert _post(client, "/api/admin/deals/find", deal_type="nonsense").status_code == 422
     assert _post(client, "/api/admin/deals/find", country="Nigeria").status_code == 422
     assert _post(client, "/api/admin/deals/find", state="whatever").status_code == 422
+
+
+def test_review_rate_endpoint_reports_the_share_reaching_a_person(monkeypatch):
+    import src.hosted_market as hm
+    clean = {**DEAL, "id": "clean", "sector": "Financial Services", "headline": "Swoop raises $2 million",
+             "amount": 2e6, "currency": "USD", "amount_usd": 2e6}
+    gap_only = {**DEAL, "id": "gap", "target": "Other Co", "sector": None, "headline": "Other Co raises $2 million",
+                "amount": 2e6, "currency": "USD", "amount_usd": 2e6}
+    monkeypatch.setattr(hm, "deals", lambda: [clean, gap_only])
+    client, _ = _client(monkeypatch)
+    out = _post(client, "/api/admin/deals/review-rate").json()
+    assert out["deals"] == 2 and out["flagged"] == 0 and out["with_data_gaps"] == 1

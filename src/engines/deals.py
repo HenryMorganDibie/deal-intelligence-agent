@@ -19,6 +19,7 @@ import re
 import statistics
 import unicodedata
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 
@@ -978,6 +979,58 @@ def reclassify(deal: dict) -> Optional[dict]:
     return combined or None
 
 
+_SECTOR_REVIEW_FILE = Path(__file__).resolve().parents[1] / "data" / "deal_sector_review.json"
+
+
+@lru_cache(maxsize=1)
+def _sector_review_file() -> dict:
+    try:
+        data = json.loads(_SECTOR_REVIEW_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _sector_review() -> dict[str, str]:
+    """Sectors a reviewer read from record headlines, keyed by the first 10 characters of the deal id."""
+    valid = {name for name, _ in SECTORS}
+    return {k: v for k, v in (_sector_review_file().get("sectors") or {}).items() if v in valid}
+
+
+def _sector_not_applicable() -> dict[str, str]:
+    """Records that are no operating company's transaction, so a sector does not apply: id prefix to the reason."""
+    return {k: v for k, v in (_sector_review_file().get("not_applicable") or {}).items() if isinstance(v, str)}
+
+
+def inherit_sectors(rows: list[dict]) -> list[dict]:
+    """Records with no sector take the one every other record of the same target company carries, when those agree,
+    or else the one the headline names. The result is a copy marked `sector_basis`; stored records are not changed.
+    A buyer's other deals describe other targets, so only the target is matched, and a name too short to be specific
+    is not."""
+    seen: dict[str, set] = {}
+    for d in rows:
+        name = str(d.get("target") or "").strip().lower()
+        if d.get("sector") and len(name) >= 4:
+            seen.setdefault(name, set()).add(d["sector"])
+    out = []
+    for d in rows:
+        name = str(d.get("target") or "").strip().lower()
+        sectors = seen.get(name)
+        if not d.get("sector") and d.get("deal_type") != "fund_raise":
+            key = str(d.get("id") or "")[:10]
+            reviewed = _sector_review().get(key)
+            if reviewed:
+                d = {**d, "sector": reviewed, "sector_basis": "reviewed from its headline"}
+            elif key in _sector_not_applicable():
+                d = {**d, "sector_na": _sector_not_applicable()[key]}
+            elif sectors and len(sectors) == 1:
+                d = {**d, "sector": next(iter(sectors)), "sector_basis": "taken from the same company's other records"}
+            elif (read := classify_sector(d.get("headline") or "")):
+                d = {**d, "sector": read, "sector_basis": "read from its headline by a rule"}
+        out.append(d)
+    return out
+
+
 def headline_sector_fix(deal: dict) -> Optional[dict]:
     """An energy or infrastructure record whose headline never mentions the sector took it from the article body
     (a payments round filed under "infrastructure", a vehicle credit line under "energy"). The headline's own
@@ -1542,26 +1595,26 @@ _COMPLETED = re.compile(r"\b(completes?|completed|closes?|closed|finali[sz]e[sd]
                         r"boucle|a\s+lev[ée]|cl[oô]ture|conclut|finalise)\b", re.IGNORECASE)
 
 SECTORS: tuple[tuple[str, str], ...] = (
-    ("fintech", r"fintech|payments?|paiements?|mobile\s+money|wallet|neobank|digital\s+bank|lending\s+app|remittance|bnpl|insurtech|crypto"),
+    ("fintech", r"fintech|payments?|paiements?|mobile\s+money|wallet|neobank|digital\s+bank|lending\s+app|remittance|bnpl|insurtech|crypto|credit\s+(?:data|scor\w+|bureau)|digital\s+lend\w+|crowdfunding|savings\s+app"),
     ("banking", r"\bbank(ing)?\b|microfinance|lender|tier\s+1|deposit"),
     ("insurance", r"insur(ance|er)|reinsur|takaful|assurance"),
-    ("energy", r"energy|\bpower\b|hydrogen|solar|electricity|renewable|wind\s+farm|hydro|utility|\bgrid\b|mini-grid|off-grid"),
-    ("oil_gas", r"(?<!non-)(?<!non )\boil\b|\bgas\b|petroleum|refinery|upstream|downstream|lng|crude|oilfield"),
-    ("mining", r"mining|\bmine\b|gold|copper|lithium|cobalt|platinum|iron\s+ore|bauxite|manganese"),
-    ("telecom", r"telecom|telco|mobile\s+operator|\bmtn\b|airtel|safaricom|vodacom|orange|fibre|fiber|data\s+cent(er|re)|tower"),
-    ("agriculture", r"\bagri|agritech|farm|food\s+security|cocoa|coffee|\btea\b|fertili[sz]er|poultry|crop|dairy"),
+    ("energy", r"energy|\bpower\b|hydrogen|solar|[ée]nergie|solaire|photovolta\w+|biogas|electricity|renewable|wind\s+farm|hydro|utility|\bgrid\b|mini-grid|off-grid"),
+    ("oil_gas", r"(?<!non-)(?<!non )\boil\b|\bgas\b|petroleum|refinery|petrochemicals?|upstream|downstream|lng|crude|oilfield"),
+    ("mining", r"mining|\bmine\b|exploration|diamonds?|\bmetals?\b|graphite|uranium|\bzinc\b|nickel|rare\s+earths?|\bcoal\b|phosphate|quarr(?:y|ies)|gold|copper|lithium|cobalt|platinum|iron\s+ore|bauxite|manganese"),
+    ("telecom", r"telecom|telco|mobile\s+operator|\bmtn\b|airtel|safaricom|vodacom|orange|fibre|fiber|data\s+cent(er|re)|tower|haut\s+d[ée]bit|broadband|satellite"),
+    ("agriculture", r"\bagri|agritech|farm|food\s+security|cocoa|coffee|\btea\b|fertili[sz]er|poultry|crop|dairy|\bagro|cajou|cashew|\bsugar|sucre|palm\s+oil|plantation|livestock|aquaculture|fisher(?:y|ies)|\bmaize|\brice\b|cassava|horticultur\w+"),
     ("healthcare", r"health|hospital|pharma|clinic|medical|healthtech|diagnostic|drug"),
     ("logistics", r"logistics|delivery|freight|shipping|supply\s+chain|\bports?\b|trucking|courier|last-mile"),
-    ("mobility", r"mobility|ride-hailing|electric\s+vehicle|\bevs?\b|motorbike|e-bike|transport"),
-    ("ecommerce_retail", r"e-commerce|ecommerce|retail|marketplace|supermarket|grocery|b2b\s+commerce|fmcg|consumer\s+goods"),
+    ("mobility", r"mobility|ride-hailing|electric\s+vehicle|\bevs?\b|motorbike|e-bike|transport|airlines?|airways|\bair\s+(?:mauritius|c[oô]te|namibia|botswana|zimbabwe|malawi|zambia|tanzania|senegal|burkina)|airbus|aviation|aircraft|motos?\b|motorcycles?|scooters?|ferry"),
+    ("ecommerce_retail", r"e-commerce|ecommerce|retail|marketplace|supermarket|grocery|b2b\s+commerce|fmcg|consumer\s+goods|fashion|clothing|apparel|garments?|furniture|retailer|pepkor"),
     ("real_estate", r"real\s+estate|property|proptech|housing|reit\b|mortgage|\bmalls?\b|shopping\s+(?:centre|center)|"
                     r"office\s+(?:park|block)s?|hostels?|apartments?|(?:property|real\s+estate|housing)\s+developers?|"
-                    r"\bdevelopers?\b.{0,30}\b(?:homes|houses|units)\b|\bhomes\b"),
-    ("infrastructure", r"infrastructure|toll\s+road|airport|railway|rail\b|bridge\b|water\s+utility"),
+                    r"\bdevelopers?\b.{0,30}\b(?:homes|houses|units)\b|\bhomes\b|\boffices?\b|distribution\s+cent(?:er|re)|warehouses?"),
+    ("infrastructure", r"infrastructure|toll\s+road|highways?|expressway|airport|railway|rail\b|bridge\b|water\s+utility"),
     ("education", r"edtech|education|school|university|learning"),
-    ("media_tech", r"\bmedia\b|software|saas|\bai\b|artificial\s+intelligence|cloud|cybersecurity|gaming|streaming"),
+    ("media_tech", r"\bmedia\b|software|saas|\bai\b|artificial\s+intelligence|cloud|cybersecurity|gaming|streaming|broadcast\w*|television|\btv\b|\bcrm\b|super\s*app|\bapps?\b|technolog\w+|intelligence\s+artificielle|\bia\b"),
     ("manufacturing", r"manufactur|cement|steel|factory|industrial|plastics|packaging|beverages?|brewer(?:y|ies)?|"
-                      r"bottl(?:er|ing)|textiles?|tobacco|food\s+(?:process\w*|manufactur\w*|producer)|tyres?|tires?|flour|pasta"),
+                      r"bottl(?:er|ing)|textiles?|tobacco|food\s+(?:process\w*|manufactur\w*|producer)|tyres?|tires?|flour|pasta|\busines?\b|\bpaints?\b|\bglass\b|\bciments?\b"),
     ("hospitality", r"hotel|hospitality|tourism|restaurant"),
 )
 _SECTOR_RE = [(name, re.compile(rf"(?:{pat})", re.IGNORECASE)) for name, pat in SECTORS]
@@ -1577,8 +1630,13 @@ _DIGITAL_INFRASTRUCTURE = re.compile(
     r"|\binfrastructure\s+as\s+a\s+service\b")
 
 
+# A bank named only as the lender ("loan from Deutsche Bank") says nothing about the borrower's sector.
+_LENDER_PHRASE = re.compile(r"(?i)\b(?:loans?|credit|financing|funding|facility|debt|guarantee)\s+(?:from|by)\s+"
+                            r"(?:(?:the\s+)?[A-Z][\w&.'’-]*\s+){0,3}?(?:Bank|Bancorp|Banque)\b")
+
+
 def classify_sector(text: str) -> Optional[str]:
-    text = _DIGITAL_INFRASTRUCTURE.sub(r"\1", text or "")
+    text = _LENDER_PHRASE.sub(" ", _DIGITAL_INFRASTRUCTURE.sub(r"\1", text or ""))
     best, hits = None, 0
     for name, rx in _SECTOR_RE:
         n = len(rx.findall(text))
