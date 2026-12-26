@@ -48,28 +48,28 @@
     "baseline": "90de3ede3d49bc5d",
     "baseline_on": "2026-12-26",
     "fingerprint": "90de3ede3d49bc5d",
-    "http_status": 200,
+    "http_status": null,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",
-    "status": "ok"
+    "status": "unreachable"
   },
   "https://anzisha.org/apply/": {
     "baseline": "d33a398857de0359",
     "baseline_on": "2026-12-26",
     "fingerprint": "d33a398857de0359",
-    "http_status": 200,
+    "http_status": null,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",
-    "status": "ok"
+    "status": "unreachable"
   },
   "https://anzisha.org/fellowship/": {
     "baseline": "9438659eed3e649d",
     "baseline_on": "2026-12-26",
     "fingerprint": "9438659eed3e649d",
-    "http_status": 200,
+    "http_status": null,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",
-    "status": "ok"
+    "status": "unreachable"
   },
   "https://awief.org/": {
     "http_status": 200,
@@ -313,10 +313,10 @@
     "baseline_on": "2026-12-26",
     "changed_on": "2026-12-26",
     "fingerprint": "7cd263407919ad7b",
-    "http_status": 200,
+    "http_status": null,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",
-    "status": "ok"
+    "status": "unreachable"
   },
   "https://www.foundersfactory.africa/build": {
     "baseline": "71665db8221bc481",
