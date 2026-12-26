@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: corporate-of-the-week
@@ -54,6 +55,7 @@ jobs:
         run: python scripts/corporate_of_week.py
 
       - name: Commit weekly selection and archive directly to main
+        id: commit
         env:
           DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}
           DEAL_INTEL_USE_HETZNER_SSH: "1"
@@ -76,3 +78,12 @@ jobs:
           fi
           git commit -m "Refresh evidence-backed Corporate of the Week"
           bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN does not start other workflows, so the site would keep serving the build it had
+      # before this selection. Ask for the web rebuild explicitly (the selection is read from the file at build time).
+      - name: Rebuild the site so the new selection is served
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/build-hetzner-web.yml/dispatches" -f ref="${GITHUB_REF_NAME}"

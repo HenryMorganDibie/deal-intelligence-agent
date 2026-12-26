@@ -962,7 +962,8 @@ def reclassify(deal: dict) -> Optional[dict]:
         if cleaned != deal["target"]:
             parties_fix["target"] = cleaned
             deal = {**deal, "target": cleaned}
-    if deal.get("deal_type") == "equity_funding" and not deal.get("investors") and deal.get("target") \
+    if deal.get("deal_type") == "equity_funding" and deal.get("target") \
+            and all(normalise_name(i) == normalise_name(deal.get("buyer")) for i in deal.get("investors") or []) \
             and _OWN_USE_POWER.search(headline) and _ANONYMOUS_ASSET.match(str(deal["target"]).strip()):
         return {"excluded": "reclassified: power built for the buyer's own use, capital spending and not a financing"}
     if isinstance(deal.get("target"), str) and _PRAISE_PREFIX.match(deal["target"]) \

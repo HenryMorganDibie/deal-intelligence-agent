@@ -278,4 +278,8 @@ def test_power_built_for_the_buyers_own_use_is_not_a_financing():
               "buyer": "Rainbow Tourism Group", "headline": h, "country": "ZW", "countries": ["ZW"], "announced": "2026-10-01",
               "sources": [{"title": h, "url": "https://x.example/b"}]}
     assert "own use" in deals.reclassify(stored)["excluded"]
+    # the stored record lists the buyer itself as its only investor
+    assert "own use" in deals.reclassify({**stored, "investors": ["Rainbow Tourism Group"]})["excluded"]
+    # a different investor is outside funding, so the record stands
+    assert "excluded" not in (deals.reclassify({**stored, "investors": ["Africa50"]}) or {})
     # an investor funding a project, with an outside instrument, still counts
