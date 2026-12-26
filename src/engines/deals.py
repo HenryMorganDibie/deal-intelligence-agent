@@ -962,6 +962,9 @@ def reclassify(deal: dict) -> Optional[dict]:
         if cleaned != deal["target"]:
             parties_fix["target"] = cleaned
             deal = {**deal, "target": cleaned}
+    if deal.get("deal_type") == "equity_funding" and not deal.get("investors") and deal.get("target") \
+            and _OWN_USE_POWER.search(headline) and _ANONYMOUS_ASSET.match(str(deal["target"]).strip()):
+        return {"excluded": "reclassified: power built for the buyer's own use, capital spending and not a financing"}
     if isinstance(deal.get("target"), str) and _PRAISE_PREFIX.match(deal["target"]) \
             and _PROJECT_NAME.search(_PRAISE_PREFIX.sub("", deal["target"])):
         parties_fix["target"] = _PRAISE_PREFIX.sub("", deal["target"])     # "Landmark 300MW Aysha Wind Farm"
@@ -1053,6 +1056,9 @@ def reclassify(deal: dict) -> Optional[dict]:
     if q and "excluded" in q:
         return q
     combined = {**parties_fix, **(change or {}), **(q or {})}
+    # Last, because the asset name is completed above: an asset known only by its size is then named after its owner.
+    if (named := name_anonymous_asset(combined.get("target", deal.get("target")), deal.get("buyer"))):
+        combined["target"] = named
     return combined or None
 
 
@@ -1976,6 +1982,26 @@ def drop_investor_fragments(names: list) -> list:
     return kept
 
 
+# A target that is only a capacity and an asset noun ("1GW solar farm") names nobody; it is named after its owner.
+_ANONYMOUS_ASSET = re.compile(r"(?i)^(?:a\s+|an\s+|the\s+)?\d[\d.,]*\s?(?:MWp?|GW|kW)\s+(?:solar(?:\s+PV)?|wind|hydro(?:power)?|gas|battery|PV)"
+                              r"(?:\s+(?:farm|system|plant|park|project|power\s+plant|installation))?$")
+# Power generated for the buyer's own sites, to cut its energy bill: the company's capital spending, not a financing.
+_OWN_USE_POWER = re.compile(r"(?i)\b(?:reduce|cut|lower|offset|save)\s+(?:its\s+|their\s+)?(?:energy|power|electricity|fuel)\s+(?:costs?|bills?|spend)\b"
+                            r"|\b(?:captive|behind-the-meter|self-generation|own\s+use|on-site)\b")
+
+
+def name_anonymous_asset(target: Optional[str], buyer: Optional[str]) -> Optional[str]:
+    """"Zimplats 185MW Solar PV project" for an asset known only by its size, or None when the target already names it."""
+    if not isinstance(target, str) or not isinstance(buyer, str) or not buyer.strip():
+        return None
+    t = re.sub(r"(?i)^(?:a|an|the)\s+", "", target.strip())
+    if not _ANONYMOUS_ASSET.match(t) or normalise_name(buyer) in normalise_name(t):
+        return None
+    if t.lower().endswith(" pv"):
+        t += " project"                                  # "185MW Solar PV" names a technology, not an asset
+    return f"{buyer.strip()} {t}"
+
+
 # Headline praise and capacity in front of a project's name: "Landmark 300MW Aysha Wind Farm" -> "Aysha Wind Farm".
 _PRAISE_PREFIX = re.compile(r"^(?:(?:Landmark|Flagship|Historic|Record|Mega|Major|Massive)\s+)+(?:\d[\d.,]*\s?(?:MWp?|GW|MW)\s+)?")
 _PROJECT_NAME = re.compile(r"^[A-Z][\w'’-]*(?:\s+[\w'’-]+)*\s+(?:Wind\s+Farm|Solar\s+(?:Farm|Plant|Park|Project)|"
@@ -2336,6 +2362,10 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         external_instrument = re.search(r"(?i)\b(?:equity|stake|shares?|venture capital|funding round|series [A-H]|seed round|loan|credit facility|debt financing|fund close|fund raises?)\b", title)
         if capex and not external_instrument:
             return None
+        if _OWN_USE_POWER.search(title) and not external_instrument:
+            return None
+    if deal_type == "equity_funding" and (named := name_anonymous_asset(target, buyer)):
+        target = named
     # Exclude non-dilutive grants, ordinary procurement contracts, and aggregate reports.
     if re.search(r"(?i)\bgrant\b", title) and not re.search(r"(?i)\b(?:loan|debt financing|credit facility)\b", title):
         return None

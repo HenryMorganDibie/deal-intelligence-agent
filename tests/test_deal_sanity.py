@@ -209,9 +209,9 @@ def test_a_power_plant_named_by_capacity_keeps_its_full_asset_name():
              ("Lunzua acquires stake in Zambia’s 180MW Ngonye hydropower project", "180MW Ngonye", "acquisition", "ZM",
               "180MW Ngonye hydropower project"),
              ("Exclusive: Old Mutual’s AIIM to invest in 1GW South Africa solar farm", "1GW South Africa", "equity_funding", "ZA",
-              "1GW solar farm"),
+              "Buyer Co 1GW solar farm"),     # known only by its size, so it takes its owner's name
              ("Zimbabwe: Zimplats to Invest US$201 Million in 185MW Solar PV", "185MW Solar PV", "equity_funding", "ZW",
-              "185MW Solar PV project")]
+              "Buyer Co 185MW Solar PV project")]
     for headline, target, kind, country, expected in cases:
         assert deals.reclassify(stored(headline, target, kind, country))["target"] == expected, headline
     # a real company that merely mentions a plant keeps its own name
@@ -253,3 +253,29 @@ def test_an_abstract_noun_is_not_a_company_and_a_name_that_contains_one_is_untou
               "announced": "2026-12-22", "sector": "media_tech", "sources": [{"title": headline, "url": "https://x.example/a"}]}
     assert "abstract noun" in deals.reclassify(stored)["excluded"]
     assert deals.not_a_deal("Skills Capital raises $5m", "Skills Capital") is None
+
+
+def test_an_asset_known_only_by_its_size_is_named_after_its_owner():
+    from src.engines import deals
+    assert deals.name_anonymous_asset("185MW Solar PV project", "Zimplats") == "Zimplats 185MW Solar PV project"
+    assert deals.name_anonymous_asset("1GW solar farm", "AIIM") == "AIIM 1GW solar farm"
+    assert deals.name_anonymous_asset("180MW Ngonye hydropower project", "Lunzua") is None     # already named
+    assert deals.name_anonymous_asset("54MW Bangweulu solar PV power plant", "XIAN Energy") is None
+    assert deals.name_anonymous_asset("1GW solar farm", None) is None
+    d = deals.extract_deal("Zimbabwe: Zimplats to Invest US$201 Million in 185MW Solar PV")
+    assert d["target"] == "Zimplats 185MW Solar PV project"
+    stored = {"id": "x", "deal_type": "equity_funding", "stage": "announced", "target": "1GW solar farm", "buyer": "AIIM",
+              "headline": "Exclusive: Old Mutual's AIIM to invest in 1GW South Africa solar farm", "country": "ZA",
+              "countries": ["ZA"], "announced": "2026-10-01", "sources": [{"title": "t", "url": "https://x.example/a"}]}
+    assert deals.reclassify(stored)["target"] == "AIIM 1GW solar farm"
+
+
+def test_power_built_for_the_buyers_own_use_is_not_a_financing():
+    from src.engines import deals
+    h = "Zimbabwe's Rainbow Tourism Group to Invests in 2MW Solar System To Reduce Energy Costs"
+    assert deals.extract_deal(h) is None
+    stored = {"id": "y", "deal_type": "equity_funding", "stage": "completed", "target": "2MW Solar System",
+              "buyer": "Rainbow Tourism Group", "headline": h, "country": "ZW", "countries": ["ZW"], "announced": "2026-10-01",
+              "sources": [{"title": h, "url": "https://x.example/b"}]}
+    assert "own use" in deals.reclassify(stored)["excluded"]
+    # an investor funding a project, with an outside instrument, still counts
