@@ -366,9 +366,8 @@ def _get(client: httpx.Client, url: str, **kw) -> Optional[httpx.Response]:
         log.warning("market source %s answered HTTP %s", url, r.status_code)
         LAST_MISS.append(f"{host}{httpx.URL(url).path}: HTTP {r.status_code}")
         return None
-    if r.content[:5] == b"%PDF-":
-        from src.engines import document_forensics
-        document_forensics.observe(r.content, url)
+    from src.engines import document_forensics
+    document_forensics.observe(r.content, url)       # a PDF or an image is checked and recorded; anything else is ignored
     return r
 
 

@@ -601,3 +601,100 @@ def test_the_pdf_benchmark_escalates_known_tampering_and_never_flags_authentic_f
     for technique in ("figure_edited_in_new_revision", "signed_then_content_altered", "signed_then_revision_appended",
                       "javascript_injected", "creation_date_in_future"):
         assert rows[technique]["escalated"] == rows[technique]["n"], technique
+
+
+def test_a_report_says_which_optional_checks_could_not_run(monkeypatch):
+    import builtins
+    real = builtins.__import__
+
+    def blocked(name, *a, **k):
+        if name == "cv2":
+            raise ImportError(name)
+        return real(name, *a, **k)
+    monkeypatch.setattr(builtins, "__import__", blocked)
+    assert df.capabilities()["copy_move"] is False
+    assert any("Copy-move detection did not run" in line for line in df.limits())
+    assert any("Document check" in line for line in df.limits())
+
+
+def test_copy_move_runs_in_a_deployment_that_installs_the_requirements():
+    """requirements.txt lists OpenCV, so a runtime built from it can find a region pasted elsewhere in the same image."""
+    import pathlib
+    import numpy as np
+    from PIL import Image
+    cv2 = pytest.importorskip("cv2")
+    assert cv2 is not None
+    requirements = (pathlib.Path(__file__).resolve().parents[1] / "requirements.txt").read_text()
+    assert "opencv-python-headless" in requirements and "pyhanko" in requirements
+    rng = np.random.default_rng(5)
+    base = rng.integers(0, 255, (360, 480, 3), dtype=np.uint8)
+    base = cv2.GaussianBlur(base, (0, 0), 1.6)
+    for _ in range(40):                                   # distinctive structure so the matcher has features to find
+        x, y = int(rng.integers(0, 440)), int(rng.integers(0, 320))
+        cv2.circle(base, (x, y), int(rng.integers(4, 14)), tuple(int(v) for v in rng.integers(0, 255, 3)), -1)
+    pasted = base.copy()
+    pasted[200:300, 300:420] = base[40:140, 40:160]       # the same patch appears twice
+    result = df.copy_move(Image.fromarray(pasted))
+    assert result["available"] and result["usable"], result
+    assert result["found"] is True, result
+    clean = df.copy_move(Image.fromarray(base))
+    assert clean["usable"] and not clean.get("found") and clean["inliers"] == 0, clean
+
+
+def _texture(seed: int, size=(480, 360)):
+    import numpy as np
+    from PIL import Image
+    cv2 = pytest.importorskip("cv2")
+    rng = np.random.default_rng(seed)
+    a = cv2.GaussianBlur(rng.integers(0, 255, (size[1], size[0], 3), dtype=np.uint8), (0, 0), 1.4)
+    for _ in range(60):
+        cv2.circle(a, (int(rng.integers(0, size[0])), int(rng.integers(0, size[1]))), int(rng.integers(5, 18)),
+                   tuple(int(v) for v in rng.integers(0, 255, 3)), -1)
+    return Image.fromarray(cv2.GaussianBlur(a, (0, 0), 0.8))
+
+
+def _save(img, quality: int):
+    from PIL import Image
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=quality)
+    return Image.open(io.BytesIO(buf.getvalue()))
+
+
+@pytest.mark.parametrize("seed", [2, 3])
+def test_a_patch_pasted_into_a_resaved_jpeg_is_found_where_it_was_pasted(seed):
+    base, other = _texture(seed), _texture(seed + 100)
+    resaved = _save(base, 80).convert("RGB")
+    spliced = resaved.copy()
+    spliced.paste(other.crop((40, 40, 200, 160)), (200, 150))
+    found = df.recompression(_save(spliced, 90))
+    assert found["usable"] and found["earlier_save"] and found["score"] >= df.RECOMPRESSION_SCORE, found
+    x0, y0, x1, y1 = found["box"]
+    assert x0 < 360 and x1 > 200 and y0 < 270 and y1 > 150, found["box"]       # the region overlaps the pasted patch
+    # Untouched copies of the same picture, saved once or twice, are not flagged.
+    assert df.recompression(_save(base, 90))["score"] == 0.0
+    assert df.recompression(_save(resaved, 90))["score"] < df.RECOMPRESSION_SCORE
+    # The full report carries it as a flag a person is asked to look at.
+    report = df.analyze(_jpeg_bytes_from(spliced, 90))
+    assert "image.recompression_inconsistent" in {f["id"] for f in report["flags"]}
+    assert report["needs_review"] is True
+
+
+def _jpeg_bytes_from(img, quality: int) -> bytes:
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=quality)
+    return buf.getvalue()
+
+
+def test_splice_detection_says_so_when_opencv_is_missing(monkeypatch):
+    img = _save(_texture(2), 90)
+    real_import = __import__
+
+    def blocked(name, *args, **kwargs):
+        if name == "cv2":
+            raise ImportError("no cv2 here")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr("builtins.__import__", blocked)
+    assert df.recompression(img) == {"available": False, "usable": False, "reason": "OpenCV is not installed"}
+    assert df.capabilities()["splice_recompression"] is False
+    assert any("Splice detection by re-save analysis did not run" in line for line in df.limits())

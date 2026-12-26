@@ -6,6 +6,7 @@ import { browserVisitorId } from "../../lib/tracking";
 import { AccountsPanel } from "../../components/admin/AccountsPanel";
 import { ClaimsPanel } from "../../components/admin/ClaimsPanel";
 import { ReportsPanel } from "../../components/admin/ReportsPanel";
+import { ForensicsPanel } from "../../components/admin/ForensicsPanel";
 import { InvestorHomesPanel } from "../../components/admin/InvestorHomesPanel";
 import { DealFixer, SettingsPanel } from "../../components/admin/SettingsPanel";
 import { MEMBERS_ONLY_TITLES, PARTNER_SHARED_PAGES } from "../../lib/members-only";
@@ -48,7 +49,7 @@ type PlanFunnel = {
   paying_accounts?: number; free_using_briefs?: number; events?: Record<string, FunnelCount>;
 };
 
-type Section = "overview" | "accounts" | "revenue" | "traffic" | "usage" | "moderation" | "review" | "reports" | "pages" | "settings";
+type Section = "overview" | "accounts" | "revenue" | "traffic" | "usage" | "moderation" | "review" | "documents" | "reports" | "pages" | "settings";
 const SECTIONS: { id: Section; label: string; icon: string }[] = [
   { id: "overview", label: "Overview", icon: "M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z" },
   { id: "accounts", label: "Accounts", icon: "M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21c1-4 4-6 8-6s7 2 8 6" },
@@ -57,6 +58,7 @@ const SECTIONS: { id: Section; label: string; icon: string }[] = [
   { id: "usage", label: "Product usage", icon: "M4 6h16M4 12h10M4 18h7" },
   { id: "moderation", label: "Moderation", icon: "M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" },
   { id: "review", label: "Data review", icon: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" },
+  { id: "documents", label: "Document check", icon: "M7 3h8l4 4v14H7zM15 3v4h4M9 14l2 2 4-4" },
   { id: "reports", label: "Reports", icon: "M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6" },
   { id: "pages", label: "Member pages", icon: "M14 3h7v7M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" },
   { id: "settings", label: "Settings", icon: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" },
@@ -584,6 +586,14 @@ export default function Admin() {
           {section === "usage" && <Usage stats={stats} />}
           {section === "moderation" && <Moderation adminKey={loadedKey} feedback={feedback} onReviewed={markReviewed} />}
           {section === "review" && <Review adminKey={loadedKey} onError={setError} />}
+          {section === "documents" && (
+            <>
+              <Header title="Document check" about={<p>Upload a PDF or an image to look for signs of editing, a changed signature, hidden scripts, copied regions and declared AI origin. The result lists which checks could run on this server and what the check cannot do. Nothing is stored.</p>}>
+                Check a filing, a report or a picture before relying on it.
+              </Header>
+              <ForensicsPanel adminKey={loadedKey} />
+            </>
+          )}
           {section === "reports" && (
             <>
               <Header title="Reports" about={<p>Every research report published on the site, with its pages, downloads and the files to reuse for the next one.</p>} />

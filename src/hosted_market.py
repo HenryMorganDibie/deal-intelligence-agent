@@ -48,6 +48,8 @@ import ipaddress
 import json
 import logging
 import os
+import base64
+import binascii
 import re
 import socket
 import statistics
@@ -2927,6 +2929,86 @@ async def admin_deal_review_rate(request: Request) -> dict:
     await _admin_body(request)
     from src.engines import deal_sanity
     return deal_sanity.review_rate(await run_in_threadpool(deals))
+
+
+@router.post("/api/admin/forensics/analyze")
+async def admin_forensics_analyze(request: Request) -> dict:
+    """Check an uploaded PDF or image for tampering and AI-origin signals. The file arrives base64 encoded in the JSON
+    body (`data_b64`, with its `filename` and an optional `claimed_date`), so no multipart library is needed. The
+    report says which optional checks ran in this deployment. Nothing is stored."""
+    body = await _admin_body(request)
+    encoded = body.get("data_b64")
+    if not isinstance(encoded, str) or not encoded:
+        raise HTTPException(status_code=422, detail="Attach a PDF or an image.")
+    if len(encoded) > document_forensics.UPLOAD_MAX_BYTES * 4 // 3 + 16:
+        raise HTTPException(status_code=413, detail="The file is too large.")
+    try:
+        data = base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error):
+        raise HTTPException(status_code=422, detail="The file could not be read.")
+    claimed = body.get("claimed_date")
+    if claimed not in (None, "") and not (isinstance(claimed, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", claimed)):
+        raise HTTPException(status_code=422, detail="Give the publication date as YYYY-MM-DD.")
+    return await run_in_threadpool(document_forensics.analyze_upload, data, _clean_text(body.get("filename"), 160) or "",
+                                   claimed or None)
+
+
+_FORENSIC_DECISIONS = ("alteration_likely", "explained_routine", "issuer_copy_requested", "unresolved")
+
+
+def _decision_log_unavailable(r: httpx.Response, fn: str) -> HTTPException:
+    log.error("%s failed: %s %s", fn, r.status_code, r.text[:300])
+    if r.status_code == 404 or fn in r.text:
+        return HTTPException(status_code=503, detail="The decision log is not set up yet: apply the forensic review migration.")
+    return HTTPException(status_code=502, detail="The decision log is unavailable.")
+
+
+@router.post("/api/admin/forensics/review")
+async def admin_forensics_review(request: Request) -> dict:
+    """Record a person's decision about a checked document. The log is append-only: a later decision about the same
+    file is added beside the earlier one, never over it. Each entry keeps the flags the check raised at the time. A
+    decision is a judgement; none of the outcomes marks a document verified."""
+    body = await _admin_body(request)
+    sha = str(body.get("sha256") or "").lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise HTTPException(status_code=422, detail="The file's hash is missing. Check the file again before deciding.")
+    decision = body.get("decision")
+    if decision not in _FORENSIC_DECISIONS:
+        raise HTTPException(status_code=422, detail="Choose one of the four outcomes.")
+    rationale = _clean_text(body.get("rationale"), 2000)
+    if len(rationale) < 20:
+        raise HTTPException(status_code=422, detail="Write at least 20 characters on why, so the reason can be read later.")
+    flags = []
+    for item in (body.get("flags") if isinstance(body.get("flags"), list) else [])[:60]:
+        if isinstance(item, dict) and _clean_text(item.get("id"), 80):
+            flags.append({"id": _clean_text(item.get("id"), 80), "severity": _clean_text(item.get("severity"), 12),
+                          **({"strength": _clean_text(item.get("strength"), 12)} if item.get("strength") else {})})
+    raw_caps = body.get("capabilities") if isinstance(body.get("capabilities"), dict) else {}
+    engine = {"capabilities": {_clean_text(k, 40): v is True for k, v in list(raw_caps.items())[:12]}}
+    url = _clean_text(body.get("url"), 2000)
+    args = {"p_sha256": sha, "p_url": url if url.startswith(("https://", "http://")) else None,
+            "p_filename": _clean_text(body.get("filename"), 160) or None, "p_decision": decision,
+            "p_rationale": rationale, "p_flags": flags, "p_engine": engine}
+    async with httpx.AsyncClient(timeout=15) as client:
+        r = await _rpc(client, "admin_forensic_review_add", args)
+    if not r.is_success:
+        raise _decision_log_unavailable(r, "admin_forensic_review_add")
+    return r.json()
+
+
+@router.post("/api/admin/forensics/reviews")
+async def admin_forensics_reviews(request: Request) -> dict:
+    """Decisions already recorded. With a file hash: that file's history, newest first. Without one: the latest
+    decisions, how many files stand at each outcome, and how each flag has fared when a person has judged it."""
+    body = await _admin_body(request)
+    sha = str(body.get("sha256") or "").lower()
+    if sha and not re.fullmatch(r"[0-9a-f]{64}", sha):
+        raise HTTPException(status_code=422, detail="That is not a file hash.")
+    async with httpx.AsyncClient(timeout=15) as client:
+        r = await _rpc(client, "admin_forensic_reviews", {"p_sha256": sha or None})
+    if not r.is_success:
+        raise _decision_log_unavailable(r, "admin_forensic_reviews")
+    return r.json()
 
 
 @router.post("/api/admin/deals/update")

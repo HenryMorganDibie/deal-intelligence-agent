@@ -113,6 +113,11 @@ jobs:
       - name: Build production Python API image
         run: docker build --pull --tag deal-intelligence-api:ci .
 
+      - name: Confirm every document check is installed in the image
+        run: |
+          docker run --rm --entrypoint python deal-intelligence-api:ci -c \
+            "from src.engines import document_forensics as d; c = d.capabilities(); print(c); assert all(c.values()), c"
+
       - name: Start API container
         env:
           DEAL_INTEL_API_SECRET: ${{ secrets.DEAL_INTEL_API_SECRET }}

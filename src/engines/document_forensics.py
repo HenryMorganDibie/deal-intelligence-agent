@@ -48,9 +48,45 @@ ARCHIVE_PATH = DATA_DIR / "document_fingerprints.jsonl"
 LIMITS = [
     "Signals are for human review, not verdicts: a flag is not proof of alteration and no flag is not proof of authenticity.",
     "Invisible AI watermarks such as SynthID cannot be read here; only the vendor's detector can.",
-    "Error level analysis is a heuristic and cannot detect every splice or any copy-move edit.",
+    "Error level analysis is a heuristic; on constructed splices it found none, so it is shown as information only.",
+    "Splice detection by re-save analysis found 43 to 50% of constructed splices into an image that had already been saved "
+    "as a JPEG, with no false alarm among 70 genuine images. It cannot see a splice in an image saved only once, a patch "
+    "pasted in before the last save at a grid-aligned position, or a non-JPEG image. A miss is not clearance.",
     "Markers inside compressed PDF object streams may not be seen by the raw scan.",
+    "Fetched sources are checked automatically where the fetch path calls the hook: company and merger filings, exchange, "
+    "central bank and regulator downloads, the NGX official lists and valuation evidence documents. A file that reaches the "
+    "platform any other way is checked when a reviewer uploads it in the admin Document check, which stores nothing.",
 ]
+
+
+def capabilities() -> dict:
+    """Which optional checks can run in this deployment. Reported with every analysis so a result never implies a check
+    that did not run: the copy-move detector needs OpenCV and the signature validator needs pyHanko, and neither is
+    guaranteed to be installed."""
+    def present(module: str) -> bool:
+        try:
+            __import__(module)
+            return True
+        except Exception:                                           # noqa: BLE001 - a broken install counts as absent
+            return False
+    return {"copy_move": present("cv2"), "splice_recompression": present("cv2"), "pdf_signatures": present("pyhanko"),
+            "content_credentials": present("c2pa"), "image_checks": present("PIL")}
+
+
+def limits() -> list[str]:
+    """The fixed limits plus one line for each optional check that is not installed here."""
+    caps = capabilities()
+    extra = []
+    if not caps["copy_move"]:
+        extra.append("Copy-move detection did not run: OpenCV is not installed in this deployment. Where it runs it finds "
+                     "about 58% of plain copies and 27% of rotated or scaled ones in constructed tests, and notes it only.")
+    if not caps["splice_recompression"]:
+        extra.append("Splice detection by re-save analysis did not run: OpenCV is not installed in this deployment.")
+    if not caps["pdf_signatures"]:
+        extra.append("PDF signatures were not validated: the signature validator is not installed in this deployment.")
+    if not caps["content_credentials"]:
+        extra.append("Content Credentials (C2PA) were not read: the reader is not installed in this deployment.")
+    return [*LIMITS, *extra]
 
 
 # Weak signals that share a cause are one signal: a document re-saved by an editor shows an editing tool, a later
@@ -421,6 +457,113 @@ def _exif_dt(value: object) -> Optional[datetime]:
         return None
 
 
+_STD_LUMA_TABLE = (16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55, 14, 13, 16, 24, 40, 57, 69, 56,
+                   14, 17, 22, 29, 51, 87, 80, 62, 18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113, 92,
+                   49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99)
+RECOMPRESSION_MAX_PIXELS = 3_000_000
+RECOMPRESSION_SCORE = 0.012
+
+
+def jpeg_quality(img) -> Optional[int]:
+    """The libjpeg-style quality a JPEG was last saved at, read from its quantisation table, or None."""
+    tables = getattr(img, "quantization", None)
+    if not tables or 0 not in tables or len(tables[0]) != 64:
+        return None
+    table = list(tables[0])
+
+    def scaled(q: int) -> list[float]:
+        factor = 5000 / q if q < 50 else 200 - 2 * q
+        return [min(255.0, max(1.0, (v * factor + 50) // 100)) for v in _STD_LUMA_TABLE]
+
+    return min(range(10, 100), key=lambda q: sum(abs(a - b) for a, b in zip(scaled(q), table)))
+
+
+def _resave_differences(rgb, qualities: list[int], rows: int, cols: int, block: int):
+    """For each candidate quality, how much re-saving the picture at that quality changes each `block` pixel tile.
+    Returns an array of shape (qualities, rows, cols)."""
+    import numpy as np
+    from PIL import Image
+    luma = np.asarray(rgb.convert("L"), dtype=np.float32)
+    out = []
+    for q in qualities:
+        buf = io.BytesIO()
+        rgb.save(buf, "JPEG", quality=q)
+        buf.seek(0)
+        again = np.asarray(Image.open(buf).convert("L"), dtype=np.float32)
+        d = ((luma - again)[: rows * block, : cols * block]) ** 2
+        out.append(d.reshape(rows, block, cols, block).mean(axis=(1, 3)))
+    return np.stack(out)
+
+
+def recompression(img, block: int = 16, step: int = 1, lowest: int = 40, hole_level: float = -0.1,
+                  min_share: float = 0.45) -> dict:
+    """JPEG ghost analysis. An image saved twice carries a trace of the first save: re-saving it at that earlier
+    quality changes it least. A region pasted in from elsewhere never went through that first save, so it lacks
+    the trace the rest of the image has. This looks for a compact region that lacks a trace the picture otherwise
+    carries. It needs the picture to have been saved at least twice, and it cannot see a patch whose own earlier
+    save is aligned with the picture's grid. Needs OpenCV (which brings NumPy)."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return {"available": False, "usable": False, "reason": "OpenCV is not installed"}
+    quality = jpeg_quality(img) if img.format == "JPEG" else None
+    if quality is None or quality < 60:
+        return {"available": True, "usable": False, "reason": "not a JPEG saved at a high enough quality"}
+    if img.width * img.height > RECOMPRESSION_MAX_PIXELS:
+        return {"available": True, "usable": False, "reason": "too large for this check"}
+    rgb = img.convert("RGB")
+    luma = np.asarray(rgb.convert("L"), dtype=np.float32)
+    rows, cols = luma.shape[0] // block, luma.shape[1] // block
+    if rows < 8 or cols < 8:
+        return {"available": True, "usable": False, "reason": "too small for this check"}
+    qualities = list(range(lowest, quality - 1, step))
+    stack = _resave_differences(rgb, qualities, rows, cols, block)
+    low, high = stack.min(0), stack.max(0)
+    normal = (stack - low) / (high - low + 1e-6)
+    best_q = normal.argmin(0)
+    gy, gx = np.gradient(luma[: rows * block, : cols * block])
+    energy = (gx ** 2 + gy ** 2).reshape(rows, block, cols, block).mean(axis=(1, 3))
+    informative = (energy > np.percentile(energy, 35)) & ((high - low) > 0.04 * np.maximum(high, 1e-6))
+    n_informative = int(informative.sum())
+    if n_informative < 60:
+        return {"available": True, "usable": False, "reason": "too little texture for this check"}
+    top = len(qualities) - 1
+    counts = np.bincount(best_q[informative & (best_q < top)], minlength=len(qualities))
+    if counts.sum() == 0:
+        return {"available": True, "usable": True, "earlier_save": False, "share": 0.0, "score": 0.0}
+    earlier = int(counts.argmax())
+    share = float(((np.abs(best_q - earlier) <= 1) & (best_q < top) & informative).sum() / n_informative)
+    result = {"available": True, "usable": True, "quality": quality, "earlier_quality": qualities[earlier],
+              "share": round(share, 3), "earlier_save": share >= min_share, "score": 0.0}
+    if share < min_share:
+        return result
+    evidence = ((stack[top] - stack[earlier]) / (stack[top] + stack[earlier] + 1e-6)).astype(np.float32)
+    weight = informative.astype(np.float32)
+    local = cv2.blur(np.where(informative, evidence, 0).astype(np.float32), (3, 3))
+    density = cv2.blur(weight, (3, 3))
+    smooth = np.where(density > 0.5, local / np.maximum(density, 1e-6), np.nan)
+    hole = ((smooth < hole_level) & informative).astype(np.uint8)
+    hole = cv2.morphologyEx(hole, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(hole, connectivity=8)
+    best = (0.0, None)
+    for i in range(1, count):
+        area, w, h = int(stats[i, cv2.CC_STAT_AREA]), int(stats[i, 2]), int(stats[i, 3])
+        fraction = area / n_informative
+        if area < 10 or area / max(1, w * h) < 0.5 or not 0.015 <= fraction <= 0.5:
+            continue
+        inside = float(np.nanmean(smooth[labels == i]))
+        outside = float(np.nanmean(smooth[(labels != i) & informative]))
+        score = fraction * (outside - inside)
+        if score > best[0]:
+            x, y = int(stats[i, 0]) * block, int(stats[i, 1]) * block
+            best = (score, [x, y, x + w * block, y + h * block])
+    result["score"] = round(best[0], 4)
+    if best[1]:
+        result["box"] = best[1]
+    return result
+
+
 def error_level(img, quality: int = 90, tile: int = 32) -> dict:
     """Error level analysis for a JPEG: re-save at a known quality and measure how much each tile changes.
     Regions pasted in from another image, or edited and saved separately, often re-compress differently from
@@ -548,6 +691,14 @@ def analyze_image(data: bytes, claimed_date: Optional[object] = None) -> dict:
                                f"Some regions re-compress very differently from the rest (error level {ela['p99']} against a "
                                f"typical {ela['median']}, around {ela['hotspot']}). That can mean part of the image was edited, "
                                "or that it was heavily re-saved. This test cannot separate the two reliably; it is a note, not a finding."))
+        ghost = recompression(img)
+        details["recompression"] = ghost
+        if ghost.get("score", 0.0) >= RECOMPRESSION_SCORE:
+            where = ghost.get("box")
+            flags.append(_flag("image.recompression_inconsistent", REVIEW,
+                               "This picture carries the trace of an earlier save (quality about "
+                               f"{ghost['earlier_quality']}), but one region{f' around {where}' if where else ''} does not. "
+                               "A region pasted in from another image would lack that trace. Compare it with the original."))
     else:
         details["error_level"] = {"usable": False, "reason": "error level analysis applies to JPEG"}
     if img.width * img.height <= MAX_PIXELS // 4:
@@ -704,7 +855,7 @@ def analyze(data: bytes, url: Optional[str] = None, claimed_date: Optional[objec
     kind = sniff(data)
     report: dict = {"url": url, "kind": kind, **fingerprint(data),
                     "analyzed_at": (now or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
-                    "flags": [], "details": {}, "limits": LIMITS}
+                    "flags": [], "details": {}, "limits": limits(), "capabilities": capabilities()}
     try:
         if kind == "pdf":
             part = analyze_pdf(data, claimed_date, now, _official(url))
@@ -835,11 +986,36 @@ def check(data: bytes, url: Optional[str] = None, claimed_date: Optional[object]
         return {"url": url, "error": f"{type(exc).__name__}: {str(exc)[:160]}", "flags": [], "needs_review": False}
 
 
-def observe(data: bytes, url: Optional[str], claimed_date: Optional[object] = None) -> Optional[dict]:
-    """The hook for fetch paths: check a downloaded PDF and record it. Does nothing for anything that is not a
-    PDF, never raises, and logs a warning when the document needs review."""
+OBSERVED_KINDS = ("pdf", "jpeg", "png", "webp", "gif", "tiff")
+UPLOAD_MAX_BYTES = 15 * 1024 * 1024
+
+
+def analyze_upload(data: bytes, filename: str = "", claimed_date: Optional[object] = None) -> dict:
+    """The report for a file a reviewer uploads. Nothing is stored (an upload has no address to compare against), and
+    every failure comes back as a plain message in `error` rather than an exception."""
+    name = (filename or "")[:160]
+    if not data:
+        return {"filename": name, "error": "The file is empty."}
+    if len(data) > UPLOAD_MAX_BYTES:
+        return {"filename": name, "error": f"The file is larger than {UPLOAD_MAX_BYTES // (1024 * 1024)} MB."}
+    kind = sniff(data[:16])
+    if kind not in OBSERVED_KINDS:
+        return {"filename": name, "error": "Only PDF files and images (JPEG, PNG, WebP, GIF, TIFF) can be checked."}
     try:
-        if not url or sniff(data[:16]) != "pdf":
+        report = analyze(data, None, claimed_date)
+    except Exception as exc:                                    # noqa: BLE001
+        log.warning("document forensics failed for upload %s: %s", name, exc)
+        return {"filename": name, "error": "The file could not be analysed. It may be damaged or password protected."}
+    report["filename"] = name
+    report["url"] = None
+    return report
+
+
+def observe(data: bytes, url: Optional[str], claimed_date: Optional[object] = None) -> Optional[dict]:
+    """The hook for fetch paths: check a downloaded PDF or image and record it. Does nothing for any other kind of
+    file, never raises, and logs a warning when the document needs review."""
+    try:
+        if not url or sniff(data[:16]) not in OBSERVED_KINDS:
             return None
         report = check(data, url, claimed_date)
         if report.get("needs_review"):

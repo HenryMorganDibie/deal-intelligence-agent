@@ -246,27 +246,52 @@ def _jpeg(img, quality: int = 90, exif: Optional[bytes] = None, xmp: Optional[by
     return buf.getvalue()
 
 
-def image_cases(photos: list, per_photo: int, rng: random.Random) -> list[Case]:
+def _reopen(data: bytes):
     from PIL import Image
+    return Image.open(io.BytesIO(data)).convert("RGB")
+
+
+def image_cases(photos: list, per_photo: int, rng: random.Random) -> list[Case]:
+    from PIL import Image, ImageDraw
     cases: list[Case] = []
     for idx, (name, img) in enumerate(photos):
         w, h = img.size
         repetitive = any(k in name for k in _REPETITIVE)
         tag = ("repetitive",) if repetitive else ("photo",)
-        base_q = 85
         cases.append(Case("image", "authentic", _jpeg(img, 90), tags=tag + (name,)))
         cases.append(Case("image", "authentic", _jpeg(img, 75), tags=tag + (name, "lower_quality")))
+        # Genuine images are often saved more than once (a camera, then a platform): these must not look like splices.
+        for first, final in ((85, 90), (70, 90), (80, 95)):
+            cases.append(Case("image", "authentic", _jpeg(_reopen(_jpeg(img, first)), final), tags=tag + (name, f"saved_{first}_then_{final}")))
         if repetitive:
             continue                     # tampering is built only from real photographs
         donor = photos[(idx + 1) % len(photos)][1].resize((w, h))
         for _ in range(per_photo):
             pw, ph = int(w * rng.uniform(0.18, 0.3)), int(h * rng.uniform(0.18, 0.3))
-            # Splice: a patch from another photograph, pasted into a photograph that was saved once already.
-            once = Image.open(io.BytesIO(_jpeg(img, base_q))).convert("RGB")
             dx, dy = rng.randint(0, w - pw), rng.randint(0, h - ph)
             sx, sy = rng.randint(0, w - pw), rng.randint(0, h - ph)
-            once.paste(donor.crop((sx, sy, sx + pw, sy + ph)), (dx, dy))
-            cases.append(Case("image", "splice_from_other_photo", _jpeg(once, 90), ("image.error_level_outlier",), tags=(name,)))
+            patch = donor.crop((sx, sy, sx + pw, sy + ph))
+            first, final = rng.choice([(85, 90), (80, 90), (75, 90), (85, 95), (80, 95)])
+            # Splice: a patch from another photograph, pasted into a photograph that was saved once already.
+            base = _reopen(_jpeg(img, first))
+            spliced = base.copy()
+            spliced.paste(patch, (dx, dy))
+            cases.append(Case("image", "splice_from_other_photo", _jpeg(spliced, final), ("image.recompression_inconsistent",), tags=(name,)))
+            # The same with an irregular (elliptical) outline, as a person cutting around an object would make.
+            mask = Image.new("L", patch.size, 0)
+            ImageDraw.Draw(mask).ellipse((0, 0, patch.width - 1, patch.height - 1), fill=255)
+            cut = _reopen(_jpeg(img, first)).copy()
+            cut.paste(patch, (dx, dy), mask)
+            cases.append(Case("image", "splice_irregular_outline", _jpeg(cut, final), ("image.recompression_inconsistent",), tags=(name,)))
+            # The patch is rescaled first, so it matches nothing of the picture's own grid.
+            resized = patch.resize((max(16, int(pw * rng.uniform(0.8, 1.2))), max(16, int(ph * rng.uniform(0.8, 1.2)))))
+            scaled = _reopen(_jpeg(img, first)).copy()
+            scaled.paste(resized, (min(dx, w - resized.width), min(dy, h - resized.height)))
+            cases.append(Case("image", "splice_rescaled_patch", _jpeg(scaled, final), ("image.recompression_inconsistent",), tags=(name,)))
+            # Out of scope by construction: the picture was never saved before, so there is no earlier save to be missing.
+            raw = img.copy()
+            raw.paste(_reopen(_jpeg(patch, 80)), (dx, dy))
+            cases.append(Case("image", "splice_into_never_saved_image", _jpeg(raw, 90), ("image.recompression_inconsistent",), tags=(name,)))
             # Copy-move: one region of the photograph duplicated elsewhere in it.
             moved = img.copy()
             sx, sy = rng.randint(0, w - pw), rng.randint(0, h - ph)
@@ -309,7 +334,7 @@ def run(cases: list[Case]) -> dict:
         t.any_review += reviewed
         if case.technique == "authentic":
             # A false positive is any review-severity flag, or a note from one of the detectors under test.
-            noisy = [i for i, f in flags.items() if f["severity"] == df.REVIEW or i in ("image.error_level_outlier", "image.copy_move")]
+            noisy = [i for i, f in flags.items() if f["severity"] == df.REVIEW or i in ("image.error_level_outlier", "image.copy_move", "image.recompression_inconsistent")]
             for i in noisy:
                 t.by_flag[i] = t.by_flag.get(i, 0) + 1
             t.noted += bool(noisy)

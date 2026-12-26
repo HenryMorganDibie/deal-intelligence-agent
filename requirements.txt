@@ -14,3 +14,4 @@ rapidocr-onnxruntime>=1.2.3   # reads statement pages that are pictures; optiona
 Pillow>=10.0   # image checks in engines/document_forensics.py; imported lazily
 c2pa-python>=0.39   # reads Content Credentials (C2PA); optional, the checks skip it when it is missing
 pyhanko>=0.30   # validates PDF digital signatures (engines/document_forensics.py); optional, the check says so when it is missing
+opencv-python-headless>=4.9,<6   # copy-move detection inside images (engines/document_forensics.py); about 64 MB, optional at import time

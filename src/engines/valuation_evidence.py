@@ -118,6 +118,8 @@ def fetch_text(url: str, client: Optional[httpx.Client] = None) -> tuple[Optiona
                     if len(body) > MAX_BYTES:
                         return None, "too_large"
                 kind = r.headers.get("content-type", "")
+            from src.engines import document_forensics
+            document_forensics.observe(body, current)
             if "pdf" in kind or body[:5] == b"%PDF-":
                 from src.engines.financials import _pdf_text
                 return _pdf_text(body, max_pages=80), "ok"
