@@ -1,40 +1,108 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T22:57:57.857962+00:00",
+  "updated_at": "2026-12-26T12:16:07.637916+00:00",
   "current": {
-    "company": "Standard Group",
-    "company_url": "/companies?name=Standard%20Group",
-    "headline": "Standard Group eyes Sh1.5b debt swap, revived rights issue",
-    "deal_type": "debt_restructuring",
+    "company": "Tetracore Energy Group",
+    "company_url": "/companies?name=Tetracore%20Energy%20Group",
+    "headline": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+    "deal_type": "leadership_change",
     "amount_usd": null,
-    "country": "KE",
-    "sector": null,
-    "announced": "2026-12-24",
-    "score": 53.0,
+    "country": "NG",
+    "sector": "energy",
+    "announced": "2026-12-25",
+    "score": 53.45,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: debt restructuring",
+      "Corporate signal: leadership change",
       "Event rule confidence: 0.75",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "Standard Media Kenya",
-        "title": "Standard Group eyes Sh1.5b debt swap, revived rights issue",
-        "url": "https://www.standardmedia.co.ke/business/article/2001564795/standard-group-eyes-sh1-5b-debt-swap-revived-rights-issue",
-        "date": "2026-12-24",
+        "publisher": "Nairametrics",
+        "title": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+        "url": "https://nairametrics.com/2026/12/25/tetracore-energy-group-appoints-abiola-williams-as-group-cto/",
+        "date": "2026-12-25",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-18",
-    "period_end": "2026-12-24",
-    "selected_at": "2026-12-25T22:57:57.854184+00:00",
+    "period_start": "2026-12-19",
+    "period_end": "2026-12-25",
+    "selected_at": "2026-12-26T12:16:07.634234+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "Tetracore Energy Group",
+        "company_url": "/companies?name=Tetracore%20Energy%20Group",
+        "headline": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": "energy",
+        "announced": "2026-12-25",
+        "score": 53.45,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Nairametrics",
+            "title": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+            "url": "https://nairametrics.com/2026/12/25/tetracore-energy-group-appoints-abiola-williams-as-group-cto/",
+            "date": "2026-12-25",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-19",
+        "period_end": "2026-12-25",
+        "selected_at": "2026-12-26T12:16:07.634234+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "OCP",
+        "company_url": "/companies?name=OCP",
+        "headline": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
+        "deal_type": "debt_restructuring",
+        "amount_usd": null,
+        "country": "MA",
+        "sector": "manufacturing",
+        "announced": "2026-12-25",
+        "score": 52.4,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: debt restructuring",
+          "Event rule confidence: 0.72",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Financial Afrik",
+            "title": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
+            "url": "https://www.financialafrik.com/2026/12/25/maroc-ocp-emission-obligataire-hybride-5-milliards-dirhams-decembre-2026/",
+            "date": "2026-12-25",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-19",
+        "period_end": "2026-12-25",
+        "selected_at": "2026-12-26T12:16:07.634234+00:00",
+        "selection_version": 6
+      },
       {
         "company": "Standard Group",
         "company_url": "/companies?name=Standard%20Group",
@@ -44,7 +112,7 @@
         "country": "KE",
         "sector": null,
         "announced": "2026-12-24",
-        "score": 53.0,
+        "score": 51.57,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-18",
-        "period_end": "2026-12-24",
-        "selected_at": "2026-12-25T22:57:57.854184+00:00",
+        "period_start": "2026-12-19",
+        "period_end": "2026-12-25",
+        "selected_at": "2026-12-26T12:16:07.634234+00:00",
         "selection_version": 6
       },
       {
@@ -78,7 +146,7 @@
         "country": "ZA",
         "sector": "hospitality",
         "announced": "2026-12-23",
-        "score": 56.07,
+        "score": 54.64,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-18",
-        "period_end": "2026-12-24",
-        "selected_at": "2026-12-25T22:57:57.854184+00:00",
+        "period_start": "2026-12-19",
+        "period_end": "2026-12-25",
+        "selected_at": "2026-12-26T12:16:07.634234+00:00",
         "selection_version": 6
       },
       {
@@ -112,7 +180,7 @@
         "country": "NG",
         "sector": "manufacturing",
         "announced": "2026-12-23",
-        "score": 56.07,
+        "score": 54.64,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -132,105 +200,37 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-18",
-        "period_end": "2026-12-24",
-        "selected_at": "2026-12-25T22:57:57.854184+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Guinness Nigeria",
-        "company_url": "/companies?name=Guinness%20Nigeria",
-        "headline": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": null,
-        "announced": "2026-12-21",
-        "score": 53.66,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Nairametrics",
-            "title": "Guinness Nigeria names Prakash Todi Finance Director as Kabra resigns",
-            "url": "https://nairametrics.com/2026/12/21/guinness-nigeria-names-prakash-todi-finance-director-as-kabra-resigns/",
-            "date": "2026-12-21",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-18",
-        "period_end": "2026-12-24",
-        "selected_at": "2026-12-25T22:57:57.854184+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Arab Real Estate Investment",
-        "company_url": "/companies?name=Arab%20Real%20Estate%20Investment",
-        "headline": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "EG",
-        "sector": "real_estate",
-        "announced": "2026-12-21",
-        "score": 49.61,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "AD HOC NEWS",
-            "title": "Arab Real Estate Investment stock faces EGP 10,000 listing fine",
-            "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbGw1eHViR0dXX3lFLWpHN204QzU5OVQyNUtWNnBVQnBjclJjNUJra3ZRU29pZmJnWV92LW1sV19Ocm12YTAwRDhaRENUc0p6NHZ0c1NuWTh4TlktcjBKamlZaTkzQXVmdlZSZ3dEZG9iVGFBbElXLXUxamRTZUdrMmZBbEI5aFROQW9fS19WNDI3SF9NbGtnRndOOU5qZVVHWmdLUXlwZUZOVmQ5V2ZmbFlmN1NyTTMxWXUwRk8tQQ?oc=5",
-            "date": "2026-12-21",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-18",
-        "period_end": "2026-12-24",
-        "selected_at": "2026-12-25T22:57:57.854184+00:00",
+        "period_start": "2026-12-19",
+        "period_end": "2026-12-25",
+        "selected_at": "2026-12-26T12:16:07.634234+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
-        "company": "Metals One PLC",
-        "score": 48.71,
+        "company": "Guinness Nigeria",
+        "score": 52.24,
         "reasons": [
-          "Corporate signal: distressed asset",
+          "Corporate signal: leadership change",
           "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Auto Hall",
-        "score": 48.41,
+        "company": "Arab Real Estate Investment",
+        "score": 48.19,
         "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.72",
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Nation Media Group",
-        "score": 48.11,
+        "company": "Metals One PLC",
+        "score": 47.29,
         "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.88",
+          "Corporate signal: distressed asset",
+          "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -13859,6 +13859,241 @@
           "reasons": [
             "Corporate signal: earnings surprise",
             "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Tetracore Energy Group",
+      "company_url": "/companies?name=Tetracore%20Energy%20Group",
+      "headline": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+      "deal_type": "leadership_change",
+      "amount_usd": null,
+      "country": "NG",
+      "sector": "energy",
+      "announced": "2026-12-25",
+      "score": 53.45,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: leadership change",
+        "Event rule confidence: 0.75",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Nairametrics",
+          "title": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+          "url": "https://nairametrics.com/2026/12/25/tetracore-energy-group-appoints-abiola-williams-as-group-cto/",
+          "date": "2026-12-25",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-19",
+      "period_end": "2026-12-25",
+      "selected_at": "2026-12-26T12:16:07.634234+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "Tetracore Energy Group",
+          "company_url": "/companies?name=Tetracore%20Energy%20Group",
+          "headline": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "energy",
+          "announced": "2026-12-25",
+          "score": 53.45,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+              "url": "https://nairametrics.com/2026/12/25/tetracore-energy-group-appoints-abiola-williams-as-group-cto/",
+              "date": "2026-12-25",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-19",
+          "period_end": "2026-12-25",
+          "selected_at": "2026-12-26T12:16:07.634234+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "OCP",
+          "company_url": "/companies?name=OCP",
+          "headline": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": "manufacturing",
+          "announced": "2026-12-25",
+          "score": 52.4,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Financial Afrik",
+              "title": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
+              "url": "https://www.financialafrik.com/2026/12/25/maroc-ocp-emission-obligataire-hybride-5-milliards-dirhams-decembre-2026/",
+              "date": "2026-12-25",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-19",
+          "period_end": "2026-12-25",
+          "selected_at": "2026-12-26T12:16:07.634234+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Standard Group",
+          "company_url": "/companies?name=Standard%20Group",
+          "headline": "Standard Group eyes Sh1.5b debt swap, revived rights issue",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": null,
+          "announced": "2026-12-24",
+          "score": 51.57,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Standard Media Kenya",
+              "title": "Standard Group eyes Sh1.5b debt swap, revived rights issue",
+              "url": "https://www.standardmedia.co.ke/business/article/2001564795/standard-group-eyes-sh1-5b-debt-swap-revived-rights-issue",
+              "date": "2026-12-24",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-19",
+          "period_end": "2026-12-25",
+          "selected_at": "2026-12-26T12:16:07.634234+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Naspers",
+          "company_url": "/companies?name=Naspers",
+          "headline": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": "hospitality",
+          "announced": "2026-12-23",
+          "score": 54.64,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Moneyweb",
+              "title": "Naspers chair’s trust sells R1.03bn of stock to build hotels",
+              "url": "https://www.moneyweb.co.za/news/south-africa/naspers-chairs-trust-sells-r1-03bn-of-stock-to-build-hotels/",
+              "date": "2026-12-23",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-19",
+          "period_end": "2026-12-25",
+          "selected_at": "2026-12-26T12:16:07.634234+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Dangote Cement",
+          "company_url": "/companies?name=Dangote%20Cement",
+          "headline": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "manufacturing",
+          "announced": "2026-12-23",
+          "score": 54.64,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "BusinessDay Nigeria",
+              "title": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
+              "url": "https://businessday.ng/markets/article/dangote-cement-director-buys-n1-07bn-shares-amid-strong-ytd-rally/",
+              "date": "2026-12-23",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-19",
+          "period_end": "2026-12-25",
+          "selected_at": "2026-12-26T12:16:07.634234+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Guinness Nigeria",
+          "score": 52.24,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Arab Real Estate Investment",
+          "score": 48.19,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Metals One PLC",
+          "score": 47.29,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.90",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
