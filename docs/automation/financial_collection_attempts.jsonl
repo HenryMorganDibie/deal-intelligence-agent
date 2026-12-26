@@ -635,32 +635,32 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "KWIN.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "KZPC.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "L2D.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "L4L.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "L4L.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "LAB.JO"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Laptrust-Imara-I-REIT-–-Audited-Financial-Statements-for-the-Year-Ended-31-December-2025.pdf", "status": "collected", "ticker": "LAPR.NR"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/43682_LASACO_ASSURANCE_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_APRIL_2025.pdf", "status": "collected", "ticker": "LASACO.LG"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LAWUNION.LG"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBH.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBHP.JO"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LAWUNION.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBH.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBHP.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "LBR.JO"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBTY.NR"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBV.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBTY.NR"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LBV.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "LCSW.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LDO.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LDO.JO"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/47311_LEARN_AFRICA_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2026_FINANCIAL_STATEMENTS_JUNE_2026.pdf", "status": "collected", "ticker": "LEARNAFRCA.LG"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/45145_LEGEND_INTERNET_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_OCTOBER_2025.pdf", "status": "collected", "ticker": "LEGENDINT.LG"}
-{"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LENNARDS.LG"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LES.CS"}
+{"exchange_fallback_attempted": true, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LENNARDS.LG"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LES.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "LEW.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "LHC.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-14", "market": "africa", "status": "no_annual_data_returned", "ticker": "LHM.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LHM.CS"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Limuru-Tea-Plc-Audited-Results-for-the-Year-Ended-31st-December-2025.pdf", "status": "collected", "ticker": "LIMT.NR"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-14", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/46524_LINKAGE_ASSURANCE_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2025_FINANCIAL_STATEMENTS_APRIL_2026.pdf", "status": "collected", "ticker": "LINKASSURE.LG"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-15", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/43557_LIVESTOCK_FEEDS_PLC.-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_MARCH_2025.pdf", "status": "collected", "ticker": "LIVESTOCK.LG"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-15", "market": "africa", "source": "NGX audited filing", "source_url": "https://doclib.ngxgroup.com/Financial_NewsDocs/43972_LIVINGTRUST_MORTGAGE_BANK_PLC-_QUARTER_5_-_FINANCIAL_STATEMENT_FOR_2024_FINANCIAL_STATEMENTS_APRIL_2025.pdf", "status": "collected", "ticker": "LIVINGTRUST.LG"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-15", "market": "africa", "status": "no_annual_data_returned", "ticker": "LKGP.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LKGP.CA"}
 {"exchange_fallback_attempted": true, "last_attempt": "2026-11-15", "market": "africa", "source": "NSE Kenya audited filing", "source_url": "https://www.nse.co.ke/wp-content/uploads/Longhorn-Publishers-Plc-–-Audited-Financial-Results-for-the-Year-Ended-30-June-2026.pdf", "status": "collected", "ticker": "LKL.NR"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-15", "market": "africa", "status": "no_annual_data_returned", "ticker": "LNBB.BV"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-26", "market": "africa", "status": "no_annual_data_returned", "ticker": "LNBB.BV"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-15", "market": "africa", "status": "no_annual_data_returned", "ticker": "LNF.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-15", "market": "africa", "status": "no_annual_data_returned", "ticker": "LON.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-15", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "LTE.JO"}

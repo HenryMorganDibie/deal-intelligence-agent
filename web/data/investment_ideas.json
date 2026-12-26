@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T11:14:41.262734+00:00",
+  "updated_at": "2026-12-26T19:03:52.588046+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 55,
+      "new_review_items_today": 42,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -49,7 +49,7 @@
       "name": "Financial anomalies",
       "status": "collecting_data",
       "observations_collected": 453,
-      "new_observations_today": 1,
+      "new_observations_today": 0,
       "unreviewed_flagged_observations": 60,
       "notes": "Annual filings are collected incrementally and threshold flags remain unreviewed until labelled."
     },
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 914,
-      "entities": 1322,
+      "relationships": 922,
+      "entities": 1332,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -178,26 +178,27 @@
   "financial_data_collection": {
     "universe_tickers": 2240,
     "collected_tickers": 453,
-    "new_rows": 1,
+    "new_rows": 0,
     "failures": [
-      "KDV.JO",
-      "KEH.JO",
-      "KENO.NR",
-      "KNRE.NR",
-      "KPC.NR",
-      "KQ.NR",
-      "KRDI.CA",
-      "KURV.NR",
-      "KWIN.CA",
-      "KZPC.CA",
-      "L2D.JO"
+      "L4L.JO",
+      "LAWUNION.LG",
+      "LBH.JO",
+      "LBHP.JO",
+      "LBTY.NR",
+      "LBV.CS",
+      "LDO.JO",
+      "LENNARDS.LG",
+      "LES.CS",
+      "LHM.CS",
+      "LKGP.CA",
+      "LNBB.BV"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1322,
-    "relationships": 914,
-    "source_links": 1323,
+    "nodes": 1332,
+    "relationships": 922,
+    "source_links": 1344,
     "most_connected": [
       {
         "name": "EBRD",
@@ -217,7 +218,7 @@
       },
       {
         "name": "United Capital",
-        "degree": 11
+        "degree": 12
       },
       {
         "name": "Access Bank",
