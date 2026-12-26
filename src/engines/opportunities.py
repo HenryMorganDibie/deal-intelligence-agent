@@ -119,6 +119,38 @@ def _soliciting_party(title: str, start: int) -> Optional[str]:
     return head
 
 
+_PURPOSE_VERBS = (r"build(?:\s+out)?|develop|expand|boost|accelerate|advance|bridge|fund|finance|curb|tackle|turn|revive|"
+                  r"improve|enhance|unlock|attract|upgrade|modernis[ei]|scale\s+up|strengthen|address")
+_LEAD_INFINITIVE = re.compile(rf"(?i)^(?:to\s+)?(?:{_PURPOSE_VERBS})\s+(?:(?:its|their|the|a|an)\s+)?(?=\S)")
+_PURPOSE_CLAUSE = re.compile(rf"(?i)(?:,\s*|\s+to\s+)(?:{_PURPOSE_VERBS})\b.*$")
+_TRAILING_ATTRIBUTION = re.compile(r"\s+[-\u2013\u2014]\s+[A-Z][\w.' ]{2,40}$")
+_CLAUSE_AFTER_COMMA = re.compile(r"(?i),\s*(?:targets?|assures?|aims?|seeks?|woos?|expects?|says?|set\s+for|hopes?|plans?)\b.*$")
+_FINITE_VERB = re.compile(r"(?i)\b(?:plans|unveils|opens|targets|eyes|woos|seeks|offers|assures|go\s+on|set\s+for)\b")
+
+
+def clean_subject(subject: Optional[str]) -> Optional[str]:
+    """The thing an opportunity is about, written as a noun phrase: "build alumina refinery in Ghana" becomes
+    "Alumina refinery in Ghana", ", assures luxury developers of support" becomes None (the page then shows the
+    headline). A subject that is still a clause after cleaning is dropped rather than shown as a name."""
+    t = re.sub(r"\s+", " ", subject or "").strip()
+    t = _TRAILING_ATTRIBUTION.sub("", t)
+    t = _CLAUSE_AFTER_COMMA.sub("", t).strip(" ,;:")
+    t = _PURPOSE_CLAUSE.sub("", t).strip(" ,;:") if _LEAD_INFINITIVE.sub("", t) != t or not _LEAD_INFINITIVE.match(t) else t
+    if not t or subject and subject.lstrip()[:1] in ",;:":
+        return None                                     # the clause started mid-sentence: nothing names the subject
+    t = _LEAD_INFINITIVE.sub("", t).strip(" ,;:")
+    if re.match(r"(?i)^(?:for|to|in|into|of|on|at|by|with|as)\b", t) and len(t.split()) <= 3:
+        return None                                     # "for Investment": a preposition and a stray word
+    if not t or _FINITE_VERB.search(t) or len(t) < 4:
+        return None
+    if t.isupper() and len(t) > 12:                      # "ADVANCE LOWER-CARBON ROAD FREIGHT ON EUROPE-GULF ROUTE"
+        t = t.lower()
+        for place in sorted({c.name for c in COUNTRIES} | {"Europe", "Gulf", "Africa", "Asia"}, key=len, reverse=True):
+            t = re.sub(rf"(?i)(?<![\w-]){re.escape(place)}(?![\w])", place, t)
+        t = re.sub(r"(?<=-)(europe|gulf|africa|asia)\b", lambda m: m.group(1).title(), t)
+    return t[:1].upper() + t[1:]
+
+
 def _object_phrase(title: str, end: int) -> str:
     """What follows the solicitation: "for $26B Gas Pipeline to Morocco and Europe"."""
     tail = title[end:]
@@ -178,7 +210,7 @@ def extract(item: dict) -> Optional[dict]:
     record = {
         "record_type": "investment_opportunity", "deal_type": "investment_opportunity", "stage": "proposed",
         "headline": title, "opportunity_title": title, "opportunity_status": status,
-        "soliciting_party": party, "target": (what[:120] or title[:120]).strip(),
+        "soliciting_party": party, "target": clean_subject(what[:120] or title[:120]),
         "country": countries[0], "countries": countries,
         "sector": "oil_gas" if _UPSTREAM.search(title) else deals_mod.classify_sector(title),
         "announced": day, "amount": None, "amount_usd": None,
@@ -214,7 +246,7 @@ def _mandate(title: str, item: dict) -> Optional[dict]:
         "record_type": "investment_opportunity", "deal_type": "investment_opportunity", "stage": "proposed",
         "headline": title, "opportunity_title": title, "opportunity_status": "Mandate to arrange capital",
         "soliciting_party": None, "arranger": lead.group("a").strip() if lead else None,
-        "target": what[:120].strip(), "country": countries[0], "countries": countries,
+        "target": clean_subject(what[:120]), "country": countries[0], "countries": countries,
         "sector": "oil_gas" if _UPSTREAM.search(title) else deals_mod.classify_sector(title),
         "announced": day, "amount": None, "amount_usd": None,
         "amount_sought": sought[0], "amount_sought_currency": sought[1],

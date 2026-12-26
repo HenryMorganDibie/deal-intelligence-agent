@@ -158,11 +158,14 @@ _LICENCE_CODE = re.compile(r"\b(?:(?:Offshore|Onshore|Deepwater)\s+)?(?:Block\s+
                            r"WAB|SL|OPIC)\s?-?\s?\d+[A-Z]?(?:/\d+[A-Z]?)?)")
 _PROJECT_ASSET = re.compile(r"(?P<n>(?:[A-Z][\w'’-]*\s+){1,4}?(?:(?:Rare\s+Earths?|Gold|Lithium|Copper|Graphite|Uranium|Nickel|"
                             r"Manganese|Iron\s+Ore|Phosphate|Oil|Gas|Solar|Wind|Hydro)\s+)?"
-                            r"(?i:project|mine|field|fields|deposit|prospect|concession|licen[cs]e|permit|tenement))\b")
-_LEAD_VERB = re.compile(r"^(?:(?:to|will)\s+)?(?:Acquires?|Buys?|Sells?|Takes?|Completes?|Agrees?|Farms?|Enters?|Signs?)\s+", re.I)
+                            r"(?i:project|mine|field|fields|deposit|prospect|concession|licen[cs]e|permit|tenement))\b"
+                            r"(?!\s+(?:manage\w*|financ\w*|develop\w*|consult\w*|engineer\w*|logistics|firm|company|group|services|"
+                            r"delivery|controls?))")
+_LEAD_VERB = re.compile(r"^(?:(?:to|will)\s+)?(?:Acquires?|Buys?|Sells?|Takes?|Completes?|Agrees?|Farms?|Enters?|Signs?|Enhanc\w+|"
+                        r"Accelerat\w+|Advanc\w+|Boost\w*|Develop\w*|Expand\w*|Fund\w*)\s+", re.I)
 _SPECTRUM = re.compile(r"(?i)\b(?P<n>\d+\s?MHz\s+of\s+(?:5G\s+|4G\s+)?spectrum|(?:5G|4G|LTE)\s+spectrum|spectrum\s+licen[cs]e)\b")
 _ASSET_TYPES = (("licence", _LICENCE_CODE), ("spectrum", _SPECTRUM))
-_ADJECTIVES = re.compile(r"^(?:High-Grade|Flagship|Giant|Major|Key|Prolific|World-Class|Tier-One|Tier\s+1)\s+", re.I)
+_ADJECTIVES = re.compile(r"^(?:(?:Highly\s+)?Prospective|Advanced|High-Grade|Flagship|Giant|Major|Key|Prolific|World-Class|Tier-One|Tier\s+1)\s+", re.I)
 _SELLER_SUBJECT = re.compile(r"^(?P<s>[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,3})\s+(?:sells|divests|offloads|exits|"
                              r"farms\s+out|agrees\s+to\s+sell|to\s+sell|completes\s+sale\s+of)\b")
 _BUYER_TO = re.compile(r"\bto\s+(?:[A-Z][\w'’]*['’]s\s+)?(?P<b>[A-Z][\w&'’.-]*(?:\s+[A-Z][\w&'’.-]*){0,2})\s*$")
@@ -183,6 +186,8 @@ def asset_deal(deal: dict) -> Optional[dict]:
         name = re.sub(r"\b(project|mine|field|fields|deposit|prospect|concession|licen[cs]e|permit|tenement)$",
                       lambda k: k.group(1).title(), name)
         kind = re.search(r"(?i)(project|mine|field|deposit|prospect|concession|licen[cs]e|permit|tenement)s?$", name)
+        if re.search(r"\b(?:For|From|By|With|To|Via|Amid)\b", name):
+            return None                                           # "BII For Carbon Removal Project": a clause, not a name
         if len(name.split()) >= 2:
             return {"asset_type": (kind.group(1).lower() if kind else "project").replace("license", "licence"),
                     "asset": name}

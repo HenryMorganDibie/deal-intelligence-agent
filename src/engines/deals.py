@@ -378,6 +378,34 @@ _VERB_IN_TARGET = re.compile(r"^.+?\s+(?:Acquires?|Acquired|Completes?|Completed
 _SPA = re.compile(r"\bS\.P\.a\b")
 
 
+# "Nearly", "Remaining Shares", "Other Investors": words that quantify or describe a holding name no company. A target
+# made only of these (plus share, stake or fund words) is a parsing slip, whatever the headline goes on to say.
+_QUANTIFIER_WORDS = {"nearly", "almost", "about", "around", "approximately", "roughly", "over", "under", "more", "less",
+                     "some", "several", "many", "most", "other", "others", "another", "all", "both", "each", "remaining",
+                     "outstanding", "residual", "additional", "existing", "certain", "various", "only", "just", "further",
+                     "balance", "rest", "up", "to", "of", "the", "its", "his", "their", "a", "an", "and"}
+_HOLDING_WORDS = {"shares", "share", "stake", "stakes", "equity", "interest", "interests", "holding", "holdings", "units",
+                  "investors", "shareholders", "stock", "capital"}
+
+
+def quantifier_target(target: Optional[str]) -> bool:
+    """Whether a target is only quantifier and share words ("Nearly", "Remaining Shares"), which name no company."""
+    words = [w for w in re.findall(r"[a-z]+", (target or "").lower()) if w]
+    if not words or not any(w in _QUANTIFIER_WORDS for w in words):
+        return False
+    return all(w in _QUANTIFIER_WORDS or w in _HOLDING_WORDS for w in words)
+
+
+def _share_object(headline: str) -> Optional[str]:
+    """The company whose shares a headline buys: "acquires another 2.17B Units In Transcorp" is Transcorp, "acquires
+    Another 3 million Zenith Bank Shares" is Zenith Bank."""
+    h = headline or ""
+    m = re.search(rf"(?i:\b(?:shares|units|stake|equity|interest)\s+(?:in|of)\s+)(?P<n>{NAME})", h) \
+        or re.search(rf"(?i:\banother\s+[\d.,]+\s?(?:[mb]n?|million|billion|thousand)?\s*)(?P<n>{NAME})\s+(?i:shares|units)\b", h)
+    name = _clean_name(m.group("n")) if m else None
+    return name if name and is_company_name(name) and not quantifier_target(name) else None
+
+
 def fix_target(target: Optional[str]) -> tuple[Optional[str], bool]:
     """(the target as it should be recorded, True when it names no company and the record should not stand)."""
     if not isinstance(target, str) or not target.strip():
@@ -656,6 +684,13 @@ _NOT_TRANSACTION_HEADLINE = (
     ("a price story, not a transaction",
      re.compile(r"(?i)\b(?:petrol|diesel|fuel|pump|gas|bread|food|electricity|tariff)\s+prices?\b|"
                 r"\bprices?\s+(?:relief|hikes?|increases?|cuts?|rise|rises|fall|falls|drop|drops)\b")),
+    # football transfers ("Villarreal Sporting Director Confirms Plans to Sell Akhomach in January"): a player is not a
+    # company, whatever deal verb the headline uses
+    ("a sports transfer of a player, not a company transaction",
+     re.compile(r"(?i)\bsporting\s+director\b|\btransfer\s+(?:window|fee|market|target|saga|deadline)\b|"
+                r"\b(?:Manchester\s+(?:United|City)|Liverpool|Arsenal|Chelsea|Tottenham|Real\s+Madrid|Barcelona|"
+                r"Villarreal|Juventus|Bayern|PSG|Paris\s+Saint-Germain)\b.{0,60}\b(?:sell(?:s|ing)?|buy(?:s|ing)?|"
+                r"sign(?:s|ing)?|loan(?:s|ed)?)\b")),
     # guides and explainers ("2025 Guide: How Diasporas and Foreigners Can Legally Buy Property in Ethiopia")
     ("a guide or explainer, not a transaction",
      re.compile(r"(?i)^(?:\d{4}\s+)?guide\s*:|\bhow\s+(?:to|you\s+can|\w+\s+can)\s+(?:legally\s+)?(?:buy|invest|apply)\b|"
@@ -668,6 +703,13 @@ _ASSET_OR_PLACE_TARGET = re.compile(
     r"|\b(?:islands?|territory|archipelago)$")
 
 
+_MULTILATERAL_COMMITS_TO_COUNTRY = re.compile(
+    r"(?i)\b(?:world\s+bank|imf|afdb|african\s+development\s+bank|ida|islamic\s+development\s+bank|isdb|eib|"
+    r"european\s+investment\s+bank|afreximbank|ebrd|adb|asian\s+development\s+bank|ifc)\s+"
+    r"(?:commits?|committed|pledges?|pledged|earmarks?|mobili[sz]es?|allocates?|allocated)\s+"
+    r"(?:(?:nearly|almost|about|around|over|more\s+than|up\s+to|some)\s+)?"
+    r"(?:us\s?\$|\$|€|£|usd\s?|eur\s?)\s?\d[\d.,]*\s?(?:m|bn|b|mn|million|billion)?\s+(?:to|for|in)\s+(?:" +
+    "|".join(re.escape(c.name) for c in COUNTRIES) + r")\b(?!\s+(?:'s\s+)?(?:\w+\s+){0,2}(?:bank|company|ltd|plc|fund|group|holdings?)\b)")
 _MULTILATERAL_TO_COUNTRY = re.compile(
     r"(?i)\b(?:world\s+bank|imf|afdb|african\s+development\s+bank|ida|islamic\s+development\s+bank|isdb|eib|"
     r"european\s+investment\s+bank)\s+(?:approves?|grants?|extends?|disburses?|releases?|okays?)\s+"
@@ -714,7 +756,7 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
         return "an investment plan or social-spending programme, not a transaction"
     # A multilateral lending to a country ("World Bank approves $500m Nigeria loan to Tackle Flood, Others") is public
     # finance whatever purpose or programme the headline goes on to name.
-    if _MULTILATERAL_TO_COUNTRY.search(h):
+    if _MULTILATERAL_TO_COUNTRY.search(h) or _MULTILATERAL_COMMITS_TO_COUNTRY.search(h):
         return "a multilateral loan to a country, not a company transaction"
     # Officials touring a site "to assess investment" report no transaction; a headline that also names an amount is
     # left to the deal patterns.
@@ -750,6 +792,8 @@ def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = 
         return "the target is a financial instrument or a headline fragment, not a company"
     if t and _ASSET_OR_PLACE_TARGET.search(t):
         return "the target is an asset or a place, not a company"
+    if t and quantifier_target(t):
+        return "the target is a quantifier or a share description, not a company"
     if deal_type in ("acquisition", "merger") and _EQUIPMENT_MODEL.search(headline or "") \
             and (not target or target.split()[0].lower() in _EQUIPMENT_MAKERS or _FLEET_WORDS.search(headline or "")):
         return "an equipment or aircraft purchase, not a company acquisition"
@@ -831,8 +875,15 @@ def reclassify(deal: dict) -> Optional[dict]:
     # country ("Uganda woos Dangote to invest in oil refining"), which the company-name rules below would exclude.
     if is_investment_opportunity(deal):
         # Only the not-a-transaction checks of the review apply (commentary, guide, roundup, enthronement).
-        from src.engines import deal_quality
-        return deal_quality.review(deal)
+        from src.engines import deal_quality, opportunities
+        reviewed = deal_quality.review(deal)
+        if reviewed:
+            return reviewed
+        if isinstance(deal.get("target"), str):
+            cleaned = opportunities.clean_subject(deal["target"])
+            if cleaned != deal["target"]:
+                return {"target": cleaned}
+        return None
     # Prose caught by a deal verb ("Don't Sell Your Votes", "He Acquires Porsche") is not a transaction; a
     # question word in front of a real party ("Why TGI Sold Chivita") is dropped and the record kept.
     parties_fix: dict = {}
@@ -849,6 +900,17 @@ def reclassify(deal: dict) -> Optional[dict]:
         if cut and (not deal["target"].strip()[:max(cut.start() - 1, 0)].strip()
                     or set(normalise_name(deal["target"][:max(cut.start() - 1, 0)]).split()) <= _DESCRIPTIVE_WORDS):
             return {"excluded": "reclassified: a status phrase, not a named party"}
+    # A quantifier or share phrase stored as the company ("Remaining Shares" in "Sanlam Completes Acquisition of Remaining
+    # Shares in Santam"): the current extractor reads the real target from the headline; if it cannot, the record goes.
+    if isinstance(deal.get("target"), str) and quantifier_target(deal["target"]):
+        name = _share_object(headline)
+        if not name:
+            again = extract_deal(headline, "", published=deal.get("announced")) or {}
+            name = again.get("target")
+        if not name or quantifier_target(name) or normalise_name(name) == normalise_name(deal["target"]):
+            return {"excluded": "reclassified: the target is a quantifier or a share description, not a company"}
+        deal = {**deal, "target": name}
+        parties_fix["target"] = name
     for role in ("buyer", "seller"):
         if isinstance(deal.get(role), str) and _SPA.search(deal[role]):
             deal = {**deal, role: _SPA.sub("S.P.A", deal[role])}
@@ -881,7 +943,17 @@ def reclassify(deal: dict) -> Optional[dict]:
         if category in ("people", "phrases_products_and_generic"):
             return {"excluded": f"reviewed: the target is not a company ({category.split('_')[0]})"}
         if category == "not_a_company":
-            return {"excluded": "reclassified: the target names no company (a place, a project, an asset or a sentence)"}
+            # The stored target is a slip, but the headline may still name the company ("Truecoco Ghana Secures $3.3M From
+            # BII For Carbon Removal Project"): the current extractor's reading replaces it before the record is dropped.
+            again = extract_deal(headline, "", published=deal.get("announced")) or {}
+            name = again.get("target")
+            if name and (name.lower().startswith("undisclosed") or is_company_name(name)) \
+                    and normalise_name(name) != normalise_name(deal["target"]):
+                deal = {**deal, "target": name}
+                parties_fix["target"] = name
+                cleaned = name
+            else:
+                return {"excluded": "reclassified: the target names no company (a place, a project, an asset or a sentence)"}
         if cleaned != deal["target"]:
             parties_fix["target"] = cleaned
             deal = {**deal, "target": cleaned}
@@ -1362,7 +1434,7 @@ def normalise_name(name: Optional[str]) -> str:
 _AUX = (r"(?:\s+(?:has|have|will|is|are|to|set\s+to|agrees?\s+to|agreed\s+to|moves?\s+to|plans?\s+to|in\s+talks\s+to|"
         r"aims?\s+to|looks?\s+to|hopes?\s+to|wants?\s+to|seeks?\s+to|targets?\s+to|is\s+considering|considers|mulls|"
         r"weighs|(?:wins?|gets?|receives?|secures?|obtains?)\s+(?:\S+\s+){0,2}?(?:approval|nod|clearance|green\s*light|go-ahead)\s+to))*")
-_STAKE_IN = (r"(?:(?:an?\s+|the\s+)?(?:\S+\s+){0,3}?(?:stake|interest|shareholding|holding)\s+in\s+"
+_STAKE_IN = (r"(?:(?:an?\s+|the\s+)?(?:\S+\s+){0,3}?(?i:stake|interest|shareholding|holding|shares|equity)\s+in\s+"
              r"|(?:up\s+to\s+|about\s+|nearly\s+|around\s+|almost\s+|over\s+)?\d{1,3}(?:[.,]\d+)?\s?%\s+"
              r"(?:of\s+|da\s+|do\s+|de\s+|du\s+|des\s+|in\s+))")
 
@@ -2189,6 +2261,8 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
         if drop:
             return None
     if target and _ASSET_TARGET.match(target.strip()):
+        return None
+    if target and quantifier_target(target):
         return None
     # Neither side identified: a generic noun as the company and no named counterparty.
     if target and _GENERIC_PARTY.match(target.strip()) and not (buyer or investors or seller):

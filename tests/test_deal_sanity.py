@@ -122,3 +122,78 @@ def test_records_with_no_operating_sector_are_not_counted_as_a_gap():
     assert "sector is not classified" not in deal_sanity.data_gaps(row)
     other = {"id": "0123456789abcdef", "deal_type": "acquisition", "country": "NG"}
     assert "sector is not classified" in deal_sanity.data_gaps(other)
+
+
+def test_football_transfers_are_not_company_transactions():
+    from src.engines import deals
+    for headline in ("Villarreal Sporting Director Confirms Plans to Sell Akhomach in January",
+                     "Manchester United Open to Selling Morocco's Mazraoui in January",
+                     "Chelsea sign Ghanaian midfielder in record transfer window deal"):
+        assert deals.not_a_deal(headline, "Akhomach") == "a sports transfer of a player, not a company transaction", headline
+    for headline in ("Barclays sells Absa stake to investors for $1.2 billion",
+                     "Liverpool Shipping raises $20 million to expand port operations in Mombasa",
+                     "Chelsea Medical Holdings acquires a Lagos hospital group",
+                     "Ghanaian talent startup Remoteli raises $315k from footballer Frimpong"):
+        assert deals.not_a_deal(headline, "Anyco") is None, headline
+
+
+def test_a_share_phrase_is_never_the_target_the_company_behind_it_is():
+    from src.engines import deals
+    d = deals.extract_deal("South Africa: Sanlam Completes Acquisition of Remaining Shares in Santam", "", published="2026-12-20")
+    assert d and d["target"] == "Santam" and d["buyer"] == "Sanlam"
+    stored = {"id": "a", "headline": "South Africa: Sanlam Completes Acquisition of Remaining Shares in Santam",
+              "target": "Remaining Shares", "buyer": "Sanlam", "deal_type": "acquisition", "country": "ZA",
+              "announced": "2026-12-20", "sources": [{"url": "https://x", "title": "t"}]}
+    assert deals.reclassify(stored) == {"target": "Santam"}
+    for word in ("Nearly", "Remaining Shares", "Other Investors", "Another", "Outstanding Equity"):
+        assert deals.quantifier_target(word), word
+    for name in ("Anda", "Hisa", "Equity Bank", "Over The Moon Studios", "All Africa Media", "Other Voices"):
+        assert not deals.quantifier_target(name), name
+
+
+def test_buying_another_block_of_shares_names_the_company_not_the_word_another():
+    from src.engines import deals
+    stored = {"id": "b", "headline": "Heirs Holdings Acquires Another 2.17B Units In Transcorp", "target": "Another",
+              "buyer": "Heirs Holdings", "deal_type": "acquisition", "country": "NG", "announced": "2026-12-20",
+              "sources": [{"url": "https://x", "title": "t"}]}
+    assert deals.reclassify(stored) == {"target": "Transcorp"}
+
+
+def test_a_development_lender_committing_to_a_country_is_public_finance():
+    from src.engines import deals
+    h = "AfDB Commits Nearly €1 Billion to Morocco in 2026"
+    assert deals.extract_deal(h, "", published="2026-12-20") is None
+    assert "country" in deals.not_a_deal(h, "Nearly")
+    assert deals.not_a_deal("AfDB commits $50 million to Moniepoint", "Moniepoint") is None
+    assert deals.not_a_deal("IFC commits $30 million to Kenya Commercial Bank", "Kenya Commercial Bank") is None
+
+
+def test_opportunity_subjects_are_written_as_noun_phrases_or_dropped():
+    from src.engines import opportunities as o
+    assert o.clean_subject("build alumina refinery in Ghana") == "Alumina refinery in Ghana"
+    assert o.clean_subject("bridge biodiversity funding gap") == "Biodiversity funding gap"
+    assert o.clean_subject("power generation") == "Power generation"
+    assert o.clean_subject("Ekiti Knowledge Zone, targets 14,000 jobs") == "Ekiti Knowledge Zone"
+    assert o.clean_subject("over 70 water projects - Foreign Affairs") == "Over 70 water projects"
+    assert o.clean_subject("water treatment plants to expand safe water access") == "Water treatment plants"
+    assert o.clean_subject(", assures luxury real estate developers of support") is None
+    assert o.clean_subject("for Investment") is None
+    assert o.clean_subject("NMDPRA Targets $30bn Investment in Gas Distribution, Set for 2027 GDL Bid Round") is None
+    assert o.clean_subject("ADVANCE LOWER-CARBON ROAD FREIGHT ON EUROPE-GULF ROUTE") == "Lower-carbon road freight on Europe-Gulf route"
+
+
+def test_asset_naming_does_not_misread_project_management_or_clauses():
+    from src.engines import deal_quality, deals
+    kenyan = {"id": "c", "headline": "Turner & Townsend buys Kenyan project management firm", "target": "Kenyan Project",
+              "buyer": "Turner & Townsend", "deal_type": "acquisition", "country": "KE", "announced": "2026-12-01",
+              "sources": [{"url": "https://x", "title": "t"}]}
+    assert deal_quality.asset_deal(kenyan) is None
+    assert deals.reclassify(kenyan) == {"target": "Undisclosed project management firm"}
+    bii = {"id": "d", "headline": "Truecoco Ghana Secures $3.3M From BII For Carbon Removal Project",
+           "target": "BII For Carbon Removal Project", "deal_type": "equity_funding", "country": "GH",
+           "announced": "2026-12-01", "investors": ["BII"], "sources": [{"url": "https://x", "title": "t"}]}
+    assert deals.reclassify(bii) == {"target": "Truecoco Ghana"}
+    verb = {"id": "e", "headline": "Marula Mining Finalizes Acquisition of Rio Ashanti, Enhancing Kinusi Copper Project",
+            "target": "Enhancing Kinusi Copper Project", "buyer": "Marula Mining", "deal_type": "acquisition", "country": "ZM",
+            "announced": "2026-12-01", "sources": [{"url": "https://x", "title": "t"}]}
+    assert (deals.reclassify(verb) or {}).get("target") == "Kinusi Copper Project"

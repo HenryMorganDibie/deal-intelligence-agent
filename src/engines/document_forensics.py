@@ -30,6 +30,7 @@ import os
 import re
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Iterable, Optional
 
@@ -195,6 +196,107 @@ def revision_diff(data: bytes) -> dict:
     return {"status": "figures_changed" if added or removed else "wording_changed", "added": added, "removed": removed}
 
 
+@lru_cache(maxsize=1)
+def _public_roots() -> tuple:
+    """Public root certificates (the certifi bundle), parsed once. Document signers often chain elsewhere, so a
+    signer that is not found here is reported as unverified, not as forged."""
+    try:
+        import certifi
+        from asn1crypto import pem, x509 as asn1_x509
+        return tuple(asn1_x509.Certificate.load(der) for _, _, der in pem.unarmor(Path(certifi.where()).read_bytes(), multiple=True))
+    except Exception:                                           # noqa: BLE001
+        return ()
+
+
+def verify_signatures(data: bytes, max_bytes: int = 25_000_000, max_signatures: int = 5) -> dict:
+    """Cryptographic check of the PDF's digital signatures with pyHanko. Never raises.
+
+    For each signature: whether the signed bytes still hash to the signed digest (`intact`), whether anything was
+    added after signing beyond form filling, annotations and long-term-validation data (`modification`), and whether
+    the signer's certificate chains to a public trust anchor (`trusted`). A chain that does not validate is common
+    for document signers and is reported, not treated as tampering: only a broken digest or a content change after
+    signing is evidence of alteration."""
+    try:
+        from pyhanko.pdf_utils.reader import PdfFileReader
+        from pyhanko.sign.validation import validate_pdf_signature
+        from pyhanko_certvalidator import ValidationContext
+    except ImportError:
+        return {"available": False, "status": "unavailable", "note": "The signature validator is not installed."}
+    if len(data) > max_bytes:
+        return {"available": True, "status": "unchecked", "note": "The file is too large to validate here."}
+    try:
+        embedded = list(PdfFileReader(io.BytesIO(data)).embedded_signatures)
+    except Exception as exc:                                    # noqa: BLE001 - a damaged file cannot be read
+        return {"available": True, "status": "unreadable", "note": f"{type(exc).__name__}: {str(exc)[:120]}"}
+    if not embedded:
+        return {"available": True, "status": "none", "signatures": []}
+    roots = _public_roots()
+    out = []
+    import logging
+    quiet = [logging.getLogger(n) for n in ("pyhanko", "pyhanko_certvalidator")]      # they log a traceback per untrusted signer
+    levels = [lg.level for lg in quiet]
+    for lg in quiet:
+        lg.setLevel(logging.CRITICAL)
+    try:
+        out = _validate_embedded(embedded[:max_signatures], roots, validate_pdf_signature, ValidationContext)
+    finally:
+        for lg, lv in zip(quiet, levels):
+            lg.setLevel(lv)
+    return _signature_verdict(out, len(embedded))
+
+
+def _validate_embedded(embedded, roots, validate_pdf_signature, ValidationContext) -> list[dict]:
+    out = []
+    for item in embedded:
+        row: dict = {"field": getattr(item, "field_name", None)}
+        try:
+            context = ValidationContext(trust_roots=list(roots), allow_fetching=False) if roots else ValidationContext(allow_fetching=False)
+            st = validate_pdf_signature(item, signer_validation_context=context)
+            level = getattr(getattr(st, "modification_level", None), "name", None)
+            cover = getattr(getattr(st, "coverage", None), "name", None)
+            cert = getattr(st, "signing_cert", None)
+            signed_on = getattr(st, "signer_reported_dt", None) or getattr(st, "timestamp_validity", None)
+            row.update({"intact": bool(st.intact), "valid": bool(st.valid), "trusted": bool(st.trusted),
+                        "modification": level, "coverage": cover,
+                        "signer": cert.subject.human_friendly if cert is not None else None,
+                        "signed_on": signed_on.isoformat() if hasattr(signed_on, "isoformat") else None})
+        except Exception as exc:                                # noqa: BLE001
+            row.update({"error": f"{type(exc).__name__}: {str(exc)[:120]}"})
+        out.append(row)
+    return out
+
+
+def _signature_verdict(out: list[dict], count: int) -> dict:
+    broken = [r for r in out if r.get("intact") is False or r.get("valid") is False]
+    changed = [r for r in out if r.get("modification") == "OTHER"]
+    unread = [r for r in out if "error" in r]
+    status = ("invalid" if broken else "modified_after_signing" if changed else "unverified" if unread else "valid")
+    return {"available": True, "status": status, "signatures": out, "count": count}
+
+
+def signature_flags(check: dict) -> list[dict]:
+    """The flags a `verify_signatures` result raises."""
+    status = check.get("status")
+    if status == "invalid":
+        return [_flag("pdf.signature_invalid", REVIEW,
+                      "A digital signature does not match the document's content: the file was changed after it was signed.")]
+    if status == "modified_after_signing":
+        return [_flag("pdf.modified_after_signing", REVIEW,
+                      "Content was changed after the document was signed (beyond form filling or annotations).")]
+    if status == "valid":
+        signers = ", ".join(sorted({r["signer"] for r in check.get("signatures", []) if r.get("signer")})[:3]) or "an unnamed signer"
+        trusted = all(r.get("trusted") for r in check.get("signatures", []))
+        return [_flag("pdf.signed", INFO,
+                      f"The signature is intact and the document is unchanged since signing (signer: {signers}). "
+                      + ("The signer's certificate chains to a public trust anchor."
+                         if trusted else "The signer's certificate was not validated against a public trust anchor, so who "
+                                         "signed it is not established."))]
+    if status in ("unavailable", "unreadable", "unverified", "unchecked"):
+        return [_flag("pdf.signed", INFO, "The PDF is digitally signed, but the signature could not be validated here. "
+                                          + (check.get("note") or "Check it in a PDF reader."))]
+    return []
+
+
 def analyze_pdf(data: bytes, claimed_date: Optional[object] = None, now: Optional[datetime] = None,
                 official_host: bool = False) -> dict:
     """Signals from one PDF. `claimed_date` is the date the document is said to have been published;
@@ -250,9 +352,10 @@ def analyze_pdf(data: bytes, claimed_date: Optional[object] = None, now: Optiona
             flags.append(_flag("pdf.appended_revisions", REVIEW,
                                f"{eof - 1} revision(s) were appended after the first save and the earlier version could "
                                "not be compared.", weak=not signed))
-    if signed and eof >= 2:
-        flags.append(_flag("pdf.signed", INFO, "The PDF is digitally signed. The signature's validity is not verified here; "
-                                               "check it in a PDF reader."))
+    if signed:
+        check = verify_signatures(data)
+        details["signature_check"] = {k: v for k, v in check.items() if k != "available"}
+        flags.extend(signature_flags(check))
 
     structure = _STREAM_BODY.sub(b"stream\nendstream", data)         # markers inside compressed bytes are noise
     if re.search(rb"/JavaScript|/JS\b", structure):
@@ -346,6 +449,54 @@ def error_level(img, quality: int = 90, tile: int = 32) -> dict:
             "max": round(top_score, 2), "ratio": round(ratio, 2), "hotspot": list(top_box)}
 
 
+def copy_move(img, max_side: int = 1000, ratio: float = 0.6, min_inliers: int = 12, min_separation: float = 0.08) -> dict:
+    """Copy-move check: does one region of the picture reappear elsewhere in it? Local features are matched against
+    the same image, matches between points that sit far apart are kept, and a coherent shift, rotation or scale
+    shared by many of them is reported. Uses OpenCV when installed and never raises.
+
+    Repetitive subjects (tiles, text lines, fences, logos) match themselves legitimately, so a hit is a note for a
+    reviewer to look at, not a finding."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return {"available": False, "usable": False, "note": "The image matcher is not installed."}
+    try:
+        gray = np.asarray(img.convert("L"))
+        scale = min(1.0, max_side / max(gray.shape))
+        if scale < 1.0:
+            gray = cv2.resize(gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
+        if min(gray.shape) < 64:
+            return {"available": True, "usable": False, "note": "The image is too small."}
+        sift = cv2.SIFT_create(nfeatures=4000)
+        keypoints, desc = sift.detectAndCompute(gray, None)
+        if desc is None or len(keypoints) < 40:
+            return {"available": True, "usable": False, "note": "Too few distinctive features."}
+        knn = cv2.BFMatcher(cv2.NORM_L2).knnMatch(desc, desc, k=4)
+        sep = min_separation * max(gray.shape)
+        src, dst = [], []
+        for i, row in enumerate(knn):
+            others = [m for m in row if m.trainIdx != i]
+            if len(others) < 2 or others[0].distance >= ratio * others[1].distance:
+                continue
+            a, b = keypoints[i].pt, keypoints[others[0].trainIdx].pt
+            if (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 >= sep ** 2:
+                src.append(a)
+                dst.append(b)
+        if len(src) < min_inliers:
+            return {"available": True, "usable": True, "pairs": len(src), "inliers": 0}
+        src_a, dst_a = np.float32(src), np.float32(dst)
+        _, mask = cv2.estimateAffinePartial2D(src_a, dst_a, method=cv2.RANSAC, ransacReprojThreshold=3.0)
+        inliers = int(mask.sum()) if mask is not None else 0
+        # Matches in both directions describe one copied region; count each source point once.
+        picked = src_a[mask.ravel().astype(bool)] if mask is not None and inliers else np.empty((0, 2), np.float32)
+        extent = float(np.ptp(picked, axis=0).max()) / max(gray.shape) if len(picked) else 0.0
+        return {"available": True, "usable": True, "pairs": len(src), "inliers": inliers, "extent": round(extent, 3),
+                "found": inliers >= min_inliers and extent >= 0.05}
+    except Exception as exc:                                    # noqa: BLE001
+        return {"available": True, "usable": False, "note": f"{type(exc).__name__}: {str(exc)[:100]}"}
+
+
 def analyze_image(data: bytes, claimed_date: Optional[object] = None) -> dict:
     """Signals from one raster image: editing tags and timestamps, stripped metadata, error level analysis and
     any AI generation the file declares."""
@@ -399,6 +550,14 @@ def analyze_image(data: bytes, claimed_date: Optional[object] = None) -> dict:
                                "or that it was heavily re-saved. This test cannot separate the two reliably; it is a note, not a finding."))
     else:
         details["error_level"] = {"usable": False, "reason": "error level analysis applies to JPEG"}
+    if img.width * img.height <= MAX_PIXELS // 4:
+        match = copy_move(img)
+        details["copy_move"] = match
+        if match.get("found"):
+            flags.append(_flag("image.copy_move", INFO,
+                               f"{match['inliers']} features in one region match another region of the same image "
+                               "with a consistent shift. A region may have been duplicated, but repeated patterns "
+                               "(tiles, text, fences) match themselves legitimately. It is a note, not a finding."))
     return {"flags": flags, "details": details}
 
 

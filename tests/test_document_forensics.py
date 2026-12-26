@@ -512,3 +512,92 @@ def test_trust_list_refresh_accepts_real_certificates_and_rejects_damaged_ones()
     assert len(refresh.parse(df.TRUST_ANCHORS_FILE.read_text())) >= refresh.MIN_CERTS
     with pytest.raises(Exception):
         refresh.parse("-----BEGIN CERTIFICATE-----\nnotacertificate\n-----END CERTIFICATE-----")
+
+
+# ------------------------------------------------------------------------------------ digital signatures
+
+def _signed_pdf(text: str = "Revenue 100 million") -> bytes:
+    """A PDF signed with a throwaway self-signed certificate, for exercising the validator."""
+    import datetime as _dt
+    import tempfile
+    pytest.importorskip("pyhanko")
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cryptography.x509.oid import NameOID
+    from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
+    from pyhanko.sign import signers
+    from pyhanko.sign.signers.pdf_signer import PdfSignatureMetadata, PdfSigner
+    from reportlab.pdfgen import canvas
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pageCompression=0)
+    c.drawString(72, 720, text)
+    c.showPage()
+    c.save()
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Test Issuer")])
+    now = _dt.datetime.now(_dt.timezone.utc)
+    cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key()).serial_number(1)
+            .not_valid_before(now - _dt.timedelta(days=1)).not_valid_after(now + _dt.timedelta(days=30))
+            .add_extension(x509.BasicConstraints(ca=True, path_length=None), True).sign(key, hashes.SHA256()))
+    with tempfile.TemporaryDirectory() as tmp:
+        kp, cp = Path(tmp) / "k.pem", Path(tmp) / "c.pem"
+        kp.write_bytes(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+        cp.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+        signer = signers.SimpleSigner.load(str(kp), str(cp), key_passphrase=None)
+        out = PdfSigner(PdfSignatureMetadata(field_name="Sig1"), signer=signer).sign_pdf(IncrementalPdfFileWriter(io.BytesIO(buf.getvalue())))
+    return out.getvalue()
+
+
+def test_an_unaltered_signed_pdf_is_reported_intact_but_not_trusted():
+    check = df.verify_signatures(_signed_pdf())
+    assert check["status"] == "valid" and check["signatures"][0]["intact"] is True
+    assert check["signatures"][0]["trusted"] is False                 # a self-signed certificate is not a public anchor
+    flags = {f["id"]: f for f in df.analyze_pdf(_signed_pdf())["flags"]}
+    assert flags["pdf.signed"]["severity"] == "info" and "not established" in flags["pdf.signed"]["detail"]
+
+
+def test_a_changed_byte_after_signing_breaks_the_signature():
+    signed = _signed_pdf()
+    assert b"100 million" in signed
+    tampered = signed.replace(b"100 million", b"900 million", 1)
+    assert df.verify_signatures(tampered)["status"] == "invalid"
+    ids = {f["id"]: f for f in df.analyze_pdf(tampered)["flags"]}
+    assert ids["pdf.signature_invalid"]["severity"] == "review" and not ids["pdf.signature_invalid"].get("weak")
+
+
+def test_content_appended_after_signing_is_reported():
+    pytest.importorskip("pyhanko")
+    from pyhanko.pdf_utils import generic
+    from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
+    writer = IncrementalPdfFileWriter(io.BytesIO(_signed_pdf()))
+    writer.root["/Extra"] = generic.TextStringObject("changed")
+    writer.update_root()
+    out = io.BytesIO()
+    writer.write(out)
+    assert df.verify_signatures(out.getvalue())["status"] == "modified_after_signing"
+
+
+def test_unsigned_and_damaged_files_do_not_raise():
+    assert df.verify_signatures(_pdf())["status"] == "none"
+    pytest.importorskip("pyhanko")
+    assert df.verify_signatures(_signed_pdf()[:-40])["status"] in ("unreadable", "unverified", "invalid")
+    assert df.verify_signatures(b"not a pdf")["status"] == "unreadable"
+
+
+def test_the_pdf_benchmark_escalates_known_tampering_and_never_flags_authentic_files():
+    import importlib.util
+    import pathlib
+    import random
+    spec = importlib.util.spec_from_file_location(
+        "forensics_benchmark", pathlib.Path(__file__).resolve().parents[1] / "scripts" / "forensics_benchmark.py")
+    fb = importlib.util.module_from_spec(spec)
+    import sys
+    sys.modules["forensics_benchmark"] = fb
+    spec.loader.exec_module(fb)
+    result = fb.run(fb.pdf_cases(2, random.Random(7)))
+    rows = {r["technique"]: r for r in result["rows"] if r["group"] == "pdf"}
+    assert rows["authentic"]["escalated"] == 0 and rows["authentic"]["noted"] == 0
+    for technique in ("figure_edited_in_new_revision", "signed_then_content_altered", "signed_then_revision_appended",
+                      "javascript_injected", "creation_date_in_future"):
+        assert rows[technique]["escalated"] == rows[technique]["n"], technique
