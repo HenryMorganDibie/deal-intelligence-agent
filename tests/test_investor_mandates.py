@@ -155,9 +155,12 @@ def test_founder_programme_checks_classify_pages_and_flag_reviews():
     assert gone["state"] == "reverify"
 
 
-def test_founder_programmes_endpoint_orders_entries_due_a_recheck_last():
+def test_founder_programmes_endpoint_orders_entries_due_a_recheck_last(tmp_path, monkeypatch):
+    from src.engines import founder_programme_checks as checks
     from src.engines import founder_programmes as fp
 
+    # Freshness here is by age alone: the live page-check file records real page changes and must not leak into the test.
+    monkeypatch.setattr(checks, "_PATH", tmp_path / "checks.json")
     rows = fp.all_with_review("2027-06-01")                 # every entry is more than 60 days old
     assert rows and all(r["review"]["state"] == "reverify" for r in rows)
     assert all(r["review"]["state"] == "current" for r in fp.all_with_review("2026-12-23"))
