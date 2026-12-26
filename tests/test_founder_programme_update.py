@@ -132,7 +132,11 @@ def test_a_page_that_disappears_removes_the_entry_at_once(stores):
     assert s["dropped"] == ["Sahel Growth Accelerator"] and fp.load_auto()["added"] == []
 
 
-def test_a_curated_entry_that_is_due_is_refreshed_from_its_page_and_keeps_its_earlier_wording(stores):
+def test_a_curated_entry_that_is_due_is_refreshed_from_its_page_and_keeps_its_earlier_wording(stores, monkeypatch):
+    real = fp._load()
+    short = {**real[0], "offer_text": "Selected startups receive a grant of $25,000 to $50,000 and mentoring."}
+    monkeypatch.setattr(fp, "_load", lambda: (short, *real[1:]))
+    monkeypatch.setattr(fp, "_PROGRAMMES", fp._merge())
     curated = fp.curated_programmes()[0]
     state = {curated["url"]: {"status": "ok", "baseline": "x", "fingerprint": "y", "changed_on": "2027-01-01", "last_ok": "2027-01-01"}}
     checks.save(state)
@@ -167,3 +171,48 @@ def test_a_programme_whose_title_runs_the_word_together_is_still_an_accelerator(
     html = GOOD.replace("Sahel Growth Accelerator", "GETAccelerated Cohort 5: DeepTech for Impact")
     read = reader.read_programme(html, "https://sahel-labs.org/getaccelerated", "2026-12-26")
     assert read["ok"] and read["entry"]["kind"] == "accelerator"
+
+
+@pytest.mark.parametrize("name,listing", [
+    ("8 Grants Open for African Entrepreneurs and Small Businesses in 2026", True),
+    ("Top Funding Opportunities for African Founders", True),
+    ("Startup grants in Africa (pan-African) (2026)", True),
+    ("How to apply for the Tony Elumelu grant", True),
+    ("Tony Elumelu Foundation Entrepreneurship Programme", False),
+    ("Anzisha Prize", False), ("GETAccelerated Cohort 5: DeepTech for Impact", False),
+    ("Google for Startups Accelerator: Africa", False), ("Orange Corners Innovation Fund (OCIF)", False),
+])
+def test_roundup_titles_are_not_programmes(name, listing):
+    assert reader.looks_like_listing(name) is listing
+
+
+def test_a_roundup_page_makes_no_entry_and_an_existing_one_is_removed_without_a_fetch(stores):
+    html = GOOD.replace("Sahel Growth Accelerator", "Top Funding Opportunities for African Founders")
+    read = reader.read_programme(html, "https://blog-site.org/top", "2026-12-26")
+    assert not read["ok"] and reader.LISTING_REASON in read["reasons"]
+    entry = reader.read_programme(GOOD, "https://sahel-labs.org/a", "2026-12-26")["entry"]
+    fp.save_auto({"added": [{**entry, "name": "8 Grants Open for African Entrepreneurs in 2026"}, entry],
+                  "dropped": [], "misses": {}, "refreshed": {}})
+    auto = fp.load_auto()
+    out = update.prune(auto, "2027-01-02")
+    assert out["dropped"] == ["8 Grants Open for African Entrepreneurs in 2026"]
+    assert [e["name"] for e in auto["added"]] == ["Sahel Growth Accelerator"] and "list or an article" in auto["dropped"][0]["reason"]
+
+
+def test_a_thinner_machine_read_never_replaces_reviewed_wording(stores):
+    reviewed = "A multi-year fellowship with milestone-based funding, coaching and a peer network, plus $40 000 USD worth of prizes."
+    assert update.refresh_is_safe(reviewed, reviewed + " Applications open yearly.")
+    assert not update.refresh_is_safe(reviewed, "$40 000 USD worth of prizes.")                  # too thin
+    assert not update.refresh_is_safe(reviewed, "A multi-year fellowship with milestone-based funding, coaching and a peer network.")  # a figure lost
+    auto = {"added": [], "dropped": [], "misses": {},
+            "refreshed": {"X": {"previous": {"offer_text": reviewed}, "offer_text": "$40 000 USD worth of prizes."}}}
+    assert update.prune(auto, "2027-01-02")["reverted"] == ["X"] and auto["refreshed"] == {}
+
+
+def test_a_due_entry_whose_page_gives_a_thinner_read_stays_flagged_with_its_reviewed_wording(stores):
+    curated = fp.curated_programmes()[0]
+    checks.save({curated["url"]: {"status": "ok", "baseline": "x", "fingerprint": "y", "changed_on": "2027-01-01", "last_ok": "2027-01-01"}})
+    html = GOOD.replace("Sahel Growth Accelerator", curated["name"] + " Accelerator")
+    s = update.run(fetcher({curated["url"]: (200, html)}), None, "2027-03-01")
+    assert s["refreshed"] == [] and curated["name"] not in fp.load_auto()["refreshed"]
+    assert checks.load()[curated["url"]].get("changed_on") == "2027-01-01"                 # still flagged for re-verification

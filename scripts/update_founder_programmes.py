@@ -52,14 +52,14 @@ def main() -> int:
             print("Discovery is off: " + ("no TAVILY_API_KEY." if not key else "disabled for this run."))
         summary = update.run(fetch, search if discover else None, today, max_new=args.max_new)
 
-    for label in ("refreshed", "updated", "dropped", "added"):
+    for label in ("refreshed", "reverted", "updated", "dropped", "added"):
         for name in summary.get(label, []):
             print(f"{label}: {name}")
     out = os.environ.get("GITHUB_STEP_SUMMARY")
     if out:
         with open(out, "a", encoding="utf-8") as handle:
             handle.write("### Founder programmes, automatic update\n\n")
-            for label in ("refreshed", "updated", "dropped", "added"):
+            for label in ("refreshed", "reverted", "updated", "dropped", "added"):
                 handle.write(f"- {label}: {', '.join(summary.get(label, [])) or 'none'}\n")
     return 0
 

@@ -78,6 +78,38 @@ def _read(fetch: Fetch, url: str) -> tuple[dict, str]:
     return checks.classify(url, got.get("status"), got.get("final_url"), html), html
 
 
+_FIGURE = re.compile(r"(?:us\$|[$\u20ac\u00a3\u20a6])\s?\d[\d,. ]*\d|\d[\d,. ]*\d\s?(?:usd|eur|ngn|%)", re.I)
+
+
+def _figures(text: str) -> set[str]:
+    return {re.sub(r"[\s,]", "", m.group(0)).lower() for m in _FIGURE.finditer(text or "")}
+
+
+def refresh_is_safe(previous: str, new: str) -> bool:
+    """A machine re-read may replace reviewed wording only when it is no thinner: every figure in the reviewed text is
+    still there and the new text is at least 70% as long. Otherwise the entry stays flagged for re-verification."""
+    return _figures(previous) <= _figures(new) and len(new) >= 0.7 * len(previous)
+
+
+def prune(auto: dict, today: str) -> dict[str, list[str]]:
+    """Remove what the current rules would not accept: added entries named like a roundup, and refreshed wording that is
+    thinner than the reviewed text it replaced. Needs no network."""
+    out: dict[str, list[str]] = {"dropped": [], "reverted": []}
+    kept = []
+    for entry in auto["added"]:
+        if reader.looks_like_listing(entry["name"]):
+            _drop(auto, entry, reader.LISTING_REASON, today)
+            out["dropped"].append(entry["name"])
+        else:
+            kept.append(entry)
+    auto["added"] = kept
+    for name, over in list(auto["refreshed"].items()):
+        if not refresh_is_safe((over.get("previous") or {}).get("offer_text", ""), over.get("offer_text", "")):
+            del auto["refreshed"][name]
+            out["reverted"].append(name)
+    return out
+
+
 def _drop(auto: dict, entry: dict, reason: str, today: str) -> None:
     auto["dropped"] = [*auto["dropped"], {"name": entry["name"], "url": entry["url"], "reason": reason, "on": today}][-KEEP_DROPPED:]
     auto["misses"].pop(entry["name"], None)
@@ -99,6 +131,9 @@ def refresh_curated(auto: dict, stored: dict, fetch: Fetch, today: str) -> list[
         if not read["ok"]:
             continue
         entry = read["entry"]
+        reviewed = (auto["refreshed"].get(programme["name"]) or {}).get("previous") or programme
+        if not refresh_is_safe(reviewed.get("offer_text", ""), entry["offer_text"]):
+            continue                                       # a thinner read never replaces reviewed wording
         previous = (auto["refreshed"].get(programme["name"]) or {}).get("previous") or {
             k: programme.get(k) for k in ("offer_text", "who_can_apply", "equity_taken", "route", "note", "evidence_note", "checked_on")}
         auto["refreshed"][programme["name"]] = {
@@ -192,8 +227,10 @@ def run(fetch: Fetch, search: Optional[Search], today: str, *, max_new: int = MA
     """One weekly pass. Saves the automatic entries and the page checks, and returns what changed."""
     auto = founder_programmes.load_auto()
     stored = checks.load()
-    summary: dict = {"refreshed": refresh_curated(auto, stored, fetch, today)}
+    pruned = prune(auto, today)
+    summary: dict = {"refreshed": refresh_curated(auto, stored, fetch, today), "reverted": pruned["reverted"]}
     summary.update(maintain_added(auto, stored, fetch, today))
+    summary["dropped"] = [*pruned["dropped"], *summary["dropped"]]
     summary["added"] = discover(auto, stored, fetch, search, today, max_new=max_new) if search else []
     founder_programmes.save_auto(auto)
     checks.save(stored)

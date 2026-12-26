@@ -133,6 +133,18 @@ def _kind(title: str, text: str) -> Optional[str]:
     return best if counts[best] >= 4 else None
 
 
+_LISTING = re.compile(r"(?i)^\s*\d+\s|\b(?:top|best)\s+\d*\s*\w*\s*(?:funding|grants?|accelerators?|programmes?|programs?|opportunit)|opportunities|"
+                      r"\blist of\b|\bgrants?\s+(?:open|in|for)\b.*\b20\d\d\b|\bhow to\b|\bguide\b|\bround-?up\b|\bwhere to\b|"
+                      r"\bstartup grants in\b")
+LISTING_REASON = "The page reads as a list or an article, not one programme's own page."
+
+
+def looks_like_listing(name: str) -> bool:
+    """A title such as "8 Grants Open for African Entrepreneurs" or "Top Funding Opportunities" names a roundup, not a
+    programme. Official programme pages are named after the programme."""
+    return bool(_LISTING.search(name or ""))
+
+
 def _name(page: _Page, host: str) -> str:
     raw = (page.h1 or page.title).strip()
     first = re.split(r"\s+[|\u2013\u2014]\s+|\s+-\s+", raw)[0].strip() if raw else ""
@@ -158,6 +170,8 @@ def read_programme(html: str, url: str, today: str) -> dict:
     name = _name(page, host)
     if not name:
         reasons.append("The page has no usable programme name.")
+    elif looks_like_listing(name) or looks_like_listing(page.title):
+        reasons.append(LISTING_REASON)
     africa = len(_AFRICA.findall(f"{page.title} {page.h1} {page.description} {text}"))
     if africa < 3:
         reasons.append("The page does not name Africa clearly.")
