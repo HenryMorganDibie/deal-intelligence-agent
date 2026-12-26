@@ -4,8 +4,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "b22c49801ba0e351",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://africa.antler.co/nigeria": {
@@ -13,8 +13,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "40119de9091b34fd",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://africabusinessheroes.org/en/the-prize/faq": {
@@ -22,8 +22,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "7690609e0a211902",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://africabusinessheroes.org/en/the-prize/overview": {
@@ -31,8 +31,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "1c2744f48ca2af31",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://africaprize.raeng.org.uk/about-the-prize/how-to-apply/": {
@@ -40,28 +40,40 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "7eb53890a5c45270",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://anzisha.org/about-us/": {
-    "http_status": null,
-    "last_read": "2026-12-23",
-    "status": "unreachable"
+    "baseline": "90de3ede3d49bc5d",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "90de3ede3d49bc5d",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
   },
   "https://anzisha.org/apply/": {
-    "http_status": null,
-    "last_read": "2026-12-23",
-    "status": "unreachable"
+    "baseline": "d33a398857de0359",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "d33a398857de0359",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
   },
   "https://anzisha.org/fellowship/": {
-    "http_status": null,
-    "last_read": "2026-12-23",
-    "status": "unreachable"
+    "baseline": "9438659eed3e649d",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "9438659eed3e649d",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
   },
   "https://awief.org/": {
     "http_status": 200,
-    "last_read": "2026-12-23",
+    "last_read": "2026-12-26",
     "status": "blocked"
   },
   "https://cchub.africa/startups/": {
@@ -69,13 +81,13 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "02c2d7c126ffab96",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://ecobankfintechchallenge.com/": {
     "http_status": null,
-    "last_read": "2026-12-23",
+    "last_read": "2026-12-26",
     "status": "unreachable"
   },
   "https://engageforchange.orange.com/programs/151c2dba-5cd9-4f3e-844e-99f35e8c2cac": {
@@ -83,8 +95,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "87213235bd0b2b08",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://english.rvo.nl/subsidies-financing/ocif": {
@@ -92,8 +104,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "ba936d2963a3db44",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://fellowship.acumenacademy.org/east-africa": {
@@ -101,8 +113,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "cedbdd687360c82e",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://gca.org/youthadaptchallenge/": {
@@ -110,13 +122,13 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "2cdcee104a921ddd",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://gogettaz.africa/": {
     "http_status": null,
-    "last_read": "2026-12-23",
+    "last_read": "2026-12-26",
     "status": "unreachable"
   },
   "https://halcyonaccelerator.org/programs/africa-food-climate-fellowship-2026/": {
@@ -124,8 +136,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "e9c9f650679352d7",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://meltwater.org/2025/07/03/applications-open-for-the-mest-ai-startup-program/": {
@@ -133,8 +145,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "a1856ca3d0576953",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://raeng.org.uk/africaprize": {
@@ -142,8 +154,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "d672b87795970b9a",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://raeng.org.uk/news/the-2027-africa-prize-for-engineering-innovation-calls-for-applications-across-sub-saharan-africa/": {
@@ -151,13 +163,13 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "15c04a681ef48b40",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://smartafrica.org/innovate-africa-challenge/about-the-innovate-africa-challenge/": {
     "http_status": null,
-    "last_read": "2026-12-23",
+    "last_read": "2026-12-26",
     "status": "unreachable"
   },
   "https://startup.google.com/programs/accelerator/africa/": {
@@ -165,8 +177,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "61106dcc560c210b",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://startupbootcamp.org/accelerator/afritech": {
@@ -174,8 +186,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "372f5c2b91d6d501",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://startupper.totalenergies.com/en": {
@@ -183,8 +195,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "1fd0ff3261ae91b4",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://villgroafrica.org/innovators/innovators-business-incubation-program/": {
@@ -192,8 +204,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "a38c586b2a956f53",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.aecfafrica.org/competitions": {
@@ -201,31 +213,36 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "d7d11e714b2bd8b6",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.africaninnovation.org/": {
     "baseline": "02eb7404f81dd2c1",
     "baseline_on": "2026-12-23",
-    "fingerprint": "02eb7404f81dd2c1",
+    "changed_on": "2026-12-26",
+    "fingerprint": "798ff064389bc5f6",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.anzisha.org/": {
-    "http_status": null,
-    "last_read": "2026-12-23",
-    "status": "unreachable"
+    "baseline": "12793562295128ab",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "12793562295128ab",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
   },
   "https://www.foundersfactory.africa/build": {
     "baseline": "71665db8221bc481",
     "baseline_on": "2026-12-23",
     "fingerprint": "71665db8221bc481",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.lionessesofafrica.com/tech-foundher-africa-challenge": {
@@ -233,8 +250,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "6d44570a26d053b3",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.oceanhub.africa/acceleration-program-2026-27/": {
@@ -242,22 +259,23 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "91508416d8eeb0c3",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.orangecorners.com/more-than-incubation/orange-corners-innovation-fund-ocif/": {
     "baseline": "94eacf3d37cd5864",
     "baseline_on": "2026-12-23",
-    "fingerprint": "94eacf3d37cd5864",
+    "changed_on": "2026-12-26",
+    "fingerprint": "2bc083420ac48dd1",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.prosus.com/news-insights/2025/naspers-and-prosus-announce-tech-foundher-africa-challenge": {
     "http_status": 403,
-    "last_read": "2026-12-23",
+    "last_read": "2026-12-26",
     "status": "blocked"
   },
   "https://www.thecatalystfund.com/": {
@@ -265,8 +283,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "fc52eb595de3732f",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   },
   "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme": {
@@ -274,8 +292,8 @@
     "baseline_on": "2026-12-23",
     "fingerprint": "08fe07fb6b68143a",
     "http_status": 200,
-    "last_ok": "2026-12-23",
-    "last_read": "2026-12-23",
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
     "status": "ok"
   }
 }
