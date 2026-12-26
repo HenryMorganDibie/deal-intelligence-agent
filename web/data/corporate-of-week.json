@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T15:40:19.261228+00:00",
+  "updated_at": "2026-12-26T21:53:36.356199+00:00",
   "current": {
     "company": "Tetracore Energy Group",
     "company_url": "/companies?name=Tetracore%20Energy%20Group",
@@ -32,7 +32,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-12-19",
     "period_end": "2026-12-25",
-    "selected_at": "2026-12-26T15:40:19.257477+00:00",
+    "selected_at": "2026-12-26T21:53:36.351822+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -66,7 +66,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-19",
         "period_end": "2026-12-25",
-        "selected_at": "2026-12-26T15:40:19.257477+00:00",
+        "selected_at": "2026-12-26T21:53:36.351822+00:00",
         "selection_version": 6
       },
       {
@@ -100,7 +100,41 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-19",
         "period_end": "2026-12-25",
-        "selected_at": "2026-12-26T15:40:19.257477+00:00",
+        "selected_at": "2026-12-26T21:53:36.351822+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Eqdom",
+        "company_url": "/companies?name=Eqdom",
+        "headline": "Eqdom: Rkia Bensaid nommée directrice générale à compter du 1er janvier 2027",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "MA",
+        "sector": null,
+        "announced": "2026-12-25",
+        "score": 48.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Consonews",
+            "title": "Eqdom: Rkia Bensaid nommée directrice générale à compter du 1er janvier 2027",
+            "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOX0kxVzZVOXE0djQ4Vm44ZWhUcGtkVDkzb25Ia3VwaDNFNGkzeF93UlBGVXZ0eUpod2lrTzNtcFdDb1lnMW5qTEROZk1UMWZ6ZW9NeDJfRFU1OWVVbnNzc25kOWVsS24wS1ZXNDlseEgzQnlrR1BSbThjMzNRVHcwaW8weDZWNDdvVF9uSVJRVnVQTjYyeTFVbE9rOEIwbEhzSG9kUFNvZWxpQWlGUTVJMkNadFgxeWhkbGtXV9IBxAFBVV95cUxPU2MzTTJvaXpkQWhNc1NVMzNycVFZXy1xcndlNUtlcVhTRnQ3SlRqdnlRNDBsQl81NXlhNzBqNFNIYURHV0RtZ2xGTlN3emh5YXhKVW1VN2U1cmVLVWhSeGloRmJiQ1huOVZ4ZVRQOU84aWZQc0hNNkxScHZ1U3RwMHRSSDZZcUsyU2RpMUgxQmNBaFE4cVZFeXhPaEJJd2k5NGxnV25CczBXWWVOV1RNa1ZYVHhyRUJaMXFHUFdRT2VDQzZ0?oc=5",
+            "date": "2026-12-25",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-19",
+        "period_end": "2026-12-25",
+        "selected_at": "2026-12-26T21:53:36.351822+00:00",
         "selection_version": 6
       },
       {
@@ -134,7 +168,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-19",
         "period_end": "2026-12-25",
-        "selected_at": "2026-12-26T15:40:19.257477+00:00",
+        "selected_at": "2026-12-26T21:53:36.351822+00:00",
         "selection_version": 6
       },
       {
@@ -168,45 +202,20 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-19",
         "period_end": "2026-12-25",
-        "selected_at": "2026-12-26T15:40:19.257477+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Dangote Cement",
-        "company_url": "/companies?name=Dangote%20Cement",
-        "headline": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
-        "deal_type": "insider_activity",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": "manufacturing",
-        "announced": "2026-12-23",
-        "score": 54.64,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.85",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "BusinessDay Nigeria",
-            "title": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
-            "url": "https://businessday.ng/markets/article/dangote-cement-director-buys-n1-07bn-shares-amid-strong-ytd-rally/",
-            "date": "2026-12-23",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-19",
-        "period_end": "2026-12-25",
-        "selected_at": "2026-12-26T15:40:19.257477+00:00",
+        "selected_at": "2026-12-26T21:53:36.351822+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
+      {
+        "company": "Dangote Cement",
+        "score": 54.64,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
       {
         "company": "Guinness Nigeria",
         "score": 52.24,
@@ -222,15 +231,6 @@
         "reasons": [
           "Corporate signal: regulatory action",
           "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Metals One PLC",
-        "score": 47.29,
-        "reasons": [
-          "Corporate signal: distressed asset",
-          "Event rule confidence: 0.90",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -13895,7 +13895,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-12-19",
       "period_end": "2026-12-25",
-      "selected_at": "2026-12-26T15:40:19.257477+00:00",
+      "selected_at": "2026-12-26T21:53:36.351822+00:00",
       "selection_version": 6,
       "companies": [
         {
@@ -13929,7 +13929,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-19",
           "period_end": "2026-12-25",
-          "selected_at": "2026-12-26T15:40:19.257477+00:00",
+          "selected_at": "2026-12-26T21:53:36.351822+00:00",
           "selection_version": 6
         },
         {
@@ -13963,7 +13963,41 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-19",
           "period_end": "2026-12-25",
-          "selected_at": "2026-12-26T15:40:19.257477+00:00",
+          "selected_at": "2026-12-26T21:53:36.351822+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Eqdom",
+          "company_url": "/companies?name=Eqdom",
+          "headline": "Eqdom: Rkia Bensaid nommée directrice générale à compter du 1er janvier 2027",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": null,
+          "announced": "2026-12-25",
+          "score": 48.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Consonews",
+              "title": "Eqdom: Rkia Bensaid nommée directrice générale à compter du 1er janvier 2027",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOX0kxVzZVOXE0djQ4Vm44ZWhUcGtkVDkzb25Ia3VwaDNFNGkzeF93UlBGVXZ0eUpod2lrTzNtcFdDb1lnMW5qTEROZk1UMWZ6ZW9NeDJfRFU1OWVVbnNzc25kOWVsS24wS1ZXNDlseEgzQnlrR1BSbThjMzNRVHcwaW8weDZWNDdvVF9uSVJRVnVQTjYyeTFVbE9rOEIwbEhzSG9kUFNvZWxpQWlGUTVJMkNadFgxeWhkbGtXV9IBxAFBVV95cUxPU2MzTTJvaXpkQWhNc1NVMzNycVFZXy1xcndlNUtlcVhTRnQ3SlRqdnlRNDBsQl81NXlhNzBqNFNIYURHV0RtZ2xGTlN3emh5YXhKVW1VN2U1cmVLVWhSeGloRmJiQ1huOVZ4ZVRQOU84aWZQc0hNNkxScHZ1U3RwMHRSSDZZcUsyU2RpMUgxQmNBaFE4cVZFeXhPaEJJd2k5NGxnV25CczBXWWVOV1RNa1ZYVHhyRUJaMXFHUFdRT2VDQzZ0?oc=5",
+              "date": "2026-12-25",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-19",
+          "period_end": "2026-12-25",
+          "selected_at": "2026-12-26T21:53:36.351822+00:00",
           "selection_version": 6
         },
         {
@@ -13997,7 +14031,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-19",
           "period_end": "2026-12-25",
-          "selected_at": "2026-12-26T15:40:19.257477+00:00",
+          "selected_at": "2026-12-26T21:53:36.351822+00:00",
           "selection_version": 6
         },
         {
@@ -14031,45 +14065,20 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-19",
           "period_end": "2026-12-25",
-          "selected_at": "2026-12-26T15:40:19.257477+00:00",
-          "selection_version": 6
-        },
-        {
-          "company": "Dangote Cement",
-          "company_url": "/companies?name=Dangote%20Cement",
-          "headline": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
-          "deal_type": "insider_activity",
-          "amount_usd": null,
-          "country": "NG",
-          "sector": "manufacturing",
-          "announced": "2026-12-23",
-          "score": 54.64,
-          "independent_stories": 1,
-          "transaction_records": 0,
-          "related_events": 1,
-          "reasons": [
-            "Corporate signal: insider activity",
-            "Event rule confidence: 0.85",
-            "1 distinct source-linked corporate event(s) found in the period",
-            "Selected from corporate-event monitoring, not the transaction headline feed"
-          ],
-          "sources": [
-            {
-              "publisher": "BusinessDay Nigeria",
-              "title": "Dangote Cement director buys N1.07bn shares amid strong YtD rally",
-              "url": "https://businessday.ng/markets/article/dangote-cement-director-buys-n1-07bn-shares-amid-strong-ytd-rally/",
-              "date": "2026-12-23",
-              "kind": "corporate_event"
-            }
-          ],
-          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-          "period_start": "2026-12-19",
-          "period_end": "2026-12-25",
-          "selected_at": "2026-12-26T15:40:19.257477+00:00",
+          "selected_at": "2026-12-26T21:53:36.351822+00:00",
           "selection_version": 6
         }
       ],
       "runner_ups": [
+        {
+          "company": "Dangote Cement",
+          "score": 54.64,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
         {
           "company": "Guinness Nigeria",
           "score": 52.24,
@@ -14085,15 +14094,6 @@
           "reasons": [
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.93",
-            "1 distinct source-linked corporate event(s) found in the period"
-          ]
-        },
-        {
-          "company": "Metals One PLC",
-          "score": 47.29,
-          "reasons": [
-            "Corporate signal: distressed asset",
-            "Event rule confidence: 0.90",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
