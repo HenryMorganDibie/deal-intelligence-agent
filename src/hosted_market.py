@@ -1170,8 +1170,9 @@ async def founder_programmes() -> dict:
     return {"programmes": fp.all_with_review(),
             "note": "Described from each programme's own pages on the date shown. Deadlines and whether a call is "
                     "open are not recorded because they change: check the programme's page before you apply. Each page is read "
-                    "weekly; an entry whose page changed, or that was last reviewed over 60 days ago, is marked as "
-                    "being re-verified."}
+                    "weekly. A programme found or re-read automatically is labelled as such: its wording is copied from the "
+                    "official page and was not reviewed by a person. An entry whose page changed, or that was last "
+                    "reviewed over 60 days ago, is marked as being re-verified until it is re-read."}
 
 
 @router.get("/api/investors/{name}")

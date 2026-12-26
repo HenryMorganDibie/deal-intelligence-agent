@@ -1,0 +1,163 @@
+import json
+
+import pytest
+
+from src.engines import founder_programme_checks as checks
+from src.engines import founder_programme_reader as reader
+from src.engines import founder_programme_update as update
+from src.engines import founder_programmes as fp
+
+GOOD = """<html><head><title>Sahel Growth Accelerator | Sahel Labs</title>
+<meta property="og:site_name" content="Sahel Labs"></head><body><nav>Menu Home About</nav>
+<h1>Sahel Growth Accelerator</h1>
+<p>The Sahel Growth Accelerator is a six month programme for early stage startups founded in Africa.</p>
+<p>Selected startups receive a grant of $25,000 \u2013 $50,000, weekly mentoring and cloud credits worth $10,000.</p>
+<p>The programme is equity-free and does not take any shares in your company.</p>
+<p>Eligible founders must be based in Nigeria, Ghana, Kenya or another African country and run a registered business.</p>
+<p>Applicants must have a working product and at least one paying customer in Africa.</p>
+<p>Apply through the online form on this page. Applications are reviewed by a panel of African investors and operators.</p>
+<p>Past cohorts included startups from Lagos, Nairobi, Accra and Cairo working in fintech, health and climate.</p>
+</body></html>"""
+
+
+def page(**swap):
+    html = GOOD
+    for old, new in swap.items():
+        html = html.replace(old.replace("__", " "), new)
+    return html
+
+
+def test_a_qualifying_page_becomes_an_entry_quoted_from_the_page():
+    read = reader.read_programme(GOOD, "https://sahel-labs.org/accelerator", "2026-12-26")
+    assert read["ok"]
+    e = read["entry"]
+    assert e["name"] == "Sahel Growth Accelerator" and e["kind"] == "accelerator" and e["origin"] == "auto"
+    assert e["run_by"] == "Sahel Labs" and e["equity_taken"] == "no" and e["route"] == "programme_application"
+    assert "grant of $25,000 to $50,000" in e["offer_text"]                    # a dash range is written out, no dash stored
+    assert "Eligible founders must be based in Nigeria" in e["who_can_apply"]
+    assert not any(ch in json.dumps(e, ensure_ascii=False) for ch in ("\u2013", "\u2014"))
+    assert "not reviewed by a person" in e["evidence_note"]
+
+
+@pytest.mark.parametrize("swap,reason", [
+    ({"Africa": "Europe", "African": "European", "Nigeria, Ghana, Kenya": "France, Spain, Italy",
+      "Lagos, Nairobi, Accra and Cairo": "Paris and Rome"}, "does not name Africa"),
+    ({"Apply__through__the__online__form__on__this__page.": "Read more below.", "Applications are reviewed": "Entries are reviewed",
+      "Applicants must have": "Teams with"}, "no way to apply"),
+    ({"Applications are reviewed": "Applications are now closed and were reviewed"}, "closed"),
+    ({"Eligible founders must be based in": "Our teams span", "Applicants must have": "Teams with", "startups from": "teams of",
+      "early stage startups": "early stage teams"}, "no eligibility"),
+])
+def test_a_page_that_misses_a_gate_makes_no_entry(swap, reason):
+    read = reader.read_programme(page(**swap), "https://sahel-labs.org/accelerator", "2026-12-26")
+    assert not read["ok"] and any(reason in r for r in read["reasons"]), read
+
+
+def test_equity_is_only_stated_when_the_page_says_so():
+    taken = page(**{"The programme is equity-free and does not take any shares in your company.": "The programme takes 6% equity in each startup."})
+    assert reader.read_programme(taken, "https://sahel-labs.org/a", "2026-12-26")["entry"]["equity_taken"] == "yes"
+    silent = page(**{"The programme is equity-free and does not take any shares in your company.": "Teams grow quickly here."})
+    assert reader.read_programme(silent, "https://sahel-labs.org/a", "2026-12-26")["entry"]["equity_taken"] == "not_stated"
+
+
+def test_candidates_skip_news_social_dated_articles_known_hosts_and_duplicates():
+    results = [{"url": "https://www.linkedin.com/posts/x"}, {"url": "https://techcabal.com/2026/12/01/grant"},
+               {"url": "https://sahel-labs.org/accelerator"}, {"url": "https://sahel-labs.org/other"},
+               {"url": "https://example.org/blog/post-1"}, {"url": "http://insecure.org/a"}, {"url": "https://known.org/apply"},
+               {"url": "https://fundsforngos.org/grants"}, {"url": "https://real-fund.africa/apply#top"}]
+    assert update.candidate_urls(results, {"known.org"}) == ["https://sahel-labs.org/accelerator", "https://real-fund.africa/apply"]
+
+
+@pytest.fixture
+def stores(tmp_path, monkeypatch):
+    monkeypatch.setattr(fp, "_AUTO_PATH", tmp_path / "auto.json")
+    monkeypatch.setattr(checks, "_PATH", tmp_path / "checks.json")
+    monkeypatch.setattr(checks, "_WATCHLIST", tmp_path / "watch.json")
+    (tmp_path / "watch.json").write_text("[]")
+    return tmp_path
+
+
+def fetcher(pages):
+    def fetch(url):
+        got = pages.get(url)
+        if got is None:
+            return {"status": 404, "final_url": url, "text": ""}
+        return {"status": got[0], "final_url": got[2] if len(got) > 2 else url, "text": got[1]}
+    return fetch
+
+
+def test_discovery_adds_a_qualifying_programme_and_respects_the_weekly_cap(stores):
+    pages = {f"https://site{i}.org/apply": (200, GOOD.replace("Sahel Growth Accelerator", f"Programme {i} Accelerator")) for i in range(5)}
+    search = lambda q: [{"url": u} for u in pages]            # noqa: E731
+    summary = update.run(fetcher(pages), search, "2026-12-26", max_new=3)
+    assert len(summary["added"]) == 3
+    saved = fp.load_auto()
+    assert len(saved["added"]) == 3 and all(e["origin"] == "auto" and e["added_on"] == "2026-12-26" for e in saved["added"])
+    assert all(checks.load().get(e["url"], {}).get("baseline") for e in saved["added"])     # no false "changed" next week
+
+
+def test_discovery_adds_nothing_from_a_page_that_fails_a_gate_or_is_already_listed(stores):
+    bad = page(**{"Africa": "Europe", "African": "European", "Nigeria, Ghana, Kenya": "France, Spain, Italy",
+                  "Lagos, Nairobi, Accra and Cairo": "Paris and Rome"})
+    pages = {"https://europe-only.org/apply": (200, bad), "https://sahel-labs.org/apply": (200, GOOD)}
+    first = update.run(fetcher(pages), lambda q: [{"url": u} for u in pages], "2026-12-26")
+    assert first["added"] == ["Sahel Growth Accelerator"]
+    second = update.run(fetcher(pages), lambda q: [{"url": u} for u in pages], "2027-01-02")
+    assert second["added"] == []                                # its host is listed now, so it is not added twice
+
+
+def test_an_added_programme_is_updated_kept_or_removed_by_what_its_page_does(stores):
+    url = "https://sahel-labs.org/apply"
+    update.run(fetcher({url: (200, GOOD)}), lambda q: [{"url": url}], "2026-12-26")
+    # the page changes its offer: the entry is updated
+    changed = GOOD.replace("$25,000 \u2013 $50,000", "$40,000")
+    s = update.run(fetcher({url: (200, changed)}), None, "2027-01-02")
+    assert s["updated"] == ["Sahel Growth Accelerator"] and "$40,000" in fp.load_auto()["added"][0]["offer_text"]
+    # blocked for a week: kept, counted
+    update.run(fetcher({url: (403, "")}), None, "2027-01-09")
+    assert fp.load_auto()["added"] and fp.load_auto()["misses"]["Sahel Growth Accelerator"]["unreadable"] == 1
+    # the page stops qualifying twice running: removed with the reason
+    closed = GOOD.replace("Applications are reviewed", "Applications are now closed and were reviewed")
+    update.run(fetcher({url: (200, closed)}), None, "2027-01-16")
+    assert fp.load_auto()["added"]
+    s = update.run(fetcher({url: (200, closed)}), None, "2027-01-23")
+    assert s["dropped"] == ["Sahel Growth Accelerator"] and not fp.load_auto()["added"]
+    assert "closed" in fp.load_auto()["dropped"][0]["reason"]
+
+
+def test_a_page_that_disappears_removes_the_entry_at_once(stores):
+    url = "https://sahel-labs.org/apply"
+    update.run(fetcher({url: (200, GOOD)}), lambda q: [{"url": url}], "2026-12-26")
+    s = update.run(fetcher({}), None, "2027-01-02")
+    assert s["dropped"] == ["Sahel Growth Accelerator"] and fp.load_auto()["added"] == []
+
+
+def test_a_curated_entry_that_is_due_is_refreshed_from_its_page_and_keeps_its_earlier_wording(stores):
+    curated = fp.curated_programmes()[0]
+    state = {curated["url"]: {"status": "ok", "baseline": "x", "fingerprint": "y", "changed_on": "2027-01-01", "last_ok": "2027-01-01"}}
+    checks.save(state)
+    html = GOOD.replace("Sahel Growth Accelerator", curated["name"] + " Accelerator")
+    s = update.run(fetcher({curated["url"]: (200, html)}), None, "2027-03-01")
+    assert s["refreshed"][0] == curated["name"]
+    over = fp.load_auto()["refreshed"][curated["name"]]
+    assert over["previous"]["offer_text"] == curated["offer_text"]                  # the reviewed wording is kept
+    assert "grant of $25,000 to $50,000" in over["offer_text"] and "not reviewed by a person" in over["evidence_note"]
+    assert "changed_on" not in checks.load()[curated["url"]]                       # the new text is the baseline now
+    merged = {p["name"]: p for p in fp._merge()}[curated["name"]]
+    assert merged["origin"] == "auto_refreshed" and merged["refreshed_on"] == "2027-03-01" and merged["url"] == curated["url"]
+
+
+def test_a_curated_entry_whose_page_cannot_be_read_is_left_as_reviewed(stores):
+    curated = fp.curated_programmes()[0]
+    checks.save({curated["url"]: {"status": "blocked", "baseline": "x"}})
+    s = update.run(fetcher({curated["url"]: (403, "")}), None, "2027-03-01")
+    assert s["refreshed"] == [] and curated["name"] not in fp.load_auto()["refreshed"]
+
+
+def test_the_directory_merges_valid_automatic_entries_and_ignores_broken_or_duplicate_ones(stores):
+    good = reader.read_programme(GOOD, "https://sahel-labs.org/apply", "2026-12-26")["entry"]
+    broken = {**good, "name": "Broken", "kind": "nonsense"}
+    dup = {**good, "name": fp.curated_programmes()[0]["name"], "url": "https://dup.example.org/x"}
+    fp.save_auto({"added": [good, broken, dup], "dropped": [], "misses": {}, "refreshed": {}})
+    names = [p["name"] for p in fp._merge()]
+    assert "Sahel Growth Accelerator" in names and "Broken" not in names and names.count(dup["name"]) == 1

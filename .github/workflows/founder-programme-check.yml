@@ -4,8 +4,11 @@ name: Founder programme page check
 # read, moved, disappeared or changed its text since it was reviewed. The curated entries are never rewritten; the
 # founder page marks an entry as being re-verified when its page changed or its review is over 60 days old. A failed
 # run means an official page no longer exists. It also retries the watchlist of programmes that could not be read
-# in full when researched (timeouts and 503s only, never a 403 or bot check) and lists any that can now be read, for
-# a person to research.
+# in full when researched (timeouts and 503s only, never a 403 or bot check) and lists any that can now be read.
+# Then scripts/update_founder_programmes.py keeps the directory current with no person in the loop: it re-reads the
+# wording of entries whose page changed, re-reads and prunes the programmes it added earlier, and searches for new
+# programme pages (TAVILY_API_KEY), adding at most three a week, each only when the page itself passes every gate.
+# Everything it writes is labelled as read automatically and none is ever marked as reviewed by a person.
 on:
   push:
     branches:
@@ -13,6 +16,9 @@ on:
     paths:
       - "src/engines/founder_programme_checks.py"
       - "scripts/check_founder_programmes.py"
+      - "scripts/update_founder_programmes.py"
+      - "src/engines/founder_programme_reader.py"
+      - "src/engines/founder_programme_update.py"
       - "src/data/founder_programme_watchlist.json"
       - ".github/workflows/founder-programme-check.yml"
   schedule:
@@ -47,20 +53,25 @@ jobs:
         id: check
         run: python scripts/check_founder_programmes.py
         continue-on-error: true
+      - name: Refresh, maintain and discover programmes
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python scripts/update_founder_programmes.py
+        continue-on-error: true
       - name: Commit the check results
         env:
-          REGENERATE_CMD: python scripts/check_founder_programmes.py
-          REGENERATE_PATHS: src/data/founder_programme_checks.json
+          REGENERATE_CMD: python scripts/check_founder_programmes.py && python scripts/update_founder_programmes.py --no-discovery
+          REGENERATE_PATHS: src/data/founder_programme_checks.json src/data/founder_programmes_auto.json
           COMMIT_MSG: Update founder programme page checks
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/founder_programme_checks.json
+          git add src/data/founder_programme_checks.json src/data/founder_programmes_auto.json
           if git diff --cached --quiet; then
             echo "No page changes."
           else
-            git commit -m "Update founder programme page checks"
+            git commit -m "Update founder programme page checks and automatic entries"
             bash scripts/push_with_retry.sh "${GITHUB_REF_NAME}"
             # A push made with GITHUB_TOKEN starts no other workflow, so ask for the API deploy that serves the new file.
             GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST \
