@@ -9186,22 +9186,6 @@
 }
 },
 "failed_last_run": [
-"KEN",
-"LBR",
-"LBY",
-"LSO",
-"MAR",
-"MDG",
-"MLI",
-"MOZ",
-"MRT",
-"MUS",
-"MWI",
-"NAM",
-"NER",
-"NGA",
-"RWA",
-"SDN",
 "SEN",
 "SLE",
 "SOM",
@@ -9229,6 +9213,6 @@
 "SLE",
 "SOM"
 ],
-"retrieved": "2026-12-23",
+"retrieved": "2026-12-26",
 "source": "UN Comtrade (public API), goods, HS classification, annual, as declared by each reporter"
 }
