@@ -880,7 +880,7 @@ def reclassify(deal: dict) -> Optional[dict]:
         if reviewed:
             return reviewed
         if isinstance(deal.get("target"), str):
-            cleaned = opportunities.clean_subject(deal["target"])
+            cleaned = opportunities.clean_subject(deal["target"], deal.get("soliciting_party"))
             if cleaned != deal["target"]:
                 return {"target": cleaned}
         return None

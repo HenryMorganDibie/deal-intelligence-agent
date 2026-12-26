@@ -120,7 +120,10 @@ def _soliciting_party(title: str, start: int) -> Optional[str]:
 
 
 _PURPOSE_VERBS = (r"build(?:\s+out)?|develop|expand|boost|accelerate|advance|bridge|fund|finance|curb|tackle|turn|revive|"
-                  r"improve|enhance|unlock|attract|upgrade|modernis[ei]|scale\s+up|strengthen|address")
+                  r"improve|enhance|unlock|attract|upgrade|modernis[ei]|scale\s+up|strengthen|address|fix|solve|resolve|ease")
+# The sum sought is stored in its own fields, so it is not also the name: "$12 Billion to Fix Power Shortages".
+_LEAD_AMOUNT = re.compile(r"(?i)^(?:us\$|\$|€|£|usd|eur|ksh|sh|₦|n|r)\s?\d[\d.,]*\s?(?:bn|billion|trillion|mn|million|m|k)?\s+(?=\S)")
+_STAKE_OFFER = re.compile(r"(?i)^\d[\d.,]*\s?%\s+of\s+its\s+(?:capital|shares|equity)\b")
 _LEAD_INFINITIVE = re.compile(rf"(?i)^(?:to\s+)?(?:{_PURPOSE_VERBS})\s+(?:(?:its|their|the|a|an)\s+)?(?=\S)")
 _PURPOSE_CLAUSE = re.compile(rf"(?i)(?:,\s*|\s+to\s+)(?:{_PURPOSE_VERBS})\b.*$")
 _TRAILING_ATTRIBUTION = re.compile(r"\s+[-\u2013\u2014]\s+[A-Z][\w.' ]{2,40}$")
@@ -128,11 +131,16 @@ _CLAUSE_AFTER_COMMA = re.compile(r"(?i),\s*(?:targets?|assures?|aims?|seeks?|woo
 _FINITE_VERB = re.compile(r"(?i)\b(?:plans|unveils|opens|targets|eyes|woos|seeks|offers|assures|go\s+on|set\s+for)\b")
 
 
-def clean_subject(subject: Optional[str]) -> Optional[str]:
+def clean_subject(subject: Optional[str], party: Optional[str] = None) -> Optional[str]:
     """The thing an opportunity is about, written as a noun phrase: "build alumina refinery in Ghana" becomes
     "Alumina refinery in Ghana", ", assures luxury developers of support" becomes None (the page then shows the
     headline). A subject that is still a clause after cleaning is dropped rather than shown as a name."""
     t = re.sub(r"\s+", " ", subject or "").strip()
+    if _STAKE_OFFER.match(t):
+        # "Coris Bank offers 20% of its capital": the company is the subject, the stake is what it offers.
+        named = re.sub(r"^.*:\s*", "", party or "").strip()
+        return named or None
+    t = re.sub(r"(?i)^of\s+(?=\S)", "", _LEAD_AMOUNT.sub("", t))            # "$3.8bn of road, rail and solar projects"
     t = _TRAILING_ATTRIBUTION.sub("", t)
     t = _CLAUSE_AFTER_COMMA.sub("", t).strip(" ,;:")
     t = _PURPOSE_CLAUSE.sub("", t).strip(" ,;:") if _LEAD_INFINITIVE.sub("", t) != t or not _LEAD_INFINITIVE.match(t) else t

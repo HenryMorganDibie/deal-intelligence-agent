@@ -71,7 +71,7 @@ def test_bid_rounds_name_the_offering_party_and_sector():
     r = op.extract(item("Cameroon's SNH Launches 2026 Bid Round at AEW African Farmout Forum"))
     assert r["soliciting_party"] == "Cameroon's SNH" and r["sector"] == "oil_gas"
     assert op.extract(item("Guinea seeks investors for $3.8bn of road, rail and solar projects at Simandou summit"))["target"] \
-        == "$3.8bn of road, rail and solar projects"
+        == "Road, rail and solar projects"                      # the sum sought is stored separately, not in the name
     assert op.extract(item("Business: Uganda seeks investors to boost mineral value addition"))["headline"].startswith("Uganda")
 
 

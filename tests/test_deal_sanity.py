@@ -197,3 +197,32 @@ def test_asset_naming_does_not_misread_project_management_or_clauses():
             "target": "Enhancing Kinusi Copper Project", "buyer": "Marula Mining", "deal_type": "acquisition", "country": "ZM",
             "announced": "2026-12-01", "sources": [{"url": "https://x", "title": "t"}]}
     assert (deals.reclassify(verb) or {}).get("target") == "Kinusi Copper Project"
+
+
+def test_a_power_plant_named_by_capacity_keeps_its_full_asset_name():
+    from src.engines import deals
+    def stored(headline, target, kind, country):
+        return {"id": "x", "headline": headline, "target": target, "buyer": "Buyer Co", "deal_type": kind,
+                "country": country, "announced": "2026-12-01", "sources": [{"url": "https://x", "title": headline}]}
+    cases = [("XIAN Energy acquires 54MW Bangweulu solar PV power plant in Zambia", "54MW Bangweulu", "acquisition", "ZM",
+              "54MW Bangweulu solar PV power plant"),
+             ("Lunzua acquires stake in Zambia’s 180MW Ngonye hydropower project", "180MW Ngonye", "acquisition", "ZM",
+              "180MW Ngonye hydropower project"),
+             ("Exclusive: Old Mutual’s AIIM to invest in 1GW South Africa solar farm", "1GW South Africa", "equity_funding", "ZA",
+              "1GW solar farm"),
+             ("Zimbabwe: Zimplats to Invest US$201 Million in 185MW Solar PV", "185MW Solar PV", "equity_funding", "ZW",
+              "185MW Solar PV project")]
+    for headline, target, kind, country, expected in cases:
+        assert deals.reclassify(stored(headline, target, kind, country))["target"] == expected, headline
+    # a real company that merely mentions a plant keeps its own name
+    company = stored("Acme Solar raises $5M to build 10MW solar plant in Kenya", "Acme Solar", "equity_funding", "KE")
+    assert deals.reclassify(company) is None
+
+
+def test_opportunity_subjects_drop_the_sum_sought_and_a_stake_offer_names_the_company():
+    from src.engines import opportunities as o
+    assert o.clean_subject("$12 Billion to Fix Power Shortages") == "Power Shortages"
+    assert o.clean_subject("$1.6bn fibre-network expansion") == "Fibre-network expansion"
+    assert o.clean_subject("$50 million data park project") == "Data park project"
+    assert o.clean_subject("20% of its capital for sale ahead of its entry to the BRVM", "Ivory Coast: Coris Bank") == "Coris Bank"
+    assert o.clean_subject("3,000MW Richards Bay gas-to-power project") == "3,000MW Richards Bay gas-to-power project"

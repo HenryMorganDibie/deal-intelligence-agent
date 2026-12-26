@@ -161,6 +161,12 @@ _PROJECT_ASSET = re.compile(r"(?P<n>(?:[A-Z][\w'’-]*\s+){1,4}?(?:(?:Rare\s+Ear
                             r"(?i:project|mine|field|fields|deposit|prospect|concession|licen[cs]e|permit|tenement))\b"
                             r"(?!\s+(?:manage\w*|financ\w*|develop\w*|consult\w*|engineer\w*|logistics|firm|company|group|services|"
                             r"delivery|controls?))")
+# A power plant named by its capacity ("54MW Bangweulu solar PV power plant"): the whole phrase is the asset, read from the
+# headline because the party extractor stops at the first lowercase word and leaves "54MW Bangweulu".
+_CAPACITY_TARGET = re.compile(r"^\d[\d,.]*\s?(?:MWp?|GW|kW)\b", re.I)
+_CAPACITY_ASSET = re.compile(
+    r"(?P<n>\d[\d,.]*\s?(?:MWp?|GW|kW)\s+(?:[A-Za-z'’-]+\s+){0,4}?"
+    r"(?:(?:PV|power|plants?|projects?|farms?|parks?|stations?|systems?|facilit(?:y|ies)|expansion)\b\s?)+)", re.I)
 _LEAD_VERB = re.compile(r"^(?:(?:to|will)\s+)?(?:Acquires?|Buys?|Sells?|Takes?|Completes?|Agrees?|Farms?|Enters?|Signs?|Enhanc\w+|"
                         r"Accelerat\w+|Advanc\w+|Boost\w*|Develop\w*|Expand\w*|Fund\w*)\s+", re.I)
 _SPECTRUM = re.compile(r"(?i)\b(?P<n>\d+\s?MHz\s+of\s+(?:5G\s+|4G\s+)?spectrum|(?:5G|4G|LTE)\s+spectrum|spectrum\s+licen[cs]e)\b")
@@ -180,6 +186,17 @@ def asset_deal(deal: dict) -> Optional[dict]:
     for kind, rx in _ASSET_TYPES:
         if (m := rx.search(h)):
             return {"asset_type": kind, "asset": (m.groupdict().get("n") or m.group(0)).strip()}
+    if isinstance(deal.get("target"), str) and _CAPACITY_TARGET.match(deal["target"].strip()) \
+            and (m := _CAPACITY_ASSET.search(h)):
+        from src.data.africa_countries import COUNTRIES
+        name = re.sub(r"\s+", " ", m.group("n")).strip()
+        for c in sorted(COUNTRIES, key=lambda c: -len(c.name)):          # the record's country field already says where
+            name = re.sub(rf"(?i)\b{re.escape(c.name)}\b\s*", "", name)
+        name = name.strip()
+        if name.lower().endswith(" pv"):
+            name += " project"                                           # "185MW Solar PV" names a technology, not an asset
+        if len(name.split()) >= 2:
+            return {"asset_type": "project", "asset": name}
     if (m := _PROJECT_ASSET.search(h)):
         name = _ADJECTIVES.sub("", _LEAD_VERB.sub("", m.group("n").strip()))
         name = re.sub(r"^[\w-]+['’]s\s+", "", name)               # "DRC's Manono West project"
