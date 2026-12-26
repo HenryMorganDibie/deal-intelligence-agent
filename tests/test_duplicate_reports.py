@@ -190,3 +190,16 @@ def test_an_acquisition_credited_to_a_company_and_to_its_unit_is_one():
     # More than a week apart, it stays apart.
     e = {**b, "announced": "2026-12-10"}
     assert not dm.strong_same_report(a, e)
+
+
+def test_themes_are_added_corrected_and_left_off_reviewed_records():
+    import src.hosted_market as hm
+    base = {"deal_type": "debt_financing", "stage": "completed", "country": "ZA", "countries": ["ZA"], "announced": "2026-03-01",
+            "sources": [{"title": "t", "url": "https://x.example/t"}]}
+    new = {**base, "id": "n1", "target": "Teraco", "headline": "Teraco secures $442 mln loan for new data centre"}
+    stale = {**base, "id": "s1", "target": "Acme Ltd", "headline": "Acme Ltd secures $5m loan", "themes": ["ai"]}
+    done = {**base, "id": "r1", "target": "Vodacom", "headline": "Vodacom builds AI data centres", "reviewed_on": "2026-12-01"}
+    out = hm._reclassify_stored({"n1": new, "s1": stale, "r1": done}, {})
+    assert out["n1"]["themes"] == ["data_centres"]
+    assert "themes" not in out["s1"]                         # the words no longer support the tag
+    assert "r1" not in out                                    # a reviewer's record is not touched

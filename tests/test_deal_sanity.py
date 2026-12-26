@@ -226,3 +226,30 @@ def test_opportunity_subjects_drop_the_sum_sought_and_a_stake_offer_names_the_co
     assert o.clean_subject("$50 million data park project") == "Data park project"
     assert o.clean_subject("20% of its capital for sale ahead of its entry to the BRVM", "Ivory Coast: Coris Bank") == "Coris Bank"
     assert o.clean_subject("3,000MW Richards Bay gas-to-power project") == "3,000MW Richards Bay gas-to-power project"
+
+
+def test_themes_tag_ai_data_centres_connectivity_and_towers_from_the_words_only():
+    from src.engines import deals
+    cases = {
+        "Nigerian AI Startup Khaime Raises USD 500 K Pre-Seed": ["ai"],
+        "Vodacom Seeks Partners to Build AI Data Centres in South Africa and Kenya": ["ai", "data_centres"],
+        "South Africa's Teraco secures $442 mln syndicated loan for new data centre": ["data_centres"],
+        "South Africa's Telkom sells Swiftnet towers for over $355 million": ["towers"],
+        "Botswana: BTC Raises USD 44 Million From Asset Sales As Fibre Rollout Reshapes Business Strategy": ["connectivity"],
+        "Africa Israel Sells Manhattan's Clock Tower Building for $165 Million": [],      # a building, not a mast
+        "Paystack raises $50M": [],
+        "Air Tanzania takes fresh air": [],                                              # "air" is not AI
+    }
+    for headline, expected in cases.items():
+        assert deals.themes({"headline": headline}) == expected, headline
+
+
+def test_an_abstract_noun_is_not_a_company_and_a_name_that_contains_one_is_untouched():
+    from src.engines import deals
+    headline = "Morocco's Outsourcing Firms Sell Know-How; Careless AI Use Could Give It Away"
+    assert deals.extract_deal(headline) is None
+    stored = {"id": "f30c6d11e4d8f4ee", "deal_type": "exit", "stage": "announced", "target": "Know-How",
+              "seller": "Outsourcing Firms", "headline": headline, "country": "MA", "countries": ["MA"],
+              "announced": "2026-12-22", "sector": "media_tech", "sources": [{"title": headline, "url": "https://x.example/a"}]}
+    assert "abstract noun" in deals.reclassify(stored)["excluded"]
+    assert deals.not_a_deal("Skills Capital raises $5m", "Skills Capital") is None

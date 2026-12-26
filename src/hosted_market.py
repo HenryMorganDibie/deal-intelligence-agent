@@ -4130,6 +4130,16 @@ def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> di
             known = {s.get("url") for s in fixed.get("sources") or []}
             fixed["sources"] = [*(fixed.get("sources") or []), *[s for s in prior["sources"] if s.get("url") not in known]]
         out[d["id"]] = fixed
+    # Theme tags (AI, data centres, connectivity, towers): a plain label, so it is applied to every live record the rules
+    # have not already excluded or merged, and removed when the words no longer support it.
+    for d in visible:
+        base = out.get(d["id"], merged.get(d["id"], d))
+        if base.get("reviewed_on") or base.get("excluded") or base.get("merged_into"):
+            continue
+        tags = deals_mod.themes(base)
+        if tags != (base.get("themes") or []):
+            labelled = {k: v for k, v in base.items() if k != "themes"}
+            out[d["id"]] = {**labelled, "themes": tags} if tags else labelled
     _restore_wrongly_excluded(existing, out)
     _merge_stored_duplicates(visible, out, existing)
     # A record folded into another keeps its own type; when the rules now read it differently, it follows, so a hidden

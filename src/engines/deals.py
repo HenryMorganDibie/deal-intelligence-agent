@@ -729,11 +729,16 @@ _MEMBER_BODIES_RECEIVE = re.compile(
     r"|\b\d[\d,]*\s+(?:\w+\s+){0,2}(?:associations|federations|leagues)\b.{0,40}\b(?:set\s+to\s+|to\s+|will\s+)receive\b")
 
 
+_ABSTRACT_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:know-?how|expertise|skills?|talent|knowledge|innovation|intellectual\s+property)$")
+
+
 def not_a_deal(headline: str, target: Optional[str], deal_type: Optional[str] = None) -> Optional[str]:
     """Why a headline the deal patterns matched is not a company transaction, or None."""
     h = headline or ""
     if _ROUNDUP.search(h):
         return "market roundup, not a transaction"
+    if isinstance(target, str) and _ABSTRACT_TARGET.match(target.strip()):
+        return "the subject is an abstract noun, not a company"
     for reason, pattern in _NOT_TRANSACTION_HEADLINE:
         if pattern.search(h):
             return reason
@@ -1550,7 +1555,8 @@ _DESCRIPTIVE_WORDS = {"african", "nigerian", "kenyan", "ghanaian", "egyptian", "
 # A "party" that is only a generic noun identifies nobody: "Group raises $1b", "Firm secures $5m".
 _GENERIC_PARTY = re.compile(
     r"(?i)^(?:the\s+)?(?:group|firm|company|startup|start-up|consortium|investors?|lenders?|banks?|government|govt|"
-    r"agency|ngo|charity|foundation|coalition|operator|tycoon|billionaire|businessman|entrepreneur)s?$")
+    r"agency|ngo|charity|foundation|coalition|operator|tycoon|billionaire|businessman|entrepreneur|"
+    r"know-?how|expertise|skills?|talent|knowledge|innovation)s?$")
 # State expropriation, court cases, renamings and football transfers use deal verbs but are not deals.
 # Headlines that carry a money figure but report no company transaction: an Indian market trade (rupees, crore;
 # often booked through a Mauritius holding vehicle), a company's yearly spending, an aggregate investment
@@ -1715,6 +1721,25 @@ def classify_sector(text: str) -> Optional[str]:
         if n > hits:
             best, hits = name, n
     return best
+
+
+# Themes cut across sectors: a data centre deal is "telecom" or "infrastructure" by sector and still a data centre deal.
+# They are a separate tag so the sector pages and filters stay as they are, and a theme is read from the headline and the
+# target alone, by fixed rules, so the same record always carries the same tags.
+THEMES: tuple[tuple[str, "re.Pattern[str]"], ...] = (
+    ("ai", re.compile(r"\bAI\b|\bA\.I\.|(?i:artificial\s+intelligence|machine\s+learning|\bLLMs?\b|\bGPUs?\b|"
+                      r"intelligence\s+artificielle)")),
+    ("data_centres", re.compile(r"(?i)\bdata\s*cent(?:er|re)s?\b|\bhyperscal\w+|\bco-?location\b")),
+    ("connectivity", re.compile(r"(?i)\bsubsea\b|\bsubmarine\s+(?:cables?|fib(?:re|er)s?)\b|\bfib(?:re|er)\b|"
+                                r"\binternet\s+exchange\b")),
+    ("towers", re.compile(r"(?i)\btowers\b|\btowerco\b|\b(?:telecom|mobile|cell|wireless)\s+tower\b")),
+)
+
+
+def themes(deal: dict) -> list[str]:
+    """The themes a record's headline and target name, in a fixed order."""
+    text = f"{deal.get('headline') or ''} {deal.get('target') or ''}"
+    return [name for name, rx in THEMES if rx.search(text)]
 
 
 # Firms whose name contains "and" or "&": a list of investors is split on those words, so these are kept whole.
