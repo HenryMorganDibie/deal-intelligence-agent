@@ -120,7 +120,7 @@ def _pick(segments: list[str], rx: "re.Pattern[str]", limit_chars: int, *, need:
 
 def _kind(title: str, text: str) -> Optional[str]:
     head = f"{title}".lower()
-    for kind, rx in (("accelerator", r"accelerator|incubat|bootcamp|startupper"), ("fellowship", r"fellowship"),
+    for kind, rx in (("accelerator", r"accelerat(?:or|ed)|incubat|bootcamp|startupper"), ("fellowship", r"fellowship"),
                      ("competition", r"prize|competition|challenge|award|contest"), ("grant", r"\bgrants?\b"),
                      ("fund", r"\bfund\b")):
         if re.search(rx, head):

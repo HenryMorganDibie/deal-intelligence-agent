@@ -161,3 +161,9 @@ def test_the_directory_merges_valid_automatic_entries_and_ignores_broken_or_dupl
     fp.save_auto({"added": [good, broken, dup], "dropped": [], "misses": {}, "refreshed": {}})
     names = [p["name"] for p in fp._merge()]
     assert "Sahel Growth Accelerator" in names and "Broken" not in names and names.count(dup["name"]) == 1
+
+
+def test_a_programme_whose_title_runs_the_word_together_is_still_an_accelerator():
+    html = GOOD.replace("Sahel Growth Accelerator", "GETAccelerated Cohort 5: DeepTech for Impact")
+    read = reader.read_programme(html, "https://sahel-labs.org/getaccelerated", "2026-12-26")
+    assert read["ok"] and read["entry"]["kind"] == "accelerator"
