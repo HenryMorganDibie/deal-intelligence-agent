@@ -92,13 +92,15 @@ def refresh_is_safe(previous: str, new: str) -> bool:
 
 
 def prune(auto: dict, today: str) -> dict[str, list[str]]:
-    """Remove what the current rules would not accept: added entries named like a roundup, and refreshed wording that is
+    """Remove what the current rules would not accept: added entries named like a roundup or hosted on a site that is not the programme's own, and refreshed wording that is
     thinner than the reviewed text it replaced. Needs no network."""
     out: dict[str, list[str]] = {"dropped": [], "reverted": []}
     kept = []
     for entry in auto["added"]:
-        if reader.looks_like_listing(entry["name"]):
-            _drop(auto, entry, reader.LISTING_REASON, today)
+        reason = (reader.LISTING_REASON if reader.looks_like_listing(entry["name"])
+                  else reader.OFFSITE_REASON if not reader.on_own_site(entry["name"], entry["url"]) else None)
+        if reason:
+            _drop(auto, entry, reason, today)
             out["dropped"].append(entry["name"])
         else:
             kept.append(entry)

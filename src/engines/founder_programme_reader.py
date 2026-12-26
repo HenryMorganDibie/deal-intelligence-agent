@@ -145,6 +145,24 @@ def looks_like_listing(name: str) -> bool:
     return bool(_LISTING.search(name or ""))
 
 
+_GENERIC_WORDS = {"programme", "program", "accelerator", "accelerated", "africa", "african", "africans", "grant", "grants", "fund", "funds",
+                  "prize", "prizes", "award", "awards", "fellowship", "fellowships", "startup", "startups", "founder", "founders",
+                  "entrepreneur", "entrepreneurs", "entrepreneurship", "foundation", "institute", "trust", "global", "international",
+                  "innovation", "business", "women", "youth", "young", "challenge", "competition", "cohort", "application", "applications",
+                  "apply", "call", "open", "opens", "ventures", "venture", "capital", "support", "tech", "technology", "digital"}
+OFFSITE_REASON = "The page is not on the programme's own site: its address shares no distinctive word with the programme's name."
+
+
+def on_own_site(name: str, url: str) -> bool:
+    """A programme's own page sits on a site named for the programme or its organiser (tonyelumelufoundation.org for the
+    Tony Elumelu Foundation programme). A directory or news site reporting on it does not. When no distinctive word
+    of the name appears in the address, the page is treated as not official: accuracy over coverage."""
+    host = (urlparse(url).hostname or "").removeprefix("www.").lower()
+    labels = [lab for lab in re.split(r"[.\-]", host) if len(lab) >= 4]
+    words = [w for w in re.findall(r"[a-z0-9]+", plain(name).lower()) if len(w) >= 4 and w not in _GENERIC_WORDS and not w.isdigit()]
+    return any(w in host or any(lab in w for lab in labels) for w in words)
+
+
 def _name(page: _Page, host: str) -> str:
     raw = (page.h1 or page.title).strip()
     first = re.split(r"\s+[|\u2013\u2014]\s+|\s+-\s+", raw)[0].strip() if raw else ""
@@ -172,6 +190,8 @@ def read_programme(html: str, url: str, today: str) -> dict:
         reasons.append("The page has no usable programme name.")
     elif looks_like_listing(name) or looks_like_listing(page.title):
         reasons.append(LISTING_REASON)
+    elif not on_own_site(name, url):
+        reasons.append(OFFSITE_REASON)
     africa = len(_AFRICA.findall(f"{page.title} {page.h1} {page.description} {text}"))
     if africa < 3:
         reasons.append("The page does not name Africa clearly.")

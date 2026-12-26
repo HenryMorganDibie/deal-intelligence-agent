@@ -87,7 +87,7 @@ def fetcher(pages):
 
 
 def test_discovery_adds_a_qualifying_programme_and_respects_the_weekly_cap(stores):
-    pages = {f"https://site{i}.org/apply": (200, GOOD.replace("Sahel Growth Accelerator", f"Programme {i} Accelerator")) for i in range(5)}
+    pages = {f"https://baobab{i}.org/apply": (200, GOOD.replace("Sahel Growth Accelerator", f"Baobab{i} Accelerator")) for i in range(5)}
     search = lambda q: [{"url": u} for u in pages]            # noqa: E731
     summary = update.run(fetcher(pages), search, "2026-12-26", max_new=3)
     assert len(summary["added"]) == 3
@@ -169,7 +169,7 @@ def test_the_directory_merges_valid_automatic_entries_and_ignores_broken_or_dupl
 
 def test_a_programme_whose_title_runs_the_word_together_is_still_an_accelerator():
     html = GOOD.replace("Sahel Growth Accelerator", "GETAccelerated Cohort 5: DeepTech for Impact")
-    read = reader.read_programme(html, "https://sahel-labs.org/getaccelerated", "2026-12-26")
+    read = reader.read_programme(html, "https://getaccelerated.org/cohort-5", "2026-12-26")
     assert read["ok"] and read["entry"]["kind"] == "accelerator"
 
 
@@ -216,3 +216,24 @@ def test_a_due_entry_whose_page_gives_a_thinner_read_stays_flagged_with_its_revi
     s = update.run(fetcher({curated["url"]: (200, html)}), None, "2027-03-01")
     assert s["refreshed"] == [] and curated["name"] not in fp.load_auto()["refreshed"]
     assert checks.load()[curated["url"]].get("changed_on") == "2027-01-01"                 # still flagged for re-verification
+
+
+@pytest.mark.parametrize("name,url,official", [
+    ("Tony Elumelu Foundation Entrepreneurship Programme", "https://www.tonyelumelufoundation.org/tef-entrepreneurship-programme", True),
+    ("Tony Elumelu Foundation Entrepreneurship Programme", "https://startups.ws/accelerators/tef-entrepreneurship-programme", False),
+    ("Germany Opens 2026 develoPPP Ventures Grant for African Startups", "https://techcartel.net/developpp-ventures-cycle-2026", False),
+    ("develoPPP Ventures", "https://www.developpp.de/en/ventures", True),
+    ("Google for Startups Accelerator: Africa", "https://startup.google.com/accelerator/africa/", True),
+    ("Anzisha Prize", "https://anzishaprize.org/fellowship", True),
+    ("Funding Programme", "https://example.org/apply", False),                     # no distinctive word: cannot be shown to be official
+])
+def test_a_programme_page_must_sit_on_the_programmes_own_site(name, url, official):
+    assert reader.on_own_site(name, url) is official
+
+
+def test_stored_entries_on_third_party_sites_are_removed_without_a_fetch(stores):
+    entry = reader.read_programme(GOOD, "https://sahel-labs.org/a", "2026-12-26")["entry"]
+    fp.save_auto({"added": [{**entry, "url": "https://some-directory.net/sahel"}, entry], "dropped": [], "misses": {}, "refreshed": {}})
+    auto = fp.load_auto()
+    assert update.prune(auto, "2027-01-02")["dropped"] == ["Sahel Growth Accelerator"] and len(auto["added"]) == 1
+    assert "own site" in auto["dropped"][0]["reason"] and auto["added"][0]["url"] == "https://sahel-labs.org/a"
