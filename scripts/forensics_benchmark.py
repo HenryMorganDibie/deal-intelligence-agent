@@ -92,7 +92,9 @@ def _pdf(text: str, *, producer: str = "Microsoft Word", creator: str = "Microso
     reader = PdfReader(io.BytesIO(buf.getvalue()))
     writer = PdfWriter(clone_from=reader)
     if js:
-        writer.add_js(js)
+        from pypdf.generic import DictionaryObject, NameObject, TextStringObject      # add_js was removed in pypdf 7
+        writer._root_object[NameObject("/OpenAction")] = DictionaryObject(
+            {NameObject("/S"): NameObject("/JavaScript"), NameObject("/JS"): TextStringObject(js)})
 
     def stamp(d: datetime) -> str:
         return "D:" + d.strftime("%Y%m%d%H%M%S") + "Z"
