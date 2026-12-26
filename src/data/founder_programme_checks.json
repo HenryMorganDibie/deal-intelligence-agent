@@ -185,10 +185,28 @@
     "last_read": "2026-12-26",
     "status": "ok"
   },
+  "https://saaiassociation.co.za/google-for-startups-accelerator-africa-2024-programme-opens": {
+    "baseline": "220dd28195b2ec32",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "220dd28195b2ec32",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
+  },
   "https://smartafrica.org/innovate-africa-challenge/about-the-innovate-africa-challenge/": {
     "http_status": null,
     "last_read": "2026-12-26",
     "status": "unreachable"
+  },
+  "https://smepeaks.com/baobab-network-accelerator-2025-offers-100k": {
+    "baseline": "01252bf150e7eab3",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "01252bf150e7eab3",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
   },
   "https://startup.google.com/programs/accelerator/africa/": {
     "baseline": "61106dcc560c210b",
@@ -230,6 +248,15 @@
     "baseline": "025e999aacf48a3a",
     "baseline_on": "2026-12-26",
     "fingerprint": "025e999aacf48a3a",
+    "http_status": 200,
+    "last_ok": "2026-12-26",
+    "last_read": "2026-12-26",
+    "status": "ok"
+  },
+  "https://techbuild.africa/africa-netpreneur-prize-officially-open-for-applications": {
+    "baseline": "caa1247d51fb7b7e",
+    "baseline_on": "2026-12-26",
+    "fingerprint": "caa1247d51fb7b7e",
     "http_status": 200,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",
@@ -284,7 +311,8 @@
   "https://www.anzisha.org/": {
     "baseline": "ad270f8a4d771700",
     "baseline_on": "2026-12-26",
-    "fingerprint": "ad270f8a4d771700",
+    "changed_on": "2026-12-26",
+    "fingerprint": "7cd263407919ad7b",
     "http_status": 200,
     "last_ok": "2026-12-26",
     "last_read": "2026-12-26",

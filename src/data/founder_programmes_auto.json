@@ -41,6 +41,69 @@
       ],
       "url": "https://techcartel.net/developpp-ventures-cycle-for-african-startups-2026",
       "who_can_apply": "For this cycle, eligible startups must be registered, or plan to establish a legal entity before contract conclusion, in one of five target countries: Ghana, Kenya, Rwanda, South Africa, or Tanzania. These matching funds must be in place by the time the develoPPP capital is disbursed. The eligibility bar reflects the programme’s focus on startups that have moved past early-stage ideation and are beginning to demonstrate real traction."
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "yes",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "accelerator",
+      "name": "Baobab Network Accelerator offers $100,000 to African startups",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "Baobab Network Accelerator offers $100,000 to African startups The programme offers $100,000 in equity funding, mentorship and access to a powerful pan-African investor network. Their track record includes notable alumni such as Sidebrief, Terminal Africa, and Messenger, all thriving companies that have raised over $50 million in follow-on capital and created more than 1,250 jobs across the continent.",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "SMEPEAKS",
+      "sources": [
+        {
+          "label": "Baobab Network Accelerator offers $100,000 to African startu",
+          "url": "https://smepeaks.com/baobab-network-accelerator-2025-offers-100k"
+        }
+      ],
+      "url": "https://smepeaks.com/baobab-network-accelerator-2025-offers-100k",
+      "who_can_apply": "It is designed for early-stage startups with traction and a minimum viable product. Who can apply for the Baobab Network Accelerator 2025 The Baobab Network Accelerator 2025 is open to early-stage start-ups built and led by"
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "no",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "accelerator",
+      "name": "Google for Startups Accelerator Africa 2024 Programme Opens",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "The 10-week equity-free accelerator program is for Seed to Series A startups based in Africa or developing Africa-centered solutions. The Google for Startups Accelerator Africa is a three-month, equity-free virtual program that provides African startups with mentorship, technical resources and access to a global network of experts and investors.",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "SAAIA",
+      "sources": [
+        {
+          "label": "Google for Startups Accelerator Africa 2024 Programme Opens",
+          "url": "https://saaiassociation.co.za/google-for-startups-accelerator-africa-2024-programme-opens"
+        }
+      ],
+      "url": "https://saaiassociation.co.za/google-for-startups-accelerator-africa-2024-programme-opens",
+      "who_can_apply": "The 10-week equity-free accelerator program is for Seed to Series A startups based in Africa or developing Africa-centered solutions. Google for Startups Accelerator Africa accepts applications from startups in Algeria, Botswana, Cameroon, Côte D’ivoire, Egypt, Ethiopia, Ghana, Kenya, Morocco, Nigeria, Rwanda, Senegal, South Africa, Tanzania, Tunisia, Uganda, and Zimbabwe."
+    },
+    {
+      "added_on": "2026-12-26",
+      "checked_on": "2026-12-26",
+      "equity_taken": "not_stated",
+      "evidence_note": "Read automatically from the programme's official page. The wording is copied from the page and was not reviewed by a person. A field the page does not state is shown as not stated.",
+      "kind": "competition",
+      "name": "Africa Netpreneur Prize Officially Open For Applications",
+      "note": "Apply through the programme's own page. Check the page for the current call.",
+      "offer_text": "Africa Netpreneur Prize Officially Open For Applications AFRICA NETPRENEUR PRIZE scaled Zacuten Alleges $4.1M Remains Unpaid After $13.07M Deal With Plaude",
+      "origin": "auto",
+      "route": "programme_application",
+      "run_by": "Innovation | Startups | Funding | Tech Blog in Africa",
+      "sources": [
+        {
+          "label": "Africa Netpreneur Prize Officially Open For Applications",
+          "url": "https://techbuild.africa/africa-netpreneur-prize-officially-open-for-applications"
+        }
+      ],
+      "url": "https://techbuild.africa/africa-netpreneur-prize-officially-open-for-applications",
+      "who_can_apply": "The application process for the Africa Netpreneur Prize Initiative (ANPI) is officially open to African entrepreneurs from all countries, sectors and age groups. The Prize is open to entrepreneurs from all industries, and Ma especially encouraged those running small businesses, those making a difference in their local communities and female entrepreneurs to apply. Good luck to all applicants and I look forward to your contributions in taking Africa to higher heights.”"
     }
   ],
   "dropped": [
@@ -69,6 +132,15 @@
       "url": "https://techpression.com/6-prospective-grant-for-african-startups"
     }
   ],
-  "misses": {},
+  "misses": {
+    "Germany Opens 2026 develoPPP Ventures Grant for African Startups": {
+      "failed": 0,
+      "unreadable": 0
+    },
+    "Tony Elumelu Foundation Entrepreneurship Programme 🚀 Accelerator": {
+      "failed": 1,
+      "unreadable": 0
+    }
+  },
   "refreshed": {}
 }
