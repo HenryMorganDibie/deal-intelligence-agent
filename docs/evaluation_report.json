@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T04:46:33+00:00",
+ "generated_at": "2026-12-27T01:17:02+00:00",
  "refresh": {
   "schedule": "monthly, on the 2nd (UTC)",
   "next": "2027-01-02"
@@ -10,30 +10,30 @@
   "as_of_dates": 18,
   "companies": {
    "us": 1012,
-   "africa": 843
+   "africa": 919
   },
   "universe_size": 2240,
   "uncovered_companies": {
-   "africa": 12
+   "africa": 14
   },
-  "not_yet_run": 373,
+  "not_yet_run": 295,
   "company_months": {
    "us": 18216,
-   "africa": 15174
+   "africa": 16542
   },
   "lookback_days": 30,
   "horizon_days": 90,
   "reproduce": "python main.py backtest --historical (network; responses cached in data/hist_cache), then python main.py backtest --evaluation. Data-quality and attribution sets: python -m evaluation.deals.score, python -m evaluation.attribution.score"
  },
  "funnel": {
-  "predictions": 9218,
-  "confirmable_predictions": 5986,
-  "confirmation_labelled": 5986,
+  "predictions": 9324,
+  "confirmable_predictions": 6063,
+  "confirmation_labelled": 6063,
   "confirmation_unlabelled": 0,
-  "confirmed": 1337,
-  "price_only_predictions": 3232,
-  "direction_labelled": 8315,
-  "price_only_direction_labelled": 3081,
+  "confirmed": 1344,
+  "price_only_predictions": 3261,
+  "direction_labelled": 8321,
+  "price_only_direction_labelled": 3083,
   "with_market_move": 8268,
   "explanation": "Every flag in the replay is a prediction. Confirmable types (M&A, credit, distress, leadership, regulatory, restructuring) are judged on whether the event happened; those whose outcome could be checked are 'labelled', and 'confirmed' is the subset where it happened. Earnings surprises and insider trades are the disclosure itself, so they are judged only on the market move. Market moves are measured for every prediction with prices, whatever its type."
  },
@@ -41,34 +41,34 @@
   "credit_risk": {
    "price_only": false,
    "all": {
-    "predictions": 158,
+    "predictions": 165,
     "event_confirmation": {
-     "labelled": 158,
+     "labelled": 165,
      "unlabelled": 0,
      "confirmed": 4,
      "precision": {
-      "value": 0.025,
-      "low": 0.01,
-      "high": 0.063,
+      "value": 0.024,
+      "low": 0.009,
+      "high": 0.061,
       "k": 4,
-      "n": 158
+      "n": 165
      },
      "precision_official_only": {
-      "value": 0.023,
-      "low": 0.008,
-      "high": 0.065,
+      "value": 0.022,
+      "low": 0.007,
+      "high": 0.062,
       "k": 3,
-      "n": 131
+      "n": 137
      },
      "base_rate": {
       "value": 0.008,
       "hits": 262,
-      "company_months": 33390
+      "company_months": 34758
      },
      "lift": {
-      "value": 3.12,
-      "low": 1.25,
-      "high": 7.88
+      "value": 3.0,
+      "low": 1.12,
+      "high": 7.62
      },
      "recall": {
       "value": 0.039,
@@ -81,11 +81,11 @@
     "market_reaction": {
      "moves_n": 138,
      "direction_hit_rate": {
-      "value": 0.504,
-      "low": 0.422,
-      "high": 0.585,
-      "k": 70,
-      "n": 139
+      "value": 0.507,
+      "low": 0.425,
+      "high": 0.589,
+      "k": 71,
+      "n": 140
      },
      "mean_move_in_predicted_direction_pct": {
       "value": -76.93,
@@ -153,29 +153,29 @@
     }
    },
    "africa": {
-    "predictions": 30,
+    "predictions": 37,
     "event_confirmation": {
-     "labelled": 30,
+     "labelled": 37,
      "unlabelled": 0,
      "confirmed": 0,
      "precision": {
       "value": 0.0,
       "low": 0.0,
-      "high": 0.114,
+      "high": 0.094,
       "k": 0,
-      "n": 30
+      "n": 37
      },
      "precision_official_only": {
       "value": 0.0,
       "low": 0.0,
-      "high": 0.562,
+      "high": 0.299,
       "k": 0,
-      "n": 3
+      "n": 9
      },
      "base_rate": {
       "value": 0.0,
       "hits": 6,
-      "company_months": 15174
+      "company_months": 16542
      },
      "lift": null,
      "recall": {
@@ -189,11 +189,11 @@
     "market_reaction": {
      "moves_n": 14,
      "direction_hit_rate": {
-      "value": 0.267,
-      "low": 0.109,
-      "high": 0.52,
-      "k": 4,
-      "n": 15
+      "value": 0.312,
+      "low": 0.142,
+      "high": 0.556,
+      "k": 5,
+      "n": 16
      },
      "mean_move_in_predicted_direction_pct": {
       "value": -759.09,
@@ -208,34 +208,34 @@
   "debt_restructuring": {
    "price_only": false,
    "all": {
-    "predictions": 80,
+    "predictions": 82,
     "event_confirmation": {
-     "labelled": 80,
+     "labelled": 82,
      "unlabelled": 0,
      "confirmed": 2,
      "precision": {
-      "value": 0.025,
+      "value": 0.024,
       "low": 0.007,
-      "high": 0.087,
+      "high": 0.085,
       "k": 2,
-      "n": 80
+      "n": 82
      },
      "precision_official_only": {
-      "value": 0.035,
+      "value": 0.034,
       "low": 0.01,
-      "high": 0.119,
+      "high": 0.117,
       "k": 2,
-      "n": 57
+      "n": 58
      },
      "base_rate": {
       "value": 0.001,
       "hits": 34,
-      "company_months": 33390
+      "company_months": 34758
      },
      "lift": {
-      "value": 25.0,
+      "value": 24.0,
       "low": 7.0,
-      "high": 87.0
+      "high": 85.0
      },
      "recall": {
       "value": 0.143,
@@ -320,29 +320,29 @@
     }
    },
    "africa": {
-    "predictions": 24,
+    "predictions": 26,
     "event_confirmation": {
-     "labelled": 24,
+     "labelled": 26,
      "unlabelled": 0,
      "confirmed": 0,
      "precision": {
       "value": 0.0,
       "low": 0.0,
-      "high": 0.138,
+      "high": 0.129,
       "k": 0,
-      "n": 24
+      "n": 26
      },
      "precision_official_only": {
       "value": 0.0,
       "low": 0.0,
-      "high": 0.793,
+      "high": 0.658,
       "k": 0,
-      "n": 1
+      "n": 2
      },
      "base_rate": {
       "value": 0.0,
       "hits": 3,
-      "company_months": 15174
+      "company_months": 16542
      },
      "lift": null,
      "recall": {
@@ -375,34 +375,34 @@
   "distressed_asset": {
    "price_only": false,
    "all": {
-    "predictions": 141,
+    "predictions": 142,
     "event_confirmation": {
-     "labelled": 141,
+     "labelled": 142,
      "unlabelled": 0,
      "confirmed": 11,
      "precision": {
-      "value": 0.078,
+      "value": 0.077,
       "low": 0.044,
-      "high": 0.134,
+      "high": 0.133,
       "k": 11,
-      "n": 141
+      "n": 142
      },
      "precision_official_only": {
-      "value": 0.1,
+      "value": 0.099,
       "low": 0.055,
-      "high": 0.174,
+      "high": 0.173,
       "k": 10,
-      "n": 100
+      "n": 101
      },
      "base_rate": {
       "value": 0.012,
       "hits": 410,
-      "company_months": 33390
+      "company_months": 34758
      },
      "lift": {
-      "value": 6.5,
+      "value": 6.42,
       "low": 3.67,
-      "high": 11.17
+      "high": 11.08
      },
      "recall": {
       "value": 0.091,
@@ -487,34 +487,34 @@
     }
    },
    "africa": {
-    "predictions": 42,
+    "predictions": 43,
     "event_confirmation": {
-     "labelled": 42,
+     "labelled": 43,
      "unlabelled": 0,
      "confirmed": 1,
      "precision": {
-      "value": 0.024,
+      "value": 0.023,
       "low": 0.004,
-      "high": 0.123,
+      "high": 0.121,
       "k": 1,
-      "n": 42
+      "n": 43
      },
      "precision_official_only": {
       "value": 0.0,
       "low": 0.0,
-      "high": 0.793,
+      "high": 0.658,
       "k": 0,
-      "n": 1
+      "n": 2
      },
      "base_rate": {
       "value": 0.002,
       "hits": 33,
-      "company_months": 15174
+      "company_months": 16542
      },
      "lift": {
-      "value": 12.0,
+      "value": 11.5,
       "low": 2.0,
-      "high": 61.5
+      "high": 60.5
      },
      "recall": {
       "value": 0.067,
@@ -546,16 +546,16 @@
   "earnings_surprise": {
    "price_only": true,
    "all": {
-    "predictions": 1009,
+    "predictions": 1014,
     "event_confirmation": null,
     "market_reaction": {
      "moves_n": 943,
      "direction_hit_rate": {
-      "value": 0.534,
-      "low": 0.502,
+      "value": 0.533,
+      "low": 0.501,
       "high": 0.565,
       "k": 505,
-      "n": 946
+      "n": 947
      },
      "mean_move_in_predicted_direction_pct": {
       "value": 0.05,
@@ -588,16 +588,16 @@
     }
    },
    "africa": {
-    "predictions": 91,
+    "predictions": 96,
     "event_confirmation": null,
     "market_reaction": {
      "moves_n": 30,
      "direction_hit_rate": {
-      "value": 0.394,
-      "low": 0.247,
-      "high": 0.563,
+      "value": 0.382,
+      "low": 0.239,
+      "high": 0.55,
       "k": 13,
-      "n": 33
+      "n": 34
      },
      "mean_move_in_predicted_direction_pct": {
       "value": -6.23,
@@ -612,16 +612,16 @@
   "insider_activity": {
    "price_only": true,
    "all": {
-    "predictions": 2223,
+    "predictions": 2247,
     "event_confirmation": null,
     "market_reaction": {
      "moves_n": 2133,
      "direction_hit_rate": {
       "value": 0.499,
-      "low": 0.478,
+      "low": 0.477,
       "high": 0.52,
       "k": 1065,
-      "n": 2135
+      "n": 2136
      },
      "mean_move_in_predicted_direction_pct": {
       "value": 0.11,
@@ -654,16 +654,16 @@
     }
    },
    "africa": {
-    "predictions": 139,
+    "predictions": 163,
     "event_confirmation": null,
     "market_reaction": {
      "moves_n": 55,
      "direction_hit_rate": {
-      "value": 0.649,
-      "low": 0.519,
-      "high": 0.76,
+      "value": 0.638,
+      "low": 0.509,
+      "high": 0.749,
       "k": 37,
-      "n": 57
+      "n": 58
      },
      "mean_move_in_predicted_direction_pct": {
       "value": 8.73,
@@ -678,51 +678,51 @@
   "leadership_change": {
    "price_only": false,
    "all": {
-    "predictions": 2641,
+    "predictions": 2666,
     "event_confirmation": {
-     "labelled": 2641,
+     "labelled": 2666,
      "unlabelled": 0,
-     "confirmed": 1078,
+     "confirmed": 1079,
      "precision": {
-      "value": 0.408,
-      "low": 0.39,
-      "high": 0.427,
-      "k": 1078,
-      "n": 2641
+      "value": 0.405,
+      "low": 0.386,
+      "high": 0.423,
+      "k": 1079,
+      "n": 2666
      },
      "precision_official_only": {
-      "value": 0.448,
-      "low": 0.428,
-      "high": 0.469,
-      "k": 1042,
-      "n": 2324
+      "value": 0.446,
+      "low": 0.426,
+      "high": 0.466,
+      "k": 1043,
+      "n": 2339
      },
      "base_rate": {
-      "value": 0.248,
-      "hits": 8280,
-      "company_months": 33390
+      "value": 0.239,
+      "hits": 8310,
+      "company_months": 34758
      },
      "lift": {
-      "value": 1.65,
-      "low": 1.57,
-      "high": 1.72
+      "value": 1.69,
+      "low": 1.62,
+      "high": 1.77
      },
      "recall": {
       "value": 0.36,
       "low": 0.346,
-      "high": 0.375,
-      "k": 1607,
-      "n": 4459
+      "high": 0.374,
+      "k": 1608,
+      "n": 4471
      }
     },
     "market_reaction": {
      "moves_n": 2430,
      "direction_hit_rate": {
-      "value": 0.484,
-      "low": 0.464,
+      "value": 0.483,
+      "low": 0.463,
       "high": 0.503,
       "k": 1179,
-      "n": 2438
+      "n": 2440
      },
      "mean_move_in_predicted_direction_pct": {
       "value": -0.7,
@@ -790,51 +790,51 @@
     }
    },
    "africa": {
-    "predictions": 335,
+    "predictions": 360,
     "event_confirmation": {
-     "labelled": 335,
+     "labelled": 360,
      "unlabelled": 0,
-     "confirmed": 21,
+     "confirmed": 22,
      "precision": {
-      "value": 0.063,
+      "value": 0.061,
       "low": 0.041,
-      "high": 0.094,
-      "k": 21,
-      "n": 335
+      "high": 0.091,
+      "k": 22,
+      "n": 360
      },
      "precision_official_only": {
-      "value": 0.056,
-      "low": 0.01,
-      "high": 0.258,
-      "k": 1,
-      "n": 18
+      "value": 0.061,
+      "low": 0.017,
+      "high": 0.196,
+      "k": 2,
+      "n": 33
      },
      "base_rate": {
       "value": 0.014,
-      "hits": 208,
-      "company_months": 15174
+      "hits": 238,
+      "company_months": 16542
      },
      "lift": {
-      "value": 4.5,
+      "value": 4.36,
       "low": 2.93,
-      "high": 6.71
+      "high": 6.5
      },
      "recall": {
-      "value": 0.276,
-      "low": 0.197,
-      "high": 0.371,
-      "k": 27,
-      "n": 98
+      "value": 0.255,
+      "low": 0.182,
+      "high": 0.343,
+      "k": 28,
+      "n": 110
      }
     },
     "market_reaction": {
      "moves_n": 140,
      "direction_hit_rate": {
-      "value": 0.459,
-      "low": 0.381,
-      "high": 0.54,
+      "value": 0.453,
+      "low": 0.376,
+      "high": 0.533,
       "k": 68,
-      "n": 148
+      "n": 150
      },
      "mean_move_in_predicted_direction_pct": {
       "value": -6.36,
@@ -849,41 +849,41 @@
   "m_and_a_activity": {
    "price_only": false,
    "all": {
-    "predictions": 2452,
+    "predictions": 2490,
     "event_confirmation": {
-     "labelled": 2452,
+     "labelled": 2490,
      "unlabelled": 0,
-     "confirmed": 222,
+     "confirmed": 228,
      "precision": {
-      "value": 0.091,
-      "low": 0.08,
-      "high": 0.103,
-      "k": 222,
-      "n": 2452
+      "value": 0.092,
+      "low": 0.081,
+      "high": 0.104,
+      "k": 228,
+      "n": 2490
      },
      "precision_official_only": {
-      "value": 0.075,
-      "low": 0.065,
-      "high": 0.087,
-      "k": 175,
-      "n": 2328
+      "value": 0.077,
+      "low": 0.067,
+      "high": 0.089,
+      "k": 181,
+      "n": 2343
      },
      "base_rate": {
-      "value": 0.046,
-      "hits": 1549,
-      "company_months": 33390
+      "value": 0.047,
+      "hits": 1626,
+      "company_months": 34758
      },
      "lift": {
-      "value": 1.98,
-      "low": 1.74,
-      "high": 2.24
+      "value": 1.96,
+      "low": 1.72,
+      "high": 2.21
      },
      "recall": {
-      "value": 0.373,
-      "low": 0.352,
-      "high": 0.393,
-      "k": 805,
-      "n": 2161
+      "value": 0.368,
+      "low": 0.348,
+      "high": 0.388,
+      "k": 820,
+      "n": 2227
      }
     },
     "market_reaction": {
@@ -891,9 +891,9 @@
      "direction_hit_rate": {
       "value": 0.524,
       "low": 0.502,
-      "high": 0.546,
+      "high": 0.545,
       "k": 1069,
-      "n": 2040
+      "n": 2041
      },
      "mean_move_in_predicted_direction_pct": {
       "value": 111.15,
@@ -909,37 +909,37 @@
     "event_confirmation": {
      "labelled": 1773,
      "unlabelled": 0,
-     "confirmed": 208,
+     "confirmed": 210,
      "precision": {
-      "value": 0.117,
-      "low": 0.103,
-      "high": 0.133,
-      "k": 208,
+      "value": 0.118,
+      "low": 0.104,
+      "high": 0.134,
+      "k": 210,
       "n": 1773
      },
      "precision_official_only": {
-      "value": 0.095,
-      "low": 0.082,
-      "high": 0.109,
-      "k": 168,
+      "value": 0.096,
+      "low": 0.083,
+      "high": 0.11,
+      "k": 170,
       "n": 1773
      },
      "base_rate": {
-      "value": 0.077,
-      "hits": 1403,
+      "value": 0.079,
+      "hits": 1431,
       "company_months": 18216
      },
      "lift": {
-      "value": 1.52,
-      "low": 1.34,
-      "high": 1.73
+      "value": 1.49,
+      "low": 1.32,
+      "high": 1.7
      },
      "recall": {
-      "value": 0.38,
-      "low": 0.359,
-      "high": 0.401,
-      "k": 778,
-      "n": 2050
+      "value": 0.378,
+      "low": 0.358,
+      "high": 0.4,
+      "k": 781,
+      "n": 2064
      }
     },
     "market_reaction": {
@@ -961,51 +961,51 @@
     }
    },
    "africa": {
-    "predictions": 679,
+    "predictions": 717,
     "event_confirmation": {
-     "labelled": 679,
+     "labelled": 717,
      "unlabelled": 0,
-     "confirmed": 14,
+     "confirmed": 18,
      "precision": {
-      "value": 0.021,
-      "low": 0.012,
-      "high": 0.034,
-      "k": 14,
-      "n": 679
+      "value": 0.025,
+      "low": 0.016,
+      "high": 0.039,
+      "k": 18,
+      "n": 717
      },
      "precision_official_only": {
-      "value": 0.013,
-      "low": 0.006,
-      "high": 0.026,
-      "k": 7,
-      "n": 555
+      "value": 0.019,
+      "low": 0.011,
+      "high": 0.034,
+      "k": 11,
+      "n": 570
      },
      "base_rate": {
-      "value": 0.01,
-      "hits": 146,
-      "company_months": 15174
+      "value": 0.012,
+      "hits": 195,
+      "company_months": 16542
      },
      "lift": {
-      "value": 2.1,
-      "low": 1.2,
-      "high": 3.4
+      "value": 2.08,
+      "low": 1.33,
+      "high": 3.25
      },
      "recall": {
-      "value": 0.243,
-      "low": 0.173,
-      "high": 0.331,
-      "k": 27,
-      "n": 111
+      "value": 0.239,
+      "low": 0.18,
+      "high": 0.31,
+      "k": 39,
+      "n": 163
      }
     },
     "market_reaction": {
      "moves_n": 258,
      "direction_hit_rate": {
-      "value": 0.525,
-      "low": 0.467,
-      "high": 0.582,
+      "value": 0.523,
+      "low": 0.465,
+      "high": 0.58,
       "k": 149,
-      "n": 284
+      "n": 285
      },
      "mean_move_in_predicted_direction_pct": {
       "value": 42.36,
@@ -1020,9 +1020,9 @@
   "regulatory_action": {
    "price_only": false,
    "all": {
-    "predictions": 514,
+    "predictions": 518,
     "event_confirmation": {
-     "labelled": 514,
+     "labelled": 518,
      "unlabelled": 0,
      "confirmed": 20,
      "precision": {
@@ -1030,19 +1030,19 @@
       "low": 0.025,
       "high": 0.059,
       "k": 20,
-      "n": 514
+      "n": 518
      },
      "precision_official_only": {
       "value": 0.0,
       "low": 0.0,
       "high": 0.01,
       "k": 0,
-      "n": 396
+      "n": 397
      },
      "base_rate": {
       "value": 0.007,
       "hits": 249,
-      "company_months": 33390
+      "company_months": 34758
      },
      "lift": {
       "value": 5.57,
@@ -1132,34 +1132,34 @@
     }
    },
    "africa": {
-    "predictions": 130,
+    "predictions": 134,
     "event_confirmation": {
-     "labelled": 130,
+     "labelled": 134,
      "unlabelled": 0,
      "confirmed": 6,
      "precision": {
-      "value": 0.046,
+      "value": 0.045,
       "low": 0.021,
-      "high": 0.097,
+      "high": 0.094,
       "k": 6,
-      "n": 130
+      "n": 134
      },
      "precision_official_only": {
       "value": 0.0,
       "low": 0.0,
-      "high": 0.243,
+      "high": 0.228,
       "k": 0,
-      "n": 12
+      "n": 13
      },
      "base_rate": {
-      "value": 0.005,
+      "value": 0.004,
       "hits": 70,
-      "company_months": 15174
+      "company_months": 16542
      },
      "lift": {
-      "value": 9.2,
-      "low": 4.2,
-      "high": 19.4
+      "value": 11.25,
+      "low": 5.25,
+      "high": 23.5
      },
      "recall": {
       "value": 0.25,
@@ -1191,24 +1191,24 @@
  },
  "pooled_confirmable": {
   "all": {
-   "predictions": 5986,
+   "predictions": 6063,
    "event_confirmation": {
-    "labelled": 5986,
+    "labelled": 6063,
     "unlabelled": 0,
-    "confirmed": 1337,
+    "confirmed": 1344,
     "precision": {
-     "value": 0.223,
-     "low": 0.213,
-     "high": 0.234,
-     "k": 1337,
-     "n": 5986
+     "value": 0.222,
+     "low": 0.211,
+     "high": 0.232,
+     "k": 1344,
+     "n": 6063
     },
     "precision_official_only": {
      "value": 0.231,
-     "low": 0.22,
+     "low": 0.219,
      "high": 0.242,
-     "k": 1232,
-     "n": 5336
+     "k": 1239,
+     "n": 5375
     },
     "base_rate": {
      "value": null,
@@ -1223,9 +1223,9 @@
     "direction_hit_rate": {
      "value": 0.495,
      "low": 0.481,
-     "high": 0.509,
-     "k": 2591,
-     "n": 5234
+     "high": 0.508,
+     "k": 2592,
+     "n": 5238
     },
     "mean_move_in_predicted_direction_pct": {
      "value": 38.59,
@@ -1241,19 +1241,19 @@
    "event_confirmation": {
     "labelled": 4746,
     "unlabelled": 0,
-    "confirmed": 1295,
+    "confirmed": 1297,
     "precision": {
      "value": 0.273,
-     "low": 0.26,
+     "low": 0.261,
      "high": 0.286,
-     "k": 1295,
+     "k": 1297,
      "n": 4746
     },
     "precision_official_only": {
      "value": 0.258,
      "low": 0.246,
      "high": 0.271,
-     "k": 1224,
+     "k": 1226,
      "n": 4746
     },
     "base_rate": {
@@ -1283,24 +1283,24 @@
    }
   },
   "africa": {
-   "predictions": 1240,
+   "predictions": 1317,
    "event_confirmation": {
-    "labelled": 1240,
+    "labelled": 1317,
     "unlabelled": 0,
-    "confirmed": 42,
+    "confirmed": 47,
     "precision": {
-     "value": 0.034,
-     "low": 0.025,
-     "high": 0.045,
-     "k": 42,
-     "n": 1240
+     "value": 0.036,
+     "low": 0.027,
+     "high": 0.047,
+     "k": 47,
+     "n": 1317
     },
     "precision_official_only": {
-     "value": 0.014,
-     "low": 0.007,
-     "high": 0.027,
-     "k": 8,
-     "n": 590
+     "value": 0.021,
+     "low": 0.012,
+     "high": 0.035,
+     "k": 13,
+     "n": 629
     },
     "base_rate": {
      "value": null,
@@ -1313,11 +1313,11 @@
    "market_reaction": {
     "moves_n": 495,
     "direction_hit_rate": {
-     "value": 0.482,
-     "low": 0.44,
-     "high": 0.525,
-     "k": 259,
-     "n": 537
+     "value": 0.481,
+     "low": 0.439,
+     "high": 0.523,
+     "k": 260,
+     "n": 541
     },
     "mean_move_in_predicted_direction_pct": {
      "value": -23.23,
@@ -1331,7 +1331,7 @@
  },
  "alpha": {
   "what_it_is": "A ranking from declared weights (severity 35, source credibility 25, corroboration 20, recency 10, liquidity 10). The weights were not fitted to outcomes.",
-  "spearman_alpha_vs_confirmed": 0.264,
+  "spearman_alpha_vs_confirmed": 0.262,
   "bands": {
    "low": {
     "alpha_range": [
@@ -1339,18 +1339,18 @@
      44.7
     ],
     "event_confirmation": {
-     "value": 0.086,
+     "value": 0.087,
      "low": 0.075,
      "high": 0.1,
-     "k": 169,
-     "n": 1954
+     "k": 172,
+     "n": 1984
     },
     "direction_hit_rate": {
-     "value": 0.502,
+     "value": 0.501,
      "low": 0.479,
-     "high": 0.524,
+     "high": 0.523,
      "k": 980,
-     "n": 1954
+     "n": 1956
     },
     "mean_move_in_predicted_direction_pct": {
      "value": 99.28,
@@ -1366,18 +1366,18 @@
      64.3
     ],
     "event_confirmation": {
-     "value": 0.221,
-     "low": 0.203,
-     "high": 0.239,
-     "k": 441,
-     "n": 1998
+     "value": 0.219,
+     "low": 0.202,
+     "high": 0.238,
+     "k": 445,
+     "n": 2028
     },
     "direction_hit_rate": {
-     "value": 0.496,
+     "value": 0.495,
      "low": 0.474,
      "high": 0.517,
-     "k": 1038,
-     "n": 2094
+     "k": 1039,
+     "n": 2098
     },
     "mean_move_in_predicted_direction_pct": {
      "value": 4.81,
@@ -1393,11 +1393,11 @@
      95.3
     ],
     "event_confirmation": {
-     "value": 0.357,
-     "low": 0.337,
-     "high": 0.379,
+     "value": 0.354,
+     "low": 0.334,
+     "high": 0.375,
      "k": 727,
-     "n": 2034
+     "n": 2051
     },
     "direction_hit_rate": {
      "value": 0.502,
@@ -1417,56 +1417,56 @@
   },
   "by_type": {
    "credit_risk": {
-    "labelled": 158,
+    "labelled": 165,
     "precision": {
      "low": 0.0,
      "middle": 0.0,
-     "high": 0.073
+     "high": 0.071
     },
-    "spearman": 0.194
+    "spearman": 0.19
    },
    "debt_restructuring": {
-    "labelled": 80,
+    "labelled": 82,
     "precision": {
      "low": 0.0,
      "middle": 0.038,
-     "high": 0.036
+     "high": 0.033
     },
-    "spearman": 0.066
+    "spearman": 0.057
    },
    "distressed_asset": {
-    "labelled": 141,
+    "labelled": 142,
     "precision": {
      "low": 0.022,
      "middle": 0.062,
-     "high": 0.149
+     "high": 0.146
     },
-    "spearman": 0.23
+    "spearman": 0.228
    },
    "leadership_change": {
-    "labelled": 2641,
+    "labelled": 2666,
     "precision": {
-     "low": 0.232,
-     "middle": 0.445,
-     "high": 0.48
+     "low": 0.227,
+     "middle": 0.442,
+     "high": 0.479
     },
-    "spearman": 0.161
+    "spearman": 0.166
    },
    "m_and_a_activity": {
-    "labelled": 2452,
+    "labelled": 2490,
     "precision": {
-     "low": 0.067,
-     "middle": 0.056,
-     "high": 0.149
+     "low": 0.069,
+     "middle": 0.055,
+     "high": 0.15
     },
-    "spearman": 0.135
+    "spearman": 0.132
    },
    "regulatory_action": {
-    "labelled": 514,
+    "labelled": 518,
     "precision": {
-     "low": 0.042,
+     "low": 0.041,
      "middle": 0.036,
-     "high": 0.039
+     "high": 0.038
     },
     "spearman": -0.01
    }

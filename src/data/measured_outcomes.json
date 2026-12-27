@@ -1,5 +1,5 @@
 {
- "companies": 1855,
+ "companies": 1931,
  "method": "Confirmation: share of flags followed within 90 days by a confirming filing, disclosure or credible report. Moves: market-adjusted return over 10 calendar days after the flag (first close on or after day 10). Figures with fewer than 10 observations are reported as insufficient history; smaller groups are smoothed toward their parent rate with 5 pseudo-observations.",
  "observations": [
   [
@@ -13982,7 +13982,7 @@
   [
    "m_and_a_activity",
    "low",
-   false,
+   true,
    true,
    4.81,
    "acquisition",
@@ -38012,7 +38012,7 @@
   [
    "m_and_a_activity",
    "low",
-   false,
+   true,
    true,
    4.55,
    "unspecified",
@@ -72878,7 +72878,7 @@
   [
    "m_and_a_activity",
    "low",
-   false,
+   true,
    null,
    null,
    "acquisition",
@@ -73382,7 +73382,7 @@
   [
    "m_and_a_activity",
    "medium",
-   false,
+   true,
    null,
    null,
    "acquisition",
@@ -77153,7 +77153,7 @@
   [
    "m_and_a_activity",
    "low",
-   false,
+   true,
    null,
    null,
    "acquisition",
@@ -78152,7 +78152,7 @@
   [
    "m_and_a_activity",
    "low",
-   false,
+   true,
    null,
    null,
    "unspecified",
@@ -82963,12 +82963,966 @@
    null,
    "unspecified",
    "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   false,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "low",
+   null,
+   false,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   false,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   false,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "earnings_surprise",
+   "low",
+   null,
+   false,
+   null,
+   "results_update",
+   "africa"
+  ],
+  [
+   "credit_risk",
+   "low",
+   false,
+   true,
+   null,
+   "auditor_change",
+   "africa"
+  ],
+  [
+   "earnings_surprise",
+   "low",
+   null,
+   null,
+   null,
+   "results_update",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "earnings_surprise",
+   "low",
+   null,
+   null,
+   null,
+   "results_update",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "low",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "ipo_preparation",
+   "africa"
+  ],
+  [
+   "earnings_surprise",
+   "low",
+   null,
+   null,
+   null,
+   "results_update",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "merger",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "capital_raise",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "regulatory_action",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "regulatory_action",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "merger",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "regulatory_action",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "merger",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "merger",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "high",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "medium",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "merger",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "debt_restructuring",
+   "medium",
+   false,
+   null,
+   null,
+   "refinancing",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   true,
+   null,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "earnings_surprise",
+   "low",
+   null,
+   null,
+   null,
+   "results_update",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "high",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "medium",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "high",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "medium",
+   false,
+   null,
+   null,
+   "capital_raise",
+   "africa"
+  ],
+  [
+   "credit_risk",
+   "high",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "critical",
+   false,
+   null,
+   null,
+   "capital_raise",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "critical",
+   false,
+   null,
+   null,
+   "capital_raise",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "low",
+   null,
+   null,
+   null,
+   "stake_acquisition",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "capital_raise",
+   "africa"
+  ],
+  [
+   "credit_risk",
+   "high",
+   false,
+   null,
+   null,
+   "late_filing",
+   "africa"
+  ],
+  [
+   "regulatory_action",
+   "medium",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "credit_risk",
+   "high",
+   false,
+   null,
+   null,
+   "late_filing",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_departure",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "capital_raise",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "medium",
+   false,
+   null,
+   null,
+   "capital_raise",
+   "africa"
+  ],
+  [
+   "credit_risk",
+   "high",
+   false,
+   null,
+   null,
+   "late_filing",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "medium",
+   false,
+   null,
+   null,
+   "acquisition",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_departure",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "credit_risk",
+   "high",
+   false,
+   null,
+   null,
+   "late_filing",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "low",
+   false,
+   null,
+   null,
+   "merger",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "low",
+   false,
+   null,
+   null,
+   "executive_appointment",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "high",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "insider_activity",
+   "medium",
+   null,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "m_and_a_activity",
+   "high",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "debt_restructuring",
+   "medium",
+   false,
+   null,
+   null,
+   "debt_restructuring",
+   "africa"
+  ],
+  [
+   "distressed_asset",
+   "medium",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "credit_risk",
+   "medium",
+   false,
+   null,
+   null,
+   "unspecified",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "board_change",
+   "africa"
+  ],
+  [
+   "leadership_change",
+   "medium",
+   false,
+   null,
+   null,
+   "executive_departure",
+   "africa"
   ]
  ],
  "overall_confirmation": {
-  "confirmed": 1337,
-  "labelled": 5986,
-  "rate": 0.2234
+  "confirmed": 1344,
+  "labelled": 6063,
+  "rate": 0.2217
  },
  "period": "2025-01-15 to 2026-06-15",
  "signals": {
@@ -82976,6 +83930,15 @@
    "by_market": {
     "africa": {
      "by_subtype": {
+      "auditor_change": {
+       "confirmation": {
+        "confirmed": 0,
+        "labelled": 1,
+        "rate": 0.0
+       },
+       "moves": null,
+       "predictions": 1
+      },
       "default": {
        "confirmation": {
         "confirmed": 0,
@@ -82997,11 +83960,11 @@
       "late_filing": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 1,
+        "labelled": 5,
         "rate": 0.0
        },
        "moves": null,
-       "predictions": 1
+       "predictions": 5
       },
       "rating_downgrade": {
        "confirmation": {
@@ -83021,7 +83984,7 @@
       "unspecified": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 22,
+        "labelled": 24,
         "rate": 0.0
        },
        "moves": {
@@ -83031,13 +83994,13 @@
         "p75": 3.94,
         "share_negative": 0.182
        },
-       "predictions": 22
+       "predictions": 24
       }
      },
      "type": {
       "confirmation": {
        "confirmed": 0,
-       "labelled": 30,
+       "labelled": 37,
        "rate": 0.0
       },
       "moves": {
@@ -83047,7 +84010,7 @@
        "p75": 3.91,
        "share_negative": 0.286
       },
-      "predictions": 30
+      "predictions": 37
      }
     },
     "us": {
@@ -83164,8 +84127,8 @@
     "high": {
      "confirmation": {
       "confirmed": 3,
-      "labelled": 65,
-      "rate": 0.0462
+      "labelled": 70,
+      "rate": 0.0429
      },
      "moves": {
       "median": -0.4,
@@ -83174,12 +84137,12 @@
       "p75": 4.14,
       "share_negative": 0.565
      },
-     "predictions": 65
+     "predictions": 70
     },
     "low": {
      "confirmation": {
       "confirmed": 0,
-      "labelled": 80,
+      "labelled": 81,
       "rate": 0.0
      },
      "moves": {
@@ -83189,12 +84152,12 @@
       "p75": 4.82,
       "share_negative": 0.46
      },
-     "predictions": 80
+     "predictions": 81
     },
     "medium": {
      "confirmation": {
       "confirmed": 0,
-      "labelled": 8,
+      "labelled": 9,
       "rate": 0.0
      },
      "moves": {
@@ -83204,10 +84167,19 @@
       "p75": 3.92,
       "share_negative": 0.375
      },
-     "predictions": 8
+     "predictions": 9
     }
    },
    "by_subtype": {
+    "auditor_change": {
+     "confirmation": {
+      "confirmed": 0,
+      "labelled": 1,
+      "rate": 0.0
+     },
+     "moves": null,
+     "predictions": 1
+    },
     "default": {
      "confirmation": {
       "confirmed": 0,
@@ -83241,11 +84213,11 @@
     "late_filing": {
      "confirmation": {
       "confirmed": 0,
-      "labelled": 1,
+      "labelled": 5,
       "rate": 0.0
      },
      "moves": null,
-     "predictions": 1
+     "predictions": 5
     },
     "liquidity_stress": {
      "confirmation": {
@@ -83281,8 +84253,8 @@
    "type": {
     "confirmation": {
      "confirmed": 4,
-     "labelled": 158,
-     "rate": 0.0253
+     "labelled": 165,
+     "rate": 0.0242
     },
     "moves": {
      "median": -0.04,
@@ -83291,7 +84263,7 @@
      "p75": 4.29,
      "share_negative": 0.507
     },
-    "predictions": 158
+    "predictions": 165
    }
   },
   "debt_restructuring": {
@@ -83310,7 +84282,7 @@
       "debt_restructuring": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 2,
+        "labelled": 3,
         "rate": 0.0
        },
        "moves": {
@@ -83320,12 +84292,12 @@
         "p75": 3.94,
         "share_negative": 0.0
        },
-       "predictions": 2
+       "predictions": 3
       },
       "refinancing": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 12,
+        "labelled": 13,
         "rate": 0.0
        },
        "moves": {
@@ -83335,7 +84307,7 @@
         "p75": 4.97,
         "share_negative": 0.333
        },
-       "predictions": 12
+       "predictions": 13
       },
       "unspecified": {
        "confirmation": {
@@ -83356,7 +84328,7 @@
      "type": {
       "confirmation": {
        "confirmed": 0,
-       "labelled": 24,
+       "labelled": 26,
        "rate": 0.0
       },
       "moves": {
@@ -83366,7 +84338,7 @@
        "p75": 4.67,
        "share_negative": 0.417
       },
-      "predictions": 24
+      "predictions": 26
      }
     },
     "us": {
@@ -83498,7 +84470,7 @@
     "medium": {
      "confirmation": {
       "confirmed": 0,
-      "labelled": 8,
+      "labelled": 10,
       "rate": 0.0
      },
      "moves": {
@@ -83508,7 +84480,7 @@
       "p75": 2.04,
       "share_negative": 0.75
      },
-     "predictions": 8
+     "predictions": 10
     }
    },
    "by_subtype": {
@@ -83539,7 +84511,7 @@
     "debt_restructuring": {
      "confirmation": {
       "confirmed": 0,
-      "labelled": 6,
+      "labelled": 7,
       "rate": 0.0
      },
      "moves": {
@@ -83549,7 +84521,7 @@
       "p75": 4.38,
       "share_negative": 0.6
      },
-     "predictions": 6
+     "predictions": 7
     },
     "maturity_extension": {
      "confirmation": {
@@ -83569,8 +84541,8 @@
     "refinancing": {
      "confirmation": {
       "confirmed": 1,
-      "labelled": 44,
-      "rate": 0.0227
+      "labelled": 45,
+      "rate": 0.0222
      },
      "moves": {
       "median": 1.49,
@@ -83579,14 +84551,14 @@
       "p75": 3.65,
       "share_negative": 0.395
      },
-     "predictions": 44
+     "predictions": 45
     }
    },
    "type": {
     "confirmation": {
      "confirmed": 2,
-     "labelled": 80,
-     "rate": 0.025
+     "labelled": 82,
+     "rate": 0.0244
     },
     "moves": {
      "median": 1.1,
@@ -83595,7 +84567,7 @@
      "p75": 4.09,
      "share_negative": 0.433
     },
-    "predictions": 80
+    "predictions": 82
    }
   },
   "distressed_asset": {
@@ -83659,7 +84631,7 @@
       "unspecified": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 14,
+        "labelled": 15,
         "rate": 0.0
        },
        "moves": {
@@ -83669,14 +84641,14 @@
         "p75": 3.94,
         "share_negative": 0.0
        },
-       "predictions": 14
+       "predictions": 15
       }
      },
      "type": {
       "confirmation": {
        "confirmed": 1,
-       "labelled": 42,
-       "rate": 0.0238
+       "labelled": 43,
+       "rate": 0.0233
       },
       "moves": {
        "median": 1.4,
@@ -83685,7 +84657,7 @@
        "p75": 4.11,
        "share_negative": 0.333
       },
-      "predictions": 42
+      "predictions": 43
      }
     },
     "us": {
@@ -83832,7 +84804,7 @@
     "medium": {
      "confirmation": {
       "confirmed": 0,
-      "labelled": 9,
+      "labelled": 10,
       "rate": 0.0
      },
      "moves": {
@@ -83842,7 +84814,7 @@
       "p75": 14.63,
       "share_negative": 0.0
      },
-     "predictions": 9
+     "predictions": 10
     }
    },
    "by_subtype": {
@@ -83910,8 +84882,8 @@
    "type": {
     "confirmation": {
      "confirmed": 11,
-     "labelled": 141,
-     "rate": 0.078
+     "labelled": 142,
+     "rate": 0.0775
     },
     "moves": {
      "median": 1.14,
@@ -83920,7 +84892,7 @@
      "p75": 4.24,
      "share_negative": 0.427
     },
-    "predictions": 141
+    "predictions": 142
    }
   },
   "earnings_surprise": {
@@ -83990,8 +84962,8 @@
       "results_update": {
        "direction": {
         "correct": 7,
-        "labelled": 18,
-        "rate": 0.3889
+        "labelled": 19,
+        "rate": 0.3684
        },
        "moves": {
         "median": -1.78,
@@ -84000,7 +84972,7 @@
         "p75": 1.83,
         "share_negative": 0.647
        },
-       "predictions": 36
+       "predictions": 41
       },
       "unspecified": {
        "direction": {
@@ -84021,8 +84993,8 @@
      "type": {
       "direction": {
        "correct": 13,
-       "labelled": 33,
-       "rate": 0.3939
+       "labelled": 34,
+       "rate": 0.3824
       },
       "moves": {
        "median": -1.58,
@@ -84031,7 +85003,7 @@
        "p75": 1.65,
        "share_negative": 0.633
       },
-      "predictions": 91
+      "predictions": 96
      }
     },
     "us": {
@@ -84178,8 +85150,8 @@
     "low": {
      "direction": {
       "correct": 194,
-      "labelled": 344,
-      "rate": 0.564
+      "labelled": 345,
+      "rate": 0.5623
      },
      "moves": {
       "median": 0.61,
@@ -84188,7 +85160,7 @@
       "p75": 3.62,
       "share_negative": 0.43
      },
-     "predictions": 384
+     "predictions": 389
     },
     "medium": {
      "direction": {
@@ -84270,8 +85242,8 @@
     "results_update": {
      "direction": {
       "correct": 269,
-      "labelled": 515,
-      "rate": 0.5223
+      "labelled": 516,
+      "rate": 0.5213
      },
      "moves": {
       "median": 0.26,
@@ -84280,14 +85252,14 @@
       "p75": 2.71,
       "share_negative": 0.467
      },
-     "predictions": 536
+     "predictions": 541
     }
    },
    "type": {
     "direction": {
      "correct": 505,
-     "labelled": 946,
-     "rate": 0.5338
+     "labelled": 947,
+     "rate": 0.5333
     },
     "moves": {
      "median": 0.44,
@@ -84296,7 +85268,7 @@
      "p75": 3.12,
      "share_negative": 0.444
     },
-    "predictions": 1009
+    "predictions": 1014
    }
   },
   "insider_activity": {
@@ -84361,7 +85333,7 @@
         "p75": 0.3,
         "share_negative": 0.0
        },
-       "predictions": 7
+       "predictions": 8
       },
       "stake_disposal": {
        "direction": {
@@ -84381,8 +85353,8 @@
       "unspecified": {
        "direction": {
         "correct": 30,
-        "labelled": 45,
-        "rate": 0.6667
+        "labelled": 46,
+        "rate": 0.6522
        },
        "moves": {
         "median": 1.53,
@@ -84391,14 +85363,14 @@
         "p75": 4.48,
         "share_negative": 0.341
        },
-       "predictions": 110
+       "predictions": 133
       }
      },
      "type": {
       "direction": {
        "correct": 37,
-       "labelled": 57,
-       "rate": 0.6491
+       "labelled": 58,
+       "rate": 0.6379
       },
       "moves": {
        "median": 1.38,
@@ -84407,7 +85379,7 @@
        "p75": 4.47,
        "share_negative": 0.309
       },
-      "predictions": 139
+      "predictions": 163
      }
     },
     "us": {
@@ -84534,13 +85506,13 @@
       "p75": 3.46,
       "share_negative": 0.456
      },
-     "predictions": 1925
+     "predictions": 1937
     },
     "low": {
      "direction": {
       "correct": 116,
-      "labelled": 207,
-      "rate": 0.5604
+      "labelled": 208,
+      "rate": 0.5577
      },
      "moves": {
       "median": 0.93,
@@ -84549,7 +85521,7 @@
       "p75": 3.98,
       "share_negative": 0.442
      },
-     "predictions": 257
+     "predictions": 260
     },
     "medium": {
      "direction": {
@@ -84564,7 +85536,7 @@
       "p75": 2.46,
       "share_negative": 0.5
      },
-     "predictions": 41
+     "predictions": 50
     }
    },
    "by_subtype": {
@@ -84641,7 +85613,7 @@
       "p75": 0.3,
       "share_negative": 0.667
      },
-     "predictions": 9
+     "predictions": 10
     },
     "stake_disposal": {
      "direction": {
@@ -84662,8 +85634,8 @@
    "type": {
     "direction": {
      "correct": 1065,
-     "labelled": 2135,
-     "rate": 0.4988
+     "labelled": 2136,
+     "rate": 0.4986
     },
     "moves": {
      "median": 0.49,
@@ -84672,7 +85644,7 @@
      "p75": 3.48,
      "share_negative": 0.455
     },
-    "predictions": 2223
+    "predictions": 2247
    }
   },
   "leadership_change": {
@@ -84682,8 +85654,8 @@
       "board_change": {
        "confirmation": {
         "confirmed": 3,
-        "labelled": 27,
-        "rate": 0.1111
+        "labelled": 36,
+        "rate": 0.0833
        },
        "moves": {
         "median": 4.0,
@@ -84692,13 +85664,13 @@
         "p75": 7.83,
         "share_negative": 0.0
        },
-       "predictions": 27
+       "predictions": 36
       },
       "executive_appointment": {
        "confirmation": {
-        "confirmed": 10,
-        "labelled": 185,
-        "rate": 0.0541
+        "confirmed": 11,
+        "labelled": 194,
+        "rate": 0.0567
        },
        "moves": {
         "median": -0.92,
@@ -84707,13 +85679,13 @@
         "p75": 4.07,
         "share_negative": 0.549
        },
-       "predictions": 185
+       "predictions": 194
       },
       "executive_departure": {
        "confirmation": {
         "confirmed": 1,
-        "labelled": 29,
-        "rate": 0.0345
+        "labelled": 32,
+        "rate": 0.0312
        },
        "moves": {
         "median": 0.58,
@@ -84722,7 +85694,7 @@
         "p75": 3.97,
         "share_negative": 0.294
        },
-       "predictions": 29
+       "predictions": 32
       },
       "founder_departure": {
        "confirmation": {
@@ -84742,8 +85714,8 @@
       "unspecified": {
        "confirmation": {
         "confirmed": 7,
-        "labelled": 93,
-        "rate": 0.0753
+        "labelled": 97,
+        "rate": 0.0722
        },
        "moves": {
         "median": 1.0,
@@ -84752,14 +85724,14 @@
         "p75": 4.81,
         "share_negative": 0.488
        },
-       "predictions": 93
+       "predictions": 97
       }
      },
      "type": {
       "confirmation": {
-       "confirmed": 21,
-       "labelled": 335,
-       "rate": 0.0627
+       "confirmed": 22,
+       "labelled": 360,
+       "rate": 0.0611
       },
       "moves": {
        "median": 0.57,
@@ -84768,7 +85740,7 @@
        "p75": 4.23,
        "share_negative": 0.464
       },
-      "predictions": 335
+      "predictions": 360
      }
     },
     "us": {
@@ -84869,9 +85841,9 @@
     },
     "low": {
      "confirmation": {
-      "confirmed": 130,
-      "labelled": 567,
-      "rate": 0.2293
+      "confirmed": 131,
+      "labelled": 581,
+      "rate": 0.2255
      },
      "moves": {
       "median": 0.58,
@@ -84880,13 +85852,13 @@
       "p75": 3.81,
       "share_negative": 0.44
      },
-     "predictions": 567
+     "predictions": 581
     },
     "medium": {
      "confirmation": {
       "confirmed": 919,
-      "labelled": 2015,
-      "rate": 0.4561
+      "labelled": 2026,
+      "rate": 0.4536
      },
      "moves": {
       "median": 0.09,
@@ -84895,15 +85867,15 @@
       "p75": 3.11,
       "share_negative": 0.494
      },
-     "predictions": 2015
+     "predictions": 2026
     }
    },
    "by_subtype": {
     "board_change": {
      "confirmation": {
       "confirmed": 914,
-      "labelled": 2000,
-      "rate": 0.457
+      "labelled": 2009,
+      "rate": 0.455
      },
      "moves": {
       "median": 0.08,
@@ -84912,13 +85884,13 @@
       "p75": 3.06,
       "share_negative": 0.495
      },
-     "predictions": 2000
+     "predictions": 2009
     },
     "executive_appointment": {
      "confirmation": {
-      "confirmed": 91,
-      "labelled": 374,
-      "rate": 0.2433
+      "confirmed": 92,
+      "labelled": 383,
+      "rate": 0.2402
      },
      "moves": {
       "median": 0.44,
@@ -84927,13 +85899,13 @@
       "p75": 4.11,
       "share_negative": 0.452
      },
-     "predictions": 374
+     "predictions": 383
     },
     "executive_departure": {
      "confirmation": {
       "confirmed": 13,
-      "labelled": 60,
-      "rate": 0.2167
+      "labelled": 63,
+      "rate": 0.2063
      },
      "moves": {
       "median": 0.81,
@@ -84942,7 +85914,7 @@
       "p75": 4.21,
       "share_negative": 0.396
      },
-     "predictions": 60
+     "predictions": 63
     },
     "founder_departure": {
      "confirmation": {
@@ -84962,9 +85934,9 @@
    },
    "type": {
     "confirmation": {
-     "confirmed": 1078,
-     "labelled": 2641,
-     "rate": 0.4082
+     "confirmed": 1079,
+     "labelled": 2666,
+     "rate": 0.4047
     },
     "moves": {
      "median": 0.17,
@@ -84973,7 +85945,7 @@
      "p75": 3.27,
      "share_negative": 0.484
     },
-    "predictions": 2641
+    "predictions": 2666
    }
   },
   "m_and_a_activity": {
@@ -84982,9 +85954,9 @@
      "by_subtype": {
       "acquisition": {
        "confirmation": {
-        "confirmed": 8,
-        "labelled": 268,
-        "rate": 0.0299
+        "confirmed": 11,
+        "labelled": 277,
+        "rate": 0.0397
        },
        "moves": {
         "median": -0.24,
@@ -84993,12 +85965,12 @@
         "p75": 3.85,
         "share_negative": 0.51
        },
-       "predictions": 268
+       "predictions": 277
       },
       "capital_raise": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 30,
+        "labelled": 37,
         "rate": 0.0
        },
        "moves": {
@@ -85008,7 +85980,7 @@
         "p75": 1.04,
         "share_negative": 0.571
        },
-       "predictions": 30
+       "predictions": 37
       },
       "divestiture": {
        "confirmation": {
@@ -85022,7 +85994,7 @@
       "ipo_preparation": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 3,
+        "labelled": 4,
         "rate": 0.0
        },
        "moves": {
@@ -85032,7 +86004,7 @@
         "p75": 25.05,
         "share_negative": 0.0
        },
-       "predictions": 3
+       "predictions": 4
       },
       "market_exit": {
        "confirmation": {
@@ -85052,7 +86024,7 @@
       "merger": {
        "confirmation": {
         "confirmed": 0,
-        "labelled": 53,
+        "labelled": 59,
         "rate": 0.0
        },
        "moves": {
@@ -85062,7 +86034,7 @@
         "p75": 5.69,
         "share_negative": 0.455
        },
-       "predictions": 53
+       "predictions": 59
       },
       "merger_control_filing": {
        "confirmation": {
@@ -85096,9 +86068,9 @@
       },
       "unspecified": {
        "confirmation": {
-        "confirmed": 5,
-        "labelled": 290,
-        "rate": 0.0172
+        "confirmed": 6,
+        "labelled": 305,
+        "rate": 0.0197
        },
        "moves": {
         "median": 0.82,
@@ -85107,14 +86079,14 @@
         "p75": 4.73,
         "share_negative": 0.446
        },
-       "predictions": 290
+       "predictions": 305
       }
      },
      "type": {
       "confirmation": {
-       "confirmed": 14,
-       "labelled": 679,
-       "rate": 0.0206
+       "confirmed": 18,
+       "labelled": 717,
+       "rate": 0.0251
       },
       "moves": {
        "median": 0.43,
@@ -85123,16 +86095,16 @@
        "p75": 4.12,
        "share_negative": 0.469
       },
-      "predictions": 679
+      "predictions": 717
      }
     },
     "us": {
      "by_subtype": {
       "acquisition": {
        "confirmation": {
-        "confirmed": 80,
+        "confirmed": 81,
         "labelled": 603,
-        "rate": 0.1327
+        "rate": 0.1343
        },
        "moves": {
         "median": 0.56,
@@ -85235,9 +86207,9 @@
       },
       "unspecified": {
        "confirmation": {
-        "confirmed": 90,
+        "confirmed": 91,
         "labelled": 959,
-        "rate": 0.0938
+        "rate": 0.0949
        },
        "moves": {
         "median": 0.04,
@@ -85251,9 +86223,9 @@
      },
      "type": {
       "confirmation": {
-       "confirmed": 208,
+       "confirmed": 210,
        "labelled": 1773,
-       "rate": 0.1173
+       "rate": 0.1184
       },
       "moves": {
        "median": 0.27,
@@ -85270,8 +86242,8 @@
     "critical": {
      "confirmation": {
       "confirmed": 44,
-      "labelled": 149,
-      "rate": 0.2953
+      "labelled": 151,
+      "rate": 0.2914
      },
      "moves": {
       "median": 0.81,
@@ -85280,13 +86252,13 @@
       "p75": 3.85,
       "share_negative": 0.409
      },
-     "predictions": 149
+     "predictions": 151
     },
     "high": {
      "confirmation": {
       "confirmed": 37,
-      "labelled": 236,
-      "rate": 0.1568
+      "labelled": 240,
+      "rate": 0.1542
      },
      "moves": {
       "median": 0.26,
@@ -85295,13 +86267,13 @@
       "p75": 2.92,
       "share_negative": 0.477
      },
-     "predictions": 236
+     "predictions": 240
     },
     "low": {
      "confirmation": {
-      "confirmed": 122,
-      "labelled": 1842,
-      "rate": 0.0662
+      "confirmed": 127,
+      "labelled": 1869,
+      "rate": 0.068
      },
      "moves": {
       "median": 0.23,
@@ -85310,13 +86282,13 @@
       "p75": 3.54,
       "share_negative": 0.481
      },
-     "predictions": 1842
+     "predictions": 1869
     },
     "medium": {
      "confirmation": {
-      "confirmed": 19,
-      "labelled": 225,
-      "rate": 0.0844
+      "confirmed": 20,
+      "labelled": 230,
+      "rate": 0.087
      },
      "moves": {
       "median": 0.51,
@@ -85325,15 +86297,15 @@
       "p75": 4.41,
       "share_negative": 0.462
      },
-     "predictions": 225
+     "predictions": 230
     }
    },
    "by_subtype": {
     "acquisition": {
      "confirmation": {
-      "confirmed": 88,
-      "labelled": 871,
-      "rate": 0.101
+      "confirmed": 92,
+      "labelled": 880,
+      "rate": 0.1045
      },
      "moves": {
       "median": 0.52,
@@ -85342,13 +86314,13 @@
       "p75": 3.36,
       "share_negative": 0.451
      },
-     "predictions": 871
+     "predictions": 880
     },
     "capital_raise": {
      "confirmation": {
       "confirmed": 1,
-      "labelled": 44,
-      "rate": 0.0227
+      "labelled": 51,
+      "rate": 0.0196
      },
      "moves": {
       "median": 0.96,
@@ -85357,7 +86329,7 @@
       "p75": 3.42,
       "share_negative": 0.381
      },
-     "predictions": 44
+     "predictions": 51
     },
     "divestiture": {
      "confirmation": {
@@ -85377,7 +86349,7 @@
     "ipo_preparation": {
      "confirmation": {
       "confirmed": 0,
-      "labelled": 15,
+      "labelled": 16,
       "rate": 0.0
      },
      "moves": {
@@ -85387,7 +86359,7 @@
       "p75": 7.62,
       "share_negative": 0.5
      },
-     "predictions": 15
+     "predictions": 16
     },
     "market_exit": {
      "confirmation": {
@@ -85407,8 +86379,8 @@
     "merger": {
      "confirmation": {
       "confirmed": 26,
-      "labelled": 172,
-      "rate": 0.1512
+      "labelled": 178,
+      "rate": 0.1461
      },
      "moves": {
       "median": -0.06,
@@ -85417,7 +86389,7 @@
       "p75": 3.55,
       "share_negative": 0.504
      },
-     "predictions": 172
+     "predictions": 178
     },
     "merger_control_filing": {
      "confirmation": {
@@ -85452,9 +86424,9 @@
    },
    "type": {
     "confirmation": {
-     "confirmed": 222,
-     "labelled": 2452,
-     "rate": 0.0905
+     "confirmed": 228,
+     "labelled": 2490,
+     "rate": 0.0916
     },
     "moves": {
      "median": 0.29,
@@ -85463,7 +86435,7 @@
      "p75": 3.57,
      "share_negative": 0.474
     },
-    "predictions": 2452
+    "predictions": 2490
    }
   },
   "regulatory_action": {
@@ -85518,8 +86490,8 @@
       "unspecified": {
        "confirmation": {
         "confirmed": 3,
-        "labelled": 51,
-        "rate": 0.0588
+        "labelled": 55,
+        "rate": 0.0545
        },
        "moves": {
         "median": 1.46,
@@ -85528,14 +86500,14 @@
         "p75": 4.3,
         "share_negative": 0.471
        },
-       "predictions": 51
+       "predictions": 55
       }
      },
      "type": {
       "confirmation": {
        "confirmed": 6,
-       "labelled": 130,
-       "rate": 0.0462
+       "labelled": 134,
+       "rate": 0.0448
       },
       "moves": {
        "median": 0.62,
@@ -85544,7 +86516,7 @@
        "p75": 3.92,
        "share_negative": 0.441
       },
-      "predictions": 130
+      "predictions": 134
      }
     },
     "us": {
@@ -85646,8 +86618,8 @@
     "low": {
      "confirmation": {
       "confirmed": 15,
-      "labelled": 373,
-      "rate": 0.0402
+      "labelled": 376,
+      "rate": 0.0399
      },
      "moves": {
       "median": 0.3,
@@ -85656,13 +86628,13 @@
       "p75": 3.17,
       "share_negative": 0.469
      },
-     "predictions": 373
+     "predictions": 376
     },
     "medium": {
      "confirmation": {
       "confirmed": 1,
-      "labelled": 39,
-      "rate": 0.0256
+      "labelled": 40,
+      "rate": 0.025
      },
      "moves": {
       "median": 2.66,
@@ -85671,7 +86643,7 @@
       "p75": 5.4,
       "share_negative": 0.344
      },
-     "predictions": 39
+     "predictions": 40
     }
    },
    "by_subtype": {
@@ -85724,8 +86696,8 @@
    "type": {
     "confirmation": {
      "confirmed": 20,
-     "labelled": 514,
-     "rate": 0.0389
+     "labelled": 518,
+     "rate": 0.0386
     },
     "moves": {
      "median": 0.56,
@@ -85734,7 +86706,7 @@
      "p75": 3.43,
      "share_negative": 0.448
     },
-    "predictions": 514
+    "predictions": 518
    }
   }
  },
