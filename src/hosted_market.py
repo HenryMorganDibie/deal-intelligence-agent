@@ -4163,7 +4163,12 @@ def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> di
             labelled = {k: v for k, v in base.items() if k != "themes"}
             out[d["id"]] = {**labelled, "themes": tags} if tags else labelled
     _restore_wrongly_excluded(existing, out)
-    _merge_stored_duplicates(visible, out, existing)
+    # A record just released from an exclusion is live from now on, so it is compared with its twins in this same pass
+    # (released "Nigerian-born Moove" beside the live "Moove"), not shown as a duplicate until the next one.
+    shown = {d["id"] for d in visible}
+    released = [existing[i] for i, r in out.items() if i in existing and i not in shown and not r.get("excluded")
+                and not r.get("merged_into") and existing[i].get("excluded")]
+    _merge_stored_duplicates([*visible, *released], out, existing)
     # A record folded into another keeps its own type; when the rules now read it differently, it follows, so a hidden
     # duplicate never carries a stale type ("Terra raises $18M, opens ... facility in Ghana" as debt).
     for d in existing.values():

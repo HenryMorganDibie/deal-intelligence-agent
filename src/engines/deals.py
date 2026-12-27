@@ -3819,11 +3819,50 @@ def _same_facility(a: dict, b: dict, gap: int) -> bool:
     return min(ua, ub) >= 100_000_000
 
 
+def _squash(name: Optional[str]) -> str:
+    return re.sub(r"[^a-z0-9]", "", normalise_name(name))
+
+
+def _same_target_name(a: dict, b: dict) -> bool:
+    """The two records name one target: the same distinctive words, or the same letters ("MonRemit", "Mon Remit")."""
+    sa, sb = _squash(a.get("target")), _squash(b.get("target"))
+    if len(sa) >= 5 and sa == sb:
+        return True
+    ca, cb = _report_core(a.get("target")), _report_core(b.get("target"))
+    return bool(ca and cb and (ca <= cb or cb <= ca) and _distinctive(ca & cb))
+
+
+def _shared_report_same_target(a: dict, b: dict) -> bool:
+    """One article cited by both records for one kind of deal and one target: two records of one report, whatever
+    date or buyer name each carries ("Payaza" and its brand "Shopaza" for Seesail)."""
+    if a.get("deal_type") != b.get("deal_type") or not _same_target_name(a, b):
+        return False
+    ua, ub = a.get("amount_usd"), b.get("amount_usd")
+    if ua and ub and max(ua, ub) / min(ua, ub) > 1.1:
+        return False                                    # two figures for one target are two deals
+    urls = lambda d: {s.get("url") for s in d.get("sources") or [] if s.get("url")}   # noqa: E731
+    return bool(urls(a) & urls(b))
+
+
+def _buyer_named_in_other_headline(a: dict, b: dict, gap: int) -> bool:
+    """Two buyers for one target where each record's headline names the other's buyer ("Afreximbank's CANEX Creations
+    invests in C.R.E.A.M." beside "Afreximbank acquires a stake in C.R.E.A.M."): a parent and its unit, one deal."""
+    if a.get("deal_type") != b.get("deal_type") or gap > 7 or not _same_target_name(a, b):
+        return False
+    ba, bb = normalise_name(a.get("buyer")), normalise_name(b.get("buyer"))
+    if not ba or not bb or ba == bb or len(ba) < 4 or len(bb) < 4:
+        return False
+    ha, hb = normalise_name(a.get("headline")), normalise_name(b.get("headline"))
+    return (bb in ha or ba in hb) and not _junk_party(a.get("buyer")) and not _junk_party(b.get("buyer"))
+
+
 def strong_same_report(a: dict, b: dict) -> bool:
     try:
         gap = abs((date.fromisoformat(a["announced"][:10]) - date.fromisoformat(b["announced"][:10])).days)
     except Exception:
         return False
+    if _shared_report_same_target(a, b) or _buyer_named_in_other_headline(a, b, gap):
+        return True
     if not _markets_disagree(a, b) and (_republished(a, b, gap) or _late_re_report(a, b, gap) or _buyer_names_target(a, b, gap)
                                         or _buyer_through_its_owner(a, b, gap)):
         return True
@@ -3855,7 +3894,9 @@ def strong_same_report(a: dict, b: dict) -> bool:
     if ta == tb == "debt_financing" and _same_facility(a, b, gap):
         return True
     ca, cb = _report_core(a.get("target")), _report_core(b.get("target"))
-    alias = abbreviates(a.get("target"), b.get("target")) or abbreviates(b.get("target"), a.get("target"))
+    alias = abbreviates(a.get("target"), b.get("target")) or abbreviates(b.get("target"), a.get("target")) \
+        or (len(_squash(a.get("target"))) >= 5 and _squash(a.get("target")) == _squash(b.get("target"))
+            and normalise_name(a.get("target")) != normalise_name(b.get("target")))
     if not alias and (not ca or not cb or not (ca <= cb or cb <= ca) or not _distinctive(ca & cb)):
         return False
     if "ipo" in (ta, tb) and ca != cb and not alias and not listing:

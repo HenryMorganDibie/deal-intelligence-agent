@@ -189,3 +189,64 @@ def test_a_born_in_prefix_is_dropped_so_the_company_matches_its_other_records():
     assert deals.clean_company_name("Newborn Health") == "Newborn Health"
     d = _deal("Nigerian-born Moove receives $10 million for India expansion", "Nigerian-born Moove", country="NG", countries=["NG"])
     assert deals.reclassify(d) == {"target": "Moove"}
+
+
+# Two records of one deal ------------------------------------------------------------------------------------------------
+
+def _rep(id, target, buyer, deal_type, headline, announced, urls, country="NG", **extra):
+    return {"id": id, "target": target, "buyer": buyer, "seller": None, "investors": [], "deal_type": deal_type,
+            "headline": headline, "announced": announced, "country": country, "countries": [country], "amount_usd": None,
+            "sources": [{"url": u, "title": headline, "date": announced, "publisher": "x"} for u in urls], **extra}
+
+
+def test_one_deal_under_two_spellings_two_buyer_names_or_one_shared_article_is_one_record():
+    same = [
+        (_rep("a", "MonRemit", "NALA", "acquisition", "NALA Acquires UK Payments Firm MonRemit", "2026-12-14", ["u5"], "TZ"),
+         _rep("b", "Mon Remit", "NALA", "acquisition", "NALA buys Mon Remit to run its UK payments", "2026-12-14", ["u6"], "TZ")),
+        (_rep("a", "Seesail", "Payaza", "acquisition", "Payaza acquires Seesail", "2026-11-24", ["u3", "u4"], "GH"),
+         _rep("b", "Seesail", "Shopaza", "acquisition", "Shopaza Acquires Ghanaian Commerce Platform Seesail", "2026-11-25", ["u4"], "GH")),
+        (_rep("a", "Biddex", "Karim Naggar", "acquisition", "Karim Naggar Acquires Largest Stake in Biddex", "2026-11-30", ["u7", "u8"], "EG"),
+         _rep("b", "Biddex", "Kayan Group Chairman Karim Naggar", "acquisition", "Kayan Group Chairman Karim Naggar Takes Big Stake in Biddex", "2026-12-22", ["u8"], "EG")),
+    ]
+    for a, b in same:
+        assert deals.strong_same_report(a, b), a["target"]
+
+
+def test_different_deals_are_not_folded_together():
+    # one buyer, two targets, even when one article is cited for both
+    assert not deals.strong_same_report(
+        _rep("a", "Alpha Foods", "Acme Capital", "acquisition", "Acme Capital acquires Alpha Foods", "2026-12-01", ["u1"]),
+        _rep("b", "Beta Foods", "Acme Capital", "acquisition", "Acme Capital acquires Beta Foods", "2026-12-02", ["u1"]))
+    # one target, two rounds months apart with different investors
+    assert not deals.strong_same_report(
+        _rep("a", "Kuda", "Investor One", "equity_funding", "Investor One backs Kuda", "2026-01-01", ["u1"]),
+        _rep("b", "Kuda", "Investor Two", "equity_funding", "Investor Two backs Kuda", "2026-09-01", ["u2"]))
+    # different companies whose names only look alike
+    assert not deals.strong_same_report(
+        _rep("a", "Pay Tech", "Acme", "acquisition", "Acme buys Pay Tech", "2026-12-01", ["u1"]),
+        _rep("b", "PayTech Africa", "Zeta", "acquisition", "Zeta buys PayTech Africa", "2026-12-01", ["u2"]))
+
+
+def test_a_record_released_from_exclusion_is_merged_with_its_twin_in_the_same_pass():
+    import src.hosted_market as hm
+    gate = "historical quality gate: no African market in the headline or its source"
+    h = "Nigerian-born Moove receives $10 million for India expansion"
+    live = _rep("live", "Moove", None, "equity_funding", h, "2026-06-01", ["u1"], sources_publisher="x")
+    held = {**_rep("held", "Nigerian-born Moove", None, "equity_funding", h, "2026-06-01", ["u2"]), "excluded": gate}
+    held["sources"] = [{"url": "u2", "title": h, "date": "2026-06-01", "publisher": "Techpoint Africa"}]
+    out = hm._reclassify_stored({"live": live, "held": held}, {})
+    states = {i: out.get(i, {}).get("merged_into") for i in ("live", "held")}
+    shown = [i for i in ("live", "held") if not (out.get(i) or {}).get("excluded") and not states[i]
+             and not ({"live": live, "held": held}[i].get("excluded") and i not in out)]
+    assert len(shown) == 1, (states, shown)
+
+
+def test_a_parent_and_its_unit_fold_within_a_week_and_not_after_a_gap():
+    a = _rep("a", "Seesail", "Payaza", "acquisition", "Payaza’s Shopaza acquires Seesail", "2026-11-24", ["u1"], "GH")
+    b = _rep("b", "Seesail", "Shopaza", "acquisition", "Shopaza acquires Ghanaian platform Seesail", "2026-11-25", ["u2"], "GH")
+    assert deals.strong_same_report(a, b)
+    assert not deals.strong_same_report(a, {**b, "announced": "2026-12-20"})
+    # two figures for one target are two deals even when both cite one article
+    a2 = {**_rep("a", "Ventures Platform", "X", "equity_funding", "X backs Ventures Platform", "2026-08-26", ["u1"]), "amount_usd": 84e6}
+    b2 = {**_rep("b", "Ventures Platform", "Y", "equity_funding", "Y backs Ventures Platform", "2026-08-26", ["u1"]), "amount_usd": 64e6}
+    assert not deals.strong_same_report(a2, b2)
