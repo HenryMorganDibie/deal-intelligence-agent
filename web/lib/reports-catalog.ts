@@ -23,9 +23,9 @@ export const REPORTS: ReportEntry[] = [
     title: "How much African deal reporting is a deal? A measured screen of 6,757 collected records",
     topic: "Africa, deal data quality and screening",
     published: "27 December 2026",
-    version: "Version 1",
+    version: "Version 1.1",
     status: "Built locally, not published or sent",
-    headline: "6,757 collected records: 68.1% live deals, 21.9% excluded as not a company transaction, 10.0% merged duplicates. Exclusions not yet audited against an independent sample.",
+    headline: "6,757 collected records: 68.1% live after screening, 21.9% excluded, 10.0% merged duplicates. Early 100 record audit: about four in five live records were real deals, about one in four exclusions was wrong.",
     proposal: {
       label: "Afreximbank Research (prepared, not sent)",
       path: "/reports/african-deal-data-quality",
@@ -42,7 +42,7 @@ export const REPORTS: ReportEntry[] = [
     ],
     notes: [
       "Figures are frozen from the database on 27 December 2026 in web/lib/deal-screen-data.ts; the page, PDFs and CSV are all built from them.",
-      "Reason families are keyword groupings of recorded exclusion reasons. The exclusions have not been audited against an independent sample, and the report says so.",
+      "Reason families are keyword groupings of recorded exclusion reasons. Only our own early audit of 100 sampled records has tested precision (one AI reviewer, headlines and fields only); the report says so and lists the limits.",
       "The proposal variant is noindex and shared by link only. Nothing is sent until the founder approves.",
     ],
   },

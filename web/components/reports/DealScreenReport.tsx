@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { PublicPage } from "../PublicPage";
 import { Container } from "../primitives";
 import {
-  SCREEN_DATE, SCREEN_FAMILIES, SCREEN_LIVE_WITH_AMOUNT, SCREEN_OUTCOMES, SCREEN_REASONS, SCREEN_TOTAL, num, pct,
+  AUDIT, SCREEN_DATE, SCREEN_FAMILIES, SCREEN_LIVE_WITH_AMOUNT, SCREEN_OUTCOMES, SCREEN_REASONS, SCREEN_TOTAL, num, pct,
 } from "../../lib/deal-screen-data";
 
 export const REPORT_TITLE = "How much African deal reporting is a deal? A measured screen of 6,757 collected records";
 export const REPORT_DESCRIPTION =
-  "Of 6,757 records collected from public reporting on African transactions, 68% remain distinct, in-scope deals. About one in five was excluded as not a company transaction and one in ten was a duplicate. Counts, reasons and limits, with the data.";
+  "Of 6,757 records collected from public reporting on African transactions, 68% remain live after screening, about one in five was excluded and one in ten was a duplicate. An early audit of 100 sampled records found about four in five live records were real deals and about one in four exclusions was wrong. Counts, errors and limits, with the data.";
 
 const csvPath = "/reports/african-deal-data-quality-2026-v1.csv";
 const pdfStandard = "/reports/african-deal-data-quality-2026-v1.pdf";
@@ -59,7 +59,7 @@ export function DealScreenReport({ variant }: { variant: "proposal" | "standard"
           </div>
         )}
 
-        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Africa · Version 1</p>
+        <p className={proposal ? "eyebrow mt-14" : "eyebrow"}>Deal Intelligence research · Africa · Version 1.1</p>
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <p className="lede mt-4 max-w-3xl">
           Headline counts of African deals are used as a measure of private capital flows. This note measures how much of what
@@ -67,7 +67,7 @@ export function DealScreenReport({ variant }: { variant: "proposal" | "standard"
           has not been checked.
         </p>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>{SCREEN_DATE}, version 1</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>{SCREEN_DATE}, version 1.1 (early audit added)</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Basis</dt><dd>Deal Intelligence database, counted on {SCREEN_DATE}</dd></div>
           {proposal && <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Discussion proposal; not endorsed</dd></div>}
         </dl>
@@ -94,11 +94,51 @@ export function DealScreenReport({ variant }: { variant: "proposal" | "standard"
 
         <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">{pct(live.records, SCREEN_TOTAL)} of collected records stand as deals.</b> Of {num(SCREEN_TOTAL)} records collected from public reporting, {num(live.records)} remain as distinct, in-scope transactions after rule-based screening and review.</li>
-            <li><b className="text-[color:var(--text)]">About one in five was not a company transaction.</b> {num(excluded.records)} records ({pct(excluded.records, SCREEN_TOTAL)}) were excluded, each with a recorded reason.</li>
+            <li><b className="text-[color:var(--text)]">{pct(live.records, SCREEN_TOTAL)} of collected records remain live after screening.</b> Of {num(SCREEN_TOTAL)} records collected from public reporting, {num(live.records)} are distinct and in scope under our rules. An early audit (below) found about four in five of a sample of these were real deals.</li>
+            <li><b className="text-[color:var(--text)]">About one in five was excluded by rule or review.</b> {num(excluded.records)} records ({pct(excluded.records, SCREEN_TOTAL)}) were excluded, each with a recorded reason. The audit found about one in four sampled exclusions was a real deal that the rules rejected.</li>
             <li><b className="text-[color:var(--text)]">About one in ten was a second report of a transaction already counted.</b> {num(merged.records)} records ({pct(merged.records, SCREEN_TOTAL)}) were merged into another record.</li>
             <li><b className="text-[color:var(--text)]">The commonest fault is a target that is not a company.</b> Half of all exclusions ({pct(SCREEN_FAMILIES[0].records, excludedTotal)}) name a phrase, place, asset, person, figure or sentence in place of a counterparty.</li>
           </ul>
+        </Part>
+
+        <Part id="audit" title="Early audit of 100 sampled records">
+          <p>
+            We tested the screen on {AUDIT.date}. We drew {AUDIT.liveSample} live and {AUDIT.excludedSample} excluded records at random
+            (neither merged), with a fixed seed so the draw can be repeated, shuffled them together, and judged each from its headline
+            and extracted fields with the screening decision hidden.
+          </p>
+          <Table heads={["Sample", "Judged a real deal", "Judged not a deal", "Unclear"]} min={560}>
+            <tr>
+              <td className="px-4 py-3 font-medium text-[color:var(--text)]">Live ({AUDIT.liveSample} records)</td>
+              <td className="px-4 py-3 font-mono text-xs tabular-nums">{AUDIT.liveDeal}</td>
+              <td className="px-4 py-3 font-mono text-xs tabular-nums">{AUDIT.liveNotDeal}</td>
+              <td className="px-4 py-3 font-mono text-xs tabular-nums">{AUDIT.liveUnclear}</td>
+            </tr>
+            <tr>
+              <td className="px-4 py-3 font-medium text-[color:var(--text)]">Excluded ({AUDIT.excludedSample} records)</td>
+              <td className="px-4 py-3 font-mono text-xs tabular-nums">{AUDIT.excludedDeal}</td>
+              <td className="px-4 py-3 font-mono text-xs tabular-nums">{AUDIT.excludedNotDeal}</td>
+              <td className="px-4 py-3 font-mono text-xs tabular-nums">{AUDIT.excludedUnclear}</td>
+            </tr>
+          </Table>
+          <ul className="list-disc space-y-2 pl-5">
+            <li><b className="text-[color:var(--text)]">Live records: about four in five were real deals.</b> {AUDIT.liveDeal} of {AUDIT.liveDeal + AUDIT.liveNotDeal} decidable records, {AUDIT.liveRate} (95% interval {AUDIT.liveInterval}). The {AUDIT.liveNotDeal} that were not deals were announced intentions, capital spending, a personal fundraiser, a non-African story or an unnamed target, so each is a rule that can be tightened.</li>
+            <li><b className="text-[color:var(--text)]">Exclusions: about one in four was a real deal.</b> {AUDIT.excludedDeal} of {AUDIT.excludedDeal + AUDIT.excludedNotDeal} decidable records, {AUDIT.wrongExclusionRate} (95% interval {AUDIT.wrongExclusionInterval}). Most came from one rule: the target was recorded as a phrase (for example a currency or a figure) because extraction failed, so a real transaction was rejected on a field error and not on its substance.</li>
+            <li><b className="text-[color:var(--text)]">Fields on live deals need work.</b> {AUDIT.liveFieldsRight} of the {AUDIT.liveDeal} live real deals ({AUDIT.fieldsRate}, interval {AUDIT.fieldsInterval}) had the target, buyer, investors and amount all correct.</li>
+            <li><b className="text-[color:var(--text)]">Strong rules held.</b> Exclusions for grants and programmes, public spending, sovereign issues and asset purchases were mostly correct in this sample.</li>
+          </ul>
+          <p>
+            <b className="text-[color:var(--text)]">Limits of this audit.</b> It is small: with 46 decidable records per group the intervals are
+            about 12 points either side. It had one reviewer, an AI assistant used by our team, so it is not independent of the
+            system&apos;s design. It judged headlines and extracted fields and did not read each source page. The unclear records,
+            such as development-bank facilities, show where the definition of a deal is itself arguable; counting them all as wrong
+            or all as right moves live precision between 72% and 80%. Treat this as an early test, not a measured error rate.
+          </p>
+          <p>
+            <b className="text-[color:var(--text)]">What changes next.</b> We will correct the target-extraction exclusions and the live false-positive
+            rules, draw a fresh sample, and have people outside the team re-judge part of it. The corrected figures will be published as
+            version 2, whatever they show.
+          </p>
         </Part>
 
         <Part id="families" title="Why records were excluded">
@@ -135,7 +175,7 @@ export function DealScreenReport({ variant }: { variant: "proposal" | "standard"
         {proposal ? (
           <Part id="proposal" title="A proposed first step with Afreximbank Research">
             <ol className="list-decimal space-y-2 pl-5">
-              <li><b className="text-[color:var(--text)]">Audit a sample together.</b> Your researchers choose 100 records, live or excluded. We show the source and the rule behind each decision, and count the disagreements.</li>
+              <li><b className="text-[color:var(--text)]">Audit a sample together.</b> Your researchers choose 100 records, live or excluded. We show the source and the rule behind each decision, and count the disagreements. We have already run a first 100 record test of our own, reported above, and it found errors we are correcting.</li>
               <li><b className="text-[color:var(--text)]">Publish the result either way,</b> including every record where the screen was wrong and the rule change that follows.</li>
               <li><b className="text-[color:var(--text)]">Optionally test one question on your theme:</b> whether private deal flow follows intra-African trade corridors, using your published trade figures and our deal records, with the result shared whatever it shows.</li>
             </ol>
@@ -144,7 +184,7 @@ export function DealScreenReport({ variant }: { variant: "proposal" | "standard"
         ) : (
           <Part id="next-step" title="A practical next step">
             <p>
-              The exclusions have not been audited against an independent sample. The right next step is a blind review of a random
+              Our own early audit is small and not independent. The right next step is a blind review of a random
               sample by people outside the team, with disagreements published and the rules corrected.
             </p>
           </Part>
@@ -156,7 +196,7 @@ export function DealScreenReport({ variant }: { variant: "proposal" | "standard"
             <li>A record is <i>live</i> when it is neither excluded nor merged into another. Counts are as of {SCREEN_DATE} and are frozen in this report. The live database changes daily.</li>
             <li>This describes our own collected set, taken from the public news feeds and filings we monitor. It is not all African deal reporting.</li>
             <li>Reason families are keyword groupings of recorded reasons. A few records could fit more than one family, and &quot;Other&quot; holds {SCREEN_FAMILIES[4].records}.</li>
-            <li>We have not measured the precision of the exclusions against an independent ground truth. Some excluded records may be valid deals, and some live records may not be.</li>
+            <li>Precision has been tested only by our own early audit of 100 records (above). It has not been measured against an independent ground truth. Some excluded records are valid deals, and some live records are not.</li>
             <li>{num(SCREEN_LIVE_WITH_AMOUNT)} of {num(live.records)} live records ({pct(SCREEN_LIVE_WITH_AMOUNT, live.records)}) state an amount. Sector is missing on a large share, and coverage differs by country.</li>
             <li>Methodology: <a className="text-verified hover:underline" href="/methodology">deal-intelligence.app/methodology</a>. Evaluation: <a className="text-verified hover:underline" href="/evaluation">deal-intelligence.app/evaluation</a>.</li>
           </ul>
@@ -164,7 +204,7 @@ export function DealScreenReport({ variant }: { variant: "proposal" | "standard"
 
         <section className="border-t hairline pt-8">
           <p className="text-xs leading-5 text-[color:var(--dim)]">
-            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1, prepared {SCREEN_DATE}.
+            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1.1, prepared {SCREEN_DATE}.
             {proposal && " Proposal status: for discussion only; not reviewed or endorsed by Afreximbank."}
           </p>
         </section>

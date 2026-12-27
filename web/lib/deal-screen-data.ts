@@ -7,7 +7,7 @@ export const SCREEN_DATE = "27 December 2026";
 export const SCREEN_TOTAL = 6757;
 
 export const SCREEN_OUTCOMES: { label: string; records: number }[] = [
-  { label: "Live: distinct, in-scope transactions", records: 4603 },
+  { label: "Live after screening (not independently audited)", records: 4603 },
   { label: "Excluded by rules or review (not merged)", records: 1481 },
   { label: "Merged into another record as a duplicate", records: 673 },
 ];
@@ -40,6 +40,19 @@ export const SCREEN_REASONS: { reason: string; records: number }[] = [
   { reason: "Fund launch or target size, not a reported capital raise or close", records: 15 },
   { reason: "A development programme for unnamed businesses", records: 13 },
 ];
+
+/** Early audit of a random sample, run on 27 December 2026. 50 live and 50 excluded records (neither merged) were drawn
+ * with a fixed hash seed, shuffled, and judged from the headline and extracted fields with the screening status hidden.
+ * One reviewer, an AI assistant used by the team, so not independent of the system's design. Source pages were not read.
+ * "Decidable" excludes the records judged unclear. Intervals are 95% Wilson intervals. */
+export const AUDIT = {
+  date: "27 December 2026",
+  liveSample: 50, liveDeal: 36, liveNotDeal: 10, liveUnclear: 4, liveFieldsRight: 28,
+  excludedSample: 50, excludedNotDeal: 34, excludedDeal: 12, excludedUnclear: 4,
+  liveRate: "78.3%", liveInterval: "64.4% to 87.7%",
+  wrongExclusionRate: "26.1%", wrongExclusionInterval: "15.6% to 40.3%",
+  fieldsRate: "77.8%", fieldsInterval: "61.9% to 88.3%",
+} as const;
 
 /** Live records that state an amount, for the limits section. */
 export const SCREEN_LIVE_WITH_AMOUNT = 2386;

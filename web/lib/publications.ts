@@ -143,7 +143,7 @@ export const PUBLICATIONS = [
     title: DEAL_SCREEN_TITLE,
     description: DEAL_SCREEN_DESCRIPTION,
     publishedAt: "2026-12-27",
-    version: "Version 1",
+    version: "Version 1.1",
     href: "/reports/african-deal-data-quality-2026",
     pdf: "/reports/african-deal-data-quality-2026-v1.pdf",
     csv: "/reports/african-deal-data-quality-2026-v1.csv",
