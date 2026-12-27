@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:24:15.575056+00:00",
+  "updated_at": "2026-12-27T19:04:38.399648+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 49,
+      "new_review_items_today": 54,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 5,
+      "new_review_items_today": 2,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 927,
-      "entities": 1338,
+      "relationships": 935,
+      "entities": 1352,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 453,
     "new_rows": 0,
     "failures": [
-      "LNF.JO",
-      "LON.JO",
-      "LUX.JO",
-      "LYD.CS",
-      "M2M.CS",
-      "MAB.CS",
-      "MAC.GH",
-      "MANDRID.LG",
-      "MAP.JO",
-      "MAS.JO",
-      "MASH.NR",
-      "MBEN.CA"
+      "MCG.JO",
+      "MCNICHOLS.LG",
+      "MDPMA.CS",
+      "MED.JO",
+      "MEDA.CA",
+      "MEDVIEWAIR.LG",
+      "MEGM.CA",
+      "MEI.JO",
+      "MENA.CA",
+      "MEPA.CA",
+      "MFI.JO",
+      "MFINEG.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1338,
-    "relationships": 927,
-    "source_links": 1353,
+    "nodes": 1352,
+    "relationships": 935,
+    "source_links": 1361,
     "most_connected": [
       {
         "name": "EBRD",

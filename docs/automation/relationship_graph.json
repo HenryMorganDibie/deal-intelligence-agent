@@ -5351,6 +5351,62 @@
     "first bank of nigeria limited": {
       "name": "First Bank of Nigeria Limited",
       "kind": "organization"
+    },
+    "future of egypt": {
+      "name": "Future of Egypt",
+      "kind": "organization"
+    },
+    "arab land reclamation": {
+      "name": "Arab Land Reclamation",
+      "kind": "organization"
+    },
+    "taqa arabia": {
+      "name": "TAQA Arabia",
+      "kind": "organization"
+    },
+    "quick fuel": {
+      "name": "Quick Fuel",
+      "kind": "organization"
+    },
+    "expanded": {
+      "name": "Expanded",
+      "kind": "organization"
+    },
+    "egypt and growing global business impact": {
+      "name": "Egypt and Growing Global Business Impact",
+      "kind": "organization"
+    },
+    "wumi toriola": {
+      "name": "Wumi Toriola",
+      "kind": "organization"
+    },
+    "new mansion": {
+      "name": "New Mansion",
+      "kind": "organization"
+    },
+    "danish beverage firm co ro": {
+      "name": "Danish Beverage Firm CO-RO",
+      "kind": "organization"
+    },
+    "power horse energy drink brand": {
+      "name": "Power Horse Energy Drink Brand",
+      "kind": "organization"
+    },
+    "omls 86 88": {
+      "name": "OMLs 86, 88",
+      "kind": "organization"
+    },
+    "aiico pensions": {
+      "name": "AIICO Pensions",
+      "kind": "organization"
+    },
+    "ty holdings limited": {
+      "name": "TY Holdings Limited",
+      "kind": "organization"
+    },
+    "boc gases nigeria plc": {
+      "name": "BOC Gases Nigeria Plc",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -20461,7 +20517,119 @@
           "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNcEZEcFFTV2dLVkdDaC1hTjROVlV4SElEaERuZXhuaGpHQTdmRmg0TktqZFhEdFhPMWJ6QnlBNHdKTkpJd1duR3ZGMF9fMmJUTDY4akNETkx2bEt3RVB5ZnR2Z1owMmpmT0N5aVR3a2RpZzlUUTA1ZHRtWHEyN29PSHJSaUptOTA1RUVBeGpNWWFGcndfY0Vyb1RPSmcyZzBTOU9URm1aMXNMSkMzOXU3VWdQQXRZcWNPSzN3eEFqZm9JNEFLNDdwMS1oQzNYSjQ3UVN0aXNwNUhoMFRY0gHiAUFVX3lxTE5kNThtM3FfeGo3NWlXVHpfQ2YyMnhabVRRZGVPNFU2Z19KR3h0bnJKWm91LWowY203S2F0c0lFT09XZ2Q1dUVHTGNQcTRYZlVid0pPdEpTeV9hbl85dkJBSmN1dU1FaldBQjlOMFBqazVuSlFwbHA5VjBZM2ZOODUxZTFMMENlc0g5dTFtd05PUTJYLWhVT2lLYjJXbGV6eWlwLVlHcDNPcDZaVXo5ZjIydm9Yc0N0QXhqSGdsRFlpNDFKd2NVd3J2bVZWc3ZvT3JlblVmcTk5UHFDeVRTdzNLa1E?oc=5"
         }
       ]
+    },
+    "4a42fa8762ad8c7abef0": {
+      "id": "4a42fa8762ad8c7abef0",
+      "from": "future of egypt",
+      "to": "arab land reclamation",
+      "type": "debt_financing",
+      "first_seen": "2026-12-27",
+      "sources": [
+        {
+          "title": "Arab Land Reclamation secures LE56m loan from Future of Egypt",
+          "publisher": "Egyptian Gazette",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRmswTGpULVB2U1JYU3NwM2dsZjZJQ2h1RlRNQXV1TEs3Z3dkUUNlSHplTVRIU0RpaDlXdUFmWnUwMmhSSVcxaWJuNkdyN1lwdWF6blhzbDlUQnBqaTZmeGJjbHUyWko2a2JaRUUxSi1qMzh0V1BkOVZoQ01MV0dtQWNDR3FoSDlfX2FZY2IxZmNydkxEYnRhV2l0N2R0Zw?oc=5"
+        }
+      ]
+    },
+    "2bff0057feb87ba187a3": {
+      "id": "2bff0057feb87ba187a3",
+      "from": "taqa arabia",
+      "to": "quick fuel",
+      "type": "acquisition",
+      "first_seen": "2026-12-27",
+      "sources": [
+        {
+          "title": "TAQA Arabia Acquires 10% Stake in Quick Fuel",
+          "publisher": "Business Today Egypt",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQekE5S1dPbl9YSTJaT2hVNk5WbFZjUzBrTkNmcHAxSVMxSzV1ekNWTWNiLXBEbkhud0lpT3pHV2ZvdGc0ZEMweWVUd05CT0x1ZUNaWnFxV3dFd0F0RnlMTlV1ckFqajRpcm1fREJzZXdRM2JzZkdZMHVvemhqVUM3ZVZ3NUN2NGlKWjlScHh6VUt4QkdrWDRrWg?oc=5"
+        }
+      ]
+    },
+    "637d01989e6fa300a146": {
+      "id": "637d01989e6fa300a146",
+      "from": "expanded",
+      "to": "egypt and growing global business impact",
+      "type": "equity_funding",
+      "first_seen": "2026-12-27",
+      "sources": [
+        {
+          "title": "PwC ETIC Marks a Milestone Year with 2,500+ Professionals, Expanded Investment in Egypt and Growing Global Business Impact",
+          "publisher": "Egyptian Gazette",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQbzNKZERqZFZYX0tiOHJPWlNhR256N2RneVJERkl3M1dPanN4dWN2aHh0RTlYZVhQZjdFLWhDeXIwQzlGbGVRZ2FicmRfaGRYVlRpMkU3UnF2bWN5T2dhZjlubU9VNVcxOXRNbHNkS1FuSDJ4VERTVlFLNU1CeWxqMDBtYTVWMlUta0ZEdEdXcks3emlnS3FVdFVEY1hwOXlrN0pMNUJUNjNGNm5kNjdJTElzaVE3dVRNMG1ibkxDUl9xWWp3dUt5XzlnUXZLRzJvY2ZNd1BCVE5yeEtHNXJ3NU5yeExfODliX3VCSTYtVQ?oc=5"
+        }
+      ]
+    },
+    "fc9d919fdeb1e8f66bad": {
+      "id": "fc9d919fdeb1e8f66bad",
+      "from": "wumi toriola",
+      "to": "new mansion",
+      "type": "acquisition",
+      "first_seen": "2026-12-27",
+      "sources": [
+        {
+          "title": "Wumi Toriola Acquires New Mansion, Says It Is One Of Her Many Blessings Of 2026",
+          "publisher": "Modern Ghana",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORVFGQUhTWGxLOThSNm82c3htX1VrZ2lCam5CNFJrSW51eW5DQmNDeXVPMUFpcHNTN251WjdVd1BPZ2ZEM2lUbjNyY0Rmc0toQjVBMkZVUmV0amIxVFNBbWFlM3Rpc0JzWTJjbGZhc3lZem12QjBOSWYwcW5iamdSRHRRNjJIN2IwMGh4eXpxamlYc1pJaHFYMNIBlwFBVV95cUxNelV0NmUyVnByVWJMdHZUTEZlaHRYQjgzVnVVQmRnT2VSdVpKQ0J0NDJhZUVOQlM2VEhjenBGbTlJSE1Kc3A1ZC1BOEZsMF9lNHJ5UWVXdWpWbGpyb3lUTG9WZmZXcURMc1VnaGJ5NjNHeFNEemp5cU1ZNkxuZl80ekswVWVRcUN6VS1VYks3eXhXQ05ZLU9Z?oc=5"
+        }
+      ]
+    },
+    "8b3c86c8f42d156dc528": {
+      "id": "8b3c86c8f42d156dc528",
+      "from": "danish beverage firm co ro",
+      "to": "power horse energy drink brand",
+      "type": "acquisition",
+      "first_seen": "2026-12-27",
+      "sources": [
+        {
+          "title": "Danish Beverage Firm CO-RO Acquires Power Horse Energy Drink Brand",
+          "publisher": "Business Today Kenya",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVlNjbmJEZlQyb0dHQ01ZSWVSb0k4T1c3bnRwTkhST0s0b2huTFpGamZsVTNBaHdvTTVqeDlEQXlVbFFJMHVYbk5Zd0JGSW1ON2gzcXRFeEVMNGkwaTc3bjMyOU5HMmxfcUg3anZ5WUtRMThtN1ZGamptUlBQRDM1ak1rMWd5LUIwRnVNVHBzUjBFYnowc0pQUnNXSQ?oc=5"
+        }
+      ]
+    },
+    "9072ce22230b9a85b419": {
+      "id": "9072ce22230b9a85b419",
+      "from": "conoil",
+      "to": "omls 86 88",
+      "type": "exit",
+      "first_seen": "2020-08-20",
+      "sources": [
+        {
+          "title": "Chevron Sells 40% Stake in OMLs 86, 88 to Conoil",
+          "publisher": "Business Post Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4tRkNsMHA1ZlF0RmdzZVZnb3ViZXJhU0xzZkpUWHBkYTNUck9IZ0hmNG5rZVplRWxXQUx6VWRiQVU1OGExMGJWR1gtNnZQOW5OQnBrRDJ1RTFmaGxUUmpTUXp4XzFfN2xxRFBmRXpPZWFwLXF0bXc?oc=5"
+        }
+      ]
+    },
+    "fcf59c3b06a8f6e650ea": {
+      "id": "fcf59c3b06a8f6e650ea",
+      "from": "fcmb group",
+      "to": "aiico pensions",
+      "type": "acquisition",
+      "first_seen": "2021-07-07",
+      "sources": [
+        {
+          "title": "FCMB Group Acquires 60 Percent Stake in AIICO Pensions",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOZmp6RDFnS3FGcGtWLW04X1BfeEloNTlwTko0bjBhdWRUTGF4VzEyMDdLWWhMWUhVVnlxZUU0WjVXeEV2eGVnTWpMYjZ6ZFN0bWlFMW9BQXFPMWQ0MjU4ZFBqR05WbFRFWUVFYzBxT3V3Y2lpS3pFelZhMmpWeVJyMnpmV2I0Z2hVbGZCMmF2cGdrYk1uR2tj0gGcAUFVX3lxTE95Vm1HNk92cHBXOTc5aW5RYkRoU0czb3VNR0FmSDVWQTRjMzBXc29BS1NWWjBuOFVSRVhQTGN2NjV3dExCdTlYTUl0ZXhiRUdkSklkWG5PX1ppNWtXMHBTVmxIb0Fwd2JESFFZM1NuUkVhZXFPM1FPbFVNQXhhUHpXNWZWSUt6QnQza1FDZXdTUDdJOFIyR1VJSUg2Vw?oc=5"
+        }
+      ]
+    },
+    "83f4a3a754c47f9cb80e": {
+      "id": "83f4a3a754c47f9cb80e",
+      "from": "ty holdings limited",
+      "to": "boc gases nigeria plc",
+      "type": "acquisition",
+      "first_seen": "2021-08-18",
+      "sources": [
+        {
+          "title": "TY Holdings Limited Acquires Additional 60 Percent Stake in BOC Gases Nigeria Plc",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLXlmZ285TkxHRVFoT2g0cVUzWUw2d3JRaExNNzBsb19YQThvWDFaNXlBc042bEJBaWdZU3hYTmhGQ01CakRQTVRxczBkMXgzWVA1bzRtRUdzMUt2eTRUOFdBUklZVmFXSVZ4TjhEMUw2NlVxdnZxd1VrYVRBMlpiYnVHVTdiUGFwTU5tRERmeGh5Z2hEeDI1OEluSkM0cXVsS1dqMNIBqgFBVV95cUxOTmQtWEVlVnhLbU00aUFpY2Q1VmFPS3huclZWNmRXd1dGRS1KOGM1U0JWQlByQXk2bmJjME56QVFnR0FoQnV3NUtOYXk2ajgzd1l2NktFenlHSDFrUHlnUlJnOUsxWEU5X2R5UGNVam1kUG9pRFMxWFllT0N1eUVJRDhVUWp2TnY5bUdyYVBjNlQ5ck56a3lDOFBEQUNOcW5KMU1xUUxyWXAtUQ?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-27T11:24:11.322838+00:00"
+  "updated_at": "2026-12-27T19:04:34.454030+00:00"
 }
