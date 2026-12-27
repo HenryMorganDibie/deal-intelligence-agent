@@ -154,8 +154,9 @@ _NOT_A_NAME = re.compile(r"(?i)^(?:just|this|that|now|also|has|have|is)\b|\b(?:r
 # ── Asset deals ───────────────────────────────────────────────────────────────
 # A stake in a licence, block, field, mine, project or spectrum is a transaction between companies even though the
 # thing changing hands is not a company ("QatarEnergy to acquire 25% stake in Namibia's PEL82").
+# "OMLs 86, 88" and "OML 86 and 88" are a plural reference to two licences.
 _LICENCE_CODE = re.compile(r"\b(?:(?:Offshore|Onshore|Deepwater)\s+)?(?:Block\s+[A-Z0-9][\w/.-]*|(?:PEL|OPL|OML|PPL|PML|EL|ML|PL|KON|CI|"
-                           r"WAB|SL|OPIC)\s?-?\s?\d+[A-Z]?(?:/\d+[A-Z]?)?)")
+                           r"WAB|SL|OPIC)s?\s?-?\s?\d+[A-Z]?(?:/\d+[A-Z]?)?(?:(?:\s*,\s*|\s+and\s+|\s*&\s*)\d+[A-Z]?)*)")
 _PROJECT_ASSET = re.compile(r"(?P<n>(?:[A-Z][\w'’-]*\s+){1,4}?(?:(?:Rare\s+Earths?|Gold|Lithium|Copper|Graphite|Uranium|Nickel|"
                             r"Manganese|Iron\s+Ore|Phosphate|Oil|Gas|Solar|Wind|Hydro)\s+)?"
                             r"(?i:project|mine|field|fields|deposit|prospect|concession|licen[cs]e|permit|tenement))\b"

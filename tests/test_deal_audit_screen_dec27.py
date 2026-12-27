@@ -1,0 +1,155 @@
+"""Rules corrected after the 27 December 2026 blind audit of 100 sampled records (50 live, 50 excluded).
+
+The audit found real deals excluded for a field error and records kept that were not deals. Each case below is a record
+from that sample, with its opposite beside it so the rule does not widen.
+"""
+from src.engines import deal_quality, deals
+from src.hosted_market import _restore_wrongly_excluded
+
+
+def _deal(headline, target, deal_type="equity_funding", **extra):
+    base = {"id": "t", "headline": headline, "target": target, "deal_type": deal_type, "buyer": None, "seller": None,
+            "investors": [], "country": None, "countries": [], "amount": None, "currency": None, "stage": "announced",
+            "sector": None, "stake_pct": None, "announced": "2026-06-01"}
+    return {**base, **extra}
+
+
+def _excluded(change):
+    return bool(change) and "excluded" in change
+
+
+# A company the reviewed list wrongly held as a phrase -----------------------------------------------------------------
+
+def test_pineapple_is_a_company_not_a_phrase():
+    d = _deal("SA insurtech Pineapple raises $5.6M Serie A to shift focus towards auto insurance", "Pineapple",
+              country="ZA", countries=["ZA"], amount=5.6e6, currency="USD")
+    assert not _excluded(deals.reclassify(d))
+    # the list still holds the phrases it was written for
+    assert deals.resolve_company("Customer Database")[1] == "phrases_products_and_generic"
+    assert deals.resolve_company("First Gender Bond")[1] == "phrases_products_and_generic"
+
+
+# African placement by demonym ------------------------------------------------------------------------------------------
+
+def test_a_hyphenated_african_demonym_places_a_company_like_the_plain_one():
+    # the headline also names a foreign market, which made the gate read it as foreign
+    assert deals.history_exclusion("Nigerian-born Moove receives $10 million for India expansion",
+                                   ["Nigerian-born Moove"], ["Techpoint Africa"]) is None
+    assert deals.history_exclusion("Kenyan-born, London-based fintech raises $20m") is None
+    assert deals.history_exclusion("Egyptian-founded startup raises $20m from Saudi investors") is None
+    # the plain demonym already placed a story before this rule
+    assert deals.history_exclusion("Egyptian fintech raises $20m from Saudi investors") is None
+    # a foreign story with no African word at all is still held, as is a foreign "-born" company
+    assert "no African market" in deals.history_exclusion("Microsoft to buy Skype for $8.5 billion")
+    assert "no African market" in deals.history_exclusion("Indian-born Acme raises $20m from Saudi investors")
+    assert "no African market" in deals.history_exclusion("London-based Acme acquires Dubai-based Zeta for $30 million")
+
+
+# Descriptions of people and generic single words ------------------------------------------------------------------------
+
+def test_a_description_of_a_person_or_a_generic_word_is_not_a_company():
+    d = _deal("Moroccan Firm Acquires Stake In Insurance Company Owned By Nigerian Billionaire", "Nigerian Billionaire",
+              "acquisition", country="MA", countries=["MA", "NG"], sector="insurance")
+    assert _excluded(deals.reclassify(d))
+    d = _deal("World Raises Ksh240M For Ailing Kenyan Baby", "World", country="KE", countries=["KE"], amount=240e6, currency="KES")
+    assert _excluded(deals.reclassify(d))
+    d = _deal("Fintech Sul-Africana Capta 6 M$ e Expande Pagamentos Digitais Para África", "Sul-Africana",
+              country="MZ", countries=["MZ"], amount=6e6, currency="USD")
+    assert _excluded(deals.reclassify(d))
+    # companies whose names contain the same words stay
+    assert deals.is_company_name("WorldRemit")
+    assert deals.is_company_name("World Wide Technologies")
+    assert deals.is_company_name("Tycoon Brands Ltd")
+    assert not deals.is_company_name("Nigerian Billionaire")
+
+
+# A licence list is an asset, kept when companies buy and sell it ---------------------------------------------------------
+
+def test_a_plural_licence_reference_is_an_asset_deal_not_a_non_company_target():
+    d = _deal("Chevron Sells 40% Stake in OMLs 86, 88 to Conoil", "OMLs", "exit", country="NG", countries=["NG"],
+              buyer="Conoil", seller="Chevron", stake_pct=40)
+    fix = deal_quality.asset_fix(d)
+    assert fix and fix["asset_type"] == "licence" and fix["asset"] == "OMLs 86, 88"
+    assert not _excluded(deals.reclassify(d))
+    # the singular and the "and" forms
+    assert deal_quality.asset_fix(_deal("Chevron Sells 40% Stake in OML 86 to Conoil", "OML", "exit", buyer="Conoil", seller="Chevron"))
+    assert deal_quality.asset_fix(_deal("Shell sells OML 18 and 24 stakes to Renaissance", "OML", "exit", buyer="Renaissance", seller="Shell"))
+
+
+# A bond named as the target takes the issuer the headline names ---------------------------------------------------------
+
+def test_a_bond_target_becomes_its_issuer_and_a_sovereign_issue_stays_excluded():
+    d = _deal("IFC Invests in Sub-Saharan Africa’s First Gender Bond Listed by Tanzania’s NMB Bank", "First Gender Bond",
+              "debt_financing", buyer="IFC", investors=["IFC"], country="TZ", countries=["TZ"])
+    assert deals.reclassify(d) == {"target": "NMB Bank"}
+    # no issuer named: still excluded
+    d = _deal("IFC Invests in the First Gender Bond", "First Gender Bond", "debt_financing", buyer="IFC", investors=["IFC"],
+              country="TZ", countries=["TZ"])
+    assert _excluded(deals.reclassify(d))
+    # a state or treasury issuing the bond is public finance
+    d = _deal("Eurobond issued by Government of Ghana attracts $1bn orders", "Eurobond", "debt_financing", country="GH", countries=["GH"])
+    assert _excluded(deals.reclassify(d))
+
+
+# Stale exclusions are lifted when the current rules no longer write them ------------------------------------------------
+
+def _stored(headline, reason, target, publisher="Techpoint Africa", **extra):
+    return {"id": extra.pop("id", "r1"), "headline": headline, "excluded": reason, "target": target, "buyer": None,
+            "seller": None, "investors": [], "deal_type": "equity_funding", "country": None, "countries": [],
+            "sources": [{"publisher": publisher}], **extra}
+
+
+def test_restore_lifts_a_historical_gate_exclusion_the_gate_no_longer_writes():
+    gate = "historical quality gate: no African market in the headline or its source"
+    moove = _stored("Nigerian-born Moove receives $10 million for India expansion", gate, "Nigerian-born Moove", id="moove")
+    skype = _stored("Microsoft to buy Skype for $8.5 billion", gate, "Skype", publisher="Reuters", id="skype")
+    asset = _stored("Nigerian Singer Kizz Daniel Acquires Luxurious Seafront Mansion",
+                    "historical quality gate: asset purchase, not a company transaction", "Mansion", id="mansion")
+    reviewed = _stored("Nigerian-born Moove receives $10 million for India expansion", gate, "Nigerian-born Moove",
+                       id="kept", reviewed_on="2026-12-01")
+    existing = {r["id"]: r for r in (moove, skype, asset, reviewed)}
+    out: dict = {}
+    _restore_wrongly_excluded(existing, out)
+    assert set(out) == {"moove"}
+    assert "excluded" not in out["moove"]
+
+
+def test_restore_lifts_a_target_exclusion_when_the_reviewed_list_or_asset_rules_changed():
+    phrases = "reviewed: the target is not a company (phrases)"
+    none = "reclassified: the target names no company (a place, a project, an asset or a sentence)"
+    pineapple = _stored("SA insurtech Pineapple raises $5.6M Serie A to shift focus towards auto insurance", phrases,
+                        "Pineapple", id="pineapple", country="ZA", countries=["ZA"])
+    omls = _stored("Chevron Sells 40% Stake in OMLs 86, 88 to Conoil", none, "OMLs", id="omls", deal_type="exit",
+                   buyer="Conoil", seller="Chevron", country="NG", countries=["NG"])
+    still_phrase = _stored("Firm raises money for Customer Database", phrases, "Customer Database", id="phrase")
+    other = _stored("Rwanda, Abu Dhabi Fund sign $25m loan agreement", "reviewed: a loan with no named borrower or lender",
+                    None, id="other", deal_type="debt_financing")
+    existing = {r["id"]: r for r in (pineapple, omls, still_phrase, other)}
+    out: dict = {}
+    _restore_wrongly_excluded(existing, out)
+    assert set(out) == {"pineapple", "omls"}
+    assert all("excluded" not in r for r in out.values())
+
+
+# "Buy Out" in two words, and a trailing clause on a name -------------------------------------------------------------------
+
+def test_a_two_word_buy_out_names_the_company_bought_not_the_word_out():
+    e = deals.extract_deal("Dimension Data Completes Access Kenya Buy Out", "", published="2020-01-01")
+    assert (e["target"], e["buyer"], e["deal_type"]) == ("Access Kenya", "Dimension Data", "acquisition")
+    e = deals.extract_deal("Dimension Data Completes Access Kenya Buy-Out", "", published="2020-01-01")
+    assert e["target"] == "Access Kenya"
+    # the one-word form kept working
+    assert deals.extract_deal("Dimension Data completes Access Kenya buyout", "", published="2020-01-01")["target"] == "Access Kenya"
+
+
+def test_a_clause_after_the_company_is_cut_but_a_name_with_and_in_it_is_kept():
+    assert deals.clean_company_name("Ajiraworks and Appoints Founder Catherine Ochako") == "Ajiraworks"
+    assert deals.clean_company_name("Johnson and Johnson") == "Johnson and Johnson"
+    assert deals.clean_company_name("Standard Chartered and Names Holdings") == "Standard Chartered and Names Holdings"
+    assert deals.clean_company_name("Hires and Appointments Ltd") == "Hires and Appointments Ltd"
+    d = _deal("JuiceMe Acquires Ajiraworks and Appoints Founder Catherine Ochako as Global Director", "Ajiraworks and Appoints Founder Catherine Ochako",
+              "acquisition", buyer="JuiceMe")
+    assert not _excluded(deals.reclassify(d))
+    # a word stripped from the front leaves a fragment, so the record stays excluded
+    d = _deal("Pure Fishing Acquires Popular South African Fishin", "Popular South African Fishin", "acquisition", buyer="Pure Fishing")
+    assert _excluded(deals.reclassify(d))

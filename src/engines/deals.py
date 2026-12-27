@@ -870,6 +870,37 @@ def fund_raise_fix(deal: dict) -> Optional[dict]:
     return out or None
 
 
+_DEBT_INSTRUMENT_TARGET = re.compile(r"(?i)\b(?:bonds?|notes?|sukuk|eurobonds?)$")
+_DEBT_ISSUER = re.compile(rf"(?i:\b(?:issued|listed|floated|launched|raised|arranged)\s+by\s+)(?:[A-Z][\w-]*['’]s\s+)?(?P<n>{NAME})")
+
+
+def _debt_issuer(deal: dict, headline: str) -> Optional[str]:
+    """The company that issued the bond a debt record names as its target, when the headline says so ("IFC Invests in
+    ... First Gender Bond Listed by Tanzania's NMB Bank" is NMB Bank); None when the headline does not name one."""
+    target = deal.get("target")
+    if deal.get("deal_type") != "debt_financing" or not isinstance(target, str) or not _DEBT_INSTRUMENT_TARGET.search(target.strip()):
+        return None
+    m = _DEBT_ISSUER.search(headline)
+    name, category = resolve_company(m.group("n").strip()) if m else (None, None)
+    # A treasury, a ministry or a state issuing a bond is public finance, which the not-a-deal rules already exclude.
+    if not name or category or quantifier_target(name) or not_a_deal(headline, name, "debt_financing"):
+        return None
+    return name
+
+
+def _cleaned_target(target: str) -> Optional[str]:
+    """The company inside a target the reviewed list holds as a phrase because of words around it ("Ajiraworks and
+    Appoints Founder ..."): the cleaned name when it differs and itself passes the reviewed list; None otherwise."""
+    cleaned = clean_company_name(target)
+    # Only an "and appoints ..." or "and hires ..." clause cut off the end of the name counts. A word stripped from the
+    # front ("Popular South African Fishin") or a trailing noun ("First Gender Bond" to "First Gender") leaves a
+    # fragment, not a company.
+    if not cleaned or not re.match(r"(?i)\s+and\s+(?:appoints?|hires?)\b", target[len(cleaned):] if target.startswith(cleaned) else ""):
+        return None
+    name, category = resolve_company(cleaned)
+    return name if name and not category and not quantifier_target(name) else None
+
+
 def reclassify(deal: dict) -> Optional[dict]:
     """What the current rules change in a stored record: {"excluded": reason}, or a corrected deal type for a
     bond, loan, listing or fund close stored as an equity round. None when the record stands."""
@@ -946,7 +977,14 @@ def reclassify(deal: dict) -> Optional[dict]:
             and not deal["target"].lower().startswith("undisclosed"):
         cleaned, category = resolve_company(deal["target"])
         if category in ("people", "phrases_products_and_generic"):
-            return {"excluded": f"reviewed: the target is not a company ({category.split('_')[0]})"}
+            # A bond or note stored as the target ("First Gender Bond"): the headline names who issued it, and that
+            # company is the borrower the record belongs to.
+            issuer = _debt_issuer(deal, headline) or _cleaned_target(deal["target"])
+            if not issuer:
+                return {"excluded": f"reviewed: the target is not a company ({category.split('_')[0]})"}
+            deal = {**deal, "target": issuer}
+            parties_fix["target"] = issuer
+            cleaned, category = issuer, None
         if category == "not_a_company":
             # The stored target is a slip, but the headline may still name the company ("Truecoco Ghana Secures $3.3M From
             # BII For Carbon Removal Project"): the current extractor's reading replaces it before the record is dropped.
@@ -1486,7 +1524,7 @@ _PATTERNS: list[tuple[str, re.Pattern]] = [(t, re.compile(p)) for t, p in [
     ("merger", rf"(?P<subj>{NAME}){_AUX}\s+(?:completes?\s+|announces?\s+)?(?:merges?|merged|merging|to\s+merge)\s+with\s+(?P<obj>{NAME})"),
     ("merger", rf"(?i:merger\s+(?:of|between))\s+(?P<subj>{NAME})\s+and\s+(?P<obj>{NAME})"),
     ("acquisition", rf"(?P<subj>{NAME}){_AUX}\s+(?:completes?|completed|finali[sz]es?|closes?|concludes?|announces?)\s+(?:the\s+|its\s+)?(?:majority\s+|minority\s+)?(?:acquisition|purchase|takeover|buyout)\s+of\s+{_STAKE_IN}?(?P<obj>{NAME})"),
-    ("acquisition", rf"(?P<subj>{NAME}){_AUX}\s+(?:completes?|completed|finali[sz]es?|closes?|concludes?|announces?)\s+(?:the\s+|its\s+)?(?P<obj>{NAME})\s+(?:acquisition|takeover|buyout|purchase)\b"),
+    ("acquisition", rf"(?P<subj>{NAME}){_AUX}\s+(?:completes?|completed|finali[sz]es?|closes?|concludes?|announces?)\s+(?:the\s+|its\s+)?(?P<obj>{NAME})\s+(?:acquisition|takeover|(?i:buy[- ]?out)|purchase)\b"),
     ("acquisition", rf"(?P<obj>{NAME})\s+(?:(?:is|was|has\s+been|gets|got|to\s+be)\s+)?(?:acquired|bought|taken\s+over|snapped\s+up)\s+by\s+(?:\S+\s+){{0,4}}?(?P<subj>{NAME})"),
     ("acquisition", rf"(?P<subj>{NAME}){_AUX}\s+(?:acquires?|acquired|acquiring|buys?|bought|buying|snaps?\s+up|takes?\s+over|took\s+over|purchases?|purchased|rachète|acquiert|adquire|compra|adquiriu)\s+{_STAKE_IN}?(?P<obj>{NAME})"),
     ("acquisition", rf"(?P<subj>{NAME}){_AUX}\s+(?:takes?|took|increases?|ups|raises?)\s+{_STAKE_IN}(?P<obj>{NAME})"),
@@ -3158,6 +3196,14 @@ _FOREIGN_MARKET = re.compile(
     r"Mumbai|crore|Iraq\w*|Tajik\w*|Romania\w*|(?:South|North) Dakota)\b|السعودية|قطر|الإمارات|الكويت|البحرين|تركيا|الهند")
 
 
+# "Nigerian-born Moove receives $10 million for India expansion": the plain demonym already places a story (see
+# countries_in_text), but the hyphenated forms did not, so an African company with a foreign expansion read as foreign.
+_AFRICAN_DEMONYM = re.compile(
+    r"(?i)\b(?:nigerian|kenyan|ghanaian|egyptian|moroccan|ethiopian|ugandan|tanzanian|rwandan|zambian|zimbabwean|senegalese|"
+    r"ivorian|tunisian|cameroonian|malawian|namibian|mozambican|algerian|angolan|congolese|liberian|gambian|mauritian|"
+    r"sudanese|libyan|somali|south\s+african|pan-african)-(?:born|based|founded|owned|headquartered|listed|backed)\b")
+
+
 def _african_outlet(publisher: Optional[str]) -> bool:
     name = (publisher or "").strip(" -")
     return bool(name) and bool(countries_in_text(name) or _AFRICA_WORD.search(name) or _AFRICAN_TLD.search(name)
@@ -3177,7 +3223,7 @@ def _african_party(names: Iterable[Optional[str]]) -> bool:
 def _placed_in_africa(h: str, parties: Iterable[Optional[str]], publishers: Iterable[Optional[str]]) -> bool:
     from src.data.african_companies import countries_of_companies
     if countries_in_text(h) or _AFRICA_WORD.search(h) or _AFRICAN_CURRENCY.search(h) or _african_party(parties) \
-            or countries_of_companies(h):
+            or countries_of_companies(h) or _AFRICAN_DEMONYM.search(h):
         return True
     return any(_african_outlet(p) for p in publishers) and not _FOREIGN_MARKET.search(h)
 
@@ -3845,6 +3891,10 @@ _PROJECT_WORDS = {"investment", "investments", "partnership", "plan", "project",
                   "transaction", "sector", "industry", "road", "refinery", "growth", "development",
                   "privatização", "abastecimento", "adaption", "adaptation", "consultancy", "player", "miner",
                   "speakers", "programme", "program", "revival"}
+# A name that ends in one of these describes a person ("Nigerian Billionaire"); in the middle of a name it is a brand word.
+_PERSON_DESCRIPTOR_LAST = {"billionaire", "billionaires", "tycoon", "tycoons", "mogul", "moguls", "magnate", "magnates"}
+# A single word that names no company on its own, whatever the headline's verb ("World Raises Ksh240M For Ailing Kenyan Baby").
+_GENERIC_ONE_WORD = {"world"}
 _FIGURE_NAME = re.compile(r"(?i)^\d[\d.,]*\s*(?:pc|%|mw|gw|kw|mhz)\b|^(?:shs?|ksh|ugx|mwk|rwf|mk|p|n|sh)[\s.]*\d"
                           r"|^\d[\d.,]*\s*(?:mw|gw)\s|^(?:ugx|shs?|ksh|mwk|rwf|sh)\.?$")
 _LICENCE_NAME = re.compile(r"(?i)^(?:(?:two|three|four|five)\s+)?(?:OMLs?|OPLs?|PELs?|PEL\s?\d+|OPL\s?\d+|OML\s?\d+)\b")
@@ -3852,7 +3902,12 @@ _REGION_NAME = re.compile(r"\s(?:State|Region|Province|County|Basin|Corridor|Cop
 _WATER_OR_MOUNTAIN = re.compile(r"^(?:Lake|Mt\.?|Mount)\s+(?P<rest>.+)$")
 _NATIONALITIES = {"australian", "aussie", "brazilian", "danish", "german", "italian", "spanish", "south-african",
                   "american", "british", "french", "chinese", "indian", "japanese", "canadian", "swiss", "dutch",
-                  "norwegian", "swedish", "finnish", "turkish", "russian", "portuguese", "emirati", "saudi"}
+                  "norwegian", "swedish", "finnish", "turkish", "russian", "portuguese", "emirati", "saudi",
+                  # the same words in Portuguese and French headlines ("Fintech Sul-Africana Capta 6 M$")
+                  "sul-africana", "sul-africano", "sul-africanas", "sul-africanos", "sud-africain", "sud-africaine",
+                  "sud-africains", "sud-africaines", "nigeriana", "nigeriano", "angolana", "angolano", "moçambicana",
+                  "moçambicano", "marocain", "marocaine", "nigérian", "nigériane", "égyptien", "égyptienne",
+                  "ghanéen", "ghanéenne", "kényan", "kényane", "ivoirien", "ivoirienne", "sénégalais", "sénégalaise"}
 _NATIONAL_COMPANY_WORDS = {"telecom", "telecoms", "airways", "airlines", "railways", "breweries", "cement", "power",
                            "post", "ports", "petroleum", "insurance", "re"}
 _ANCHOR_WORDS = {"bank", "group", "holdings", "holding", "management", "ltd", "limited", "plc", "insurance",
@@ -3886,7 +3941,8 @@ def clean_company_name(name: Optional[str]) -> Optional[str]:
     n = re.sub(r"^(?:L[’']\s*)?(?:espagnol|équato-guinéen|Canadien|Canadienne|Camerounais|Marocaine?|"
                r"Sénégalais|Ivoirien)\s+(?=[A-Z])", "", n)                                 # "L'espagnol Adam Foods"
     n = re.sub(r"(?i)\s+(?:back|aiming|ceo|ipo|bond|deal|stocks|forced\s+directors|entire\s+interests|parent\s+company|"
-               r"competitor|share|listing\s+of\s+.*)$", "", n)                            # "Quickmart IPO", "Airtel Africa Aiming"
+               r"competitor|share|listing\s+of\s+.*)$", "", n)
+    n = re.sub(r"(?i)\s+and\s+(?:appoints?|hires?)\s+.*$", "", n)       # "Ajiraworks and Appoints Founder ..."                            # "Quickmart IPO", "Airtel Africa Aiming"
     n = re.sub(r"^([A-Z][\w&-]*(?:\s+[A-Z][\w&-]*)*?)s?[’']\s+(?=[A-Z])", lambda m: "" if _is_place(m.group(1)) else m.group(0), n)
     for _ in range(2):
         n = _LEADING_VERB.sub("", n).strip()
@@ -3924,8 +3980,10 @@ def is_company_name(name: Optional[str]) -> bool:
         return False                                     # "25pc", "100MW", "Shs17.8bn", "OPL257", "Ogun State"
     if (wm := _WATER_OR_MOUNTAIN.match(n)) and _is_place(wm.group("rest")):
         return False                                     # "Lake Malawi", not "Lake Harvest"
-    if len(words) == 1 and lowered[0] in _NATIONALITIES:
-        return False                                     # "Australian", "Danish", "South-African"
+    if len(words) == 1 and (lowered[0] in _NATIONALITIES or lowered[0] in _GENERIC_ONE_WORD):
+        return False                                     # "Australian", "Danish", "South-African", "World"
+    if len(words) >= 2 and lowered[-1] in _PERSON_DESCRIPTOR_LAST:
+        return False                                     # "Nigerian Billionaire", not "Tycoon Brands"
     if len(words) >= 3 and sum(1 for w in words if w[:1].islower() and w not in ("and", "of", "de", "du", "la", "et")) >= 2:
         return False                                                         # "Kenyan water and recycling company"
     owned_asset = len(words) == 2 and lowered[1] in ("refinery", "refineries") and words[0][:1].isupper() \

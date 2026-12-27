@@ -4065,6 +4065,9 @@ async def cron_confirm_deals(request: Request, limit: int = Query(30, ge=1, le=6
     return {"processed": len(results), "statuses": statuses, "remaining": len(pending) - len(results)}
 
 
+# Exclusions reclassify() writes from the stored target alone, so that a later change to the rules can lift them.
+_RULE_EXCLUSIONS = ("reclassified: the target names no company (", "reviewed: the target is not a company (")
+
 _RESTORABLE_EXCLUSIONS = ("reclassified: the target is a development lender",
                           "reclassified: the target is a government, a state or a country",
                           "reclassified: no African country or market in the report:")
@@ -4083,12 +4086,23 @@ def _restore_wrongly_excluded(existing: dict[str, dict], out: dict[str, dict]) -
             if change and "excluded" not in change and "investors" in change:
                 out[d["id"]] = {**{k: v for k, v in d.items() if k != "excluded"}, **change}
             continue
-        if reason == "reclassified: the target names no company (a place, a project, an asset or a sentence)" \
-                and not d.get("reviewed_on") and d["id"] not in out and deals_mod.owner_prefixed_asset(d):
-            # A size-only asset named after its buyer was read as a non-company on a later pass; the current rules keep it.
+        if isinstance(reason, str) and reason.startswith(_RULE_EXCLUSIONS) and not d.get("reviewed_on") and d["id"] not in out:
+            # An exclusion a rule wrote stands only while a rule still writes it: a size-only asset named after its buyer,
+            # a licence list ("OMLs 86, 88"), a bond whose issuer the headline names, or a company the reviewed list wrongly
+            # held as a phrase ("Pineapple") is kept once the current rules read the record differently.
             change = deals_mod.reclassify({k: v for k, v in d.items() if k != "excluded"})
             if not change or "excluded" not in change:
                 out[d["id"]] = {**{k: v for k, v in d.items() if k != "excluded"}, **(change or {})}
+            continue
+        if isinstance(reason, str) and reason.startswith("historical quality gate:") and not d.get("reviewed_on") \
+                and d["id"] not in out:
+            # The backfill gate ran once, on the rules of the day (it held "Eaton" and "Nigerian-born Moove" for want of an
+            # African signal the rules now read). The record is released when the same gate passes it today.
+            parties = [d.get("target"), d.get("buyer"), *(d.get("investors") or [])]
+            publishers = [s.get("publisher") for s in d.get("sources") or []]
+            if not deals_mod.history_exclusion(d.get("headline") or "", parties, publishers) \
+                    and not deals_mod.not_a_deal(d.get("headline") or "", d.get("target"), d.get("deal_type")):
+                out[d["id"]] = {k: v for k, v in d.items() if k != "excluded"}
             continue
         if not isinstance(reason, str) or not reason.startswith(_RESTORABLE_EXCLUSIONS) or d.get("reviewed_on"):
             continue
