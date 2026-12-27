@@ -180,3 +180,12 @@ def test_a_parenthesised_country_in_a_company_name_does_not_break_extraction():
     assert (e["target"], e["deal_type"], e["country"]) == ("Swala Oil and Gas Plc", "ipo", "TZ")
     e = deals.extract_deal("Acme (Kenya) Ltd acquires Beta Holdings", "", published="2020-01-01")
     assert (e["target"], e["buyer"]) == ("Beta Holdings", "Acme Ltd")
+
+
+def test_a_born_in_prefix_is_dropped_so_the_company_matches_its_other_records():
+    assert deals.clean_company_name("Nigerian-born Moove") == "Moove"
+    assert deals.clean_company_name("Kenya-based Charm Industries") == "Charm Industries"
+    assert deals.clean_company_name("Born Free Foods") == "Born Free Foods"
+    assert deals.clean_company_name("Newborn Health") == "Newborn Health"
+    d = _deal("Nigerian-born Moove receives $10 million for India expansion", "Nigerian-born Moove", country="NG", countries=["NG"])
+    assert deals.reclassify(d) == {"target": "Moove"}

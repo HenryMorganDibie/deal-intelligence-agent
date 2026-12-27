@@ -3960,7 +3960,7 @@ def clean_company_name(name: Optional[str]) -> Optional[str]:
     n = re.split(r"\s+[—|]\s+", name.strip())[0].strip(" ,.;:-–—'’\"")      # "... — article includes a paywall"
     n = re.sub(r"(?i)\s+(?:reportedly|officially|formally)$", "", n)
     n = re.sub(r"(?i)^\d+(?:\.\d+)?\s*(?:pc|%|per\s*cent)\s+of\s+", "", n)            # "60pc of UUNET Kenya"
-    n = re.sub(r"^(?:[A-Z][\w.-]*\s+){0,2}?[A-Za-z]+[- ][Bb]ased\s+(?=[A-Z])", "", n)    # "Kenya-based Charm Industries"
+    n = re.sub(r"^(?:[A-Z][\w.-]*\s+){0,2}?[A-Za-z]+(?:[- ][Bb]ased|-[Bb]orn)\s+(?=[A-Z])", "", n)    # "Kenya-based Charm Industries", "Nigerian-born Moove"
     n = re.sub(r"^(?:Le\s+Consortium|Management\s+Buy-Out\s+of|Yas\s+Parent|Out|Off|Inside|System|La|Le)\s+(?=[A-Z])", "", n)
     n = re.sub(r"^[A-Z][\w-]*\s+Helps\s+(?=[A-Z])", "", n)                               # "Capital Helps Busbud"
     n = re.sub(r"^(?:Iconic|Historic|Landmark|Famous|Popular|Troubled|Struggling|Defunct)\s+(?=[A-Z])", "", n)
