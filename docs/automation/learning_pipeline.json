@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T19:03:52.588046+00:00",
+  "updated_at": "2026-12-27T11:24:15.575056+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 42,
+      "new_review_items_today": 49,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 3,
+      "new_review_items_today": 5,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,36 +57,36 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 922,
-      "entities": 1332,
+      "relationships": 927,
+      "entities": 1338,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
       "id": "learned_ranking",
       "name": "Learned ranking",
       "status": "promoted",
-      "eligible_backtest_rows": 5986,
+      "eligible_backtest_rows": 6063,
       "holdout_metrics": {
         "learned_ranker": {
-          "n": 1483,
+          "n": 1496,
           "positives": 282,
-          "base_rate": 0.190155,
-          "precision_at_20pct": 0.464646,
-          "brier": 0.12463
+          "base_rate": 0.188503,
+          "precision_at_20pct": 0.466667,
+          "brier": 0.123719
         },
         "alpha_baseline": {
-          "n": 1483,
+          "n": 1496,
           "positives": 282,
-          "base_rate": 0.190155,
-          "precision_at_20pct": 0.329966,
-          "brier": 0.27045
+          "base_rate": 0.188503,
+          "precision_at_20pct": 0.326667,
+          "brier": 0.270755
         },
         "prevalence_baseline": {
-          "n": 1483,
+          "n": 1496,
           "positives": 282,
-          "base_rate": 0.190155,
-          "precision_at_20pct": 0.190155,
-          "brier": 0.155944
+          "base_rate": 0.188503,
+          "precision_at_20pct": 0.188503,
+          "brier": 0.154909
         }
       },
       "promoted": true,
