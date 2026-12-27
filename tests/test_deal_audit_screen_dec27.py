@@ -153,3 +153,30 @@ def test_a_clause_after_the_company_is_cut_but_a_name_with_and_in_it_is_kept():
     # a word stripped from the front leaves a fragment, so the record stays excluded
     d = _deal("Pure Fishing Acquires Popular South African Fishin", "Popular South African Fishin", "acquisition", buyer="Pure Fishing")
     assert _excluded(deals.reclassify(d))
+
+
+# Foreign words that are a destination or an investor do not make an African company foreign --------------------------------
+
+def test_a_foreign_expansion_or_investor_does_not_make_an_african_company_foreign():
+    outlet = ["Techpoint Africa"]
+    assert deals.history_exclusion("Fintech startup, Migo secures $20 million series B funding as it expands to Brazil", [], outlet) is None
+    assert deals.history_exclusion("Helios Towers secures $30 million anchor commitment from British International Investment", [], outlet) is None
+    # a foreign company, or a foreign deal reported by an African outlet, is still held
+    for h in ("Indian-born Acme raises $20m from Saudi investors", "US startup Acme raises $5m from London investors",
+              "Ibeto buys U.S. oil firm, plans listing in US"):
+        assert "no African market" in deals.history_exclusion(h, [], ["Nigerian Voice"]), h
+
+
+def test_a_lender_financing_and_a_stake_are_not_aid_or_an_asset_purchase():
+    assert deals.history_exclusion("Saliou Mboup’s Carrefour Medical gets $21 million IFC boost", [], ["Billionaires.Africa"]) is None
+    assert deals.history_exclusion("Dannex acquires majority stake in Artyon drugs", [], ["Modern Ghana"]) is None
+    assert "grant, aid" in deals.history_exclusion("Famine relief gets $5 million boost from donors", [], ["Techpoint Africa"])
+    assert "asset purchase" in deals.history_exclusion("Jackie Appiah Acquires Posh Car", [], ["Modern Ghana"])
+    assert "asset purchase" in deals.history_exclusion("Singer Sean Tizzle Acquires New Chevrolet Camaro RS", [], ["Modern Ghana"])
+
+
+def test_a_parenthesised_country_in_a_company_name_does_not_break_extraction():
+    e = deals.extract_deal("Swala Oil and Gas (Tanzania) Plc Debut on the Dar es Salaam Stock Exchange", "", published="2020-01-01")
+    assert (e["target"], e["deal_type"], e["country"]) == ("Swala Oil and Gas Plc", "ipo", "TZ")
+    e = deals.extract_deal("Acme (Kenya) Ltd acquires Beta Holdings", "", published="2020-01-01")
+    assert (e["target"], e["buyer"]) == ("Beta Holdings", "Acme Ltd")

@@ -2198,6 +2198,9 @@ def extract_deal(title: str, snippet: str = "", *, published: Optional[str] = No
     # "Nigerian fintech Kuda", "Kenya's agritech startup Twiga": the description before a company name hides it
     # from the name patterns. The country stays in the full text, which places the deal.
     norm = _DESCRIBED_NAME.sub("", norm)
+    # "Swala Oil and Gas (Tanzania) Plc": the parenthesised country is part of the company's name in print, but it breaks
+    # the name patterns. It stays in the full text, which places the deal.
+    norm = re.sub(r"\s*\((?!(?:Proprietary|Pty|Private|Public|Pvt)\))(?:[A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\)(?=\s+(?:Plc|PLC|Ltd|Limited)\b)", "", norm)
     match = None
     for deal_type, rx in _PATTERNS:
         m = rx.search(norm)
@@ -3220,12 +3223,28 @@ def _african_party(names: Iterable[Optional[str]]) -> bool:
     return False
 
 
+# A foreign word that only names where a company expands or who invests in it ("expands to Brazil", "for India expansion",
+# "commitment from British International Investment") does not make the company foreign.
+_FOREIGN_ROLE_BEFORE = re.compile(r"(?i)(?:\bexpan\w*\s+(?:in)?to\s+(?:the\s+)?|\b(?:enters?|entering|launch\w*\s+in|from|led\s+by|backed\s+by)\s+(?:the\s+)?(?:[A-Z][\w&.-]*\s+){0,2})$")
+_FOREIGN_ROLE_AFTER = re.compile(r"(?i)^(?:[\w&.-]*\s+){0,3}?(?:expansion|investors?|investment|capital|funds?|ventures)\b")
+
+
+def _foreign_market_in_deal(h: str) -> bool:
+    """Whether a foreign market is named in a role that makes the deal foreign (not as a destination or an investor)."""
+    for m in _FOREIGN_MARKET.finditer(h):
+        before, after = h[max(0, m.start() - 40):m.start()], h[m.end():m.end() + 40]
+        if _FOREIGN_ROLE_BEFORE.search(before) or _FOREIGN_ROLE_AFTER.match(after):
+            continue
+        return True
+    return False
+
+
 def _placed_in_africa(h: str, parties: Iterable[Optional[str]], publishers: Iterable[Optional[str]]) -> bool:
     from src.data.african_companies import countries_of_companies
     if countries_in_text(h) or _AFRICA_WORD.search(h) or _AFRICAN_CURRENCY.search(h) or _african_party(parties) \
             or countries_of_companies(h) or _AFRICAN_DEMONYM.search(h):
         return True
-    return any(_african_outlet(p) for p in publishers) and not _FOREIGN_MARKET.search(h)
+    return any(_african_outlet(p) for p in publishers) and not _foreign_market_in_deal(h)
 
 
 _PROFILE_BILLIONAIRE = re.compile(r"(?i)\bbillionaire\b")
@@ -3254,6 +3273,10 @@ def unplaced_foreign_exclusion(deal: dict) -> Optional[dict]:
     return None
 
 
+_EQUITY_WORD = re.compile(r"(?i)\b(?:stakes?|shares?|equity|majority|minority|shareholding)\b")
+_DEVELOPMENT_LENDER = re.compile(r"\b(?:IFC|BII|FMO|Proparco|DEG|Norfund|AfDB|EBRD|Swedfund|IDB|BOAD|Afreximbank)\b")
+
+
 def history_exclusion(headline: str, parties: Iterable[Optional[str]] = (),
                       publishers: Iterable[Optional[str]] = (), *, placed_by_operator: bool = False) -> Optional[str]:
     """Why a backfilled (historical) headline is not trustworthy enough to show, or None if it is. A company backfill
@@ -3262,9 +3285,13 @@ def history_exclusion(headline: str, parties: Iterable[Optional[str]] = (),
     h = _headline_proper(headline or "")
     if not placed_by_operator and not _placed_in_africa(h, parties, publishers):
         return "historical quality gate: no African market in the headline or its source"
-    if _HISTORY_ASSET.search(h):
+    # A company bought by stake is a company deal even when a product word follows ("majority stake in Artyon drugs").
+    asset = _HISTORY_ASSET.search(h)
+    if asset and not _EQUITY_WORD.search(asset.group(0)):
         return "historical quality gate: asset purchase, not a company transaction"
-    if _HISTORY_PROGRAMME.search(h):
+    # "Carrefour Medical gets $21 million IFC boost": a development lender financing a company is not aid.
+    programme = _HISTORY_PROGRAMME.search(h)
+    if programme and not _DEVELOPMENT_LENDER.search(programme.group(0)):
         return "historical quality gate: grant, aid or programme, not a transaction"
     if _HISTORY_NEGATION.search(h) or _HISTORY_INVESTIT.search(h):
         return "historical quality gate: no transaction stated"
