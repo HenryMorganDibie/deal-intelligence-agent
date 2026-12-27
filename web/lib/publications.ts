@@ -20,6 +20,10 @@ import {
   REPORT_TITLE as EDUCATION_DEALS_TITLE,
 } from "../components/reports/NigeriaEducationDealsReport";
 import {
+  REPORT_DESCRIPTION as DEAL_SCREEN_DESCRIPTION,
+  REPORT_TITLE as DEAL_SCREEN_TITLE,
+} from "../components/reports/DealScreenReport";
+import {
   REPORT_DESCRIPTION as CREATIVE_DESCRIPTION,
   REPORT_TITLE as CREATIVE_TITLE,
 } from "../components/reports/CreativeEconomyRegisterReport";
@@ -134,5 +138,16 @@ export const PUBLICATIONS = [
     csv: "/reports/african-creative-economy-register-v1.csv",
     previousVersions: [],
     coverage: "African creative economy financings and ownership changes",
+  },
+  {
+    title: DEAL_SCREEN_TITLE,
+    description: DEAL_SCREEN_DESCRIPTION,
+    publishedAt: "2026-12-27",
+    version: "Version 1",
+    href: "/reports/african-deal-data-quality-2026",
+    pdf: "/reports/african-deal-data-quality-2026-v1.pdf",
+    csv: "/reports/african-deal-data-quality-2026-v1.csv",
+    previousVersions: [],
+    coverage: "Screening of collected African deal records: live, excluded and duplicate",
   },
 ] as const;

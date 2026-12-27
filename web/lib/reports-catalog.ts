@@ -19,6 +19,34 @@ export type ReportEntry = {
 
 export const REPORTS: ReportEntry[] = [
   {
+    id: "african-deal-data-quality",
+    title: "How much African deal reporting is a deal? A measured screen of 6,757 collected records",
+    topic: "Africa, deal data quality and screening",
+    published: "27 December 2026",
+    version: "Version 1",
+    status: "Built locally, not published or sent",
+    headline: "6,757 collected records: 68.1% live deals, 21.9% excluded as not a company transaction, 10.0% merged duplicates. Exclusions not yet audited against an independent sample.",
+    proposal: {
+      label: "Afreximbank Research (prepared, not sent)",
+      path: "/reports/african-deal-data-quality",
+      pdf: "/reports/african-deal-data-quality-afreximbank-v1.pdf",
+    },
+    standard: { path: "/reports/african-deal-data-quality-2026", pdf: "/reports/african-deal-data-quality-2026-v1.pdf" },
+    csv: "/reports/african-deal-data-quality-2026-v1.csv",
+    files: [
+      "web/components/reports/DealScreenReport.tsx",
+      "web/lib/deal-screen-data.ts",
+      "web/app/reports/african-deal-data-quality/page.tsx",
+      "web/app/reports/african-deal-data-quality-2026/page.tsx",
+      "web/public/reports/african-deal-data-quality-2026-v1.csv",
+    ],
+    notes: [
+      "Figures are frozen from the database on 27 December 2026 in web/lib/deal-screen-data.ts; the page, PDFs and CSV are all built from them.",
+      "Reason families are keyword groupings of recorded exclusion reasons. The exclusions have not been audited against an independent sample, and the report says so.",
+      "The proposal variant is noindex and shared by link only. Nothing is sent until the founder approves.",
+    ],
+  },
+  {
     id: "africa-health-finance-context",
     title: "Public finance, trade and private capital context for health financing in Africa",
     topic: "Africa, sovereign debt, trade and private health funding",
