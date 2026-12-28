@@ -14,7 +14,7 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
       - name: Configure verified SSH access
         env:
@@ -66,3 +66,33 @@ jobs:
             echo "=== RECENT OOM EVENTS ==="
             sudo journalctl -k -n 80 --no-pager | grep -Ei "oom|killed process|out of memory" | tail -n 20 || true
           '
+
+      - name: Measure upload speed to the host
+        env:
+          HETZNER_HOST: ${{ secrets.HETZNER_HOST }}
+          HETZNER_USER: ${{ secrets.HETZNER_USER }}
+        run: |
+          set -uo pipefail
+          # Sends random data to the host and throws it away on arrival (nothing is written to disk), then copies one
+          # file the way the API deploy does and removes it. Reports seconds and MB/s for each size, so a slow or
+          # throttled upload path shows up as a number instead of a timeout.
+          SSH=(ssh -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3)
+          SCP=(scp -i ~/.ssh/hetzner_deploy -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15)
+          head -c 67108864 /dev/urandom > "$RUNNER_TEMP/probe.bin"
+          report() { echo "$1: $2 MB in ${3}s, $(awk -v m="$2" -v t="$3" 'BEGIN { if (t < 1) t = 1; printf "%.2f", m / t }') MB/s ($4)"; }
+          for mb in 4 16 64; do
+            started=$SECONDS
+            if head -c $((mb * 1048576)) "$RUNNER_TEMP/probe.bin" | timeout 60s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'cat > /dev/null'; then
+              report "ssh stream" "$mb" "$((SECONDS - started))" ok
+            else
+              report "ssh stream" "$mb" "$((SECONDS - started))" "failed or timed out, exit $?"
+            fi
+          done
+          head -c 33554432 "$RUNNER_TEMP/probe.bin" > "$RUNNER_TEMP/probe32.bin"
+          started=$SECONDS
+          if timeout 90s "${SCP[@]}" "$RUNNER_TEMP/probe32.bin" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/di-upload-probe.bin"; then
+            report "scp to /var/tmp" 32 "$((SECONDS - started))" ok
+          else
+            report "scp to /var/tmp" 32 "$((SECONDS - started))" "failed or timed out, exit $?"
+          fi
+          timeout 30s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'sudo rm -f /var/tmp/di-upload-probe.bin; echo "probe file removed"; uptime; free -m | head -2' || true
