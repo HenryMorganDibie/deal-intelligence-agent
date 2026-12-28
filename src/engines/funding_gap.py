@@ -25,6 +25,7 @@ from src.data import africa_countries
 from src.engines import deals as deals_mod
 
 WINDOW_DAYS = 365
+MIN_VALID_DAY = date(2000, 1, 1)    # earlier dates are placeholders (an undated record is stored as 1970-01-01)
 DOMINANT_SHARE = 0.6        # one record above this share of the known sought total is flagged
 
 SIGNAL_NONE = "Open solicitations, no completed deal in the window"
@@ -42,11 +43,13 @@ def _live(d: dict) -> bool:
 
 
 def _day(d: dict) -> Optional[date]:
+    """The record's date, or None when it has none or only a placeholder before 2000."""
     raw = d.get("announced") or d.get("date")
     try:
-        return date.fromisoformat(str(raw)[:10])
+        day = date.fromisoformat(str(raw)[:10])
     except ValueError:
         return None
+    return day if day >= MIN_VALID_DAY else None
 
 
 def _num(v) -> Optional[float]:
@@ -86,13 +89,16 @@ def window_start(records: Iterable[dict], today: date, window_days: int = WINDOW
 
 
 def summarise(records: Iterable[dict], today: Optional[date] = None, window_days: int = WINDOW_DAYS) -> dict:
-    """The period compared and how many solicitations could not be placed in a country and sector."""
+    """The period compared, how many solicitations could not be placed in a country and sector, and how many have no
+    usable date (left out of the comparison)."""
     today = today or date.today()
     live = [d for d in records if _live(d)]
     since = window_start(live, today, window_days)
-    ops = [d for d in live if deals_mod.is_investment_opportunity(d) and (_day(d) or date.min) >= since]
+    all_ops = [d for d in live if deals_mod.is_investment_opportunity(d)]
+    ops = [d for d in all_ops if (_day(d) or date.min) >= since]
     return {"from": since.isoformat(), "to": today.isoformat(), "days": (today - since).days,
-            "open_solicitations": len(ops), "unplaced": sum(1 for d in ops if _cell(d) is None)}
+            "open_solicitations": len(ops), "unplaced": sum(1 for d in ops if _cell(d) is None),
+            "undated": sum(1 for d in all_ops if _day(d) is None)}
 
 
 def supply_table(completed: Iterable[dict]) -> dict[tuple[str, str], dict]:

@@ -96,7 +96,7 @@ def test_both_sides_are_counted_from_the_first_stored_solicitation():
 def test_summary_reports_the_period_and_unplaced_solicitations():
     recs = [_opp("o1", day="2026-10-20"), _opp("o2", sector=None, day="2026-11-01"), _opp("o3", excluded="x")]
     s = fg.summarise(recs, TODAY)
-    assert s == {"from": "2026-10-20", "to": "2026-12-28", "days": 69, "open_solicitations": 2, "unplaced": 1}
+    assert s == {"from": "2026-10-20", "to": "2026-12-28", "days": 69, "open_solicitations": 2, "unplaced": 1, "undated": 0}
 
 
 def test_a_precounted_supply_table_replaces_the_deals_in_the_records():

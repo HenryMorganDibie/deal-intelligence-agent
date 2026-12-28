@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import re
+from datetime import datetime, timezone
 from typing import Iterable, Optional
 from urllib.parse import quote
 
@@ -168,6 +169,37 @@ def _object_phrase(title: str, end: int) -> str:
     return re.sub(r"(?i)^(?:for|to|in|into)\s+", "", phrase)
 
 
+# Words that place a solicitation in a sector when the general classifier finds none. They are read from the headline
+# only, by fixed rules, and apply to solicitations alone: the classifier used for completed deals is left as it is.
+_OPPORTUNITY_SECTORS: tuple[tuple[str, "re.Pattern[str]"], ...] = (
+    ("mining", re.compile(r"(?i)\bcritical\s+minerals?\b|\bminerals?\b")),
+    ("infrastructure", re.compile(r"(?i)\bwater\b")),
+    ("telecom", re.compile(r"(?i)\bdata\s+parks?\b")),
+    ("logistics", re.compile(r"(?i)\bmaritime\b|\bseaports?\b|\bshipping\b")),
+    ("real_estate", re.compile(r"(?i)\bproperties\b")),
+)
+
+
+def infer_sector(title: str, snippet: str = "") -> tuple[Optional[str], Optional[str]]:
+    """(sector, basis) for a solicitation. Upstream wording wins, then the headline, then the solicitation word list
+    above, then the source's summary. A solicitation about a policy or a market with no sector word ("opens its
+    capital market to foreign investors") stays without one, because placing it would be a guess."""
+    if _UPSTREAM.search(title):
+        return "oil_gas", "headline"
+    sector = deals_mod.classify_sector(title)
+    if sector:
+        return sector, "headline"
+    for name, rx in _OPPORTUNITY_SECTORS:
+        if rx.search(title):
+            return name, "headline"
+    sector = deals_mod.classify_sector(snippet or "")
+    return (sector, "summary") if sector else (None, None)
+
+
+def _capture_day() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
 def extract(item: dict) -> Optional[dict]:
     """An opportunity record from one news item, or None."""
     title = clean_title(item.get("title") or "")
@@ -212,23 +244,30 @@ def extract(item: dict) -> Optional[dict]:
         countries.insert(0, hint)
     if not countries:
         return None                                     # not placed in Africa
-    day = (item.get("date") or "")[:10] or None
-    year = int(day[:4]) if day and day[:4].isdigit() else None
+    source_day = (item.get("date") or "")[:10] or None
+    # A report with no date is dated by the day it was first seen, and says so, so the record is never undated
+    # (an undated record is stored as 1970-01-01 and falls outside every period).
+    day = source_day or _capture_day()
+    year = int(day[:4]) if day[:4].isdigit() else None
+    sector, sector_basis = infer_sector(title, item.get("snippet") or "")
     sought = deals_mod.deal_amount(title)
     record = {
         "record_type": "investment_opportunity", "deal_type": "investment_opportunity", "stage": "proposed",
         "headline": title, "opportunity_title": title, "opportunity_status": status,
         "soliciting_party": party, "target": clean_subject(what[:120] or title[:120]),
         "country": countries[0], "countries": countries,
-        "sector": "oil_gas" if _UPSTREAM.search(title) else deals_mod.classify_sector(title),
-        "announced": day, "amount": None, "amount_usd": None,
+        "sector": sector, "announced": day, "amount": None, "amount_usd": None,
         "amount_sought": sought[0] if sought else None, "amount_sought_currency": sought[1] if sought else None,
         "amount_sought_usd": deals_mod.to_usd(sought[0], sought[1], year) if sought else None,
         "investors": [], "commitment_confirmed": False,
         "commitment_note": "No investment commitment or completed transaction is confirmed by the source.",
-        "sources": [{"url": item.get("url"), "publisher": item.get("publisher") or None, "date": day,
+        "sources": [{"url": item.get("url"), "publisher": item.get("publisher") or None, "date": source_day,
                      "title": item.get("title"), "stage": "announced"}],
     }
+    if sector_basis == "summary":
+        record["sector_basis"] = "Sector read from the source's summary, not the headline."
+    if not source_day:
+        record["announced_basis"] = "The source gave no date; this is the day the report was first seen."
     record["id"] = opportunity_id(record)
     return record
 
@@ -248,22 +287,27 @@ def _mandate(title: str, item: dict) -> Optional[dict]:
     if not countries:
         return None
     lead = _MANDATE_ARRANGER.match(title)
-    day = (item.get("date") or "")[:10] or None
-    year = int(day[:4]) if day and day[:4].isdigit() else None
+    source_day = (item.get("date") or "")[:10] or None
+    day = source_day or _capture_day()
+    year = int(day[:4]) if day[:4].isdigit() else None
+    sector, sector_basis = infer_sector(title, item.get("snippet") or "")
     record = {
         "record_type": "investment_opportunity", "deal_type": "investment_opportunity", "stage": "proposed",
         "headline": title, "opportunity_title": title, "opportunity_status": "Mandate to arrange capital",
         "soliciting_party": None, "arranger": lead.group("a").strip() if lead else None,
         "target": clean_subject(what[:120]), "country": countries[0], "countries": countries,
-        "sector": "oil_gas" if _UPSTREAM.search(title) else deals_mod.classify_sector(title),
-        "announced": day, "amount": None, "amount_usd": None,
+        "sector": sector, "announced": day, "amount": None, "amount_usd": None,
         "amount_sought": sought[0], "amount_sought_currency": sought[1],
         "amount_sought_usd": deals_mod.to_usd(sought[0], sought[1], year),
         "investors": [], "commitment_confirmed": False,
         "commitment_note": "An arranger has been named. The source does not confirm that any capital has been raised.",
-        "sources": [{"url": item.get("url"), "publisher": item.get("publisher") or None, "date": day,
+        "sources": [{"url": item.get("url"), "publisher": item.get("publisher") or None, "date": source_day,
                      "title": item.get("title"), "stage": "announced"}],
     }
+    if sector_basis == "summary":
+        record["sector_basis"] = "Sector read from the source's summary, not the headline."
+    if not source_day:
+        record["announced_basis"] = "The source gave no date; this is the day the report was first seen."
     record["id"] = opportunity_id(record)
     return record
 
