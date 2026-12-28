@@ -684,6 +684,14 @@ _NOT_TRANSACTION_HEADLINE = (
     ("a price story, not a transaction",
      re.compile(r"(?i)\b(?:petrol|diesel|fuel|pump|gas|bread|food|electricity|tariff)\s+prices?\b|"
                 r"\bprices?\s+(?:relief|hikes?|increases?|cuts?|rise|rises|fall|falls|drop|drops)\b")),
+    # welfare paid to people ("250 elderly persons in Kano North receive N150m Renewed Hope support"): a social
+    # transfer to individuals, not capital raised by or invested in a company. A count of individuals is required, so
+    # "Women-led startup receives $2m grant" is untouched.
+    ("a welfare or social support payment to individuals, not a company transaction",
+     re.compile(r"(?i)\b\d[\d,]*\s+(?:\w+\s+){0,2}?(?:persons?|people|households?|pensioners?|widows?|orphans?|"
+                r"beneficiar\w+|residents?|elderly|vulnerable|indigent)\b.{0,80}\b(?:receives?|gets?|benefit\w*|to\s+receive)\b|"
+                r"\b(?:renewed\s+hope\s+(?:support|cash|conditional|initiative)|conditional\s+cash\s+transfers?|"
+                r"cash\s+transfers?\s+to\s+(?:households|persons|people)|palliatives?)\b")),
     # football transfers ("Villarreal Sporting Director Confirms Plans to Sell Akhomach in January"): a player is not a
     # company, whatever deal verb the headline uses
     ("a sports transfer of a player, not a company transaction",

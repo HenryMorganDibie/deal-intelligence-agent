@@ -422,3 +422,17 @@ def test_a_payout_to_many_member_associations_is_a_grant_programme_not_a_deal():
     # A funding round, or an acquisition in a dozen markets, is left to the deal patterns.
     assert not dl.not_a_deal("Startup raises $5m seed round led by Partech", "Startup", "equity_funding")
     assert not dl.not_a_deal("Sanlam acquires stake in Allianz units across 12 associations markets", "Allianz", "acquisition")
+
+
+def test_a_welfare_payment_to_individuals_is_not_a_deal():
+    from src.engines import deals
+    welfare = ("250 elderly persons in Kano North receive N150m Renewed Hope support",
+               "1,000 households in Kano receive cash transfers from the state",
+               "FG pays N75,000 conditional cash transfers to 20,000 beneficiaries in Borno",
+               "Palliatives worth N2bn distributed to residents in Lagos")
+    for title in welfare:
+        assert deals.not_a_deal(title, "Kano North") == "a welfare or social support payment to individuals, not a company transaction", title
+    assert deals.extract_deal(welfare[0], publisher="The Guardian Nigeria News", africa_source=True, country_hint="NG") is None
+    for title in ("Women-led startup Zuri receives $2m grant", "Lagos fintech gets N150m support from BOI",
+                  "250 startups receive $5m in funding from the programme"):
+        assert deals.not_a_deal(title, "Zuri") != "a welfare or social support payment to individuals, not a company transaction", title
