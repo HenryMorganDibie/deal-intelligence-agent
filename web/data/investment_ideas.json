@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T13:40:35.145902+00:00",
+  "updated_at": "2026-12-28T23:57:02.987849+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 72,
+      "new_review_items_today": 52,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 2,
+      "new_review_items_today": 1,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 941,
-      "entities": 1358,
+      "relationships": 954,
+      "entities": 1375,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 453,
     "new_rows": 0,
     "failures": [
-      "MFL.JO",
-      "MFSC.CA",
-      "MIC.CS",
-      "MILS.CA",
-      "MISR.CA",
-      "MIX.JO",
-      "MKIT.CA",
-      "MLC.GH",
-      "MLD.JO",
-      "MLE.CS",
-      "MLE.JO",
-      "MMAT.CA"
+      "MMHGH.GH",
+      "MND.JO",
+      "MNG.CS",
+      "MNHD.CA",
+      "MNK.JO",
+      "MNY.JO",
+      "MOED.CA",
+      "MOFIREIF.LG",
+      "MOIN.CA",
+      "MOSC.CA",
+      "MOX.CS",
+      "MPCI.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1358,
-    "relationships": 941,
-    "source_links": 1370,
+    "nodes": 1375,
+    "relationships": 954,
+    "source_links": 1388,
     "most_connected": [
       {
         "name": "EBRD",
@@ -222,19 +222,19 @@
       },
       {
         "name": "Access Bank",
+        "degree": 11
+      },
+      {
+        "name": "Seplat Energy",
+        "degree": 11
+      },
+      {
+        "name": "IFC",
         "degree": 10
       },
       {
         "name": "Champion Breweries",
         "degree": 10
-      },
-      {
-        "name": "Seplat Energy",
-        "degree": 10
-      },
-      {
-        "name": "IFC",
-        "degree": 9
       },
       {
         "name": "Transcorp",
