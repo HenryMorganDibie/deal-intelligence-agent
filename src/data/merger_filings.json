@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-21T12:17:44Z",
+"generated_at": "2026-12-28T13:38:55Z",
 "sources": [
 "COMESA Competition Commission",
 "Competition Commission of South Africa",
@@ -48285,6 +48285,24 @@
 "target": "RADIO AFRICA LIMITED",
 "outcome": "approved_unconditionally",
 "stake_pct": 60.22
+},
+{
+"id": "cca-bw:merger-decision-no-45-2026-meridian-fund-proprietary-limited-bifm-local-property-fund",
+"authority": "Competition and Consumer Authority (Botswana)",
+"title": "Meridian Fund Proprietary Limited BIFM Local Property Fund",
+"parties": [
+"Meridian Fund Proprietary Limited BIFM Local Property Fund"
+],
+"acquirer": null,
+"target": null,
+"date": "2026-12-18",
+"date_basis": "date the authority posted it",
+"url": "https://www.competitionauthority.co.bw/merger-decision-no-45-2026-meridian-fund-proprietary-limited-bifm-local-property-fund",
+"excerpt": "Merger Decision No 45 2026 - Meridian Fund Proprietary Limited BIFM Local Property Fund",
+"markets": [
+"BW"
+],
+"stage": "decision"
 },
 {
 "id": "comesa:11205",

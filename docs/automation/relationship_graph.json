@@ -5407,6 +5407,30 @@
     "boc gases nigeria plc": {
       "name": "BOC Gases Nigeria Plc",
       "kind": "organization"
+    },
+    "forafric global": {
+      "name": "Forafric Global",
+      "kind": "organization"
+    },
+    "al nasr": {
+      "name": "AL NASR",
+      "kind": "organization"
+    },
+    "enyo retail supply": {
+      "name": "Enyo Retail & Supply",
+      "kind": "organization"
+    },
+    "olakunle alake": {
+      "name": "Olakunle Alake",
+      "kind": "organization"
+    },
+    "nigerian exchange group plc": {
+      "name": "Nigerian Exchange Group Plc",
+      "kind": "organization"
+    },
+    "ethiopian securities exchange": {
+      "name": "Ethiopian Securities Exchange",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -14345,6 +14369,11 @@
           "title": "Tanzanian Fintech NALA Acquires UK Payment Firm Mon Remit",
           "publisher": "We are Tech",
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNWE91OWJ5MHdMaWRpLUh3aGZUMXd3ajBJU0V5cUI3NzBuR1pNVzFMSWhGeUFvMTFMMmJlanZPd1AwdDEybm5lNE1Ud2tkQVdoOGhaaTBHaUVWbXd6Rl9Sd1kxa0ZwbVo5TkNsTFBxV1M2eTNoOUhwMHJrVkg3VEhFQkwtT2o2ZXhHcGVWWkJGYVlSVWZqZ3pVTzJfNExEelFnRUxZQXJTcEIxVElOd29BRVhWWW45RFE?oc=5"
+        },
+        {
+          "title": "Tanzania-Founded Fintech NALA Acquires Mon Remit to Expand UK Payment Operations",
+          "publisher": "TanzaniaInvest",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5xSUxkbW9mWDIycG5tRnlEaXJaSHROUWFtVW4zTjI5YVNTcVlOVllzZG10OGpRaFVidXVXT1MtUzFsdUVNZ01HY0xMYi01b1NSMFFUYS03QnFYUHpDcDR4YnhhN09PQ1dWcE1Cdmh1SWY3am8?oc=5"
         }
       ]
     },
@@ -16204,6 +16233,11 @@
           "title": "ICD acquires stake in Nigeria's Dangote Cement",
           "publisher": "Proshare",
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5vamhoVnFMcjFmNWZjUWhxc3ZCTG1obnBGcEdxcFI2QkdENDFrbGtGX01CdjZJRExUQUUwdDdGRGZqbEVhQ1Excmh1NlhEZnJyWFBHb3RjeUVPYTdPbzR1MjViWWhubDkwVmtMR2g1LVZoQnhoTXB0UVhXUmpMTzA?oc=5"
+        },
+        {
+          "title": "ICD acquires stake in Nigeria's Dangote Cement",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdXJKS3dlZHhMXzJDYmdmWEh2ZjBxYkNxbW9TT2g4SGozMEtVcGFvUldzY0JfcENuQ0hFUkpzc1lHOUpta3NiTzZPbGZkSG9hVTZPX0dzYWRSZzBXUmM5U2dOVDBxaG9zVHZGVS1jS3kwM1N6VGlMa3J3cy04ZXc0aW1abDE?oc=5"
         }
       ]
     },
@@ -19762,6 +19796,11 @@
           "title": "KCB Group Completes Purchase Of A 22.23 Percent Stake In Payments Company Pesapal",
           "publisher": "The Daily Scrum News",
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMktqNk5LVWZIZmdfZHQ3eVQzSk5SRVdibUpTSVVEWDdDSUpPR0pMVVNVMVhkTmdFNHhDZUY5Z09nb0dvNGFLN0FQaG0yTERfTVgxTGJ4MjR0ZEZGb0NndmZjMWdObzBhX3czeHNRQVRQLWlhNlhMajRFLTBTUHNLZ2hjVGF6U04tMENsT3VCSUNKNWZ0VVl5azVzSS0tUTBPVzFFT0tDU19zbWd2MnJSdVhLWk5WTXM?oc=5"
+        },
+        {
+          "title": "Kenya's KCB Group completes acquisition of PesaPal stake",
+          "publisher": "Developing Telecoms",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVTNlUVZHR1lwd2dnMEIzaTYzQVpGVV9LcEpOX3oxekxuLUFFcVFaV29Qd2JzNXVHeS1jLXRrRVVrUVAwTzVzNVhfOGFvYk5Tb0dlU0h0Z1hyNW5JRE5wU1FoS2dGMDhKZTlfSGdPQlB2Wld6OWhfbXp3cS0zYnBjV1dQUVZTazdEY3JYUmhPRmtFQUdpcTdFYjh1WGU4MEZTRDlJUWdrelIyWFlKamRuNE84T3hJYWJEWXVIQXhTaXFNeDVtUmJnM2swMy1QdlJCQlM1ZV9qVnM?oc=5"
         }
       ]
     },
@@ -20629,7 +20668,91 @@
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLXlmZ285TkxHRVFoT2g0cVUzWUw2d3JRaExNNzBsb19YQThvWDFaNXlBc042bEJBaWdZU3hYTmhGQ01CakRQTVRxczBkMXgzWVA1bzRtRUdzMUt2eTRUOFdBUklZVmFXSVZ4TjhEMUw2NlVxdnZxd1VrYVRBMlpiYnVHVTdiUGFwTU5tRERmeGh5Z2hEeDI1OEluSkM0cXVsS1dqMNIBqgFBVV95cUxOTmQtWEVlVnhLbU00aUFpY2Q1VmFPS3huclZWNmRXd1dGRS1KOGM1U0JWQlByQXk2bmJjME56QVFnR0FoQnV3NUtOYXk2ajgzd1l2NktFenlHSDFrUHlnUlJnOUsxWEU5X2R5UGNVam1kUG9pRFMxWFllT0N1eUVJRDhVUWp2TnY5bUdyYVBjNlQ5ck56a3lDOFBEQUNOcW5KMU1xUUxyWXAtUQ?oc=5"
         }
       ]
+    },
+    "9b9911de33d7a6fa2536": {
+      "id": "9b9911de33d7a6fa2536",
+      "from": "forafric global",
+      "to": "al nasr",
+      "type": "acquisition",
+      "first_seen": "2026-12-28",
+      "sources": [
+        {
+          "title": "Forafric Global acquiert AL NASR pour 8,9 millions de dollars",
+          "publisher": "Le Nouvelliste Maroc",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQllfZXZLd091S1ZsRWtSNlp5LUZ3WUxkZUxxU2RtU0JfQjFqbDJzanktOUVDY0l5eFpWM2xIWW1yaGVHTm9seFhCQjFqMnVYQ2NOYkwzemFMVUs1VnU3OE4xUnVvWnlnVTQtRm9fbUh3dkpUUjJsekprbFpQbWNOSlRIYkxyajdWajl4UlJqc0JqX0lY?oc=5"
+        }
+      ]
+    },
+    "a80ba1300d74029df228": {
+      "id": "a80ba1300d74029df228",
+      "from": "ardova",
+      "to": "enyo retail supply",
+      "type": "acquisition",
+      "first_seen": "2021-11-18",
+      "sources": [
+        {
+          "title": "Ardova acquires 100% stake in Enyo Retail & Supply",
+          "publisher": "CNBC Africa",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQanpVRmpIUjRGcmppNFQ0N3FKREV4YUdxbG5iMmNJTWxON1hlQlJSaE1HaUZwQmg5OE9aZGM4Yl9NZjFVcG5rbEM3UTJsSy0zOWJpYlMwd0hrcV9faFVhaDVRRS1IYWNXYkhNQlh5YjRVcE1IdGp1VmttZWY3N0ZNbGFiVVdUN2Yyb1NJQ0xEUFNDTWRKcG1nMHN3?oc=5"
+        }
+      ]
+    },
+    "1b8ada0384727f7a82de": {
+      "id": "1b8ada0384727f7a82de",
+      "from": "olakunle alake",
+      "to": "dangote cement",
+      "type": "equity_funding",
+      "first_seen": "2025-08-04",
+      "sources": [
+        {
+          "title": "Olakunle Alake Invests ₦1.02 Billion in Dangote Cement",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYmp1aVJwMXBiblRLYVMzQWx5UFFhV1pZS0d4NWpaSkxaZ2Rfa0tFT09SVkxhNGlERWpCakptMkJmQ3V1WFpIMWlydHUwZGFkYkhfV2hCaGJCNGFwLXBVZ2RlelZIX1V2MnBMaWprYTNsMXZmLVgxaXFyUmVqbi1udVp2SGNTTHJVVFFtcWVlYXVxcTlwWEI2bmUzM2lncURManfSAacBQVVfeXFMTkJJeTBVMFBWODhKcFdaaEpGQl81OHVOU2llR3lnbVFuS2E1SnJrNVp4ZnZTQUNtR0taUlZzWE5PcXFIUlBFd1JrbWVleTRoNFUwbzN3SmFsNExkYklHSlVaenNQV19mam9RRjRwQ0d5RThCaHdORmN6UndxYW9SOGJpSk4zTzMxakpGNURUN1Qzd3VmTTYzQVJBYWdRb2ZlMkNzUTZkMjQ?oc=5"
+        }
+      ]
+    },
+    "74f744d6376ebbd7aac2": {
+      "id": "74f744d6376ebbd7aac2",
+      "from": "nigerian exchange group plc",
+      "to": "ethiopian securities exchange",
+      "type": "acquisition",
+      "first_seen": "2024-04-08",
+      "sources": [
+        {
+          "title": "Nigerian Exchange Group Plc Acquires 5% Stake in Ethiopian Securities Exchange",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOYm96dlRla183NDdZTXh4MG9NUHgyUWRodzJyZWFmZVdqeVV2ellVXzNVUXpqaGRjY0V6OHRyV29CeUd4YlpxbDBueTFidmVqZHdHRXpDcnNnaGtrbTZfYkdmRHJDamQyaU5fS3J6T2lsaTcxTk5QYy1udFhxSGx5QXo1NkFrU1FIWVV2dEtpOUgyT1I3cFN1cDhuMmZfVm5lcU45QzQwWFJiT3lTUjRGTUlGUGt3QdIBuwFBVV95cUxQU2NjM19IcmpCZWdHamU5Ni15WElla3hnaFo1Wi1vYVF5UXVVa25YSjdJYUJSWmYzcTdQYndJTUVmekx0UXRqWkJhWkJjMlBTVkJTRWNtWmV3U0dURFdfQUZGeVBMQUhTSjIwUjVKbFMxaEotQVllaUVsVGNzTG9aSU82cUhrUXY5TlAtYUFfNnRIellTTEtSb2VPRG1XeExYMGdtWkthOXVrNFJ3MzJWNDFjQ3FzMFFaWjlB?oc=5"
+        }
+      ]
+    },
+    "30eeac547dbc3daa6108": {
+      "id": "30eeac547dbc3daa6108",
+      "from": "nestle s a",
+      "to": "nestle nigeria",
+      "type": "acquisition",
+      "first_seen": "2021-03-05",
+      "sources": [
+        {
+          "title": "Nestle S.A Increases Stake in Nestle Nigeria, Invests Another N3 Billion",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUDVyOU9ZYTdJaFVBZXBac2dPYV96eEVyLVRmMFhFYUdBTDJJdENOTW9pNV8xMUNPYlcxOFV1ZHFZMXVsSjRwQjdkUzBWeDVUel9yX1FNdzR0RmtESm9QTnZUQTRHS05ObElPcFU2WUNUSzlwTndDR1hmOUg3dThlcEZyZkRJZTZzQnB4TDFULTVaajR3QWp3MDg2eHVZdGxTLTB3Y0FfaWcxWW9yMnfSAbMBQVVfeXFMT2c0VFJicU9iTWl3a195QVQtZ1lRYkR0ZnJGeUFYQUptaWxVMmo4OVA0S0NjcjNycU9NZDl3TnZIeUxzUkxqQk9yTjNNTVMxMks0dUxjRC1QZTg1UmJYUEFrdkIzZ1dFam0wNWxnclNqczUtNVZabmtBUEl2YmJFX0t3MW8yalBZeVVKem81NFd1cGZnQU1qY2pLWGhHajZIOUJPSC1oeGUxckhVcTJGbWZFMG8?oc=5"
+        }
+      ]
+    },
+    "4060eaf4d75bb0eb2e9d": {
+      "id": "4060eaf4d75bb0eb2e9d",
+      "from": "femi otedola",
+      "to": "transcorp",
+      "type": "acquisition",
+      "first_seen": "2023-04-20",
+      "sources": [
+        {
+          "title": "Femi Otedola snaps up $12-million stake in Transcorp, might eye board seats, control",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPbFktTlpOMFNqVW9kek95RHhoYm1HbmRkMV9Ib2F5UnlRVjBjSlFFMGpZamM0bXNrOW9pdUpkaTh1VGgtQkxJU2hRaHUxc3ZtdlpDRUlEd3BxWHlLLUFXS0h4bURaSnBIblUyTldVdmZlRnpfTFdJVVR4amhlMnd5VjJ3LWFuM1VBRmhqYXVzYzVTbWxMWkRGcG1mRXVOUGlPcU5kQ1pXMHRPVUx4cmFtNXRTWGJINHliYkRpM1ZuTQ?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-27T19:04:34.454030+00:00"
+  "updated_at": "2026-12-28T13:40:31.296488+00:00"
 }

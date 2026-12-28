@@ -696,24 +696,24 @@
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-27", "market": "africa", "status": "no_annual_data_returned", "ticker": "MEPA.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-27", "market": "africa", "status": "no_annual_data_returned", "ticker": "MFI.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-12-27", "market": "africa", "status": "no_annual_data_returned", "ticker": "MFINEG.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "MFL.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MFL.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "MFPC.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "MFSC.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MFSC.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "MHB.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "MHOT.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "MIC.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MIC.CS"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "MICH.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-16", "market": "africa", "status": "no_annual_data_returned", "ticker": "MILS.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MILS.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "MIPH.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MISR.CA"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MIX.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MKIT.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MISR.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MIX.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MKIT.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "MKR.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLC.GH"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLD.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLE.CS"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLE.JO"}
-{"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MMAT.CA"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLC.GH"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLD.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLE.CS"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MLE.JO"}
+{"exchange_fallback_attempted": false, "last_attempt": "2026-12-28", "market": "africa", "status": "no_annual_data_returned", "ticker": "MMAT.CA"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MMHGH.GH"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "source": "Yahoo Finance", "source_url": null, "status": "collected", "ticker": "MMP.JO"}
 {"exchange_fallback_attempted": false, "last_attempt": "2026-11-17", "market": "africa", "status": "no_annual_data_returned", "ticker": "MND.JO"}

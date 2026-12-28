@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T19:04:38.399648+00:00",
+  "updated_at": "2026-12-28T13:40:35.145902+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 54,
+      "new_review_items_today": 72,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 935,
-      "entities": 1352,
+      "relationships": 941,
+      "entities": 1358,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 453,
     "new_rows": 0,
     "failures": [
-      "MCG.JO",
-      "MCNICHOLS.LG",
-      "MDPMA.CS",
-      "MED.JO",
-      "MEDA.CA",
-      "MEDVIEWAIR.LG",
-      "MEGM.CA",
-      "MEI.JO",
-      "MENA.CA",
-      "MEPA.CA",
-      "MFI.JO",
-      "MFINEG.CA"
+      "MFL.JO",
+      "MFSC.CA",
+      "MIC.CS",
+      "MILS.CA",
+      "MISR.CA",
+      "MIX.JO",
+      "MKIT.CA",
+      "MLC.GH",
+      "MLD.JO",
+      "MLE.CS",
+      "MLE.JO",
+      "MMAT.CA"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1352,
-    "relationships": 935,
-    "source_links": 1361,
+    "nodes": 1358,
+    "relationships": 941,
+    "source_links": 1370,
     "most_connected": [
       {
         "name": "EBRD",
@@ -237,7 +237,7 @@
         "degree": 9
       },
       {
-        "name": "Airtel Africa",
+        "name": "Transcorp",
         "degree": 9
       }
     ]
