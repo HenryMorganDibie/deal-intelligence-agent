@@ -976,6 +976,40 @@ def chain_indices(snapshot: dict, previous_indices: list[dict], previous_quotes:
     snapshot["indices"] = sorted(indices.values(), key=lambda i: i["exchange"])
 
 
+MIN_ACTIVE_FOR_CARRY_CHECK = 8      # rows that moved or traded, in both snapshots, before a repeat is read as evidence
+CARRY_SHARE = 0.9                   # the share of those rows that must repeat exactly
+
+
+def _quote_signature(q: dict) -> tuple:
+    return (q.get("price"), q.get("chg_1d"), q.get("volume"))
+
+
+def hold_dates_when_unchanged(quotes: dict[str, list[dict]], previous_quotes: Optional[dict[str, list[dict]]]) -> list[str]:
+    """An exchange whose quotes repeat the last snapshot exactly keeps that snapshot's dates, not the new day's.
+
+    A listing source can re-stamp yesterday's table with today's date, which makes a closed exchange look current
+    (the Ghana Stock Exchange's table dated 28 December was the 25 December table, share for share, on two Ghanaian
+    holidays). Only rows that moved or traded count, so a quiet day of unchanged prices is not mistaken for a repeat,
+    and an exchange with too few such rows is never held. Returns the exchanges whose dates were held."""
+    held = []
+    for key, rows in quotes.items():
+        before = {q.get("symbol"): q for q in (previous_quotes or {}).get(key) or [] if q.get("symbol")}
+        active = [(q, before[q["symbol"]]) for q in rows
+                  if q.get("symbol") in before and ((q.get("chg_1d") or 0) != 0 or (q.get("volume") or 0) > 0)]
+        if len(active) < MIN_ACTIVE_FOR_CARRY_CHECK:
+            continue
+        same = sum(1 for now, then in active if _quote_signature(now) == _quote_signature(then))
+        if same / len(active) < CARRY_SHARE:
+            continue
+        for q in rows:
+            then = before.get(q.get("symbol"))
+            if then and then.get("date") and q.get("date") and q["date"] > then["date"]:
+                q["date"] = then["date"]
+                q["date_held"] = True
+        held.append(key)
+    return held
+
+
 def build_snapshot(client: Optional[httpx.Client] = None, today: Optional[date] = None,
                    exchanges: Optional[Iterable[str]] = None, previous: Optional[dict] = None) -> dict:
     """Fetch every exchange, the index table and FX. {"quotes": {exchange: [...]}, "indices": [...], "fx": {...},
@@ -1005,6 +1039,9 @@ def build_snapshot(client: Optional[httpx.Client] = None, today: Optional[date] 
             elif EXCHANGES[key].source != "index_only":
                 errors.append(key)
         _price_from_dual_listing(quotes, "nsx", "jse")
+        held = hold_dates_when_unchanged(quotes, (previous or {}).get("quotes"))
+        if held:
+            log.warning("market snapshot: %s repeated the previous snapshot, so its dates were held", ", ".join(held))
         for i in yahoo_indices(today):
             have = indices.get(i["exchange"])
             if not have or not have.get("date") or have["date"] < i["date"]:
@@ -1024,7 +1061,7 @@ def build_snapshot(client: Optional[httpx.Client] = None, today: Optional[date] 
         if own:
             c.close()
     return {"quotes": quotes, "indices": sorted(indices.values(), key=lambda i: i["exchange"]), "fx": fx,
-            "errors": errors, "fallback_sources": sources}
+            "errors": errors, "fallback_sources": sources, "dates_held": held}
 
 
 def snapshot_rows(snapshot: dict, captured_at: Optional[datetime] = None) -> list[dict]:
@@ -1292,14 +1329,23 @@ def _holidays() -> list[dict]:
 
 
 def session_status(exchange: str, as_of: Optional[str], today: date, holidays: Optional[list[dict]] = None) -> dict:
-    """Where an exchange stands today: priced today, closed for a holiday a published source confirms, or simply last
-    priced on an earlier date. Never a guess: with no confirmed holiday the tile says only when it was last priced."""
-    if as_of and as_of >= today.isoformat():
-        return {"state": "traded", "note": None, "source": None}
+    """Where an exchange stands today: a holiday a published source confirms, or priced today, or last priced on an
+    earlier date. Never a guess: with no confirmed holiday the tile says only when it was last priced. A price dated
+    on a confirmed holiday is flagged, because the date may be the data source's stamp, not a trading day."""
+    today_iso = today.isoformat()
     for h in (_holidays() if holidays is None else holidays):
-        if h.get("exchange") == exchange and h.get("date") == today.isoformat():
-            return {"state": "holiday", "note": f"Closed today for {h['name']}. Last priced {as_of}." if as_of
-                    else f"Closed today for {h['name']}.", "source": h.get("source")}
+        if h.get("exchange") == exchange and h.get("date") == today_iso:
+            lead = (f"Closed today for {h['name']}." if h.get("kind", "market") == "market"
+                    else f"Public holiday today{' in ' + h['country'] if h.get('country') else ''}: {h['name']}.")
+            if not as_of:
+                tail = ""
+            elif as_of < today_iso:
+                tail = f" Last priced {as_of}."
+            else:
+                tail = " Prices carry today's date from the data source, so they may be the last close."
+            return {"state": "holiday", "note": lead + tail, "source": h.get("source")}
+    if as_of and as_of >= today_iso:
+        return {"state": "traded", "note": None, "source": None}
     return {"state": "last_close", "note": f"Last priced {as_of}." if as_of else None, "source": None}
 
 

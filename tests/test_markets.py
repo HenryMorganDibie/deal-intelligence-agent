@@ -656,21 +656,68 @@ def test_country_markets_is_empty_for_a_country_without_an_exchange_and_lists_ev
 
 def test_session_status_names_a_confirmed_holiday_and_never_guesses_one():
     from datetime import date
-    hols = [{"exchange": "ngx", "date": "2026-12-28", "name": "Boxing Day, observed on the Monday", "source": "https://example.org/a"}]
+    hols = [{"exchange": "ngx", "date": "2026-12-28", "kind": "market", "name": "Boxing Day, observed on the Monday", "source": "https://example.org/a"},
+            {"exchange": "gse", "date": "2026-12-28", "kind": "public", "country": "Ghana", "name": "Boxing Day, observed on the Monday", "source": "https://example.org/b"}]
     today = date(2026, 12, 28)
     closed = markets.session_status("ngx", "2026-12-24", today, hols)
-    assert closed["state"] == "holiday" and "Boxing Day" in closed["note"] and "2026-12-24" in closed["note"]
+    assert closed["state"] == "holiday" and closed["note"].startswith("Closed today for Boxing Day") and "2026-12-24" in closed["note"]
     assert closed["source"] == "https://example.org/a"
+    # a government holiday is called a public holiday, not an exchange closure
+    public = markets.session_status("gse", "2026-12-24", today, hols)
+    assert public["note"].startswith("Public holiday today in Ghana: Boxing Day")
+    # a price dated on a confirmed holiday is flagged, not presented as a normal trading day
+    flagged = markets.session_status("gse", "2026-12-28", today, hols)
+    assert flagged["state"] == "holiday" and "may be the last close" in flagged["note"]
     # an exchange with no confirmed holiday only says when it was last priced
     other = markets.session_status("egx", "2026-12-24", today, hols)
     assert other == {"state": "last_close", "note": "Last priced 2026-12-24.", "source": None}
-    # priced today: no note at all
-    assert markets.session_status("ngx", "2026-12-28", today, hols)["state"] == "traded"
+    assert markets.session_status("egx", "2026-12-28", today, hols)["state"] == "traded"
     # a holiday on another day does not apply
     assert markets.session_status("ngx", "2026-12-24", date(2026, 12, 29), hols)["state"] == "last_close"
 
 
 def test_the_shipped_holiday_list_has_a_source_for_every_entry():
     for h in markets._holidays():
-        assert h["exchange"] and h["date"] and h["name"] and h["source"].startswith("https://")
+        assert h["exchange"] and h["date"] and h["name"] and h["source"].startswith("https://") and h["kind"] in ("market", "public")
     assert any(h["exchange"] == "ngx" and h["date"] == "2026-12-28" for h in markets._holidays())
+
+
+# A table re-stamped with a new date keeps its old dates ---------------------------------------------------------------------
+
+def _rows(n, day, price_shift=0.0, moved=True, volume=100):
+    return [{"symbol": f"S{i}", "price": 10 + i + price_shift, "chg_1d": (1.5 if moved else 0.0), "volume": (volume if moved else 0),
+             "date": day} for i in range(n)]
+
+
+def test_an_exchange_that_repeats_its_last_snapshot_keeps_the_old_dates():
+    previous = {"gse": _rows(12, "2026-12-25")}
+    quotes = {"gse": _rows(12, "2026-12-28")}                       # same prices, changes and volumes, newer date
+    assert markets.hold_dates_when_unchanged(quotes, previous) == ["gse"]
+    assert {q["date"] for q in quotes["gse"]} == {"2026-12-25"} and all(q["date_held"] for q in quotes["gse"])
+
+
+def test_a_real_new_session_keeps_its_new_dates():
+    previous = {"gse": _rows(12, "2026-12-24")}
+    quotes = {"gse": _rows(12, "2026-12-28", price_shift=0.3)}        # prices moved
+    assert markets.hold_dates_when_unchanged(quotes, previous) == []
+    assert {q["date"] for q in quotes["gse"]} == {"2026-12-28"}
+
+
+def test_a_quiet_day_of_unchanged_prices_is_not_read_as_a_repeat():
+    previous = {"bse": _rows(30, "2026-12-24", moved=False)}
+    quotes = {"bse": _rows(30, "2026-12-28", moved=False)}            # nothing moved or traded: no evidence either way
+    assert markets.hold_dates_when_unchanged(quotes, previous) == []
+    assert {q["date"] for q in quotes["bse"]} == {"2026-12-28"}
+
+
+def test_a_small_exchange_is_never_held_and_a_partial_repeat_is_not_enough():
+    small = markets.hold_dates_when_unchanged({"x": _rows(5, "2026-12-28")}, {"x": _rows(5, "2026-12-25")})
+    assert small == []
+    now = _rows(20, "2026-12-28")
+    for q in now[:8]:
+        q["price"] += 1                                                # 12 of 20 repeat: 60 percent
+    assert markets.hold_dates_when_unchanged({"x": now}, {"x": _rows(20, "2026-12-25")}) == []
+    assert {q["date"] for q in now} == {"2026-12-28"}
+    nearly = _rows(20, "2026-12-28")
+    nearly[0]["price"] += 1                                            # 19 of 20 repeat: 95 percent
+    assert markets.hold_dates_when_unchanged({"x": nearly}, {"x": _rows(20, "2026-12-25")}) == ["x"]

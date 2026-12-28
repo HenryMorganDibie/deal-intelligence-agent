@@ -1,17 +1,59 @@
 {
-  "note": "Trading holidays confirmed from published sources. An exchange with no entry here is never labelled as closed; its tile only says when it was last priced.",
+  "note": "Trading holidays confirmed from published sources. kind 'market' means the exchange or a market report says it is closed; kind 'public' means the government or central bank lists a public holiday. An exchange with no entry here is never labelled as closed; its tile only says when it was last priced.",
   "holidays": [
     {
       "exchange": "ngx",
       "date": "2026-12-25",
       "name": "Christmas Day",
-      "source": "https://nairametrics.com/2026/12/24/nigerian-equities-gain-n6-88-trillion-in-christmas-eve-rally/"
+      "source": "https://nairametrics.com/2026/12/24/nigerian-equities-gain-n6-88-trillion-in-christmas-eve-rally/",
+      "kind": "market"
     },
     {
       "exchange": "ngx",
       "date": "2026-12-28",
       "name": "Boxing Day, observed on the Monday",
-      "source": "https://mondovisione.com/media-and-resources/news/nigerian-exchange-weekly-market-report-for-week-ending-24-december-2026-20261224/"
+      "source": "https://mondovisione.com/media-and-resources/news/nigerian-exchange-weekly-market-report-for-week-ending-24-december-2026-20261224/",
+      "kind": "market"
+    },
+    {
+      "exchange": "gse",
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "kind": "public",
+      "country": "Ghana",
+      "source": "https://www.graphic.com.gh/news/general-news/december-28-declared-public-holiday-as-christmas-and-boxing-day-fall-on-friday-and-saturday.html"
+    },
+    {
+      "exchange": "gse",
+      "date": "2026-12-28",
+      "name": "Boxing Day, observed on the Monday",
+      "kind": "public",
+      "country": "Ghana",
+      "source": "https://www.graphic.com.gh/news/general-news/december-28-declared-public-holiday-as-christmas-and-boxing-day-fall-on-friday-and-saturday.html"
+    },
+    {
+      "exchange": "brvm",
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "kind": "market",
+      "country": "Cote d'Ivoire",
+      "source": "https://www.brvm.org/sites/default/files/20251219_-_calendar_2026_fran_-_ang.pdf"
+    },
+    {
+      "exchange": "jse",
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "kind": "public",
+      "country": "South Africa",
+      "source": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/media-releases/2026/market-holidays"
+    },
+    {
+      "exchange": "jse",
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "kind": "public",
+      "country": "South Africa",
+      "source": "https://www.resbank.co.za/en/home/publications/publication-detail-pages/media-releases/2026/market-holidays"
     }
   ]
 }

@@ -67,7 +67,7 @@ export default async function MarketsToday() {
                     {e.as_of}
                     {e.session?.state === "holiday" && e.session.note && (
                       <span className="block text-xs leading-5 text-[color:var(--dim)]">
-                        {e.session.note.replace(/ Last priced .*$/, "")}
+                        {e.session.note}
                         {e.session.source && <>{" "}<a href={e.session.source} className="underline" rel="noreferrer">Source</a></>}
                       </span>
                     )}
