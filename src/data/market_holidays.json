@@ -1,0 +1,17 @@
+{
+  "note": "Trading holidays confirmed from published sources. An exchange with no entry here is never labelled as closed; its tile only says when it was last priced.",
+  "holidays": [
+    {
+      "exchange": "ngx",
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "source": "https://nairametrics.com/2026/12/24/nigerian-equities-gain-n6-88-trillion-in-christmas-eve-rally/"
+    },
+    {
+      "exchange": "ngx",
+      "date": "2026-12-28",
+      "name": "Boxing Day, observed on the Monday",
+      "source": "https://mondovisione.com/media-and-resources/news/nigerian-exchange-weekly-market-report-for-week-ending-24-december-2026-20261224/"
+    }
+  ]
+}

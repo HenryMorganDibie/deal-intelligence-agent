@@ -20,12 +20,14 @@ than STALE_DAYS old is marked stale, and stale quotes are left out of movers, se
 from __future__ import annotations
 
 import html as html_mod
+import json
 import logging
 import re
 import statistics
 import time
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Iterable, Optional
 
 import httpx
@@ -1279,6 +1281,28 @@ def _median(values: Iterable[Optional[float]]) -> Optional[float]:
     return round(statistics.median(vals), 6) if vals else None
 
 
+_HOLIDAYS_FILE = Path(__file__).resolve().parent.parent / "data" / "market_holidays.json"
+
+
+def _holidays() -> list[dict]:
+    try:
+        return (json.loads(_HOLIDAYS_FILE.read_text(encoding="utf-8")) or {}).get("holidays") or []
+    except (OSError, ValueError):
+        return []
+
+
+def session_status(exchange: str, as_of: Optional[str], today: date, holidays: Optional[list[dict]] = None) -> dict:
+    """Where an exchange stands today: priced today, closed for a holiday a published source confirms, or simply last
+    priced on an earlier date. Never a guess: with no confirmed holiday the tile says only when it was last priced."""
+    if as_of and as_of >= today.isoformat():
+        return {"state": "traded", "note": None, "source": None}
+    for h in (_holidays() if holidays is None else holidays):
+        if h.get("exchange") == exchange and h.get("date") == today.isoformat():
+            return {"state": "holiday", "note": f"Closed today for {h['name']}. Last priced {as_of}." if as_of
+                    else f"Closed today for {h['name']}.", "source": h.get("source")}
+    return {"state": "last_close", "note": f"Last priced {as_of}." if as_of else None, "source": None}
+
+
 def overview(snapshot: dict, today: Optional[date] = None, movers: int = 8) -> dict:
     """Exchange tiles, currency moves, top movers, most traded and sector moves for the markets home page."""
     today = today or date.today()
@@ -1287,6 +1311,7 @@ def overview(snapshot: dict, today: Optional[date] = None, movers: int = 8) -> d
     fx = snapshot.get("fx") or {}
     rates, jan1 = fx.get("rates") or {}, fx.get("jan1") or {}
     indices = {i["exchange"]: i for i in snapshot.get("indices") or []}
+    holidays = _holidays()
 
     tiles = []
     for ex in EXCHANGES.values():
@@ -1323,6 +1348,7 @@ def overview(snapshot: dict, today: Optional[date] = None, movers: int = 8) -> d
             "as_of": _latest_date(own) or (idx and idx["date"]),
             "stale": not live,
         })
+        tiles[-1]["session"] = session_status(ex.key, tiles[-1]["as_of"], today, holidays)
     tiles.sort(key=lambda t: -(t["mcap_usd"] or 0))
 
     # Movers among shares worth tracking: a known cap of at least $10m, or any NSE/JSE share (no cap column).

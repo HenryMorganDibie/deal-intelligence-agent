@@ -52,17 +52,26 @@ export default async function MarketsToday() {
         <p className="eyebrow">Markets</p>
         <h1 className="h2 mt-3 text-[2rem] sm:text-[2.5rem]">African markets today</h1>
         <p className="mt-4 text-[1rem] leading-relaxed text-[color:var(--muted)]">
-          {exchanges.length} exchanges, sectors, currencies, Treasury bills and policy rates{asOf ? `, as of ${asOf}` : ""}. Returns
-          are in US dollars, so currency moves are included.
+          {exchanges.length} exchanges, sectors, currencies, Treasury bills and policy rates. Each exchange shows the date it was
+          last priced{asOf ? `; the most recent is ${asOf}` : ""}. Returns are in US dollars, so currency moves are included.
         </p>
 
         <Section title="Exchanges" note="Largest first. Year to date in US dollars.">
           <table className="w-full">
-            <thead><tr><th className={th}>Exchange</th><th className={th}>Market value</th><th className={th}>This year (US$)</th><th className={th}>Up / down</th></tr></thead>
+            <thead><tr><th className={th}>Exchange</th><th className={th}>Last priced</th><th className={th}>Market value</th><th className={th}>This year (US$)</th><th className={th}>Up / down</th></tr></thead>
             <tbody>
               {exchanges.map((e) => (
                 <tr key={e.exchange} className="border-t hairline">
                   <td className={td}>{e.name}{e.name.includes("(") ? "" : ` (${countryName(e.country)})`}</td>
+                  <td className={td}>
+                    {e.as_of}
+                    {e.session?.state === "holiday" && e.session.note && (
+                      <span className="block text-xs leading-5 text-[color:var(--dim)]">
+                        {e.session.note.replace(/ Last priced .*$/, "")}
+                        {e.session.source && <>{" "}<a href={e.session.source} className="underline" rel="noreferrer">Source</a></>}
+                      </span>
+                    )}
+                  </td>
                   <td className={td}>{e.mcap_usd ? usd(e.mcap_usd) : "n/a"}</td>
                   <td className={td}>{pct(e.ytd_usd)}</td>
                   <td className={td}>{e.advancers || e.decliners ? `${e.advancers ?? 0} / ${e.decliners ?? 0}` : "no trades"}</td>

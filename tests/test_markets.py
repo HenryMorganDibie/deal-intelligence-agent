@@ -650,3 +650,27 @@ def test_country_markets_is_empty_for_a_country_without_an_exchange_and_lists_ev
     snap["quotes"]["zse"] = [{"symbol": "DELTA", "name": "Delta", "sector": "Consumer Goods", "price": 1.0,
                               "chg_1d": 0.02, "mcap": 1e9, "date": "2026-10-27"}]
     assert {e["exchange"] for e in markets.country_markets(snap, "ZW", TODAY)["exchanges"]} == {"vfex", "zse"}
+
+
+# Each exchange says when it was last priced, and a confirmed holiday is named ---------------------------------------------
+
+def test_session_status_names_a_confirmed_holiday_and_never_guesses_one():
+    from datetime import date
+    hols = [{"exchange": "ngx", "date": "2026-12-28", "name": "Boxing Day, observed on the Monday", "source": "https://example.org/a"}]
+    today = date(2026, 12, 28)
+    closed = markets.session_status("ngx", "2026-12-24", today, hols)
+    assert closed["state"] == "holiday" and "Boxing Day" in closed["note"] and "2026-12-24" in closed["note"]
+    assert closed["source"] == "https://example.org/a"
+    # an exchange with no confirmed holiday only says when it was last priced
+    other = markets.session_status("egx", "2026-12-24", today, hols)
+    assert other == {"state": "last_close", "note": "Last priced 2026-12-24.", "source": None}
+    # priced today: no note at all
+    assert markets.session_status("ngx", "2026-12-28", today, hols)["state"] == "traded"
+    # a holiday on another day does not apply
+    assert markets.session_status("ngx", "2026-12-24", date(2026, 12, 29), hols)["state"] == "last_close"
+
+
+def test_the_shipped_holiday_list_has_a_source_for_every_entry():
+    for h in markets._holidays():
+        assert h["exchange"] and h["date"] and h["name"] and h["source"].startswith("https://")
+    assert any(h["exchange"] == "ngx" and h["date"] == "2026-12-28" for h in markets._holidays())
