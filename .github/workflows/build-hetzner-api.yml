@@ -25,7 +25,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - name: Check out migration branch
         uses: actions/checkout@v4
@@ -79,27 +79,23 @@ jobs:
             fi'
 
           # Each stage has its own time limit and prints how long it took, so a slow deploy names the stage that was
-          # slow. A healthy upload of this archive takes well under a minute, so an attempt that has not finished in 150s is
-          # a stalled connection: it is cut and retried on a fresh one (up to three times) instead of waiting out one long cap.
-          # A failed attempt removes the partial file first.
+          # slow. The route from a GitHub runner to the host varies a lot between runs (the same archive took about
+          # 20 seconds on one runner and would take over ten minutes on another, measured at 12 MB/s against 0.3 MB/s),
+          # so the upload gets one generous limit instead of retries: a retry lands on the same runner and the same
+          # route. Keepalives still cut a dead connection within about a minute.
           stamp() { echo "[$(date -u +%H:%M:%S)] $*"; }
           archive="$RUNNER_TEMP/deal-intelligence-api.tar.gz"
-          stamp "Uploading $(du -h "$archive" | cut -f1) image archive"
-          uploaded=0
-          for attempt in 1 2 3; do
-            started=$SECONDS
-            if timeout 150s "${SCP[@]}" -o ServerAliveInterval=10 -o ServerAliveCountMax=3 "$archive" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/deal-intelligence-api.tar.gz"; then
-              stamp "Upload attempt $attempt finished in $((SECONDS - started))s"
-              uploaded=1
-              break
-            fi
-            stamp "Upload attempt $attempt failed or timed out after $((SECONDS - started))s"
+          size_mb=$(( $(stat -c %s "$archive") / 1048576 ))
+          stamp "Uploading ${size_mb} MB image archive (limit 20 minutes)"
+          started=$SECONDS
+          if ! timeout 1200s "${SCP[@]}" -o ServerAliveInterval=10 -o ServerAliveCountMax=6 "$archive" "$HETZNER_USER@$HETZNER_HOST:/var/tmp/deal-intelligence-api.tar.gz"; then
+            stamp "Upload failed or timed out after $((SECONDS - started))s"
             timeout 30s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'sudo rm -f /var/tmp/deal-intelligence-api.tar.gz' || true
-          done
-          if [ "$uploaded" != 1 ]; then
-            echo "::error::The image upload failed three times."
+            echo "::error::The image upload did not finish."
             exit 1
           fi
+          elapsed=$((SECONDS - started))
+          stamp "Upload finished in ${elapsed}s ($(awk -v m="$size_mb" -v t="$elapsed" 'BEGIN { if (t < 1) t = 1; printf "%.1f", m / t }') MB/s)"
 
           started=$SECONDS
           timeout 420s "${SSH[@]}" "$HETZNER_USER@$HETZNER_HOST" 'set -e
