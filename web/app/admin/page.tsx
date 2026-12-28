@@ -3,6 +3,7 @@
 import { apiUrl } from "../../lib/api-base";
 import { useEffect, useState, type ReactNode } from "react";
 import { browserVisitorId } from "../../lib/tracking";
+import { LogoMark } from "../../components/primitives";
 import { AccountsPanel } from "../../components/admin/AccountsPanel";
 import { ClaimsPanel } from "../../components/admin/ClaimsPanel";
 import { ReportsPanel } from "../../components/admin/ReportsPanel";
@@ -477,7 +478,7 @@ export default function Admin() {
         <form className="w-full max-w-sm rounded-2xl border hairline bg-white/[0.02] p-6 shadow-xl"
           onSubmit={(e) => { e.preventDefault(); load(key, days); }}>
           <div className="flex items-center gap-2 text-sm text-[color:var(--muted)]">
-            <Icon d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" /> Deal Intelligence
+            <LogoMark className="h-5 w-5" /> Deal Intelligence
           </div>
           <h1 className="mt-3 text-xl font-semibold tracking-tight">Admin console</h1>
           <p className="mt-1 text-sm text-[color:var(--muted)]">Owner access. This browser is excluded from visitor counts.</p>
@@ -506,7 +507,7 @@ export default function Admin() {
       <header className="sticky top-0 z-30 border-b hairline bg-[color:var(--bg)]/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3">
           <div className="flex items-center gap-2">
-            <Icon d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" className="h-5 w-5 text-emerald-400" />
+            <LogoMark className="h-5 w-5" />
             <span className="font-semibold tracking-tight">Admin console</span>
             <span className="rounded-full border border-emerald-400/40 px-2 py-0.5 text-[0.6875rem] font-medium text-emerald-400">Super admin</span>
           </div>
