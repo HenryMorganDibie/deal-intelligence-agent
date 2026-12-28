@@ -1,47 +1,108 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T22:19:44.822958+00:00",
+  "updated_at": "2026-12-28T13:17:49.824651+00:00",
   "current": {
-    "company": "MTN",
-    "company_url": "/companies?name=MTN",
-    "headline": "Sovereign Trust, MTN insiders sell N3.44bn shares",
-    "deal_type": "insider_activity",
+    "company": "ABC Bank",
+    "company_url": "/companies?name=ABC%20Bank",
+    "headline": "ABC Bank depositors promised protection under receivership",
+    "deal_type": "distressed_asset",
     "amount_usd": null,
-    "country": "NG",
-    "sector": "telecom",
-    "announced": "2026-12-26",
-    "score": 60.7,
-    "independent_stories": 2,
+    "country": "KE",
+    "sector": "banking",
+    "announced": "2026-12-27",
+    "score": 54.5,
+    "independent_stories": 1,
     "transaction_records": 0,
-    "related_events": 2,
+    "related_events": 1,
     "reasons": [
-      "Corporate signal: insider activity",
-      "Event rule confidence: 0.85",
-      "2 distinct source-linked corporate event(s) found in the period",
+      "Corporate signal: distressed asset",
+      "Event rule confidence: 0.95",
+      "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "Punch Nigeria",
-        "title": "Sovereign Trust, MTN insiders sell N3.44bn shares",
-        "url": "https://punchng.com/sovereign-trust-mtn-insiders-sell-n3-44bn-shares/?utm_source=rss.punchng.com&utm_medium=web",
-        "date": "2026-12-26",
-        "kind": "corporate_event"
-      },
-      {
-        "publisher": "Investors King",
-        "title": "MTN Nigeria and Sovereign Trust Insurance Insiders Sell N3.44 Billion in Shares",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOX2plamh1MXZxSzZ0Wmhid3dkb085YzlNM3NaMHEycDNpSXpwWkRCR0Y5al9mdFplRmZXTk91SElHRHZMbWNueTYzQ0hVRUVuTVBITHRMXzBkSGlxTFpTVjV6RkkwWlBWUG1Ccm8yTmFnc1poSU95eUFydTVJUDh4UzUxTnl6RGo4TTNCWDI3b1FuSi1tZXJjanlBSUtfWlp3TkR5d253MFdRZUVIMG5TX09mcXdyOElE0gG-AUFVX3lxTE5mS3o4RjhLM3piWnQtek9UZVBwUVJWdFZtRUFVYXFrN2FhRUJULVVNUGY3c1RwWF9Qa0pzVjVwUVNEMjVEQnE3cjJTTG9IY21jblpfS2sxUHQ4Y1lzdVByVWJFQnlLcjQ1c1NpUkFTTXFhTS1HUVVZZEtRNlZLVW1yNTBNa19Ta0h2Z1JnVW0ybkJxMjhna0NxeWZlM184d3dZelJtZ1k4R0VqTGUtREVMTzVuZ0ZHbTZkclVtelE?oc=5",
-        "date": "2026-12-26",
+        "publisher": "Sacco Review",
+        "title": "ABC Bank depositors promised protection under receivership",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
+        "date": "2026-12-27",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-20",
-    "period_end": "2026-12-26",
-    "selected_at": "2026-12-27T22:19:44.818897+00:00",
+    "period_start": "2026-12-21",
+    "period_end": "2026-12-27",
+    "selected_at": "2026-12-28T13:17:49.819959+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "ABC Bank",
+        "company_url": "/companies?name=ABC%20Bank",
+        "headline": "ABC Bank depositors promised protection under receivership",
+        "deal_type": "distressed_asset",
+        "amount_usd": null,
+        "country": "KE",
+        "sector": "banking",
+        "announced": "2026-12-27",
+        "score": 54.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: distressed asset",
+          "Event rule confidence: 0.95",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Sacco Review",
+            "title": "ABC Bank depositors promised protection under receivership",
+            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
+            "date": "2026-12-27",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-21",
+        "period_end": "2026-12-27",
+        "selected_at": "2026-12-28T13:17:49.819959+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Kenya Mortgage Refinance Company",
+        "company_url": "/companies?name=Kenya%20Mortgage%20Refinance%20Company",
+        "headline": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
+        "deal_type": "earnings_surprise",
+        "amount_usd": null,
+        "country": "KE",
+        "sector": "real_estate",
+        "announced": "2026-12-27",
+        "score": 52.4,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.88",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Business Today Kenya",
+            "title": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
+            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbkNCRHJhMHZ5X1RNekxGZ19aSUp4czg4dnV1UXY4dDRtVkx4S3dNMEZiTG11TGxGN0c4QnI0TnN2NHI5MDNlNGhRQjdFV0ZDbldXWmFyZjdKZ0U2Nk9OeFpXR0ltbU1XcXJ0MG1Xb1l2c2w5M0FZYnNFOU9KSS1WbzZOTWF4dzlRNWRsb2Qzdzd0QUpublFTb2FSb29lWnNs?oc=5",
+            "date": "2026-12-27",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-21",
+        "period_end": "2026-12-27",
+        "selected_at": "2026-12-28T13:17:49.819959+00:00",
+        "selection_version": 6
+      },
       {
         "company": "MTN",
         "company_url": "/companies?name=MTN",
@@ -51,7 +112,7 @@
         "country": "NG",
         "sector": "telecom",
         "announced": "2026-12-26",
-        "score": 60.7,
+        "score": 59.27,
         "independent_stories": 2,
         "transaction_records": 0,
         "related_events": 2,
@@ -78,9 +139,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-20",
-        "period_end": "2026-12-26",
-        "selected_at": "2026-12-27T22:19:44.818897+00:00",
+        "period_start": "2026-12-21",
+        "period_end": "2026-12-27",
+        "selected_at": "2026-12-28T13:17:49.819959+00:00",
         "selection_version": 6
       },
       {
@@ -92,7 +153,7 @@
         "country": "NG",
         "sector": "energy",
         "announced": "2026-12-25",
-        "score": 52.02,
+        "score": 50.59,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -112,9 +173,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-20",
-        "period_end": "2026-12-26",
-        "selected_at": "2026-12-27T22:19:44.818897+00:00",
+        "period_start": "2026-12-21",
+        "period_end": "2026-12-27",
+        "selected_at": "2026-12-28T13:17:49.819959+00:00",
         "selection_version": 6
       },
       {
@@ -126,7 +187,7 @@
         "country": "MA",
         "sector": "manufacturing",
         "announced": "2026-12-25",
-        "score": 50.97,
+        "score": 49.54,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -146,105 +207,37 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-20",
-        "period_end": "2026-12-26",
-        "selected_at": "2026-12-27T22:19:44.818897+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Eqdom",
-        "company_url": "/companies?name=Eqdom",
-        "headline": "Eqdom: Rkia Bensaid nommée directrice générale à compter du 1er janvier 2027",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "MA",
-        "sector": null,
-        "announced": "2026-12-25",
-        "score": 47.07,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Consonews",
-            "title": "Eqdom: Rkia Bensaid nommée directrice générale à compter du 1er janvier 2027",
-            "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOX0kxVzZVOXE0djQ4Vm44ZWhUcGtkVDkzb25Ia3VwaDNFNGkzeF93UlBGVXZ0eUpod2lrTzNtcFdDb1lnMW5qTEROZk1UMWZ6ZW9NeDJfRFU1OWVVbnNzc25kOWVsS24wS1ZXNDlseEgzQnlrR1BSbThjMzNRVHcwaW8weDZWNDdvVF9uSVJRVnVQTjYyeTFVbE9rOEIwbEhzSG9kUFNvZWxpQWlGUTVJMkNadFgxeWhkbGtXV9IBxAFBVV95cUxPU2MzTTJvaXpkQWhNc1NVMzNycVFZXy1xcndlNUtlcVhTRnQ3SlRqdnlRNDBsQl81NXlhNzBqNFNIYURHV0RtZ2xGTlN3emh5YXhKVW1VN2U1cmVLVWhSeGloRmJiQ1huOVZ4ZVRQOU84aWZQc0hNNkxScHZ1U3RwMHRSSDZZcUsyU2RpMUgxQmNBaFE4cVZFeXhPaEJJd2k5NGxnV25CczBXWWVOV1RNa1ZYVHhyRUJaMXFHUFdRT2VDQzZ0?oc=5",
-            "date": "2026-12-25",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-20",
-        "period_end": "2026-12-26",
-        "selected_at": "2026-12-27T22:19:44.818897+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Standard Group",
-        "company_url": "/companies?name=Standard%20Group",
-        "headline": "Standard Group eyes Sh1.5b debt swap, revived rights issue",
-        "deal_type": "debt_restructuring",
-        "amount_usd": null,
-        "country": "KE",
-        "sector": null,
-        "announced": "2026-12-24",
-        "score": 50.14,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Standard Media Kenya",
-            "title": "Standard Group eyes Sh1.5b debt swap, revived rights issue",
-            "url": "https://www.standardmedia.co.ke/business/article/2001564795/standard-group-eyes-sh1-5b-debt-swap-revived-rights-issue",
-            "date": "2026-12-24",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-20",
-        "period_end": "2026-12-26",
-        "selected_at": "2026-12-27T22:19:44.818897+00:00",
+        "period_start": "2026-12-21",
+        "period_end": "2026-12-27",
+        "selected_at": "2026-12-28T13:17:49.819959+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
-        "company": "Naspers",
-        "score": 53.21,
-        "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.85",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Dangote Cement",
-        "score": 53.21,
-        "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.85",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Guinness Nigeria",
-        "score": 50.81,
+        "company": "Eqdom",
+        "score": 45.64,
         "reasons": [
           "Corporate signal: leadership change",
-          "Event rule confidence: 0.90",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
+        "company": "Standard Group",
+        "score": 48.71,
+        "reasons": [
+          "Corporate signal: debt restructuring",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
+        "company": "Naspers",
+        "score": 51.79,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -14357,6 +14350,248 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "ABC Bank",
+      "company_url": "/companies?name=ABC%20Bank",
+      "headline": "ABC Bank depositors promised protection under receivership",
+      "deal_type": "distressed_asset",
+      "amount_usd": null,
+      "country": "KE",
+      "sector": "banking",
+      "announced": "2026-12-27",
+      "score": 54.5,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: distressed asset",
+        "Event rule confidence: 0.95",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Sacco Review",
+          "title": "ABC Bank depositors promised protection under receivership",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
+          "date": "2026-12-27",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-21",
+      "period_end": "2026-12-27",
+      "selected_at": "2026-12-28T13:17:49.819959+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "ABC Bank",
+          "company_url": "/companies?name=ABC%20Bank",
+          "headline": "ABC Bank depositors promised protection under receivership",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "banking",
+          "announced": "2026-12-27",
+          "score": 54.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Sacco Review",
+              "title": "ABC Bank depositors promised protection under receivership",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
+              "date": "2026-12-27",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-21",
+          "period_end": "2026-12-27",
+          "selected_at": "2026-12-28T13:17:49.819959+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Kenya Mortgage Refinance Company",
+          "company_url": "/companies?name=Kenya%20Mortgage%20Refinance%20Company",
+          "headline": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
+          "deal_type": "earnings_surprise",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "real_estate",
+          "announced": "2026-12-27",
+          "score": 52.4,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Business Today Kenya",
+              "title": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbkNCRHJhMHZ5X1RNekxGZ19aSUp4czg4dnV1UXY4dDRtVkx4S3dNMEZiTG11TGxGN0c4QnI0TnN2NHI5MDNlNGhRQjdFV0ZDbldXWmFyZjdKZ0U2Nk9OeFpXR0ltbU1XcXJ0MG1Xb1l2c2w5M0FZYnNFOU9KSS1WbzZOTWF4dzlRNWRsb2Qzdzd0QUpublFTb2FSb29lWnNs?oc=5",
+              "date": "2026-12-27",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-21",
+          "period_end": "2026-12-27",
+          "selected_at": "2026-12-28T13:17:49.819959+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "MTN",
+          "company_url": "/companies?name=MTN",
+          "headline": "Sovereign Trust, MTN insiders sell N3.44bn shares",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "telecom",
+          "announced": "2026-12-26",
+          "score": 59.27,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Punch Nigeria",
+              "title": "Sovereign Trust, MTN insiders sell N3.44bn shares",
+              "url": "https://punchng.com/sovereign-trust-mtn-insiders-sell-n3-44bn-shares/?utm_source=rss.punchng.com&utm_medium=web",
+              "date": "2026-12-26",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Investors King",
+              "title": "MTN Nigeria and Sovereign Trust Insurance Insiders Sell N3.44 Billion in Shares",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOX2plamh1MXZxSzZ0Wmhid3dkb085YzlNM3NaMHEycDNpSXpwWkRCR0Y5al9mdFplRmZXTk91SElHRHZMbWNueTYzQ0hVRUVuTVBITHRMXzBkSGlxTFpTVjV6RkkwWlBWUG1Ccm8yTmFnc1poSU95eUFydTVJUDh4UzUxTnl6RGo4TTNCWDI3b1FuSi1tZXJjanlBSUtfWlp3TkR5d253MFdRZUVIMG5TX09mcXdyOElE0gG-AUFVX3lxTE5mS3o4RjhLM3piWnQtek9UZVBwUVJWdFZtRUFVYXFrN2FhRUJULVVNUGY3c1RwWF9Qa0pzVjVwUVNEMjVEQnE3cjJTTG9IY21jblpfS2sxUHQ4Y1lzdVByVWJFQnlLcjQ1c1NpUkFTTXFhTS1HUVVZZEtRNlZLVW1yNTBNa19Ta0h2Z1JnVW0ybkJxMjhna0NxeWZlM184d3dZelJtZ1k4R0VqTGUtREVMTzVuZ0ZHbTZkclVtelE?oc=5",
+              "date": "2026-12-26",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-21",
+          "period_end": "2026-12-27",
+          "selected_at": "2026-12-28T13:17:49.819959+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Tetracore Energy Group",
+          "company_url": "/companies?name=Tetracore%20Energy%20Group",
+          "headline": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "energy",
+          "announced": "2026-12-25",
+          "score": 50.59,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
+              "url": "https://nairametrics.com/2026/12/25/tetracore-energy-group-appoints-abiola-williams-as-group-cto/",
+              "date": "2026-12-25",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-21",
+          "period_end": "2026-12-27",
+          "selected_at": "2026-12-28T13:17:49.819959+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "OCP",
+          "company_url": "/companies?name=OCP",
+          "headline": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": "manufacturing",
+          "announced": "2026-12-25",
+          "score": 49.54,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Financial Afrik",
+              "title": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
+              "url": "https://www.financialafrik.com/2026/12/25/maroc-ocp-emission-obligataire-hybride-5-milliards-dirhams-decembre-2026/",
+              "date": "2026-12-25",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-21",
+          "period_end": "2026-12-27",
+          "selected_at": "2026-12-28T13:17:49.819959+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Eqdom",
+          "score": 45.64,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Standard Group",
+          "score": 48.71,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Naspers",
+          "score": 51.79,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
