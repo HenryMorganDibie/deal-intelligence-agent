@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T23:57:02.987849+00:00",
+  "updated_at": "2026-12-29T13:01:57.313208+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 52,
+      "new_review_items_today": 57,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 1,
+      "new_review_items_today": 5,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 954,
-      "entities": 1375,
+      "relationships": 968,
+      "entities": 1393,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 453,
     "new_rows": 0,
     "failures": [
-      "MMHGH.GH",
-      "MND.JO",
-      "MNG.CS",
-      "MNHD.CA",
-      "MNK.JO",
-      "MNY.JO",
-      "MOED.CA",
-      "MOFIREIF.LG",
-      "MOIN.CA",
-      "MOSC.CA",
-      "MOX.CS",
-      "MPCI.CA"
+      "MPCO.CA",
+      "MRCO.CA",
+      "MRI.JO",
+      "MRS.LG",
+      "MSA.CS",
+      "MSC.NR",
+      "MSM.JO",
+      "MTECH.LG",
+      "MTI.LG",
+      "MTNGH.GH",
+      "MTNZF.JO",
+      "MULTITREX.LG"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1375,
-    "relationships": 954,
-    "source_links": 1388,
+    "nodes": 1393,
+    "relationships": 968,
+    "source_links": 1408,
     "most_connected": [
       {
         "name": "EBRD",
@@ -233,12 +233,12 @@
         "degree": 10
       },
       {
-        "name": "Champion Breweries",
+        "name": "Transcorp",
         "degree": 10
       },
       {
-        "name": "Transcorp",
-        "degree": 9
+        "name": "Champion Breweries",
+        "degree": 10
       }
     ]
   },

@@ -5499,6 +5499,78 @@
     "stanbic ibtc holdings": {
       "name": "Stanbic IBTC Holdings",
       "kind": "organization"
+    },
+    "ipman": {
+      "name": "IPMAN",
+      "kind": "organization"
+    },
+    "51 stake for chinese investors in ph warri refineries": {
+      "name": "51% stake for Chinese investors in PH, Warri refineries",
+      "kind": "organization"
+    },
+    "international finance corporation": {
+      "name": "International Finance Corporation",
+      "kind": "organization"
+    },
+    "economic engine": {
+      "name": "Economic Engine",
+      "kind": "organization"
+    },
+    "growthlabs": {
+      "name": "GrowthLabs",
+      "kind": "organization"
+    },
+    "gate nearing": {
+      "name": "Gate Nearing",
+      "kind": "organization"
+    },
+    "agricultural bank of egypt": {
+      "name": "Agricultural Bank of Egypt",
+      "kind": "organization"
+    },
+    "upper egypt mills": {
+      "name": "Upper Egypt Mills",
+      "kind": "organization"
+    },
+    "spectrum": {
+      "name": "Spectrum",
+      "kind": "organization"
+    },
+    "mafab": {
+      "name": "Mafab",
+      "kind": "organization"
+    },
+    "chinese criminal": {
+      "name": "Chinese Criminal",
+      "kind": "organization"
+    },
+    "refineries": {
+      "name": "Refineries",
+      "kind": "organization"
+    },
+    "air mozambique management": {
+      "name": "Air Mozambique Management",
+      "kind": "organization"
+    },
+    "parque nacional de maputo": {
+      "name": "Parque Nacional de Maputo",
+      "kind": "organization"
+    },
+    "recupera o de dunas costeiras": {
+      "name": "Recuperação de Dunas Costeiras",
+      "kind": "organization"
+    },
+    "mafab spectrum": {
+      "name": "Mafab Spectrum",
+      "kind": "organization"
+    },
+    "titan trust bank limited offers": {
+      "name": "Titan Trust Bank Limited Offers",
+      "kind": "organization"
+    },
+    "union bank of nigeria plc": {
+      "name": "Union Bank of Nigeria Plc",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -6496,6 +6568,11 @@
           "title": "Harith wins approval to buy FlySafair in major South African aviation deal",
           "publisher": "Getaway Magazine",
           "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0yQUJIN1g5WFZMbHNTUlJhMVBIYkZReEFSbG1td1g5ZjhuQWRERVFyRWR3MEJsSzJaLWc4RjlmcFMyYUp5Qm9ZZUduVnplZGxmZDFaeV9PcEtVUjJFZkdqeFZvazYtX0VpUzRCRXdhcUJ4VzBXalh3Xw?oc=5"
+        },
+        {
+          "title": "Harith’s FlySafair takeover triggers fresh aviation licence changes",
+          "publisher": "Johannesburg Sunday World",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOTjZsaDJMSzZYTms2c1hCdmNQdWtxdlg2aEdFc3hfNFBkTWdwcUFzUDBzOHB6Z1ctSm9SVl96TUVMWWNCalhmMUdLSWxxMl80VmtTRGhDOS1OaXk4QnJ2X0tSaHljc3h1UlQ3YS1UOWxGYkJ3QlhITVVqUm9vYTYyVkFZSy05OXo5Vno2Um5zb2FRSmFDU0Q4VEcxMU13QW8?oc=5"
         }
       ]
     },
@@ -15282,6 +15359,11 @@
           "title": "Access Bank Acquires National Bank of Kenya, Strengthening Presence in East Africa",
           "publisher": "Techeconomy",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOLWhvWDg4M2o0V1dKS0VnSEgzV2xBU0J4ZWsxOUVBUVpZTUpoWDVSbFRCem9MT2lCaFNKVkFUZDFLRmVlRk4zZlZmYlVnckJPSl8wVEdEQmdRdEtmM29LVGpEcHhlWE05eTFiSjYwaW4xRG5lQnhfeWhuSW9SUnRZNHd1OUFrMGUxM3gwX3MzOURocnFSUGpITGxjU3FHcm1scVF5ZG1fMA?oc=5"
+        },
+        {
+          "title": "Access Bank Secures Final Approval to Acquire National Bank of Kenya",
+          "publisher": "Khusoko",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMEtMVzdJQUE2WjFsV0JWc01EUGpvWlRoZXkydjYtaGFkYnYzSWFvSXhNR0JsWWxvWXdndC1rQmNjWVVEejlUX1BxbHNSMHRTd29Td2NJeDBpaWV6Y2tfNTdJZGxiQWVvZ3E5RmNJNUtuWHNUQUstcUt6eE5aU1NyRjBhWFctQXRtUWFTWW1PNmVwNm13?oc=5"
         }
       ]
     },
@@ -17569,6 +17651,11 @@
           "title": "United Capital Acquires 5% Stake in NGX Group, Deepens Presence in Nigeria’s Capital Market",
           "publisher": "Proshare",
           "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQX2Rsc3RUaUoxd1VmOUNOaTdhMHFZR0ZzTzBYcmxsT0dzYmE4QTZmQ1lJRmZPZjMxd3JQTEtfOXc0RGQzNlBWdHdnU2d6R1B0b094cFRrWlpIcWtmQXpOT0Z0SzNNR2xMQXFKclJpeE9BYmJtRDU0UDNrZXVReEozc1A5bktzUlhEUDhHeUQ5SUNVVVBPUHpXd1h4ajR4eGRTYml5U1NpRGxEdDZ5bXFUR3lqYnNUR2Q2STlORFFha3ZFMk9hVHFPUXBCaGZTVC1DZzFLRGlic3p2RGx5MWVSak9uaURLVk0yek1WaXBvRU5kOHgxVENVVU1MMlM4QlhoU1ZwdFd6YUU0bE4yT0FnSm9Yc3FhUQ?oc=5"
+        },
+        {
+          "title": "United Capital Acquires 5% Stake in NGX Group, Deepens Presence in Nigeria’s Capital Market",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPb2dGOENFRldTV1hrTkhUMy12c0UwaEQ1bVprNXFrTDAydkJoX1g1c2diZWRlVVhjS2tWU3Ixa2pBcUxaTURoc1hoNk5uSTlaTGxFV1Exc2pqZG5uR0Q4VEZ1Qk9lY3NMVzl0OU5NQVVsM1kwYURBaUFJbndSS1EzekNSWUZBdEFxajJKekl2WTlnUkRRTFp6RzFoNmJacVZLOWxRUUg3bTV1WG82bVlYcXVvQXRJR3loX2hSWWNGVEZzNUZZS1BjOEFJWksyOXc3ZUhrYUZSM0taWXBnVHpENlNpQkFNWTNfNFNjU1A4U0MzQWZtYXhmVUhYMlNROGhGTmRxaEJyQW9CRHcyanQ3UjVLSnl0SjJwaEtB?oc=5"
         }
       ]
     },
@@ -19161,6 +19248,11 @@
           "title": "MTN Nigeria gets green light to acquire Mafab’s 5G Spectrum.",
           "publisher": "Fullview",
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbUJDbUZlZWF2QVJHOGgtb0dHWTBGYllNTEJFMHZCVlltb3pDWEZUckhMd2hRNUd3MFBPM3BBWElPaDJZNkJTOWZvSWJIaEhMcno3OGxlYTREUWtPcnIxaUZsWWNpMTlGdEZDNkNEamJDTmdtdHJINGRnbUxSSExuSFJteFc1MTJOUXc?oc=5"
+        },
+        {
+          "title": "MTN Nigeria buys Mafab's 5G spectrum for $541M",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPbmZ1d2ktOHlZUXFiWnBBNlNUQXZPa2NnanZaWURuMkdmaGlzUS1iNmt0VUZxLWdNOUxWMUNwZWhEX2xwSjRhOF9WaXFNekNYcy1HNkhISEtfbjhfS0cwaC16TVhiYWdlS2xCXzRRTXFhR3hhUFlKWXZKWm52WXF2RlhvUnVmZw?oc=5"
         }
       ]
     },
@@ -19728,6 +19820,11 @@
           "title": "KCB Group PLC Completes Acquisition of PesaPal Stake",
           "publisher": "newstrends.co.ke",
           "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTDVmUVQ3eGw3d3g4d3U4d2dLQ1g3SGlsZ1U5S0JydjZyLVlCN0FjWGNVQ3FmUnBrSzIwVGJwaFdGQkNVaUlFYVVsUEJyR21aT29pcU5IQ1pBVS1ESExJb3AtUTFpZEZKTVZPV3Ywcy1LcmZmUU4xdnBSb296R3hQMzNpMXA?oc=5"
+        },
+        {
+          "title": "KCB Group PLC Completes Acquisition of PesaPal Stake",
+          "publisher": "Watchdog Uganda",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZkVMWDVfNF85cGpoeVNDNW03RUFtV25zTHdLVHRwd0hmeXJTVjBjQ2ZFcFR4V2F0bUVCUy1kVVR4a2lHanVzUXhxTkNoZklUbEpVOE1GZnVTd3Z2enI5QnctTlN1ZWVTTVVzZ1Q3WFJjUEJPVjYwSVpKdXpxckdIQ0NSb2Y0ZUQ5V0NLUnJWTE05emFvU1lWYVktVkxxbHJlOXQtLXNOczJOMk45UkE?oc=5"
         }
       ]
     },
@@ -21027,7 +21124,208 @@
           "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWEUtb0prWmMwZ1JOZ0ZvbTNFZUliU1JyRy12el9nSjJiX1N0Nmo0N3MyUTlDS1FSRHllZFBoSWprOFNqbzZXUGhJNmNDYnR4U3dXa0pQR2prQWJtNjBuRVFRalVTbU1ub19PNEc2eUFwQ216emxQYlM1UGtsd1hpZ3k5d21YXzJ0ZFRaU1phcW15TlVscFI4edIBngFBVV95cUxNbmhjcDhZUU44d09WWUlDdTBTRHhlZGUwVXhBY0I1SHpxcGE4YmRIY05LbWJad3NfWDQ5YmJlTC1SeURINUl4aDE2RS1aa1FuS205TExoNEk5ZVVGS3Mwbk40Z3JNM3Jkb0lBMVJ3RnVOQ2RBMTZ1cjZxcnYwOW9lalhvcm1wY0I3VDljUXBickliTEtUSGhtdzFfRnhVdw?oc=5"
         }
       ]
+    },
+    "d6710eab8c0234824283": {
+      "id": "d6710eab8c0234824283",
+      "from": "ipman",
+      "to": "51 stake for chinese investors in ph warri refineries",
+      "type": "equity_funding",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "IPMAN backs 51% stake for Chinese investors in PH, Warri refineries",
+          "publisher": "The Guardian Nigeria News",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTVItRlRULXhacmlweVVmRGFlSTl1RzIxM2V3NEtOT3JjSVZpUmYxS0thUzNmLXEteG9aT0FhMkdvemVSV1A2THU1UlI1VFRSZW9ib090NHRRWkhjTC1KZy1IdW1jWnhlZXh2Yng2MmYxR25xajdLY29hQ2JaR1pSQlpWdTIzSGVhUVhxbndLeHZBY25GQUE?oc=5"
+        }
+      ]
+    },
+    "9525bc264bd543c2cc19": {
+      "id": "9525bc264bd543c2cc19",
+      "from": "international finance corporation",
+      "to": "economic engine",
+      "type": "equity_funding",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "International Finance Corporation Injects USD 7 Billion Into Egypt’s Economic Engine",
+          "publisher": "Legal 500",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPNlE3Y0g4R0JweVVlVDN6SFBvTUR6ejQzNFN5cElTRmdpcGNrWnJhLTdJVHpCV2YxYU5TNEZpZW1kUllBcERfQVZYVW4tc2JJM1M0WG9FYUhnT3BMMEJoRTlLd3d3TGt6eHBrWWktRmxNSEhDcFJHYTRpdWNVck9SNnNRdm5aUVRZNjNzeDVReEVyY2RYUjQxclFNNVVxcmp5cGJGTWNJcTJQZ0NJaGhjejNWeS1za2p3ejA3Y3Vuc1kzanRyX1B3YjJPNlRvd3pxR0VMLUpRVWZuUy1TYXVtRGRBWEtrRFVU?oc=5"
+        }
+      ]
+    },
+    "f675486244ef04fb5c7f": {
+      "id": "f675486244ef04fb5c7f",
+      "from": "growthlabs",
+      "to": "gate nearing",
+      "type": "acquisition",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "GrowthLabs Acquires Startup Gate Nearing a 35 million Egyptian Pound Deal",
+          "publisher": "Arageek",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQU0xNcTljckdqYVdKRUVxaEcxdnN6YllKeERLUFVXMHJNVEdxUmt4LS0ydW5TMXlZdmg0cmtVeFZoQWtXLVJXRElUVC1kYVhUWkcxeF95aUFLWDBPZ2J3MzRBdGRqb3lrR0c1Vzgtdnl2dkRFd2hTeUJwUHdUTlNqM3lFdDF0cXN2RW92STlYNE4zRHlMNTY5OXVIRFZFMTg4T2c?oc=5"
+        }
+      ]
+    },
+    "49c237f8e4b4d5e7eda2": {
+      "id": "49c237f8e4b4d5e7eda2",
+      "from": "agricultural bank of egypt",
+      "to": "upper egypt mills",
+      "type": "debt_financing",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "Upper Egypt Mills secures EGP 27M facility from Agricultural Bank of Egypt",
+          "publisher": "آراب فاينانس",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRXRKdTRJZU1Ocml3UDNVeXNGZzhaak1ad2c2VWt5OWhSMWpSWjlISnZJQVlaWlJ1WWx0TUpFb0hUalFBWTgwcndLN0hJUnloRFNxb1d3endVS3BRTkV4ZFJGU2xySTJJTExBY3M2b2lFWnNJNjVNMWEzRGtpRlRaejhWaEFIdWw3THRyM0RxZnRmQVlTTVhWTHhsb1BaWHYzbTNhX3BJQTZFbmRpaTk5aDhtdw?oc=5"
+        }
+      ]
+    },
+    "488f2a77ea19110bb790": {
+      "id": "488f2a77ea19110bb790",
+      "from": "mtn",
+      "to": "spectrum",
+      "type": "acquisition",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "MTN’s $540m Spectrum Acquisition Changes Nigeria’s 5G Equation",
+          "publisher": "CIO Africa",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTHZqUG9PemlPSklpWUdXbjdmaURJV0NteEhRM2pMLUxsRHZuSFNVQjRfYlZZS28xMDQwdHpUcnhWcEVpNjUtbnJfNjlSc2oxaldobUpmdnRqb1dyOC0zVUZxYnRvM184eHF1dzh5eUg2dGNYeHEyZHhQT1FrdWhMbnVPXzg1TDJy?oc=5"
+        }
+      ]
+    },
+    "db05081503598a82d9c7": {
+      "id": "db05081503598a82d9c7",
+      "from": "mtn",
+      "to": "mafab",
+      "type": "acquisition",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "MTN Acquires Mafab To Boost Services, Pays NCC N754bn",
+          "publisher": "The Source",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNRE1qUHpmbHpxdHVLM0cyaUJUV2wyTXl1dUhuX2w5c1doQWJaRk5BMElaWWlDVGk5Q29zX1lHWHlXcU1VdmJqWnlvRERMRXFqVVlPOUsxMEs4TVdpVTNDU2Eyb3lWaWVNMVVrbXhjdVk0Q2JrT3RuZU5hNFZrWGJUR2llNA?oc=5"
+        },
+        {
+          "title": "MTN acquires Mafab spectrum in N754bn deal",
+          "publisher": "Punch Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE0wbHVNWGdLd2ZRSWxYTmdYdlpjQjd2NnJRTEFEeUJhOVpfUkJrT2ZtSTM0RHpGT242d1RTWml6Y29sS1JhSzVCZU1MMnc3elRpUTA0ZDNPcEZmUHpHWkhfT0s0SDFJdy1YdmRneVdUamY?oc=5"
+        }
+      ]
+    },
+    "daa5d2fefd5125290747": {
+      "id": "daa5d2fefd5125290747",
+      "from": "chinese criminal",
+      "to": "refineries",
+      "type": "exit",
+      "first_seen": "2026-12-28",
+      "sources": [
+        {
+          "title": "NNPC Sold Nigeria's Refineries to Chinese Criminal? Convict's Company Admitted That Much",
+          "publisher": "FIJ NG",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPck9haW56THk4YTR4a0J2dzFyVVZuaXl5THVzbGRWNG5ZNGNRV1NBYzFlQ0FoY1FZeklzTE51ajZPMGZvN0U0cEgyV2d2bDY4azhaaXlkcmtiLVFfSjhGZHN0N0p2N0NZblJKcGxzcF81LWp1cUI1YWh4N3NQUG80eXZZTzByVXZIb2djZ2pVNHJNSkUwV3ZNV0twUVFtbEtoWGdhV3VYazg0VzdudHc?oc=5"
+        }
+      ]
+    },
+    "71e1c42a38c6ebfa9dcb": {
+      "id": "71e1c42a38c6ebfa9dcb",
+      "from": "ethiopian airlines",
+      "to": "air mozambique management",
+      "type": "acquisition",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "Ethiopian Airlines Takes Over Air Mozambique Management",
+          "publisher": "KarloBag.eu",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPYU9HS0JtVUROQXNscExnOXg5M3hXMzAwQmg5SlV5bVFjWGJpbjhmanhONVpneFI0ZTczLVkzS0NYcHFIdkpiUTF5aXlwcXU5cU9aaG1TWHB0UTdfM19QV0FWc2sybGJ2MlM2dWI2dkhEM000b3N4ZXY4blV4cC1QOFp2NGZvTHNzeENnQjlidnE2RGNJa1UxbWJVS3JoVXVaMklPaFVrYUExcDJ1WHNNT0oyT2VhY19K?oc=5"
+        }
+      ]
+    },
+    "1d7c62a631883b395113": {
+      "id": "1d7c62a631883b395113",
+      "from": "parque nacional de maputo",
+      "to": "recupera o de dunas costeiras",
+      "type": "equity_funding",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "Parque Nacional de Maputo Investe 200 Mil € na Recuperação de Dunas Costeiras",
+          "publisher": "Diario Economico",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZ1BPY0IyTlVvUXdzSUVNSFM5T2FxMFBHMW9IVmxRMG1qTVRWU0Q3aE1kRE0tNW9oTGhnbWVROUJ3NTJua056bEVobWNFV1pJOE56VUIzSlpFSFFONjZEeWJMWkdVYlZSamtkSmI1R0ZPYWFSUTEybzcyMkNTRnFHbzNnaXItQnB5TzFrUUM5RkpvQ2J1b2k5WWJjODJiazhNT0tmQ2EyakY5cmNkRFR3T1hma0FCOUtvZC1Kalp0dXNKYS1LREV4QzI1akV6V3pqWHJSY0hsc0NRbnNJ?oc=5"
+        }
+      ]
+    },
+    "b1e4fa396fd456ba0c0e": {
+      "id": "b1e4fa396fd456ba0c0e",
+      "from": "aradel holdings",
+      "to": "nd western limited",
+      "type": "acquisition",
+      "first_seen": "2025-10-24",
+      "sources": [
+        {
+          "title": "Aradel Holdings to Acquire Additional 40% Stake in ND Western Limited",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM2d0aUpQR0EzMDdEcF91U0dEV3lDbG9YaS1QckpwM1drbnBJUFpQdUY0LXg1Q2N0bWZfeTdyYkNRWnJheV9DMFlsdURONUlOSzVXdTRtWHdqcUdxSTd1Y04xaFdCMk42aTdPdHRJa0s2X1JrY3FVR1h3RnNreHdwQTdkOEowdHZlU3JOS3pBTkRnbE11WG8zaXpfSE9GbHVTcDVz?oc=5"
+        }
+      ]
+    },
+    "d58bd48a8c5a696ec2e7": {
+      "id": "d58bd48a8c5a696ec2e7",
+      "from": "mtn nigeria",
+      "to": "mafab spectrum",
+      "type": "acquisition",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "MTN Nigeria to acquire Mafab Spectrum for USD 540 million to expand 5G network",
+          "publisher": "https://internationalfinance.com/",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYnMzREJGeW1DUXAtVTF5SHZnSFpXRzlsZVpDVzkyU3I3ODZJUl9ESHhnWVU4V2VUeDVFLU1BVktKdDJ0N2tPTmNGMC1lbmhxaDViMW54TFBab0pvTG9LSTVZMUp3ckRlY0VpYjhDLTdwaGdWY3lYOWhXa2FDRlRjRXo4anYzbVctZ3R3MThYd09SeXhfQVJRZ0NPODVwem1ydXJzVkRzZHBvU1AxOWEtZTJjd2MxQW9IcmpZMQ?oc=5"
+        }
+      ]
+    },
+    "f6cd0eb763db45649b38": {
+      "id": "f6cd0eb763db45649b38",
+      "from": "nigerian breweries",
+      "to": "distell wines",
+      "type": "acquisition",
+      "first_seen": "2024-06-01",
+      "sources": [
+        {
+          "title": "Nigerian Breweries Secures South Africa’s Approval To Acquire Distell Wines",
+          "publisher": "The Whistler Newspaper",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZThvRmNFd0FTOUl2eE0wWTctMkwtTDA2amJKMmJyelpocF9zVHBVeWNzdlAzTW9ZeXh2WlBMd1lrN191NHQ5cmZNU3pXODJtY0ZUNlhmTWZKYUU5RWg3ZlNpNEhfLVBnS0FxQ0x1XzdhSkVtYVZkN3VPYVNQMkk5cDVIY0N3c2kweUJxMnhwQVhfaVM4ZnVuWEJ6UUpZSmM?oc=5"
+        }
+      ]
+    },
+    "4bb0de607e0cb859794e": {
+      "id": "4bb0de607e0cb859794e",
+      "from": "heirs holdings",
+      "to": "transcorp",
+      "type": "acquisition",
+      "first_seen": "2023-04-27",
+      "sources": [
+        {
+          "title": "Tony Elumelu’s Heirs Holdings Acquires 25.58% Stake in Transcorp",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQ0lQNzhsRF9RbFN5enpOVkpVREVZUVpQQ1U1Y0lNVG83MzJxWm5WdTJFZGtSQVR2WjF3aWEtR2N4UDVoa1R2QUxaSGhuRjg3Uy12ellrTW9WQ0x6TFNjZV9LclQ1OElTUjhPUWIzNE5PaW1VZG1RZVZIOTZXMzhMTHducWhIUjhjbWFOQWJ3SnJLWEFJR1U4enlEYnVQdDFBTkHSAacBQVVfeXFMTjZzQW5oOE9DZUdkWkkwazN2ZW8zVU9pZ2tOQWdoVGdtQXo3cEFSRF9pVWFJcjd6OG84WUVEeE5DdzV1SWdpelBaN2hPdFZtWUdENVlNWTJPZERXUDZETUpVbndXc0dCQURVSEx3eDB0M2owOTNWX0dNdjVlWmp2V3hGOS1rSENiNVhfcjAxT2l4VUJNUjBMRHh2S1lCWW5FZHRQUzNUU2c?oc=5"
+        }
+      ]
+    },
+    "05952e576dd7e47933f3": {
+      "id": "05952e576dd7e47933f3",
+      "from": "titan trust bank limited offers",
+      "to": "union bank of nigeria plc",
+      "type": "acquisition",
+      "first_seen": "2023-05-08",
+      "sources": [
+        {
+          "title": "Titan Trust Bank Limited Offers to Acquire Union Bank of Nigeria Plc’s Minority Shares through Scheme of Arrangement",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxON1Q3VkFoU1d4V2ZMSVFTdHdpbndpb1dNRHZReVdvVnBYd1ZjdnZub05kelBrRUp2djZjYWUxWkl1bnlndDhhMEo5LWFXek9MT3R1ZzBmalZEQVhhSWZ2QUVOcWpXWGw1bW9raG9fcWhuUmtwRlM2dzhFek5MOEFfV0c3YkJjSVViYThiYUp0Q1V3Ykk1Z3VfaGJhY1l6aEpUaDc5TWtBUXpsb1p2RUtEZ2JjejZ6RzIxbkFjSWpxN0RqWTFwMC1YUDdNX3phSFZlYTlLZVpvc2tpLUdSdVJZRkFsU0dEcEhM0gHuAUFVX3lxTE1DVy14RHM3SXRBdU44RUtucHJ0SXVwZXdZOW1DWkg2bGczcUprX3lKRkhXZ3VCem1VV0o4ZzdZZmxzbUZENVVsZmFNY2FVRFZsbEpXZndsTWpDQUY4dFhoMkhrTzhCcVo2cGdKUE1saFU4TDl5d0N6WTJzMUlZdWw5RnhjZWJ4c3F3NVRjS3psRzNzWUhXeXYxWWhDeno0ZDZTQkxpYjQ3QU5UZV91SDFaRjZfVE9wakdlRjVUNDZtZHlsTnJBOW13YndqYW5tRFo1SUwwYUlHb1pkcE1PS3Flc1RkQ0ZIbFdkWEJZYlE?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-28T23:57:00.386572+00:00"
+  "updated_at": "2026-12-29T13:01:52.480559+00:00"
 }
