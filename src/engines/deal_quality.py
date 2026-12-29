@@ -41,6 +41,10 @@ _STUDENT_LOAN_PAYOUT = re.compile(r"(?i)\bnelfund\b.{0,60}\b(?:disburs\w+|releas
 # amount and a group of people, not a company being funded. A pension fund as an investor is left alone.
 _PENSION_PAYOUT = re.compile(r"(?i)\b(?:retirees?|pensioners?)\b|\b(?:enhanced|monthly|minimum)\s+pensions?\b|"
                              r"\bgratuit(?:y|ies)\b|\bpension\s+arrears\b")
+# Monthly sharing of federal revenue among federal, state and local governments ("FAAC: States get N3.81tn for
+# infrastructure, security") is a government revenue allocation. No company raised, borrowed or bought anything.
+_REVENUE_ALLOCATION = re.compile(r"(?i)\bfaac\b|\bfederation\s+account\b|\bstatutory\s+allocations?\b|"
+                                 r"\b(?:monthly\s+)?(?:federal|revenue)\s+allocations?\b")
 # A group of people or a public facility named as the "target" ("Fidelity Bank deepens investment in Staff", "invests in
 # Gwira Banso Police Station renovation") is a staff programme or a community project, not a company being financed.
 _PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:(?:nigerian|african|local|young|home-?grown)\s+)?(?:talents?|players?|athletes?|footballers?|staff|employees|workers|teachers|lecturers|nurses|students|youths?|women|"
@@ -271,6 +275,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a student-loan payout, not a company financing")
     if _PENSION_PAYOUT.search(h):
         return _excluded("a pension or gratuity payout to retirees, not a company financing")
+    if _REVENUE_ALLOCATION.search(h) and not deal.get("investors") and not deal.get("buyer"):
+        return _excluded("a government revenue allocation to states, not a company financing")
     if _QUOTED_STATEMENT.search(h):
         return _excluded("a quoted statement or interview, not a transaction")
     if _FOOTBALL_STORY.search(h) and dtype in ("equity_funding", "acquisition", "debt_financing") \

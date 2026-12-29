@@ -169,6 +169,17 @@ def test_pension_payouts_to_retirees_are_not_deals():
                       "target": "Acme Bank", "investors": ["Stanbic Pension Fund"]}) is None
 
 
+def test_government_revenue_allocations_are_not_deals():
+    from src.engines import deal_quality as dq
+    for h in ("FAAC: States get N3.81tn for infrastructure, security",
+              "FAAC shares N1.2tn among FG, states, LGs in November",
+              "Federation Account: states receive N900bn statutory allocation"):
+        assert dq.review({"headline": h, "deal_type": "equity_funding", "target": "States",
+                          "amount_usd": 2509251716.0}) is not None, h
+    assert dq.review({"headline": "Acme Bank raises N50bn from Stanbic Pension Fund", "deal_type": "equity_funding",
+                      "target": "Acme Bank", "investors": ["Stanbic Pension Fund"]}) is None
+
+
 def test_staff_programmes_and_community_facilities_are_not_deals():
     from src.engines import deal_quality as dq
     assert dq.review({"headline": "Fidelity Bank Deepens Investment in Staff With The Launch of Ultramodern Business School",
