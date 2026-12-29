@@ -5571,6 +5571,22 @@
     "union bank of nigeria plc": {
       "name": "Union Bank of Nigeria Plc",
       "kind": "organization"
+    },
+    "gunfire": {
+      "name": "Gunfire",
+      "kind": "organization"
+    },
+    "disputed property": {
+      "name": "Disputed Property",
+      "kind": "organization"
+    },
+    "mastercard": {
+      "name": "Mastercard",
+      "kind": "organization"
+    },
+    "rise fund": {
+      "name": "Rise Fund",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -20982,6 +20998,11 @@
           "title": "TAQA Arabia takes 10% of Egypt's Wataniya fuel network",
           "publisher": "Mobility Plaza",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOanAyQ09xaFdMSU9KNWJHNHowckpLMVI1cV9KeV91NS00d3N0RlNCOEZ0dk41WGRWTkhBaVBLOE9fTFpyWG5SNDctY0lWUlMyMFdWUnNxNXI4bDRfZlFTX1VvWDJKOHNHME5TUHM3WlRfUnZGTXhab3JCUlk5b0tPQy10Y3htdVZGUXpqV2duRHhMZw?oc=5"
+        },
+        {
+          "title": "TAQA Arabia takes 10% of Egypt's Wataniya fuel network",
+          "publisher": "Africa Business Communities",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMVItVS1Ga3M0QVd1TDRuZzZNdzZJLWxfR2kwdGVKWG5mQVI2dERManRNalIxS1JIZVFRMV8tM1A0M3ZNWGx4aW9OUmwwNzl4RExLUTdwN0RMTTFIdVBBQjBVMHpWdlVVUXNiaHhPVDlJWGR3bENONHBILUtpdzJmY29tdFVDTGROd2Y1SklTN0ZIYzRaMml6LUtzR2U?oc=5"
         }
       ]
     },
@@ -21325,7 +21346,63 @@
           "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxON1Q3VkFoU1d4V2ZMSVFTdHdpbndpb1dNRHZReVdvVnBYd1ZjdnZub05kelBrRUp2djZjYWUxWkl1bnlndDhhMEo5LWFXek9MT3R1ZzBmalZEQVhhSWZ2QUVOcWpXWGw1bW9raG9fcWhuUmtwRlM2dzhFek5MOEFfV0c3YkJjSVViYThiYUp0Q1V3Ykk1Z3VfaGJhY1l6aEpUaDc5TWtBUXpsb1p2RUtEZ2JjejZ6RzIxbkFjSWpxN0RqWTFwMC1YUDdNX3phSFZlYTlLZVpvc2tpLUdSdVJZRkFsU0dEcEhM0gHuAUFVX3lxTE1DVy14RHM3SXRBdU44RUtucHJ0SXVwZXdZOW1DWkg2bGczcUprX3lKRkhXZ3VCem1VV0o4ZzdZZmxzbUZENVVsZmFNY2FVRFZsbEpXZndsTWpDQUY4dFhoMkhrTzhCcVo2cGdKUE1saFU4TDl5d0N6WTJzMUlZdWw5RnhjZWJ4c3F3NVRjS3psRzNzWUhXeXYxWWhDeno0ZDZTQkxpYjQ3QU5UZV91SDFaRjZfVE9wakdlRjVUNDZtZHlsTnJBOW13YndqYW5tRFo1SUwwYUlHb1pkcE1PS3Flc1RkQ0ZIbFdkWEJZYlE?oc=5"
         }
       ]
+    },
+    "fadcf979749efa8d54d1": {
+      "id": "fadcf979749efa8d54d1",
+      "from": "gunfire",
+      "to": "disputed property",
+      "type": "acquisition",
+      "first_seen": "2026-12-29",
+      "sources": [
+        {
+          "title": "Lagos Police Commissioner, Special Squad Accused Of Using Armed Officers, Gunfire To Take Over Disputed Property",
+          "publisher": "Sahara Reporters",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOV2pxc2l2THpxdEczVEQxNTJuZlR5NVJJXzFzU19HYVFNOXZMVUowd2tnNFpaeEdOWWRnNmVsMWctQXJMODI4T3hkNnpUTDRZWWhxcDBfVzA0RVQwWXZycWo4NHpHU2NHMFFmQ1hDTVl1NjNUX0ZYekNFWTRVUGF6cTJsYVZ2UWlTNnZwbU91Z3k0bWVYMkZhalZBWGM4akMtTW1XcVVoa21qVTNkWXBQdWNpRFhVMFhRblN2M3ljUnREcUU?oc=5"
+        }
+      ]
+    },
+    "e883d17739577b490d5b": {
+      "id": "e883d17739577b490d5b",
+      "from": "mastercard",
+      "to": "airtel africa",
+      "type": "equity_funding",
+      "first_seen": "2021-03-31",
+      "sources": [
+        {
+          "title": "Mastercard to invest $100 mln in Airtel Africa's mobile money unit",
+          "publisher": "Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdXhCYzZocjZUNUJmQ0Rod0FSQ0pnX09rZ0s5VDFjanZ1ZXAtSUlWOE1lQUZtVjhZRDBxN0pheGhOUUhNN3pLZ0h5WHliTnhNamVKNU5IQWJ5M2E5bERiTG5uaGU4SzVLbVpmWjdnRUhCa1dWRF9DczlFOEdHWWlJZUhUMDZRR2s3bW52VDFjLXhqdjJBR2gtS29BcHFQTjg2VGxjRXhwTXczNThmSlJuWEdmY3RRX2NN?oc=5"
+        }
+      ]
+    },
+    "ff79f50decca59eb56b4": {
+      "id": "ff79f50decca59eb56b4",
+      "from": "rise fund",
+      "to": "airtel africa",
+      "type": "equity_funding",
+      "first_seen": "2021-03-26",
+      "sources": [
+        {
+          "title": "Rise Fund to invest $200m in Airtel Africa",
+          "publisher": "Vanguard News",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPX2JhVlpnZHhsOFIzOTJ5a00zSWZ2dmtYVmdUaU9WbGp1bWhJc3dVQ2lZMUhTd1hiMGw1dEN3RkotZ3pxZUk3RFRPaU5CdHY4cm1CSi1MOFFFbUZsdlY3N3NuMFU1bzc1Rms3bzlGaFhjZm5OeVk3d3JxX3VscEJIWHU2a2_SAYoBQVVfeXFMT3pGbk5DV2JGUzRibFRFaEIwS0phQjE4U2FRSXYxWm1ESmoxQWdhZnJZdENJUl9iRjhGLTl5ZkM0RktjeU0xMHV2ZlJramhvSFEzNlgxeEtvYmlveHdnem5zQ0FjQ2JNblRhajFqdmVUMkdCbE02OXBmWHJHLUktTXlCeG5Xb3BjR29B?oc=5"
+        }
+      ]
+    },
+    "3ce4d5368bc3fda6ff63": {
+      "id": "3ce4d5368bc3fda6ff63",
+      "from": "mtn nigeria",
+      "to": "mafab",
+      "type": "acquisition",
+      "first_seen": "2026-12-28",
+      "sources": [
+        {
+          "title": "MTN Nigeria secures NCC approval to acquire Mafab’s spectrum for ₦754bn",
+          "publisher": "Howl.Link",
+          "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBrWU1pNEJjT3FiTGNLX1JyUWZ4VW5yWE1oaDlWclJUaXNRMkhhQkd2cjB0NFVrYWdQNGtr?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-29T13:01:52.480559+00:00"
+  "updated_at": "2026-12-29T21:30:17.708432+00:00"
 }
