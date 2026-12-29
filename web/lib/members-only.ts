@@ -29,6 +29,11 @@ export const PARTNER_SHARED_PAGES: { id: string; title: string; for: string }[] 
     title: "African Deal Activity & Property Monitor, second edition (Deal Intelligence edition)",
     for: "Published 7 December 2026. Public link. The Deal Intelligence-branded copy.",
   },
+  {
+    id: "3e2af0f9-fedf-4c2e-b4da-f09114c0bb2a",
+    title: "African Deal Activity Monitor, December 2026",
+    for: "Public link since 29 December 2026. Not yet shared with Boardlot. Some checks remain open and the page is refreshed in place.",
+  },
 ];
 
 const PAGE = /^\/shared\/research\/([0-9a-f-]{36})\/?$/i;

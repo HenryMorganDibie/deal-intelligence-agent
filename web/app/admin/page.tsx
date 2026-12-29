@@ -612,7 +612,7 @@ export default function Admin() {
                   </li>
                 ))}
               </ul>
-              <h3 className="mb-3 mt-8 text-sm font-medium">Public pages sent to partners</h3>
+              <h3 className="mb-3 mt-8 text-sm font-medium">Public pages for partners</h3>
               <ul className="space-y-3">
                 {PARTNER_SHARED_PAGES.map((page) => (
                   <li key={page.id} className="rounded-xl border hairline p-4">
