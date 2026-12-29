@@ -53,6 +53,7 @@ import binascii
 import re
 import socket
 import statistics
+import threading
 import time
 import uuid
 from datetime import date, datetime, timedelta, timezone
@@ -151,9 +152,24 @@ def _headers() -> dict[str, str]:
     return {"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}", "Content-Type": "application/json"}
 
 
+_sync_client: Optional[httpx.Client] = None
+_sync_client_lock = threading.Lock()
+
+
+def _shared_sync_client() -> httpx.Client:
+    """One keep-alive client for every synchronous database call. A bare httpx.post opens a new connection, and so a
+    new TLS handshake, per call; the database is an ocean away from the API host, so each handshake costs several
+    round trips on top of the request itself. Reusing connections pays that once."""
+    global _sync_client
+    with _sync_client_lock:
+        if _sync_client is None or _sync_client.is_closed:
+            _sync_client = httpx.Client(limits=httpx.Limits(max_keepalive_connections=8, keepalive_expiry=30.0))
+        return _sync_client
+
+
 def _rpc_sync(fn: str, args: dict, timeout: float = 30) -> httpx.Response:
-    return httpx.post(f"{SUPABASE_URL}/rest/v1/rpc/{fn}", headers=_headers(), json={"secret": API_SECRET, **args},
-                      timeout=timeout)
+    return _shared_sync_client().post(f"{SUPABASE_URL}/rest/v1/rpc/{fn}", headers=_headers(),
+                                      json={"secret": API_SECRET, **args}, timeout=timeout)
 
 
 async def _rpc(client: httpx.AsyncClient, fn: str, args: dict) -> httpx.Response:

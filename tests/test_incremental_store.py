@@ -150,3 +150,21 @@ def test_new_visible_rows_are_patched_without_a_full_reload(monkeypatch):
     store.recent, store.changed = [], "2026-11-06T17:00:00+00:00"
     hm._versions["deals:visible"] = {"count": 4, "changed": "2026-11-06T15:00:00+00:00"}
     assert hm._refresh_changed("deals", patched, key="deals:visible", visible=True) is None
+
+
+def test_synchronous_database_calls_share_one_keepalive_client(monkeypatch):
+    """A new connection per call costs a TLS handshake across the Atlantic each time; calls must reuse one client."""
+    from src import hosted_market as hm
+
+    monkeypatch.setattr(hm, "_sync_client", None)
+    seen = []
+
+    class Recorder(httpx.Client):
+        def post(self, url, **kwargs):
+            seen.append(id(self))
+            return httpx.Response(200, json={}, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(hm.httpx, "Client", lambda **kw: Recorder(**kw))
+    hm._rpc_sync("store_version", {})
+    hm._rpc_sync("get_deal_row", {"p_id": "x"})
+    assert len(seen) == 2 and len(set(seen)) == 1
