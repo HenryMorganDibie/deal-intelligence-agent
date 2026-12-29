@@ -186,6 +186,18 @@ def test_government_revenue_allocations_are_not_deals():
                       "target": "Acme Bank", "investors": ["Stanbic Pension Fund"]}) is None
 
 
+def test_us_bank_holding_company_deals_are_not_african_transactions():
+    from src.engines import deal_quality as dq
+    assert dq.review({"headline": "Fidelity Bank Completes the Acquisition of Affinity Bancshares, Inc. and Affinity Bank",
+                      "deal_type": "acquisition", "target": "Affinity Bancshares", "buyer": "Fidelity Bank",
+                      "country": "NG"}) is not None
+    # A genuinely African bank that uses the same naming is kept when the headline names its country.
+    assert dq.review({"headline": "Twiga Bancorp Merge With Tanzania Postal Bank", "deal_type": "merger",
+                      "target": "Tanzania Postal Bank", "buyer": "Twiga Bancorp"}) is None
+    assert dq.review({"headline": "Fidelity Bank Ghana to acquire Acme Microfinance", "deal_type": "acquisition",
+                      "target": "Acme Microfinance", "buyer": "Fidelity Bank Ghana"}) is None
+
+
 def test_staff_programmes_and_community_facilities_are_not_deals():
     from src.engines import deal_quality as dq
     assert dq.review({"headline": "Fidelity Bank Deepens Investment in Staff With The Launch of Ultramodern Business School",

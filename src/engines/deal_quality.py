@@ -50,6 +50,9 @@ _REVENUE_ALLOCATION = re.compile(r"(?i)\bfaac\b|\bfederation\s+account\b|\bstatu
 # article text (a brewer named as the "buyer" of a state's monthly FAAC allocation).
 _FINANCING_WORDS = re.compile(r"(?i)\b(?:raises?|raised|acquires?|acquired|acquisition|bonds?|loans?|facility|"
                               r"borrow\w*|stake|equity|ipo|rights\s+issue|private\s+placement|buys?|bought|merger)\b")
+# "Bancshares", "Bancorp" and "Bankshares" are naming conventions of US bank holding companies. A bank sharing a name
+# with an African lender ("Fidelity Bank Completes the Acquisition of Affinity Bancshares, Inc.") is a US deal.
+_US_BANK_HOLDING = re.compile(r"(?i)\b(?:bancshares|bancorp|bankshares)\b")
 # A group of people or a public facility named as the "target" ("Fidelity Bank deepens investment in Staff", "invests in
 # Gwira Banso Police Station renovation") is a staff programme or a community project, not a company being financed.
 _PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:(?:nigerian|african|local|young|home-?grown)\s+)?(?:talents?|players?|athletes?|footballers?|staff|employees|workers|teachers|lecturers|nurses|students|youths?|women|"
@@ -260,6 +263,11 @@ _EXCLUDING_FLAGS = {
 }
 
 
+def _names_african_country(text: str) -> bool:
+    from src.data.africa_countries import countries_in_text
+    return bool(countries_in_text(text))
+
+
 def review(deal: dict) -> Optional[dict]:
     """Corrections or an exclusion for one deal; None when it stands. Reviewed records are left alone."""
     if deal.get("reviewed_on"):
@@ -282,6 +290,8 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a pension or gratuity payout to retirees, not a company financing")
     if _REVENUE_ALLOCATION.search(h) and not _FINANCING_WORDS.search(h):
         return _excluded("a government revenue allocation to states, not a company financing")
+    if (_US_BANK_HOLDING.search(h) or (target and _US_BANK_HOLDING.search(target))) and not _names_african_country(h):
+        return _excluded("a US bank holding company deal, not an African transaction")
     if _QUOTED_STATEMENT.search(h):
         return _excluded("a quoted statement or interview, not a transaction")
     if _FOOTBALL_STORY.search(h) and dtype in ("equity_funding", "acquisition", "debt_financing") \
