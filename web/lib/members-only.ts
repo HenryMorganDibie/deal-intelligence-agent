@@ -7,7 +7,6 @@
  */
 export const MEMBERS_ONLY_RESEARCH = new Set<string>([
   "26c89d69-7e22-42c2-ba6e-0517c33df30f", // Regulator-Confirmed Deals: Financial Sector, Fintech and Private Equity
-  "3e2af0f9-fedf-4c2e-b4da-f09114c0bb2a", // African Deal Activity Monitor, December 2026 (draft for review)
 ]);
 
 /** What each members-only page is, for the owner's admin shortcut. */
@@ -15,10 +14,6 @@ export const MEMBERS_ONLY_TITLES: Record<string, { title: string; for: string }>
   "26c89d69-7e22-42c2-ba6e-0517c33df30f": {
     title: "Regulator-Confirmed Deals: Financial Sector, Fintech and Private Equity",
     for: "Shared with Boardlot, 10 December 2026",
-  },
-  "3e2af0f9-fedf-4c2e-b4da-f09114c0bb2a": {
-    title: "African Deal Activity Monitor, December 2026 (draft for review)",
-    for: "Draft for the owner to review, signed-in accounts only. Not yet shared with Boardlot.",
   },
 };
 
