@@ -45,6 +45,11 @@ _PENSION_PAYOUT = re.compile(r"(?i)\b(?:retirees?|pensioners?)\b|\b(?:enhanced|m
 # infrastructure, security") is a government revenue allocation. No company raised, borrowed or bought anything.
 _REVENUE_ALLOCATION = re.compile(r"(?i)\bfaac\b|\bfederation\s+account\b|\bstatutory\s+allocations?\b|"
                                  r"\b(?:monthly\s+)?(?:federal|revenue)\s+allocations?\b")
+# A headline about the allocation that also names a financing act ("Acme Bank raises N50bn ... FAAC receipts") is left
+# to the other checks. Investor and buyer fields are not consulted: the pipeline can attach an unrelated company from the
+# article text (a brewer named as the "buyer" of a state's monthly FAAC allocation).
+_FINANCING_WORDS = re.compile(r"(?i)\b(?:raises?|raised|acquires?|acquired|acquisition|bonds?|loans?|facility|"
+                              r"borrow\w*|stake|equity|ipo|rights\s+issue|private\s+placement|buys?|bought|merger)\b")
 # A group of people or a public facility named as the "target" ("Fidelity Bank deepens investment in Staff", "invests in
 # Gwira Banso Police Station renovation") is a staff programme or a community project, not a company being financed.
 _PEOPLE_TARGET = re.compile(r"(?i)^(?:the\s+)?(?:(?:nigerian|african|local|young|home-?grown)\s+)?(?:talents?|players?|athletes?|footballers?|staff|employees|workers|teachers|lecturers|nurses|students|youths?|women|"
@@ -275,7 +280,7 @@ def review(deal: dict) -> Optional[dict]:
         return _excluded("a student-loan payout, not a company financing")
     if _PENSION_PAYOUT.search(h):
         return _excluded("a pension or gratuity payout to retirees, not a company financing")
-    if _REVENUE_ALLOCATION.search(h) and not deal.get("investors") and not deal.get("buyer"):
+    if _REVENUE_ALLOCATION.search(h) and not _FINANCING_WORDS.search(h):
         return _excluded("a government revenue allocation to states, not a company financing")
     if _QUOTED_STATEMENT.search(h):
         return _excluded("a quoted statement or interview, not a transaction")

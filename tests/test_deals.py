@@ -176,7 +176,13 @@ def test_government_revenue_allocations_are_not_deals():
               "Federation Account: states receive N900bn statutory allocation"):
         assert dq.review({"headline": h, "deal_type": "equity_funding", "target": "States",
                           "amount_usd": 2509251716.0}) is not None, h
+    # The pipeline can attach an unrelated company as buyer or investor from the article text.
+    assert dq.review({"headline": "Okpebholo: Edo Gets N20bn Monthly FAAC Allocation, Defends State\u2019s Devt Drive",
+                      "deal_type": "equity_funding", "target": "Edo", "buyer": "Guinness Nigeria",
+                      "investors": ["Guinness Nigeria"], "amount_usd": 13171925.0}) is not None
     assert dq.review({"headline": "Acme Bank raises N50bn from Stanbic Pension Fund", "deal_type": "equity_funding",
+                      "target": "Acme Bank", "investors": ["Stanbic Pension Fund"]}) is None
+    assert dq.review({"headline": "Acme Bank raises N50bn bond backed by FAAC receipts", "deal_type": "debt_financing",
                       "target": "Acme Bank", "investors": ["Stanbic Pension Fund"]}) is None
 
 
