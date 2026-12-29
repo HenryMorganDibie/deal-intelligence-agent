@@ -1,40 +1,108 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T23:28:42.395403+00:00",
+  "updated_at": "2026-12-29T01:56:16.114674+00:00",
   "current": {
-    "company": "ABC Bank",
-    "company_url": "/companies?name=ABC%20Bank",
-    "headline": "ABC Bank depositors promised protection under receivership",
-    "deal_type": "distressed_asset",
+    "company": "Sonatel",
+    "company_url": "/companies?name=Sonatel",
+    "headline": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+    "deal_type": "regulatory_action",
     "amount_usd": null,
-    "country": "KE",
-    "sector": "banking",
-    "announced": "2026-12-27",
-    "score": 54.5,
+    "country": "SN",
+    "sector": null,
+    "announced": "2026-12-28",
+    "score": 53.9,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: distressed asset",
-      "Event rule confidence: 0.95",
+      "Corporate signal: regulatory action",
+      "Event rule confidence: 0.93",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "Sacco Review",
-        "title": "ABC Bank depositors promised protection under receivership",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
-        "date": "2026-12-27",
+        "publisher": "Pressafrik",
+        "title": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOandTTWdLMElWWTZFRnZoOVdZUFk2UTJDdXVnUGEtZnI0SFY1bkR6UEt3MVVDcDJxMm1Wc2ZVbjF5MnlzXzlERzVQYkhYd19OSEdsZ2htQ1o0NGRXbkZXUjNWZllOdGlYSTF4OVN5ZFRJMkkxSWJ6YkFUc3N4eUc0YURqbC1PSXFFbnBKaWV4bmgtUlNRNmVMUzVmb0ktbnkzVXUyVElTV2t1azdodUdTTFdOXzRhMmZqaGtBYXViM3E4Y3BNbXJrVjFBMA?oc=5",
+        "date": "2026-12-28",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-21",
-    "period_end": "2026-12-27",
-    "selected_at": "2026-12-28T23:28:42.392320+00:00",
+    "period_start": "2026-12-22",
+    "period_end": "2026-12-28",
+    "selected_at": "2026-12-29T01:56:16.111541+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "Sonatel",
+        "company_url": "/companies?name=Sonatel",
+        "headline": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+        "deal_type": "regulatory_action",
+        "amount_usd": null,
+        "country": "SN",
+        "sector": null,
+        "announced": "2026-12-28",
+        "score": 53.9,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Pressafrik",
+            "title": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+            "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOandTTWdLMElWWTZFRnZoOVdZUFk2UTJDdXVnUGEtZnI0SFY1bkR6UEt3MVVDcDJxMm1Wc2ZVbjF5MnlzXzlERzVQYkhYd19OSEdsZ2htQ1o0NGRXbkZXUjNWZllOdGlYSTF4OVN5ZFRJMkkxSWJ6YkFUc3N4eUc0YURqbC1PSXFFbnBKaWV4bmgtUlNRNmVMUzVmb0ktbnkzVXUyVElTV2t1azdodUdTTFdOXzRhMmZqaGtBYXViM3E4Y3BNbXJrVjFBMA?oc=5",
+            "date": "2026-12-28",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-22",
+        "period_end": "2026-12-28",
+        "selected_at": "2026-12-29T01:56:16.111541+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Fidelity Bank",
+        "company_url": "/companies?name=Fidelity%20Bank",
+        "headline": "Ghana : Fidelity Bank lève 137,35 millions de dollars en Bourse, AfricInvest cède une partie de sa participation",
+        "deal_type": "insider_activity",
+        "amount_usd": null,
+        "country": "GH",
+        "sector": "banking",
+        "announced": "2026-12-28",
+        "score": 48.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Tustex",
+            "title": "Ghana : Fidelity Bank lève 137,35 millions de dollars en Bourse, AfricInvest cède une partie de sa participation",
+            "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdmszT3lSS3ZzX2lpUERVbUdZZmZ4VUthMGVQTzBhMnBmbGlYbVV2QWlUXy1iMmc1SDB5OTBDNF80bnlJWkJ2S0hUbUgycHE5TllCUWowbnBZM0R1T0kyOVRYaDFYeERPTHFoUGZiVXJLOUp0UnFjWkhyTWpkRUxfMkhoLUdsc0tVVFJqcjM4c1NXRFcyOUxHUVdQelM4UkI3ajFpSE9GSWkweXdEZVJBbzBIOGQyTWNETk90c2NfZk1Pc2ZaWjBHSTVGaw?oc=5",
+            "date": "2026-12-28",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-22",
+        "period_end": "2026-12-28",
+        "selected_at": "2026-12-29T01:56:16.111541+00:00",
+        "selection_version": 6
+      },
       {
         "company": "ABC Bank",
         "company_url": "/companies?name=ABC%20Bank",
@@ -44,7 +112,7 @@
         "country": "KE",
         "sector": "banking",
         "announced": "2026-12-27",
-        "score": 54.5,
+        "score": 53.07,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +132,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-21",
-        "period_end": "2026-12-27",
-        "selected_at": "2026-12-28T23:28:42.392320+00:00",
+        "period_start": "2026-12-22",
+        "period_end": "2026-12-28",
+        "selected_at": "2026-12-29T01:56:16.111541+00:00",
         "selection_version": 6
       },
       {
@@ -78,7 +146,7 @@
         "country": "KE",
         "sector": "real_estate",
         "announced": "2026-12-27",
-        "score": 52.4,
+        "score": 50.97,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-21",
-        "period_end": "2026-12-27",
-        "selected_at": "2026-12-28T23:28:42.392320+00:00",
+        "period_start": "2026-12-22",
+        "period_end": "2026-12-28",
+        "selected_at": "2026-12-29T01:56:16.111541+00:00",
         "selection_version": 6
       },
       {
@@ -112,7 +180,7 @@
         "country": "NG",
         "sector": "telecom",
         "announced": "2026-12-26",
-        "score": 59.27,
+        "score": 57.84,
         "independent_stories": 2,
         "transaction_records": 0,
         "related_events": 2,
@@ -139,84 +207,16 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-21",
-        "period_end": "2026-12-27",
-        "selected_at": "2026-12-28T23:28:42.392320+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Tetracore Energy Group",
-        "company_url": "/companies?name=Tetracore%20Energy%20Group",
-        "headline": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
-        "deal_type": "leadership_change",
-        "amount_usd": null,
-        "country": "NG",
-        "sector": "energy",
-        "announced": "2026-12-25",
-        "score": 50.59,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Nairametrics",
-            "title": "Tetracore Energy Group appoints Abiola Williams as Group CTO",
-            "url": "https://nairametrics.com/2026/12/25/tetracore-energy-group-appoints-abiola-williams-as-group-cto/",
-            "date": "2026-12-25",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-21",
-        "period_end": "2026-12-27",
-        "selected_at": "2026-12-28T23:28:42.392320+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "OCP",
-        "company_url": "/companies?name=OCP",
-        "headline": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
-        "deal_type": "debt_restructuring",
-        "amount_usd": null,
-        "country": "MA",
-        "sector": "manufacturing",
-        "announced": "2026-12-25",
-        "score": 49.54,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.72",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Financial Afrik",
-            "title": "Maroc : OCP boucle une nouvelle émission obligataire hybride de 5 milliards de dirhams",
-            "url": "https://www.financialafrik.com/2026/12/25/maroc-ocp-emission-obligataire-hybride-5-milliards-dirhams-decembre-2026/",
-            "date": "2026-12-25",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-21",
-        "period_end": "2026-12-27",
-        "selected_at": "2026-12-28T23:28:42.392320+00:00",
+        "period_start": "2026-12-22",
+        "period_end": "2026-12-28",
+        "selected_at": "2026-12-29T01:56:16.111541+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
-        "company": "Eqdom",
-        "score": 45.64,
+        "company": "Tetracore Energy Group",
+        "score": 49.16,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.75",
@@ -224,20 +224,20 @@
         ]
       },
       {
-        "company": "Standard Group",
-        "score": 48.71,
+        "company": "OCP",
+        "score": 48.11,
         "reasons": [
           "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.75",
+          "Event rule confidence: 0.72",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Naspers",
-        "score": 51.79,
+        "company": "Eqdom",
+        "score": 44.21,
         "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.85",
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.75",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -14592,6 +14592,248 @@
           "reasons": [
             "Corporate signal: insider activity",
             "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Sonatel",
+      "company_url": "/companies?name=Sonatel",
+      "headline": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+      "deal_type": "regulatory_action",
+      "amount_usd": null,
+      "country": "SN",
+      "sector": null,
+      "announced": "2026-12-28",
+      "score": 53.9,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: regulatory action",
+        "Event rule confidence: 0.93",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Pressafrik",
+          "title": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOandTTWdLMElWWTZFRnZoOVdZUFk2UTJDdXVnUGEtZnI0SFY1bkR6UEt3MVVDcDJxMm1Wc2ZVbjF5MnlzXzlERzVQYkhYd19OSEdsZ2htQ1o0NGRXbkZXUjNWZllOdGlYSTF4OVN5ZFRJMkkxSWJ6YkFUc3N4eUc0YURqbC1PSXFFbnBKaWV4bmgtUlNRNmVMUzVmb0ktbnkzVXUyVElTV2t1azdodUdTTFdOXzRhMmZqaGtBYXViM3E4Y3BNbXJrVjFBMA?oc=5",
+          "date": "2026-12-28",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-22",
+      "period_end": "2026-12-28",
+      "selected_at": "2026-12-29T01:56:16.111541+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "Sonatel",
+          "company_url": "/companies?name=Sonatel",
+          "headline": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+          "deal_type": "regulatory_action",
+          "amount_usd": null,
+          "country": "SN",
+          "sector": null,
+          "announced": "2026-12-28",
+          "score": 53.9,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Pressafrik",
+              "title": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOandTTWdLMElWWTZFRnZoOVdZUFk2UTJDdXVnUGEtZnI0SFY1bkR6UEt3MVVDcDJxMm1Wc2ZVbjF5MnlzXzlERzVQYkhYd19OSEdsZ2htQ1o0NGRXbkZXUjNWZllOdGlYSTF4OVN5ZFRJMkkxSWJ6YkFUc3N4eUc0YURqbC1PSXFFbnBKaWV4bmgtUlNRNmVMUzVmb0ktbnkzVXUyVElTV2t1azdodUdTTFdOXzRhMmZqaGtBYXViM3E4Y3BNbXJrVjFBMA?oc=5",
+              "date": "2026-12-28",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-22",
+          "period_end": "2026-12-28",
+          "selected_at": "2026-12-29T01:56:16.111541+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Fidelity Bank",
+          "company_url": "/companies?name=Fidelity%20Bank",
+          "headline": "Ghana : Fidelity Bank lève 137,35 millions de dollars en Bourse, AfricInvest cède une partie de sa participation",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "GH",
+          "sector": "banking",
+          "announced": "2026-12-28",
+          "score": 48.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Tustex",
+              "title": "Ghana : Fidelity Bank lève 137,35 millions de dollars en Bourse, AfricInvest cède une partie de sa participation",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdmszT3lSS3ZzX2lpUERVbUdZZmZ4VUthMGVQTzBhMnBmbGlYbVV2QWlUXy1iMmc1SDB5OTBDNF80bnlJWkJ2S0hUbUgycHE5TllCUWowbnBZM0R1T0kyOVRYaDFYeERPTHFoUGZiVXJLOUp0UnFjWkhyTWpkRUxfMkhoLUdsc0tVVFJqcjM4c1NXRFcyOUxHUVdQelM4UkI3ajFpSE9GSWkweXdEZVJBbzBIOGQyTWNETk90c2NfZk1Pc2ZaWjBHSTVGaw?oc=5",
+              "date": "2026-12-28",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-22",
+          "period_end": "2026-12-28",
+          "selected_at": "2026-12-29T01:56:16.111541+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "ABC Bank",
+          "company_url": "/companies?name=ABC%20Bank",
+          "headline": "ABC Bank depositors promised protection under receivership",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "banking",
+          "announced": "2026-12-27",
+          "score": 53.07,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Sacco Review",
+              "title": "ABC Bank depositors promised protection under receivership",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
+              "date": "2026-12-27",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-22",
+          "period_end": "2026-12-28",
+          "selected_at": "2026-12-29T01:56:16.111541+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Kenya Mortgage Refinance Company",
+          "company_url": "/companies?name=Kenya%20Mortgage%20Refinance%20Company",
+          "headline": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
+          "deal_type": "earnings_surprise",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "real_estate",
+          "announced": "2026-12-27",
+          "score": 50.97,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Business Today Kenya",
+              "title": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbkNCRHJhMHZ5X1RNekxGZ19aSUp4czg4dnV1UXY4dDRtVkx4S3dNMEZiTG11TGxGN0c4QnI0TnN2NHI5MDNlNGhRQjdFV0ZDbldXWmFyZjdKZ0U2Nk9OeFpXR0ltbU1XcXJ0MG1Xb1l2c2w5M0FZYnNFOU9KSS1WbzZOTWF4dzlRNWRsb2Qzdzd0QUpublFTb2FSb29lWnNs?oc=5",
+              "date": "2026-12-27",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-22",
+          "period_end": "2026-12-28",
+          "selected_at": "2026-12-29T01:56:16.111541+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "MTN",
+          "company_url": "/companies?name=MTN",
+          "headline": "Sovereign Trust, MTN insiders sell N3.44bn shares",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "telecom",
+          "announced": "2026-12-26",
+          "score": 57.84,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Punch Nigeria",
+              "title": "Sovereign Trust, MTN insiders sell N3.44bn shares",
+              "url": "https://punchng.com/sovereign-trust-mtn-insiders-sell-n3-44bn-shares/?utm_source=rss.punchng.com&utm_medium=web",
+              "date": "2026-12-26",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Investors King",
+              "title": "MTN Nigeria and Sovereign Trust Insurance Insiders Sell N3.44 Billion in Shares",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOX2plamh1MXZxSzZ0Wmhid3dkb085YzlNM3NaMHEycDNpSXpwWkRCR0Y5al9mdFplRmZXTk91SElHRHZMbWNueTYzQ0hVRUVuTVBITHRMXzBkSGlxTFpTVjV6RkkwWlBWUG1Ccm8yTmFnc1poSU95eUFydTVJUDh4UzUxTnl6RGo4TTNCWDI3b1FuSi1tZXJjanlBSUtfWlp3TkR5d253MFdRZUVIMG5TX09mcXdyOElE0gG-AUFVX3lxTE5mS3o4RjhLM3piWnQtek9UZVBwUVJWdFZtRUFVYXFrN2FhRUJULVVNUGY3c1RwWF9Qa0pzVjVwUVNEMjVEQnE3cjJTTG9IY21jblpfS2sxUHQ4Y1lzdVByVWJFQnlLcjQ1c1NpUkFTTXFhTS1HUVVZZEtRNlZLVW1yNTBNa19Ta0h2Z1JnVW0ybkJxMjhna0NxeWZlM184d3dZelJtZ1k4R0VqTGUtREVMTzVuZ0ZHbTZkclVtelE?oc=5",
+              "date": "2026-12-26",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-22",
+          "period_end": "2026-12-28",
+          "selected_at": "2026-12-29T01:56:16.111541+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Tetracore Energy Group",
+          "score": 49.16,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "OCP",
+          "score": 48.11,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Eqdom",
+          "score": 44.21,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.75",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
