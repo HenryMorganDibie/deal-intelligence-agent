@@ -3604,7 +3604,8 @@ class TestLimitsRemoved:
     def test_single_credible_news_story_not_forced_low(self):
         from src.engines.deterministic_engine import DeterministicSignalEngine
         from src.engines.calibration import calibrate
-        s = AgentState(request=AnalysisRequest(company_name="Intel", ticker="INTC"))
+        # as_of_date is pinned so the story stays inside the 90-day window whatever day the suite runs
+        s = AgentState(request=AnalysisRequest(company_name="Intel", ticker="INTC", as_of_date="2026-10-15"))
         s.news_items = [NewsItem(title="Intel forecast crushes estimates", source="Reuters",
                                  published_date="2026-10-01", url="u", snippet="", relevance_score=0.3)]
         cand = DeterministicSignalEngine().run(s).signal_candidates[0]
