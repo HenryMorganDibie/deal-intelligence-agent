@@ -25,7 +25,7 @@ export const REPORTS: ReportEntry[] = [
     published: "30 December 2026",
     version: "Version 1",
     status: "Published and indexed; CSCS proposal prepared, not sent",
-    headline: "103 of 105 flagged share events are exchange adjustments for an entitlement and 2 are unexplained breaks of the 10% daily limit. 87 actions stored (8 tied to a source we read, 79 from 2024 on the exchange list alone), 2 held for a source, and 16 of 2024's days could not be compared because lists were missing.",
+    headline: "103 of 105 flagged share events are exchange re-pricings of the reference price and 2 are unexplained breaks of the 10% daily limit. 87 actions stored: 8 tied to a source we read, and 79 from 2024 on the exchange list alone, which are not independently verified, 2 held for a source, and 16 of 2024's days could not be compared because lists were missing.",
     proposal: {
       label: "CSCS (prepared, not sent)",
       path: "/reports/ngx-corporate-actions",

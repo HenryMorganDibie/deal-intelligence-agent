@@ -5,7 +5,7 @@ import { CHECK, HELD, REPORT_DATE, SCAN_2024, SOURCED } from "../../lib/corporat
 
 export const REPORT_TITLE = "Corporate actions on Nigerian shares: what the exchange's own daily price lists show";
 export const REPORT_DESCRIPTION =
-  "Every price event we flagged on the Nigerian Exchange was read against the exchange's own daily price list. 103 of 105 are exchange adjustments for an entitlement, and 2 are unexplained breaks of the daily limit. Eight actions are tied to a source we read, and 2024 shows how often the lists themselves mislead. With the data.";
+  "Every price event we flagged on the Nigerian Exchange was read against the exchange's own daily price list. 103 of 105 are re-pricings of the reference price, which is how the exchange treats an entitlement, and 2 are unexplained breaks of the daily limit. Eight actions are tied to a press report or notice we read. A further 79 re-pricings in 2024 rest on the exchange list alone and are not independently verified. With the data.";
 
 const csvPath = "/reports/ngx-corporate-actions-2026-v1.csv";
 const pdfStandard = "/reports/ngx-corporate-actions-2026-v1.pdf";
@@ -88,15 +88,15 @@ export function CorporateActionsReport({ variant }: { variant: "proposal" | "sta
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border hairline p-4">
             <p className="h3 text-[1.75rem] tabular-nums">{CHECK.adjusted} of {CHECK.shares}</p>
-            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">flagged share events were an exchange adjustment for an entitlement, read from the list for that day.</p>
+            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">flagged share events had the exchange change the reference price that day, which is how it treats an entitlement. The cause is inferred, not confirmed, unless a source is linked.</p>
           </div>
           <div className="rounded-xl border hairline p-4">
             <p className="h3 text-[1.75rem] tabular-nums">{CHECK.unadjusted}</p>
             <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">moves broke the 10% daily limit with the reference left alone. Neither has a notice we could find.</p>
           </div>
           <div className="rounded-xl border hairline p-4">
-            <p className="h3 text-[1.75rem] tabular-nums">{stored}</p>
-            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">actions stored on {REPORT_DATE}: {SOURCED.length} tied to a source we read, {SCAN_2024.stored} from 2024 on the exchange list alone.</p>
+            <p className="h3 text-[1.75rem] tabular-nums">{SOURCED.length} sourced</p>
+            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">corporate actions tied to a press report or notice we read. A further {SCAN_2024.stored} 2024 re-pricings are stored from the exchange list alone and are not independently verified as corporate actions ({stored} rows on {REPORT_DATE}).</p>
           </div>
         </div>
 
@@ -108,8 +108,9 @@ export function CorporateActionsReport({ variant }: { variant: "proposal" | "sta
         <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
             <li><b className="text-[color:var(--text)]">The exchange adjusts the reference price, so a move beyond 10% is not an error.</b> NGX holds a share to 10% a day against its reference price. On an ex-entitlement day it lowers that reference, and the close then moves within 10% of the new figure. A raw close to close change can therefore exceed 10% with nothing wrong.</li>
-            <li><b className="text-[color:var(--text)]">{CHECK.adjusted} of {CHECK.shares} flagged share events are such adjustments.</b> {CHECK.dividendSized} are dividend sized (factors 0.75 to 1.00). {CHECK.closedAbove} of them closed 8.5% or more above the new reference and {CHECK.closedBelow} closed 8.5% or more below it, which is why a bonus ratio can look up to 10% out when it is checked against the first close.</li>
-            <li><b className="text-[color:var(--text)]">The price list shows that a re-pricing happened, not what it was.</b> A row from the list alone carries no type. We never infer a bonus or a split from the size of the factor. A source gives the type and the terms.</li>
+            <li><b className="text-[color:var(--text)]">{CHECK.adjusted} of {CHECK.shares} flagged share events are such reference-price adjustments.</b> {CHECK.dividendSized} are dividend sized (factors 0.75 to 1.00). {CHECK.closedAbove} of them closed 8.5% or more above the new reference and {CHECK.closedBelow} closed 8.5% or more below it, which is why a bonus ratio can look up to 10% out when it is checked against the first close.</li>
+                      <li><b className="text-[color:var(--text)]">How to read the stored count.</b> {SOURCED.length} rows are tied to a press report or notice we read, and their terms reproduce the exchange&apos;s reference within 1% for {SOURCED.length - 1} of {SOURCED.length}. The other {SCAN_2024.stored} are observations in the exchange&apos;s own list: the reference differed from the previous close on that day, with no source read for what the entitlement was. They carry the grade &quot;exchange reference&quot; and no type, and should not be cited as verified corporate actions.</li>
+<li><b className="text-[color:var(--text)]">The price list shows that a re-pricing happened, not what it was.</b> A row from the list alone carries no type. We never infer a bonus or a split from the size of the factor. A source gives the type and the terms.</li>
             <li><b className="text-[color:var(--text)]">The lists have faults of their own.</b> In 2024, {SCAN_2024.mislabelled.length} library files held another day&apos;s list, {SCAN_2024.listsUnreadable} could not be read in full in this review, and {SCAN_2024.gapDays.length} days could not be compared at all. An unchecked read of 2024 gave 986 candidate days. {SCAN_2024.adjustmentDays} remain after these checks.</li>
           </ul>
         </Part>
@@ -136,7 +137,7 @@ export function CorporateActionsReport({ variant }: { variant: "proposal" | "sta
             fund list and are excluded, leaving {CHECK.shares} shares.
           </p>
           <Table heads={["Finding", "Events", "Detail"]} min={600}>
-            <tr><td className="px-4 py-3 font-medium text-[color:var(--text)]">Exchange adjustment for an entitlement</td><td className={mono}>{CHECK.adjusted}</td><td className="px-4 py-3 text-xs leading-5">Reference differs from the previous close and the close is within the daily limit of the new reference. Factors {CHECK.factorLow} to {CHECK.factorHigh}, median {CHECK.factorMedian}.</td></tr>
+            <tr><td className="px-4 py-3 font-medium text-[color:var(--text)]">Exchange re-pricing of the reference price</td><td className={mono}>{CHECK.adjusted}</td><td className="px-4 py-3 text-xs leading-5">Reference differs from the previous close and the close is within the daily limit of the new reference. Factors {CHECK.factorLow} to {CHECK.factorHigh}, median {CHECK.factorMedian}.</td></tr>
             <tr><td className="px-4 py-3 font-medium text-[color:var(--text)]">Break of the limit, reference left alone</td><td className={mono}>{CHECK.unadjusted}</td><td className="px-4 py-3 text-xs leading-5">Listed below. We report them as data quality findings and do not store them as actions.</td></tr>
           </Table>
           <Table heads={["Share", "Date", "Move", "Status"]} min={620}>
