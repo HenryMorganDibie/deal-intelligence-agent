@@ -5627,6 +5627,54 @@
     "ag leventis nigeria": {
       "name": "AG Leventis Nigeria",
       "kind": "organization"
+    },
+    "help nigerians": {
+      "name": "Help Nigerians",
+      "kind": "organization"
+    },
+    "medicines now and pay": {
+      "name": "Medicines Now and Pay",
+      "kind": "organization"
+    },
+    "dangote linked greenview": {
+      "name": "Dangote-linked Greenview",
+      "kind": "organization"
+    },
+    "kenya pipeline company": {
+      "name": "Kenya Pipeline Company",
+      "kind": "organization"
+    },
+    "pension fund": {
+      "name": "Pension Fund",
+      "kind": "organization"
+    },
+    "lygend proposes": {
+      "name": "Lygend Proposes",
+      "kind": "organization"
+    },
+    "tanzania nickel": {
+      "name": "Tanzania Nickel",
+      "kind": "organization"
+    },
+    "cassava processing": {
+      "name": "Cassava Processing",
+      "kind": "organization"
+    },
+    "ethiopia plant expansion": {
+      "name": "Ethiopia Plant Expansion",
+      "kind": "organization"
+    },
+    "attempt": {
+      "name": "Attempt",
+      "kind": "organization"
+    },
+    "9mobile": {
+      "name": "9Mobile",
+      "kind": "organization"
+    },
+    "fpng co nvest limited": {
+      "name": "FPNG Co-Nvest Limited",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -9326,6 +9374,11 @@
           "title": "NGX Group Acquires 10% Stake in Nairobi Securities Exchange",
           "publisher": "Nigeria Info FM",
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTUFyUlg2ZzB3WHZyeHFibUJuYXpJZG9DYllRdWtHUGhZeXp2VlJMVU0wODl3eDZQZ01la2JVd0JSSDZRSDluaWc3aFdNMmtfSGV4VG5OUEI5azNYWVhxZnBidU1WMXRtYnQyblEwbUpMNG1OTTRPc1YwWDVPWmNHLXJncHFoS2RjUkFmWnRsR3NLZVhfel91cDdYQmdjSldnQzY3T1BvUmk?oc=5"
+        },
+        {
+          "title": "NGX Group acquires 10% strategic stake in Nairobi Securities Exchange",
+          "publisher": "Nairametrics",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcUY5WmNERmNJOERKRnhLcVM1SjBiNi1oLUxkS0pVeUtwc0VzRkx2dVgzMk1QcTVLaUhXMEwwdklmaTV6azIzU0dSNVhzVjVDeE52YmZoaGdsRFBzSUY1dGN2MlVhY0tJc2FrZGFZWkp0bGl1OGpZT1NCUGxyYmp4Z2NrbTlhcllHNWZNRmhneXZqMU0tUTYzRGt6WFU4OTBGQU9CcmNTVnM?oc=5"
         }
       ]
     },
@@ -21527,7 +21580,133 @@
           "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT01sRUxEbXQtVlVaSlZONXVJYUpmWUdNMUxUUFM5cmwzb0gzdmhWTktxV1FCVkdyczRoeVVkRUtUQWdpSHV4clZLV2ZOendwOVZnUGxpaUdib2xTc0pxOTBORjdHNW5mVjJZZDNnWXdWWkc3bXliZkNCZU1QM0pweFI4RFZBRllp?oc=5"
         }
       ]
+    },
+    "7383e71b6f7db1772e9d": {
+      "id": "7383e71b6f7db1772e9d",
+      "from": "help nigerians",
+      "to": "medicines now and pay",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "MediLoan by MyItura Partners with Advantage Health Africa’s myMedicines to Help Nigerians Buy Medicines Now and Pay Over Time",
+          "publisher": "Techpoint Africa",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPTWs0MjFOZ2d2MC12dUV6eTBicG5aN2NPb1RtYUZyekwxVDZ2OFY2ZEZOVXJWamtNaXp5bEthSmU2c3NZdlZvai1sWG1YdXd1NGxtY0tCRGFWWUJNcl9UUXZydFhzWTNOb2ttbWJyX0VpVDJoRjI3VHZsdzVLWDRfMTJDRHRFRW53NzFHemNHLW5JR3doNU9SZFBB?oc=5"
+        }
+      ]
+    },
+    "26d7bfca6e7e3ec03a07": {
+      "id": "26d7bfca6e7e3ec03a07",
+      "from": "dangote linked greenview",
+      "to": "kenya pipeline company",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "Dangote-linked Greenview takes 24.9% stake in Kenya Pipeline Company via NSE block trade",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOYWRaeTVjUDFnd3pJbV90bTVJSzgyZDN3cTh6VDFRM3NQYzBFdWgzcTk4U0NBNTdnanRtWkhmRVV5RWFJSGZ5NTZ4ZnF6ZEF2aVVhWHNsZ1dSUG5SSzRDeE9qa0cwT2Jkbk8tR28zQzU4SVZqTUtabUdER3ZSRjFwSEZTaWNvQkxWdVAyUEZ3VUQ2d2lHSUFjM0x3N0tSSHBTbWFYZnZqd0RCMVFvUzZNeUx2MWRJZ0RMWTkxY2JR?oc=5"
+        }
+      ]
+    },
+    "c824bbd34f874e2cd75f": {
+      "id": "c824bbd34f874e2cd75f",
+      "from": "pension fund",
+      "to": "nouvobanq",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "Seychelles: Pension Fund to take 22% stake in Nouvobanq",
+          "publisher": "Africa News Agency",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVGYzZm9aU19JY3VvMGRZNVR1U3U5blYxbklyUGtfeWM0VC1KWHFjVFJKU3N1a2xBaGV1VEw0VGxmTnJqTGZTbEtucFE2RVhlVTlmUDlSMzJCRDFubjBsYmJzQW9KbkNkOWQySzBfRVc0Q1I3djRiQXo5YjVXN1dVeVBZVHpGLUNTM3dZZHVR?oc=5"
+        }
+      ]
+    },
+    "e421dcbfc7e4b909752b": {
+      "id": "e421dcbfc7e4b909752b",
+      "from": "lygend proposes",
+      "to": "tanzania nickel",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "China’s Lygend Proposes Buying Tanzania Nickel Stake for $831 Million",
+          "publisher": "Caixin Global",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNVJVLXFEUDA4b2xROE9NZEJvUEQ4LUVBdGFwSEwzMU5Oa3h4eWpTNkxqWmtLS0xCdHVPRF9jVGpvelhaUFNjcF9EQnFVRzFZOTVBbTZGbUFULWpWY3p3VkVfQlBKVGQ4OU5XZnhVT1JqRXBNVmFpY0hlcHlTdTlBT0owbHNlLTFQSVF5Y0czOFcydTJTN1ZiTmhiLTJGSlZBcmFZazFUMm9tN1VZSGg0YWNKTG1YT1BPc1dzUEJCTQ?oc=5"
+        }
+      ]
+    },
+    "ae45653330d60d9c45ad": {
+      "id": "ae45653330d60d9c45ad",
+      "from": "dangote cement",
+      "to": "cassava processing",
+      "type": "equity_funding",
+      "first_seen": "2026-06-26",
+      "sources": [
+        {
+          "title": "Dangote Cement Invests In Cassava Processing To Reduce Post-Harvest Losses",
+          "publisher": "LEADERSHIP Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVEM2VUcxMXM5eU5wLWVxMzJkSkhpTjlXSy16dm44LWxVLWxacEJhd3JrN3pHTFlUd01VQ1U1MTRxOXNMdGJLa1NtckRkajlIc2paWXVWQTRaSzJ1dHRSbjN4amF2d1ZhY2NINl9WZnlPdFgwQ0l6WmNld3NpRUpLOGtiNExTUmdrWDFBSzlnRlY3c3BsNmI5WjlvRDRDdw?oc=5"
+        }
+      ]
+    },
+    "78e812d287ccb06e2b3d": {
+      "id": "78e812d287ccb06e2b3d",
+      "from": "dangote",
+      "to": "cng",
+      "type": "equity_funding",
+      "first_seen": "2024-10-28",
+      "sources": [
+        {
+          "title": "Dangote Invests Over $280 Million in CNG to Support Tinubu’s Clean Energy Drive",
+          "publisher": "Arise News",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMkJwNlJxdFdKRFlpTU1lUHJQOHA2N0R1Z2RsZ3VTMHNXdEVQb0c3cmVMTF9CSnlmX1dhMlJiTmtlUWdFV3h1d3JXZlhGSnF3dTdrV1ItX0ZnQldRckJsNjUtdkZDZDR1YzJUTzBvUGwycXJMaGduV3FHbVUtM1pOTFIxTUFyOVF1dEtzQ1YxeHBPYUd2WkdwTUhPbXk0cDVwb21samMtbS1Rdw?oc=5"
+        }
+      ]
+    },
+    "510b27489d6c16675972": {
+      "id": "510b27489d6c16675972",
+      "from": "dangote cement",
+      "to": "ethiopia plant expansion",
+      "type": "equity_funding",
+      "first_seen": "2025-02-20",
+      "sources": [
+        {
+          "title": "Dangote Cement to Invest $400 Million in Ethiopia Plant Expansion",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMGFxVGhBME50dThsS0Z4Y29HeXczYWQ3RVJRcFNPdGdGbHo1X0RuVGQyblBTRWQzVElSdkIwWmtwY3ZiZTlYWk9DcW8tY1hUc3hJeUxWRGpYMDVQaUxoUlZYbnVWLUcxOHpLYkp5aDhVT0JsUmxka1k2Ymd3ckV6RWNIbzUyYndINk5aSFVsczd1OG14Vk1CZ0FaejRQWmNMZU9KcNIBqgFBVV95cUxObldTbXJIRnJ4dVltSXhvZklDUG1VOThDRTFLdndVQkZFenlmUV9EcktfNDNtbHNlZUNGOG5ncl9xbzl5eWNkeURZOXFKY21pV1Z3VXpPbVhYQklYWjhqUnVPR2JXRG1ZQUxMcGFKUFdjOUVIYks4MUpLMjRkbzlqVGo5TkltOHloX00tRE1HRWF5YjJYall2emEyUEFVVVVkNFpyZVpsaTFpdw?oc=5"
+        }
+      ]
+    },
+    "8558f33a53a7cf5e3291": {
+      "id": "8558f33a53a7cf5e3291",
+      "from": "attempt",
+      "to": "9mobile",
+      "type": "acquisition",
+      "first_seen": "2023-11-28",
+      "sources": [
+        {
+          "title": "NATCOMS Speaks over Rumours of MTN’s Attempt to Acquire 9Mobile",
+          "publisher": "Techeconomy",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVzVsenFZdkhkeEFhMTM0UjBlc0dSRUJtc2pLTVpRWjFsSmxpak5NZDMyWmlHNVBZNWJaVV9iS0lhbTdScEFGYVNDajVvdFkxZGtQWFY0cWVCVklyZmhxRkpsb2NHbTA2ZnVFVGNpanhOMEdQeklFcWFHWGpZdmNTTnlxUzYtOTA2OGJkYkZn?oc=5"
+        }
+      ]
+    },
+    "188ab31d05e16b3873a5": {
+      "id": "188ab31d05e16b3873a5",
+      "from": "fpng co nvest limited",
+      "to": "ngx group",
+      "type": "acquisition",
+      "first_seen": "2026-02-24",
+      "sources": [
+        {
+          "title": "FPNG Co-Nvest Limited Acquires 5% Stake in NGX Group",
+          "publisher": "Investors King",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRk5KbVNQMVVPMkdtYzJfQ2hPVFh6cS10a1dhYXU4SmpOQ1BKRXlacS15dDNzWG4wUEs4cndZaXJvdW9jSTZsUzlTYUJpS1JZNXBoMEkzWDhvSXZZakdHZ3FBRGJsczJYYVhNMUtsUEJZT19UU2hlVUk4NktBcm9ZMHk5Nkk4cXFJZ1FXNmlhTWZIb2vSAZgBQVVfeXFMTS13bm1vdFRHRFgzc2hYN3pBcjI3N3R0ZjN5eWFiTUxCdnlRZVNYTHAtMEZXQXJJYUF6M0JDNmdQQUlNSHZQUUJQeFVoT2VlblZSWUZ5X3JuMWVSaFdGMEVlalAydGJIa3NlZjNBV0JLdTBucjFuWG9mbnk1ZmdUNXFOSnJDbDJlVTFyZW1mYXB0aXQwcU9EREY?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-30T12:14:09.287736+00:00"
+  "updated_at": "2026-12-30T20:53:29.040582+00:00"
 }
