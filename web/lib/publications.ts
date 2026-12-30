@@ -27,6 +27,10 @@ import {
   REPORT_DESCRIPTION as CREATIVE_DESCRIPTION,
   REPORT_TITLE as CREATIVE_TITLE,
 } from "../components/reports/CreativeEconomyRegisterReport";
+import {
+  REPORT_DESCRIPTION as CORPORATE_ACTIONS_DESCRIPTION,
+  REPORT_TITLE as CORPORATE_ACTIONS_TITLE,
+} from "../components/reports/CorporateActionsReport";
 
 export const PUBLICATIONS = [
   {
@@ -149,5 +153,16 @@ export const PUBLICATIONS = [
     csv: "/reports/african-deal-data-quality-2026-v1.csv",
     previousVersions: [],
     coverage: "Screening of collected African deal records: live, excluded and duplicate",
+  },
+  {
+    title: CORPORATE_ACTIONS_TITLE,
+    description: CORPORATE_ACTIONS_DESCRIPTION,
+    publishedAt: "2026-12-30",
+    version: "Version 1",
+    href: "/reports/ngx-corporate-actions-2026",
+    pdf: "/reports/ngx-corporate-actions-2026-v1.pdf",
+    csv: "/reports/ngx-corporate-actions-2026-v1.csv",
+    previousVersions: [],
+    coverage: "Corporate actions on Nigerian shares, read against the exchange's daily price lists",
   },
 ] as const;

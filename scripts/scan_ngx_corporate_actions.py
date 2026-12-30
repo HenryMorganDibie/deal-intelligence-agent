@@ -33,11 +33,27 @@ from src.engines import ngx_price_events as pe  # noqa: E402
 from src.engines import price_history as ph  # noqa: E402
 
 
+def get(client: httpx.Client, url: str, tries: int = 4, **kw) -> httpx.Response | None:
+    """GET with a few retries on network errors (a reset connection must not lose a year of reading).
+
+    A 403 is a refusal and is not retried. Returns None when every try fails; the caller counts that list as unreadable.
+    """
+    for attempt in range(tries):
+        try:
+            return client.get(url, **kw)
+        except httpx.HTTPError as exc:
+            print(f"  network error on {url[-60:]} (try {attempt + 1} of {tries}): {type(exc).__name__}", flush=True)
+            time.sleep(5 * 2 ** attempt)
+    return None
+
+
 def library_files(client: httpx.Client) -> list[str]:
     """Every file path in NGX's DownloadsContent library, following its pages."""
     url, refs = na.LIST_ITEMS, []
     while url:
-        r = client.get(url, headers={"Accept": "application/atom+xml"})
+        r = get(client, url, headers={"Accept": "application/atom+xml"})
+        if r is None:
+            raise SystemExit("the library list could not be read")
         r.raise_for_status()
         refs += re.findall(r"<d:FileRef>([^<]*)<", r.text)
         nxt = re.search(r'<link rel="next" href="([^"]+)"', r.text)
@@ -68,9 +84,9 @@ def main() -> int:
         if args.dry_run:
             return 0
         for day in days:
-            r = client.get(na.LIBRARY + quote(files[day]))
+            r = get(client, na.LIBRARY + quote(files[day]))
             time.sleep(ph.PAUSE)
-            parsed_day, rows = na.parse_zip(r.content) if r.status_code == 200 else (None, {})
+            parsed_day, rows = na.parse_zip(r.content) if r is not None and r.status_code == 200 else (None, {})
             if not rows:
                 missing += 1
                 print(f"  {day}: no readable price list", flush=True)
