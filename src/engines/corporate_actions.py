@@ -239,3 +239,24 @@ def split_gap_days(found: list[CorporateAction], compared_per_day: dict[date, in
         hit[a.effective_date] = hit.get(a.effective_date, 0) + 1
     gaps = {d: n for d, n in hit.items() if compared_per_day.get(d) and n / compared_per_day[d] >= share}
     return [a for a in found if a.effective_date not in gaps], gaps
+
+
+MAX_GAP_DAYS = 7
+
+
+def hold_long_gaps(found: list[CorporateAction], max_days: int = MAX_GAP_DAYS):
+    """Hold back rows whose previous close is more than `max_days` calendar days before the ex-day.
+
+    A week covers weekends and the longest run of public holidays. A longer distance means the share is absent from the
+    lists in between: it was suspended (a real re-pricing may follow, as with a reconstruction), or our copy has a hole
+    (the reference then equals the true previous close and the row is false: TRANSCORP in October 2024 showed 11.05
+    against a reference of 44.20). The two cannot be told apart from the lists alone, so these rows are held for a
+    source rather than stored or discarded.
+
+    Returns (kept rows, held rows).
+    """
+    kept, held = [], []
+    for a in found:
+        far = a.previous_day is not None and (a.effective_date - a.previous_day).days > max_days
+        (held if far else kept).append(a)
+    return kept, held

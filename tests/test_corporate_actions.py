@@ -266,3 +266,24 @@ def test_a_day_with_no_count_of_shares_compared_is_not_called_a_gap():
     day = D(2024, 3, 4)
     kept, gaps = ca.split_gap_days([_on(day, "A")], {})
     assert len(kept) == 1 and gaps == {}
+
+
+# ── rows whose previous close is far away ───────────────────────
+
+def test_a_row_compared_with_a_close_weeks_earlier_is_held_not_kept():
+    near = action(symbol="NEAR", previous_day=D(2024, 4, 19), effective_date=D(2024, 4, 22))
+    far = action(symbol="TRANSCORP", previous_day=D(2024, 10, 9), effective_date=D(2024, 10, 28))
+    kept, held = ca.hold_long_gaps([near, far])
+    assert [a.symbol for a in kept] == ["NEAR"] and [a.symbol for a in held] == ["TRANSCORP"]
+
+
+def test_a_week_over_a_holiday_weekend_is_still_kept():
+    easter = action(previous_day=D(2024, 3, 27), effective_date=D(2024, 4, 3))
+    assert ca.hold_long_gaps([easter])[0] == [easter]
+    assert ca.hold_long_gaps([easter], max_days=6)[1] == [easter]
+
+
+def test_a_row_without_a_previous_day_is_kept_because_nothing_shows_a_gap():
+    notice = action(evidence="notice", action_type="bonus", sources=[SRC], reference=None, previous_day=None,
+                    prev_close=None, close=None)
+    assert ca.hold_long_gaps([notice])[0] == [notice]

@@ -89,10 +89,13 @@ def main() -> int:
     found = [a for symbol, pts in series.items() for a in ca.adjustments_from_lists("ngx", symbol, "NG", "NGN", pts)]
     compared = Counter(d for pts in series.values() for d, _, _ in pts[1:])
     found, gaps = ca.split_gap_days(sorted(found, key=lambda a: (a.effective_date, a.symbol)), dict(compared))
+    found, held = ca.hold_long_gaps(found)
     bad = [(a.symbol, a.effective_date, ca.problems(a)) for a in found if ca.problems(a)]
     by_year = Counter(a.effective_date.year for a in found)
     print(f"lists read {read}, unreadable {missing}; {len(series)} shares; {len(found)} adjustment days "
           f"({', '.join(f'{y}: {n}' for y, n in sorted(by_year.items()))}); rows the table would refuse: {len(bad)}", flush=True)
+    print(f"held for a source, previous close more than {ca.MAX_GAP_DAYS} days before the ex-day ({len(held)}): "
+          f"{', '.join(f'{a.symbol} {a.effective_date}' for a in held)}", flush=True)
     print(f"mislabelled lists (file date, date inside): {[(str(a), str(b)) for a, b in mislabelled]}", flush=True)
     print(f"gap days set aside as unverifiable ({len(gaps)}): "
           f"{', '.join(f'{d} ({n} shares)' for d, n in sorted(gaps.items()))}", flush=True)
@@ -101,6 +104,9 @@ def main() -> int:
     if args.out:
         args.out.write_text(json.dumps([ca.to_row(a) for a in found if not ca.problems(a)], indent=1))
         print(f"wrote {args.out}", flush=True)
+        held_path = args.out.with_suffix('.held.json')
+        held_path.write_text(json.dumps([ca.to_row(a) for a in held], indent=1))
+        print(f"wrote {held_path}", flush=True)
     return 0
 
 
