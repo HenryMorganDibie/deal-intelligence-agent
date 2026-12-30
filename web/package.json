@@ -51,7 +51,7 @@
       "@cloudflare/runtime-types": "0.1.38",
       "miniflare": "5.20261201.0-beta"
     },
-    "ws": "8.23.1",
+    "ws": "8.23.4",
     "fflate": "0.7.5"
   }
 }
