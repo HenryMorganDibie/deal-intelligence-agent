@@ -49,7 +49,7 @@ def _number(token: str) -> Optional[float]:
 
 
 def parse_price_text(text: str) -> tuple[Optional[date], dict[str, dict]]:
-    """(trading day, {symbol: {close, volume, value}}) from the text of an NGX equity price list. Rows whose
+    """(trading day, {symbol: {close, volume, value, pclose}}) from the text of an NGX equity price list. Rows whose
     column count does not match the page's header are skipped rather than guessed."""
     day = None
     m = _TRADED_ON.search(text or "")
@@ -76,7 +76,8 @@ def parse_price_text(text: str) -> tuple[Optional[date], dict[str, dict]]:
         if close is None or close <= 0:
             continue
         out[RENAMES.get(symbol, symbol)] = {"close": close, "volume": _number(values.get("VOLUME", "")),
-                                            "value": _number(values.get("VALUE", ""))}
+                                            "value": _number(values.get("VALUE", "")),
+                                            "pclose": _number(values.get("PCLOSE", ""))}
     return day, out
 
 

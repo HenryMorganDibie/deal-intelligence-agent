@@ -1,0 +1,229 @@
+[
+ {
+  "exchange": "ngx",
+  "symbol": "ABCTRANS",
+  "country": "NG",
+  "effective_date": "2014-08-11",
+  "previous_day": "2014-08-08",
+  "prev_close": 0.85,
+  "reference": 0.72,
+  "close": 0.71,
+  "currency": "NGN",
+  "company": "ABC Transport Plc",
+  "qualification_date": null,
+  "action_type": "multiple",
+  "terms": "1 bonus share for every 10 held, and a dividend of 6 kobo per share; register closed 11 to 15 August 2014",
+  "ratio_new": 1,
+  "ratio_held": 10,
+  "cash_per_share": 0.06,
+  "evidence": "press_report",
+  "sources": [
+   {
+    "url": "https://nairametrics.com/2014/06/25/official-abc-plc-will-proposes-6kobo-dps-1-10-bonusregister-closing-august",
+    "title": "ABC Plc proposes 6 kobo dividend per share and a 1 for 10 bonus",
+    "publisher": "Nairametrics",
+    "date": "2014-06-25"
+   }
+  ],
+  "deal_id": null
+ },
+ {
+  "exchange": "ngx",
+  "symbol": "FLOURMILL",
+  "country": "NG",
+  "effective_date": "2014-08-18",
+  "previous_day": "2014-08-15",
+  "prev_close": 80.9,
+  "reference": 71.64,
+  "close": 68.11,
+  "currency": "NGN",
+  "company": "Flour Mills of Nigeria Plc",
+  "qualification_date": null,
+  "action_type": "multiple",
+  "terms": "a bonus of 1 ordinary share for every 10 held and a dividend of N2 per 50 kobo share, for the year ended 31 March 2014",
+  "ratio_new": 1,
+  "ratio_held": 10,
+  "cash_per_share": 2.0,
+  "evidence": "press_report",
+  "sources": [
+   {
+    "url": "https://nairametrics.com/2014/08/06/flour-mills-declares-n2-dividend-and-1-for-10-bonus-issue/",
+    "title": "Flour Mills declares N2 dividend and 1 for 10 bonus issue",
+    "publisher": "Nairametrics",
+    "date": "2014-08-06",
+    "note": "The page gives no qualification or closure date; the terms reproduce the exchange's reference price within 0.2%."
+   }
+  ],
+  "deal_id": null
+ },
+ {
+  "exchange": "ngx",
+  "symbol": "UNITYBNK",
+  "country": "NG",
+  "effective_date": "2015-04-27",
+  "previous_day": "2015-04-10",
+  "prev_close": 0.5,
+  "reference": 4.52,
+  "close": 4.09,
+  "currency": "NGN",
+  "company": "Unity Bank Plc",
+  "qualification_date": "2015-04-10",
+  "action_type": "reconstruction",
+  "terms": "share reconstruction, 1 new share for every 10 held; suspended 13 to 17 April 2015, trading to resume 20 April 2015",
+  "ratio_new": 1,
+  "ratio_held": 10,
+  "cash_per_share": null,
+  "evidence": "press_report",
+  "sources": [
+   {
+    "url": "https://nairametrics.com/2015/04/08/unity-bank-shares-is-placed-on-full-suspension-ahead-of-share-reconstruction",
+    "title": "Unity Bank shares placed on full suspension ahead of share reconstruction",
+    "publisher": "Nairametrics",
+    "date": "2015-04-08",
+    "note": "The page calls 10 April 2015 the qualification date. The first stored price list after the suspension is 27 April."
+   }
+  ],
+  "deal_id": null
+ },
+ {
+  "exchange": "ngx",
+  "symbol": "UBA",
+  "country": "NG",
+  "effective_date": "2019-04-03",
+  "previous_day": "2019-04-02",
+  "prev_close": 7.5,
+  "reference": 6.85,
+  "close": 6.3,
+  "currency": "NGN",
+  "company": "United Bank for Africa Plc",
+  "qualification_date": "2019-04-02",
+  "action_type": "cash_dividend",
+  "terms": "final dividend of N0.65 per 50 kobo share for 2018, paid 23 April 2019 to the register as at close of business on 2 April 2019",
+  "ratio_new": null,
+  "ratio_held": null,
+  "cash_per_share": 0.65,
+  "evidence": "press_report",
+  "sources": [
+   {
+    "url": "https://nairametrics.com/2019/03/15/uba-announces-payment-of-dividend-for-2018-financial-year/",
+    "title": "UBA announces payment of dividend for 2018 financial year",
+    "publisher": "Nairametrics",
+    "date": "2019-03-15",
+    "note": "The reference price is exactly the previous close less the dividend (7.50 less 0.65)."
+   }
+  ],
+  "deal_id": null
+ },
+ {
+  "exchange": "ngx",
+  "symbol": "NEM",
+  "country": "NG",
+  "effective_date": "2020-12-17",
+  "previous_day": "2020-12-16",
+  "prev_close": 2.35,
+  "reference": 1.24,
+  "close": 1.24,
+  "currency": "NGN",
+  "company": "NEM Insurance Plc",
+  "qualification_date": "2020-12-16",
+  "action_type": "bonus",
+  "terms": "9 new shares of 50 kobo for every 10 held; register as at close of business on 16 December 2020",
+  "ratio_new": 9,
+  "ratio_held": 10,
+  "cash_per_share": null,
+  "evidence": "press_report",
+  "sources": [
+   {
+    "url": "https://nairametrics.com/2020/12/11/nem-insurance-plc-distributes-4-7-billion-bonus-shares-worth-n2-36-billion",
+    "title": "NEM Insurance distributes 4.7 billion bonus shares worth N2.36 billion",
+    "publisher": "Nairametrics",
+    "date": "2020-12-11",
+    "note": "The page also reports the register closed 17 to 18 December 2020, which it says it gathered; it does not reconcile the two."
+   }
+  ],
+  "deal_id": null
+ },
+ {
+  "exchange": "ngx",
+  "symbol": "MANSARD",
+  "country": "NG",
+  "effective_date": "2021-09-27",
+  "previous_day": "2021-09-08",
+  "prev_close": 0.83,
+  "reference": 3.32,
+  "close": 2.99,
+  "currency": "NGN",
+  "company": "AXA Mansard Insurance Plc",
+  "qualification_date": null,
+  "action_type": "reconstruction",
+  "terms": "share capital reconstruction: 36,000,000,000 ordinary shares of 50 kobo reduced to 9,000,000,000 ordinary shares of N2.00, listed at N3.32 on 27 September 2021 after a suspension from 9 September 2021",
+  "ratio_new": 1,
+  "ratio_held": 4,
+  "cash_per_share": null,
+  "evidence": "notice",
+  "sources": [
+   {
+    "url": "https://doclib.ngxgroup.com/Listings-site/corporate-disclosure-site/Documents/Completion%20of%20Share%20Capital%20Reconstruction%20-%20AXA%20Mansard%20Insurance%20Plc.pdf",
+    "title": "Completion of Share Capital Reconstruction, AXA Mansard Insurance Plc (NGX market bulletin NGXREG/LRD/MB37/21/09/27)",
+    "publisher": "NGX Regulation Limited",
+    "date": "2021-09-27"
+   }
+  ],
+  "deal_id": null
+ },
+ {
+  "exchange": "ngx",
+  "symbol": "AIICO",
+  "country": "NG",
+  "effective_date": "2021-11-24",
+  "previous_day": "2021-11-23",
+  "prev_close": 1.25,
+  "reference": 0.54,
+  "close": 0.59,
+  "currency": "NGN",
+  "company": "AIICO Insurance Plc",
+  "qualification_date": null,
+  "action_type": "bonus",
+  "terms": "12 bonus shares for every 9 held, for the period ended 30 September 2021; register closed 24 to 29 November 2021",
+  "ratio_new": 12,
+  "ratio_held": 9,
+  "cash_per_share": null,
+  "evidence": "press_report",
+  "sources": [
+   {
+    "url": "https://nairametrics.com/2021/10/27/aiico-insurance-plc-declares-bonus-shares-to-be-issued-to-existing-shareholders/",
+    "title": "AIICO Insurance declares bonus shares to be issued to existing shareholders",
+    "publisher": "Nairametrics",
+    "date": "2021-10-27"
+   }
+  ],
+  "deal_id": null
+ },
+ {
+  "exchange": "ngx",
+  "symbol": "UCAP",
+  "country": "NG",
+  "effective_date": "2024-08-01",
+  "previous_day": "2024-07-31",
+  "prev_close": 31.0,
+  "reference": 10.05,
+  "close": 11.05,
+  "currency": "NGN",
+  "company": "United Capital Plc",
+  "qualification_date": "2024-07-31",
+  "action_type": "multiple",
+  "terms": "interim dividend of N0.90 per 50 kobo share and a bonus of 2 new shares for 1 held; qualification date 31 July 2024, register closed 1 to 7 August 2024",
+  "ratio_new": 2,
+  "ratio_held": 1,
+  "cash_per_share": 0.9,
+  "evidence": "notice",
+  "sources": [
+   {
+    "url": "https://doclib.ngxgroup.com/Financial_NewsDocs/41707_UNITED_CAPITAL_PLC-PROPOSED_INTERIM_DIVIDEND_AND_BONUS_CORPORATE_ACTIONS_JULY_2024.pdf",
+    "title": "United Capital Plc corporate actions announcement, period ended 30 June 2024",
+    "publisher": "United Capital Plc, on the NGX document library"
+   }
+  ],
+  "deal_id": null
+ }
+]

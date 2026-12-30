@@ -22,7 +22,8 @@ S/N BANKING MARKET CAP(Nm) PRICE %CHANGE TRADES VOLUME
 def test_each_page_is_read_by_its_own_header():
     day, rows = na.parse_price_text(TEXT_2014)
     assert day == date(2014, 7, 1)
-    assert rows["7UP"] == {"close": 102.53, "volume": 88590.0, "value": 9077032.7}
+    assert rows["7UP"] == {"close": 102.53, "volume": 88590.0, "value": 9077032.7, "pclose": 93.0}
+    assert rows["ACADEMY"]["pclose"] == 1.71                      # the exchange's own reference price for the day
     assert rows["ACADEMY"]["close"] == 1.71                       # untraded columns shown as '-'
     assert "CONTINSURE" not in rows                                # a row cut short is skipped, not guessed
     day, rows = na.parse_price_text(TEXT_2020)
