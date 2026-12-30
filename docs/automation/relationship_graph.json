@@ -5587,6 +5587,46 @@
     "rise fund": {
       "name": "Rise Fund",
       "kind": "organization"
+    },
+    "brands": {
+      "name": "Brands",
+      "kind": "organization"
+    },
+    "chicken republic parent company": {
+      "name": "Chicken Republic Parent Company",
+      "kind": "organization"
+    },
+    "kfc": {
+      "name": "KFC",
+      "kind": "organization"
+    },
+    "chicken republic": {
+      "name": "Chicken Republic",
+      "kind": "organization"
+    },
+    "seychelles pension fund": {
+      "name": "Seychelles Pension Fund",
+      "kind": "organization"
+    },
+    "nouvobanq": {
+      "name": "Nouvobanq",
+      "kind": "organization"
+    },
+    "amsons and asas move": {
+      "name": "Amsons and ASAS Move",
+      "kind": "organization"
+    },
+    "oryx energies tanzanian businesses": {
+      "name": "Oryx Energies’ Tanzanian Businesses",
+      "kind": "organization"
+    },
+    "approvals": {
+      "name": "Approvals",
+      "kind": "organization"
+    },
+    "ag leventis nigeria": {
+      "name": "AG Leventis Nigeria",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -16094,6 +16134,11 @@
           "title": "Champion Breweries Completes Acquisition of Bullet Brand, Expands Footprint Across 14 African Markets",
           "publisher": "Proshare",
           "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQelJMeUFNX0FzVGMxT3M4UEI3Um9rSTNGWk95NXROVUwxUFU3aGt6a3NZemctejhDLUhiTU9FSFRoa0N3Y3BIYXJReXJzb0VRbDNzQi1SRTJtLS1BS092LUdSTVZ6UnItLXVYSTN6eENJWUZPS19FX2ltOHlmZ0hMVlJYVjM3a05yTC1yWTF2azlBbmR0MERmUVFNY3FiWW5kS2k5eVhzVEt5bTNYUGhMTVpWaTFmYU1NcUgyZElKYkhoa0J4WlZMNWN3Z2t1YXctRmJ3VmlPcFRRUUd0cEpYMC1kTEpSaHBZRFIzWnNvWTk2c0RsR2YxaV9zcU5oM3dpM0xpMEhZbnlPeXpZeDBHZDVKdWdYMWxWUy1HaXE4Tkc4dm5oaXc?oc=5"
+        },
+        {
+          "title": "Champion Breweries Completes Acquisition of Bullet Brand, Expands Footprint Across 14 African Markets",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNUm9aNW5ZaEpmS292WTJCdzQ4ZkdfN21XQWFRLU1aN3IzUzV5Q284QVVNbExjY3JSNThaOTAtRTRBT19OdDcxcGtYcC1BRDZ4ODFpZGRmT0QyWFVYUHVzVXcxNjhIVnNQeGRnUDBkSjN1bVJMUjVVWGVXaUJwcHdLUU5xUWpHa2Nzcm4wTl9DUFJNUUtTVWtfVmdvdXU1VUpnbV93bGJubVFZZUVyWG03TE1tY3NacFFRV3lFY2JwSUxwblZQSHVnTk9KX1hyaExwVksxZ1dBNVJFa2IzT2dlOFlDN0tfWEt5ZU1reUJKU0Yyb183NmhVb1JtY1c1WGpvd29uVGdBbEs5RHlBaENpVlFFUFNJZw?oc=5"
         }
       ]
     },
@@ -16879,6 +16924,11 @@
           "title": "Otedola acquires N43.4 billion shares in First HoldCo",
           "publisher": "Premium Times Nigeria",
           "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOSTZxRUxtWE91ZmNnbklqam02ajMxZ1p2RmJYVG1UTU9QdUNoZnBsOXJTVmRXUjVRRmp3UU1pS0RCd3JmTDJNTnJDVTNDVTVKUVdIdWpBNGxkbkV0b0dtNnVIZElPWEpyc05SUmFCUGVFb2t6REJyTXpkRThFdTFhMEphZmZxZFQtOHR4M1dNMGk3TzZNTWMzNlFxQUNud3FKWWRYeGt0Z1d5ZE9yQ1ZzNHRiR3pMVVItNHMxTEF6d2w4a2c?oc=5"
+        },
+        {
+          "title": "Otedola raises stake in First HoldCo to 16.9% with N15 billion new share acquisition",
+          "publisher": "Premium Times Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSFZmV1U5MVVLVlBVd1NwOV9TV1I4YTRZRnBmRTYwUUlEQ05OUjhiSTJSeVJoSHBDOFJhbHA5NFM5UkRMMy1nSFFHWDI3MC1LMlhFb1RnTFZXQ3Vta2xJSW1RZVY3RjlkbC1HQ1dMOWVfblVmbjFvVDRqaTZiT0dQQzhpYnJDQUt5SjdranRjX0FLNVBlSjNQanlYMlhTSWx2Rl82TzRQYjdXSmJScG9xN0wxVlhnTHAxdVowSUVyVXZBQlk1ckhfWS1rbmc2bE55?oc=5"
         }
       ]
     },
@@ -19918,6 +19968,11 @@
           "title": "Cybersecurity: Maroc Telecom to buy Dataprotect and expand it across its African markets",
           "publisher": "Socialnetlink",
           "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNQnBveDRJck9YUWNOZmMzY19SRmNjZ0xTc0lKb0xEU2lwREpRN0I1RnVHMkswZlpFZlUwczMzaGhEaDByRUw3WkJveTJIR2pFZjJxdllrZVE0QzE0aWhfT1FRVmVZM2JabXBMajJTaHBUdHN6a28yci1pUHkxbWZaWkExaV9xOENjX3JpamJDZFMxMTJ5a1dWeGJpQ25pQQ?oc=5"
+        },
+        {
+          "title": "Maroc Telecom rachète Dataprotect et vise l’Afrique",
+          "publisher": "Afrique IT News",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOanRrcmhILTZsR2RKVFJjbGtFT3NBdEJ0bEZVSjdaZEFFZ1FQTGVvVlFhdUM0a18yRVA0eVVEelFkVVRHM0tua2JFaktvRm1vVTBHcXBEWVItTmt6YWdWZy1DSjRZeGotTnhPaUZITE1RMmt1R0NuSXpZY2NGbm1vX1BzZkxkamloOS1QR25HbEQ?oc=5"
         }
       ]
     },
@@ -21402,7 +21457,77 @@
           "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBrWU1pNEJjT3FiTGNLX1JyUWZ4VW5yWE1oaDlWclJUaXNRMkhhQkd2cjB0NFVrYWdQNGtr?oc=5"
         }
       ]
+    },
+    "a5886768f97aadc2c256": {
+      "id": "a5886768f97aadc2c256",
+      "from": "brands",
+      "to": "chicken republic parent company",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "KFC Owner Yum! Brands to Acquire Controlling Stake in Chicken Republic Parent Company",
+          "publisher": "Business Post Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOWFhNTR3SDlLeHkyT1hMMXpucW5oc2ZNSFJOSHhwRzc0UzBxWlQ2ZUZ2UnRpdFB3LWZZc0ptYnViOHNyazdJQ2xfQjYtUnROR3NNY3FUT21NbTk5VDJSbl8xd1lMa0FEVHNIYVJqYTdybVJsQ2ZmcmdtNUY1cHVKSG91WDlya1dZY1dIV040NWhtVFBSMmN3WEdFbTZKVHQxQzl5VmpUc2czYVdvQzB3SGVnSS1SQ2sxOTA3TEFDb2VzY1U?oc=5"
+        }
+      ]
+    },
+    "0d93950ce43bf0c9fd05": {
+      "id": "0d93950ce43bf0c9fd05",
+      "from": "kfc",
+      "to": "chicken republic",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "Nigerian tycoon Dele Fajemirokun-backed Chicken Republic to be taken over by KFC owner",
+          "publisher": "Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOa2Y5UzR0aXp5UzBKMmlwNVZBRTB6TXZGSEh3YTdubWt4VHNjU0l0RGNqejZWZklyMUJ3TVJXZi1MeGhoUExvb21lMHNGSkROQmE4RXZGb0xsaTJ2aVRzSEl1bnl4ZkRvRHVMbUVvajE0cmhVaDBRbktKZll0dGxMNXpSR3F1OTNJZmJfRVJUcTFIR1JZUmpzRkNQR1FwTGFaLXZlNUJSOS13QXpfREMzejZ0d2VybW9nZGlQTFA0MjFIa2xCdVhnSXlB?oc=5"
+        }
+      ]
+    },
+    "5b61435f413353ed5f88": {
+      "id": "5b61435f413353ed5f88",
+      "from": "seychelles pension fund",
+      "to": "nouvobanq",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "Seychelles Pension Fund set to acquire 22% stake in Nouvobanq by end of January",
+          "publisher": "Seychelles News Agency",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTFVLYmtYUFprbmRwdzFHaWZtVkFCY3h2ZmZnUVozd3hWVkNDZ3BoMDB2Z0dsUkpXVy00QU1Id2JKYld6aGlsNExKVmpodjFFTTFfUFgtQWlUTUlUcV8zVzVCVlRfb2NiUnRwQXJfNFh4SDRwc3NTQ2F2ZW5wR2RlcWw0eFMwdVhFNGhoMTdqVjZVSXkyaWNRWW1WZGNHWmV0YXlpTzVSTXdhdmRJYmZ2cXJCMDRvVDBNbGFBdUVWazhnd2VQSnAzZGtFSWRRRlUtbk5F?oc=5"
+        }
+      ]
+    },
+    "e7f3636e660810869a85": {
+      "id": "e7f3636e660810869a85",
+      "from": "amsons and asas move",
+      "to": "oryx energies tanzanian businesses",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "Amsons and ASAS Move to Acquire Oryx Energies’ Tanzanian Businesses: Legal and Economic Implications",
+          "publisher": "Uchumi360",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8xdGV3THo0eXhvQWt1TWp5QmlRa2d3cGFXbEFUWmZlcGlSM2xyNmFYYjZZRUhEdGJvOTB3Y3MxWW1NdUFTZVo0NEZfckYwWjhuNzhpSlI0Q19wWUZBRnUw?oc=5"
+        }
+      ]
+    },
+    "b363f0f992474e85825c": {
+      "id": "b363f0f992474e85825c",
+      "from": "approvals",
+      "to": "ag leventis nigeria",
+      "type": "acquisition",
+      "first_seen": "2019-09-25",
+      "sources": [
+        {
+          "title": "Boval Seeks Approvals to Buy AG Leventis Nigeria",
+          "publisher": "Business Post Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQT01sRUxEbXQtVlVaSlZONXVJYUpmWUdNMUxUUFM5cmwzb0gzdmhWTktxV1FCVkdyczRoeVVkRUtUQWdpSHV4clZLV2ZOendwOVZnUGxpaUdib2xTc0pxOTBORjdHNW5mVjJZZDNnWXdWWkc3bXliZkNCZU1QM0pweFI4RFZBRllp?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-29T21:30:17.708432+00:00"
+  "updated_at": "2026-12-30T12:14:09.287736+00:00"
 }
