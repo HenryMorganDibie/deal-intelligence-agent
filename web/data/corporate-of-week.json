@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:29:24.974803+00:00",
+  "updated_at": "2026-12-30T23:44:52.604474+00:00",
   "current": {
     "company": "Maroc Telecom",
     "company_url": "/companies?name=Maroc%20Telecom",
@@ -32,7 +32,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-12-23",
     "period_end": "2026-12-29",
-    "selected_at": "2026-12-30T15:29:24.970969+00:00",
+    "selected_at": "2026-12-30T23:44:52.600979+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -66,7 +66,41 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-23",
         "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T15:29:24.970969+00:00",
+        "selected_at": "2026-12-30T23:44:52.600979+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Caledonia",
+        "company_url": "/companies?name=Caledonia",
+        "headline": "Caledonia chairman John Kelly to step down",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "ZW",
+        "sector": null,
+        "announced": "2026-12-29",
+        "score": 53.0,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "NewsDay Zimbabwe",
+            "title": "Caledonia chairman John Kelly to step down",
+            "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9YUjdYQ3RHY052MHhwbDZIYjZHRk92dUJUWVJoa1pTM1pnX0lrM0d4SjdUd0RYYk1WMHVmWXNBekFWcy11VWRZOU5CcWF2VVFucU5WQlk1SU9qb0JldVd0emlybHdweHBRRmVjaFE3WkJReV9qSVlSbXFqc3J5S3M?oc=5",
+            "date": "2026-12-29",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-23",
+        "period_end": "2026-12-29",
+        "selected_at": "2026-12-30T23:44:52.600979+00:00",
         "selection_version": 6
       },
       {
@@ -100,7 +134,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-23",
         "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T15:29:24.970969+00:00",
+        "selected_at": "2026-12-30T23:44:52.600979+00:00",
         "selection_version": 6
       },
       {
@@ -134,7 +168,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-23",
         "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T15:29:24.970969+00:00",
+        "selected_at": "2026-12-30T23:44:52.600979+00:00",
         "selection_version": 6
       },
       {
@@ -168,45 +202,20 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-23",
         "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T15:29:24.970969+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Kenya Mortgage Refinance Company",
-        "company_url": "/companies?name=Kenya%20Mortgage%20Refinance%20Company",
-        "headline": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
-        "deal_type": "earnings_surprise",
-        "amount_usd": null,
-        "country": "KE",
-        "sector": "real_estate",
-        "announced": "2026-12-27",
-        "score": 49.54,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.88",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Business Today Kenya",
-            "title": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
-            "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbkNCRHJhMHZ5X1RNekxGZ19aSUp4czg4dnV1UXY4dDRtVkx4S3dNMEZiTG11TGxGN0c4QnI0TnN2NHI5MDNlNGhRQjdFV0ZDbldXWmFyZjdKZ0U2Nk9OeFpXR0ltbU1XcXJ0MG1Xb1l2c2w5M0FZYnNFOU9KSS1WbzZOTWF4dzlRNWRsb2Qzdzd0QUpublFTb2FSb29lWnNs?oc=5",
-            "date": "2026-12-27",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-23",
-        "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T15:29:24.970969+00:00",
+        "selected_at": "2026-12-30T23:44:52.600979+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
+      {
+        "company": "Kenya Mortgage Refinance Company",
+        "score": 49.54,
+        "reasons": [
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.88",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
       {
         "company": "MTN",
         "score": 56.41,
@@ -222,15 +231,6 @@
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "OCP",
-        "score": 46.69,
-        "reasons": [
-          "Corporate signal: debt restructuring",
-          "Event rule confidence: 0.72",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -14863,7 +14863,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-12-23",
       "period_end": "2026-12-29",
-      "selected_at": "2026-12-30T15:29:24.970969+00:00",
+      "selected_at": "2026-12-30T23:44:52.600979+00:00",
       "selection_version": 6,
       "companies": [
         {
@@ -14897,7 +14897,41 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-23",
           "period_end": "2026-12-29",
-          "selected_at": "2026-12-30T15:29:24.970969+00:00",
+          "selected_at": "2026-12-30T23:44:52.600979+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Caledonia",
+          "company_url": "/companies?name=Caledonia",
+          "headline": "Caledonia chairman John Kelly to step down",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZW",
+          "sector": null,
+          "announced": "2026-12-29",
+          "score": 53.0,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "NewsDay Zimbabwe",
+              "title": "Caledonia chairman John Kelly to step down",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9YUjdYQ3RHY052MHhwbDZIYjZHRk92dUJUWVJoa1pTM1pnX0lrM0d4SjdUd0RYYk1WMHVmWXNBekFWcy11VWRZOU5CcWF2VVFucU5WQlk1SU9qb0JldVd0emlybHdweHBRRmVjaFE3WkJReV9qSVlSbXFqc3J5S3M?oc=5",
+              "date": "2026-12-29",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-23",
+          "period_end": "2026-12-29",
+          "selected_at": "2026-12-30T23:44:52.600979+00:00",
           "selection_version": 6
         },
         {
@@ -14931,7 +14965,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-23",
           "period_end": "2026-12-29",
-          "selected_at": "2026-12-30T15:29:24.970969+00:00",
+          "selected_at": "2026-12-30T23:44:52.600979+00:00",
           "selection_version": 6
         },
         {
@@ -14965,7 +14999,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-23",
           "period_end": "2026-12-29",
-          "selected_at": "2026-12-30T15:29:24.970969+00:00",
+          "selected_at": "2026-12-30T23:44:52.600979+00:00",
           "selection_version": 6
         },
         {
@@ -14999,45 +15033,20 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-23",
           "period_end": "2026-12-29",
-          "selected_at": "2026-12-30T15:29:24.970969+00:00",
-          "selection_version": 6
-        },
-        {
-          "company": "Kenya Mortgage Refinance Company",
-          "company_url": "/companies?name=Kenya%20Mortgage%20Refinance%20Company",
-          "headline": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
-          "deal_type": "earnings_surprise",
-          "amount_usd": null,
-          "country": "KE",
-          "sector": "real_estate",
-          "announced": "2026-12-27",
-          "score": 49.54,
-          "independent_stories": 1,
-          "transaction_records": 0,
-          "related_events": 1,
-          "reasons": [
-            "Corporate signal: earnings surprise",
-            "Event rule confidence: 0.88",
-            "1 distinct source-linked corporate event(s) found in the period",
-            "Selected from corporate-event monitoring, not the transaction headline feed"
-          ],
-          "sources": [
-            {
-              "publisher": "Business Today Kenya",
-              "title": "Kenya Mortgage Refinance Company Explains Reason Behind Profit Warning",
-              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbkNCRHJhMHZ5X1RNekxGZ19aSUp4czg4dnV1UXY4dDRtVkx4S3dNMEZiTG11TGxGN0c4QnI0TnN2NHI5MDNlNGhRQjdFV0ZDbldXWmFyZjdKZ0U2Nk9OeFpXR0ltbU1XcXJ0MG1Xb1l2c2w5M0FZYnNFOU9KSS1WbzZOTWF4dzlRNWRsb2Qzdzd0QUpublFTb2FSb29lWnNs?oc=5",
-              "date": "2026-12-27",
-              "kind": "corporate_event"
-            }
-          ],
-          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-          "period_start": "2026-12-23",
-          "period_end": "2026-12-29",
-          "selected_at": "2026-12-30T15:29:24.970969+00:00",
+          "selected_at": "2026-12-30T23:44:52.600979+00:00",
           "selection_version": 6
         }
       ],
       "runner_ups": [
+        {
+          "company": "Kenya Mortgage Refinance Company",
+          "score": 49.54,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
         {
           "company": "MTN",
           "score": 56.41,
@@ -15053,15 +15062,6 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.75",
-            "1 distinct source-linked corporate event(s) found in the period"
-          ]
-        },
-        {
-          "company": "OCP",
-          "score": 46.69,
-          "reasons": [
-            "Corporate signal: debt restructuring",
-            "Event rule confidence: 0.72",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
