@@ -31,7 +31,15 @@ export const TOTALS = {
   "belowHalf": 8,
   "underHalfPercent": 36,
   "medianDropPct": 3.57,
-  "sourcedFound": 6
+  "sourcedFound": 6,
+  "noReferenceColumn": 76,
+  "emptyEquityTable": 1,
+  "bracketDays": 45,
+  "bracketFigures": 77,
+  "bracketMatched": 0,
+  "impliedCandidates": 693,
+  "impliedFalls": 352,
+  "impliedRises": 341
 } as const;
 
 export type YearFacts = {

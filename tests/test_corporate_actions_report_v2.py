@@ -59,3 +59,12 @@ def test_no_dash_in_the_frozen_text():
     for name in ("corporate-actions-v2-data.ts",):
         assert "\u2014" not in (ROOT / "web" / "lib" / name).read_text()
         assert "\u2013" not in (ROOT / "web" / "lib" / name).read_text()
+
+
+def test_the_unreadable_list_check_covers_exactly_the_days_the_scan_could_not_read():
+    check = json.loads((ROOT / "seed" / "ngx_unreadable_lists_check.json").read_text())
+    snap = json.loads(SNAP.read_text())
+    scan_days = {d for y in snap["years"].values() for d in y["unreadableDays"]}
+    assert set(check["days"]) == scan_days
+    assert set(check["days"].values()) <= {"no_reference_column", "empty_equity_table"}
+    assert check["bracketCheck"]["matchedKnownReference"] == 0

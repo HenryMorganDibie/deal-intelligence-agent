@@ -32,6 +32,7 @@ from src.engines import corporate_actions as ca  # noqa: E402
 REPORT_DATE = "31 December 2026"
 SNAPSHOT = ROOT / "seed" / "ngx_scan_2014_2026.json"
 SEED = ROOT / "seed" / "ngx_corporate_actions_seed.json"
+CHECK = ROOT / "seed" / "ngx_unreadable_lists_check.json"
 OUT_TS = ROOT / "web" / "lib" / "corporate-actions-v2-data.ts"
 OUT_ROWS = ROOT / "web" / "public" / "reports" / "ngx-corporate-actions-2026-v2.csv"
 OUT_DAYS = ROOT / "web" / "public" / "reports" / "ngx-corporate-actions-2026-v2-set-aside-days.csv"
@@ -87,6 +88,8 @@ def build() -> None:
     snap = json.loads(SNAPSHOT.read_text())
     seed = [ca.from_row(r) for r in json.loads(SEED.read_text())]
     seeded = {(a.exchange, a.symbol, a.effective_date) for a in seed}
+    unread = json.loads(CHECK.read_text())
+    assert set(unread["days"]) == {d for y in snap["years"].values() for d in y["unreadableDays"]}, "check file and scan disagree"
     scan_all = [ca.from_row(r) for r in snap["rows"]]
     also_sourced = [a for a in scan_all if (a.exchange, a.symbol, a.effective_date) in seeded]
     scan = [a for a in scan_all if (a.exchange, a.symbol, a.effective_date) not in seeded]
@@ -168,6 +171,15 @@ def build() -> None:
                else f"the scan did not surface it; the previous close we hold is {back} days before the ex-day")
         missed.append({"symbol": a.symbol, "effective": a.effective_date.isoformat(), "why": why})
     totals["sourcedFound"] = len(seed) - len(missed)
+    layouts = Counter(unread["days"].values())
+    totals["noReferenceColumn"] = layouts["no_reference_column"]
+    totals["emptyEquityTable"] = layouts["empty_equity_table"]
+    totals["bracketDays"] = unread["bracketCheck"]["daysChecked"]
+    totals["bracketFigures"] = unread["bracketCheck"]["bracketedFigures"]
+    totals["bracketMatched"] = unread["bracketCheck"]["matchedKnownReference"]
+    totals["impliedCandidates"] = unread["impliedCheck"]["candidates"]
+    totals["impliedFalls"] = unread["impliedCheck"]["falls"]
+    totals["impliedRises"] = unread["impliedCheck"]["rises"]
     out = {"totals": totals, "years": years, "bands": bands, "months": months, "top": top, "largest": largest,
            "crowded": crowded_out, "held": held_out, "missed": missed}
     check_text(out)
@@ -220,7 +232,9 @@ def build() -> None:
             w.writerow([d.isoformat(), "10 or more shares re-priced on one day: list missing or mislabelled", n])
         for y in YEARS:
             for d in snap["years"][str(y)]["unreadableDays"]:
-                w.writerow([d, "price list could not be read in full in this review", ""])
+                why = ("the file holds a price and a percent change but no previous close column, so the reference price cannot be read"
+                       if unread["days"][d] == "no_reference_column" else "the equity table in the file is empty")
+                w.writerow([d, f"price list could not be read: {why}", ""])
     print(f"wrote {OUT_TS.relative_to(ROOT)}, {OUT_ROWS.name}, {OUT_DAYS.name}")
     print(json.dumps(totals))
 
