@@ -1,15 +1,25 @@
 import type { ReactNode } from "react";
 import { PublicPage } from "../PublicPage";
 import { Container } from "../primitives";
-import { PROMISE_EVIDENCE, PROMISE_SOURCES } from "../../lib/nigeria-2027-promises-data";
+import {
+  NAMED_FINANCINGS,
+  PROMISE_ROWS,
+  PROMISE_SOURCES,
+  TICKETS,
+  type PromiseRow,
+  type Ticket,
+} from "../../lib/nigeria-2027-promises-data";
 
 export const REPORT_TITLE = "Nigeria 2027: Promises, Price Tags & Proof";
 export const REPORT_DESCRIPTION =
-  "A first evidence audit of specific economic commitments reported in one 2027 presidential manifesto, with the source trail, disclosed costing and funding details, and limits made explicit.";
+  "What each reviewed 2027 presidential ticket says about the cost and funding of its economic commitments, in the same fields for every ticket, with the source trail and the limits made explicit.";
 
-const csvPath = "/reports/nigeria-2027-economic-promises-v0.1.csv";
-const inecUrl = PROMISE_SOURCES.find((s) => s.id === "inec")!.url;
-const tvcUrl = PROMISE_SOURCES.find((s) => s.id === "tvc")!.url;
+const csvPath = "/reports/nigeria-2027-economic-promises-v1.csv";
+const NAMED_TICKETS = 18;
+const reviewed = TICKETS.filter((t) => t.grade !== "No document found");
+const official = TICKETS.filter((t) => t.grade === "Official document");
+const press = TICKETS.filter((t) => t.grade === "Press account only");
+const costStated = PROMISE_ROWS.filter((r) => r.costStated);
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -29,29 +39,101 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
-function Register() {
+function sourceLinks(ticket: Ticket) {
+  return ticket.sourceIds.map((id) => PROMISE_SOURCES.find((s) => s.id === id)).filter(Boolean);
+}
+
+function TicketCoverage() {
   return (
     <div className="overflow-x-auto rounded-xl border hairline">
-      <table className="w-full min-w-[1050px] border-collapse text-left text-sm">
+      <table className="w-full min-w-[760px] border-collapse text-left text-sm">
         <thead>
           <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
-            {["ID", "Area", "Reported commitment", "Cost in source reviewed", "Funding in source reviewed", "What remains unknown"].map((heading) => (
-              <th key={heading} className="px-4 py-3 font-medium">{heading}</th>
+            {["Party", "Ticket", "Source reviewed", "What was and was not read"].map((h) => (
+              <th key={h} className="px-4 py-3 font-medium">{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {PROMISE_EVIDENCE.map((row, index) => (
-            <tr key={row.id} className={index < PROMISE_EVIDENCE.length - 1 ? "border-b hairline" : ""}>
-              <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{row.id}</td>
-              <td className="px-4 py-3">{row.area}</td>
-              <td className="max-w-72 px-4 py-3">
-                <p className="font-medium text-[color:var(--text)]">{row.commitment}</p>
-                <p className="mt-1 text-xs leading-5">{row.specifics}</p>
-              </td>
-              <td className="max-w-64 px-4 py-3 text-xs leading-5">{row.disclosedCost}</td>
-              <td className="max-w-64 px-4 py-3 text-xs leading-5">{row.disclosedFunding}</td>
-              <td className="max-w-72 px-4 py-3 text-xs leading-5">{row.evidenceLimit}</td>
+          {[...TICKETS]
+            .sort((a, b) => a.party.localeCompare(b.party))
+            .map((t, i, arr) => (
+              <tr key={t.id} className={i < arr.length - 1 ? "border-b hairline align-top" : "align-top"}>
+                <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{t.party}</td>
+                <td className="px-4 py-3">{t.names}</td>
+                <td className="px-4 py-3">{t.grade}</td>
+                <td className="px-4 py-3 text-xs leading-5">{t.note}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Register({ ticket, rows }: { ticket: Ticket; rows: PromiseRow[] }) {
+  const links = sourceLinks(ticket);
+  return (
+    <div className="space-y-3">
+      <h3 className="text-base font-medium text-[color:var(--text)]">
+        {ticket.party}: {ticket.names}
+        <span className="ml-2 text-xs font-normal text-[color:var(--dim)]">{ticket.grade}</span>
+      </h3>
+      <p className="text-xs leading-5">
+        {links.map((s, i) => (
+          <span key={s!.id}>
+            {i > 0 ? " and " : "Source: "}
+            <a className="text-verified hover:underline" href={s!.url} target="_blank" rel="noopener noreferrer">{s!.publisher}</a>
+          </span>
+        ))}
+      </p>
+      <div className="overflow-x-auto rounded-xl border hairline">
+        <table className="w-full min-w-[1150px] border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
+              {["ID", "Area", "Commitment as reported", "Page", "Baseline stated", "Cost stated", "Funding stated", "What remains unknown"].map((h) => (
+                <th key={h} className="px-3 py-3 font-medium">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => (
+              <tr key={row.id} className={i < rows.length - 1 ? "border-b hairline align-top" : "align-top"}>
+                <td className="whitespace-nowrap px-3 py-3 font-mono text-xs">{row.id}</td>
+                <td className="px-3 py-3 text-xs leading-5">{row.area}</td>
+                <td className="max-w-72 px-3 py-3 text-xs leading-5 text-[color:var(--text)]">{row.commitment}</td>
+                <td className="whitespace-nowrap px-3 py-3 text-xs">{row.page}</td>
+                <td className="max-w-48 px-3 py-3 text-xs leading-5">{row.baseline}</td>
+                <td className="max-w-56 px-3 py-3 text-xs leading-5">{row.cost}</td>
+                <td className="max-w-56 px-3 py-3 text-xs leading-5">{row.funding}</td>
+                <td className="max-w-64 px-3 py-3 text-xs leading-5">{row.unknown}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function Financings() {
+  return (
+    <div className="overflow-x-auto rounded-xl border hairline">
+      <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
+            {["Item", "Amount named", "What the document says", "Page"].map((h) => (
+              <th key={h} className="px-4 py-3 font-medium">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {NAMED_FINANCINGS.map((f, i) => (
+            <tr key={f.item} className={i < NAMED_FINANCINGS.length - 1 ? "border-b hairline align-top" : "align-top"}>
+              <td className="px-4 py-3">{f.item}</td>
+              <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{f.amount}</td>
+              <td className="px-4 py-3 text-xs leading-5">{f.detail}</td>
+              <td className="whitespace-nowrap px-4 py-3 text-xs">{f.page}</td>
             </tr>
           ))}
         </tbody>
@@ -61,131 +143,127 @@ function Register() {
 }
 
 export function Nigeria2027PromisesReport() {
+  const byTicket = (id: string) => PROMISE_ROWS.filter((r) => r.ticketId === id);
+  const order = ["APC", "APM", "ADC", "NDC", "AAC"];
+  const sorted = order
+    .map((id) => TICKETS.find((t) => t.id === id)!)
+    .sort((a, b) => a.party.localeCompare(b.party));
+
   return (
     <PublicPage>
       <Container className="max-w-4xl pb-24 pt-16 sm:pt-24">
         <div role="note" className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-5 text-sm leading-6">
-          <b className="text-[color:var(--text)]">Working draft — not cleared for publication.</b>{" "}
-          This first case study reviews one reported manifesto and is not a comparison of the presidential field.
-          It is being built for a planned first-week-of-January release. The evidence cut-off and candidate coverage
-          must be refreshed before publication.
+          <b className="text-[color:var(--text)]">Version 1 draft, not cleared for publication.</b>{" "}
+          The register is complete for the sources listed. The party documents for the ADC and NDC tickets were not
+          obtained and must be added, or the limits re-read, before release.
         </div>
 
-        <p className="eyebrow mt-10">Deal Intelligence research · Nigeria · Version 0.1</p>
+        <p className="eyebrow mt-10">Deal Intelligence research · Nigeria · Version 1 draft</p>
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <p className="lede mt-4 max-w-3xl">
-          A first evidence audit of economic commitments in the 2027 campaign: what is specific, what is costed,
-          and what the public record reviewed so far does not establish.
+          Campaign promises are easy to repeat and hard to price. This report records, in the same fields for every
+          ticket reviewed, what each source says about baseline, cost and funding, and what it leaves unstated.
         </p>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>20 December 2026</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Evidence reviewed through</dt><dd>20 December 2026</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Coverage</dt><dd>One secondary review of one presidential ticket&apos;s manifesto</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Working draft; not a full-field comparison</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>31 December 2026</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Evidence reviewed through</dt><dd>31 December 2026</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Election</dt><dd>16 January 2027 (presidential)</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Draft; no scores or rankings</dd></div>
         </dl>
         <p className="mt-6 print:hidden">
-          <a className="btn" href={csvPath} download>Download the five-claim evidence register (CSV)</a>
-        </p>
-        <p className="mt-2 text-xs text-[color:var(--dim)]">
-          The register records what the cited article reports and separates it from information the article does not establish.
+          <a className="btn" href={csvPath} download>Download the full register (CSV)</a>
         </p>
 
-        <p className="lede mt-8 max-w-3xl">
-          The first case study is the African Action Congress (AAC) manifesto attributed to presidential candidate
-          Omoyele Sowore. TVC News reports five relevant commitments: a ₦500,000 monthly minimum wage, restored
-          petrol subsidy, round-the-clock electricity, one million homes, and a nationwide employment programme.
-          The article also describes broad revenue and spending measures, but no quantified amount allocated to
-          these individual pledges.
-        </p>
-        <p className="mt-4 max-w-3xl text-sm leading-6 text-[color:var(--muted)]">
-          That is a traceability finding, not a verdict on feasibility. The underlying manifesto was not independently
-          reviewed for this version, and one ticket&apos;s reported programme cannot represent the field. The article says
-          the party intends to publish its budget assumptions and affordability projections; that transparency
-          commitment is concrete, but the reviewed article does not provide those assumptions.
-        </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat value="18" label="Named presidential tickets in the INEC list reviewed; one separate row is blank and marked Court Order" />
-          <Stat value="1" label="Ticket with a detailed, readable manifesto review included in this first case study" />
-          <Stat value="5" label="Economic commitment clusters captured in the register" />
+          <Stat value={`${reviewed.length} of ${NAMED_TICKETS}`} label="Named presidential tickets reviewed; the other tickets were not reviewed and no conclusion is drawn about them" />
+          <Stat value={`${official.length} + ${press.length}`} label="Tickets read from the party's own document, plus tickets described only by press accounts" />
+          <Stat value={String(PROMISE_ROWS.length)} label="Commitments recorded, each in the same fields" />
           <Stat value="0" label="Candidate scores, rankings or election forecasts" />
         </div>
 
-        <Part id="question" title="The question: can a voter follow a promise to its price tag?">
+        <Part id="rule" title="The rule used for every ticket">
           <p>
-            Campaign promises are easy to repeat and hard to compare. A useful comparison needs more than a slogan:
-            it needs the action, target, responsible institution, timetable, cost basis and a funding route that can
-            be checked. This first version tests those fields against one publicly reviewed account of a candidate
-            manifesto. It does not claim that the article is the full manifesto or that the selected ticket is
-            representative.
+            Each commitment is recorded with the same fields: what was promised, where it appears, the baseline it
+            starts from, any cost stated, any funding stated, and what remains unknown. A detail that is absent is
+            recorded as not stated in the source reviewed. That is not proof that no plan exists, and it is not a
+            judgement of whether a commitment is good policy.
           </p>
           <p>
-            The comparison rule is deliberately nonpartisan: an omitted detail is “not stated in the source reviewed,”
-            not proof that no plan exists. A funding source named at manifesto level is not treated as funding for a
-            specific pledge unless the source makes that connection.
+            A funding route named for a whole programme is not treated as funding for a specific pledge unless the
+            source makes that connection. A capitalisation target is not treated as a cost.
           </p>
         </Part>
 
-        <Part id="findings" title="What the reported commitments specify — and leave open">
-          <Register />
+        <Part id="coverage" title="Who is covered, and from what source">
+          <TicketCoverage />
           <p>
-            Two claims have measurable headline values: ₦500,000 per month and one million homes. A number is not
-            a costing. The article does not provide the underlying population or beneficiary count, unit costs,
-            annual delivery schedule, or budget envelope needed to translate either target into a fiscal estimate.
-          </p>
-          <p>
-            The electricity pledge describes infrastructure types but supplies no coverage baseline, megawatt or
-            reliability target, staged timetable or project financing total in the article. The subsidy pledge
-            includes audit and disclosure ideas, but no expenditure ceiling, price assumptions or beneficiary
-            incidence analysis. These are precisely the details a later evidence review should seek in the original
-            manifesto and supporting documents.
+            Where the party&apos;s own document was read, rows cite its page numbers. Where only press accounts were
+            available, rows describe the article, in the article&apos;s wording, and cannot be taken as the
+            manifesto&apos;s own text. The INEC list names {NAMED_TICKETS} tickets; the remaining {NAMED_TICKETS - TICKETS.length}
+            {" "}were not reviewed.
           </p>
         </Part>
 
-        <Part id="funding" title="Funding: a route is named, not a funded plan">
+        <Part id="registers" title="The registers, in alphabetical order by party">
+          <div className="space-y-10">
+            {sorted.map((ticket) => (
+              <Register key={ticket.id} ticket={ticket} rows={byTicket(ticket.id)} />
+            ))}
+          </div>
+        </Part>
+
+        <Part id="funding" title="What the two party documents say about funding in general">
           <p>
-            TVC reports that the manifesto proposes recovering outstanding government revenue, tackling oil theft
-            and illegal mining, reducing unnecessary public spending, reviewing tax exemptions and introducing
-            progressive taxation. It also reports a commitment to publish budget assumptions and affordability
-            projections, with independent monitoring of recovered funds.
+            Both party documents read state a general funding principle rather than a costed plan. The APC document says
+            commitments are to be funded first from what is already lost, so that progress rests less on new taxes and
+            new borrowing, and that each commitment will carry a cost in a public delivery tracker (APC-16). The APM
+            document says the first task is to redirect existing expenditure and that every major commitment will state
+            whether it is funded by reprioritised expenditure, ordinary revenue, borrowing, a time bound fiscal credit
+            or private investment (APM-11).
           </p>
           <p>
-            Those are proposed revenue and governance measures, not quantified proceeds. The reviewed article does
-            not show an estimate, collection timetable, legal authority, administrative cost, or allocation connecting
-            these measures to the five registered commitments. This report therefore does not add the measures up,
-            assume they would yield a particular amount, or describe the promises as funded.
-          </p>
-          <p>
-            As broad context only, World Bank World Development Indicators report Nigeria&apos;s 2025 annual CPI inflation
-            at 23.0% and real GDP growth at 4.0% (dataset updated 16 December 2026). These are lagging annual
-            observations, not current prices, campaign baselines or 2027 forecasts. They show why cost-of-living
-            pledges and growth targets need clearly dated baselines and measurable endpoints.
+            In both, the amounts are deferred to a document published after the election. This report therefore cannot
+            say what either programme would cost in total, and it does not estimate one.
           </p>
         </Part>
 
-        <Part id="scope" title="Who is covered — and who is not">
+        <Part id="findings" title="What the register shows in aggregate">
           <p>
-            INEC&apos;s 31 October 2026 updated presidential candidate list contains 18 named tickets; it also contains
-            one additional row marked “Court Order” without a named ticket. The list is the population reference for
-            the planned full-field review, not evidence that every ticket has been assessed here.
+            Across the {PROMISE_ROWS.length} commitments recorded, {costStated.length} states a programme cost in the
+            source reviewed: the US$1 billion HOPE-SP programme in the APC document (APC-03). Several rows give a
+            target without a baseline, and several give a baseline that the document says will be published later. Where
+            a document defers its baseline or costing to a later publication, the row says so.
           </p>
           <p>
-            This draft covers only the AAC ticket because the research located and reviewed a detailed, accessible
-            manifesto account for it. It makes no claim that AAC is the only ticket with a manifesto, that other
-            tickets lack economic commitments, or that its commitments are more or less detailed than those of any
-            other candidate. The full-field comparison is not complete and must be completed before this report is
-            presented as comparative research.
+            This count describes the sources reviewed, which differ in kind: two are party documents and three are press
+            accounts that would not be expected to carry every figure. It must not be read as a comparison of
+            candidates, and the report offers none.
           </p>
+          <p>
+            One internal inconsistency was found and is recorded as written: the APM document caps its initial value
+            chain groups at five in the text (page 19) and at four in its year one delivery table (page 25). One
+            reporting conflict is also recorded: two accounts of the ADC launch differ on whether the oil subsidy
+            would be removed or reintroduced (ADC-08).
+          </p>
+        </Part>
+
+        <Part id="financings" title="Financings the APC document names as part of its record">
+          <p>
+            The APC document reports the transactions below as part of its record in office. They are party claims
+            and have not been verified here. Each needs a primary source, such as the lender, issuer or ministry,
+            before it can appear as a deal record on the platform.
+          </p>
+          <Financings />
         </Part>
 
         <Part id="method" title="Method, source status and limitations">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">Source cut-off.</b> Sources checked through 20 December 2026. A final edition needs a new, declared cut-off in January.</li>
-            <li><b className="text-[color:var(--text)]">Candidate population.</b> The official INEC list is used for the population count and ticket identity; campaign claims are not inferred from the election-news tagging database.</li>
-            <li><b className="text-[color:var(--text)]">Secondary source.</b> The claim-level register is based on TVC News&apos; review of the AAC manifesto, not an original manifesto PDF. Until the original is retrieved and checked, wording and omissions describe that article only.</li>
-            <li><b className="text-[color:var(--text)]">Evidence language.</b> “Not stated” means not stated in the cited article; it does not mean absent from the source manifesto or from other materials.</li>
-            <li><b className="text-[color:var(--text)]">Macro context.</b> World Bank 2025 annual observations are dated, lagging context. No causal link to a campaign promise is inferred.</li>
-            <li><b className="text-[color:var(--text)]">Not assessed.</b> Legal authority, implementation capacity, independent costing, distributional impacts, and the relationship between the manifesto&apos;s general funding proposals and individual pledges remain unassessed.</li>
-            <li><b className="text-[color:var(--text)]">No score or forecast.</b> This report does not rank candidates, judge policy desirability or predict election results.</li>
+            <li><b className="text-[color:var(--text)]">Source cut-off.</b> Sources checked through 31 December 2026.</li>
+            <li><b className="text-[color:var(--text)]">Party documents.</b> The APC PDF is a text document. The APM PDF is a scan; its text was produced by OCR, and each figure quoted in the register was checked against the page image.</li>
+            <li><b className="text-[color:var(--text)]">Press accounts.</b> For ADC, NDC and AAC the register records what an article reports. Quoted detail is limited to what the article states.</li>
+            <li><b className="text-[color:var(--text)]">Not assessed.</b> Feasibility, legal authority, implementation capacity, independent costing and distributional effects.</li>
+            <li><b className="text-[color:var(--text)]">No score or forecast.</b> The report does not rank candidates, judge policy desirability or predict results.</li>
+            <li><b className="text-[color:var(--text)]">Corrections.</b> If a ticket believes a row misstates its document, the row will be checked against the document and corrected.</li>
           </ul>
         </Part>
 
@@ -201,19 +279,15 @@ export function Nigeria2027PromisesReport() {
             ))}
           </ol>
           <p className="text-xs text-[color:var(--dim)]">
-            Official election dates are published on the <a className="text-verified hover:underline" href="https://www.inecnigeria.org/elections/calendar" target="_blank" rel="noopener noreferrer">INEC election calendar</a>.
-            The calendar lists 16 January 2027 for presidential/National Assembly elections and 6 February 2027 for governorship/state assembly elections; recheck it before publication.
+            Official election dates are published on the{" "}
+            <a className="text-verified hover:underline" href="https://www.inecnigeria.org/elections/calendar" target="_blank" rel="noopener noreferrer">INEC election calendar</a>.
           </p>
         </Part>
 
         <section className="border-t hairline pt-8">
           <p className="text-xs leading-5 text-[color:var(--dim)]">
-            Draft citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 0.1, working draft prepared 20 December 2026.
-            {" "}Not for publication as a full-field comparison.
-            {" "}
-            <a className="text-verified hover:underline" href={tvcUrl} target="_blank" rel="noopener noreferrer">TVC News source reviewed</a>
-            {" · "}
-            <a className="text-verified hover:underline" href={inecUrl} target="_blank" rel="noopener noreferrer">INEC candidate list</a>.
+            Draft citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1 draft, prepared 31 December 2026.
+            Not for publication until approved.
           </p>
         </section>
       </Container>
