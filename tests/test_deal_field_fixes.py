@@ -173,3 +173,40 @@ def test_a_cross_listing_plan_is_not_completed():
 def test_a_valuation_cleared_from_the_amount_is_not_restored_from_the_headline():
     d = _deal("equity_funding", "Charikaty", "Charikaty Raises Pre-Seed Funding at €3 Million Valuation", amount_usd=None)
     assert "amount" not in (deals.reclassify(d) or {}) or deals.reclassify(d)["amount"] is None
+
+
+def _reviewed(**kw):
+    return {**_deal("debt_financing", "Drive Finance", "Drive Finance raises EGP 1.5bn through bond issuance to fund expansion",
+                    "Drive Finance", investors=["Drive Finance"]), "reviewed_on": "2026-11-11", **kw}
+
+
+def test_a_reviewed_record_still_loses_its_borrower_as_buyer():
+    fix = deals.reviewed_field_fixes(_reviewed())
+    assert fix["buyer"] is None and fix["investors"] == []
+
+
+def test_a_field_the_review_touched_is_left_alone():
+    d = _reviewed(review_previous={"buyer": "Somebody"})
+    assert "buyer" not in deals.reviewed_field_fixes(d)
+
+
+def test_a_record_the_owner_corrected_by_hand_is_never_changed():
+    assert deals.reviewed_field_fixes(_reviewed(reviewed_by="owner")) == {}
+
+
+def test_a_reviewed_plan_is_not_completed_unless_the_review_set_the_stage():
+    d = _deal("ipo", "Dangote Refinery", "Nigeria's Dangote Refinery Aims to Raise $5B With October Listing", reviewed_on="2026-10-27")
+    assert deals.reviewed_field_fixes(d)["stage"] == "announced"
+    assert "stage" not in deals.reviewed_field_fixes({**d, "review_previous": {"stage": "completed"}})
+
+
+def test_a_reviewed_amount_is_only_cleared_never_restored():
+    d = _deal("equity_funding", "Acme", "Acme raises $5M seed", reviewed_on="2026-11-01", amount=None, amount_usd=None)
+    assert deals.reviewed_field_fixes(d) == {}
+
+
+def test_the_ingest_pass_applies_them_to_stored_reviewed_records():
+    from src import hosted_market as hm
+    d = {**_reviewed(), "id": "a" * 16, "countries": ["EG"], "country": "EG", "sector": "banking"}
+    out = hm._reclassify_stored({d["id"]: d}, {d["id"]: d})
+    assert out[d["id"]]["buyer"] is None and out[d["id"]]["reviewed_on"] == "2026-11-11"

@@ -1238,6 +1238,25 @@ def field_fixes(deal: dict) -> dict:
     return fix
 
 
+_REVIEWED_MECHANICAL = ("buyer", "investors", "stage")
+_REVIEWED_AMOUNTS = ("amount", "amount_usd", "implied_valuation_usd")
+
+
+def reviewed_field_fixes(deal: dict) -> dict:
+    """The mechanical corrections (a borrower stored as its own buyer, a plan marked completed, an amount that is a
+    valuation or a total) that apply to a reviewed record, so a later rule is not blocked by an old review. Only
+    fields the reviewer did not touch (the keys of review_previous) change, an amount is only cleared and never
+    restored, and a record the owner corrected by hand (reviewed_by owner) is left exactly as the owner set it."""
+    if deal.get("reviewed_by") == "owner":
+        return {}
+    touched = set((deal.get("review_previous") or {}).keys())
+    fix = field_fixes(deal)
+    out = {k: v for k, v in fix.items() if k in _REVIEWED_MECHANICAL and k not in touched and deal.get(k) != v}
+    if not touched & set(_REVIEWED_AMOUNTS):
+        out.update({k: None for k in _REVIEWED_AMOUNTS if k in fix and fix[k] is None and deal.get(k) is not None})
+    return out
+
+
 _LENDER_FROM = re.compile(rf"(?i:\b(?:from|by|with)\s+|\bde\s+la\s+part\s+d(?:e\s+|['\u2019])|\baupr[\u00e8e]s\s+d(?:e\s+|['\u2019])|"
                           rf"\bde\s+(?:la\s+|l['\u2019]))(?P<l>{NAME})")
 _LENDER_BEFORE_INSTRUMENT = re.compile(rf"(?P<l>{NAME})\s+(?i:loan|facility|credit\s+line|guarantee|financing|prêt)\b")

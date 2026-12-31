@@ -4205,7 +4205,11 @@ def _reclassify_stored(existing: dict[str, dict], merged: dict[str, dict]) -> di
     for d in visible:
         current = merged.get(d["id"], d)
         if current.get("reviewed_on"):
-            continue                                    # a reviewer's decision stands
+            # A reviewer's decision stands, except for the mechanical field corrections on fields the review never touched.
+            fixes = deals_mod.reviewed_field_fixes(current)
+            if fixes:
+                out[d["id"]] = {**current, **fixes}
+            continue
         if deals_mod.foreign_only(current):
             names = [current.get("target"), current.get("buyer"), current.get("seller"), *(current.get("investors") or [])]
             if not any(isinstance(n, str) and deals_mod.normalise_name(n) in african_companies for n in names):
