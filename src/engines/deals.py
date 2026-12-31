@@ -1104,10 +1104,73 @@ def reclassify(deal: dict) -> Optional[dict]:
     if q and "excluded" in q:
         return q
     combined = {**parties_fix, **(change or {}), **(q or {})}
+    field_view = {**deal, **combined}
+    if (reason := capex_not_financing(field_view)):
+        return {"excluded": reason}
+    combined.update(field_fixes(field_view))
     # Last, because the asset name is completed above: an asset known only by its size is then named after its owner.
     if (named := name_anonymous_asset(combined.get("target", deal.get("target")), deal.get("buyer"))):
         combined["target"] = named
     return combined or None
+
+
+# ── Field checks: borrower as its own buyer, amounts that are not the transaction, stage, capital spending ────────────
+
+# "MTN Invests N4.55 Trillion Investment in Fixed Assets in Nigeria": a company's own capital spending is not a financing.
+_CAPEX_HEADLINE = re.compile(r"(?i)\b(?:fixed\s+assets?|capital\s+(?:expenditure|spending)|capex)\b")
+# A total over a period or a running tally ("IFC Grants $9.4bn Financing To Africa In 1yr"): not one transaction.
+_AGGREGATE_AMOUNT = re.compile(
+    r"(?i)\bin\s+(?:the\s+)?(?:last\s+|past\s+)?(?:1|one|a)[\s-]?(?:yr|year)\b"
+    r"|\bover\s+the\s+(?:last|past)\s+\w+\s+years?\b"
+    r"|\b(?:since\s+(?:19|20)\d\d|cumulative(?:ly)?|to\s+date|so\s+far|in\s+total|combined\s+total)\b")
+# "Mastercard to buy stake in MTN's $5.2B fintech business": the figure sizes the business, not the purchase.
+_AMOUNT_SIZES_TARGET = re.compile(
+    r"(?i)(?:'s|\u2019s|of)\s+(?:an?\s+)?(?:us)?[$\u20ac\u00a3]\s?[\d.,]+\s?(?:bn|b|billion|m|mn|million)\s+"
+    r"(?:fintech|business|company|group|unit|arm|subsidiary|operations)\b")
+# Words that put a deal in the future when no completion verb comes first in the headline.
+_NOT_YET = re.compile(
+    r"(?i)\b(?:set\s+to|poised\s+to|will|plans?\s+to|aims?\s+to|intends?\s+to|seeks?\s+to|expected\s+to|"
+    r"on\s+track\s+to|to\s+be)\s+(?:\w+\s+){0,2}?(?:complete|finali[sz]e|conclude|close|acquire|buy|raise|sell|list|"
+    r"take\s*over(?!\s+as\b)|merge|invest)\b")
+
+
+def capex_not_financing(deal: dict) -> Optional[str]:
+    """An exclusion reason for a company reported as investing in its own fixed assets, else None."""
+    headline = deal.get("headline") or ""
+    target = deal.get("target")
+    if deal.get("deal_type") != "equity_funding" or not isinstance(target, str) or not target.strip():
+        return None
+    if not _CAPEX_HEADLINE.search(headline):
+        return None
+    opener = re.match(rf"\s*{re.escape(target.strip())}\b", headline, re.IGNORECASE)
+    if opener and re.search(r"(?i)\binvests?\b", headline):
+        return "reclassified: the company's own capital spending, not a financing"
+    return None
+
+
+def field_fixes(deal: dict) -> dict:
+    """Corrections to the buyer, investors, amount and stage that the stored record gets wrong."""
+    fix: dict = {}
+    headline = deal.get("headline") or ""
+    target_key = normalise_name(deal.get("target"))
+    # A raise or loan lists the borrower as its own buyer or investor: only the lender or investor belongs there.
+    if deal.get("deal_type") in ("equity_funding", "debt_financing", "fund_raise") and target_key:
+        if normalise_name(deal.get("buyer")) == target_key:
+            fix["buyer"] = None
+        if any(normalise_name(i) == target_key for i in deal.get("investors") or []):
+            fix["investors"] = [i for i in deal["investors"] if normalise_name(i) != target_key]
+    # An amount that sizes the whole business, the valuation or a running total is not what changed hands.
+    has_amount = deal.get("amount") is not None or deal.get("amount_usd") is not None
+    valuation = deal.get("reported_valuation_usd")
+    if has_amount and (_AGGREGATE_AMOUNT.search(headline) or _AMOUNT_SIZES_TARGET.search(headline)
+                       or (valuation and deal.get("amount_usd") and float(valuation) == float(deal["amount_usd"]))):
+        fix.update({"amount": None, "amount_usd": None, "implied_valuation_usd": None})
+    # "Set to complete", "aims to raise": a plan, whatever the stored stage says.
+    if deal.get("stage") == "completed":
+        later = _NOT_YET.search(headline)
+        if later and not _COMPLETED.search(headline[:later.start()]):
+            fix["stage"] = "announced"
+    return fix
 
 
 _SECTOR_REVIEW_FILE = Path(__file__).resolve().parents[1] / "data" / "deal_sector_review.json"
