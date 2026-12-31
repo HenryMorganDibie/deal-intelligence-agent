@@ -4018,6 +4018,68 @@ async def cron_enrich_rounds(request: Request, limit: int = Query(40, ge=1, le=8
     return {"processed": len(results), "statuses": statuses, "remaining": len(pending) - len(results)}
 
 
+_BOND_HEADLINE = re.compile(r"(?i)\b(?:bond|notes?|commercial\s+paper|sukuk|obligataire|\u00e9mission)\b")
+
+
+def _needs_lenders(d: dict) -> bool:
+    """A visible loan or facility that names no lender, whose reports have not been read for one by this version of
+    the reader. A bond or commercial paper has no single lender, and a lender the headline names is already filled."""
+    from src.engines import debt_parties
+    if d.get("deal_type") != "debt_financing" or not deals_mod.is_visible(d) or d.get("reviewed_on"):
+        return False
+    if d.get("buyer") or d.get("investors") or _BOND_HEADLINE.search(d.get("headline") or ""):
+        return False
+    if deals_mod.headline_lender(d):
+        return False
+    seen = d.get("lenders_checked") or {}
+    return (seen.get("v") or 0) < debt_parties.LENDER_VERSION or (
+        seen.get("status") == "article_unreadable" and seen.get("on") != date.today().isoformat())
+
+
+@router.get("/api/cron/enrich-lenders")
+async def cron_enrich_lenders(request: Request, limit: int = Query(40, ge=1, le=80)) -> dict:
+    """Read the reports of loans that name no lender and record the lender each names, with the sentence that names
+    it. Patterns only (no model is called). Every record tried is marked, so none is read twice by a version."""
+    if not _authorized_cron(request):
+        raise HTTPException(401, "Unauthorized")
+    if not _configured():
+        raise HTTPException(503, "The API is not configured.")
+    import asyncio
+    from src.engines import debt_parties
+    _cache.clear()
+    pending = sorted((d for d in await run_in_threadpool(_load, "deals") if _needs_lenders(d)),
+                     key=lambda d: d.get("announced") or "", reverse=True)
+    batch = pending[:limit]
+    deadline = time.monotonic() + 200
+    sem = asyncio.Semaphore(4)
+
+    def work(deal: dict) -> tuple[dict, str]:
+        with httpx.Client(timeout=20, follow_redirects=True) as client:
+            return debt_parties.enrich(deal, client)
+
+    async def one(deal: dict) -> Optional[tuple[dict, str]]:
+        async with sem:
+            if time.monotonic() > deadline:
+                return None
+            try:
+                return await asyncio.wait_for(run_in_threadpool(work, deal), timeout=80)
+            except Exception as e:
+                log.info("lender enrichment failed for %s: %r", deal.get("id"), e)
+                return None
+    results = [r for r in await asyncio.gather(*(one(d) for d in batch)) if r]
+    if results:
+        async with httpx.AsyncClient(timeout=60) as client:
+            r = await _rpc(client, "upsert_deals", {"p_rows": [deal for deal, _ in results]})
+        if r.status_code != 200:
+            log.error("lender enrichment write failed: status=%s body=%s", r.status_code, r.text[:300])
+            raise HTTPException(502, "Lender enrichment could not be saved; the run can be retried.")
+        _cache.clear()
+    statuses: dict[str, int] = {}
+    for _, status in results:
+        statuses[status] = statuses.get(status, 0) + 1
+    return {"processed": len(results), "statuses": statuses, "remaining": len(pending) - len(results)}
+
+
 def _needs_confirmation(d: dict, names: Optional[re.Pattern]) -> bool:
     """A live equity or debt record whose article has not been checked by this version of the confirmation pass."""
     from src.engines import deal_confirm

@@ -50,3 +50,10 @@ jobs:
           max_batches=3
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then max_batches=60; fi
           python scripts/run_cron.py --until-empty "$max_batches" "/api/cron/enrich-rounds?limit=40"
+      - name: Read loan articles for the lender
+        run: |
+          set -euo pipefail
+          # Patterns only, no model: a loan whose headline names no lender is read for it; bonds are left alone.
+          max_batches=3
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then max_batches=30; fi
+          python scripts/run_cron.py --until-empty "$max_batches" "/api/cron/enrich-lenders?limit=40"
