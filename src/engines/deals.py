@@ -4325,6 +4325,10 @@ def related_targets(a: Optional[str], b: Optional[str]) -> Optional[tuple[str, s
             return "a", kind
         if x in table.get(y, []):
             return "b", kind
+    # Two aliases of one main name are the same target as each other.
+    for main, names in review["aliases"].items():
+        if x in names and y in names and x != y:
+            return "a", "alias"
     return None
 
 

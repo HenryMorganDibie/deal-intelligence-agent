@@ -261,3 +261,14 @@ def test_a_listed_pair_with_another_buyer_does_not_fold():
     out: dict = {}
     hm._fold_parent_and_brand([a, b], out)
     assert out == {}
+
+
+def test_two_aliases_of_one_main_name_fold_together():
+    from src import hosted_market as hm
+    a = {**_deal("acquisition", "National Bank", "Nigeria's Access Bank completes acquisition of National Bank", "Access Bank"),
+         "id": "h" * 16, "announced": "2025-05-31", "country": "NG", "sources": [{"url": "u1"}]}
+    b = {**_deal("acquisition", "NBK", "Moniepoint gets approval to acquire another bank after Access Bank bought NBK", "Access Bank"),
+         "id": "i" * 16, "announced": "2025-06-03", "country": "NG", "sources": [{"url": "u2"}]}
+    out: dict = {}
+    hm._fold_parent_and_brand([a, b], out)
+    assert out[b["id"]]["merged_into"] == a["id"] and len(out[a["id"]]["sources"]) == 2
