@@ -3,6 +3,7 @@ import { PublicPage } from "../PublicPage";
 import { Container } from "../primitives";
 import {
   NAMED_FINANCINGS,
+  OTHER_TICKETS,
   PROMISE_ROWS,
   PROMISE_SOURCES,
   TICKETS,
@@ -65,6 +66,40 @@ function TicketCoverage() {
                 <td className="px-4 py-3 text-xs leading-5">{t.note}</td>
               </tr>
             ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function OtherTicketCoverage() {
+  return (
+    <div className="overflow-x-auto rounded-xl border hairline print:overflow-visible">
+      <table className="w-full min-w-[760px] border-collapse text-left text-sm print:!min-w-0 print:text-[9px]">
+        <thead>
+          <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
+            {["Party", "Ticket as printed by INEC", "Status", "What was found"].map((h) => (
+              <th key={h} className="px-4 py-3 font-medium">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {OTHER_TICKETS.map((t, i) => (
+            <tr key={t.party} className={i < OTHER_TICKETS.length - 1 ? "border-b hairline align-top" : "align-top"}>
+              <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{t.party}</td>
+              <td className="px-4 py-3">{t.names}</td>
+              <td className="px-4 py-3">{t.status}</td>
+              <td className="px-4 py-3 text-xs leading-5">
+                {t.note}
+                {t.press ? (
+                  <>
+                    {" "}
+                    <a className="text-verified hover:underline" href={t.press.url} target="_blank" rel="noopener noreferrer">{t.press.label}</a>
+                  </>
+                ) : null}
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
@@ -200,9 +235,14 @@ export function Nigeria2027PromisesReport() {
           <p>
             Where the party&apos;s own document was read, rows cite its page numbers. Where only press accounts were
             available, rows describe the article, in the article&apos;s wording, and cannot be taken as the
-            manifesto&apos;s own text. The INEC list names {NAMED_TICKETS} tickets; the remaining {NAMED_TICKETS - TICKETS.length}
-            {" "}were not reviewed.
+            manifesto&apos;s own text. The INEC list names {NAMED_TICKETS} tickets, and one further row is marked Court
+            Order without a named ticket. The remaining {NAMED_TICKETS - TICKETS.length} named tickets were not
+            reviewed. The table below states what was found for each, so a missing register is not mistaken for a
+            missing party. A ticket described by a press account is not scored, and no conclusion is drawn about
+            any of them.
           </p>
+          <h3 className="mt-6 text-base font-medium text-[color:var(--text)]">Tickets not reviewed</h3>
+          <OtherTicketCoverage />
         </Part>
 
         <Part id="registers" title="The registers, in alphabetical order by party">

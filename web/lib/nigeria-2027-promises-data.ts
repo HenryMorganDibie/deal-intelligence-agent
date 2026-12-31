@@ -30,6 +30,14 @@ export type PromiseRow = {
   costStated: boolean;
 };
 
+export type OtherTicket = {
+  party: string;
+  names: string;
+  status: "Press account only" | "No document found";
+  note: string;
+  press: { label: string; url: string } | null;
+};
+
 export type NamedFinancing = {
   item: string;
   amount: string;
@@ -97,6 +105,105 @@ export const TICKETS: Ticket[] = [
     "grade": "No document found",
     "sourceIds": [],
     "note": "No manifesto or policy document for this ticket was located. This does not mean none exists."
+  }
+];
+
+export const OTHER_TICKETS: OtherTicket[] = [
+  {
+    "party": "AA",
+    "names": "Rufai Adekunle Omo-Aje and Shehu Hussaini",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
+  },
+  {
+    "party": "ADP",
+    "names": "Abbas-Bin Aliyu and Ike Chinazam",
+    "status": "Press account only",
+    "note": "Press reports say a manifesto titled the Aliyu-Ike New Nigeria Manifesto was unveiled in Kano. The document itself was not located.",
+    "press": {
+      "label": "The Guardian Nigeria",
+      "url": "https://guardian.ng/politics/2027-adp-presidential-candidate-unveils-new-nigeria-manifesto-in-kano/"
+    }
+  },
+  {
+    "party": "APP",
+    "names": "Yusuf Kabiru and Ofordile Peace Egobia",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
+  },
+  {
+    "party": "BP",
+    "names": "Adenuga Sunday and Mustapha Usman Turaki",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
+  },
+  {
+    "party": "DLA",
+    "names": "Adebisi Moses Olusoji and Abubakar Nafisat Usaku",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
+  },
+  {
+    "party": "LP",
+    "names": "Okereke Sunday Chibuzo and Konto Hajja Bintu",
+    "status": "Press account only",
+    "note": "Press reports describe a campaign agenda and speeches. No manifesto document was located.",
+    "press": {
+      "label": "Gazette Nigeria",
+      "url": "https://gazettengr.com/lp-2027-presidential-candidate-okereke-unveils-nigerians-first-agenda/"
+    }
+  },
+  {
+    "party": "NDP",
+    "names": "Okwori Ada Elizabeth Fredrick and Chukwuemeka Uchenna Anthony",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
+  },
+  {
+    "party": "NRM",
+    "names": "Okereke Nkem Esther and Sulaiman Nasir Muhammed",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
+  },
+  {
+    "party": "PRP",
+    "names": "Duke Donald and Mohammed Sule",
+    "status": "Press account only",
+    "note": "Press reports say a manifesto titled A Compact for Nigeria's Renewal was unveiled in Abuja. The document itself was not located.",
+    "press": {
+      "label": "News Agency of Nigeria",
+      "url": "https://nannews.ng/2027-duke-seeks-opposition-unity-as-prp-unveils-manifesto/"
+    }
+  },
+  {
+    "party": "SDP",
+    "names": "Adebayo Adewole Ebenezer and Bugaje Usman Muhammed",
+    "status": "Press account only",
+    "note": "Press reports say a blueprint titled Farewell to Poverty and Insecurity, 2027 to 2031, was presented in Abuja. The document itself was not located.",
+    "press": {
+      "label": "Sahara Reporters",
+      "url": "https://saharareporters.com/2026/09/07/sdps-adewole-adebayo-unveils-farewell-poverty-insecurity-blueprint-promises-new"
+    }
+  },
+  {
+    "party": "YPP",
+    "names": "Agada Peter Ada and Key Patience Ndidi",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
+  },
+  {
+    "party": "ZLP",
+    "names": "Nwanyanwu Daniel Daberechukwu and Hassan Khalid",
+    "status": "No document found",
+    "note": "No manifesto or policy document for this ticket was located in a web search on 31 December 2026. This does not mean none exists.",
+    "press": null
   }
 ];
 
