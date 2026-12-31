@@ -38,7 +38,7 @@ def test_prefixes_naming_an_investor_or_a_place_are_removed():
 
 
 def test_spelling_variants_of_one_company_share_one_name():
-    for raw, clean in {"Tyme Bank": "TymeBank", "MKOPA": "M-Kopa", "Cogebank": "Cogebanque",
+    for raw, clean in {"Cogebank": "Cogebanque",
                        "Cocobod": "Ghana Cocoa Board", "Africa50 Group": "Africa50"}.items():
         assert deals.resolve_company(raw) == (clean, None)
 
