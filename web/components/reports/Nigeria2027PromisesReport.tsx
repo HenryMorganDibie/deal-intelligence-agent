@@ -119,10 +119,10 @@ function Register({ ticket, rows }: { ticket: Ticket; rows: PromiseRow[] }) {
 function Financings() {
   return (
     <div className="overflow-x-auto rounded-xl border hairline print:overflow-visible">
-      <table className="w-full min-w-[720px] border-collapse text-left text-sm print:!min-w-0 print:text-[9px]">
+      <table className="w-full min-w-[1000px] border-collapse text-left text-sm print:!min-w-0 print:text-[9px]">
         <thead>
           <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
-            {["Item", "Amount named", "What the document says", "Page"].map((h) => (
+            {["Item", "Amount named", "What the document says", "Page", "Checked against other sources"].map((h) => (
               <th key={h} className="px-4 py-3 font-medium">{h}</th>
             ))}
           </tr>
@@ -134,6 +134,7 @@ function Financings() {
               <td className="whitespace-nowrap px-4 py-3 font-mono text-xs">{f.amount}</td>
               <td className="px-4 py-3 text-xs leading-5">{f.detail}</td>
               <td className="whitespace-nowrap px-4 py-3 text-xs">{f.page}</td>
+              <td className="max-w-80 px-4 py-3 text-xs leading-5">{f.check}</td>
             </tr>
           ))}
         </tbody>
@@ -254,9 +255,9 @@ export function Nigeria2027PromisesReport() {
 
         <Part id="financings" title="Financings the APC document names as part of its record">
           <p>
-            The APC document reports the transactions below as part of its record in office. They are party claims
-            and have not been verified here. Each needs a primary source, such as the lender, issuer or ministry,
-            before it can appear as a deal record on the platform.
+            The APC document reports the transactions below as part of its record in office. They are party claims.
+            Each was checked against other sources for this version, and the last column shows what was found. Only
+            a claim that a lender, issuer or ministry confirms can appear as a deal record on the platform.
           </p>
           <Financings />
         </Part>

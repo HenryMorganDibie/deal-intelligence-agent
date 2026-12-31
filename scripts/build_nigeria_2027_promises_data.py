@@ -58,6 +58,20 @@ SOURCES = [
          title="NDC Manifesto 2027 to 2031: The Obi-Kwankwaso plan for government",
          date="File created 8 December 2026", url="https://drive.google.com/file/d/12zOisdafrl36cpg2_5LMX-9f7Jmy-Tg6/view",
          note="80 page PDF in an individual's Drive account, linked from a search result attributed to the party's X account. Official status of this copy not confirmed."),
+    dict(id="chk-citi", publisher="Citi", title="Nigeria marks groundbreaking of landmark modernisation of Apapa and Tin Can Island ports",
+         date="25 November 2026", url="https://www.citigroup.com/global/news/press-release/2026/nigeria-marks-groundbreaking-landmark-modernisation-apapa-tin-can-island-ports",
+         note="Used to check the ports package."),
+    dict(id="chk-ukef", publisher="UK Export Finance", title="Category B project supported: Tin Can and Lagos ports, Lagos, Nigeria",
+         date="23 June 2026", url="https://www.gov.uk/government/publications/category-b-project-supported-tin-can-and-lagos-ports-lagos-nigeria/category-b-project-supported-tin-can-and-lagos-ports-lagos-nigeria",
+         note="Used to check the ports package."),
+    dict(id="chk-sh", publisher="State House, Abuja", title="Federal Government's NGN 501 billion inaugural tranche under Power Sector Bond Programme records 100% subscription",
+         date="27 January 2026", url="https://statehouse.gov.ng/?p=61890", note="Used to check the power bond."),
+    dict(id="chk-hdmi", publisher="Highway Development and Management Initiative", title="About HDMI Phase II",
+         date="Page viewed 31 December 2026", url="https://hdmi.fmw.gov.ng/about-us", note="Used to check the highway concessions."),
+    dict(id="chk-pmi", publisher="Nairametrics, citing the News Agency of Nigeria", title="FG secures N700 billion to deploy 1.1 million meters by December 2025",
+         date="29 October 2025", url="https://nairametrics.com/2025/10/29/fg-secures-n700-billion-to-deploy-1-1-million-meters-by-december-2025", note="Used to check the smart meter item."),
+    dict(id="chk-hope", publisher="Early Warning System (aggregator of World Bank data)", title="Household Prosperity and Empowerment Social Protection Project (HOPE-SP), P519261",
+         date="Updated 30 October 2026", url="https://ewsdata.rightsindevelopment.org/projects/p519261-household-prosperity-and-empowerment-social-prot/", note="Third party aggregator, not the World Bank's own page."),
     dict(id="tvc", publisher="TVC News", title="FULL LIST: 10 Key Promises Sowore Makes to Nigerians Ahead of 2027 Elections",
          date="19 December 2026", url="https://www.tvcnews.tv/full-list-10-key-promises-sowore-makes-to-nigerians-ahead-of-2027-elections/",
          note="A secondary review of the AAC manifesto, not the original document."),
@@ -159,16 +173,15 @@ ADC = [
     r("ADC-09", "Resource control", "Give states greater authority over oil, gas, solid minerals and other resources, remitting agreed taxes or royalties to the Federal Government.", "Not applicable (article)", NS_ARTICLE, "Not stated in the article", "Not stated in the article", "No royalty rates or revenue split are reported."),
 ]
 
-# Financings named in the APC document as part of its record. They are party claims,
-# not verified transactions. They are listed so that each can be checked against a
-# primary source before any deal record is created.
+# Financings named in the APC document as part of its record. They are party claims.
+# The "check" field records what other sources show, as of 31 December 2026.
 FINANCINGS = [
-    dict(item="Ports financing package", amount="GBP 746 million", detail="UK Export Finance and Citibank, signed March 2026, for Apapa and Tin Can Island ports", page="56 to 57"),
-    dict(item="Power sector bond programme", amount="NGN 4 trillion", detail="Clearing legacy debts to 21 generation companies; NGN 501 billion Series 1 reported fully subscribed; about NGN 730 billion Series 2 planned for the second and third quarters of 2026", page="58 to 59"),
-    dict(item="Smart meter financing", amount="USD 700 million", detail="Secured financing to deploy five million smart meters", page="59"),
-    dict(item="Highway concessions", amount="Not stated", detail="Four further corridors reported at commercial close under the Highway Development and Management Initiative", page="56"),
-    dict(item="National Affordable CNG Transit Programme", amount="NGN 900 billion", detail="Ring fenced pool owned by the Nigeria Governors Forum for buses, tricycles, conversion kits and centres", page="61"),
-    dict(item="Social protection programme (HOPE-SP)", amount="USD 1 billion", detail="Unveiled August 2026, starting with emergency cash transfers", page="46"),
+    dict(item="Ports financing package", amount="GBP 746 million", detail="UK Export Finance and Citibank, signed March 2026, for Apapa and Tin Can Island ports", page="56 to 57", check="Confirmed by two primary pages (Citi release, UKEF notice). UKEF's published maximum liability is GBP 1,075,543,840.46, which is not reconciled here with GBP 746 million. The primary pages give no signing date; press reports 19 March 2026."),
+    dict(item="Power sector bond programme", amount="NGN 4 trillion", detail="Clearing legacy debts to 21 generation companies; NGN 501 billion Series 1 reported fully subscribed; about NGN 730 billion Series 2 planned for the second and third quarters of 2026", page="58 to 59", check="Series 1 confirmed by the State House and the Information Ministry (27 January 2026): NGN 501 billion, of which NGN 300 billion from the market and NGN 201 billion allotted to generation companies. The NGN 4 trillion programme size and a Series 2 are not stated on those pages."),
+    dict(item="Smart meter financing", amount="USD 700 million", detail="Secured financing to deploy five million smart meters", page="59", check="Not supported as stated. The minister's figure is about NGN 700 billion from the federal allocation committee (domestic funds) for 1.1 million meters, per an October 2025 report citing the News Agency of Nigeria. No US$700 million financing was found."),
+    dict(item="Highway concessions", amount="Not stated", detail="Four further corridors reported at commercial close under the Highway Development and Management Initiative", page="56", check="Not confirmed. The programme site shows 9 of 12 Phase I corridors at commercial close and no Phase II close; its dates may be out of date."),
+    dict(item="National Affordable CNG Transit Programme", amount="NGN 900 billion", detail="Ring fenced pool owned by the Nigeria Governors Forum for buses, tricycles, conversion kits and centres", page="61", check="Not confirmed. No primary source for NGN 900 billion was found; reports say the governors' forum asked for the financing framework to be considered further."),
+    dict(item="Social protection programme (HOPE-SP)", amount="USD 1 billion", detail="Unveiled August 2026, starting with emergency cash transfers", page="46", check="Proposed, not approved. An aggregator page shows a proposed US$500 million World Bank loan with a board vote scheduled for 16 March 2027. The US$1 billion total was not confirmed from a primary source."),
 ]
 
 APC = [
@@ -408,6 +421,7 @@ export type NamedFinancing = {
   amount: string;
   detail: string;
   page: string;
+  check: string;
 };
 """
 
