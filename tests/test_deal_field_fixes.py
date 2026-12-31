@@ -115,3 +115,15 @@ def test_a_programme_approval_total_is_not_one_deal():
     d = deal(deal_type="debt_financing", target="Nigeria", amount_usd=17e9, amount=17e9,
              headline="Afreximbank has Approved $17 Billion in Financing to Nigeria, Bank Chief Tells President")
     assert deals.field_fixes(d)["amount_usd"] is None
+
+
+def test_a_lenders_loan_to_an_unnamed_government_is_public_finance():
+    d = {"deal_type": "debt_financing", "target": "NDB", "buyer": "New Development Bank", "stage": "completed",
+         "headline": "NDB signs USD 200 million loan with government to support water infrastructure"}
+    assert "public finance" in deals.reclassify(d)["excluded"]
+
+
+def test_a_lender_that_borrows_from_a_company_is_not_called_public_finance():
+    d = {"deal_type": "debt_financing", "target": "Afreximbank", "stage": "completed",
+         "headline": "Afreximbank signs $500M loan with KfW"}
+    assert "excluded" not in (deals.reclassify(d) or {})

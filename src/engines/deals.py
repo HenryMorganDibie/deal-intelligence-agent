@@ -1352,6 +1352,10 @@ _BORROWER_AFTER = (
 )
 
 
+_GOVERNMENT_BORROWER = re.compile(r"(?i)\b(?:loan|facility|financing|credit|guarantee)\b[^.|]{0,40}?\b(?:with|to)\s+(?:the\s+)?"
+                                  r"(?:government|govt|ministry\s+of\s+finance|national\s+treasury|republic\s+of)\b")
+
+
 def _is_named_lender(name: str) -> bool:
     lenders = {normalise_name(n) for n in _LENDER_NAMES_RAW}
     n = normalise_name(re.sub(r"(?i)^(?:the\s+|l['’]\s*|le\s+|la\s+)", "", name.strip()))
@@ -1391,6 +1395,10 @@ def lender_target_fix(deal: dict) -> Optional[dict]:
                 borrower = others[0]
             elif not others and len(names) == 1 and normalise_name(names[0]) not in {normalise_name(p) for p in parts}:
                 borrower = names[0]          # the lender is the borrower: "Afreximbank signs a loan with KfW"
+    if not borrower and _GOVERNMENT_BORROWER.search(headline):
+        # "NDB signs USD 200 million loan with government to support water infrastructure": the lender is the whole
+        # target and the borrower is an unnamed government, so there is no company to record.
+        return {"excluded": "reclassified: the borrower is a government, not a company: public finance"}
     if not borrower:
         # "AfDB signs R82bn loan to ease Africa's fertiliser crisis": a lender's programme, with no borrower named.
         if re.search(r"(?i)\b(?:loan|facility|financing|credit)\s+to\s+(?:" + "|".join(sorted(_INFINITIVE_VERBS | {"ease", "fix", "tackle", "address", "cut", "reduce", "deliver", "close", "bring", "make", "keep", "revive", "modernise", "modernize", "renew", "ensure"})) + r")\b", headline):
