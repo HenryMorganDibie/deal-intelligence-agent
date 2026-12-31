@@ -31,6 +31,10 @@ import {
   REPORT_DESCRIPTION as CORPORATE_ACTIONS_DESCRIPTION,
   REPORT_TITLE as CORPORATE_ACTIONS_TITLE,
 } from "../components/reports/CorporateActionsReport";
+import {
+  REPORT_DESCRIPTION as PROMISES_DESCRIPTION,
+  REPORT_TITLE as PROMISES_TITLE,
+} from "../components/reports/Nigeria2027PromisesReport";
 
 export const PUBLICATIONS = [
   {
@@ -164,5 +168,16 @@ export const PUBLICATIONS = [
     csv: "/reports/ngx-corporate-actions-2026-v1.csv",
     previousVersions: [],
     coverage: "Corporate actions on Nigerian shares, read against the exchange's daily price lists",
+  },
+  {
+    title: PROMISES_TITLE,
+    description: PROMISES_DESCRIPTION,
+    publishedAt: "2026-12-31",
+    version: "Version 1",
+    href: "/reports/nigeria-2027-economic-promises",
+    pdf: "/reports/nigeria-2027-economic-promises-v1.pdf",
+    csv: "/reports/nigeria-2027-economic-promises-v1.csv",
+    previousVersions: [],
+    coverage: "Baseline, cost and funding statements in the 2027 presidential manifestos reviewed, in the same fields for every ticket",
   },
 ] as const;

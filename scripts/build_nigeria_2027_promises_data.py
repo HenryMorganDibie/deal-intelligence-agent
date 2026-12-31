@@ -24,9 +24,9 @@ TICKETS = [
     dict(id="ADC", party="ADC", names="Atiku Abubakar and Rotimi Amaechi", grade="Press account only",
          sourceIds=["adc-wn", "adc-td"],
          note="The party's Green Book PDF could not be retrieved during this review (its host returned a server error), so these rows describe what two articles report. They are not the manifesto's own wording."),
-    dict(id="NDC", party="NDC", names="Peter Obi and Rabiu Kwankwaso", grade="Press account only",
-         sourceIds=["ndc-td"],
-         note="The 80 page plan was not obtained. One article was read in full; a second article could not be read in full in this review. Further coverage exists and was not read for this version."),
+    dict(id="NDC", party="NDC", names="Peter Obi and Rabiu Kwankwaso", grade="Document read, copy unconfirmed",
+         sourceIds=["ndc"],
+         note="The 80 page plan was read from a public Google Drive copy that a search result attributes to the party's own X account. The file sits in an individual's Drive account, so it is not confirmed here as the party's official copy. Pillar 3 was read in full; pillars 2, 4 and 5 were read for baselines, targets and funding statements; the other pillars were not read line by line. Page numbers are the printed pillar pages."),
     dict(id="AAC", party="AAC", names="Omoyele Sowore and Haruna Garba Magashi", grade="Press account only",
          sourceIds=["tvc"],
          note="Based on one TVC News review of the manifesto, not the manifesto itself."),
@@ -54,9 +54,10 @@ SOURCES = [
     dict(id="adc-td", publisher="ThisDay", title="ADC Unveils Manifesto, Code of Conduct", date="9 December 2026",
          url="https://www.thisdaylive.com/2026/12/09/adc-unveils-manifesto-code-of-conduct/",
          note="Launch report. Its subheadline and body differ on the oil subsidy (see ADC-08)."),
-    dict(id="ndc-td", publisher="ThisDay", title="Obi, Kwankwaso Unveil 2027 Manifesto, Target 10% GDP Growth, Millions of Jobs",
-         date="9 December 2026", url="https://www.thisdaylive.com/2026/12/09/obi-kwankwaso-unveil-2027-manifesto-target-10-gdp-growth-millions-of-jobs/",
-         note="Launch report on the NDC plan. Wording is the article's."),
+    dict(id="ndc", publisher="Nigeria Democratic Congress (copy on Google Drive)",
+         title="NDC Manifesto 2027 to 2031: The Obi-Kwankwaso plan for government",
+         date="File created 8 December 2026", url="https://drive.google.com/file/d/12zOisdafrl36cpg2_5LMX-9f7Jmy-Tg6/view",
+         note="80 page PDF in an individual's Drive account, linked from a search result attributed to the party's X account. Official status of this copy not confirmed."),
     dict(id="tvc", publisher="TVC News", title="FULL LIST: 10 Key Promises Sowore Makes to Nigerians Ahead of 2027 Elections",
          date="19 December 2026", url="https://www.tvcnews.tv/full-list-10-key-promises-sowore-makes-to-nigerians-ahead-of-2027-elections/",
          note="A secondary review of the AAC manifesto, not the original document."),
@@ -117,12 +118,33 @@ AAC = [
 ]
 
 NDC = [
-    r("NDC-01", "Growth", "Annual GDP growth exceeding 10 per cent.", "Not applicable (article)", NS_ARTICLE, "Not stated in the article", "Not stated in the article", "No baseline, path or financing is reported."),
-    r("NDC-02", "Currency and trade", "Strengthen the naira sustainably by raising domestic production and exports and reducing import dependence.", "Not applicable (article)", NS_ARTICLE, "Not stated in the article", "Not stated in the article", "No exchange rate or export target is reported."),
-    r("NDC-03", "Jobs and industry", "Create massive employment and shift from consumption to production: domestic manufacturing, agricultural processing, industrialisation and export production.", "Not applicable (article)", NS_ARTICLE, "Not stated in the article", "Not stated in the article", "The headline says millions of jobs; the body gives no number."),
-    r("NDC-04", "Infrastructure and digital", "State provides essential infrastructure and intervenes where markets fail; expand broadband, digital skills and electricity supply.", "Not applicable (article)", NS_ARTICLE, "Not stated in the article", "Not stated in the article", "No capacity, coverage or investment figures are reported."),
-    r("NDC-05", "Transparency", "Publish government expenditure; each commitment is said to set out what will be done, how it will be funded and how performance can be assessed.", "Not applicable (article)", NS_ARTICLE, "Not stated in the article",
-      "The article reports the claim that funding is set out per commitment but reports no funding for any commitment", "The plan itself would show whether each commitment carries a funding statement."),
+    r("NDC-01", "Growth", "Target annual GDP growth above 10 per cent, with massive job creation and lower poverty and insecurity.", "10",
+      "Not stated in that passage", NA, NA, "No path, sector breakdown or financing is stated for the 10 per cent target."),
+    r("NDC-02", "Deficit", "Bring the federal deficit back within the Fiscal Responsibility Act limit of 3 per cent of GDP, with recurrent spending fully covered by revenue by 2029.", "Pillar 3, pages 21 to 25",
+      "2026 Appropriation Act deficit of NGN 31.5 trillion, about 6.4 per cent of GDP, as stated in the document", NA, "Principles stated: spend on results, borrow only to build; zero based budgeting; waste review at inauguration",
+      "No year by year deficit path or spending cuts are quantified."),
+    r("NDC-03", "Debt interest", "Bring interest payments below 35 per cent of federal revenue by 2031.", "Pillar 3, pages 21 to 25",
+      "About 54 per cent in 2026 (IMF, as cited). The document also cites a World Bank first half figure of NGN 7.7 trillion interest against NGN 6.2 trillion revenue, and notes the Finance Ministry disputes that ratio",
+      NA, "Refinance high cost domestic debt as rates fall; every loan tied to a named revenue earning project and published", "The two baselines the document cites differ; the path from the baseline to 35 per cent is not stated."),
+    r("NDC-04", "Tax revenue and thresholds", "Raise tax revenue from about 10 per cent of GDP to 15 per cent by 2031 through a wider base and better collection, not higher rates; raise the NGN 800,000 tax free threshold and index it to a minimum living standard.", "Pillar 3, pages 21 to 25",
+      "About 10 per cent of GDP (PwC estimate, as cited; the document notes the government cites a higher figure)", "Revenue cost of the higher threshold is not stated", "Wider tax base, e invoicing, enforcement on large firms, a single revenue agency",
+      "The extra revenue implied by 15 per cent of GDP is not converted to an amount, and the new threshold is not stated."),
+    r("NDC-05", "Waivers and discretionary funds", "Cap tax waivers and other tax expenditures at a fixed share of revenue and publish every waiver and beneficiary; abolish the Service Wide Votes as a standing discretionary pool.", "Pillar 3, pages 21 to 25",
+      "Import duty waivers approved in 2025 of about NGN 34 trillion (Customs, as cited); Service Wide Votes of about NGN 8.7 trillion in the 2026 proposal (BudgIT, as cited)", NA, NA, "The fixed share for the cap is not stated."),
+    r("NDC-06", "Inflation", "Take headline inflation to single digits and sustain it; food inflation to single digits.", "Pillar 3, pages 21 to 25; Pillar 2",
+      "Headline 15.39 per cent (August 2026); food 19.57 per cent (August 2026), as stated in the document", NA, NA, "No date is given for reaching single digits beyond the end of term goal."),
+    r("NDC-07", "Food and irrigation", "Irrigate at least 1 million hectares for dry season farming by 2031 by completing abandoned schemes; fund the NGN 1.5 trillion Bank of Agriculture recapitalisation announced in 2025; end illegal roadside levies.", "Pillar 2, pages 16 to 20",
+      "Irrigated farmland well under 10 per cent of irrigable land (as stated)", "Cost of the irrigation programme is not stated", "The document says it will fund the recapitalisation; no source or schedule is stated", "Which schemes are completed, and at what cost, is not stated."),
+    r("NDC-08", "Industry and exports", "Raise manufacturing from 7.72 per cent of real GDP to at least 15 per cent by 2031; non oil exports from US$6.1 billion to at least US$12 billion a year; finance 1 million MSMEs through the credit guarantee facility.", "Pillar 4, pages 26 to 29",
+      "7.72 per cent (Q2 2026); US$6.1 billion (2025); MSME guarantee loans not published", "Capitalisation of the guarantee facility is promised but no amount is stated", "Development finance institutions and a venture fund combining the Startup Act seed fund and iDICE; no amounts for the plan's own measures", "Amounts for capitalisation and for the venture fund are not stated."),
+    r("NDC-09", "Electricity", "Deliver average grid power of over 10,000 MW reliably; halve the number of people without electricity; meter every customer.", "Pillar 5, pages 30 to 36",
+      "4,102 MW average (August 2026); 87.2 million without electricity (2024); 4.7 million customers without meters (August 2026)", "Not stated", "Settle power sector debts on a published schedule; no amount stated", "Cost of the transmission upgrades the document calls the first condition is not stated."),
+    r("NDC-10", "Fuel", "Restore the fuel subsidy by stopping corruption and leakages; review domestic product pricing on a domestic production cost basis; targeted, auditable support for transporters, farmers and poor households.", "Pillar 5, pages 30 to 36",
+      "Not stated in that passage", "No subsidy envelope or price benchmark stated", "Stopping corruption and leakages is the stated route; no amount", "The document does not state what the subsidy would cost or how long it would run."),
+    r("NDC-11", "Oil and gas output", "Raise sustainable production capacity to 3 million barrels a day; resume work on the Kolmani fields; partner with private investors on modular refineries; convert transport to CNG and LPG.", "Pillar 5, pages 30 to 36",
+      "1.68 million barrels a day of oil and condensate, of which crude 1.5 million (August 2026); about 143,000 vehicles converted to CNG by the third quarter of 2026", "Not stated", "Private investors named for refineries; a one time recoverable fund for conversion kits, amount not stated", "No investment figure or date is stated."),
+    r("NDC-12", "Wages", "Carry out the minimum wage review due in 2027 with labour and employers against the real cost of living and productivity; make non payment of salaries and pensions a criminal offence.", "Pillar 3, pages 21 to 25",
+      "Not stated", "Not stated", "Not stated", "No wage level is stated."),
 ]
 
 ADC = [
@@ -354,7 +376,7 @@ TYPES = """export type Ticket = {
   id: string;
   party: string;
   names: string;
-  grade: "Official document" | "Press account only" | "No document found";
+  grade: "Official document" | "Document read, copy unconfirmed" | "Press account only" | "No document found";
   sourceIds: string[];
   note: string;
 };

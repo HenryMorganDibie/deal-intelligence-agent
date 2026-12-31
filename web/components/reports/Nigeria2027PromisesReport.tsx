@@ -17,7 +17,7 @@ export const REPORT_DESCRIPTION =
 const csvPath = "/reports/nigeria-2027-economic-promises-v1.csv";
 const NAMED_TICKETS = 18;
 const reviewed = TICKETS.filter((t) => t.grade !== "No document found");
-const official = TICKETS.filter((t) => t.grade === "Official document");
+const official = TICKETS.filter((t) => t.grade === "Official document" || t.grade === "Document read, copy unconfirmed");
 const press = TICKETS.filter((t) => t.grade === "Press account only");
 const costStated = PROMISE_ROWS.filter((r) => r.costStated);
 
@@ -45,8 +45,8 @@ function sourceLinks(ticket: Ticket) {
 
 function TicketCoverage() {
   return (
-    <div className="overflow-x-auto rounded-xl border hairline">
-      <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+    <div className="overflow-x-auto rounded-xl border hairline print:overflow-visible">
+      <table className="w-full min-w-[760px] border-collapse text-left text-sm print:!min-w-0 print:text-[9px]">
         <thead>
           <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
             {["Party", "Ticket", "Source reviewed", "What was and was not read"].map((h) => (
@@ -87,26 +87,26 @@ function Register({ ticket, rows }: { ticket: Ticket; rows: PromiseRow[] }) {
           </span>
         ))}
       </p>
-      <div className="overflow-x-auto rounded-xl border hairline">
-        <table className="w-full min-w-[1150px] border-collapse text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border hairline print:overflow-visible">
+        <table className="w-full min-w-[1150px] border-collapse text-left text-sm print:!min-w-0 print:text-[9px]">
           <thead>
             <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
               {["ID", "Area", "Commitment as reported", "Page", "Baseline stated", "Cost stated", "Funding stated", "What remains unknown"].map((h) => (
-                <th key={h} className="px-3 py-3 font-medium">{h}</th>
+                <th key={h} className="px-3 py-3 print:px-1.5 print:py-1.5 font-medium">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rows.map((row, i) => (
               <tr key={row.id} className={i < rows.length - 1 ? "border-b hairline align-top" : "align-top"}>
-                <td className="whitespace-nowrap px-3 py-3 font-mono text-xs">{row.id}</td>
-                <td className="px-3 py-3 text-xs leading-5">{row.area}</td>
-                <td className="max-w-72 px-3 py-3 text-xs leading-5 text-[color:var(--text)]">{row.commitment}</td>
-                <td className="whitespace-nowrap px-3 py-3 text-xs">{row.page}</td>
-                <td className="max-w-48 px-3 py-3 text-xs leading-5">{row.baseline}</td>
-                <td className="max-w-56 px-3 py-3 text-xs leading-5">{row.cost}</td>
-                <td className="max-w-56 px-3 py-3 text-xs leading-5">{row.funding}</td>
-                <td className="max-w-64 px-3 py-3 text-xs leading-5">{row.unknown}</td>
+                <td className="whitespace-nowrap px-3 py-3 print:px-1.5 print:py-1.5 font-mono text-xs">{row.id}</td>
+                <td className="px-3 py-3 print:px-1.5 print:py-1.5 text-xs leading-5">{row.area}</td>
+                <td className="max-w-72 px-3 py-3 print:px-1.5 print:py-1.5 text-xs leading-5 text-[color:var(--text)]">{row.commitment}</td>
+                <td className="whitespace-nowrap px-3 py-3 print:px-1.5 print:py-1.5 text-xs">{row.page}</td>
+                <td className="max-w-48 px-3 py-3 print:px-1.5 print:py-1.5 text-xs leading-5">{row.baseline}</td>
+                <td className="max-w-56 px-3 py-3 print:px-1.5 print:py-1.5 text-xs leading-5">{row.cost}</td>
+                <td className="max-w-56 px-3 py-3 print:px-1.5 print:py-1.5 text-xs leading-5">{row.funding}</td>
+                <td className="max-w-64 px-3 py-3 print:px-1.5 print:py-1.5 text-xs leading-5">{row.unknown}</td>
               </tr>
             ))}
           </tbody>
@@ -118,8 +118,8 @@ function Register({ ticket, rows }: { ticket: Ticket; rows: PromiseRow[] }) {
 
 function Financings() {
   return (
-    <div className="overflow-x-auto rounded-xl border hairline">
-      <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+    <div className="overflow-x-auto rounded-xl border hairline print:overflow-visible">
+      <table className="w-full min-w-[720px] border-collapse text-left text-sm print:!min-w-0 print:text-[9px]">
         <thead>
           <tr className="border-b hairline text-[0.68rem] uppercase tracking-[0.12em] text-[color:var(--dim)]">
             {["Item", "Amount named", "What the document says", "Page"].map((h) => (
@@ -153,12 +153,12 @@ export function Nigeria2027PromisesReport() {
     <PublicPage>
       <Container className="max-w-4xl pb-24 pt-16 sm:pt-24">
         <div role="note" className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-5 text-sm leading-6">
-          <b className="text-[color:var(--text)]">Version 1 draft, not cleared for publication.</b>{" "}
-          The register is complete for the sources listed. The party documents for the ADC and NDC tickets were not
-          obtained and must be added, or the limits re-read, before release.
+          <b className="text-[color:var(--text)]">Scope note.</b>{" "}
+          The ADC rows describe press accounts, because the party&apos;s own document could not be retrieved
+          when this version was prepared. They will be replaced with rows from the document when it can be read.
         </div>
 
-        <p className="eyebrow mt-10">Deal Intelligence research · Nigeria · Version 1 draft</p>
+        <p className="eyebrow mt-10">Deal Intelligence research · Nigeria · Version 1</p>
         <h1 className="h2 mt-5 !text-[clamp(1.9rem,1.2rem+2.6vw,3rem)]">{REPORT_TITLE}</h1>
         <p className="lede mt-4 max-w-3xl">
           Campaign promises are easy to repeat and hard to price. This report records, in the same fields for every
@@ -168,7 +168,7 @@ export function Nigeria2027PromisesReport() {
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>31 December 2026</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Evidence reviewed through</dt><dd>31 December 2026</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Election</dt><dd>16 January 2027 (presidential)</dd></div>
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Draft; no scores or rankings</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Version 1; no scores or rankings</dd></div>
         </dl>
         <p className="mt-6 print:hidden">
           <a className="btn" href={csvPath} download>Download the full register (CSV)</a>
@@ -176,7 +176,7 @@ export function Nigeria2027PromisesReport() {
 
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Stat value={`${reviewed.length} of ${NAMED_TICKETS}`} label="Named presidential tickets reviewed; the other tickets were not reviewed and no conclusion is drawn about them" />
-          <Stat value={`${official.length} + ${press.length}`} label="Tickets read from the party's own document, plus tickets described only by press accounts" />
+          <Stat value={`${official.length} + ${press.length}`} label="Tickets read from a party document, plus tickets described only by press accounts" />
           <Stat value={String(PROMISE_ROWS.length)} label="Commitments recorded, each in the same fields" />
           <Stat value="0" label="Candidate scores, rankings or election forecasts" />
         </div>
@@ -212,31 +212,36 @@ export function Nigeria2027PromisesReport() {
           </div>
         </Part>
 
-        <Part id="funding" title="What the two party documents say about funding in general">
+        <Part id="funding" title="What the party documents say about funding in general">
           <p>
-            Both party documents read state a general funding principle rather than a costed plan. The APC document says
-            commitments are to be funded first from what is already lost, so that progress rests less on new taxes and
-            new borrowing, and that each commitment will carry a cost in a public delivery tracker (APC-16). The APM
-            document says the first task is to redirect existing expenditure and that every major commitment will state
-            whether it is funded by reprioritised expenditure, ordinary revenue, borrowing, a time bound fiscal credit
-            or private investment (APM-11).
+            The APC document says commitments are to be funded first from what is already lost, so that progress rests
+            less on new taxes and new borrowing, and that each commitment will carry a cost in a public delivery
+            tracker (APC-16). The APM document says the first task is to redirect existing expenditure and that every
+            major commitment will state whether it is funded by reprioritised expenditure, ordinary revenue, borrowing,
+            a time bound fiscal credit or private investment (APM-11). In both, the amounts are deferred to a document
+            published after the election.
           </p>
           <p>
-            In both, the amounts are deferred to a document published after the election. This report therefore cannot
-            say what either programme would cost in total, and it does not estimate one.
+            The NDC document takes a different form: it states baselines and end of term goals for its fiscal measures
+            (deficit, debt interest, tax revenue, waivers) and a general rule to borrow only for projects that earn or
+            save money (NDC-02 to NDC-06). In the passages reviewed it states no cost for its programmes.
+          </p>
+          <p>
+            This report therefore cannot say what any programme would cost in total, and it does not estimate one.
           </p>
         </Part>
 
         <Part id="findings" title="What the register shows in aggregate">
           <p>
             Across the {PROMISE_ROWS.length} commitments recorded, {costStated.length} states a programme cost in the
-            source reviewed: the US$1 billion HOPE-SP programme in the APC document (APC-03). Several rows give a
-            target without a baseline, and several give a baseline that the document says will be published later. Where
-            a document defers its baseline or costing to a later publication, the row says so.
+            source reviewed: the US$1 billion HOPE-SP programme in the APC document (APC-03). Documents differ in
+            what they state: the NDC document gives a baseline and an end of term goal for most headline measures, the
+            APM document defers several baselines to a first year or 100 day publication, and the APC document gives
+            targets with baselines but few costs. Where a document defers a baseline or costing, the row says so.
           </p>
           <p>
-            This count describes the sources reviewed, which differ in kind: two are party documents and three are press
-            accounts that would not be expected to carry every figure. It must not be read as a comparison of
+            This count describes the sources reviewed, which differ in kind: {official.length} are party documents and{" "}
+            {press.length} are press accounts that would not be expected to carry every figure. It must not be read as a comparison of
             candidates, and the report offers none.
           </p>
           <p>
@@ -286,8 +291,7 @@ export function Nigeria2027PromisesReport() {
 
         <section className="border-t hairline pt-8">
           <p className="text-xs leading-5 text-[color:var(--dim)]">
-            Draft citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1 draft, prepared 31 December 2026.
-            Not for publication until approved.
+            Citation: Deal Intelligence (2026). {REPORT_TITLE}, Version 1, prepared 31 December 2026.
           </p>
         </section>
       </Container>

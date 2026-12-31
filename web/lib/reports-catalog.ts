@@ -127,10 +127,10 @@ export const REPORTS: ReportEntry[] = [
     title: "Nigeria 2027: Promises, Price Tags & Proof",
     topic: "Nigeria, presidential election and economic commitments",
     published: "31 December 2026",
-    version: "Version 1 draft",
-    status: "Built locally, not published; ADC and NDC party documents still to obtain",
-    headline: "Six of 18 tickets reviewed in the same fields: two from the party's own document (APC, APM), three from press accounts (ADC, NDC, AAC), one with no document found (PDP). No scores or rankings.",
-    standard: { path: "/reports/nigeria-2027-economic-promises" },
+    version: "Version 1",
+    status: "Published and indexed; ADC party document still to obtain",
+    headline: "Six of 18 tickets reviewed in the same fields: three from a party document (APC, APM, NDC), two from press accounts (ADC, AAC), one with no document found (PDP). No scores or rankings.",
+    standard: { path: "/reports/nigeria-2027-economic-promises", pdf: "/reports/nigeria-2027-economic-promises-v1.pdf" },
     csv: "/reports/nigeria-2027-economic-promises-v1.csv",
     files: [
       "web/components/reports/Nigeria2027PromisesReport.tsx",
@@ -141,7 +141,7 @@ export const REPORTS: ReportEntry[] = [
     ],
     notes: [
       "Rows from the APC and APM documents cite printed page numbers. The APM PDF is a scan read by OCR, with each quoted figure checked against the page image.",
-      "ADC, NDC and AAC rows describe press accounts only. The ADC Green Book file was located but its host returned a server error; retry before release.",
+      "ADC and AAC rows describe press accounts only. The ADC Green Book file was located but its host returned a server error on repeated tries. The NDC plan was read from a Drive copy whose official status is unconfirmed.",
       "No scores, rankings or forecasts. Aggregate counts describe sources of different kinds and are not a comparison of candidates.",
       "Financings named in the APC document are listed as party claims; each needs a primary source before it becomes a deal record.",
     ],
