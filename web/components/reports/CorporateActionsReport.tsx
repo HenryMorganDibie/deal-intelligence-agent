@@ -6,7 +6,7 @@ import { BANDS, CROWDED, HELD_V2, LARGEST, MISSED, MONTH_COUNTS, REPORT_DATE_V2,
 
 export const REPORT_TITLE = "Corporate actions on Nigerian shares: what the exchange's own daily price lists show";
 export const REPORT_DESCRIPTION =
-  `Version 2 reads every Nigerian Exchange daily price list we could open, from July 2014 to December 2026, and counts the days on which the exchange changed a share's reference price: ${TOTALS.counted} days across ${TOTALS.shares} shares, plus ${TOTALS.sourced} actions tied to a press report or notice we read. ${TOTALS.inTable - TOTALS.stored} rows the lists cannot support are set aside and listed, and the type of each re-pricing is not named. Every limit is stated. With the data.`;
+  `Every Nigerian Exchange daily price list we could open, July 2014 to December 2026, read for the days the exchange changed a share's reference price: ${TOTALS.counted} days across ${TOTALS.shares} shares, plus ${TOTALS.sourced} actions tied to a source. Every limit is stated.`;
 
 const csvPath = "/reports/ngx-corporate-actions-2026-v2.csv";
 const daysCsvPath = "/reports/ngx-corporate-actions-2026-v2-set-aside-days.csv";
