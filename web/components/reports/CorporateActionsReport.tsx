@@ -19,7 +19,8 @@ const day = (iso: string) => {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 };
 const price = (n: number | null) => (n === null ? "none" : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 4 }));
-const cap = (t: string | null) => (t ? t.charAt(0).toUpperCase() + t.slice(1) : "");
+const naira = (t: string) => t.replace(/\bN(?=\d)/g, "₦");
+const cap = (t: string | null) => (t ? naira(t.charAt(0).toUpperCase() + t.slice(1)) : "");
 const TYPE: Record<string, string> = {
   cash_dividend: "Cash dividend", bonus: "Bonus issue", rights: "Rights issue", split: "Split", consolidation: "Consolidation",
   reconstruction: "Reconstruction", redenomination: "Redenomination", multiple: "Bonus and dividend", unclassified: "Not named",
@@ -121,7 +122,7 @@ export function CorporateActionsReport({ variant }: { variant: "proposal" | "sta
 
         <Part id="finding" title="What the evidence supports">
           <ul className="list-disc space-y-2 pl-5">
-            <li><b className="text-[color:var(--text)]">The exchange adjusts the reference price, so a move beyond 10% is not an error.</b> NGX holds a share to 10% a day against its reference price. On an ex-entitlement day it adjusts that reference, and the close then moves within 10% of the new figure. Dividends and bonus issues lower it; a share reconstruction can raise it (Mansard moved from N0.83 to N3.32, Unity Bank from N0.50 to N4.52). A raw close to close change can therefore exceed 10% in either direction with nothing wrong.</li>
+            <li><b className="text-[color:var(--text)]">The exchange adjusts the reference price, so a move beyond 10% is not an error.</b> NGX holds a share to 10% a day against its reference price. On an ex-entitlement day it adjusts that reference, and the close then moves within 10% of the new figure. Dividends and bonus issues lower it; a share reconstruction can raise it (Mansard moved from ₦0.83 to ₦3.32, Unity Bank from ₦0.50 to ₦4.52). A raw close to close change can therefore exceed 10% in either direction with nothing wrong.</li>
             <li><b className="text-[color:var(--text)]">{CHECK.adjusted} of {CHECK.shares} flagged share events are such reference-price adjustments.</b> {CHECK.dividendSized} are dividend sized (factors 0.75 to 1.00). {CHECK.closedAbove} of them closed 8.5% or more above the new reference and {CHECK.closedBelow} closed 8.5% or more below it, which is why a bonus ratio can look up to 10% out when it is checked against the first close.</li>
                       <li><b className="text-[color:var(--text)]">How to read the count.</b> {SOURCED.length} rows are tied to a press report or notice we read, and their terms reproduce the exchange&apos;s reference within 1% for {SOURCED.length - 1} of {SOURCED.length}. The other {TOTALS.counted} are observations in the exchange&apos;s own lists: the reference was lower than the previous close on that day, with no source read for what the entitlement was. They carry the grade &quot;exchange reference&quot; and no type, and should not be cited as verified corporate actions.</li>
 <li><b className="text-[color:var(--text)]">The price list shows that a re-pricing happened, not what it was.</b> A row from the list alone carries no type. We never infer a bonus or a split from the size of the factor. A source gives the type and the terms.</li>
@@ -139,8 +140,8 @@ export function CorporateActionsReport({ variant }: { variant: "proposal" | "sta
             within 1%.
           </p>
           <p>
-            Example, UBA on 3 April 2019: the previous close was N7.50, the reference N6.85, and the close N6.30. A final dividend of
-            N0.65 was paid to the register as at 2 April, so the reference is the previous close less the dividend. The close sits
+            Example, UBA on 3 April 2019: the previous close was ₦7.50, the reference ₦6.85, and the close ₦6.30. A final dividend of
+            ₦0.65 was paid to the register as at 2 April, so the reference is the previous close less the dividend. The close sits
             8% under the reference, inside the daily limit.
           </p>
         </Part>
@@ -282,7 +283,7 @@ export function CorporateActionsReport({ variant }: { variant: "proposal" | "sta
                 "None of their rows is counted. They are unverified, not events.", "Real events on those days cannot be seen from this copy."],
               ["Days when 10 or more shares differed", `${TOTALS.crowdedDays} days with ${crowdMin} to ${crowdMax} shares each, ${TOTALS.crowdedRows} rows. No other day has more than ${TOTALS.quietDayMax}. On these days ${crowdedUp}% of the references were above the previous close, against ${raisedShare}% elsewhere.`,
                 "A new rule sets aside any day with 10 or more shares re-priced. None of the rows is counted.", "The rows are still in the database table. The CSV marks them, and the table has no flag column."],
-              ["References above the previous close", `${TOTALS.raised} rows, all rises of 11% or less. A dividend, bonus issue, rights issue or split lowers the reference. Only a consolidation raises it, and by a multiple (Mansard rose from 0.83 to 3.32).`,
+              ["References above the previous close", `${TOTALS.raised} rows, all rises of 11% or less. A dividend, bonus issue, rights issue or split lowers the reference. Only a consolidation raises it, and by a multiple (Mansard rose from ₦0.83 to ₦3.32).`,
                 "A new rule sets these rows aside. A small rise looks like a previous close taken from a list that is no longer the day before.", "A genuine small rise would be missed. None is known."],
               ["Previous close far from the ex-day", `${TOTALS.held} rows had a previous close more than 7 days before the ex-day.`,
                 "Held for a source, not counted and not discarded. They are listed below.", "A suspension and a hole in our copy look the same."],
