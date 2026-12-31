@@ -1183,6 +1183,16 @@ def capex_not_financing(deal: dict) -> Optional[str]:
     return None
 
 
+def restored_bang_buyer(deal: dict) -> Optional[str]:
+    """The buyer's full name when the headline spells it with an exclamation mark ("Yum! Brands") and the stored buyer
+    is only the part after it ("Brands"). None otherwise."""
+    buyer = (deal.get("buyer") or "").strip()
+    if not buyer or "!" in buyer:
+        return None
+    m = re.search(r"\b([A-Z][\w&'\u2019.-]*!\s+" + re.escape(buyer) + r")\b", deal.get("headline") or "")
+    return " ".join(m.group(1).split()) if m else None
+
+
 _AMOUNT_IS_VALUATION = re.compile(r"(?i)(?:\d[\d.,]*\s?(?:[mbk]n?|million|billion|thousand|trillion)?\s*valuation\b|"
                                   r"\b(?:valuation|valued)\s+(?:of|at)\s+\W?\s*\d)")
 
@@ -1198,6 +1208,12 @@ def field_fixes(deal: dict) -> dict:
             fix["buyer"] = None
         if any(normalise_name(i) == target_key for i in deal.get("investors") or []):
             fix["investors"] = [i for i in deal["investors"] if normalise_name(i) != target_key]
+    # A company name with an exclamation mark ("Yum! Brands") is cut by the name reader to its last word.
+    bang = restored_bang_buyer(deal)
+    if bang:
+        fix["buyer"] = bang
+        if any(normalise_name(i) == normalise_name(deal.get("buyer")) for i in deal.get("investors") or []):
+            fix["investors"] = [bang if normalise_name(i) == normalise_name(deal.get("buyer")) else i for i in deal["investors"]]
     # "Gold Fields acquires stake in Asanko": the buyer is not the company bought. The headline names the object, else
     # it is described and stays unnamed ("Undisclosed african payment firm").
     if deal.get("deal_type") in ("acquisition", "exit") and target_key and normalise_name(deal.get("buyer")) == target_key:
@@ -4291,9 +4307,22 @@ def _name_review() -> dict:
             raw = {}
         cats = raw.get("not_companies") or {}
         _NAME_REVIEW = {"rename": raw.get("rename") or {},
+                        "parents": {k.casefold(): [b.casefold() for b in v] for k, v in (raw.get("parent_brands") or {}).items()},
                         "headline": {k.casefold(): v for k, v in (raw.get("target_from_headline") or {}).items()},
                         "category": {n.casefold(): cat for cat, names in cats.items() for n in names}}
     return _NAME_REVIEW
+
+
+def parent_of(a: Optional[str], b: Optional[str]) -> Optional[str]:
+    """Which of two target names is the parent company of the other, from the reviewed parent_brands list
+    ("Food Concepts" owns "Chicken Republic" and "PieXpress"): "a", "b" or None."""
+    parents = _name_review()["parents"]
+    x, y = (a or "").casefold().strip(), (b or "").casefold().strip()
+    if y in parents.get(x, []):
+        return "a"
+    if x in parents.get(y, []):
+        return "b"
+    return None
 
 
 def reviewed_name(name: Optional[str]) -> tuple[Optional[str], Optional[str]]:

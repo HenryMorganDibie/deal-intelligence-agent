@@ -210,3 +210,33 @@ def test_the_ingest_pass_applies_them_to_stored_reviewed_records():
     d = {**_reviewed(), "id": "a" * 16, "countries": ["EG"], "country": "EG", "sector": "banking"}
     out = hm._reclassify_stored({d["id"]: d}, {d["id"]: d})
     assert out[d["id"]]["buyer"] is None and out[d["id"]]["reviewed_on"] == "2026-11-11"
+
+
+def test_a_name_with_an_exclamation_mark_is_not_cut_to_its_last_word():
+    d = _deal("acquisition", "Food Concepts", "Yum! Brands Acquires Stake in Nigerian Restaurant Group Food Concepts", "Brands", "announced")
+    assert deals.reclassify(d)["buyer"] == "Yum! Brands"
+    assert "buyer" not in (deals.reclassify({**d, "buyer": "Yum! Brands"}) or {})
+
+
+def test_a_parent_and_its_brand_fold_into_one_deal():
+    from src import hosted_market as hm
+    a = {**_deal("acquisition", "Chicken Republic", "KFC Owner Yum! Brands to Acquire Controlling Stake in Chicken Republic Parent Company",
+                 "Brands", "completed"), "id": "5" * 16, "announced": "2026-12-30", "country": "NG",
+         "sources": [{"url": "u1"}, {"url": "u2"}, {"url": "u3"}]}
+    b = {**_deal("acquisition", "Food Concepts", "Yum! Brands Acquires Stake in Nigerian Restaurant Group Food Concepts", "Brands", "announced"),
+         "id": "6" * 16, "announced": "2026-12-31", "country": "NG", "sources": [{"url": "u4"}]}
+    out: dict = {}
+    hm._fold_parent_and_brand([a, b], out)
+    assert out[b["id"]]["merged_into"] == a["id"]
+    keep = out[a["id"]]
+    assert keep["target"] == "Food Concepts" and keep["also_targets"] == ["Chicken Republic"]
+    assert keep["buyer"] == "Yum! Brands" and len(keep["sources"]) == 4
+
+
+def test_two_unrelated_targets_of_one_buyer_do_not_fold():
+    from src import hosted_market as hm
+    a = {**_deal("acquisition", "Alpha Foods", "Yum! Brands buys Alpha Foods", "Yum! Brands"), "id": "a" * 16, "country": "NG"}
+    b = {**_deal("acquisition", "Beta Grill", "Yum! Brands buys Beta Grill", "Yum! Brands"), "id": "b" * 16, "country": "NG"}
+    out: dict = {}
+    hm._fold_parent_and_brand([a, b], out)
+    assert out == {}
