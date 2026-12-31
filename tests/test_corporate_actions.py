@@ -287,3 +287,35 @@ def test_a_row_without_a_previous_day_is_kept_because_nothing_shows_a_gap():
     notice = action(evidence="notice", action_type="bonus", sources=[SRC], reference=None, previous_day=None,
                     prev_close=None, close=None)
     assert ca.hold_long_gaps([notice])[0] == [notice]
+
+
+# ── days and rows the lists cannot support ──────────────────────
+
+def test_a_crowded_day_is_set_aside_whatever_share_of_the_board_it_is():
+    crowd = [action(symbol=f"S{i}", effective_date=D(2023, 2, 21)) for i in range(10)]
+    normal = [action(symbol=f"N{i}", effective_date=D(2023, 3, 1)) for i in range(6)]
+    kept, crowded = ca.split_crowded_days(crowd + normal)
+    assert crowded == {D(2023, 2, 21): 10} and [a.symbol for a in kept] == [f"N{i}" for i in range(6)]
+
+
+def test_nine_shares_on_one_day_are_kept():
+    nine = [action(symbol=f"S{i}") for i in range(9)]
+    assert ca.split_crowded_days(nine) == (nine, {})
+
+
+def test_the_crowded_day_limit_can_be_changed():
+    three = [action(symbol=f"S{i}") for i in range(3)]
+    assert ca.split_crowded_days(three, limit=3)[0] == []
+
+
+def test_a_reference_above_the_previous_close_is_set_aside_not_called_an_action():
+    down = action(symbol="DOWN")
+    up = action(symbol="UP", prev_close=11200.6, reference=12320.6)
+    kept, raised = ca.split_raised_references([down, up])
+    assert kept == [down] and raised == [up]
+
+
+def test_a_row_without_prices_is_not_called_raised():
+    notice = action(evidence="notice", action_type="bonus", sources=[SRC], reference=None, previous_day=None,
+                    prev_close=None, close=None)
+    assert ca.split_raised_references([notice]) == ([notice], [])

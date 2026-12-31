@@ -161,13 +161,19 @@ export const PUBLICATIONS = [
   {
     title: CORPORATE_ACTIONS_TITLE,
     description: CORPORATE_ACTIONS_DESCRIPTION,
-    publishedAt: "2026-12-30",
-    version: "Version 1",
+    publishedAt: "2026-12-31",
+    version: "Version 2",
     href: "/reports/ngx-corporate-actions-2026",
-    pdf: "/reports/ngx-corporate-actions-2026-v1.pdf",
-    csv: "/reports/ngx-corporate-actions-2026-v1.csv",
-    previousVersions: [],
-    coverage: "Corporate actions on Nigerian shares, read against the exchange's daily price lists",
+    pdf: "/reports/ngx-corporate-actions-2026-v2.pdf",
+    csv: "/reports/ngx-corporate-actions-2026-v2.csv",
+    previousVersions: [
+      {
+        label: "Version 1",
+        pdf: "/reports/ngx-corporate-actions-2026-v1.pdf",
+        csv: "/reports/ngx-corporate-actions-2026-v1.csv",
+      },
+    ],
+    coverage: "Corporate actions on Nigerian shares, 2014 to 2026, read against the exchange's daily price lists",
   },
   {
     title: PROMISES_TITLE,

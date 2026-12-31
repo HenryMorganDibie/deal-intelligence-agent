@@ -260,3 +260,41 @@ def hold_long_gaps(found: list[CorporateAction], max_days: int = MAX_GAP_DAYS):
         far = a.previous_day is not None and (a.effective_date - a.previous_day).days > max_days
         (held if far else kept).append(a)
     return kept, held
+
+
+MAX_ADJUSTED_PER_DAY = 10
+
+
+def split_crowded_days(found: list[CorporateAction], limit: int = MAX_ADJUSTED_PER_DAY):
+    """Set aside the days on which `limit` or more shares show a re-pricing.
+
+    `split_gap_days` catches a day when a quarter of the board differs. A missing or mislabelled list can also touch
+    only part of the board, and in the 2014 to 2026 scan six days carried 16 to 27 shares each while no other day
+    carried more than six: the two groups did not overlap, so the limit sits between them. On those days more than half
+    of the references were above the previous close, against 6% on all other days, which is what a stale previous close
+    looks like and not what an entitlement looks like. None of their rows are kept: they are unverifiable.
+
+    Returns (kept rows, {crowded day: shares showing a difference}).
+    """
+    hit: dict[date, int] = {}
+    for a in found:
+        hit[a.effective_date] = hit.get(a.effective_date, 0) + 1
+    crowded = {d: n for d, n in hit.items() if n >= limit}
+    return [a for a in found if a.effective_date not in crowded], crowded
+
+
+def split_raised_references(found: list[CorporateAction]):
+    """Set aside rows whose reference is above the previous close.
+
+    A cash dividend, a bonus issue, a rights issue and a split all lower the reference. Only a consolidation raises it,
+    and by a multiple, not by a few per cent. Every upward row in the scan was a rise of 11% or less, which fits a
+    previous close taken from a list that is no longer the day before: the share moved in a list we do not hold.
+    These rows are neither stored as actions nor discarded from the record: they are returned for the report to list.
+
+    Returns (kept rows, raised rows).
+    """
+    kept, raised = [], []
+    for a in found:
+        up = a.reference is not None and a.prev_close is not None and a.reference > a.prev_close
+        (raised if up else kept).append(a)
+    return kept, raised
