@@ -315,6 +315,12 @@ async def collect(window: str = "when:2d", include_feeds: bool = True, include_c
                 continue
             seen.add(key)
             out.append(it)
+    from src.engines import submitted_sources
+    for it in submitted_sources.to_items(submitted_sources.load()):
+        key = re.sub(r"\W+", " ", it["title"].lower()).strip()
+        if key not in seen:
+            seen.add(key)
+            out.append(it)
     from src.engines.source_switches import without_disabled
     return without_disabled(out)                  # stories from a source switched off in admin never enter
 
