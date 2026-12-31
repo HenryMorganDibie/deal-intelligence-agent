@@ -3,12 +3,12 @@
     "AO": {
       "country_code": "AO",
       "country_name": "Angola",
-      "fetched_at": "2026-12-24T11:56:22Z",
-      "generated_at": "2026-12-24T11:56:22.834296Z",
+      "fetched_at": "2026-12-31T12:43:36Z",
+      "generated_at": "2026-12-31T12:43:36.106699Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -17,12 +17,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "AOA per USD",
-          "value": 926.4853
+          "value": 926.5334
         },
         {
           "as_of_period": "2026-09",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -39,12 +39,12 @@
     "BF": {
       "country_code": "BF",
       "country_name": "Burkina Faso",
-      "fetched_at": "2026-12-24T11:53:23Z",
-      "generated_at": "2026-12-24T11:53:23.971353Z",
+      "fetched_at": "2026-12-31T12:40:33Z",
+      "generated_at": "2026-12-31T12:40:33.922911Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -53,7 +53,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -87,12 +87,12 @@
     "BI": {
       "country_code": "BI",
       "country_name": "Burundi",
-      "fetched_at": "2026-12-24T11:57:39Z",
-      "generated_at": "2026-12-24T11:57:39.592570Z",
+      "fetched_at": "2026-12-31T12:44:54Z",
+      "generated_at": "2026-12-31T12:44:54.217234Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -101,7 +101,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "BIF per USD",
-          "value": 3011.5588
+          "value": 3011.7025
         },
         {
           "as_of_period": "2026-10",
@@ -123,12 +123,12 @@
     "BJ": {
       "country_code": "BJ",
       "country_name": "Benin",
-      "fetched_at": "2026-12-24T11:53:11Z",
-      "generated_at": "2026-12-24T11:53:11.149651Z",
+      "fetched_at": "2026-12-31T12:40:20Z",
+      "generated_at": "2026-12-31T12:40:20.888736Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -137,7 +137,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -171,12 +171,12 @@
     "BW": {
       "country_code": "BW",
       "country_name": "Botswana",
-      "fetched_at": "2026-12-24T12:01:06Z",
-      "generated_at": "2026-12-24T12:01:06.044742Z",
+      "fetched_at": "2026-12-31T12:48:24Z",
+      "generated_at": "2026-12-31T12:48:24.180402Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -185,7 +185,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "BWP per USD",
-          "value": 14.6258
+          "value": 14.6911
         },
         {
           "as_of_period": "2026-08",
@@ -219,12 +219,12 @@
     "CD": {
       "country_code": "CD",
       "country_name": "Democratic Republic of the Congo",
-      "fetched_at": "2026-12-24T11:57:01Z",
-      "generated_at": "2026-12-24T11:57:01.188626Z",
+      "fetched_at": "2026-12-31T12:44:15Z",
+      "generated_at": "2026-12-31T12:44:15.181556Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -233,12 +233,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "CDF per USD",
-          "value": 2311.9097
+          "value": 2312.1152
         },
         {
           "as_of_period": "2026-09",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -351,12 +351,12 @@
     "CI": {
       "country_code": "CI",
       "country_name": "C\u00f4te d'Ivoire",
-      "fetched_at": "2026-12-24T11:53:49Z",
-      "generated_at": "2026-12-24T11:53:49.584669Z",
+      "fetched_at": "2026-12-31T12:41:00Z",
+      "generated_at": "2026-12-31T12:41:00.125466Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -365,7 +365,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-10",
@@ -399,12 +399,12 @@
     "CM": {
       "country_code": "CM",
       "country_name": "Cameroon",
-      "fetched_at": "2026-12-24T11:56:35Z",
-      "generated_at": "2026-12-24T11:56:35.655507Z",
+      "fetched_at": "2026-12-31T12:43:49Z",
+      "generated_at": "2026-12-31T12:43:49.169651Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -413,7 +413,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XAF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -447,12 +447,12 @@
     "CV": {
       "country_code": "CV",
       "country_name": "Cabo Verde",
-      "fetched_at": "2026-12-24T11:53:36Z",
-      "generated_at": "2026-12-24T11:53:36.700540Z",
+      "fetched_at": "2026-12-31T12:40:47Z",
+      "generated_at": "2026-12-31T12:40:46.937281Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -461,7 +461,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "CVE per USD",
-          "value": 103.2616
+          "value": 103.9875
         },
         {
           "as_of_period": "2026-07",
@@ -483,12 +483,12 @@
     "DJ": {
       "country_code": "DJ",
       "country_name": "Djibouti",
-      "fetched_at": "2026-12-24T11:58:05Z",
-      "generated_at": "2026-12-24T11:58:05.229908Z",
+      "fetched_at": "2026-12-31T12:45:20Z",
+      "generated_at": "2026-12-31T12:45:20.164535Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -567,12 +567,12 @@
     "EG": {
       "country_code": "EG",
       "country_name": "Egypt",
-      "fetched_at": "2026-12-24T11:52:06Z",
-      "generated_at": "2026-12-24T11:52:06.952860Z",
+      "fetched_at": "2026-12-31T12:39:15Z",
+      "generated_at": "2026-12-31T12:39:15.476540Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -581,7 +581,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "EGP per USD",
-          "value": 53.8997
+          "value": 53.4469
         },
         {
           "as_of_period": "2026-08",
@@ -615,12 +615,12 @@
     "ER": {
       "country_code": "ER",
       "country_name": "Eritrea",
-      "fetched_at": "2026-12-24T11:58:17Z",
-      "generated_at": "2026-12-24T11:58:17.926932Z",
+      "fetched_at": "2026-12-31T12:45:33Z",
+      "generated_at": "2026-12-31T12:45:33.041343Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -651,12 +651,12 @@
     "ET": {
       "country_code": "ET",
       "country_name": "Ethiopia",
-      "fetched_at": "2026-12-24T11:58:30Z",
-      "generated_at": "2026-12-24T11:58:30.686345Z",
+      "fetched_at": "2026-12-31T12:45:46Z",
+      "generated_at": "2026-12-31T12:45:46.026095Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -665,12 +665,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "ETB per USD",
-          "value": 161.6012
+          "value": 161.7683
         },
         {
           "as_of_period": "2026-09",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -687,12 +687,12 @@
     "GA": {
       "country_code": "GA",
       "country_name": "Gabon",
-      "fetched_at": "2026-12-24T11:57:26Z",
-      "generated_at": "2026-12-24T11:57:26.824037Z",
+      "fetched_at": "2026-12-31T12:44:41Z",
+      "generated_at": "2026-12-31T12:44:41.056493Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -701,7 +701,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XAF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -735,12 +735,12 @@
     "GH": {
       "country_code": "GH",
       "country_name": "Ghana",
-      "fetched_at": "2026-12-24T11:54:15Z",
-      "generated_at": "2026-12-24T11:54:15.216414Z",
+      "fetched_at": "2026-12-31T12:41:26Z",
+      "generated_at": "2026-12-31T12:41:26.216641Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -749,7 +749,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "GHS per USD",
-          "value": 12.0458
+          "value": 11.9556
         },
         {
           "as_of_period": "2026-08",
@@ -764,16 +764,16 @@
           "value": 4.997866
         },
         {
-          "as_of_period": "2026-12-23",
+          "as_of_period": "2026-12-30",
           "frequency": "monthly",
           "freshness": "current",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
-          "retrieved_at": "2026-12-24T04:22:32.725304Z",
+          "retrieved_at": "2026-12-31T04:28:58.519713Z",
           "source": "bog_gh_signals",
           "unit": "lcu_per_usd",
-          "value": 12.035
+          "value": 12.02
         },
         {
           "as_of_period": "2026-12-23",
@@ -782,7 +782,7 @@
           "location_name": null,
           "metric_key": "policy_rate_pct",
           "name": "policy_rate_pct",
-          "retrieved_at": "2026-12-24T04:22:32.725304Z",
+          "retrieved_at": "2026-12-31T04:28:58.519713Z",
           "source": "bog_gh_signals",
           "unit": "percent",
           "value": 11.0
@@ -795,12 +795,12 @@
     "GM": {
       "country_code": "GM",
       "country_name": "Gambia",
-      "fetched_at": "2026-12-24T11:54:02Z",
-      "generated_at": "2026-12-24T11:54:02.362076Z",
+      "fetched_at": "2026-12-31T12:41:13Z",
+      "generated_at": "2026-12-31T12:41:13.158584Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -809,7 +809,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "GMD per USD",
-          "value": 74.8077
+          "value": 74.7499
         },
         {
           "as_of_period": "2026-10",
@@ -867,12 +867,12 @@
     "GQ": {
       "country_code": "GQ",
       "country_name": "Equatorial Guinea",
-      "fetched_at": "2026-12-24T11:57:14Z",
-      "generated_at": "2026-12-24T11:57:14.036240Z",
+      "fetched_at": "2026-12-31T12:44:28Z",
+      "generated_at": "2026-12-31T12:44:28.132551Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -881,7 +881,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XAF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -915,12 +915,12 @@
     "GW": {
       "country_code": "GW",
       "country_name": "Guinea-Bissau",
-      "fetched_at": "2026-12-24T11:54:27Z",
-      "generated_at": "2026-12-24T11:54:27.982557Z",
+      "fetched_at": "2026-12-31T12:41:39Z",
+      "generated_at": "2026-12-31T12:41:39.173431Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -929,7 +929,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -963,12 +963,12 @@
     "KE": {
       "country_code": "KE",
       "country_name": "Kenya",
-      "fetched_at": "2026-12-24T11:58:43Z",
-      "generated_at": "2026-12-24T11:58:43.448778Z",
+      "fetched_at": "2026-12-31T12:45:59Z",
+      "generated_at": "2026-12-31T12:45:58.978864Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -977,7 +977,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "KES per USD",
-          "value": 130.175
+          "value": 129.9225
         },
         {
           "as_of_period": "2026-10",
@@ -1035,12 +1035,12 @@
     "KM": {
       "country_code": "KM",
       "country_name": "Comoros",
-      "fetched_at": "2026-12-24T11:57:52Z",
-      "generated_at": "2026-12-24T11:57:52.388318Z",
+      "fetched_at": "2026-12-31T12:45:07Z",
+      "generated_at": "2026-12-31T12:45:07.240380Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1049,7 +1049,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "KMF per USD",
-          "value": 460.7207
+          "value": 463.9595
         },
         {
           "as_of_period": "2026-10",
@@ -1071,12 +1071,12 @@
     "LR": {
       "country_code": "LR",
       "country_name": "Liberia",
-      "fetched_at": "2026-12-24T11:54:40Z",
-      "generated_at": "2026-12-24T11:54:40.726246Z",
+      "fetched_at": "2026-12-31T12:41:52Z",
+      "generated_at": "2026-12-31T12:41:52.100769Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1085,7 +1085,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "LRD per USD",
-          "value": 161.2598
+          "value": 161.0612
         },
         {
           "as_of_period": "2025-08",
@@ -1107,12 +1107,12 @@
     "LS": {
       "country_code": "LS",
       "country_name": "Lesotho",
-      "fetched_at": "2026-12-24T12:01:31Z",
-      "generated_at": "2026-12-24T12:01:31.492840Z",
+      "fetched_at": "2026-12-31T12:48:50Z",
+      "generated_at": "2026-12-31T12:48:50.167192Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1121,7 +1121,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "LSL per USD",
-          "value": 17.7936
+          "value": 17.9544
         },
         {
           "as_of_period": "2026-08",
@@ -1155,12 +1155,12 @@
     "LY": {
       "country_code": "LY",
       "country_name": "Libya",
-      "fetched_at": "2026-12-24T11:52:19Z",
-      "generated_at": "2026-12-24T11:52:19.704721Z",
+      "fetched_at": "2026-12-31T12:39:28Z",
+      "generated_at": "2026-12-31T12:39:28.552532Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1169,7 +1169,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "LYD per USD",
-          "value": 6.5431
+          "value": 6.5486
         },
         {
           "as_of_period": "2026-04",
@@ -1191,12 +1191,12 @@
     "MA": {
       "country_code": "MA",
       "country_name": "Morocco",
-      "fetched_at": "2026-12-24T11:52:32Z",
-      "generated_at": "2026-12-24T11:52:32.591675Z",
+      "fetched_at": "2026-12-31T12:39:41Z",
+      "generated_at": "2026-12-31T12:39:41.800232Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1205,7 +1205,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "MAD per USD",
-          "value": 10.3109
+          "value": 10.2883
         },
         {
           "as_of_period": "2026-08",
@@ -1238,7 +1238,7 @@
           "location_name": null,
           "metric_key": "policy_rate_pct",
           "name": "policy_rate_pct",
-          "retrieved_at": "2026-12-24T11:27:30.269501Z",
+          "retrieved_at": "2026-12-31T11:59:10.293919Z",
           "source": "bkam_ma_policy_signals",
           "unit": "percent",
           "value": 2.25
@@ -1287,12 +1287,12 @@
     "ML": {
       "country_code": "ML",
       "country_name": "Mali",
-      "fetched_at": "2026-12-24T11:54:53Z",
-      "generated_at": "2026-12-24T11:54:53.475972Z",
+      "fetched_at": "2026-12-31T12:42:05Z",
+      "generated_at": "2026-12-31T12:42:05.116112Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1301,7 +1301,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -1335,12 +1335,12 @@
     "MR": {
       "country_code": "MR",
       "country_name": "Mauritania",
-      "fetched_at": "2026-12-24T11:55:06Z",
-      "generated_at": "2026-12-24T11:55:06.247516Z",
+      "fetched_at": "2026-12-31T12:42:18Z",
+      "generated_at": "2026-12-31T12:42:18.126796Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1349,7 +1349,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "MRU per USD",
-          "value": 41.0396
+          "value": 41.0569
         },
         {
           "as_of_period": "2024-08",
@@ -1371,12 +1371,12 @@
     "MU": {
       "country_code": "MU",
       "country_name": "Mauritius",
-      "fetched_at": "2026-12-24T11:58:56Z",
-      "generated_at": "2026-12-24T11:58:56.246566Z",
+      "fetched_at": "2026-12-31T12:46:12Z",
+      "generated_at": "2026-12-31T12:46:12.125756Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1385,7 +1385,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "MUR per USD",
-          "value": 47.4396
+          "value": 47.1195
         },
         {
           "as_of_period": "2026-08",
@@ -1455,12 +1455,12 @@
     "MZ": {
       "country_code": "MZ",
       "country_name": "Mozambique",
-      "fetched_at": "2026-12-24T11:59:09Z",
-      "generated_at": "2026-12-24T11:59:09.080686Z",
+      "fetched_at": "2026-12-31T12:46:25Z",
+      "generated_at": "2026-12-31T12:46:25.347688Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1469,7 +1469,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "MZN per USD",
-          "value": 63.7653
+          "value": 63.8687
         },
         {
           "as_of_period": "2026-08",
@@ -1503,12 +1503,12 @@
     "NA": {
       "country_code": "NA",
       "country_name": "Namibia",
-      "fetched_at": "2026-12-24T12:01:44Z",
-      "generated_at": "2026-12-24T12:01:44.287897Z",
+      "fetched_at": "2026-12-31T12:49:03Z",
+      "generated_at": "2026-12-31T12:49:03.203957Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1517,7 +1517,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "NAD per USD",
-          "value": 17.7936
+          "value": 17.9544
         },
         {
           "as_of_period": "2026-08",
@@ -1563,12 +1563,12 @@
     "NE": {
       "country_code": "NE",
       "country_name": "Niger",
-      "fetched_at": "2026-12-24T11:55:19Z",
-      "generated_at": "2026-12-24T11:55:19.016352Z",
+      "fetched_at": "2026-12-31T12:42:31Z",
+      "generated_at": "2026-12-31T12:42:31.129332Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1577,7 +1577,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -1611,12 +1611,12 @@
     "NG": {
       "country_code": "NG",
       "country_name": "Nigeria",
-      "fetched_at": "2026-12-24T11:55:31Z",
-      "generated_at": "2026-12-24T11:55:31.664627Z",
+      "fetched_at": "2026-12-31T12:42:44Z",
+      "generated_at": "2026-12-31T12:42:44.130020Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1625,7 +1625,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "NGN per USD",
-          "value": 1398.9171
+          "value": 1387.9896
         },
         {
           "as_of_period": "2026-11",
@@ -1634,22 +1634,22 @@
           "location_name": null,
           "metric_key": "inflation_cpi_latest_yoy_pct",
           "name": "inflation_cpi_latest_yoy_pct",
-          "retrieved_at": "2026-12-24T11:27:27.810793Z",
+          "retrieved_at": "2026-12-31T11:59:07.906000Z",
           "source": "cbn_ng_signals",
           "unit": "percent",
           "value": 13.92
         },
         {
-          "as_of_period": "2026-12-23",
+          "as_of_period": "2026-12-30",
           "frequency": "monthly",
           "freshness": "current",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
-          "retrieved_at": "2026-12-24T11:27:27.810793Z",
+          "retrieved_at": "2026-12-31T11:59:07.906000Z",
           "source": "cbn_ng_signals",
           "unit": "lcu_per_usd",
-          "value": 1399.4356
+          "value": 1386.6127
         },
         {
           "as_of_period": "2026-11-01",
@@ -1658,7 +1658,7 @@
           "location_name": null,
           "metric_key": "policy_rate_pct",
           "name": "policy_rate_pct",
-          "retrieved_at": "2026-12-24T11:27:27.810793Z",
+          "retrieved_at": "2026-12-31T11:59:07.906000Z",
           "source": "cbn_ng_signals",
           "unit": "percent",
           "value": 23.0
@@ -1671,12 +1671,12 @@
     "RW": {
       "country_code": "RW",
       "country_name": "Rwanda",
-      "fetched_at": "2026-12-24T11:59:22Z",
-      "generated_at": "2026-12-24T11:59:22.553746Z",
+      "fetched_at": "2026-12-31T12:46:38Z",
+      "generated_at": "2026-12-31T12:46:38.429515Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1685,7 +1685,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "RWF per USD",
-          "value": 1480.5723
+          "value": 1482.8866
         },
         {
           "as_of_period": "2026-10",
@@ -1707,12 +1707,12 @@
     "SC": {
       "country_code": "SC",
       "country_name": "Seychelles",
-      "fetched_at": "2026-12-24T11:59:35Z",
-      "generated_at": "2026-12-24T11:59:35.351124Z",
+      "fetched_at": "2026-12-31T12:46:51Z",
+      "generated_at": "2026-12-31T12:46:51.465174Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1721,7 +1721,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "SCR per USD",
-          "value": 14.5625
+          "value": 14.0797
         },
         {
           "as_of_period": "2026-10",
@@ -1743,12 +1743,12 @@
     "SD": {
       "country_code": "SD",
       "country_name": "Sudan",
-      "fetched_at": "2026-12-24T11:52:45Z",
-      "generated_at": "2026-12-24T11:52:45.444581Z",
+      "fetched_at": "2026-12-31T12:39:54Z",
+      "generated_at": "2026-12-31T12:39:54.807646Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1757,7 +1757,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "SDG per USD",
-          "value": 544.0716
+          "value": 543.8068
         },
         {
           "as_of_period": "2023-10",
@@ -1779,12 +1779,12 @@
     "SL": {
       "country_code": "SL",
       "country_name": "Sierra Leone",
-      "fetched_at": "2026-12-24T11:55:57Z",
-      "generated_at": "2026-12-24T11:55:57.334314Z",
+      "fetched_at": "2026-12-31T12:43:10Z",
+      "generated_at": "2026-12-31T12:43:10.118775Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1793,12 +1793,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "SLE per USD",
-          "value": 23.4585
+          "value": 23.398
         },
         {
           "as_of_period": "2026-09",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
@@ -1815,12 +1815,12 @@
     "SN": {
       "country_code": "SN",
       "country_name": "Senegal",
-      "fetched_at": "2026-12-24T11:55:44Z",
-      "generated_at": "2026-12-24T11:55:44.468166Z",
+      "fetched_at": "2026-12-31T12:42:57Z",
+      "generated_at": "2026-12-31T12:42:57.197980Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1829,7 +1829,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -1863,12 +1863,12 @@
     "SO": {
       "country_code": "SO",
       "country_name": "Somalia",
-      "fetched_at": "2026-12-24T11:59:48Z",
-      "generated_at": "2026-12-24T11:59:48.120084Z",
+      "fetched_at": "2026-12-31T12:47:04Z",
+      "generated_at": "2026-12-31T12:47:04.497599Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1877,7 +1877,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "SOS per USD",
-          "value": 571.2672
+          "value": 571.0184
         },
         {
           "as_of_period": "2018-06",
@@ -1899,12 +1899,12 @@
     "SS": {
       "country_code": "SS",
       "country_name": "South Sudan",
-      "fetched_at": "2026-12-24T12:00:02Z",
-      "generated_at": "2026-12-24T12:00:02.012613Z",
+      "fetched_at": "2026-12-31T12:47:18Z",
+      "generated_at": "2026-12-31T12:47:18.569953Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1913,7 +1913,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "SSP per USD",
-          "value": 6128.6905
+          "value": 6122.0376
         }
       ],
       "source": "Africa API (source attribution retained per observation)",
@@ -1959,12 +1959,12 @@
     "SZ": {
       "country_code": "SZ",
       "country_name": "Eswatini",
-      "fetched_at": "2026-12-24T12:01:18Z",
-      "generated_at": "2026-12-24T12:01:18.756841Z",
+      "fetched_at": "2026-12-31T12:48:37Z",
+      "generated_at": "2026-12-31T12:48:37.151620Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -1973,7 +1973,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "SZL per USD",
-          "value": 17.7936
+          "value": 17.9544
         },
         {
           "as_of_period": "2026-10",
@@ -1995,12 +1995,12 @@
     "TD": {
       "country_code": "TD",
       "country_name": "Chad",
-      "fetched_at": "2026-12-24T11:56:48Z",
-      "generated_at": "2026-12-24T11:56:48.382503Z",
+      "fetched_at": "2026-12-31T12:44:02Z",
+      "generated_at": "2026-12-31T12:44:02.135459Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2009,7 +2009,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XAF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -2043,12 +2043,12 @@
     "TG": {
       "country_code": "TG",
       "country_name": "Togo",
-      "fetched_at": "2026-12-24T11:56:10Z",
-      "generated_at": "2026-12-24T11:56:10.115679Z",
+      "fetched_at": "2026-12-31T12:43:23Z",
+      "generated_at": "2026-12-31T12:43:23.099762Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2057,7 +2057,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "XOF per USD",
-          "value": 614.2942
+          "value": 618.6127
         },
         {
           "as_of_period": "2026-08",
@@ -2091,12 +2091,12 @@
     "TN": {
       "country_code": "TN",
       "country_name": "Tunisia",
-      "fetched_at": "2026-12-24T11:52:58Z",
-      "generated_at": "2026-12-24T11:52:58.307126Z",
+      "fetched_at": "2026-12-31T12:40:07Z",
+      "generated_at": "2026-12-31T12:40:07.830268Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2105,7 +2105,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "TND per USD",
-          "value": 3.1122
+          "value": 3.1412
         },
         {
           "as_of_period": "2026-08",
@@ -2120,25 +2120,25 @@
           "value": 5.389541
         },
         {
-          "as_of_period": "2026-12-22",
+          "as_of_period": "2026-12-29",
           "frequency": "monthly",
           "freshness": "current",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
-          "retrieved_at": "2026-12-24T04:26:09.317894Z",
+          "retrieved_at": "2026-12-31T04:30:20.624438Z",
           "source": "bct_tn_signals",
           "unit": "lcu_per_usd",
-          "value": 3.1336
+          "value": 3.1491
         },
         {
-          "as_of_period": "2026-12-23",
+          "as_of_period": "2026-12-30",
           "frequency": "ad_hoc",
           "freshness": "current",
           "location_name": null,
           "metric_key": "policy_rate_pct",
           "name": "policy_rate_pct",
-          "retrieved_at": "2026-12-24T04:26:09.317894Z",
+          "retrieved_at": "2026-12-31T04:30:20.624438Z",
           "source": "bct_tn_signals",
           "unit": "percent",
           "value": 7.0
@@ -2151,12 +2151,12 @@
     "TZ": {
       "country_code": "TZ",
       "country_name": "Tanzania",
-      "fetched_at": "2026-12-24T12:00:14Z",
-      "generated_at": "2026-12-24T12:00:14.845103Z",
+      "fetched_at": "2026-12-31T12:47:31Z",
+      "generated_at": "2026-12-31T12:47:31.616427Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2165,7 +2165,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "TZS per USD",
-          "value": 2792.481
+          "value": 2804.5715
         },
         {
           "as_of_period": "2026-11",
@@ -2174,7 +2174,7 @@
           "location_name": null,
           "metric_key": "inflation_cpi_latest_yoy_pct",
           "name": "inflation_cpi_latest_yoy_pct",
-          "retrieved_at": "2026-12-24T10:57:08.051897Z",
+          "retrieved_at": "2026-12-30T16:06:20.534978Z",
           "source": "bot_tz_signals",
           "unit": "percent",
           "value": 4.3
@@ -2192,16 +2192,16 @@
           "value": 6.4
         },
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-30",
           "frequency": "monthly",
           "freshness": "current",
           "location_name": null,
           "metric_key": "official_exchange_rate_latest_lcu_per_usd",
           "name": "official_exchange_rate_latest_lcu_per_usd",
-          "retrieved_at": "2026-12-24T10:57:08.051897Z",
+          "retrieved_at": "2026-12-30T16:06:20.534978Z",
           "source": "bot_tz_signals",
           "unit": "lcu_per_usd",
-          "value": 2777.82995
+          "value": 2783.66095
         },
         {
           "as_of_period": "2026-Q4",
@@ -2210,7 +2210,7 @@
           "location_name": null,
           "metric_key": "policy_rate_pct",
           "name": "policy_rate_pct",
-          "retrieved_at": "2026-12-24T10:57:08.051897Z",
+          "retrieved_at": "2026-12-30T16:06:20.534978Z",
           "source": "bot_tz_signals",
           "unit": "percent",
           "value": 6.25
@@ -2223,12 +2223,12 @@
     "UG": {
       "country_code": "UG",
       "country_name": "Uganda",
-      "fetched_at": "2026-12-24T12:00:27Z",
-      "generated_at": "2026-12-24T12:00:27.690023Z",
+      "fetched_at": "2026-12-31T12:47:44Z",
+      "generated_at": "2026-12-31T12:47:44.869655Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2237,12 +2237,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "UGX per USD",
-          "value": 4252.3529
+          "value": 4195.4915
         },
         {
           "as_of_period": "2026-09",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "inflation_cpi_latest_yoy_pct",
           "name": "inflation_cpi_latest_yoy_pct",
@@ -2271,12 +2271,12 @@
     "ZA": {
       "country_code": "ZA",
       "country_name": "South Africa",
-      "fetched_at": "2026-12-24T12:01:56Z",
-      "generated_at": "2026-12-24T12:01:56.978892Z",
+      "fetched_at": "2026-12-31T12:49:16Z",
+      "generated_at": "2026-12-31T12:49:16.124489Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2285,7 +2285,7 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "ZAR per USD",
-          "value": 17.7929
+          "value": 17.9545
         },
         {
           "as_of_period": "2026-11",
@@ -2331,12 +2331,12 @@
     "ZM": {
       "country_code": "ZM",
       "country_name": "Zambia",
-      "fetched_at": "2026-12-24T12:00:40Z",
-      "generated_at": "2026-12-24T12:00:40.453485Z",
+      "fetched_at": "2026-12-31T12:47:57Z",
+      "generated_at": "2026-12-31T12:47:57.864119Z",
       "message": null,
       "observations": [
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "daily",
           "freshness": "current",
           "location_name": null,
@@ -2345,12 +2345,12 @@
           "retrieved_at": null,
           "source": "fx_usd_daily",
           "unit": "ZMW per USD",
-          "value": 22.4983
+          "value": 22.7469
         },
         {
           "as_of_period": "2026-09",
           "frequency": "monthly",
-          "freshness": "recent",
+          "freshness": "historical",
           "location_name": null,
           "metric_key": "inflation_cpi_latest_yoy_pct",
           "name": "inflation_cpi_latest_yoy_pct",
@@ -2379,8 +2379,8 @@
     "ZW": {
       "country_code": "ZW",
       "country_name": "Zimbabwe",
-      "fetched_at": "2026-12-24T12:00:53Z",
-      "generated_at": "2026-12-24T12:00:53.210695Z",
+      "fetched_at": "2026-12-31T12:48:11Z",
+      "generated_at": "2026-12-31T12:48:11.088494Z",
       "message": null,
       "observations": [
         {
@@ -2402,10 +2402,10 @@
     }
   },
   "countries_failed": 0,
-  "countries_kept_from_this_week": 54,
-  "countries_refreshed": 0,
+  "countries_kept_from_this_week": 7,
+  "countries_refreshed": 47,
   "countries_requested": 54,
-  "generated_at": "2026-12-30T12:10:26Z",
+  "generated_at": "2026-12-31T12:49:16Z",
   "source": "Africa API country signals endpoint",
   "source_url": "https://africa-api.com/docs/signals",
   "unused_by_country": {
@@ -2430,39 +2430,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 270.18,
+          "value": 366.85,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 53.06,
+          "value": 109.67,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 78.31,
+          "value": 77.43,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 22.63,
+          "value": 21.78,
           "why": "metric not used"
         },
         {
@@ -2529,12 +2529,12 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
           "unit": "persons",
-          "value": 1249999.5,
+          "value": 1749999.5,
           "why": "metric not used"
         },
         {
@@ -2650,7 +2650,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -2659,7 +2659,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -2668,21 +2668,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 13.59,
+          "value": 15.86,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.74,
+          "value": 26.49,
           "why": "metric not used"
         },
         {
@@ -2740,7 +2740,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -2861,39 +2861,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 214.96,
+          "value": 241.71,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 47.44,
+          "value": 71.04,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 81.51,
+          "value": 83.95,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 21.32,
+          "value": 20.05,
           "why": "metric not used"
         },
         {
@@ -2978,7 +2978,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -3099,16 +3099,16 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.37,
+          "value": 0.01,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -3117,21 +3117,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 30.78,
+          "value": 29.61,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 26.84,
+          "value": 27.75,
           "why": "metric not used"
         },
         {
@@ -3189,7 +3189,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -3310,39 +3310,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 23.03,
+          "value": 20.6,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 2.8,
+          "value": 11.66,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 34.35,
+          "value": 32.09,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 31.92,
+          "value": 32.26,
           "why": "metric not used"
         },
         {
@@ -3530,39 +3530,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 126.88,
+          "value": 128.92,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 10.91,
+          "value": 33.82,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 65.26,
+          "value": 80.31,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 27.14,
+          "value": 25.54,
           "why": "metric not used"
         },
         {
@@ -3620,7 +3620,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -4163,39 +4163,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 22.68,
+          "value": 8.37,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.12,
+          "value": 0.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 48.78,
+          "value": 42.03,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.72,
+          "value": 27.22,
           "why": "metric not used"
         },
         {
@@ -4253,7 +4253,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -4374,39 +4374,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.0,
+          "value": 0.41,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.0,
+          "value": 0.41,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 56.54,
+          "value": 59.32,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 22.65,
+          "value": 22.84,
           "why": "metric not used"
         },
         {
@@ -4464,7 +4464,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -4585,39 +4585,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 14.93,
+          "value": 13.54,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 4.32,
+          "value": 0.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 70.08,
+          "value": 66.6,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 24.74,
+          "value": 24.82,
           "why": "metric not used"
         },
         {
@@ -4787,39 +4787,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 9.61,
+          "value": 10.73,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.83,
+          "value": 1.12,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 70.29,
+          "value": 64.57,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 26.07,
+          "value": 24.73,
           "why": "metric not used"
         },
         {
@@ -5227,7 +5227,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -5236,30 +5236,30 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.03,
+          "value": 0.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 47.72,
+          "value": 45.17,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 12.58,
+          "value": 13.36,
           "why": "metric not used"
         },
         {
@@ -5474,39 +5474,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 14.02,
+          "value": 14.17,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 4.68,
+          "value": 0.46,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 68.57,
+          "value": 46.25,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 20.62,
+          "value": 21.77,
           "why": "metric not used"
         },
         {
@@ -5676,39 +5676,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 13.17,
+          "value": 9.53,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 1.5,
+          "value": 0.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 64.47,
+          "value": 49.38,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 17.88,
+          "value": 19.23,
           "why": "metric not used"
         },
         {
@@ -5905,39 +5905,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 152.53,
+          "value": 138.19,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 25.75,
+          "value": 34.39,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 90.44,
+          "value": 79.66,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 24.19,
+          "value": 24.95,
           "why": "metric not used"
         },
         {
@@ -6125,16 +6125,16 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 9.21,
+          "value": 3.29,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -6143,30 +6143,30 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 43.37,
+          "value": 38.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 26.7,
+          "value": 28.82,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-19",
+          "as_of_period": "2026-12-24",
           "frequency": "ad_hoc",
           "metric_key": "treasury_bill_91d_rate_pct",
           "name": null,
           "unit": "percent",
-          "value": 4.7723,
+          "value": 4.7681,
           "why": "metric not used"
         },
         {
@@ -6354,16 +6354,16 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 6.73,
+          "value": 5.76,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -6372,21 +6372,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 45.99,
+          "value": 43.96,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 26.28,
+          "value": 25.56,
           "why": "metric not used"
         },
         {
@@ -6767,39 +6767,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 143.72,
+          "value": 156.74,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 28.01,
+          "value": 40.59,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 87.75,
+          "value": 88.47,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.77,
+          "value": 25.93,
           "why": "metric not used"
         },
         {
@@ -6969,7 +6969,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -6978,7 +6978,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -6987,21 +6987,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 37.89,
+          "value": 32.19,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.81,
+          "value": 25.51,
           "why": "metric not used"
         },
         {
@@ -7162,39 +7162,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 43.14,
+          "value": 38.51,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 6.63,
+          "value": 4.03,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 55.1,
+          "value": 56.9,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 28.5,
+          "value": 28.2,
           "why": "metric not used"
         },
         {
@@ -7324,7 +7324,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -7472,39 +7472,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 95.85,
+          "value": 129.66,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 62.6,
+          "value": 37.53,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 77.9,
+          "value": 73.8,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 29.33,
+          "value": 29.78,
           "why": "metric not used"
         },
         {
@@ -7674,39 +7674,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 15.44,
+          "value": 12.73,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 1.56,
+          "value": 0.33,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 83.44,
+          "value": 76.58,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.68,
+          "value": 26.12,
           "why": "metric not used"
         },
         {
@@ -7878,39 +7878,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 95.14,
+          "value": 36.51,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 17.19,
+          "value": 5.74,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 54.35,
+          "value": 53.36,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 18.34,
+          "value": 19.24,
           "why": "metric not used"
         },
         {
@@ -7968,7 +7968,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -8089,7 +8089,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -8098,7 +8098,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -8107,21 +8107,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 28.21,
+          "value": 40.49,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 15.14,
+          "value": 12.27,
           "why": "metric not used"
         },
         {
@@ -8282,39 +8282,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 1.5,
+          "value": 0.58,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.56,
+          "value": 0.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 69.33,
+          "value": 26.08,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 5.79,
+          "value": 9.05,
           "why": "metric not used"
         },
         {
@@ -8749,7 +8749,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -8758,7 +8758,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -8767,21 +8767,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 13.75,
+          "value": 16.99,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 24.34,
+          "value": 20.49,
           "why": "metric not used"
         },
         {
@@ -8848,7 +8848,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -8969,7 +8969,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -8978,30 +8978,30 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.78,
+          "value": 0.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 21.39,
+          "value": 22.63,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 19.23,
+          "value": 16.22,
           "why": "metric not used"
         },
         {
@@ -9180,39 +9180,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 71.41,
+          "value": 82.31,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 7.46,
+          "value": 12.67,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 76.42,
+          "value": 75.21,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 27.4,
+          "value": 28.09,
           "why": "metric not used"
         },
         {
@@ -9656,39 +9656,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 74.18,
+          "value": 85.91,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 11.9,
+          "value": 13.54,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 43.15,
+          "value": 48.33,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 32.74,
+          "value": 30.5,
           "why": "metric not used"
         },
         {
@@ -9746,7 +9746,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -9869,39 +9869,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 28.72,
+          "value": 36.92,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 6.86,
+          "value": 17.5,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 17.29,
+          "value": 54.2,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 30.62,
+          "value": 26.02,
           "why": "metric not used"
         },
         {
@@ -10089,7 +10089,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -10098,7 +10098,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -10107,21 +10107,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 18.16,
+          "value": 23.26,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 20.42,
+          "value": 19.98,
           "why": "metric not used"
         },
         {
@@ -10170,7 +10170,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -10291,7 +10291,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -10300,7 +10300,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -10309,21 +10309,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 23.09,
+          "value": 19.43,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.51,
+          "value": 26.6,
           "why": "metric not used"
         },
         {
@@ -10377,7 +10377,7 @@
           "metric_key": "daily_energy_generated_mwh",
           "name": null,
           "unit": "mwh",
-          "value": 100988.31,
+          "value": 95319.3,
           "why": "metric not used"
         },
         {
@@ -10386,7 +10386,7 @@
           "metric_key": "daily_energy_sent_out_mwh",
           "name": null,
           "unit": "mwh",
-          "value": 99177.75,
+          "value": 93925.26,
           "why": "metric not used"
         },
         {
@@ -10413,7 +10413,7 @@
           "metric_key": "off_peak_grid_frequency_hz",
           "name": null,
           "unit": "hz",
-          "value": 50.28,
+          "value": 50.09,
           "why": "metric not used"
         },
         {
@@ -10422,7 +10422,7 @@
           "metric_key": "off_peak_grid_generation_mw",
           "name": null,
           "unit": "mw",
-          "value": 3723.1,
+          "value": 3804.07,
           "why": "metric not used"
         },
         {
@@ -10431,7 +10431,7 @@
           "metric_key": "peak_grid_frequency_hz",
           "name": null,
           "unit": "hz",
-          "value": 50.04,
+          "value": 50.15,
           "why": "metric not used"
         },
         {
@@ -10440,7 +10440,7 @@
           "metric_key": "peak_grid_generation_mw",
           "name": null,
           "unit": "mw",
-          "value": 4322.9,
+          "value": 4176.2,
           "why": "metric not used"
         },
         {
@@ -10462,7 +10462,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -10583,39 +10583,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 130.83,
+          "value": 151.6,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 45.67,
+          "value": 33.2,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 81.85,
+          "value": 82.69,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 20.31,
+          "value": 19.37,
           "why": "metric not used"
         },
         {
@@ -10803,39 +10803,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 247.96,
+          "value": 239.8,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 59.9,
+          "value": 36.05,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 76.82,
+          "value": 77.11,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 28.97,
+          "value": 28.94,
           "why": "metric not used"
         },
         {
@@ -10996,7 +10996,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -11005,7 +11005,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -11014,21 +11014,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 27.71,
+          "value": 28.57,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 20.12,
+          "value": 25.44,
           "why": "metric not used"
         },
         {
@@ -11095,7 +11095,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -11216,39 +11216,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.06,
+          "value": 0.05,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.02,
+          "value": 0.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 58.41,
+          "value": 53.33,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.51,
+          "value": 25.61,
           "why": "metric not used"
         },
         {
@@ -11427,7 +11427,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -11436,7 +11436,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -11445,21 +11445,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 15.13,
+          "value": 15.48,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 29.34,
+          "value": 26.33,
           "why": "metric not used"
         },
         {
@@ -11638,39 +11638,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 6.95,
+          "value": 7.41,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.55,
+          "value": 0.47,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 61.02,
+          "value": 66.3,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 22.02,
+          "value": 19.46,
           "why": "metric not used"
         },
         {
@@ -11728,12 +11728,12 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
           "unit": "persons",
-          "value": 6499999.5,
+          "value": 5499999.5,
           "why": "metric not used"
         },
         {
@@ -11849,39 +11849,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 2.85,
+          "value": 2.29,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.0,
+          "value": 0.04,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 31.13,
+          "value": 30.57,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 29.84,
+          "value": 31.75,
           "why": "metric not used"
         },
         {
@@ -11930,7 +11930,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -12219,39 +12219,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 103.41,
+          "value": 112.71,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 18.35,
+          "value": 38.0,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 72.74,
+          "value": 54.35,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 25.24,
+          "value": 27.47,
           "why": "metric not used"
         },
         {
@@ -12421,7 +12421,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
@@ -12430,7 +12430,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
@@ -12439,21 +12439,21 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 16.87,
+          "value": 24.28,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 21.36,
+          "value": 24.85,
           "why": "metric not used"
         },
         {
@@ -12511,7 +12511,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -12632,39 +12632,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 7.66,
+          "value": 1.42,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.0,
+          "value": 0.01,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 49.38,
+          "value": 49.15,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 26.56,
+          "value": 26.99,
           "why": "metric not used"
         },
         {
@@ -12722,7 +12722,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -12843,39 +12843,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 2.03,
+          "value": 4.38,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 0.01,
+          "value": 4.37,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 48.55,
+          "value": 60.85,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 10.73,
+          "value": 12.11,
           "why": "metric not used"
         },
         {
@@ -13090,39 +13090,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 82.38,
+          "value": 121.19,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 40.99,
+          "value": 38.89,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 71.44,
+          "value": 72.74,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 24.92,
+          "value": 23.98,
           "why": "metric not used"
         },
         {
@@ -13310,39 +13310,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 68.99,
+          "value": 84.39,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 16.93,
+          "value": 18.89,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 77.79,
+          "value": 77.03,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 23.55,
+          "value": 24.14,
           "why": "metric not used"
         },
         {
@@ -13427,12 +13427,12 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
           "unit": "persons",
-          "value": 3249999.5,
+          "value": 2749999.5,
           "why": "metric not used"
         },
         {
@@ -13548,39 +13548,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 22.77,
+          "value": 11.61,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 4.28,
+          "value": 1.97,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 20.26,
+          "value": 28.57,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 29.87,
+          "value": 32.32,
           "why": "metric not used"
         },
         {
@@ -13665,7 +13665,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "ad_hoc",
           "metric_key": "energy_availability_factor_pct",
           "name": null,
@@ -13683,7 +13683,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "ad_hoc",
           "metric_key": "load_shedding_stage",
           "name": null,
@@ -13701,7 +13701,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "ad_hoc",
           "metric_key": "planned_generation_maintenance_mw",
           "name": null,
@@ -13728,7 +13728,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-24",
+          "as_of_period": "2026-12-31",
           "frequency": "ad_hoc",
           "metric_key": "unplanned_generation_outages_mw",
           "name": null,
@@ -13921,39 +13921,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 122.46,
+          "value": 158.37,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 40.16,
+          "value": 57.04,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 50.84,
+          "value": 64.64,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 30.0,
+          "value": 27.44,
           "why": "metric not used"
         },
         {
@@ -14038,7 +14038,7 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
@@ -14161,39 +14161,39 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_30d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 62.16,
+          "value": 48.13,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "precipitation_7d_mm",
           "name": null,
           "unit": "millimeters",
-          "value": 2.98,
+          "value": 15.32,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "relative_humidity_latest_pct",
           "name": null,
           "unit": "percent",
-          "value": 30.5,
+          "value": 43.65,
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-12-20",
+          "as_of_period": "2026-12-27",
           "frequency": "ad_hoc",
           "metric_key": "temperature_2m_latest_c",
           "name": null,
           "unit": "celsius",
-          "value": 30.52,
+          "value": 27.1,
           "why": "metric not used"
         },
         {
@@ -14251,12 +14251,12 @@
           "why": "metric not used"
         },
         {
-          "as_of_period": "2026-11",
+          "as_of_period": "2026-12",
           "frequency": "monthly",
           "metric_key": "acutely_food_insecure_phase3plus_total",
           "name": null,
           "unit": "persons",
-          "value": 1749999.5,
+          "value": 2249999.5,
           "why": "metric not used"
         },
         {

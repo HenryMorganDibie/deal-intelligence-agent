@@ -5675,6 +5675,82 @@
     "fpng co nvest limited": {
       "name": "FPNG Co-Nvest Limited",
       "kind": "organization"
+    },
+    "insur": {
+      "name": "Insur",
+      "kind": "organization"
+    },
+    "kfc owner": {
+      "name": "KFC Owner",
+      "kind": "organization"
+    },
+    "sntl and sosipo": {
+      "name": "SNTL and SOSIPO",
+      "kind": "organization"
+    },
+    "sosipo": {
+      "name": "SOSIPO",
+      "kind": "organization"
+    },
+    "20mhz ntel spectrum": {
+      "name": "20MHz NTEL Spectrum",
+      "kind": "organization"
+    },
+    "nigerian restaurant group food concepts": {
+      "name": "Nigerian Restaurant Group Food Concepts",
+      "kind": "organization"
+    },
+    "stake in zimbabwe s mimosa mine": {
+      "name": "Stake In Zimbabwe’s Mimosa Mine",
+      "kind": "organization"
+    },
+    "washington": {
+      "name": "Washington",
+      "kind": "organization"
+    },
+    "hostile": {
+      "name": "Hostile",
+      "kind": "organization"
+    },
+    "habib bank": {
+      "name": "Habib Bank",
+      "kind": "organization"
+    },
+    "uba kenya": {
+      "name": "UBA Kenya",
+      "kind": "organization"
+    },
+    "native": {
+      "name": "Native",
+      "kind": "organization"
+    },
+    "frontline research group": {
+      "name": "Frontline Research Group",
+      "kind": "organization"
+    },
+    "lygend": {
+      "name": "Lygend",
+      "kind": "organization"
+    },
+    "large nickel project": {
+      "name": "Large Nickel Project",
+      "kind": "organization"
+    },
+    "eskom": {
+      "name": "Eskom",
+      "kind": "organization"
+    },
+    "undisclosed glass business": {
+      "name": "Undisclosed glass business",
+      "kind": "organization"
+    },
+    "union bank uk plc": {
+      "name": "Union Bank UK Plc",
+      "kind": "organization"
+    },
+    "union bank of nigeria": {
+      "name": "Union Bank of Nigeria",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -15659,6 +15735,11 @@
           "title": "Bharti Airtel Limited completed the acquisition of 16.31% stake in Airtel Africa Plc from Indian Continent Investment Limited.",
           "publisher": "marketscreener.com",
           "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOQWQ0TFhuY2JtenhBQjVOWGJQNDNaaEpwVFJmeWs5cl8yN0dIRHh1cGV5MDdnc3FGcVhWQUN4dlhGd2p4SGYwbVFGNmNpVVMxbEZqUWs3Y256QkZLSEhxb2RiLVE3T1FqSXpVQjdValBVY1B3LUE5SFpnM2VOZHYyRFlvSnFMS0JaTXZFTlZfbjl6T0JuZFUzZUFPenJ1OTVydnVGX1dPSlhUTVFxa2t1YUJjb1ZpUzdERVM5U255ZmhsaEIxRFlLcm9mWnp2X2JqOVBhWEtKcjJET1dNR2VZRVZybF9pYTQ?oc=5"
+        },
+        {
+          "title": "Bharti Airtel Limited completed the acquisition of 16.31% stake in Airtel Africa Plc from Indian Continent Investment Limited.",
+          "publisher": "www.marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOQWQ0TFhuY2JtenhBQjVOWGJQNDNaaEpwVFJmeWs5cl8yN0dIRHh1cGV5MDdnc3FGcVhWQUN4dlhGd2p4SGYwbVFGNmNpVVMxbEZqUWs3Y256QkZLSEhxb2RiLVE3T1FqSXpVQjdValBVY1B3LUE5SFpnM2VOZHYyRFlvSnFMS0JaTXZFTlZfbjl6T0JuZFUzZUFPenJ1OTVydnVGX1dPSlhUTVFxa2t1YUJjb1ZpUzdERVM5U255ZmhsaEIxRFlLcm9mWnp2X2JqOVBhWEtKcjJET1dNR2VZRVZybF9pYTQ?oc=5"
         }
       ]
     },
@@ -16982,6 +17063,11 @@
           "title": "Otedola raises stake in First HoldCo to 16.9% with N15 billion new share acquisition",
           "publisher": "Premium Times Nigeria",
           "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSFZmV1U5MVVLVlBVd1NwOV9TV1I4YTRZRnBmRTYwUUlEQ05OUjhiSTJSeVJoSHBDOFJhbHA5NFM5UkRMMy1nSFFHWDI3MC1LMlhFb1RnTFZXQ3Vta2xJSW1RZVY3RjlkbC1HQ1dMOWVfblVmbjFvVDRqaTZiT0dQQzhpYnJDQUt5SjdranRjX0FLNVBlSjNQanlYMlhTSWx2Rl82TzRQYjdXSmJScG9xN0wxVlhnTHAxdVowSUVyVXZBQlk1ckhfWS1rbmc2bE55?oc=5"
+        },
+        {
+          "title": "Otedola raises stake in First HoldCo in year-end rush",
+          "publisher": "The Nation Newspaper",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQWUlBblRxUW9ic3VXRFZqaDJzNjZLU1htOXN0cHZwc2NqUzcybVNLUzFybzB0QUNJZFBvUjBQRHY3d2RIeDd6bWwtZE9OWlNqcG5lelU1TVdmQllxWUdoNkhRTE5Mb1Z6a00wTjNzN19MLW5KRjd5UDN5d3EtRzVSYUN4UzJLWVRxVVBSWNIBkgFBVV95cUxQYWx4SjdOOFNGOHV3TG91Nll0WFJzRmhubTJGUDBLYkR4YjRhV0dDQjZUT2xMaHZILU1TbjFFa0pxMjdpSlJvTnU4U21uZTRLVUZFUmR6b1VSczVRLVJvUGoydHVxcDliNWVtRjdEa0NTNEpZa29leFliU2c3LUQxUHpRRFpMRGliMWg2TFZKZm9fdw?oc=5"
         }
       ]
     },
@@ -17168,6 +17254,11 @@
           "title": "Tolaram acquires Guinness Nigeria for US$69m",
           "publisher": "Nanyang Technological University - NTU Singapore",
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNdmxuY3ZkQXhsS3ZnaU5pSjc0V2R5aFpLbUxBM3YtZkV2VFlNR1Fab0Z2U0dCVDliRzJHZ2d4TVppRTRheGNBNmR2cTcwVm10allQcUJSUGhLdVJ3c016MWhkTkswV0dCcndpWEJ4SE5zLWExZmpTaFZWbmRiQkM4ckdIQks3Sl9NZVZYYWQ3cF82anZGTUwyS09tQQ?oc=5"
+        },
+        {
+          "title": "Tolaram takes over Guinness Nigeria",
+          "publisher": "The Nation Newspaper",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1VZmNOaTVSQUdkOXRvYzloa3o1NFZ2X2dQNnhCU1JqZGJtMG9IdkY2NlNQTDlCMXBKVWE4MS1yWG9vSVZKcXQydE02YWlyMzFmcE5UamUtdTZlcVZOQ1ZKaktCd3NBS3NwSHZQUE9rODdTd01I0gF6QVVfeXFMTnBaQzBuQkZ5amgtaXVUTjh0U013LUN4MmpFN3d5ajhiNGJqakEtWGt5Q2ZnUFA2ZkRQRFZ2NmJYWjdsaGhfZDhReXZCTXFjUGZCaFJ6T3FGRE5DWVBuems2WWpQWU1Qc1NGYzl5TVlkWjZOUUU1THVrY1E?oc=5"
         }
       ]
     },
@@ -17182,6 +17273,11 @@
           "title": "Guaranty Trust Holding Company Plc Acquires Investment One Funds Management Limited",
           "publisher": "Proshare",
           "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPckdHUk4yWHA1dDdQX042Zm5DbFZQb0dwMkxxaGhZXzNBM1RLck1mWHd0VVdFclZsbnU3cldsSzdybWRqdTdLZlFkQmZyY2JPY3Zoc0gtREcwMnJCWnJoU3NnWUtHVVA3a2tXcWZYQnJQeFlaNS1MZTZzX19MWXd2X1NkRXB2eUx6blVwcE10LW1KWjhzd0FYU3ZaXzc2LVotckxlVWhGbEFqVmoycU5KbWlR?oc=5"
+        },
+        {
+          "title": "Guaranty Trust Holding Company Plc Acquires Investment One Funds Management Limited",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPa3BkWnZVMkhvZ0gtZjFFSFhRT2JfaUVCSk1Qc2dTRHR2RXZRZ2wwLTF4ZjgzeFpPQW5PdW4zT21OVXpMR2JjTER3QTd2MkptT3V2SUtLZUFzQ1ZWUnpubWd5TUY1aDlCczJqeEFHN1B2aV9mLTVUNGRxaDFvR3JGdDZQNEpqaF9VUTRUWlRveDB4QXZ1Q0djaE1RZUVsa2xKamh4TldodjNUZ1BzclQxaVl2ekpPQkk?oc=5"
         }
       ]
     },
@@ -21706,7 +21802,241 @@
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRk5KbVNQMVVPMkdtYzJfQ2hPVFh6cS10a1dhYXU4SmpOQ1BKRXlacS15dDNzWG4wUEs4cndZaXJvdW9jSTZsUzlTYUJpS1JZNXBoMEkzWDhvSXZZakdHZ3FBRGJsczJYYVhNMUtsUEJZT19UU2hlVUk4NktBcm9ZMHk5Nkk4cXFJZ1FXNmlhTWZIb2vSAZgBQVVfeXFMTS13bm1vdFRHRFgzc2hYN3pBcjI3N3R0ZjN5eWFiTUxCdnlRZVNYTHAtMEZXQXJJYUF6M0JDNmdQQUlNSHZQUUJQeFVoT2VlblZSWUZ5X3JuMWVSaFdGMEVlalAydGJIa3NlZjNBV0JLdTBucjFuWG9mbnk1ZmdUNXFOSnJDbDJlVTFyZW1mYXB0aXQwcU9EREY?oc=5"
         }
       ]
+    },
+    "423c76e71f3465ccafcc": {
+      "id": "423c76e71f3465ccafcc",
+      "from": "insur",
+      "to": "aiico insurance",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "Cornerstone-backed Insur completes acquisition of 30.53% stake in AIICO Insurance",
+          "publisher": "Nairametrics",
+          "url": "https://nairametrics.com/2026/12/31/cornerstone-backed-insur-completes-acquisition-of-30-53-stake-in-aiico-insurance/"
+        },
+        {
+          "title": "Cornerstone-backed Insur acquires 30.53% stake in AIICO Insurance",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdWQyc3JDMExxZXBkY3JkTDNvNXowWkhOOG0ydm9zUVFyTGJJTXlzTDZpN3h6SU00cDZ2RHkwSzNwMDlaaHdialJSNWp5bzJLOGduZ2hTQTRlWW9fSnVIY0xHc2xybl9FVzQ5VUVWMVBMZ1ZpcS1SOC1XWVRKRXVMRWRNMURRUWdla3dEdmt1cnJCcjZqWVJ2cDVzbGJzSHBXX2FveHZwWElnQQ?oc=5"
+        },
+        {
+          "title": "Cornerstone-Backed Insur Buys LeapFrog’s 30.53% Stake in AIICO Insurance &",
+          "publisher": "Business Post Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOU0xDdE8wYTNhQWtvSU9yV29qNmtLdWtvVlQtdGhVR2FCVzNMSGF1RkVzZGttMWk3UmhQeVVyYVpxQnZYOWd2Y0gxckh2dXprWUwxaml1azdpZ0tDT2JJLUcxMk9MNnl6OFFMQXFYRHZmRl8zbXMxbjVnZjlrWkpyNkxnSGtMTnY1bndUamI2T184MWxQdDZxWjdPMTBEVUdTNGM1d2tB?oc=5"
+        }
+      ]
+    },
+    "d720958fca7ab1680a4d": {
+      "id": "d720958fca7ab1680a4d",
+      "from": "kfc owner",
+      "to": "chicken republic",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "KFC Owner to Acquire Controlling Stake in Nigeria’s Chicken Republic, PieXpress",
+          "publisher": "ThisDay Nigeria",
+          "url": "https://www.thisdaylive.com/2026/12/31/kfc-owner-to-acquire-controlling-stake-in-nigerias-chicken-republic-piexpress/"
+        }
+      ]
+    },
+    "f8d65e4bf3452d614616": {
+      "id": "f8d65e4bf3452d614616",
+      "from": "marsa maroc",
+      "to": "sntl and sosipo",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "Morocco: Marsa Maroc Completes Acquisition of SNTL and SOSIPO",
+          "publisher": "Financial Afrik",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQYWdBRUluc1g4dmtnczFEc2dQQWtad0FqdlFMZzBxYXNDdlFlZlNkVWlPN3RRTnpvWWNOUm1LQmhEQlR5R3dvZHZFYVhldEh0Rk13TlVuOGZxVEdOeUw1Y0k0UjN1Q0FYa2lHM3hkSy14amhBNkk5WUhXcGNGanp6cUpUNXlFZTcxclFpbWR6X2FaRUo2anVUWFpKX2ZRVDlGb3F5TVNLWDkxdw?oc=5"
+        }
+      ]
+    },
+    "d6606b267f2b4607c7d9": {
+      "id": "d6606b267f2b4607c7d9",
+      "from": "marsa maroc",
+      "to": "sosipo",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "Marsa Maroc Completes Acquisition of SNTL, Majority Stake in SOSIPO",
+          "publisher": "Barlaman Today",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQdGtGLXp6blpjazlHMG42dW54aEhhZ0pmVllGWUU3ZU1CcDJlZE1mUy1YTmNpc3VuMloyMUFpTXo3R2otZkUyMTlNNUgzVl9rbDdmOXBNTHlOanRVamJRY2lTb2NNcG41RVJ6U1FTWVd6Q0tvNWt5TXNLMHAzMzNxbVZLZFRMc0Y3S08tOF9LbnltZzNQTFIxWkRiX3BadDUxYUhhYXUtRQ?oc=5"
+        }
+      ]
+    },
+    "1c906f5487bddad26545": {
+      "id": "1c906f5487bddad26545",
+      "from": "airtel",
+      "to": "20mhz ntel spectrum",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "Airtel Completes 20MHz NTEL Spectrum Acquisition",
+          "publisher": "Nigeria Communications Week",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSmtYUGJoMHZwSEY3ODlrbGljVXpxN3U4WHdGbTdOVkhWTHJpeE5acHJCQnl3Q2swb2ZteE9oMjNHaTFTeUlzVTdZM1QzRHVvNnNNekdSczBBRUNIS3JIenFELXlMdC00WVMxRGM0Q2RKdjlwbmVpb3FzYTNXZkg1YlhQZmJMWXJRRWZqUTdnd21mWlMwMkdoMTVPOFpPYnhleHoxb3drZw?oc=5"
+        }
+      ]
+    },
+    "0b28968a1683e0ce72a7": {
+      "id": "0b28968a1683e0ce72a7",
+      "from": "brands",
+      "to": "nigerian restaurant group food concepts",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "Yum! Brands Acquires Stake in Nigerian Restaurant Group Food Concepts",
+          "publisher": "Head Topics",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVkpFdldETVNtVEcwN2xmUmpXMVhtVDhjOEoyNmNJdnhNaEVLTzVMS0JrMkVXNlRidDFYNDdDajZvVHphSXlReFFheVFic3dfRF9VMjdUOTVYOU9pMkxhNU02bGg5UGZpZU0yMUpjUWFaRk1BTWRtQUd4dDBKXzNXM0I4UE55dXBGeGpOMFhWU0JQcXJZNTdpaHhR?oc=5"
+        }
+      ]
+    },
+    "ecce361efb297b80d266": {
+      "id": "ecce361efb297b80d266",
+      "from": "implats",
+      "to": "stake in zimbabwe s mimosa mine",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "Implats To Acquire Sibanye-Stillwater’s 50% Stake In Zimbabwe’s Mimosa Mine For USD 220 Mn",
+          "publisher": "Trendsnafrica",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONV9rTnFtRXYwdlJDaEJsSHhPYjRtVVVxT29QZEZPN1BtaU1Vd2M2UVhSN0F3RnNGbGJlMktfT19fTzg1cDN2dE1HRnY5NzhHcUJ3Vzd0eDNmcXhMbEJIODV2dWlWN2NtN2g4MGV5cHp0MG1jM2FyQVJQdTItQ1g5UllHMjFlZFcza21PNk04NUZHb0Y5dHNlRlRSNzVDaHBUT0UySTgwYl9nNUJOV2wwMnY0aUfSAbwBQVVfeXFMUFJUbldFR1NSZDg2akx4TUt0VHBJUjJNQk14ZGMwSUFUMGFuczNDUjZLa3l1UjRTWUlGVXNXUHFGRkZRSkxfT1BObjJveWN0bXE0N2lpQ3VQcFJoejlocG5zOUhNZmswSUFoakgtNmpMck4zaVBOSUJHcXBQTjMyWEJXUmJDR2ljeGN3ZjNXYXkwYkF6U0hUcVdrQk5nVENhT0pNaFZRV0tFQmY1eGtzSVRvZU9Kd283V1BGT2E?oc=5"
+        }
+      ]
+    },
+    "3d9bf717952b94988e47": {
+      "id": "3d9bf717952b94988e47",
+      "from": "washington",
+      "to": "hostile",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "Bombs for the Balance Sheet: Washington’s Hostile Takeover of Cuba",
+          "publisher": "African Times",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HbDlCT2ZMUDJab3dqUE42NkZQSHh0R1R0aHhxcTk0d1NRM29sVHpaeG9jcDI5X2FpVmJHOGRXNDVmMF9GWkkycng3LUVWdzBQUTNTV0dTbnRWZE9sN1RDUWhTWU90U2xxQ0g0WHZ3?oc=5"
+        }
+      ]
+    },
+    "42409927e8ba56fb134a": {
+      "id": "42409927e8ba56fb134a",
+      "from": "habib bank",
+      "to": "uba kenya",
+      "type": "debt_financing",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "UBA Kenya and Habib Bank secure KSh5 billion capital threshold ahead of cbk deadline",
+          "publisher": "Mjengo Hub",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPejhzYXNWa0NOM0FQZG1XckJZY1o4RldNUURybTlkNzZxTUZnQ2lwa05TZUlUT1czeTNlSjBwT3dlb2RnZmprSmZENy1NLTdGektEYy12RTJGcjJYN2pEOTB5Z1RKb0FQbkdQcmMxZjM4c1gwQmtNLWVEcDlCSjhHVS1RNm9HZHdLbDNwTGhBMVNVcjlKbjA4MW5xSlFXRldtMTd3cDB2SmpIZ3lEdGx6ZXR1TlFjUnBqV0FiMUxWUGU3VUk?oc=5"
+        }
+      ]
+    },
+    "3e79d812c8325e1d7a98": {
+      "id": "3e79d812c8325e1d7a98",
+      "from": "native",
+      "to": "frontline research group",
+      "type": "acquisition",
+      "first_seen": "2026-12-30",
+      "sources": [
+        {
+          "title": "US retail tech firm Native acquires Frontline Research Group to expand into African consumer markets",
+          "publisher": "IntelliNews",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNQ2M1T3pGenhoRjAtX1VwNlZ3TFEzS3h3bkNybnV0OE5yOXJSOHgzSGhJVWhNcFFYRmJWRDRTajdTNDZQZ2tEdERYOUhSdDY4ZVBVdVM1NTA5b3dWN1IwMmUyU2lia3VXVzZzTFRZaGJCYWphWllwbDQ0Z2pwbjA4VllMdFhBNERUa3IzTFIxRTMzTWMtV1BrcTVPZWNvdGxxOXlHN0UtZnlCWVdoQ0I0NzRiRGMxb3gwWVpod0xRTldLUFdXS3FHa21WT2w2ZGVuWGc?oc=5"
+        }
+      ]
+    },
+    "ffc83f0bbee3e3a1c442": {
+      "id": "ffc83f0bbee3e3a1c442",
+      "from": "lygend",
+      "to": "large nickel project",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "China’s Lygend to Buy 84% Stake in Large Nickel Project in Tanzania for USD831 Million",
+          "publisher": "Yicai Global",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOR3FHOTNRUkprWFVpSWIyR1k3RzlnWFZBSjQyWVpBUl9wMDlTemlRMWZPZGhORVgtQ0FOVjBTUERSNHlZXzlTbklYc244M3lyVXpWNUZhbG9YVWY1ZkdYUnZzbE16RWU2cjNMWkpyRExER1hyMkx3cElFZHlnNW9ZX3MwdGY5R1pqejFWejNGRHNDQU95V04ybzVXUXBSMHFlNm80LU5XaVdTVzJiVE5NMzB1Y3dGdTVM?oc=5"
+        }
+      ]
+    },
+    "810533512f79852abed7": {
+      "id": "810533512f79852abed7",
+      "from": "new development bank",
+      "to": "eskom",
+      "type": "debt_financing",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "New Development Bank disburses $77.8M loan for Eskom battery storage",
+          "publisher": "Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWXpKemhHMWQya1Y5QmpVaWxlbWVoak5BZXpnNWY4VndySWJkY0hfUmxBeEwzM0RkWk5fdHJWeDJUSG9YLUxnN1VGUEJXbzg5UGxSbFZNSy1fNC1vX095cmhYN3VxYzByT2R4MkVCQUpXaGthcTZmRXhHTC1iZHFzUm1kd3NaSXJlV3dHNmtXbG1Ob3ZiWk12YmQ1VTNaUGhpQ1o4?oc=5"
+        }
+      ]
+    },
+    "525b12b65934b18ad8c4": {
+      "id": "525b12b65934b18ad8c4",
+      "from": "helios",
+      "to": "undisclosed glass business",
+      "type": "acquisition",
+      "first_seen": "2025-12-11",
+      "sources": [
+        {
+          "title": "Helios to acquire Nigerian glass business",
+          "publisher": "Africa Private Equity News",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9xTmd5aFE3UVJWdFBfaGdCZlBrY3VMcTZ4V2hzRW1jc3lVRy1YMGVOLW5hbnVTYXJIWXF2dzF5Yk1zaTNkb3BZR2hQY190R2p4RFZ2c2VtV0cxMUFBcGtWS3lwOFE1VGIxeHJLaWx6YUotS3N3eVAxQXBTVmxmeWM?oc=5"
+        }
+      ]
+    },
+    "3f92f8a9f1741c360fc8": {
+      "id": "3f92f8a9f1741c360fc8",
+      "from": "champion breweries plc",
+      "to": "bullet brand assets",
+      "type": "acquisition",
+      "first_seen": "2025-08-21",
+      "sources": [
+        {
+          "title": "Champion Breweries Plc Announces Acquisition of Bullet Brand Assets",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTGxENW9wS2VqaHd3aWswcmFIdGc5TkwyR01OWlZ1MmV6UHlUYjVjdG5ybEpibTN0MjBpTnF4LUlNVW5JdjVCczRCcVpBbkhRSWxJSkpOLVh3MHhSbkR3b2lyaWNfRkJYRHFnUm5zRFFyLTJDOG8wUGlsNS1GdzdOZU1TY3JhWm9FaGdJUHJfVktNVTE2azZ6RVdRSjM?oc=5"
+        }
+      ]
+    },
+    "9e5fcc7b8b25fd5230b5": {
+      "id": "9e5fcc7b8b25fd5230b5",
+      "from": "fidelity bank",
+      "to": "union bank uk plc",
+      "type": "acquisition",
+      "first_seen": "2022-08-30",
+      "sources": [
+        {
+          "title": "Fidelity Bank set to acquire 100% equity in Union Bank UK Plc",
+          "publisher": "Nairametrics",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOalRxb01BVjhqekpzN1RFTjF4M0oxbGNMTWZLNlYzOXduQXNObzhGNTIzOHA4MzFCVndlaVVreFEzMnd0QXdzRmFYS3NCNzZSalRhMGJGTTY5Z1NVS0Y3NGlURlJpWnNZVFlJWm4za0tmakREX3dZTlhIQy1BeC1pQzh5Tlgxdi14d0N5S2pENlFxdnZCSk4zVmcza09Tdw?oc=5"
+        }
+      ]
+    },
+    "3759d5b868a6c8dfca13": {
+      "id": "3759d5b868a6c8dfca13",
+      "from": "titan trust bank",
+      "to": "union bank of nigeria",
+      "type": "acquisition",
+      "first_seen": "2021-12-24",
+      "sources": [
+        {
+          "title": "Titan Trust Bank acquires 89.39% of Union Bank of Nigeria",
+          "publisher": "Tribune Online",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMWVxdG5McWVBX3JrbVQ5UU9fVFV4NzBuSFl6ZTBtWmFoR2tGcmo0QkwtS1RwRmlZbGtUcENnNjc5VVB4TnhxMllwNm9vMjdvVjBUMzVNNVJoVnp6dENPWGJIQU1GWDdSNW9DNVk5ZGZuNmlDdFBNZE1keEgySkV2UkJMV3l2a2FlRTRQZmZB?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-30T20:53:29.040582+00:00"
+  "updated_at": "2026-12-31T12:50:18.400072+00:00"
 }
