@@ -5751,6 +5751,30 @@
     "union bank of nigeria": {
       "name": "Union Bank of Nigeria",
       "kind": "organization"
+    },
+    "chimera investment llc": {
+      "name": "Chimera Investment LLC",
+      "kind": "organization"
+    },
+    "berger paints india": {
+      "name": "Berger Paints India",
+      "kind": "organization"
+    },
+    "roeland": {
+      "name": "Roeland",
+      "kind": "organization"
+    },
+    "fidelity bank plc": {
+      "name": "Fidelity Bank Plc",
+      "kind": "organization"
+    },
+    "union bank plc uk": {
+      "name": "Union Bank Plc UK",
+      "kind": "organization"
+    },
+    "cold chain logistics firm transcorp": {
+      "name": "Cold-Chain Logistics Firm Transcorp",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -17106,6 +17130,11 @@
           "title": "Otedola Acquires Fresh 147.7 million First HoldCo Shares Worth N20.7bn",
           "publisher": "Business Post Nigeria",
           "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxObGZaX3lsSlQ4WUhQNmllRWhhcWtMbnZYVVpad053Y2RTRzlYUnFvOG8xMUlTd3k0ekRFZTA1X2lqamd3YXV4YjVyRWpqY3NuektaMkpkMlZSc1dZU0tocTBpSG9MQktFeHgzbnU0aVlUR1FrcTkzcEkyNUhNdndhTzUwQnNkNjJrZVBKUW1SZHE3VXlLbzZVMkN3ZW5nVW9RMWV6Z213?oc=5"
+        },
+        {
+          "title": "Otedola Acquires Fresh N12.63bn First HoldCo Shares",
+          "publisher": "LEADERSHIP Newspapers",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1LZUxJaEMxQVlGN0QxMmRrblJsRlhBdEZKOFZmbm0yeXlkaktIakZtcjA4UHB3YlRCa3ZLbFM0Q2thYTRKazVCN2NmVjNwalVxZVdkUXFGNlVGWVhsY08xTS1YUWc4dzZTSDBXSWh1VmpEWTFpdmY5WmxtQl9fOWs?oc=5"
         }
       ]
     },
@@ -18353,6 +18382,11 @@
           "title": "Seplat Energy acquires ExxonMobil Nigeria for $800 million",
           "publisher": "Billionaires.Africa",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeUdSblNhZmdwTWZTNFFFZWdYWkMzTm9VODlDX0VWY0ZTbGJ4Q1hvT19aeE05ZFpPOHJRTTZoQWc4Sjl3dXR6UGh0Ti1qdWZJQWlzY3Q0Vll5OEU4QVc0am5LYTFFWUgxYnlNQWU3TDBSRXJocDNzQ3FMd0h3eFd1cGllYXBiaTNoR1pfUnFJTkdpZGh4eEpYYUNsUnJ6ZlhLeTVn?oc=5"
+        },
+        {
+          "title": "Seplat Energy Acquires ExxonMobil Nigeria For $800million",
+          "publisher": "pmexpressng.com",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOVo4aTJFLUNRYjY5Ul9fZXhKaEtHNmRqNnlET01teU9QbnlnYjQ4dzVhdlpOeDZYblB5ZEJPaFNnWUNpYUgwVXpPZVZhMDZHcXJlV1pnNWV1VlBKbWtDTW1VMHFZRzBJeE43NG43OFpQTVhyaVZlc21kNDh1T3gwdlpDa2loUGJT?oc=5"
         }
       ]
     },
@@ -21506,6 +21540,11 @@
           "title": "MTN Nigeria to acquire Mafab Spectrum for USD 540 million to expand 5G network",
           "publisher": "https://internationalfinance.com/",
           "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYnMzREJGeW1DUXAtVTF5SHZnSFpXRzlsZVpDVzkyU3I3ODZJUl9ESHhnWVU4V2VUeDVFLU1BVktKdDJ0N2tPTmNGMC1lbmhxaDViMW54TFBab0pvTG9LSTVZMUp3ckRlY0VpYjhDLTdwaGdWY3lYOWhXa2FDRlRjRXo4anYzbVctZ3R3MThYd09SeXhfQVJRZ0NPODVwem1ydXJzVkRzZHBvU1AxOWEtZTJjd2MxQW9IcmpZMQ?oc=5"
+        },
+        {
+          "title": "MTN Nigeria to acquire Mafab Spectrum for USD 540 million to expand 5G network",
+          "publisher": "internationalfinance.com",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNYnMzREJGeW1DUXAtVTF5SHZnSFpXRzlsZVpDVzkyU3I3ODZJUl9ESHhnWVU4V2VUeDVFLU1BVktKdDJ0N2tPTmNGMC1lbmhxaDViMW54TFBab0pvTG9LSTVZMUp3ckRlY0VpYjhDLTdwaGdWY3lYOWhXa2FDRlRjRXo4anYzbVctZ3R3MThYd09SeXhfQVJRZ0NPODVwem1ydXJzVkRzZHBvU1AxOWEtZTJjd2MxQW9IcmpZMQ?oc=5"
         }
       ]
     },
@@ -22036,7 +22075,77 @@
           "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMWVxdG5McWVBX3JrbVQ5UU9fVFV4NzBuSFl6ZTBtWmFoR2tGcmo0QkwtS1RwRmlZbGtUcENnNjc5VVB4TnhxMllwNm9vMjdvVjBUMzVNNVJoVnp6dENPWGJIQU1GWDdSNW9DNVk5ZGZuNmlDdFBNZE1keEgySkV2UkJMV3l2a2FlRTRQZmZB?oc=5"
         }
       ]
+    },
+    "aff121520cd62f40cefa": {
+      "id": "aff121520cd62f40cefa",
+      "from": "chimera investment llc",
+      "to": "airtel africa",
+      "type": "equity_funding",
+      "first_seen": "2021-12-16",
+      "sources": [
+        {
+          "title": "Chimera Investment LLC Invests $50m in Airtel Africa's Mobile Money Business",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTXdMc2FwUk9lYk1KMVB4LWFZaHBadWdXUUNTQVFGZTZlZVZmaldiYW5tcFotYndnanBFUTlHTWpJN1FJc1ViMFN3enBidTdpekZWMXZaSGd0bzFkTUlERmlBMjNGVDFVbTZ2Ykw3dzlTdTd4S19DZnFhaWN6VzBodk9hTjJXNUN5ZHlaeF9EMGJVSW5xNC1JTEZqRGVpTVpTWDFSRVN1OTlJRDA?oc=5"
+        }
+      ]
+    },
+    "549ebf049d6bd270756c": {
+      "id": "549ebf049d6bd270756c",
+      "from": "berger paints india",
+      "to": "roeland",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "Berger Paints India Completes Roeland Acquisition Dec 2026",
+          "publisher": "Kalkine India",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxObFFCZHRtX0JaWFYzVnlPSE15VlgyQWJMVjVWTEhfWGFuZXplX2V2M2VYSTctSTBEQm1Ua0ZneF8tSTlHYkhjOS1tSjNYaTEtdUhiZE51aExVX25kQVotVEx4MW1OTUxmc2pMQ2ctVzBtS2ZxYmFNeG9ESHA5cWRqSDRDb1B0U0lseS1hUWo0c3FqNWNnWTZ4ZEllQWlmWUwxN3ZFUFMtQ1A0dmV6VUpyMmdDNzY4S1JJZ2c?oc=5"
+        }
+      ]
+    },
+    "78d26a1b833e58e4404a": {
+      "id": "78d26a1b833e58e4404a",
+      "from": "fidelity bank plc",
+      "to": "union bank plc uk",
+      "type": "acquisition",
+      "first_seen": "2023-09-14",
+      "sources": [
+        {
+          "title": "Fidelity Bank Plc Completes the Acquisition of Union Bank Plc UK",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWlZnU2xGZnUxTnUzZ3FCeEFmT0JFRnZ4dFZ1SW9tSHFqVVN6U1p1UG9wa0FTMkdGVHhRbWllZFlTUWpGcGstREluRURNd1FNeXl3cDdERzhpY0wzY3J6S0djdzZ2MTJJLWxfVEhQQXNHeE42eUpwQ0I4OHluR1l1V1VXVU1BNm1VOTYwZFBFSFAzRXRGRkZDWTdkTHlFdw?oc=5"
+        }
+      ]
+    },
+    "06ebbe98f2062ed9e519": {
+      "id": "06ebbe98f2062ed9e519",
+      "from": "tony elumelu",
+      "to": "seplat",
+      "type": "acquisition",
+      "first_seen": "2026-11-17",
+      "sources": [
+        {
+          "title": "Tony Elumelu buys additional $70m shares in Seplat, raises stake to 22%",
+          "publisher": "TheCable",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNUkNnRGR2eTYzTjYxblBXRlByaGVZN0hmQjl0azRhR2RJLWhtbWV2UFRpenpxMThQUjFGT0xpUnZyOWFlZ3UzTTRDTzhFejlrT2RyeGtvbERaa3llajZNRUN5bEVWa0JlM1dXd2NlME9GekJpb0VRSzNRTXZSUlBiR3FsOHd5dkpuei1OT2VpT2FYZ19wR2pDWA?oc=5"
+        }
+      ]
+    },
+    "e2acb768bd6192792c27": {
+      "id": "e2acb768bd6192792c27",
+      "from": "green dome investments",
+      "to": "cold chain logistics firm transcorp",
+      "type": "acquisition",
+      "first_seen": "2025-10-23",
+      "sources": [
+        {
+          "title": "Green Dome Investments To Acquire Cold-Chain Logistics Firm Transcorp",
+          "publisher": "Forbes Middle East",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ0RWQjZreTE3OUp1VW4weHJiV21MMnhnaXVrWUppX3RzUkxRWkxZa0J0Nnp5RnN1eklTc01aYUg4OWhkYks5NXR6VDZ3Rlp3SWoyVjBjQVZjQklBSFVwNVBzZVVvRzJXQTVLRlhUQUJodUlzX3BNRjE3cUVkMGEtbGI5V2pqbDQ5Qk11S2Roa0ZPVDROamowYWNIWmtvRUdiQnFFazIwMlZIc2pJWnVxR1E0Mkh6RjZVUVpmNnQxWTNCXzlaeWZjUVN5aUE?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-31T12:50:18.400072+00:00"
+  "updated_at": "2026-12-31T21:01:11.748656+00:00"
 }

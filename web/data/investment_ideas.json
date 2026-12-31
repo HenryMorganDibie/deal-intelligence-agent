@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T12:50:22.293325+00:00",
+  "updated_at": "2026-12-31T21:01:15.697277+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 63,
+      "new_review_items_today": 44,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 4,
+      "new_review_items_today": 6,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 1002,
-      "entities": 1438,
+      "relationships": 1007,
+      "entities": 1444,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 454,
     "new_rows": 0,
     "failures": [
-      "NSLTECH.LG",
-      "NT1.JO",
-      "NTLC.BV",
-      "NUT.JO",
-      "NVE.JO",
-      "OBRI.CA",
-      "OCH.NR",
-      "OCIC.CA",
-      "OCPH.CA",
-      "ODHN.CA",
-      "ODID.CA",
-      "ODIN.CA"
+      "OLG.JO",
+      "OML.JO",
+      "ONTBF.BV",
+      "ORAC.BV",
+      "ORCH.NR",
+      "ORE.JO",
+      "OREG.CA",
+      "ORGT.BV",
+      "OUL.CS",
+      "PACH.CA",
+      "PAINTCOM.LG",
+      "PALC.BV"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1438,
-    "relationships": 1002,
-    "source_links": 1453,
+    "nodes": 1444,
+    "relationships": 1007,
+    "source_links": 1461,
     "most_connected": [
       {
         "name": "EBRD",
@@ -217,15 +217,15 @@
         "degree": 12
       },
       {
+        "name": "Airtel Africa",
+        "degree": 12
+      },
+      {
         "name": "United Capital",
         "degree": 12
       },
       {
         "name": "Access Bank",
-        "degree": 11
-      },
-      {
-        "name": "Airtel Africa",
         "degree": 11
       },
       {
