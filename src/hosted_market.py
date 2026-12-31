@@ -4027,11 +4027,12 @@ def _needs_lenders(d: dict) -> bool:
     from src.engines import debt_parties
     if d.get("deal_type") != "debt_financing" or not deals_mod.is_visible(d) or d.get("reviewed_on"):
         return False
-    if d.get("buyer") or d.get("investors") or _BOND_HEADLINE.search(d.get("headline") or ""):
-        return False
-    if deals_mod.headline_lender(d):
-        return False
     seen = d.get("lenders_checked") or {}
+    earlier = seen.get("status") == "lenders_found"           # lenders this reader recorded are read again by a newer version
+    if ((d.get("buyer") or d.get("investors")) and not earlier) or _BOND_HEADLINE.search(d.get("headline") or ""):
+        return False
+    if not earlier and deals_mod.headline_lender(d):
+        return False
     return (seen.get("v") or 0) < debt_parties.LENDER_VERSION or (
         seen.get("status") == "article_unreadable" and seen.get("on") != date.today().isoformat())
 

@@ -54,3 +54,37 @@ def test_enrich_records_the_lender_with_its_sentence():
 def test_an_unreadable_report_is_marked_and_changes_nothing_else():
     out, status = dp.enrich(deal(), None, fetch=lambda item: {"content_status": "blocked"})
     assert status == "article_unreadable" and "buyer" not in out
+
+
+def test_a_lender_is_not_a_party_to_an_earlier_acquisition():
+    text = ("Mauritius Commercial Bank has extended a $51 million medium-term loan to Singapore-based Tolaram, "
+            "refinancing debt from its acquisition of Guinness Nigeria.")
+    assert dp.extract(text, "Tolaram")["lenders"] == ["Mauritius Commercial Bank"]
+
+
+def test_a_seller_of_assets_is_not_the_lender():
+    text = ("Chappal said most of the proceeds will refinance bridge financing linked to its recent acquisition of "
+            "Nigerian oil and gas assets from Norway's Equinor ASA.")
+    assert dp.extract(text, "Chappal Energies")["lenders"] == []
+
+
+def test_a_general_statement_about_a_lender_is_not_this_loan():
+    text = "Over the past ten years, the IFC has provided over $4 billion in financing to Ghanaian companies."
+    assert dp.extract(text, "LMI Holdings")["lenders"] == []
+
+
+def test_long_and_ampersand_names_are_kept_whole():
+    assert dp.extract("Mogo has raised KES 800 M in debt from a bank syndicate led by I&M Bank and Ecobank.", "Mogo")["lenders"] \
+        == ["I&M Bank", "Ecobank"]
+    assert "European Bank for Reconstruction and Development" in dp.extract(
+        "Orange has secured a syndicated loan of US$85 million from the European Bank for Reconstruction and Development (EBRD) and Banque Misr.",
+        "Orange Egypt")["lenders"]
+
+
+def test_a_newer_reading_replaces_the_lenders_an_older_one_recorded():
+    old = deal(buyer="Guinness Nigeria", investors=["Guinness Nigeria"],
+               investor_evidence=[{"name": "Guinness Nigeria", "role": "lender", "method": "pattern", "sentence": "x"}],
+               lenders_checked={"v": 1, "status": "lenders_found", "on": "2026-12-31"})
+    assert hm._needs_lenders(old)
+    out, status = dp.enrich(old, None, fetch=lambda item: {"content_status": "article_text_retrieved", "content_text": "Nothing here."})
+    assert status == "no_lenders_named" and out["buyer"] is None and out["investors"] == [] and out["investor_evidence"] == []
