@@ -6,7 +6,7 @@ import { BANDS, CROWDED, HELD_V2, LARGEST, MISSED, MONTH_COUNTS, REPORT_DATE_V2,
 
 export const REPORT_TITLE = "Corporate actions on Nigerian shares: what the exchange's own daily price lists show";
 export const REPORT_DESCRIPTION =
-  `Every Nigerian Exchange daily price list we could open, July 2014 to December 2026, read for the days the exchange changed a share's reference price: ${TOTALS.counted} days across ${TOTALS.shares} shares, plus ${TOTALS.sourced} actions tied to a source. Every limit is stated.`;
+  `Every Nigerian Exchange daily price list we could open, July 2014 to December 2026, read for the days the exchange lowered a share's reference price: ${TOTALS.counted} days across ${TOTALS.shares} shares, plus ${TOTALS.sourced} actions tied to a source. Every limit is stated.`;
 
 const csvPath = "/reports/ngx-corporate-actions-2026-v2.csv";
 const daysCsvPath = "/reports/ngx-corporate-actions-2026-v2-set-aside-days.csv";
@@ -102,7 +102,7 @@ export function CorporateActionsReport({ variant }: { variant: "proposal" | "sta
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border hairline p-4">
             <p className="h3 text-[1.75rem] tabular-nums">{TOTALS.counted}</p>
-            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">days on which the exchange changed a share&apos;s reference price, July 2014 to December 2026, across {TOTALS.shares} shares. The type is not named and the cause is inferred, not confirmed.</p>
+            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">days on which the exchange lowered a share&apos;s reference price, July 2014 to December 2026, across {TOTALS.shares} shares. The type is not named and the cause is inferred, not confirmed.</p>
           </div>
           <div className="rounded-xl border hairline p-4">
             <p className="h3 text-[1.75rem] tabular-nums">{TOTALS.sourced} sourced</p>
