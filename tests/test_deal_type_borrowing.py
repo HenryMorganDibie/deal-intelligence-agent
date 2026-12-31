@@ -180,8 +180,8 @@ def test_terrahaptix_is_terra_industries_under_its_old_name():
 
 def test_credit_facility_headline_is_not_a_physical_facility():
     from src.engines import deals
-    stored = {"deal_type": "equity_funding", "target": "Five Banks", "country": "ET",
-              "headline": "Five Banks Secure 450 Million Dollars In Credit Facility"}
+    stored = {"deal_type": "equity_funding", "target": "Zenith Bank", "country": "ET",
+              "headline": "Zenith Bank Secures 450 Million Dollars In Credit Facility"}
     assert deals.reclassify(stored)["deal_type"] == "debt_financing"
     # and the debt type is stable: it is not read back as an equity round on the next pass
     assert deals.reclassify({**stored, "deal_type": "debt_financing"}) is None
