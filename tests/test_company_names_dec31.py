@@ -35,3 +35,13 @@ def test_prefixes_naming_an_investor_or_a_place_are_removed():
     assert deals.resolve_company("YC-backed Remedial Health")[0] == "Remedial Health"
     assert deals.resolve_company("Finnish-Kenyan Start-Up Fuzu")[0] == "Fuzu"
     assert deals.resolve_company("Anthropic Stock")[0] == "Anthropic"
+
+
+def test_spelling_variants_of_one_company_share_one_name():
+    for raw, clean in {"Tyme Bank": "TymeBank", "MKOPA": "M-Kopa", "Cogebank": "Cogebanque",
+                       "Cocobod": "Ghana Cocoa Board", "Africa50 Group": "Africa50"}.items():
+        assert deals.resolve_company(raw) == (clean, None)
+
+
+def test_the_nile_startup_is_not_dropped_as_the_river():
+    assert deals.resolve_company("Nile") == ("Nile", None)
