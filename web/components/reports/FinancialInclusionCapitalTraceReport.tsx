@@ -172,6 +172,7 @@ export function FinancialInclusionCapitalTraceReport({
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
           <a className="btn" href={pdf} download>Download PDF, version 2</a>
           <a className="text-verified hover:underline" href={csvPath} download>Download the ten-record register as CSV</a>
+          <a className="text-verified hover:underline" href="/reports/financial-inclusion-capital-trace-register-v2.pdf" download>Download the one-page register (PDF)</a>
         </p>
         <p className="mt-2 text-xs text-[color:var(--dim)]">The PDF and CSV are fixed at version 2, revised 23 December 2026. Reported amounts are commitments. They are not evidence of disbursement or of lending to end clients.</p>
 

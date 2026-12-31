@@ -210,6 +210,7 @@ export const REPORTS: ReportEntry[] = [
       "web/public/reports/financial-inclusion-capital-trace-v2.csv",
       "web/public/reports/financial-inclusion-capital-trace-v2.pdf",
       "web/public/reports/financial-inclusion-capital-trace-2026-v2.pdf",
+      "web/public/reports/financial-inclusion-capital-trace-register-v2.pdf",
     ],
     notes: [
       "A transaction-level complement to CFI's published discussion of sector funding shifts, not a duplicate of its macro outlook or consumer-protection research.",
