@@ -127,3 +127,49 @@ def test_a_lender_that_borrows_from_a_company_is_not_called_public_finance():
     d = {"deal_type": "debt_financing", "target": "Afreximbank", "stage": "completed",
          "headline": "Afreximbank signs $500M loan with KfW"}
     assert "excluded" not in (deals.reclassify(d) or {})
+
+
+def _deal(dt, target, headline, buyer=None, stage="completed", **kw):
+    return {"deal_type": dt, "target": target, "buyer": buyer, "stage": stage, "headline": headline,
+            "announced": "2026-12-01", "sources": [{"url": "u"}], "country": "NG", "amount": None, **kw}
+
+
+def test_two_companies_in_one_acquisition_keep_the_first_and_note_the_second():
+    got = deals.reclassify(_deal("acquisition", "Distell and Namibia Breweries",
+                                 "Heineken completes Distell and Namibia Breweries acquisition", "Heineken"))
+    assert got["target"] == "Distell" and got["also_targets"] == ["Namibia Breweries"]
+
+
+def test_a_company_and_a_country_is_one_business_and_stays():
+    d = _deal("acquisition", "DHL Côte d’Ivoire et Sénégal", "Un entrepreneur rachète DHL Côte d’Ivoire et Sénégal", "Stéphane Eholié")
+    assert "excluded" not in deals.reclassify(d) and deals.reclassify(d)["target"] == "DHL Côte d’Ivoire et Sénégal"
+
+
+def test_two_countries_stay_excluded():
+    assert "excluded" in deals.reclassify(_deal("debt_financing", "Ethiopia and China", "Ethiopia and China sign USD 39 Million Debt Waiver"))
+
+
+def test_the_reviewed_headline_list_names_the_company_a_fragment_stood_for():
+    assert deals.reclassify(_deal("equity_funding", "Tycoon Hassan Grova", "Tycoon Hassan Allam's blank-check firm Grova raises EGP90m"))["target"] == "Grova"
+    assert deals.reclassify(_deal("acquisition", "Shares GRA", "As Tullow Acquires EO Group Shares GRA Moves To Tax Deal", "Tullow"))["target"] == "EO Group"
+    assert deals.reclassify(_deal("debt_financing", "Expand Non-oil Export Capacity",
+                                  "Afreximbank Approves $30m NEXIM Facility to Expand Non-oil Export Capacity for MSMEs", "Afreximbank"))["target"] == "NEXIM"
+
+
+def test_an_acquirer_stored_as_its_own_target_gets_the_company_bought():
+    got = deals.reclassify(_deal("acquisition", "Gold Fields", "Gold Fields acquires stake in Asanko gold mine in Ghana", "Gold Fields", "announced"))
+    assert got["target"] == "Asanko"
+
+
+def test_an_unnamed_company_sold_is_described_never_the_buyer():
+    got = deals.reclassify(_deal("exit", "SPE Capital", "Adenia Capital sells African payments industry player to SPE Capital", "SPE Capital", "announced"))
+    assert got["target"] == "Undisclosed african payments industry player"
+
+
+def test_a_cross_listing_plan_is_not_completed():
+    assert deals.reclassify(_deal("ipo", "BK", "BK Plans to Cross-list on the Nairobi Securities Exchange"))["stage"] == "announced"
+
+
+def test_a_valuation_cleared_from_the_amount_is_not_restored_from_the_headline():
+    d = _deal("equity_funding", "Charikaty", "Charikaty Raises Pre-Seed Funding at €3 Million Valuation", amount_usd=None)
+    assert "amount" not in (deals.reclassify(d) or {}) or deals.reclassify(d)["amount"] is None

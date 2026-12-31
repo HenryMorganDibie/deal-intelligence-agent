@@ -909,6 +909,34 @@ def _cleaned_target(target: str) -> Optional[str]:
     return name if name and not category and not quantifier_target(name) else None
 
 
+_COMPOUND_SPLIT = re.compile(r"\s+(?:and|et|&)\s+")
+
+
+def _recovered_target(deal: dict, headline: str) -> Optional[dict]:
+    """A real transaction behind a target the reviewed list rejects. Two companies bought or sold in one deal
+    ("Distell and Namibia Breweries") keep the first as the target and the rest in also_targets; a company and a
+    country ("DHL Cote d'Ivoire et Senegal") is one business and keeps its name; a headline the reviewed list names
+    the company for ("target_from_headline") gives that company. Anything else stays excluded."""
+    target = (deal.get("target") or "").strip()
+    named = next((v for k, v in (_name_review().get("headline") or {}).items() if k in (headline or "").casefold()), None)
+    if named:
+        return {"target": named}
+    if deal.get("deal_type") not in ("acquisition", "exit", "merger") or "," in target:
+        return None
+    parts = _COMPOUND_SPLIT.split(target, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    first, rest = parts[0].strip(), parts[1].strip()
+    places = {normalise_name(c.name) for c in COUNTRIES} | {normalise_name(c) for c in _WORLD_COUNTRIES}
+    if not first or not rest or normalise_name(first) in places or resolve_company(first)[1] or _is_named_lender(first):
+        return None
+    if normalise_name(rest) in places:
+        return {"target": target}
+    if resolve_company(rest)[1] or _is_named_lender(rest):
+        return None
+    return {"target": first, "also_targets": [rest]}
+
+
 def reclassify(deal: dict) -> Optional[dict]:
     """What the current rules change in a stored record: {"excluded": reason}, or a corrected deal type for a
     bond, loan, listing or fund close stored as an equity round. None when the record stands."""
@@ -984,6 +1012,12 @@ def reclassify(deal: dict) -> Optional[dict]:
     if not is_asset_deal and isinstance(deal.get("target"), str) and deal["target"].strip() \
             and not deal["target"].lower().startswith("undisclosed"):
         cleaned, category = resolve_company(deal["target"])
+        if category in ("people", "phrases_products_and_generic"):
+            recovered = _recovered_target(deal, headline)
+            if recovered:
+                deal = {**deal, **recovered}
+                parties_fix.update(recovered)
+                cleaned, category = recovered["target"], None
         if category in ("people", "phrases_products_and_generic"):
             # A bond or note stored as the target ("First Gender Bond"): the headline names who issued it, and that
             # company is the borrower the record belongs to.
@@ -1131,8 +1165,8 @@ _AMOUNT_SIZES_TARGET = re.compile(
 # Words that put a deal in the future when no completion verb comes first in the headline.
 _NOT_YET = re.compile(
     r"(?i)\b(?:set\s+to|poised\s+to|will|plans?\s+to|aims?\s+to|intends?\s+to|seeks?\s+to|expected\s+to|"
-    r"on\s+track\s+to|to\s+be)\s+(?:\w+\s+){0,2}?(?:complete|finali[sz]e|conclude|close|acquire|buy|raise|sell|list|"
-    r"take\s*over(?!\s+as\b)|merge|invest)\b")
+    r"on\s+track\s+to|to\s+be)\s+(?:[\w-]+\s+){0,2}?(?:complete|finali[sz]e|conclude|close|acquire|buy|raise|sell|list|"
+    r"cross-?list|dual-?list|take\s*over(?!\s+as\b)|merge|invest)\b")
 
 
 def capex_not_financing(deal: dict) -> Optional[str]:
@@ -1149,6 +1183,10 @@ def capex_not_financing(deal: dict) -> Optional[str]:
     return None
 
 
+_AMOUNT_IS_VALUATION = re.compile(r"(?i)(?:\d[\d.,]*\s?(?:[mbk]n?|million|billion|thousand|trillion)?\s*valuation\b|"
+                                  r"\b(?:valuation|valued)\s+(?:of|at)\s+\W?\s*\d)")
+
+
 def field_fixes(deal: dict) -> dict:
     """Corrections to the buyer, investors, amount and stage that the stored record gets wrong."""
     fix: dict = {}
@@ -1160,6 +1198,19 @@ def field_fixes(deal: dict) -> dict:
             fix["buyer"] = None
         if any(normalise_name(i) == target_key for i in deal.get("investors") or []):
             fix["investors"] = [i for i in deal["investors"] if normalise_name(i) != target_key]
+    # "Gold Fields acquires stake in Asanko": the buyer is not the company bought. The headline names the object, else
+    # it is described and stays unnamed ("Undisclosed african payment firm").
+    if deal.get("deal_type") in ("acquisition", "exit") and target_key and normalise_name(deal.get("buyer")) == target_key:
+        named = _share_object(headline)
+        if not named:
+            m = re.search(r"(?i)\bsells?\s+(?P<x>[^,]{4,60}?)\s+to\s", headline) \
+                or re.search(r"(?i)\bstake\s+in\s+(?P<x>[\w '\u2019-]{3,40})$", headline)
+            if m:
+                named = "Undisclosed " + " ".join(m.group("x").split()[:5]).lower()
+        if named and normalise_name(named) != target_key:
+            fix["target"] = named
+            if normalise_name(deal.get("asset")) == target_key:
+                fix.update({"asset": None, "asset_type": None})
     # An amount that sizes the whole business, the valuation or a running total is not what changed hands.
     has_amount = deal.get("amount") is not None or deal.get("amount_usd") is not None
     valuation = deal.get("reported_valuation_usd")
@@ -1168,7 +1219,8 @@ def field_fixes(deal: dict) -> dict:
         fix.update({"amount": None, "amount_usd": None, "implied_valuation_usd": None})
     if not any(k in fix for k in ("amount", "amount_usd")) and "amount" in deal and deal.get("amount_usd") is None and deal.get("amount") is None \
             and deal.get("deal_type") in ("equity_funding", "debt_financing", "acquisition", "exit", "merger") \
-            and not _AGGREGATE_AMOUNT.search(headline) and not _AMOUNT_SIZES_TARGET.search(headline):
+            and not _AGGREGATE_AMOUNT.search(headline) and not _AMOUNT_SIZES_TARGET.search(headline) \
+            and not _AMOUNT_IS_VALUATION.search(headline):
         picked = deal_amount(headline)
         if picked and picked[0] <= _MAX_DEAL_USD and picked[1] in _CURRENCY_CODES:
             year = int(str(deal.get("announced") or "")[:4] or 0) or None
@@ -4220,6 +4272,7 @@ def _name_review() -> dict:
             raw = {}
         cats = raw.get("not_companies") or {}
         _NAME_REVIEW = {"rename": raw.get("rename") or {},
+                        "headline": {k.casefold(): v for k, v in (raw.get("target_from_headline") or {}).items()},
                         "category": {n.casefold(): cat for cat, names in cats.items() for n in names}}
     return _NAME_REVIEW
 
