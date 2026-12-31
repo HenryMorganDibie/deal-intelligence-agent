@@ -51,19 +51,19 @@ _CURRENCY_SYMBOLS = {
     "tzs": "TZS", "ugx": "UGX", "rwf": "RWF", "etb": "ETB", "birr": "ETB",
     "zmw": "ZMW", "kwacha": "ZMW", "bwp": "BWP", "pula": "BWP", "mur": "MUR",
     "aoa": "AOA", "kz": "AOA", "kwanza": "AOA", "mzn": "MZN", "mt": "MZN", "meticais": "MZN",
-    "tnd": "TND", "dzd": "DZD", "nad": "NAD",
+    "tnd": "TND", "dzd": "DZD", "nad": "NAD", "n$": "NAD",
 }
 _MULTIPLIERS = {
     "k": 1e3, "thousand": 1e3,
     "m": 1e6, "mn": 1e6, "mln": 1e6, "million": 1e6, "millions": 1e6, "milhões": 1e6, "milhoes": 1e6,
-    "bn": 1e9, "b": 1e9, "billion": 1e9, "billions": 1e9, "milliard": 1e9, "milliards": 1e9,
+    "bn": 1e9, "bln": 1e9, "b": 1e9, "billion": 1e9, "billions": 1e9, "milliard": 1e9, "milliards": 1e9,
     "mil milhões": 1e9, "trillion": 1e12, "tn": 1e12,
 }
-_PREFIX_CUR = r"(?P<pc>US\$|CA\$|C\$|AU\$|A\$|NZ\$|HK\$|S\$|CAD|AUD|USD|\$|€|EUR|£|GBP|₦|N(?=\d)|NGN|KSh?s?|KES|R(?=\s?\d)|ZAR|GH₵|GHS|GHC|EGP|E£|LE|MAD|CFA|FCFA|XOF|XAF|TZS|UGX|RWF|ETB|ZMW|BWP|MUR|AOA|Kz|MZN|TND|DZD|NAD)"
+_PREFIX_CUR = r"(?P<pc>US\$|CA\$|C\$|AU\$|A\$|NZ\$|HK\$|S\$|CAD|AUD|USD|\$|€|EUR|£|GBP|₦|N\$|N(?=\d)|NGN|KSh?s?|KES|R(?=\s?\d)|ZAR|GH₵|GHS|GHC|EGP|E£|LE|MAD|CFA|FCFA|XOF|XAF|TZS|UGX|RWF|ETB|ZMW|BWP|MUR|AOA|Kz|MZN|TND|DZD|NAD)"
 _NUMBER = r"(?P<num>\d{1,3}(?:[,\s]\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)"
-_MULT = r"(?P<mult>trillion|billions?|millions?|milliards?|mil\s+milhões|milhões|milhoes|thousand|bn|mln|mn|tn|[mbk])\b"
+_MULT = r"(?P<mult>trillion|billions?|millions?|milliards?|mil\s+milhões|milhões|milhoes|thousand|bn|bln|mln|mn|tn|[mbk])\b"
 _SUFFIX_CUR = r"(?P<sc>(?:canadian|australian|new\s+zealand|hong\s+kong|singapore)\s+dollars?|CAD|AUD|naira|rand|cedis|dirhams|egyptian\s+pounds|birr|kwacha|pula|kwanza|meticais|FCFA|CFA|USD|EUR|dollars?|euros?|\$)"
-_AMOUNT_PREFIXED = re.compile(rf"(?<![\w.]){_PREFIX_CUR}\s?{_NUMBER}\s?(?:{_MULT})?", re.IGNORECASE)
+_AMOUNT_PREFIXED = re.compile(rf"(?<![\w.]){_PREFIX_CUR}\s?{_NUMBER}[\s-]?(?:{_MULT})?", re.IGNORECASE)
 _AMOUNT_SUFFIXED = re.compile(rf"{_NUMBER}\s?{_MULT}\s*(?:de\s+|d['’]\s*)?{_SUFFIX_CUR}", re.IGNORECASE)
 
 
@@ -1122,7 +1122,8 @@ _CAPEX_HEADLINE = re.compile(r"(?i)\b(?:fixed\s+assets?|capital\s+(?:expenditure
 _AGGREGATE_AMOUNT = re.compile(
     r"(?i)\bin\s+(?:the\s+)?(?:last\s+|past\s+)?(?:1|one|a)[\s-]?(?:yr|year)\b"
     r"|\bover\s+the\s+(?:last|past)\s+\w+\s+years?\b"
-    r"|\b(?:since\s+(?:19|20)\d\d|cumulative(?:ly)?|to\s+date|so\s+far|in\s+total|combined\s+total)\b")
+    r"|\b(?:since\s+(?:19|20)\d\d|cumulative(?:ly)?|to\s+date|so\s+far|in\s+total|combined\s+total)\b"
+    r"|\bhas\s+approved\b[^,]{0,40}\bin\s+(?:financing|funding)\b")
 # "Mastercard to buy stake in MTN's $5.2B fintech business": the figure sizes the business, not the purchase.
 _AMOUNT_SIZES_TARGET = re.compile(
     r"(?i)(?:'s|\u2019s|of)\s+(?:an?\s+)?(?:us)?[$\u20ac\u00a3]\s?[\d.,]+\s?(?:bn|b|billion|m|mn|million)\s+"
@@ -1165,12 +1166,48 @@ def field_fixes(deal: dict) -> dict:
     if has_amount and (_AGGREGATE_AMOUNT.search(headline) or _AMOUNT_SIZES_TARGET.search(headline)
                        or (valuation and deal.get("amount_usd") and float(valuation) == float(deal["amount_usd"]))):
         fix.update({"amount": None, "amount_usd": None, "implied_valuation_usd": None})
+    if not any(k in fix for k in ("amount", "amount_usd")) and "amount" in deal and deal.get("amount_usd") is None and deal.get("amount") is None \
+            and deal.get("deal_type") in ("equity_funding", "debt_financing", "acquisition", "exit", "merger") \
+            and not _AGGREGATE_AMOUNT.search(headline) and not _AMOUNT_SIZES_TARGET.search(headline):
+        picked = deal_amount(headline)
+        if picked and picked[0] <= _MAX_DEAL_USD and picked[1] in _CURRENCY_CODES:
+            year = int(str(deal.get("announced") or "")[:4] or 0) or None
+            usd = to_usd(picked[0], picked[1], year)
+            if usd and usd <= _MAX_DEAL_USD:
+                fix.update({"amount": picked[0], "currency": picked[1], "amount_usd": usd})
+    if deal.get("deal_type") == "debt_financing" and not deal.get("buyer") and not (deal.get("investors") or []):
+        if (lender := headline_lender(deal)):
+            fix.update({"buyer": lender, "investors": [lender]})
     # "Set to complete", "aims to raise": a plan, whatever the stored stage says.
     if deal.get("stage") == "completed":
         later = _NOT_YET.search(headline)
         if later and not _COMPLETED.search(headline[:later.start()]):
             fix["stage"] = "announced"
     return fix
+
+
+_LENDER_FROM = re.compile(rf"(?i:\b(?:from|by|with)\s+|\bde\s+la\s+part\s+d(?:e\s+|['\u2019])|\baupr[\u00e8e]s\s+d(?:e\s+|['\u2019])|"
+                          rf"\bde\s+(?:la\s+|l['\u2019]))(?P<l>{NAME})")
+_LENDER_BEFORE_INSTRUMENT = re.compile(rf"(?P<l>{NAME})\s+(?i:loan|facility|credit\s+line|guarantee|financing|prêt)\b")
+_LENDER_WORDS = {"bank", "banque", "finance", "fund", "bancorp", "afrique"}
+
+
+def headline_lender(deal: dict) -> Optional[str]:
+    """The lender a loan headline names ("... facility from Afreximbank", "Guicopres Guinea gets EUR 50 million Afreximbank
+    facility"): a known development lender, or a name ending in bank, finance or fund after "from". None otherwise,
+    and never the borrower itself. A bond or commercial paper has no single lender, so it is left alone."""
+    headline = deal.get("headline") or ""
+    if re.search(r"(?i)\b(?:bond|notes?|commercial\s+paper|sukuk|obligataire|\u00e9mission)\b", headline):
+        return None
+    target = normalise_name(deal.get("target"))
+    for pattern, strict in ((_LENDER_FROM, False), (_LENDER_BEFORE_INSTRUMENT, True)):
+        for m in pattern.finditer(headline):
+            name = m.group("l").strip(" ,.;:")
+            if not name or normalise_name(name) == target:
+                continue
+            if _is_named_lender(name) or (not strict and name.split()[-1].lower() in _LENDER_WORDS):
+                return name
+    return None
 
 
 _SECTOR_REVIEW_FILE = Path(__file__).resolve().parents[1] / "data" / "deal_sector_review.json"

@@ -76,3 +76,42 @@ def test_a_company_funded_by_others_is_not_capex():
 def test_taking_over_a_role_is_not_a_deal_plan():
     h = "Elumelu Increases Stake In Seplat Energy To 22.05%, Poised To Take Over As Chairman In January 2027"
     assert "stage" not in deals.field_fixes(deal(headline=h))
+
+
+def test_amounts_the_parser_used_to_miss():
+    assert deals.parse_amounts("Vitol snaps up Vivo Energy in $2.3 bln deal") == [(2.3e9, "USD")]
+    assert deals.parse_amounts("Cipla sells 51% stake for $25-M") == [(25e6, "USD")]
+    assert deals.parse_amounts("Sanlam invests N$17.7m in Rewards") == [(17.7e6, "NAD")]
+    assert deals.parse_amounts("raises N5 million seed") == [(5e6, "NGN")]
+
+
+def test_a_stored_record_without_an_amount_gets_the_headline_figure():
+    d = deal(deal_type="acquisition", target="Vivo Energy", announced="2026-03-01", amount=None, amount_usd=None,
+             headline="Oil trader Vitol snaps up UK's Vivo Energy in $2.3 bln deal")
+    fix = deals.field_fixes(d)
+    assert fix["amount_usd"] == 2.3e9 and fix["currency"] == "USD"
+
+
+def test_a_figure_that_is_not_the_deal_is_not_restored():
+    d = deal(deal_type="acquisition", target="MTN fintech", headline="Mastercard to buy stake in MTN's $5.2B fintech business")
+    assert "amount_usd" not in deals.field_fixes(d)
+
+
+def test_the_lender_a_loan_headline_names_is_recorded():
+    d = deal(deal_type="debt_financing", target="Guicopres Guinea",
+             headline="Guicopres Guinea gets EUR 50 million Afreximbank facility for road construction")
+    assert deals.field_fixes(d)["buyer"] == "Afreximbank"
+    d = deal(deal_type="debt_financing", target="Vista Bank Guinée",
+             headline="Vista Bank Guinée obtient un prêt de 12 millions de dollars de la part de Shelter Afrique")
+    assert deals.field_fixes(d)["investors"] == ["Shelter Afrique"]
+
+
+def test_a_bond_or_a_missing_lender_is_not_guessed():
+    for h in ["Dimension Data Nigeria Raises N20 Billion Bond to Boost Digital Capacity", "Eskom gets R15 billion loan"]:
+        assert "buyer" not in deals.field_fixes(deal(deal_type="debt_financing", target="X", headline=h))
+
+
+def test_a_programme_approval_total_is_not_one_deal():
+    d = deal(deal_type="debt_financing", target="Nigeria", amount_usd=17e9, amount=17e9,
+             headline="Afreximbank has Approved $17 Billion in Financing to Nigeria, Bank Chief Tells President")
+    assert deals.field_fixes(d)["amount_usd"] is None

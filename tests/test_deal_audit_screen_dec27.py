@@ -188,7 +188,7 @@ def test_a_born_in_prefix_is_dropped_so_the_company_matches_its_other_records():
     assert deals.clean_company_name("Born Free Foods") == "Born Free Foods"
     assert deals.clean_company_name("Newborn Health") == "Newborn Health"
     d = _deal("Nigerian-born Moove receives $10 million for India expansion", "Nigerian-born Moove", country="NG", countries=["NG"])
-    assert deals.reclassify(d) == {"target": "Moove"}
+    assert deals.reclassify(d)["target"] == "Moove"
 
 
 # Two records of one deal ------------------------------------------------------------------------------------------------
