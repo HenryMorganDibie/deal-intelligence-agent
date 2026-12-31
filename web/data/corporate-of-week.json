@@ -1,40 +1,142 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T23:44:52.604474+00:00",
+  "updated_at": "2026-12-31T14:35:54.041610+00:00",
   "current": {
-    "company": "Maroc Telecom",
-    "company_url": "/companies?name=Maroc%20Telecom",
-    "headline": "Fouzi Lekjaa Named Chairman of Maroc Telecom’s Board of Directors",
-    "deal_type": "leadership_change",
+    "company": "Tongaat Hulett",
+    "company_url": "/companies?name=Tongaat%20Hulett",
+    "headline": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+    "deal_type": "distressed_asset",
     "amount_usd": null,
-    "country": "MA",
-    "sector": "telecom",
-    "announced": "2026-12-29",
-    "score": 53.0,
+    "country": "ZA",
+    "sector": null,
+    "announced": "2026-12-30",
+    "score": 57.2,
     "independent_stories": 1,
     "transaction_records": 0,
     "related_events": 1,
     "reasons": [
-      "Corporate signal: leadership change",
+      "Corporate signal: distressed asset",
       "Event rule confidence: 0.90",
       "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "Morocco World News",
-        "title": "Fouzi Lekjaa Named Chairman of Maroc Telecom’s Board of Directors",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOU1FSWWc2NndGYWZQXzRMWm9pSlR4aUc1QTN6TzM3Yzdia1l1Ny1hRGRuTGRfdlB1djZoTDlTWkpmdlVIalItUWoxOFBDTFF0bVl1VEN6cllHdlYyRmVkNE4tMUpmTFZkOEllSkxRZFA5alIxU0VKeDdTR21IQm9vQ0xTMVk4UWxWUHJyNHJLSm40dEh3Z2I3UHFTamhDcVJET0Q5MU9lb2tLcjRZcHJ3Mk5wWQ?oc=5",
-        "date": "2026-12-29",
+        "publisher": "IOL",
+        "title": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeC1SSTFEeEFSTVc2NmZxV2xUNk92dU9Ib0Z0RnptVUJPRGR6VGdIVXpta1JyRHk1T2FSTENzM3ZVckZQdV81S1NZRWgwQXZsUFppOXRWQWZFTXhIVUs1UFJaUlpab2IzRFVtSHhnUzB6Q3JfV01XWVdkdHBKWkdnREJTdnlhVXc5ci10MkFQTTJTVkRpYnhFNjFUVFp4QTQ1Ul81ZndVQTlBZVl2akVReHBscEg3NV90cmc?oc=5",
+        "date": "2026-12-30",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-23",
-    "period_end": "2026-12-29",
-    "selected_at": "2026-12-30T23:44:52.600979+00:00",
+    "period_start": "2026-12-24",
+    "period_end": "2026-12-30",
+    "selected_at": "2026-12-31T14:35:54.037911+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "Tongaat Hulett",
+        "company_url": "/companies?name=Tongaat%20Hulett",
+        "headline": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+        "deal_type": "distressed_asset",
+        "amount_usd": null,
+        "country": "ZA",
+        "sector": null,
+        "announced": "2026-12-30",
+        "score": 57.2,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: distressed asset",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "IOL",
+            "title": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+            "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeC1SSTFEeEFSTVc2NmZxV2xUNk92dU9Ib0Z0RnptVUJPRGR6VGdIVXpta1JyRHk1T2FSTENzM3ZVckZQdV81S1NZRWgwQXZsUFppOXRWQWZFTXhIVUs1UFJaUlpab2IzRFVtSHhnUzB6Q3JfV01XWVdkdHBKWkdnREJTdnlhVXc5ci10MkFQTTJTVkRpYnhFNjFUVFp4QTQ1Ul81ZndVQTlBZVl2akVReHBscEg3NV90cmc?oc=5",
+            "date": "2026-12-30",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-24",
+        "period_end": "2026-12-30",
+        "selected_at": "2026-12-31T14:35:54.037911+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "The Kenya Deposit Insurance",
+        "company_url": "/companies?name=The%20Kenya%20Deposit%20Insurance",
+        "headline": "𝐀𝐁𝐂 𝐁𝐚𝐧𝐤 𝐫𝐞𝐜𝐞𝐢𝐯𝐞𝐫𝐬𝐡𝐢𝐩 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐦𝐞𝐚𝐧 𝐩𝐞𝐫𝐦𝐚𝐧𝐞𝐧𝐭 𝐜𝐥𝐨𝐬𝐮𝐫𝐞: 𝐈𝐧𝐬𝐮𝐫𝐚𝐧𝐜𝐞 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐢𝐨𝐧 The Kenya Deposit Insurance Corporation (KDIC) has assured customers of...",
+        "deal_type": "distressed_asset",
+        "amount_usd": null,
+        "country": "KE",
+        "sector": "banking",
+        "announced": "2026-12-30",
+        "score": 54.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: distressed asset",
+          "Event rule confidence: 0.95",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Facebook",
+            "title": "𝐀𝐁𝐂 𝐁𝐚𝐧𝐤 𝐫𝐞𝐜𝐞𝐢𝐯𝐞𝐫𝐬𝐡𝐢𝐩 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐦𝐞𝐚𝐧 𝐩𝐞𝐫𝐦𝐚𝐧𝐞𝐧𝐭 𝐜𝐥𝐨𝐬𝐮𝐫𝐞: 𝐈𝐧𝐬𝐮𝐫𝐚𝐧𝐜𝐞 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐢𝐨𝐧 The Kenya Deposit Insurance Corporation (KDIC) has assured customers of...",
+            "url": "https://news.google.com/rss/articles/CBMipwlBVV95cUxQRGdfUzZENHpPc0U5R2llR0liTTFBUXVYOXAwZDR6eTEzLUc5NWFsekpqVHFpS0doaXFWaGYwbEpES1VUOW1nZllwLXppc2RCSFl2VEUySm5Fc0ZpbVBrWXU5Wl96NnhBazM1c19GLWFhM3g5SlBUcGthVHNORWo0dXJkcVdIZ255SzZHMHFHbmhSOGY5aEU2LXZIT1V5cnljX2RzZTktMy1tMEFoZGFvdWN1UkFHaVlKRlNuZ3I3OHhCZnRnQ05abGtlLTBZYUxnLWdBcGtqUW5mTW80QXJQalotQXk1X0FPVXZhSkwycm16OU1LeklFb2g5Z3FqTmlCc2JEZTBiSllvQmZjeThDRy1Hc2lNRzAyM1pRSHdlVWlrbUJWRWVMVDhld3E5eXYwbmZxaS1tOVlBQVJ1aWlkM3JHaXQwdjF0WXphRGdqbmtaU3RBS0padzhUdk5HTnhqbGNJa3VFcGtvYnQ3bnlISENRbmFZMVYxNVRqeDlpOXRKRzRXclN1eUdGcmlqRng0a0Jjb3QzMVdIblBBLVlrbnltRUI2NXFXQnNDMmthMmtWbFd0dWU1aktiWTJUVHh3ajBaQkhaQ3NPR1RYNHJzTG9DcTB1ZEtqeVpFWXBBVWdaUlAzWGdaQ0pxbldiQ3pUejB4dG1GZXBESnJyOXFHa0xVbmcycjh6SFJ4ZlRxV2xmdVgzWkc3WkJJTGZ1YnJ5T3BpLXNFVWRvdzNuTGdWQ0JZUlZkZDQ0anhfd3NMVHIzTTFiR3FxWHI1R1k4ZHBTaEh2V1FqdHktYjR5eUU5cHU5NXcydWdiQWZjZmQyX1pFVHk1TW1uc24zczNyajNDSmhyeVhpdEEyUVVubWdTWWpTblB3X1dTWlpRS1ZVU01hNUZaSVgxd1FmMXRhOTdkQ0NRQkl0N1BtV2VMeVVpR2t5YjlrZ21hRU5WdGFRS1V6MmdPY3JCd1pRUnAtcnRpMjR6WUpvRnNQdUVPZXFQdGZuV3Zaa2xmWEVEcENxUXNhYms2V3VwNG5tUmRvaTZkdmNtRWJVNzNjeGozaXRvNHVHMmJJVVRHa1ZuN3B1SWVoTHhWdkgzY3JOU1FoMS0tTjloWHJkekQzOXRzMkdyZTU4MnQ5ZEVkQnRtZkpFbGdGV3Q0aTJfTlR1UExKaVFMT211eFpzRFVfQlo1RzVuLWYwMW4zSi05Q3h2NWxMZDk0aENRYk5tOEIxVmI3bVgxZTJUeFgxcmp6Z3lHUWkwZnRVamhaZHhPX0dkcV9rcExja01jVGFSWDdESDJwZ1dxRmRUMWp6T3dQWE8zcFlxa09tanNMT0ZfdWQxcDF1Tl9wUjBUMkN0THJ6SkFzaWEyTUxwOVh6ZU9INmtsSHJhX3EtQk1hd0xKMnRTcnhQaDNFdTlDaFBQWXF0ZEp6U21xN3NxUmswZ0FSTUNLR1JJU2xVZzBEdEIzc2FkZXhmcVhRTUgzTHpyUmJQVzJsaWJmTzRGMkhZX0JmMnpHSzl1TjY1MS1TcGtEaHlvSWFEelNpd0JwU1VCQVRjT1F5dWt1VGs3SFZPVU1GcUw4S2Q0UXo0ZzBhMUU?oc=5",
+            "date": "2026-12-30",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-24",
+        "period_end": "2026-12-30",
+        "selected_at": "2026-12-31T14:35:54.037911+00:00",
+        "selection_version": 6
+      },
+      {
+        "company": "Lifezone Metals",
+        "company_url": "/companies?name=Lifezone%20Metals",
+        "headline": "Lifezone Metals signs exclusive agreement with Lygend for proposed US$831 million Kabanga stake sale",
+        "deal_type": "insider_activity",
+        "amount_usd": null,
+        "country": "TZ",
+        "sector": "mining",
+        "announced": "2026-12-30",
+        "score": 51.5,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "JournalArta",
+            "title": "Lifezone Metals signs exclusive agreement with Lygend for proposed US$831 million Kabanga stake sale",
+            "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbE11M1RpUU9BTHBUT1owODBKWnF4QkRFdVY1U2dpQ3ZZUE0xWEwyeFZhVFZvYVF3eVFvZzJ2MHVobEpuOGlxaU1Oc1hvUDZUbGpkRVVwQjBKempBSUh0QjlQVVF3U2NiR1ZvOGl1bXF1czVaUGVTTFI0VU5FX1MybWhZMlFsd2JQN013cDg4VEh0X2ZuVW9nQ3JfN1k2ZlVyWk1hX1l2VGVuQy1JZ3RqODNpa05TTmFmTk8yY09hN0JKTHFHbFl2MlRSbjJWdnlhOXp1YQ?oc=5",
+            "date": "2026-12-30",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-24",
+        "period_end": "2026-12-30",
+        "selected_at": "2026-12-31T14:35:54.037911+00:00",
+        "selection_version": 6
+      },
       {
         "company": "Maroc Telecom",
         "company_url": "/companies?name=Maroc%20Telecom",
@@ -44,7 +146,7 @@
         "country": "MA",
         "sector": "telecom",
         "announced": "2026-12-29",
-        "score": 53.0,
+        "score": 51.57,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -64,9 +166,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-23",
-        "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T23:44:52.600979+00:00",
+        "period_start": "2026-12-24",
+        "period_end": "2026-12-30",
+        "selected_at": "2026-12-31T14:35:54.037911+00:00",
         "selection_version": 6
       },
       {
@@ -78,7 +180,7 @@
         "country": "ZW",
         "sector": null,
         "announced": "2026-12-29",
-        "score": 53.0,
+        "score": 51.57,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -98,139 +200,37 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-23",
-        "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T23:44:52.600979+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Sonatel",
-        "company_url": "/companies?name=Sonatel",
-        "headline": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
-        "deal_type": "regulatory_action",
-        "amount_usd": null,
-        "country": "SN",
-        "sector": null,
-        "announced": "2026-12-28",
-        "score": 52.47,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Pressafrik",
-            "title": "Sanction de 3, 77 milliards FCFA de l’ARTP : la Sonatel conteste et évoque un éventuel recours",
-            "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOandTTWdLMElWWTZFRnZoOVdZUFk2UTJDdXVnUGEtZnI0SFY1bkR6UEt3MVVDcDJxMm1Wc2ZVbjF5MnlzXzlERzVQYkhYd19OSEdsZ2htQ1o0NGRXbkZXUjNWZllOdGlYSTF4OVN5ZFRJMkkxSWJ6YkFUc3N4eUc0YURqbC1PSXFFbnBKaWV4bmgtUlNRNmVMUzVmb0ktbnkzVXUyVElTV2t1azdodUdTTFdOXzRhMmZqaGtBYXViM3E4Y3BNbXJrVjFBMA?oc=5",
-            "date": "2026-12-28",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-23",
-        "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T23:44:52.600979+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Fidelity Bank",
-        "company_url": "/companies?name=Fidelity%20Bank",
-        "headline": "Ghana : Fidelity Bank lève 137,35 millions de dollars en Bourse, AfricInvest cède une partie de sa participation",
-        "deal_type": "insider_activity",
-        "amount_usd": null,
-        "country": "GH",
-        "sector": "banking",
-        "announced": "2026-12-28",
-        "score": 47.07,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.75",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Tustex",
-            "title": "Ghana : Fidelity Bank lève 137,35 millions de dollars en Bourse, AfricInvest cède une partie de sa participation",
-            "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOdmszT3lSS3ZzX2lpUERVbUdZZmZ4VUthMGVQTzBhMnBmbGlYbVV2QWlUXy1iMmc1SDB5OTBDNF80bnlJWkJ2S0hUbUgycHE5TllCUWowbnBZM0R1T0kyOVRYaDFYeERPTHFoUGZiVXJLOUp0UnFjWkhyTWpkRUxfMkhoLUdsc0tVVFJqcjM4c1NXRFcyOUxHUVdQelM4UkI3ajFpSE9GSWkweXdEZVJBbzBIOGQyTWNETk90c2NfZk1Pc2ZaWjBHSTVGaw?oc=5",
-            "date": "2026-12-28",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-23",
-        "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T23:44:52.600979+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "ABC Bank",
-        "company_url": "/companies?name=ABC%20Bank",
-        "headline": "ABC Bank depositors promised protection under receivership",
-        "deal_type": "distressed_asset",
-        "amount_usd": null,
-        "country": "KE",
-        "sector": "banking",
-        "announced": "2026-12-27",
-        "score": 51.64,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: distressed asset",
-          "Event rule confidence: 0.95",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "Sacco Review",
-            "title": "ABC Bank depositors promised protection under receivership",
-            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
-            "date": "2026-12-27",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-23",
-        "period_end": "2026-12-29",
-        "selected_at": "2026-12-30T23:44:52.600979+00:00",
+        "period_start": "2026-12-24",
+        "period_end": "2026-12-30",
+        "selected_at": "2026-12-31T14:35:54.037911+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
-        "company": "Kenya Mortgage Refinance Company",
-        "score": 49.54,
+        "company": "Sonatel",
+        "score": 51.04,
         "reasons": [
-          "Corporate signal: earnings surprise",
-          "Event rule confidence: 0.88",
+          "Corporate signal: regulatory action",
+          "Event rule confidence: 0.93",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "MTN",
-        "score": 56.41,
+        "company": "Fidelity Bank",
+        "score": 45.64,
         "reasons": [
           "Corporate signal: insider activity",
-          "Event rule confidence: 0.85",
-          "2 distinct source-linked corporate event(s) found in the period"
+          "Event rule confidence: 0.75",
+          "1 distinct source-linked corporate event(s) found in the period"
         ]
       },
       {
-        "company": "Tetracore Energy Group",
-        "score": 47.74,
+        "company": "Kenya Mortgage Refinance Company",
+        "score": 48.11,
         "reasons": [
-          "Corporate signal: leadership change",
-          "Event rule confidence: 0.75",
+          "Corporate signal: earnings surprise",
+          "Event rule confidence: 0.88",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -15062,6 +15062,241 @@
           "reasons": [
             "Corporate signal: leadership change",
             "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Tongaat Hulett",
+      "company_url": "/companies?name=Tongaat%20Hulett",
+      "headline": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+      "deal_type": "distressed_asset",
+      "amount_usd": null,
+      "country": "ZA",
+      "sector": null,
+      "announced": "2026-12-30",
+      "score": 57.2,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: distressed asset",
+        "Event rule confidence: 0.90",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "IOL",
+          "title": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeC1SSTFEeEFSTVc2NmZxV2xUNk92dU9Ib0Z0RnptVUJPRGR6VGdIVXpta1JyRHk1T2FSTENzM3ZVckZQdV81S1NZRWgwQXZsUFppOXRWQWZFTXhIVUs1UFJaUlpab2IzRFVtSHhnUzB6Q3JfV01XWVdkdHBKWkdnREJTdnlhVXc5ci10MkFQTTJTVkRpYnhFNjFUVFp4QTQ1Ul81ZndVQTlBZVl2akVReHBscEg3NV90cmc?oc=5",
+          "date": "2026-12-30",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-24",
+      "period_end": "2026-12-30",
+      "selected_at": "2026-12-31T14:35:54.037911+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "Tongaat Hulett",
+          "company_url": "/companies?name=Tongaat%20Hulett",
+          "headline": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-30",
+          "score": 57.2,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "IOL",
+              "title": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeC1SSTFEeEFSTVc2NmZxV2xUNk92dU9Ib0Z0RnptVUJPRGR6VGdIVXpta1JyRHk1T2FSTENzM3ZVckZQdV81S1NZRWgwQXZsUFppOXRWQWZFTXhIVUs1UFJaUlpab2IzRFVtSHhnUzB6Q3JfV01XWVdkdHBKWkdnREJTdnlhVXc5ci10MkFQTTJTVkRpYnhFNjFUVFp4QTQ1Ul81ZndVQTlBZVl2akVReHBscEg3NV90cmc?oc=5",
+              "date": "2026-12-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-24",
+          "period_end": "2026-12-30",
+          "selected_at": "2026-12-31T14:35:54.037911+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "The Kenya Deposit Insurance",
+          "company_url": "/companies?name=The%20Kenya%20Deposit%20Insurance",
+          "headline": "𝐀𝐁𝐂 𝐁𝐚𝐧𝐤 𝐫𝐞𝐜𝐞𝐢𝐯𝐞𝐫𝐬𝐡𝐢𝐩 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐦𝐞𝐚𝐧 𝐩𝐞𝐫𝐦𝐚𝐧𝐞𝐧𝐭 𝐜𝐥𝐨𝐬𝐮𝐫𝐞: 𝐈𝐧𝐬𝐮𝐫𝐚𝐧𝐜𝐞 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐢𝐨𝐧 The Kenya Deposit Insurance Corporation (KDIC) has assured customers of...",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "banking",
+          "announced": "2026-12-30",
+          "score": 54.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.95",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Facebook",
+              "title": "𝐀𝐁𝐂 𝐁𝐚𝐧𝐤 𝐫𝐞𝐜𝐞𝐢𝐯𝐞𝐫𝐬𝐡𝐢𝐩 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐦𝐞𝐚𝐧 𝐩𝐞𝐫𝐦𝐚𝐧𝐞𝐧𝐭 𝐜𝐥𝐨𝐬𝐮𝐫𝐞: 𝐈𝐧𝐬𝐮𝐫𝐚𝐧𝐜𝐞 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐢𝐨𝐧 The Kenya Deposit Insurance Corporation (KDIC) has assured customers of...",
+              "url": "https://news.google.com/rss/articles/CBMipwlBVV95cUxQRGdfUzZENHpPc0U5R2llR0liTTFBUXVYOXAwZDR6eTEzLUc5NWFsekpqVHFpS0doaXFWaGYwbEpES1VUOW1nZllwLXppc2RCSFl2VEUySm5Fc0ZpbVBrWXU5Wl96NnhBazM1c19GLWFhM3g5SlBUcGthVHNORWo0dXJkcVdIZ255SzZHMHFHbmhSOGY5aEU2LXZIT1V5cnljX2RzZTktMy1tMEFoZGFvdWN1UkFHaVlKRlNuZ3I3OHhCZnRnQ05abGtlLTBZYUxnLWdBcGtqUW5mTW80QXJQalotQXk1X0FPVXZhSkwycm16OU1LeklFb2g5Z3FqTmlCc2JEZTBiSllvQmZjeThDRy1Hc2lNRzAyM1pRSHdlVWlrbUJWRWVMVDhld3E5eXYwbmZxaS1tOVlBQVJ1aWlkM3JHaXQwdjF0WXphRGdqbmtaU3RBS0padzhUdk5HTnhqbGNJa3VFcGtvYnQ3bnlISENRbmFZMVYxNVRqeDlpOXRKRzRXclN1eUdGcmlqRng0a0Jjb3QzMVdIblBBLVlrbnltRUI2NXFXQnNDMmthMmtWbFd0dWU1aktiWTJUVHh3ajBaQkhaQ3NPR1RYNHJzTG9DcTB1ZEtqeVpFWXBBVWdaUlAzWGdaQ0pxbldiQ3pUejB4dG1GZXBESnJyOXFHa0xVbmcycjh6SFJ4ZlRxV2xmdVgzWkc3WkJJTGZ1YnJ5T3BpLXNFVWRvdzNuTGdWQ0JZUlZkZDQ0anhfd3NMVHIzTTFiR3FxWHI1R1k4ZHBTaEh2V1FqdHktYjR5eUU5cHU5NXcydWdiQWZjZmQyX1pFVHk1TW1uc24zczNyajNDSmhyeVhpdEEyUVVubWdTWWpTblB3X1dTWlpRS1ZVU01hNUZaSVgxd1FmMXRhOTdkQ0NRQkl0N1BtV2VMeVVpR2t5YjlrZ21hRU5WdGFRS1V6MmdPY3JCd1pRUnAtcnRpMjR6WUpvRnNQdUVPZXFQdGZuV3Zaa2xmWEVEcENxUXNhYms2V3VwNG5tUmRvaTZkdmNtRWJVNzNjeGozaXRvNHVHMmJJVVRHa1ZuN3B1SWVoTHhWdkgzY3JOU1FoMS0tTjloWHJkekQzOXRzMkdyZTU4MnQ5ZEVkQnRtZkpFbGdGV3Q0aTJfTlR1UExKaVFMT211eFpzRFVfQlo1RzVuLWYwMW4zSi05Q3h2NWxMZDk0aENRYk5tOEIxVmI3bVgxZTJUeFgxcmp6Z3lHUWkwZnRVamhaZHhPX0dkcV9rcExja01jVGFSWDdESDJwZ1dxRmRUMWp6T3dQWE8zcFlxa09tanNMT0ZfdWQxcDF1Tl9wUjBUMkN0THJ6SkFzaWEyTUxwOVh6ZU9INmtsSHJhX3EtQk1hd0xKMnRTcnhQaDNFdTlDaFBQWXF0ZEp6U21xN3NxUmswZ0FSTUNLR1JJU2xVZzBEdEIzc2FkZXhmcVhRTUgzTHpyUmJQVzJsaWJmTzRGMkhZX0JmMnpHSzl1TjY1MS1TcGtEaHlvSWFEelNpd0JwU1VCQVRjT1F5dWt1VGs3SFZPVU1GcUw4S2Q0UXo0ZzBhMUU?oc=5",
+              "date": "2026-12-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-24",
+          "period_end": "2026-12-30",
+          "selected_at": "2026-12-31T14:35:54.037911+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Lifezone Metals",
+          "company_url": "/companies?name=Lifezone%20Metals",
+          "headline": "Lifezone Metals signs exclusive agreement with Lygend for proposed US$831 million Kabanga stake sale",
+          "deal_type": "insider_activity",
+          "amount_usd": null,
+          "country": "TZ",
+          "sector": "mining",
+          "announced": "2026-12-30",
+          "score": 51.5,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "JournalArta",
+              "title": "Lifezone Metals signs exclusive agreement with Lygend for proposed US$831 million Kabanga stake sale",
+              "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbE11M1RpUU9BTHBUT1owODBKWnF4QkRFdVY1U2dpQ3ZZUE0xWEwyeFZhVFZvYVF3eVFvZzJ2MHVobEpuOGlxaU1Oc1hvUDZUbGpkRVVwQjBKempBSUh0QjlQVVF3U2NiR1ZvOGl1bXF1czVaUGVTTFI0VU5FX1MybWhZMlFsd2JQN013cDg4VEh0X2ZuVW9nQ3JfN1k2ZlVyWk1hX1l2VGVuQy1JZ3RqODNpa05TTmFmTk8yY09hN0JKTHFHbFl2MlRSbjJWdnlhOXp1YQ?oc=5",
+              "date": "2026-12-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-24",
+          "period_end": "2026-12-30",
+          "selected_at": "2026-12-31T14:35:54.037911+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Maroc Telecom",
+          "company_url": "/companies?name=Maroc%20Telecom",
+          "headline": "Fouzi Lekjaa Named Chairman of Maroc Telecom’s Board of Directors",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": "telecom",
+          "announced": "2026-12-29",
+          "score": 51.57,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Morocco World News",
+              "title": "Fouzi Lekjaa Named Chairman of Maroc Telecom’s Board of Directors",
+              "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOU1FSWWc2NndGYWZQXzRMWm9pSlR4aUc1QTN6TzM3Yzdia1l1Ny1hRGRuTGRfdlB1djZoTDlTWkpmdlVIalItUWoxOFBDTFF0bVl1VEN6cllHdlYyRmVkNE4tMUpmTFZkOEllSkxRZFA5alIxU0VKeDdTR21IQm9vQ0xTMVk4UWxWUHJyNHJLSm40dEh3Z2I3UHFTamhDcVJET0Q5MU9lb2tLcjRZcHJ3Mk5wWQ?oc=5",
+              "date": "2026-12-29",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-24",
+          "period_end": "2026-12-30",
+          "selected_at": "2026-12-31T14:35:54.037911+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Caledonia",
+          "company_url": "/companies?name=Caledonia",
+          "headline": "Caledonia chairman John Kelly to step down",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "ZW",
+          "sector": null,
+          "announced": "2026-12-29",
+          "score": 51.57,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "NewsDay Zimbabwe",
+              "title": "Caledonia chairman John Kelly to step down",
+              "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9YUjdYQ3RHY052MHhwbDZIYjZHRk92dUJUWVJoa1pTM1pnX0lrM0d4SjdUd0RYYk1WMHVmWXNBekFWcy11VWRZOU5CcWF2VVFucU5WQlk1SU9qb0JldVd0emlybHdweHBRRmVjaFE3WkJReV9qSVlSbXFqc3J5S3M?oc=5",
+              "date": "2026-12-29",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-24",
+          "period_end": "2026-12-30",
+          "selected_at": "2026-12-31T14:35:54.037911+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Sonatel",
+          "score": 51.04,
+          "reasons": [
+            "Corporate signal: regulatory action",
+            "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Fidelity Bank",
+          "score": 45.64,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.75",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Kenya Mortgage Refinance Company",
+          "score": 48.11,
+          "reasons": [
+            "Corporate signal: earnings surprise",
+            "Event rule confidence: 0.88",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
