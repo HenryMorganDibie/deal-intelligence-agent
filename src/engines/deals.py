@@ -4308,20 +4308,23 @@ def _name_review() -> dict:
         cats = raw.get("not_companies") or {}
         _NAME_REVIEW = {"rename": raw.get("rename") or {},
                         "parents": {k.casefold(): [b.casefold() for b in v] for k, v in (raw.get("parent_brands") or {}).items()},
+                        "aliases": {k.casefold(): [b.casefold() for b in v] for k, v in (raw.get("target_aliases") or {}).items()},
                         "headline": {k.casefold(): v for k, v in (raw.get("target_from_headline") or {}).items()},
                         "category": {n.casefold(): cat for cat, names in cats.items() for n in names}}
     return _NAME_REVIEW
 
 
-def parent_of(a: Optional[str], b: Optional[str]) -> Optional[str]:
-    """Which of two target names is the parent company of the other, from the reviewed parent_brands list
-    ("Food Concepts" owns "Chicken Republic" and "PieXpress"): "a", "b" or None."""
-    parents = _name_review()["parents"]
+def related_targets(a: Optional[str], b: Optional[str]) -> Optional[tuple[str, str]]:
+    """How two target names relate on the reviewed lists: ("a" or "b", "brand") when that one is the parent company of
+    the other ("Food Concepts" owns "Chicken Republic"), or ("a" or "b", "alias") when that one is the main name the
+    other is also reported under (an asset or a spelling). None when the lists say nothing."""
+    review = _name_review()
     x, y = (a or "").casefold().strip(), (b or "").casefold().strip()
-    if y in parents.get(x, []):
-        return "a"
-    if x in parents.get(y, []):
-        return "b"
+    for kind, table in (("brand", review["parents"]), ("alias", review["aliases"])):
+        if y in table.get(x, []):
+            return "a", kind
+        if x in table.get(y, []):
+            return "b", kind
     return None
 
 

@@ -4321,10 +4321,11 @@ def _days_apart(a: dict, b: dict) -> Optional[int]:
 
 
 def _fold_parent_and_brand(visible: list[dict], out: dict[str, dict]) -> None:
-    """One purchase reported under a company's parent and under one of its brands (Yum! Brands buying a stake in Food
-    Concepts, reported as "Chicken Republic" by other outlets). Two unreviewed acquisitions by one buyer in one country,
-    within three days, where the reviewed parent_brands list says one target owns the other, are one deal: the fuller
-    record keeps both reports' sources, names the parent as the target and the brand as also_targets."""
+    """One purchase reported under two names for its target (Yum! Brands buying a stake in Food Concepts, reported as
+    "Chicken Republic" by other outlets; an asset and the company that owns it; a spelling). Two unreviewed
+    acquisitions by one buyer in one country, within a week, that the reviewed parent_brands and target_aliases
+    lists relate, are one deal: the fuller record keeps both reports' sources and the main name as its target, and
+    a parent's brand is kept in also_targets."""
     rows = [out.get(d["id"], d) for d in visible]
     rows = [r for r in rows if not (r.get("merged_into") or r.get("excluded") or r.get("reviewed_on"))
             and r.get("deal_type") == "acquisition" and r.get("announced")]
@@ -4337,17 +4338,19 @@ def _fold_parent_and_brand(visible: list[dict], out: dict[str, dict]) -> None:
             if other["id"] in absorbed:
                 continue
             gap = _days_apart(keep, other)
-            which = deals_mod.parent_of(keep.get("target"), other.get("target"))
-            if gap is None or gap > 3 or not which or keep.get("country") != other.get("country"):
+            rel = deals_mod.related_targets(keep.get("target"), other.get("target"))
+            if gap is None or gap > 7 or not rel or keep.get("country") != other.get("country"):
                 continue
             buyers = [deals_mod.restored_bang_buyer(r) or r.get("buyer") for r in (keep, other)]
             if not buyers[0] or deals_mod.normalise_name(buyers[0]) != deals_mod.normalise_name(buyers[1]):
                 continue
-            parent, brand = (keep["target"], other["target"]) if which == "a" else (other["target"], keep["target"])
+            which, kind = rel
+            main, side = (keep["target"], other["target"]) if which == "a" else (other["target"], keep["target"])
             known = {x.get("url") for x in keep.get("sources") or []}
             extra = [x for x in other.get("sources") or [] if x.get("url") not in known]
-            merged = {**keep, "target": parent, "buyer": buyers[0], "sources": [*(keep.get("sources") or []), *extra],
-                      "also_targets": sorted({*(keep.get("also_targets") or []), brand})}
+            merged = {**keep, "target": main, "buyer": buyers[0], "sources": [*(keep.get("sources") or []), *extra]}
+            if kind == "brand":
+                merged["also_targets"] = sorted({*(keep.get("also_targets") or []), side})
             out[keep["id"]] = merged
             out[other["id"]] = {**other, "merged_into": keep["id"]}
             absorbed.add(other["id"])

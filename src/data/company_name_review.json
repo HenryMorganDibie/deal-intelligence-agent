@@ -1,5 +1,5 @@
 {
-  "_about": "Names read as companies that are not companies, found by reading the whole private-company list on 10 November 2026: people, places and physical assets (mines, fields, ports, malls, licences), and phrases, products or generic words. 'rename' holds names that are a company with words around it. Deals whose target is listed under not_companies are excluded; renamed targets are corrected. Add to this file when a review finds more. Extended on 31 December 2026 after reading all 3,559 distinct private company names against their headlines: more people, assets and places, headline fragments, and two-company names, plus renames for names with a role or an investor in front of them. Names that look generic but are real companies (Wave, Moment, Yellow, Zone, Free Senegal, Business Connections, Capital Consulting) were checked against their headlines and are kept. 'target_from_headline' maps a distinctive piece of a headline to the company it names, for deals whose stored target is a fragment: the headline names the company, so the deal is kept and not excluded. 'parent_brands' lists a parent company and the brands it owns, so one transaction reported under the parent by some outlets and under a brand by others folds into one record.",
+  "_about": "Names read as companies that are not companies, found by reading the whole private-company list on 10 November 2026: people, places and physical assets (mines, fields, ports, malls, licences), and phrases, products or generic words. 'rename' holds names that are a company with words around it. Deals whose target is listed under not_companies are excluded; renamed targets are corrected. Add to this file when a review finds more. Extended on 31 December 2026 after reading all 3,559 distinct private company names against their headlines: more people, assets and places, headline fragments, and two-company names, plus renames for names with a role or an investor in front of them. Names that look generic but are real companies (Wave, Moment, Yellow, Zone, Free Senegal, Business Connections, Capital Consulting) were checked against their headlines and are kept. 'target_from_headline' maps a distinctive piece of a headline to the company it names, for deals whose stored target is a fragment: the headline names the company, so the deal is kept and not excluded. 'parent_brands' lists a parent company and the brands it owns, so one transaction reported under the parent by some outlets and under a brand by others folds into one record. 'target_aliases' maps a main target name to other names the same deal was reported under (an asset and its owner, a spelling), each pair read against both headlines, so the two reports fold into one record.",
   "not_companies": {
     "people": [
       "Adama Sène Cissé",
@@ -840,6 +840,48 @@
     "Food Concepts": [
       "Chicken Republic",
       "PieXpress"
+    ],
+    "SBIN": [
+      "Celtiis"
+    ],
+    "PanAfrican Energy": [
+      "Songo Songo Field"
+    ],
+    "Holdsport": [
+      "Sportsmans Warehouse"
+    ]
+  },
+  "target_aliases": {
+    "Abuja Electricity Distribution Company": [
+      "Abuja DisCo"
+    ],
+    "National Bank of Kenya": [
+      "NBK",
+      "National Bank"
+    ],
+    "Distell Nigeria": [
+      "Distel Wines and Spirit Nigeria Limited"
+    ],
+    "Kenafric Biscuits": [
+      "Britania"
+    ],
+    "MoMo PSB": [
+      "MoMo"
+    ],
+    "Tonaton": [
+      "Undisclosed ecommerce firm"
+    ],
+    "StanChart Gambia": [
+      "Standard Chartered"
+    ],
+    "Omico": [
+      "Namibia Copper Project"
+    ],
+    "PEL 82 (Walvis Basin)": [
+      "Chevron Namibia offshore exploration block"
+    ],
+    "Mobil Oil": [
+      "Gas Fields"
     ]
   }
 }

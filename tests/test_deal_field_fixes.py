@@ -240,3 +240,24 @@ def test_two_unrelated_targets_of_one_buyer_do_not_fold():
     out: dict = {}
     hm._fold_parent_and_brand([a, b], out)
     assert out == {}
+
+
+def test_two_names_for_one_target_fold_when_listed_and_the_buyer_matches():
+    from src import hosted_market as hm
+    a = {**_deal("acquisition", "Distell Nigeria", "Nigerian Breweries completes acquisition of Distell Nigeria", "Nigerian Breweries"),
+         "id": "d" * 16, "announced": "2024-06-01", "country": "NG", "sources": [{"url": "u1"}]}
+    b = {**_deal("acquisition", "Distel Wines and Spirit Nigeria Limited", "Nigerian Breweries acquires 80% stake in Distel Wines and Spirit Nigeria Limited", "Nigerian Breweries"),
+         "id": "e" * 16, "announced": "2024-06-03", "country": "NG", "sources": [{"url": "u2"}, {"url": "u3"}]}
+    out: dict = {}
+    hm._fold_parent_and_brand([a, b], out)
+    assert out[a["id"]]["merged_into"] == b["id"] and out[b["id"]]["target"] == "Distell Nigeria"
+    assert "also_targets" not in out[b["id"]] and len(out[b["id"]]["sources"]) == 3
+
+
+def test_a_listed_pair_with_another_buyer_does_not_fold():
+    from src import hosted_market as hm
+    a = {**_deal("acquisition", "Tonaton", "Jiji acquires Tonaton", "Jiji"), "id": "f" * 16, "announced": "2022-02-10", "country": "GH"}
+    b = {**_deal("acquisition", "Undisclosed ecommerce firm", "Other Co buys ecommerce firm", "Other Co"), "id": "g" * 16, "announced": "2022-02-12", "country": "GH"}
+    out: dict = {}
+    hm._fold_parent_and_brand([a, b], out)
+    assert out == {}
