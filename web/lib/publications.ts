@@ -35,6 +35,10 @@ import {
   REPORT_DESCRIPTION as PROMISES_DESCRIPTION,
   REPORT_TITLE as PROMISES_TITLE,
 } from "../components/reports/Nigeria2027PromisesReport";
+import {
+  REPORT_DESCRIPTION as CNF_DESCRIPTION,
+  REPORT_TITLE as CNF_TITLE,
+} from "../components/reports/ChildNutritionFundReport";
 
 export const PUBLICATIONS = [
   {
@@ -185,5 +189,16 @@ export const PUBLICATIONS = [
     csv: "/reports/nigeria-2027-economic-promises-v1.csv",
     previousVersions: [],
     coverage: "Baseline, cost and funding statements in the 2027 presidential manifestos reviewed, in the same fields for every ticket",
+  },
+  {
+    title: CNF_TITLE,
+    description: CNF_DESCRIPTION,
+    publishedAt: "2027-01-01",
+    version: "Version 1",
+    href: "/reports/nigeria-child-nutrition-fund-2026",
+    pdf: "/reports/nigeria-child-nutrition-fund-2026-v1.pdf",
+    csv: "/reports/nigeria-child-nutrition-fund-v1.csv",
+    previousVersions: [],
+    coverage: "Approvals, releases, matches, procurement and delivery for the UNICEF Child Nutrition Fund in Nigerian states, with state budget lines, each figure tied to a page or document we read",
   },
 ] as const;

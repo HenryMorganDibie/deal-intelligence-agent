@@ -15,7 +15,7 @@ CSV_ROWS = ROOT / "web" / "public" / "reports" / "nigeria-child-nutrition-fund-v
 CSV_SOURCES = ROOT / "web" / "public" / "reports" / "nigeria-child-nutrition-fund-sources-v1.csv"
 CSV_BUDGET = ROOT / "web" / "public" / "reports" / "nigeria-child-nutrition-fund-budget-lines-v1.csv"
 
-REPORT_DATE = "31 December 2026"
+REPORT_DATE = "1 January 2027"
 NS = "Not stated in the source reviewed"
 
 LADDER = [
@@ -167,6 +167,12 @@ SOURCES = [
     dict(id="budgit", kind="Budget analysis", publisher="BudgIT", title="2026 Federal Government Approved Budget Analysis",
          date="June 2026", url="https://budgit.org/wp-content/uploads/2026/06/2026FGApprovedBudgetAnalysisNF_-1.pdf",
          note="Full analysis, read in text. A search for nutrition, malnutrition, RUTF and therapeutic food finds only the School Nutrition Feeding programme (N42 billion), a different programme. It is an analysis of the approved budget, not the appropriation schedule itself."),
+    dict(id="kb-26", kind="Government budget", publisher="Kebbi State Government", title="Kebbi State 2026 Draft Budget",
+         date="Late 2025", url="https://kebbistate.gov.ng/sites/default/files/2026%20DRAFT%20BUDGET%20V3.pdf",
+         note="261 pages, read in text after download. It is a draft, not the enacted budget. Column headings did not survive text extraction; the last column is read as the 2026 figure because its partner line (N350 million) matches the first quarter 2026 implementation report. The Citizens' Budget (22 pages) has a heading for nutrition tagged projects with no amounts."),
+    dict(id="td-kt-oct", kind="Press report", publisher="ThisDay", title="Radda Tasks Katsina MDAs on Timely Execution of 2027 Budget",
+         date="1 October 2026 (from the web address; the page gives conflicting signing dates)", url="https://www.thisdaylive.com/2026/10/01/radda-tasks-katsina-mdas-on-timely-execution-of-2027-budget/",
+         note="Gives the Assembly's approved 2027 total of N828,578,844,091.48, recurrent N190.7 billion and capital N637.9 billion, from the Speaker. It mentions no health, nutrition, UNICEF or fund line."),
     dict(id="nt-kano", kind="Press report", publisher="New Telegraph", title="Kano approves N637m, releases N500m Child Nutrition Fund",
          date="18 January 2025", url="https://newtelegraphng.com/kano-approves-n637m-releases-n500m-child-nutrition-fund/",
          note="Repeats the CS-SUNN statement of 16 January 2025. It is a second outlet, not a second source."),
@@ -361,7 +367,7 @@ BUDGET_LINES = [
     line("Katsina", "nan-kt", "Press report of an advocacy group's reading of the 2027 proposal",
          "Nutrition funding in the proposed 2027 budget",
          "N500 million to N1.2 billion (proposed)", "proposed",
-         "The statement is attributed to the advocacy group, not to a budget document. The state's own release on the 2027 proposal (N828.6 billion) gives sector shares and no nutrition line, and says details go to the House of Assembly. We did not read an enacted budget."),
+         "The statement is attributed to the advocacy group, not to a budget document. The state's own release on the 2027 proposal (N828.6 billion) gives sector shares and no nutrition line, and says details go to the House of Assembly. The Assembly later approved a 2027 total of N828.58 billion (ThisDay, 1 October 2026), and the one report we could read on it gives no nutrition line, so the pledge is unconfirmed."),
     line("Katsina", "kt-25", "2025 approved budget, capital, State Primary Health Care Agency",
          "NUT.IMAM.5.2: Procurement of RUTF",
          "2024 revised N300,000,000; 2024 performance January to October N300,000,000; 2025 approved N500,000,000", "budget and performance",
@@ -382,6 +388,18 @@ BUDGET_LINES = [
          "Nutrition",
          "2025 approved N650,000,000", "approved",
          "Up from N100 million in the prior-year column. It does not name the fund. The Quarter 2, Quarter 3 and 2026 Quarter 1 reports show no spending on the named nutrition project lines, and the Quarter 1 2026 project tables hold no nutrition line."),
+    line("Kebbi", "kb-26", "2026 draft budget, capital, health",
+         "Provision for Nutrition Intervention Programme/Health Promotion and Social Determinants",
+         "2026 draft N500,000,000, against N400,000,000 in 2025", "proposed",
+         "A draft line, not the enacted budget. It does not name the fund."),
+    line("Kebbi", "kb-26", "2026 draft budget, capital, Primary Health Care Development Agency",
+         "Provision for nutrition intervention programme",
+         "2026 draft N300,000,000, against N250,000,000 in 2025", "proposed",
+         "A draft line, not the enacted budget. The 2025 amount is the line the third quarter report shows unspent."),
+    line("Kebbi", "kb-26", "2026 draft budget, capital, Primary Health Care Development Agency",
+         "Provision to improve health activities with Partners (UNICEF, WHO Etc.)",
+         "2026 draft N350,000,000, against N700,000,000 in 2025 with N100,000,000 spent", "proposed",
+         "The 2026 amount matches the first quarter 2026 implementation report. It names UNICEF as one partner among others and does not name the fund."),
     line("Kebbi", "kb-25", "2025 approved budget, revenue, capital foreign aid",
          "UNICEF Aid for General Support to the State",
          "2025 approved N5,806,579,183; prior-year columns N2,800,000,000", "estimate",
@@ -425,8 +443,9 @@ NOT_READ = [
     "A BusinessDay report on Yobe (June 2026) was readable only as a short description, so its figures are not used.",
     "The open.unicef.org copy of the UNICEF 2025 annual report (HTTP 403). The copy on unicef.org was read instead.",
     "Eight press pages on allAfrica, Leadership, Vanguard and The Guardian could not be read in full in this review. Their figures are not used.",
+    "Two pages on the Katsina 2027 budget signing (Premium Times and the state government site) could not be read in full in this review, so the signing date and any nutrition line in the enacted 2027 budget are unconfirmed.",
     "The Kebbi fourth quarter 2025 report (the published address returns not found).",
-    "Budget documents for every state other than Kebbi and Katsina, any enacted Katsina 2027 budget, and the federal 2026 appropriation schedule itself. BudgIT's analysis of the approved budget was read and shows no line for the fund or for therapeutic food.",
+    "Budget documents for every state other than Kebbi and Katsina, the text of the enacted Katsina 2027 budget, and the federal 2026 appropriation schedule itself. BudgIT's analysis of the approved budget was read and shows no line for the fund or for therapeutic food.",
     "The Nasarawa federal ministry item of 29 June 2026 was not opened; only its headline was read.",
 ]
 

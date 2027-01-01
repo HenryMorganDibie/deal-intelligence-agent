@@ -303,7 +303,7 @@ export function ChildNutritionFundReport({ variant }: { variant: "proposal" | "s
 
         <Part id="method" title="Method and limitations">
           <ul className="list-disc space-y-2 pl-5">
-            <li>We read public pages one at a time on 31 December 2026. A figure is taken only from a page we read. Search summaries and web address wording are never used as evidence.</li>
+            <li>We read public pages and documents one at a time between 31 December 2026 and 1 January 2027. A figure is taken only from a page we read. Search summaries and web address wording are never used as evidence.</li>
             <li>The status word on each row is the source&apos;s own. Where a term is not defined (for example cash-backed) the row shows the word and marks no step.</li>
             <li>Five pages carry dates from their web addresses only, and three CS-SUNN items on its homepage carry no date. Each is labelled.</li>
             <li>Budget documents were searched through their text for the fund&apos;s name, UNICEF and nutrition. Column meanings in the Kebbi report were read from its layout, and a figure is shown only where the line and its columns were clear.</li>
