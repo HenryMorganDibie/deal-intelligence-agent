@@ -43,7 +43,8 @@ def evaluate(retrieved: dict[str, str | None], today: date) -> list[str]:
         problems.append("imf_outlook.json: no readable retrieval date")
     elif imf < boundary and today >= boundary + timedelta(days=IMF_GRACE_DAYS):
         problems.append(f"imf_outlook.json: retrieved {imf}, before the release cut-off of {boundary}; the IMF figures are from "
-                        f"the previous outlook and the refresh has not picked up the new one")
+                        f"the previous outlook and the refresh has not picked up the new one; download the IMF file and run "
+                        f"scripts/load_imf_weo_file.py")
     for name, label in MONTHLY_FILES.items():
         got = _parse(retrieved.get(name))
         if got is None:
