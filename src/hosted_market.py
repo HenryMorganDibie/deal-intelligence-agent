@@ -907,6 +907,7 @@ async def _country_dashboard(c: ac.Country, ds: list[dict], parts: tuple) -> dic
         "benchmarks": cd.benchmarks(c.iso2, ds, today),
         "elections": cd.elections(c.iso2, today),
         "outlook": outlook,
+        "regional_outlook": cd.regional_outlook(c.iso3),
     }
 
 

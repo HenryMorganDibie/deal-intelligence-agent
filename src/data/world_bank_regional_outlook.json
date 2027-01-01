@@ -1,0 +1,81 @@
+{
+ "edition": "Africa Economic Update, October 2026",
+ "published": "2026-10-06",
+ "region": "Sub-Saharan Africa",
+ "region_note": "Countries are those the World Bank's own country list places in its Sub-Saharan Africa region (Sudan and Somalia are in; Djibouti and the five North African states are not).",
+ "figures": [
+  {
+   "label": "Real GDP growth",
+   "unit": "%",
+   "values": {
+    "2025": 4.1,
+    "2026": 4.3
+   },
+   "projected_from": "2026",
+   "note": "Regional growth; 0.3 percentage points above the Bank's April 2026 forecast."
+  },
+  {
+   "label": "Median inflation",
+   "unit": "%",
+   "values": {
+    "2025": 3.7,
+    "2026": 5.5
+   },
+   "projected_from": "2026",
+   "note": "Median across the region's countries."
+  }
+ ],
+ "source": "World Bank press release, 6 October 2026",
+ "source_url": "https://www.worldbank.org/en/news/press-release/2026/10/06/economic-growth-in-sub-saharan-africa-gains-momentum-despite-global-uncertainty",
+ "report_url": "https://hdl.handle.net/10986/45620",
+ "iso3": [
+  "AGO",
+  "BDI",
+  "BEN",
+  "BFA",
+  "BWA",
+  "CAF",
+  "CIV",
+  "CMR",
+  "COD",
+  "COG",
+  "COM",
+  "CPV",
+  "ERI",
+  "ETH",
+  "GAB",
+  "GHA",
+  "GIN",
+  "GMB",
+  "GNB",
+  "GNQ",
+  "KEN",
+  "LBR",
+  "LSO",
+  "MDG",
+  "MLI",
+  "MOZ",
+  "MRT",
+  "MUS",
+  "MWI",
+  "NAM",
+  "NER",
+  "NGA",
+  "RWA",
+  "SDN",
+  "SEN",
+  "SLE",
+  "SOM",
+  "SSD",
+  "STP",
+  "SWZ",
+  "SYC",
+  "TCD",
+  "TGO",
+  "TZA",
+  "UGA",
+  "ZAF",
+  "ZMB",
+  "ZWE"
+ ]
+}

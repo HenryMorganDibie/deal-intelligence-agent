@@ -27,6 +27,10 @@ type Dashboard = {
   elections: { key: string; label: string; page: string | null; dates: { date: string; label: string; past: boolean }[] }[];
   outlook: { years: string[]; projected_from: string; source: string; source_url: string;
     rows: { indicator: string; label: string; values: Record<string, number | null> }[] } | null;
+  /** The World Bank's figures for its Sub-Saharan Africa region, present only for countries the Bank places in it. */
+  regional_outlook?: { edition: string; published: string; region: string; region_note: string; source: string;
+    source_url: string; report_url?: string;
+    figures: { label: string; unit: string; values: Record<string, number>; projected_from: string; note?: string }[] } | null;
 };
 
 const pct = (v: number | null | undefined, digits = 1) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(digits)}%`);
@@ -74,7 +78,7 @@ export function CountryDashboard({ code, name, part = "all" }: { code: string; n
 
   if (failed) return null;
   if (!d) return <p className="mt-8 text-sm text-[color:var(--muted)]">Loading markets, rates and investors…</p>;
-  const { market, rates, investor_origin: origin, benchmarks: b, elections, outlook } = d;
+  const { market, rates, investor_origin: origin, benchmarks: b, elections, outlook, regional_outlook: regional } = d;
   const on = (p: "overview" | "economy" | "deals") => part === "all" || part === p;
 
   return (
@@ -169,6 +173,21 @@ export function CountryDashboard({ code, name, part = "all" }: { code: string; n
               <tbody>{outlook.rows.map((r) => (
                 <tr key={r.indicator} className="border-t hairline"><td className="py-1.5 pr-2">{r.label}</td>
                   {outlook.years.map((y) => <td key={y} className="py-1.5">{r.values[y] ?? "n/a"}</td>)}</tr>
+              ))}</tbody>
+            </table>
+          </Block>
+        )}
+
+        {on("economy") && regional && (
+          <Block
+            title={`World Bank outlook for ${regional.region}`}
+            note={<>Regional figures, not a forecast for {name}. Figures from {regional.figures[0]?.projected_from} on are World Bank projections. {regional.edition}, published {regional.published}. Source: <a className="underline" href={regional.source_url} target="_blank" rel="noreferrer">{regional.source}</a>{regional.report_url && <>; <a className="underline" href={regional.report_url} target="_blank" rel="noreferrer">full report</a></>}. {regional.region_note}</>}
+          >
+            <table className="w-full text-left text-[0.8125rem]">
+              <thead className="text-[color:var(--muted)]"><tr><th className="py-1 font-normal" />{Object.keys(regional.figures[0]?.values ?? {}).map((y) => <th key={y} className="py-1 font-normal">{y}{y >= (regional.figures[0]?.projected_from ?? "9999") ? "*" : ""}</th>)}</tr></thead>
+              <tbody>{regional.figures.map((f) => (
+                <tr key={f.label} className="border-t hairline"><td className="py-1.5 pr-2">{f.label}</td>
+                  {Object.entries(f.values).map(([y, v]) => <td key={y} className="py-1.5">{v}{f.unit}</td>)}</tr>
               ))}</tbody>
             </table>
           </Block>

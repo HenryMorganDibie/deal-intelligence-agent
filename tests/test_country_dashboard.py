@@ -189,3 +189,24 @@ def test_nigeria_election_dates_come_from_one_source_and_flip_to_held():
     after, held = dates(datetime.date(2027, 2, 7))
     assert all(past for _, past in held)
     assert after["page"] == "/elections/nigeria"                              # the results page stays linked after the vote
+
+
+def test_regional_outlook_is_shown_only_for_the_banks_sub_saharan_countries():
+    ng = cd.regional_outlook("NGA")
+    assert ng and ng["edition"] == "Africa Economic Update, October 2026" and ng["source_url"].startswith("https://www.worldbank.org/")
+    growth = next(f for f in ng["figures"] if f["label"] == "Real GDP growth")
+    assert growth["values"] == {"2025": 4.1, "2026": 4.3} and growth["projected_from"] == "2026"
+    assert "2027" not in growth["values"]                               # the release gives no 2027 figure
+    assert cd.regional_outlook("sdn") and cd.regional_outlook("SOM")      # Sudan and Somalia are in the Bank's region
+    for iso3 in ("EGY", "MAR", "DZA", "TUN", "LBY", "DJI", "USA"):
+        assert cd.regional_outlook(iso3) is None, iso3
+
+
+def test_regional_outlook_file_covers_exactly_the_48_sub_saharan_countries_of_the_registry():
+    import json
+
+    from src.data import africa_countries
+    saved = json.loads(cd._WB_REGIONAL.read_text())
+    registry = {c.iso3 for c in africa_countries.COUNTRIES}
+    assert len(saved["iso3"]) == 48 and set(saved["iso3"]) <= registry and len(registry - set(saved["iso3"])) == 6
+    assert not any(ch in json.dumps(saved, ensure_ascii=False) for ch in "\u2013\u2014")

@@ -22,6 +22,10 @@ DATA = Path(__file__).resolve().parents[1] / "src" / "data"
 IMF_RELEASE_AFTER = ((4, 20), (10, 20))
 IMF_GRACE_DAYS = 14
 MAX_MONTHLY_DAYS = 45
+# The World Bank's Africa Economic Update comes out in April and October and the regional file is updated by hand, so it
+# is overdue once the edition it holds is older than this (a month after the next edition is normally published).
+REGIONAL_FILE = "world_bank_regional_outlook.json"
+REGIONAL_MAX_DAYS = 210
 MONTHLY_FILES = {
     "country_indicators.json": "World Bank indicators (monthly refresh)",
     "country_debt.json": "sovereign debt and trade (monthly refresh)",
@@ -45,6 +49,12 @@ def evaluate(retrieved: dict[str, str | None], today: date) -> list[str]:
         problems.append(f"imf_outlook.json: retrieved {imf}, before the release cut-off of {boundary}; the IMF figures are from "
                         f"the previous outlook and the refresh has not picked up the new one; download the IMF file and run "
                         f"scripts/load_imf_weo_file.py")
+    published = _parse(retrieved.get(REGIONAL_FILE))
+    if published is None:
+        problems.append(f"{REGIONAL_FILE}: no readable publication date")
+    elif (today - published).days > REGIONAL_MAX_DAYS:
+        problems.append(f"{REGIONAL_FILE}: holds the edition published {published}, {(today - published).days} days ago; "
+                        f"a newer Africa Economic Update is due, so update the regional figures from its release")
     for name, label in MONTHLY_FILES.items():
         got = _parse(retrieved.get(name))
         if got is None:
@@ -63,9 +73,10 @@ def _parse(text: str | None) -> date | None:
 
 def main() -> int:
     retrieved = {}
-    for name in ["imf_outlook.json", *MONTHLY_FILES]:
+    for name in ["imf_outlook.json", REGIONAL_FILE, *MONTHLY_FILES]:
         try:
-            retrieved[name] = json.loads((DATA / name).read_text()).get("retrieved")
+            saved = json.loads((DATA / name).read_text())
+            retrieved[name] = saved.get("published") if name == REGIONAL_FILE else saved.get("retrieved")
         except (OSError, ValueError):
             retrieved[name] = None
     problems = evaluate(retrieved, date.today())

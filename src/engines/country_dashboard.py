@@ -228,6 +228,24 @@ def imf_outlook(iso3: str, today: date, client: Optional[httpx.Client] = None) -
             "source_url": f"https://www.imf.org/external/datamapper/profile/{iso3}"}
 
 
+_WB_REGIONAL = Path(__file__).resolve().parents[1] / "data" / "world_bank_regional_outlook.json"
+
+
+def regional_outlook(iso3: str) -> Optional[dict]:
+    """The World Bank's regional figures (growth and median inflation for Sub-Saharan Africa) for a country in that
+    region, from the saved file. These are regional numbers from the Bank's twice-yearly Africa Economic Update, not a
+    forecast for the country, and the file holds only what the release states (no 2027, no country figures). Countries
+    the Bank places in another region, such as the North African states and Djibouti, get None."""
+    try:
+        saved = json.loads(_WB_REGIONAL.read_text())
+    except (OSError, ValueError):
+        return None
+    if iso3.upper() not in set(saved.get("iso3") or []) or not saved.get("figures"):
+        return None
+    return {key: saved[key] for key in ("edition", "published", "region", "region_note", "figures", "source",
+                                       "source_url", "report_url") if key in saved}
+
+
 # ── Compare ──────────────────────────────────────────────────────────────────
 
 def compare_row(country, risk: dict, bench: dict, origin: dict, market: Optional[dict], rates: dict,
