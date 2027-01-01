@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import { PublicPage } from "../PublicPage";
 import { Container } from "../primitives";
 import {
+  BUDGET_LINES,
   CONFLICTS,
+  INSIGHTS,
   DERIVED,
   LADDER,
   NATIONAL,
@@ -21,6 +23,7 @@ export const PDF_STANDARD = "/reports/nigeria-child-nutrition-fund-2026-v1.pdf";
 export const PDF_PROPOSAL = "/reports/nigeria-child-nutrition-fund-cs-sunn-v1.pdf";
 const csvRows = "/reports/nigeria-child-nutrition-fund-v1.csv";
 const csvSources = "/reports/nigeria-child-nutrition-fund-sources-v1.csv";
+const csvBudget = "/reports/nigeria-child-nutrition-fund-budget-lines-v1.csv";
 
 const sourceById = new Map(SOURCES.map((s) => [s.id, s]));
 const stepIds = LADDER.map((l) => l.id);
@@ -93,7 +96,7 @@ export function ChildNutritionFundReport({ variant }: { variant: "proposal" | "s
           the fund&apos;s partners can settle. It does not score, rank or estimate.
         </p>
         <dl className="mt-6 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>{REPORT_DATE}, version 1</dd></div>
+          <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Prepared</dt><dd>{REPORT_DATE}, version 1, revised with government documents</dd></div>
           <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Basis</dt><dd>{DERIVED.readSources} public pages read, listed in full below</dd></div>
           {proposal && <div className="flex gap-2"><dt className="text-[color:var(--dim)]">Status</dt><dd>Discussion proposal; not endorsed</dd></div>}
         </dl>
@@ -109,13 +112,14 @@ export function ChildNutritionFundReport({ variant }: { variant: "proposal" | "s
           </div>
           <div className="rounded-xl border hairline p-4">
             <p className="h3 text-[1.75rem] tabular-nums">{DERIVED.reachedRows}</p>
-            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">pages read report a count of children treated with fund-financed commodities. Two give an expected number.</p>
+            <p className="mt-1 text-xs leading-5 text-[color:var(--muted)]">pages read report a count of children treated with fund-financed commodities. Two give an expected number, and one cites a treatment count that it does not tie to the fund.</p>
           </div>
         </div>
 
         <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm print:hidden">
           <a className="btn" href={proposal ? PDF_PROPOSAL : PDF_STANDARD} download>Download the report (PDF)</a>
           <a className="btn" href={csvRows} download>Download the state rows (CSV)</a>
+          <a className="btn" href={csvBudget} download>Download the budget lines (CSV)</a>
           <a className="btn" href={csvSources} download>Download the sources (CSV)</a>
         </p>
 
@@ -127,6 +131,43 @@ export function ChildNutritionFundReport({ variant }: { variant: "proposal" | "s
             <li><b className={strong}>Only one list of participating states appears in the pages we read:</b> 11 states, in a UNICEF release of May 2025. Later reports give counts of 20 and 21 without naming them.</li>
             <li><b className={strong}>The federal commitment of N1.2 billion is described as committed in February 2025 and as un-released in December 2026.</b> We found no 2026 federal budget line for the fund.</li>
           </ul>
+        </Part>
+
+        <Part id="documents" title="What government documents add that the public statements do not">
+          <p>
+            CS-SUNN and UNICEF already publish approvals, releases and deliveries. What they do not publish is how those figures sit in
+            the states&apos; own budget documents. We read five Kebbi and three Katsina budget documents in full text, and four Katsina and federal
+            government pages. The lines are below, in the documents&apos; own words.
+          </p>
+          <div className="space-y-4">
+            {INSIGHTS.map((n) => (
+              <div key={n.title}>
+                <h3 className="font-semibold text-[color:var(--text)]">{n.title}</h3>
+                <p className="mt-1">{n.body}</p>
+              </div>
+            ))}
+          </div>
+          <Table heads={["State", "Document and line as named", "Amount as stated", "Source and note"]} min={820}>
+            {BUDGET_LINES.map((b, i) => {
+              const s = sourceById.get(b.sourceId)!;
+              return (
+                <tr key={`${b.state}-${i}`}>
+                  <td className={`${td} ${strong}`}>{b.state}</td>
+                  <td className={td}>{b.line}<br /><span className="text-xs text-[color:var(--dim)]">{b.document}</span></td>
+                  <td className={td}>{b.amount}<br /><span className="text-xs text-[color:var(--dim)]">worded as: {b.asWorded}</span></td>
+                  <td className={td}>
+                    <a className="text-verified hover:underline" href={s.url} rel="noopener noreferrer" target="_blank">{s.publisher}, {s.date}</a>
+                    <br /><span className="text-xs text-[color:var(--dim)]">{b.note}</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </Table>
+          <p>
+            Budget lines are not releases. A line shows what a state planned to spend, and the Kebbi report shows what it recorded as spent,
+            under names that do not match the fund&apos;s. Joining a line to a release and a UNICEF match needs the state&apos;s own
+            code, which is one of the requests below.
+          </p>
         </Part>
 
         <Part id="ladder" title="The evidence ladder">
@@ -264,7 +305,8 @@ export function ChildNutritionFundReport({ variant }: { variant: "proposal" | "s
           <ul className="list-disc space-y-2 pl-5">
             <li>We read public pages one at a time on 31 December 2026. A figure is taken only from a page we read. Search summaries and web address wording are never used as evidence.</li>
             <li>The status word on each row is the source&apos;s own. Where a term is not defined (for example cash-backed) the row shows the word and marks no step.</li>
-            <li>Two pages carry dates from their web addresses only, and three CS-SUNN items on its homepage carry no date. Each is labelled.</li>
+            <li>Five pages carry dates from their web addresses only, and three CS-SUNN items on its homepage carry no date. Each is labelled.</li>
+            <li>Budget documents were searched through their text for the fund&apos;s name, UNICEF and nutrition. Column meanings in the Kebbi report were read from its layout, and a figure is shown only where the line and its columns were clear.</li>
             <li>UNICEF pages are the organisation&apos;s own statements. Press pages relay statements by officials. CS-SUNN pages are its own advocacy posts. None of the three is an audit.</li>
             <li>This is desk research. It cannot say whether money reached a state account, whether commodities reached children, or whether any figure is right. Only records held by the fund&apos;s partners can.</li>
             <li>Corrections are logged with their date. No figure is marked confirmed or verified by hand.</li>
