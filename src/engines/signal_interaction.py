@@ -306,7 +306,7 @@ def _get_systemic_risk(compounds: list[CompoundSignal]) -> "SystemicRiskLevel":
 
 class SignalInteractionEngine:
     """
-    LangGraph node: reasons over detected signal combinations.
+    Pipeline step: reasons over detected signal combinations.
     Produces CompoundSignal objects and applies alpha multipliers.
     Runs after alpha scoring, before brief synthesis.
     """

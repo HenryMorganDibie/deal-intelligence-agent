@@ -1,6 +1,6 @@
 """
 Data Collection Agent.
-LangGraph node that resolves the company profile, fetches SEC filings,
+Pipeline step that resolves the company profile, fetches SEC filings,
 African exchange disclosures, and news — populating AgentState for downstream agents.
 """
 from __future__ import annotations

@@ -378,11 +378,11 @@ class AnalystBrief(BaseModel):
 
 
 # ─────────────────────────────────────────────
-# Agent State (LangGraph graph state)
+# Agent State (state passed between pipeline steps)
 # ─────────────────────────────────────────────
 
 class AgentState(BaseModel):
-    """Mutable state object passed between LangGraph nodes."""
+    """Mutable state object passed between pipeline steps."""
     request: AnalysisRequest
 
     # Populated progressively
