@@ -63,6 +63,10 @@ jobs:
             systemctl show di-market@ingest.service -p ActiveState -p Result -p ExecMainStatus -p ExecMainStartTimestamp -p ExecMainExitTimestamp --no-pager || true
             echo "=== INGEST JOURNAL (last 3 days, tail) ==="
             sudo journalctl -u di-market@ingest.service --since "3 days ago" --no-pager -o short-iso | tail -n 60 || true
+            echo "=== INTRADAY JOURNAL (last 3 days: NGX, errors, refusals and the final result of each run) ==="
+            sudo journalctl -u di-market@intraday.service --since "3 days ago" --no-pager -o short-iso | grep -Ei "ngx|error|fail|refus|403|timeout|HTTP [0-9]{3}" | cut -c1-1200 | tail -n 40 || true
+            echo "=== INSTRUMENTS JOURNAL (last 3 days: errors, refusals and the final result of each run) ==="
+            sudo journalctl -u di-market@instruments.service --since "3 days ago" --no-pager -o short-iso | grep -Ei "ke|ma|error|fail|refus|403|timeout|HTTP [0-9]{3}" | cut -c1-1200 | tail -n 40 || true
             echo "=== RECENT OOM EVENTS ==="
             sudo journalctl -k -n 80 --no-pager | grep -Ei "oom|killed process|out of memory" | tail -n 20 || true
           '
