@@ -31,6 +31,9 @@ MIN_FRESH_SHARE = 0.5         # below this, many shares have not traded: shown a
 MIN_LISTED_FOR_SHARE = 10
 # Exchanges that publish a list of companies but no daily prices: their rows carry no price or date by design.
 LISTING_ONLY = {"esx"}
+# Fallback scopes written only when the main source is refused. While the main scope is within its own limit, an old
+# fallback row is expected and is not a problem. deposits_runner has no such pair: the main job stores no deposits.
+RUNNER_MAIN = {"policy_rates_runner": "policy_rates"}
 
 
 def limit_for(kind: str, scope: str) -> int:
@@ -52,6 +55,7 @@ def evaluate(rows: list[dict], known: Optional[dict[str, str]] = None) -> tuple[
     warnings: list[str] = []
     notices: list[str] = []
     seen = set()
+    by_key = {f"{r['kind']}/{r['scope']}": r for r in rows}
     for row in rows:
         kind, scope = row["kind"], row["scope"]
         key = f"{kind}/{scope}"
@@ -64,6 +68,10 @@ def evaluate(rows: list[dict], known: Optional[dict[str, str]] = None) -> tuple[
             problems.append(f"the newest day, {row.get('latest')}, has closes for only {row.get('fresh')} of the {row['listed']} listings stored on a full day")
         if kind == "quotes" and scope not in LISTING_ONLY and (row.get("listed") or 0) > 0 and (row.get("fresh") or 0) == 0:
             problems.append(f"none of {row['listed']} listed shares priced in the last 7 days")
+        main = by_key.get(f"instruments/{RUNNER_MAIN[scope]}") if kind == "instruments" and scope in RUNNER_MAIN else None
+        if problems and main is not None and main.get("age_days") is not None \
+                and main["age_days"] <= limit_for("instruments", RUNNER_MAIN[scope]):
+            problems = []                                   # the main scope is fresh, so the stale fallback is expected
         if problems:
             text = f"{key}: " + "; ".join(problems)
             if key in known:

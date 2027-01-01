@@ -721,3 +721,34 @@ def test_a_small_exchange_is_never_held_and_a_partial_repeat_is_not_enough():
     nearly = _rows(20, "2026-12-28")
     nearly[0]["price"] += 1                                            # 19 of 20 repeat: 95 percent
     assert markets.hold_dates_when_unchanged({"x": nearly}, {"x": _rows(20, "2026-12-25")}) == ["x"]
+
+
+def test_a_missing_intraday_exchange_is_explained_in_the_notes(monkeypatch):
+    from datetime import datetime, timezone
+
+    import httpx
+    now = datetime(2026, 12, 31, 11, 30, tzinfo=timezone.utc)
+    monkeypatch.setattr(markets, "_spark_all_range", lambda c, symbols, rng: {})
+    # no answer at all from any source: NGX is explained, not silent
+    notes: dict = {}
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503))) as client:
+        out = markets.build_intraday({"quotes": {}}, client, now, notes)
+    assert out == {} and "no answer" in notes["ngx"] and "503" in notes["ngx"]
+    # an answer that is not readable
+    notes = {}
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=[]))) as client:
+        markets.build_intraday({"quotes": {}}, client, now, notes)
+    assert "no readable rows" in notes["ngx"]
+
+
+def test_an_exchange_with_only_older_rows_is_explained_with_its_newest_date(monkeypatch):
+    from datetime import datetime, timezone
+
+    import httpx
+    now = datetime(2026, 12, 31, 11, 30, tzinfo=timezone.utc)
+    monkeypatch.setattr(markets, "_spark_all_range", lambda c, symbols, rng: {
+        "NPN.JO": {"price": 4400.0, "chg_1d": 0.01, "date": "2026-12-30", "time": "2026-12-30T15:00:00+00:00"}})
+    notes: dict = {}
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(404))) as client:
+        out = markets.build_intraday({"quotes": {"jse": [{"symbol": "NPN"}]}}, client, now, notes)
+    assert "jse" not in out and "newest dated 2026-12-30" in notes["jse"] and "2026-12-31" in notes["jse"]

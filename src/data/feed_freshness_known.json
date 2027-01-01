@@ -6,5 +6,7 @@
   "instruments/tbill_ml": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
   "instruments/tbill_ne": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
   "instruments/tbill_sn": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
-  "instruments/tbill_tg": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found"
+  "instruments/tbill_tg": "UMOA-Titres answers HTTP 403 to the server address (seen in the 15 Dec instruments run); no other official source for sovereign bills found",
+  "instruments/tbill_ma": "Bank Al-Maghrib answers HTTP 403 to the server address (seen in the instruments runs of 29 to 31 Dec)",
+  "instruments/deposits_runner": "the main job stores no deposits (0 on every run); the runner fallback's 15 Dec run got HTTP 403 from Bank Al-Maghrib's term deposit page and no answer from the Central Bank of Kenya"
 }

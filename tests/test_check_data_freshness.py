@@ -54,3 +54,25 @@ def test_stored_daily_closes_are_checked_for_age_partial_days_and_the_index_clos
     assert any(e.startswith("closes/ngx") and "7 days old" in e for e in errors)
     assert any(e.startswith("closes/zzz") and "only 5 of the 80" in e for e in errors)
     assert any(e.startswith("close_index/ngx") for e in errors)
+
+
+def test_a_stale_runner_fallback_is_expected_while_its_main_scope_is_fresh():
+    rows = [row("instruments", "policy_rates", 1), row("instruments", "policy_rates_runner", 24)]
+    errors, warnings, _ = cdf.evaluate(rows)
+    assert errors == [] and warnings == []
+
+
+def test_a_stale_runner_fallback_is_an_error_when_its_main_scope_is_also_stale_or_missing():
+    errors, _, _ = cdf.evaluate([row("instruments", "policy_rates", 9), row("instruments", "policy_rates_runner", 24)])
+    assert any("policy_rates_runner" in e for e in errors)
+    errors, _, _ = cdf.evaluate([row("instruments", "policy_rates_runner", 24)])
+    assert any("policy_rates_runner" in e for e in errors)
+    errors, _, _ = cdf.evaluate([row("instruments", "deposits_runner", 24), row("instruments", "funds_deposits", 1)])
+    assert any("deposits_runner" in e for e in errors)          # deposits have no fresh main scope to stand on
+
+
+def test_the_known_outage_file_explains_each_entry():
+    import json
+    known = json.loads(cdf.KNOWN_FILE.read_text())
+    assert "instruments/tbill_ma" in known and "instruments/deposits_runner" in known
+    assert all(isinstance(v, str) and len(v) > 20 for v in known.values())

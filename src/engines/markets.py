@@ -1695,9 +1695,10 @@ _YAHOO_SUFFIX = {"jse": ".JO", "egx": ".CA"}
 
 
 def build_intraday(snapshot: dict, client: Optional[httpx.Client] = None,
-                   now: Optional[datetime] = None) -> dict[str, dict]:
+                   now: Optional[datetime] = None, notes: Optional[dict] = None) -> dict[str, dict]:
     """{exchange: {"captured_at", "rows": [{symbol, price, chg_1d, volume, date, quote_time}]}} for the
-    exchanges with a free intraday source."""
+    exchanges with a free intraday source. When `notes` is given, an exchange that is missing from the result gets a
+    one-line reason there (no answer, nothing readable, or no row from today's session), so a silent gap is visible."""
     now = now or datetime.now(timezone.utc)
     own = client is None
     c = client or _client()
@@ -1724,6 +1725,9 @@ def build_intraday(snapshot: dict, client: Optional[httpx.Client] = None,
             ngx = parse_ngx_doclib(r.json()) if r is not None else {}
         except ValueError:
             ngx = {}
+        if not ngx and notes is not None:
+            notes["ngx"] = (f"the NGX price list gave no answer ({LAST_MISS[-1] if LAST_MISS else 'no detail'})"
+                            if r is None else "the NGX price list answered but had no readable rows")
         if ngx:
             out["ngx"] = {"captured_at": now.isoformat(), "delay": "intraday (NGX price list)", "rows": [
                 {"symbol": s, "price": o["price"], "date": o["date"], "volume": o.get("volume"), "value": o.get("value"),
@@ -1736,8 +1740,12 @@ def build_intraday(snapshot: dict, client: Optional[httpx.Client] = None,
     # its list by the last completed session, so those keep their daily close rather than a false "delayed" label.
     today = now.date().isoformat()
     for ex in list(out):
-        out[ex]["rows"] = [r for r in out[ex]["rows"] if r.get("date") == today]
+        rows = out[ex]["rows"]
+        out[ex]["rows"] = [r for r in rows if r.get("date") == today]
         if not out[ex]["rows"]:
+            if notes is not None:
+                newest = max((str(r.get("date")) for r in rows if r.get("date")), default=None)
+                notes[ex] = f"{len(rows)} rows, newest dated {newest or 'none'}, none from today's session ({today})"
             del out[ex]
     return out
 

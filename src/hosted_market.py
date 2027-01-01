@@ -5021,10 +5021,11 @@ async def cron_market_intraday(request: Request) -> dict:
         raise HTTPException(401, "Unauthorized")
     from src.engines import markets
     snap = await run_in_threadpool(_market_snapshot)
-    intraday = await run_in_threadpool(markets.build_intraday, snap)
+    notes: dict = {}
+    intraday = await run_in_threadpool(markets.build_intraday, snap, None, None, notes)
     instruments = await run_in_threadpool(_record_instruments, False)
     if not intraday:
-        return {"status": "ok", "rows_written": 0, "instruments": instruments,
+        return {"status": "ok", "rows_written": 0, "instruments": instruments, "intraday_notes": notes,
                 "note": "no exchange has quotes from today's session yet"}
     rows = markets.intraday_rows(intraday)
     if not _configured():
@@ -5039,7 +5040,7 @@ async def cron_market_intraday(request: Request) -> dict:
     _markets_cache.clear()
     _snapshot_forget()
     _directory_cache.clear()
-    return {"status": "ok", "rows_written": written, "instruments": instruments,
+    return {"status": "ok", "rows_written": written, "instruments": instruments, "intraday_notes": notes,
             "exchanges": {k: len(v["rows"]) for k, v in intraday.items()}}
 
 
