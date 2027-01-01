@@ -111,9 +111,23 @@ _RUNNING_TOTAL = re.compile(r"(?i)\b(?:boosts?|tops?\s+up|increases?|raises?|lif
                             r"(?:funding|capital(?:\s+base)?|investment|commitment)\s+to\b")
 
 
+# Botswana press writes pula as "P2bn" or "P2 billion". A bare "P" before a digit is read as pula only when the text
+# itself is about Botswana, so "P2P" or a product code elsewhere is never taken for money.
+_BOTSWANA_TEXT = re.compile(r"(?i)\b(?:botswana|gaborone|pula|BSE)\b")
+_BARE_PULA = re.compile(r"(?<![\w$.])P(?=\d)")
+
+
+def _pula_prefix(text: str) -> str:
+    """Write a bare "P" amount as "BWP" when the text is about Botswana; any other text is returned unchanged."""
+    if text and _BOTSWANA_TEXT.search(text):
+        return _BARE_PULA.sub("BWP", text)
+    return text
+
+
 def deal_amount(text: str) -> Optional[tuple[float, str]]:
     """The transaction's amount when a headline has several: the one tied to an instrument word
     ("with $600m loan"), never a pledge or a project's total cost."""
+    text = _pula_prefix(text)
     found = []
     for m in sorted([*_AMOUNT_PREFIXED.finditer(text), *_AMOUNT_SUFFIXED.finditer(text)], key=lambda m: m.start()):
         parsed = parse_amounts(text[m.start(): m.end() + 12])
@@ -154,6 +168,7 @@ def currency_country(text: str) -> Optional[str]:
 def parse_amounts(text: str) -> list[tuple[float, str]]:
     """Every money amount in the text as (value, ISO currency), in order."""
     out = []
+    text = _pula_prefix(text)
     matches = sorted([*_AMOUNT_PREFIXED.finditer(text), *_AMOUNT_SUFFIXED.finditer(text)], key=lambda m: m.start())
     last_end = -1
     for m in matches:
@@ -1743,6 +1758,8 @@ _PATTERNS: list[tuple[str, re.Pattern]] = [(t, re.compile(p)) for t, p in [
     ("fund_raise", rf"(?P<subj>{NAME}){_AUX}\s+(?:closes?|closed|raises?|raised|launches?|launched|reaches?|hits?)\s+(?:its\s+|a\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?<!to\s)(?i:fund|vehicle)\b(?!\s+(?:expansion|growth|its|the))"),
     ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:lends?|lent|extends?|extended|provides?|provided|approves?|approved|grants?|granted|arranges?|signs?|signed|disburses?)\s+(?:a\s+|an\s+)?(?:\S+\s+){{0,8}}?(?i:loan|facility|credit\s+line|debt|financing|guarantee|bond)s?\s+(?:to|for)\s+(?P<obj>{NAME})"),
     ("debt_financing", rf"(?P<subj>{NAME}){_AUX}\s+(?:secures?|secured|signs?|signed|obtains?|obtained|gets?|got|receives?|received|lands?|snags?|nabs?|raises?|raised|closes?|closed|issues?|issued|obtient|obtém|lève)\s+(?:a\s+|an\s+|un\s+|une\s+|um\s+)?(?:(?!(?i:opens?|opening|offices?|factory|plant|hub|and|in|at)\b)\S+\s+){{0,4}}?(?i:loan|facility|credit\s+line|(?<!equity\s)(?<!seed\s)(?<!growth\s)(?<!series\s)(?<!venture\s)financing|debt|bond|sukuk|notes|eurobond|prêt|financement|emprunt\s+obligataire|obligation|empréstimo|financiamento)s?\b(?:\s+from\s+(?P<obj>{NAME}))?(?:.{{0,30}}?\s+with\s+(?:the\s+)?(?P<with>{NAME}))?"),
+    # "Continental Re floats P2bn IPO", "opens public offer": a share offer that has opened, not yet a listing.
+    ("ipo", rf"(?P<subj>{NAME}){_AUX}\s+(?:floats?|floated|opens?|opened|launches?|launched)\s+(?:its\s+|an?\s+|the\s+)?(?:\S+\s+){{0,3}}?(?i:ipo|initial\s+public\s+offering|public\s+offer(?:ing)?)\b"),
     ("ipo", rf"(?P<subj>{NAME}){_AUX}\s+(?:lists?|listed|debuts?|debuted|files?\s+for|launches?|prices?|priced|plans?)\s+(?:its\s+|an?\s+)?(?:\S+\s+){{0,3}}?(?:on\s+the\s+|(?i:ipo|initial\s+public\s+offering|listing))"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:leads?|led|co-leads?|co-led|anchors?)\s+(?:a\s+|an\s+|the\s+)?(?:\S+\s+){{0,5}}?(?i:round|investment|raise)\s+(?:in|into|for)\s+(?P<obj>{NAME})"),
     ("equity_funding", rf"(?P<subj>{NAME}){_AUX}\s+(?:discloses\s+|makes\s+|announces\s+|completes\s+)?(?:proposed\s+)?(?:(?:a|an|the|its|\S*\d\S*|million|billion|m|bn|equity|strategic|minority|majority|further|follow-on)\s+){{0,4}}(?i:investment|equity\s+investment)\s+in\s+(?P<obj>{NAME})"),
