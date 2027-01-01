@@ -4,6 +4,7 @@ import { Greeting } from "./Greeting";
 import { HomeStrip } from "./HomeStrip";
 import { HeroBrief } from "./HeroBrief";
 import { weekCoverageText } from "../lib/weekMarkets";
+import { currentLaunch, type Launch } from "../lib/whats-new";
 import { ArrowRight, Container, Reveal } from "./primitives";
 
 function facts(pulse: Pulse | null) {
@@ -27,18 +28,15 @@ function facts(pulse: Pulse | null) {
   ];
 }
 
-// The "New" pill names one thing that really shipped and leaves on its own after NEW_DAYS, so it is never stale.
-const WHATS_NEW = { since: "2026-12-15", text: weekCoverageText(), href: "/markets/week" };
-const NEW_DAYS = 30;
-
-function whatsNew(now: Date = new Date()) {
-  const age = (now.getTime() - Date.parse(`${WHATS_NEW.since}T00:00:00Z`)) / 86_400_000;
-  return age >= 0 && age <= NEW_DAYS ? WHATS_NEW : null;
-}
+// The "New" pill shows the newest launch still inside its 30-day window (see lib/whats-new.ts) and nothing when
+// none is, so it is never stale. To announce something new, add one line to this list with the date it shipped.
+const LAUNCHES: Launch[] = [
+  { since: "2026-12-15", text: weekCoverageText(), href: "/markets/week" },
+];
 
 export function Hero({ pulse = null, brief = null }: { pulse?: Pulse | null; brief?: ShowcaseBrief | null }) {
   const FACTS = facts(pulse);
-  const fresh = whatsNew();
+  const fresh = currentLaunch(LAUNCHES);
   return (
     <section id="top" aria-labelledby="hero-title" className="noise relative overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-28">
       <div aria-hidden className="grid-bg absolute inset-0" />
