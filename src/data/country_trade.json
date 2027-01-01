@@ -235,11 +235,6 @@
 "reporter_code": 24,
 "series": [
 {
-"exports": 41651716643.361,
-"imports": 16549641599.36,
-"year": 2018
-},
-{
 "exports": 35198251385.824,
 "imports": 13967552830.69,
 "year": 2019
@@ -509,11 +504,6 @@
 },
 "reporter_code": 108,
 "series": [
-{
-"exports": 180204373.304,
-"imports": 793483604.703,
-"year": 2018
-},
 {
 "exports": 180850693.901,
 "imports": 887729043.379,
@@ -785,11 +775,6 @@
 "reporter_code": 204,
 "series": [
 {
-"exports": 950955697.743,
-"imports": 3348856325.971,
-"year": 2018
-},
-{
 "exports": 850663257.893,
 "imports": 2907372147.165,
 "year": 2019
@@ -1059,11 +1044,6 @@
 },
 "reporter_code": 854,
 "series": [
-{
-"exports": 3267574544.55,
-"imports": 4396268961.314,
-"year": 2018
-},
 {
 "exports": 3261104826.818,
 "imports": 4259319002.143,
@@ -1335,11 +1315,6 @@
 "reporter_code": 72,
 "series": [
 {
-"exports": 6717737225.215,
-"imports": 6460540582.469,
-"year": 2018
-},
-{
 "exports": 5312907010.645,
 "imports": 6657430605.349,
 "year": 2019
@@ -1605,11 +1580,6 @@
 "reporter_code": 140,
 "series": [
 {
-"exports": 54264098.0,
-"imports": 384386438.0,
-"year": 2018
-},
-{
 "exports": 123969756.256,
 "imports": 567831533.822,
 "year": 2019
@@ -1874,11 +1844,6 @@
 },
 "reporter_code": 384,
 "series": [
-{
-"exports": 11820908494.011,
-"imports": 10969606774.708,
-"year": 2018
-},
 {
 "exports": 12717851545.967,
 "imports": 10482560553.171,
@@ -2150,11 +2115,6 @@
 "reporter_code": 120,
 "series": [
 {
-"exports": 3804792058.905,
-"imports": 6133556703.244,
-"year": 2018
-},
-{
 "exports": 4076568061.084,
 "imports": 6561572963.703,
 "year": 2019
@@ -2414,11 +2374,6 @@
 },
 "reporter_code": 180,
 "series": [
-{
-"exports": 20004284687.096,
-"imports": 7930392931.705,
-"year": 2018
-},
 {
 "exports": 13382299169.305,
 "imports": 8824801939.34,
@@ -2690,11 +2645,6 @@
 "reporter_code": 178,
 "series": [
 {
-"exports": 11155029324.834,
-"imports": 3485609079.512,
-"year": 2018
-},
-{
 "exports": 5575942320.199,
 "imports": 2242427608.618,
 "year": 2019
@@ -2960,11 +2910,6 @@
 "reporter_code": 174,
 "series": [
 {
-"exports": 45971237.586,
-"imports": 208856434.456,
-"year": 2018
-},
-{
 "exports": 48962230.372,
 "imports": 203585921.43,
 "year": 2019
@@ -3222,11 +3167,6 @@
 },
 "reporter_code": 132,
 "series": [
-{
-"exports": 75270566.06,
-"imports": 814604296.77,
-"year": 2018
-},
 {
 "exports": 344727131.679,
 "imports": 1390725479.84,
@@ -3988,11 +3928,6 @@
 "reporter_code": 818,
 "series": [
 {
-"exports": 29303872573.375,
-"imports": 81909517664.928,
-"year": 2018
-},
-{
 "exports": 30505251683.552,
 "imports": 76514916839.344,
 "year": 2019
@@ -4263,11 +4198,6 @@
 "reporter_code": 266,
 "series": [
 {
-"exports": 8583858209.843,
-"imports": 3492938523.892,
-"year": 2018
-},
-{
 "exports": 7713542886.906,
 "imports": 3874468700.474,
 "year": 2019
@@ -4527,11 +4457,6 @@
 },
 "reporter_code": 288,
 "series": [
-{
-"exports": 17015049536.383,
-"imports": 11817064019.76,
-"year": 2018
-},
 {
 "exports": 16768275189.922,
 "imports": 10439795453.291,
@@ -4797,11 +4722,6 @@
 },
 "reporter_code": 270,
 "series": [
-{
-"exports": 11428464.874,
-"imports": 466239674.069,
-"year": 2018
-},
 {
 "exports": 24602270.893,
 "imports": 494031876.325,
@@ -9186,6 +9106,22 @@
 }
 },
 "failed_last_run": [
+"KEN",
+"LBR",
+"LBY",
+"LSO",
+"MAR",
+"MDG",
+"MLI",
+"MOZ",
+"MRT",
+"MUS",
+"MWI",
+"NAM",
+"NER",
+"NGA",
+"RWA",
+"SDN",
 "SEN",
 "SLE",
 "SOM",
@@ -9213,6 +9149,6 @@
 "SLE",
 "SOM"
 ],
-"retrieved": "2026-12-26",
+"retrieved": "2027-01-01",
 "source": "UN Comtrade (public API), goods, HS classification, annual, as declared by each reporter"
 }
