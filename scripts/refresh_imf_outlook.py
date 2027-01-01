@@ -30,6 +30,12 @@ def main() -> int:
     with httpx.Client(timeout=30, headers={"User-Agent": "deal-intelligence/1.0"}) as client:
         for indicator in IMF_INDICATORS:
             r = client.get(IMF_URL.format(indicator=indicator))
+            if r.status_code == 403:
+                # The IMF sometimes refuses the runner's address. Leave the saved file as it is and exit cleanly; the
+                # next scheduled run tries again and scripts/check_country_sources.py fails once the file is overdue.
+                print(f"::warning::IMF DataMapper answered HTTP 403 for {indicator}; the saved outlook was left unchanged",
+                      file=sys.stderr)
+                return 0
             r.raise_for_status()
             values = (r.json().get("values") or {}).get(indicator) or {}
             series[indicator] = {code: {y: v for y, v in row.items() if y in years}

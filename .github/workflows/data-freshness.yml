@@ -10,6 +10,7 @@ on:
       - main
     paths:
       - "scripts/check_data_freshness.py"
+      - "scripts/check_country_sources.py"
       - "src/data/feed_freshness_known.json"
       - ".github/workflows/data-freshness.yml"
   schedule:
@@ -38,3 +39,6 @@ jobs:
           python-version: "3.13"
       - run: pip install httpx
       - run: python scripts/check_data_freshness.py
+      - name: Country source files are within their release cycles
+        if: always()
+        run: python scripts/check_country_sources.py

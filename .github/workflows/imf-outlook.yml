@@ -1,11 +1,12 @@
 name: IMF outlook for country pages
 
-# Monthly: saves the IMF World Economic Outlook figures (growth, inflation, government debt, current account) for
+# Weekly (the IMF publishes only in April and October, but the host sometimes refuses the runner, so a missed run is
+# retried within days; an unchanged outlook commits nothing): saves the IMF World Economic Outlook figures (growth, inflation, government debt, current account) for
 # the 54 African countries to src/data/imf_outlook.json. The IMF refuses requests from the API host's servers and
 # updates only in April and October, so the country pages read this file. A failed run leaves the last file in place.
 on:
   schedule:
-    - cron: "17 5 3 * *"
+    - cron: "17 5 * * 1"
   workflow_dispatch:
 
 permissions:
