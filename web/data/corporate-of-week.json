@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:59:25.161502+00:00",
+  "updated_at": "2027-01-01T23:44:34.748650+00:00",
   "current": {
     "company": "ABC Bank",
     "company_url": "/companies?name=ABC%20Bank",
@@ -46,7 +46,7 @@
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
     "period_start": "2026-12-25",
     "period_end": "2026-12-31",
-    "selected_at": "2027-01-01T15:59:25.155250+00:00",
+    "selected_at": "2027-01-01T23:44:34.744325+00:00",
     "selection_version": 6,
     "companies": [
       {
@@ -94,7 +94,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-25",
         "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T15:59:25.155250+00:00",
+        "selected_at": "2027-01-01T23:44:34.744325+00:00",
         "selection_version": 6
       },
       {
@@ -128,7 +128,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-25",
         "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T15:59:25.155250+00:00",
+        "selected_at": "2027-01-01T23:44:34.744325+00:00",
         "selection_version": 6
       },
       {
@@ -162,7 +162,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-25",
         "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T15:59:25.155250+00:00",
+        "selected_at": "2027-01-01T23:44:34.744325+00:00",
         "selection_version": 6
       },
       {
@@ -174,14 +174,14 @@
         "country": "ZA",
         "sector": null,
         "announced": "2026-12-30",
-        "score": 55.77,
-        "independent_stories": 1,
+        "score": 60.77,
+        "independent_stories": 2,
         "transaction_records": 0,
-        "related_events": 1,
+        "related_events": 2,
         "reasons": [
           "Corporate signal: distressed asset",
           "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period",
+          "2 distinct source-linked corporate event(s) found in the period",
           "Selected from corporate-event monitoring, not the transaction headline feed"
         ],
         "sources": [
@@ -191,12 +191,19 @@
             "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeC1SSTFEeEFSTVc2NmZxV2xUNk92dU9Ib0Z0RnptVUJPRGR6VGdIVXpta1JyRHk1T2FSTENzM3ZVckZQdV81S1NZRWgwQXZsUFppOXRWQWZFTXhIVUs1UFJaUlpab2IzRFVtSHhnUzB6Q3JfV01XWVdkdHBKWkdnREJTdnlhVXc5ci10MkFQTTJTVkRpYnhFNjFUVFp4QTQ1Ul81ZndVQTlBZVl2akVReHBscEg3NV90cmc?oc=5",
             "date": "2026-12-30",
             "kind": "corporate_event"
+          },
+          {
+            "publisher": "dailynews.co.za",
+            "title": "Vision Group's Robert Gumede plans to revive Tongaat Hulett after liquidation averted",
+            "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUDZ3RTBxeGFwUUdZM2RNMDYyaE5QcHRYTkV1WXlhNGNFX2RxcHJ4OXpldm4zR2gyeHBYWjBFa285WG5Gem1PRTNRTTJFdkhUR2FvSFRRX0tvX2N4QmN2eldKLTRYV0FSeWI0OVY1dGs5OWdHSlQzaUtOenRocWwzWjdKMGh3cTNEd3N4TGxVNHZURThPRlhCMmNaZkJYWDY0OVA4Z2VBNzlhOVlnWVZIWEFMbllnQVppUkV4SVViVkhPSnBWN09vTkJBME8yUQ?oc=5",
+            "date": "2026-12-30",
+            "kind": "corporate_event"
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-25",
         "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T15:59:25.155250+00:00",
+        "selected_at": "2027-01-01T23:44:34.744325+00:00",
         "selection_version": 6
       },
       {
@@ -230,7 +237,7 @@
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
         "period_start": "2026-12-25",
         "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T15:59:25.155250+00:00",
+        "selected_at": "2027-01-01T23:44:34.744325+00:00",
         "selection_version": 6
       }
     ],
@@ -15375,7 +15382,7 @@
       "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
       "period_start": "2026-12-25",
       "period_end": "2026-12-31",
-      "selected_at": "2027-01-01T15:59:25.155250+00:00",
+      "selected_at": "2027-01-01T23:44:34.744325+00:00",
       "selection_version": 6,
       "companies": [
         {
@@ -15423,7 +15430,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-25",
           "period_end": "2026-12-31",
-          "selected_at": "2027-01-01T15:59:25.155250+00:00",
+          "selected_at": "2027-01-01T23:44:34.744325+00:00",
           "selection_version": 6
         },
         {
@@ -15457,7 +15464,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-25",
           "period_end": "2026-12-31",
-          "selected_at": "2027-01-01T15:59:25.155250+00:00",
+          "selected_at": "2027-01-01T23:44:34.744325+00:00",
           "selection_version": 6
         },
         {
@@ -15491,7 +15498,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-25",
           "period_end": "2026-12-31",
-          "selected_at": "2027-01-01T15:59:25.155250+00:00",
+          "selected_at": "2027-01-01T23:44:34.744325+00:00",
           "selection_version": 6
         },
         {
@@ -15503,14 +15510,14 @@
           "country": "ZA",
           "sector": null,
           "announced": "2026-12-30",
-          "score": 55.77,
-          "independent_stories": 1,
+          "score": 60.77,
+          "independent_stories": 2,
           "transaction_records": 0,
-          "related_events": 1,
+          "related_events": 2,
           "reasons": [
             "Corporate signal: distressed asset",
             "Event rule confidence: 0.90",
-            "1 distinct source-linked corporate event(s) found in the period",
+            "2 distinct source-linked corporate event(s) found in the period",
             "Selected from corporate-event monitoring, not the transaction headline feed"
           ],
           "sources": [
@@ -15520,12 +15527,19 @@
               "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeC1SSTFEeEFSTVc2NmZxV2xUNk92dU9Ib0Z0RnptVUJPRGR6VGdIVXpta1JyRHk1T2FSTENzM3ZVckZQdV81S1NZRWgwQXZsUFppOXRWQWZFTXhIVUs1UFJaUlpab2IzRFVtSHhnUzB6Q3JfV01XWVdkdHBKWkdnREJTdnlhVXc5ci10MkFQTTJTVkRpYnhFNjFUVFp4QTQ1Ul81ZndVQTlBZVl2akVReHBscEg3NV90cmc?oc=5",
               "date": "2026-12-30",
               "kind": "corporate_event"
+            },
+            {
+              "publisher": "dailynews.co.za",
+              "title": "Vision Group's Robert Gumede plans to revive Tongaat Hulett after liquidation averted",
+              "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUDZ3RTBxeGFwUUdZM2RNMDYyaE5QcHRYTkV1WXlhNGNFX2RxcHJ4OXpldm4zR2gyeHBYWjBFa285WG5Gem1PRTNRTTJFdkhUR2FvSFRRX0tvX2N4QmN2eldKLTRYV0FSeWI0OVY1dGs5OWdHSlQzaUtOenRocWwzWjdKMGh3cTNEd3N4TGxVNHZURThPRlhCMmNaZkJYWDY0OVA4Z2VBNzlhOVlnWVZIWEFMbllnQVppUkV4SVViVkhPSnBWN09vTkJBME8yUQ?oc=5",
+              "date": "2026-12-30",
+              "kind": "corporate_event"
             }
           ],
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-25",
           "period_end": "2026-12-31",
-          "selected_at": "2027-01-01T15:59:25.155250+00:00",
+          "selected_at": "2027-01-01T23:44:34.744325+00:00",
           "selection_version": 6
         },
         {
@@ -15559,7 +15573,7 @@
           "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
           "period_start": "2026-12-25",
           "period_end": "2026-12-31",
-          "selected_at": "2027-01-01T15:59:25.155250+00:00",
+          "selected_at": "2027-01-01T23:44:34.744325+00:00",
           "selection_version": 6
         }
       ],
