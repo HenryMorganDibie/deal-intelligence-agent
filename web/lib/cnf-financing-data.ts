@@ -326,10 +326,64 @@ export const SOURCES: CnfSource[] = [
     "id": "fmino",
     "kind": "Government site",
     "publisher": "Federal Ministry of Information and National Orientation",
-    "title": "Child Malnutrition archive (tag page)",
-    "date": "Item dated 29 June 2026",
-    "url": "https://fmino.gov.ng/tag/child-malnutrition/",
-    "note": "Lists one item, on Nasarawa. Only the headline was read; the item was not opened."
+    "title": "Nasarawa State Government approves N500 million counterpart fund to combat child malnutrition in the state",
+    "date": "29 June 2026",
+    "url": "https://fmino.gov.ng/nasarawa-state-government-approves-n500-million-counterpart-fund-to-combat-child-malnutrition-in-the-state/",
+    "note": "Read in full. Reports the governor receiving a UNICEF delegation. It does not name the Child Nutrition Fund."
+  },
+  {
+    "id": "von-nas",
+    "kind": "Government news agency",
+    "publisher": "Voice of Nigeria",
+    "title": "Nasarawa commits N500m to fight child malnutrition",
+    "date": "29 June 2026",
+    "url": "https://von.gov.ng/nasarawa-commits-%e2%82%a6500m-to-fight-child-malnutrition/",
+    "note": "Same visit as the federal ministry item. Does not name the Child Nutrition Fund. Gives the governor's release timing and UNICEF's cost and need figures."
+  },
+  {
+    "id": "ar-nas",
+    "kind": "Press report",
+    "publisher": "Arise News",
+    "title": "35% of Nasarawa children stunted, 9.6% affected by severe wasting as nutrition supplies remain trapped in warehouses",
+    "date": "12 November 2026",
+    "url": "https://www.arise.tv/35-of-nasarawa-children-stunted-9-6-affected-by-severe-wasting-as-nutrition-supplies-remain-trapped-in-warehouses/",
+    "note": "Figures are attributed to two CS-SUNN officials. Names the fund. The date of the N125 million release is not given."
+  },
+  {
+    "id": "td-nas25",
+    "kind": "Press report",
+    "publisher": "ThisDay",
+    "title": "CS-SUNN lauds Nasarawa governor for improving child, maternal nutrition",
+    "date": "11 September 2025 (from the web address; the page shows only a relative date)",
+    "url": "https://www.thisdaylive.com/2025/09/11/cs-sunn-lauds-nasarawa-governor-for-improving-child-maternal-nutrition",
+    "note": "Attributed to a CS-SUNN officer on an advocacy visit. Names the fund."
+  },
+  {
+    "id": "sun-kb",
+    "kind": "Press report",
+    "publisher": "The Sun",
+    "title": "UNICEF lauds Kebbi on release of over N700m for malnutrition",
+    "date": "23 September 2025",
+    "url": "https://thesun.ng/unicef-lauds-kebbi-on-release-of-over-n700m-for-malnutrition-want-nigerias-to-be-global-example/",
+    "note": "Attributed to UNICEF's country representative at a courtesy visit. Names the fund as the meeting's focus. Gives no exact amount beyond 'over N700 million' and no matching ratio."
+  },
+  {
+    "id": "ne-kb",
+    "kind": "Press report",
+    "publisher": "News Express, from the News Agency of Nigeria",
+    "title": "Kebbi, UNICEF launch emergency nutrition drive to save 130,000 malnourished children",
+    "date": "7 June 2026",
+    "url": "https://newsexpressngr.com/news/310454/kebbi-unicef-launch-emergency-nutrition-drive-to-save-130000-malnourished-children",
+    "note": "Names the fund and its matching rule. Gives no naira amount."
+  },
+  {
+    "id": "kt-aud",
+    "kind": "Government audit report",
+    "publisher": "Auditor General of Katsina State",
+    "title": "Report on the Accounts of the Government of Katsina State for the year ended 31 December 2025",
+    "date": "2026",
+    "url": "https://katsinastate.gov.ng/wp-content/uploads/2026/06/REPORT-OF-THE-AUDITOR-GENERAL-ON-THE-ACCOUNTS-OF-THE-GOVERNMENT-OF-KATSINA-STATE-OF-NIGERIA-FOR-THE-YEAR-ENDED-31ST-DEC-2025.pdf",
+    "note": "384 pages, read in text after download. Its primary health care table gives the 2025 approved and revised budgets, performance from January to October 2025 and the 2026 approved budget. No line carries the fund's name."
   },
   {
     "id": "kb-25",
@@ -836,6 +890,30 @@ export const STATE_ROWS: StateRow[] = [
     "caveat": "The amount equals the RUTF line in the state's 2026 budget, which shows no spending by the end of June 2026. The documents do not link the two."
   },
   {
+    "state": "Kebbi",
+    "sourceId": "sun-kb",
+    "period": "Reported September 2025",
+    "figure": "UNICEF's country representative commended the state for mobilising and releasing over N700 million for food for malnourished children.",
+    "asWorded": "mobilised; released",
+    "steps": [
+      "released"
+    ],
+    "match": "No matching ratio stated",
+    "commodities": "Not stated in the source reviewed",
+    "caveat": "The meeting focused on the fund. The page gives no exact figure beyond over N700 million, and it is not the N761 million that another outlet's headline is reported to give, which we could not read."
+  },
+  {
+    "state": "Kebbi",
+    "sourceId": "ne-kb",
+    "period": "7 June 2026",
+    "figure": "UNICEF urged timely release of counterpart funding under the fund; the governor said the state was prepared to provide it. No amount given.",
+    "asWorded": "urged; prepared to provide",
+    "steps": [],
+    "match": "For every dollar invested by the state, UNICEF will provide a matching contribution",
+    "commodities": "10,500 cartons of therapeutic food supplied across 11 local government areas, stated as UNICEF's supply",
+    "caveat": "The page does not say the cartons were bought through the fund, so no delivery step is marked."
+  },
+  {
     "state": "Kwara",
     "sourceId": "un-kwara",
     "period": "2025",
@@ -879,16 +957,43 @@ export const STATE_ROWS: StateRow[] = [
   },
   {
     "state": "Nasarawa",
-    "sourceId": "fmino",
-    "period": "29 June 2026",
-    "figure": "N500 million counterpart fund (headline of a federal ministry archive item).",
-    "asWorded": "approves",
+    "sourceId": "td-nas25",
+    "period": "Reported September 2025",
+    "figure": "N250 million approved as counterpart funding to UNICEF, which unlocked the state's participation in the fund.",
+    "asWorded": "already approved",
     "steps": [
       "approved"
     ],
-    "match": "Not stated in the source reviewed",
+    "match": "Unlocks UNICEF's match, as worded by CS-SUNN",
+    "commodities": "RUTF named as the intended purchase; no quantities",
+    "caveat": "Attributed to a CS-SUNN officer, not to the state."
+  },
+  {
+    "state": "Nasarawa",
+    "sourceId": "fmino",
+    "period": "29 June 2026",
+    "figure": "The governor approved a counterpart matching fund of N500 million during a UNICEF visit.",
+    "asWorded": "approved",
+    "steps": [
+      "approved"
+    ],
+    "match": "Described as a counterpart matching fund; UNICEF's match is not quantified",
     "commodities": "Not stated in the source reviewed",
-    "caveat": "Headline only. The page text read does not name the Child Nutrition Fund, so it may be a different programme. It is not the N250 million approval CS-SUNN reported in August 2025."
+    "caveat": "The page does not name the Child Nutrition Fund. Voice of Nigeria reports the same visit and says the governor approved the release of N500 million as an intervention fund, with half before the end of July."
+  },
+  {
+    "state": "Nasarawa",
+    "sourceId": "ar-nas",
+    "period": "Reported November 2026",
+    "figure": "N125 million released as a matching grant (CS-SUNN state coordinator); a pledge of N500 million for the fund in 2026 (CS-SUNN steering committee).",
+    "asWorded": "released; pledge",
+    "steps": [
+      "released",
+      "matched"
+    ],
+    "match": "Described as a matching grant",
+    "commodities": "Nutrition commodities received more than a month earlier; distribution not yet begun, per the same CS-SUNN official",
+    "caveat": "Release date not given. It is not stated whether the N125 million is part of the N500 million or of the earlier N250 million approval."
   },
   {
     "state": "Niger",
@@ -1186,6 +1291,15 @@ export const BUDGET_LINES: BudgetLine[] = [
   },
   {
     "state": "Katsina",
+    "sourceId": "kt-aud",
+    "document": "Auditor General's report, primary health care projects",
+    "line": "NUT.IMAM.5.2: Procurement of Ready-to-Use Therapeutic Food (RUTF)",
+    "amount": "2025 approved N500,000,000; revised N500,000,000; performance January to October N500,000,000; 2026 approved N500,000,000",
+    "asWorded": "budget and performance",
+    "note": "The audited table shows the 2025 line fully performed by October. It does not say who was paid or whether the money went to UNICEF, so it is not shown as a release to the fund."
+  },
+  {
+    "state": "Katsina",
     "sourceId": "kt-q2-26",
     "document": "Second quarter 2026 implementation report, capital by project, State Primary Health Care Agency",
     "line": "NUT.IMAM.5.2: Procurement of Ready-to-Use Therapeutic Food (RUTF)",
@@ -1269,7 +1383,7 @@ export const INSIGHTS: Insight[] = [
   },
   {
     "title": "Katsina budgets a RUTF line every year, and the 2026 line was unspent at mid-year",
-    "body": "The state's capital tables show a RUTF procurement line of N300 million in 2024 (fully performed from January to October), N500 million approved for 2025 and N500 million in 2026. The 2026 line shows no spending in the first two quarters. In September 2026 the press reported the Executive Council approving N500 million as counterpart funding for nutrition commodities. The amounts match. The documents do not say that the line and the counterpart are the same money, and the approval after mid-year is consistent with a release still to come."
+    "body": "The state's capital tables show a RUTF procurement line of N300 million in 2024 (fully performed from January to October), and N500 million in 2025, which the Auditor General's report shows fully performed by October 2025. The 2026 line is again N500 million and shows no spending in the first two quarters. In September 2026 the press reported the Executive Council approving N500 million as counterpart funding for nutrition commodities. The amounts match. The documents do not say that the line and the counterpart are the same money, and the approval after mid-year is consistent with a release still to come."
   },
   {
     "title": "Katsina can be followed from 2023 to 2027, and the steps still do not join",
@@ -1304,14 +1418,13 @@ export const REQUESTS: string[] = [
 
 export const NOT_READ: string[] = [
   "Kano: several press pages (three in an earlier round, and Tribune and The Guardian in a later one) could not be read in full in this review. The Kano figures rest on one CS-SUNN statement, repeated by one outlet.",
-  "The Kebbi N761 million approval reported in September 2025 (a cookie wall stopped the page). Its amount is not used.",
+  "The Gazette headline on a Kebbi N761 million approval (a cookie wall stopped the page). Its amount is not used; The Sun's report of the same visit gives only 'over N700 million'.",
   "A BusinessDay report on Yobe (June 2026) was readable only as a short description, so its figures are not used.",
   "The open.unicef.org copy of the UNICEF 2025 annual report (HTTP 403). The copy on unicef.org was read instead.",
   "Eight press pages on allAfrica, Leadership, Vanguard and The Guardian could not be read in full in this review. Their figures are not used.",
   "Two pages on the Katsina 2027 budget signing (Premium Times and the state government site) could not be read in full in this review, so the signing date and any nutrition line in the enacted 2027 budget are unconfirmed.",
   "The Kebbi fourth quarter 2025 report (the published address returns not found).",
-  "Budget documents for every state other than Kebbi and Katsina, the text of the enacted Katsina 2027 budget, and the federal 2026 appropriation schedule itself. BudgIT's analysis of the approved budget was read and shows no line for the fund or for therapeutic food.",
-  "The Nasarawa federal ministry item of 29 June 2026 was not opened; only its headline was read."
+  "Budget documents for every state other than Kebbi and Katsina (no Kano 2026 budget document turned up, and a Jigawa budget file on a non-standard port could not be reached from here), the text of the enacted Katsina 2027 budget (the state's documents page is a browser check and could not be read in full in this review), and the federal 2026 appropriation schedule itself, which is not published on a page we could reach. BudgIT's analysis of the approved budget was read and shows no line for the fund or for therapeutic food."
 ];
 
 export const DERIVED: { states: string[]; topStep: Record<string, string>; topCounts: Record<string, number>; stateCount: number; rowCount: number; reachedRows: number; readSources: number } = {
@@ -1325,6 +1438,7 @@ export const DERIVED: { states: string[]; topStep: Record<string, string>; topCo
     "Kaduna",
     "Kano",
     "Katsina",
+    "Kebbi",
     "Kwara",
     "Lagos",
     "Nasarawa",
@@ -1344,9 +1458,10 @@ export const DERIVED: { states: string[]; topStep: Record<string, string>; topCo
     "Kaduna": "delivered",
     "Kano": "released",
     "Katsina": "delivered",
+    "Kebbi": "released",
     "Kwara": "delivered",
     "Lagos": "approved",
-    "Nasarawa": "approved",
+    "Nasarawa": "matched",
     "Niger": "approved",
     "Plateau": "delivered",
     "Sokoto": "delivered",
@@ -1354,17 +1469,17 @@ export const DERIVED: { states: string[]; topStep: Record<string, string>; topCo
     "Zamfara": "released"
   },
   "topCounts": {
-    "approved": 4,
-    "released": 3,
-    "matched": 1,
+    "approved": 3,
+    "released": 4,
+    "matched": 2,
     "procured": 0,
     "delivered": 9,
     "reached": 0,
     "none": 0
   },
-  "stateCount": 17,
-  "rowCount": 34,
+  "stateCount": 18,
+  "rowCount": 38,
   "reachedRows": 0,
-  "readSources": 49
+  "readSources": 55
 };
 

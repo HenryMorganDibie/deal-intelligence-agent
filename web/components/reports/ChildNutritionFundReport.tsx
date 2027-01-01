@@ -136,7 +136,7 @@ export function ChildNutritionFundReport({ variant }: { variant: "proposal" | "s
         <Part id="documents" title="What government documents add that the public statements do not">
           <p>
             CS-SUNN and UNICEF already publish approvals, releases and deliveries. What they do not publish is how those figures sit in
-            the states&apos; own budget documents. We read five Kebbi and three Katsina budget documents in full text, and four Katsina and federal
+            the states&apos; own budget documents. We read six Kebbi and four Katsina budget and audit documents in full text, and four Katsina and federal
             government pages. The lines are below, in the documents&apos; own words.
           </p>
           <div className="space-y-4">
