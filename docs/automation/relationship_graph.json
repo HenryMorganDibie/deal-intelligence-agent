@@ -5807,6 +5807,18 @@
     "eterna": {
       "name": "Eterna",
       "kind": "organization"
+    },
+    "concepts": {
+      "name": "Concepts",
+      "kind": "organization"
+    },
+    "foreign investment in port harcourt warri refineries": {
+      "name": "foreign investment in Port Harcourt, Warri refineries",
+      "kind": "organization"
+    },
+    "afam power": {
+      "name": "Afam Power",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -16372,6 +16384,11 @@
           "title": "EnjoyCorp acquires 86.5% stake in Nigeria's Champion Breweries",
           "publisher": "Dabafinance",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNnpQOHltMTR1VHgzZWRXeDJPcjZXSkViVUdTblNhOWpWT01LaWVNXy16QTEtRld2MlRzR0Z2RG82YjZnNUZSN1oxaUZoWTM1dTRNY1daMTU4ZU1DbGxNem13em1QMFJrcTFoWFhxdmlveHVnQXRLQWp0cF9ZODEzQWNiaUVLdTlZLWlwMlFsejdENFlSbHpuU2dIV2Nta0NfOEE?oc=5"
+        },
+        {
+          "title": "EnjoyCorp acquires 86.5% stake in Champion Breweries",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOX0puQ25KbUhWYWRPalBNTHhTR0NQdXo0a0kybGZOcUY4Qkw0dk50VmU1SEJKdGl6WnV2aFBKVE1XUjNLREdOU2xMYmI4ZGp1a0psWHlqMmdhLU5LVzZwWXFiTTZpVkJWNl9QV1daeFpwTlNRYjlLU2ZiWEFxNVNlbHYwc0dUZFhET2xMeVNUb2ZsUUw4dWc?oc=5"
         }
       ]
     },
@@ -19277,6 +19294,11 @@
           "title": "Aradel Holdings Plc Acquires Stake in Shell Petroleum Development Company Limited",
           "publisher": "Proshare",
           "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQczRtZzEwNW9jMDdwbHY1ZnBSbHpMNWNWSnhBSm1QSnVxRDNWUWlGUzBrZXlLMGxWLWJZZlUwOVlua3F0TExmQ3JPTHgzMWc4aVVZNjlxV2c3bUEyeXpKeTRjbjZKNmVSM1ljRURLblNpNUVyQkJ6TGU5YTI1dE5iQ2ktajJvSVFXbTdzcHBLaXJ3NFBQOG5jMUtzZkx0SWI5MkVXbktqSEphNVNHZXFF?oc=5"
+        },
+        {
+          "title": "Aradel Holdings Plc Acquires Stake in Shell Petroleum Development Company Limited",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNVVhNS09EM1FSSTVNZEdiaGZWUlpGTWdRTDFxcVRGVXBuNndKaGFWeFFWN3hNbUp6amRRdm1YaTlFSDFYYkZFTFlOamZSY1pKNG91Zm4td1N2VXA3UEowOHlZWU8yRktFQ3NIYUFwNHRHSDVseTl2Z1dvMFpMaGQ5UW83MTJYeWNqR2FGejZhMUZpZUZLMWhXS0ZpNU1fMVNXMFItUzQ3WDlDZm13R2RfNlNkQWU?oc=5"
         }
       ]
     },
@@ -22248,7 +22270,49 @@
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSnJkRmx4NE5rN3I3cG0wMm9vVmIwbldidTlaZGZ1T0E4Zkx6QTVZeDdYZFpORmdwc2ZiUWEtSzhIdFRkeUNmdXhJdnZJZWRGd0ZGWEVVdnZRTnBVd2VPZ0VtYm9hYTdVNnUxazI2a2FVVlNXOExxc0ltTHNMT29jT3lvcUhHVUlkTnBqeEVzTms0TExYLWJnV3d3?oc=5"
         }
       ]
+    },
+    "ee86ddd7b2b2f03daf52": {
+      "id": "ee86ddd7b2b2f03daf52",
+      "from": "brands",
+      "to": "concepts",
+      "type": "acquisition",
+      "first_seen": "2027-01-01",
+      "sources": [
+        {
+          "title": "Yum! Brands Agrees to Take Controlling Stake in Food Concepts as DPI and African Capital Alliance Exit",
+          "publisher": "HedgeCo.Net",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPREczS1JNaXVBTHNTVTBEOURnV09yRDU5MWx0cWlxbjk0UFhUOTJCQWxYSWh5TnNnb1g2ekJxNzJXanR1MGdwN29IU0FOSWpUaE1OQzBQSTgyLVBTODhtZl9iQXpSUFQ3LXlTcWd4SlN0cjlVNlotUlNVVTBSbFlTMlIyUkswVTEzbnI4UVNoVWRtaDVIaU4yRnhNVllyNVp3aDhpc3BXVW9udUJxOWlmWUtKQ2lGZjJaQmd2RFJjTm94U015?oc=5"
+        }
+      ]
+    },
+    "3ebe932af6513f38a092": {
+      "id": "3ebe932af6513f38a092",
+      "from": "group",
+      "to": "foreign investment in port harcourt warri refineries",
+      "type": "equity_funding",
+      "first_seen": "2027-01-01",
+      "sources": [
+        {
+          "title": "Group backs foreign investment in Port Harcourt, Warri refineries",
+          "publisher": "The Nation Newspaper",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQOWNJTkp1RXZMVUhNY0FZcnVId0tTUklfZVdFc3NhUWQ3Y0RsWjJuMnYtU3VUQ2xMbnh6SUlRV0xRelN4M01MYUVqcmIza3NlcWRTZVZJeWk2UmlIU3hfaTloaU1IY0VLQzNNdjd5Vk5CZW55cWQ2Vk0zMXc1Sko3UUdQbTcyb0ZnNHV3Yl85aVk2RVJUWjF2R1FHVdIBoAFBVV95cUxNTGVJT2xNSjhFQlRQVnI3X0c5S0JocmYyQjVTenUyS1BlYTg4ZjVUZUNJSkxlQjloYUk0ejdfVHhEdXFoUEFIT2hscER3dldsOTdycXlVMTRBWDhZalRkVnZ6OEhLZjEtTW5wckZDbDMybzJLa3VfSm9JMzNONWJLU2tTZVE3VWVjdm82UGlOcG9wUmltMk0waFR6T0VrQ1Vw?oc=5"
+        }
+      ]
+    },
+    "a5814d177ff99ac5c8e4": {
+      "id": "a5814d177ff99ac5c8e4",
+      "from": "transcorp",
+      "to": "afam power",
+      "type": "acquisition",
+      "first_seen": "2020-11-05",
+      "sources": [
+        {
+          "title": "Transcorp completes acquisition of Afam Power plant",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOX3FCdmRfS2gydkE5MnJkS0VTc2JwZ3lWQlNZaEVENGdEYzRvMnpQVHRSa2RSR1ozT19UOGUyMWtNWlNseXFTbXJ0Zkh6YnZfLXh2dWVJQVZ1eTZNMTY1OVJkLVlENkJsaFlqeEk3VmtWTFZxeUsxd3diWlFwRkozR0QtM2Z5N0x6dWxTb21tTy0xZDJhUWJ1eE9n?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2027-01-01T13:07:10.730245+00:00"
+  "updated_at": "2027-01-01T21:30:53.100840+00:00"
 }

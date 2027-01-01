@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T13:07:13.452409+00:00",
+  "updated_at": "2027-01-01T21:30:56.799755+00:00",
   "summary": {
     "total_phases": 5,
     "active_phases": 4,
@@ -12,7 +12,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 1500,
-      "new_review_items_today": 53,
+      "new_review_items_today": 46,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -35,7 +35,7 @@
       "status": "collecting_labels",
       "labels_collected": 0,
       "labels_target": 2000,
-      "new_review_items_today": 2,
+      "new_review_items_today": 0,
       "evaluation": {
         "status": "collecting_labels",
         "training_labels": 0,
@@ -57,8 +57,8 @@
       "id": "graph_intelligence",
       "name": "Graph intelligence",
       "status": "collecting_relationships",
-      "relationships": 1011,
-      "entities": 1452,
+      "relationships": 1014,
+      "entities": 1455,
       "notes": "Deal-party edges accumulate only when the extractor finds both parties; every edge keeps source links."
     },
     {
@@ -180,25 +180,25 @@
     "collected_tickers": 454,
     "new_rows": 0,
     "failures": [
-      "PBC.GH",
-      "PBG.JO",
-      "PCT.JO",
-      "PEM.JO",
-      "PET.JO",
-      "PFB.JO",
-      "PFG.JO",
-      "PGFP.JO",
-      "PGL.JO",
-      "PGR.JO",
-      "PHARMDEKO.LG",
-      "PHM.JO"
+      "PHTV.CA",
+      "PKL.GH",
+      "PNC.JO",
+      "POP.GH",
+      "PORTPAINT.LG",
+      "PRCL.CA",
+      "PRDC.CA",
+      "PREMBREW.LG",
+      "PRESTIGE.LG",
+      "PRMH.CA",
+      "PRO.CS",
+      "PRSC.BV"
     ],
     "retry_after_days": 2
   },
   "relationship_graph": {
-    "nodes": 1452,
-    "relationships": 1011,
-    "source_links": 1468,
+    "nodes": 1455,
+    "relationships": 1014,
+    "source_links": 1473,
     "most_connected": [
       {
         "name": "EBRD",
@@ -225,6 +225,10 @@
         "degree": 12
       },
       {
+        "name": "Transcorp",
+        "degree": 11
+      },
+      {
         "name": "Access Bank",
         "degree": 11
       },
@@ -234,10 +238,6 @@
       },
       {
         "name": "IFC",
-        "degree": 10
-      },
-      {
-        "name": "Transcorp",
         "degree": 10
       }
     ]
