@@ -24,7 +24,7 @@ export const REPORTS: ReportEntry[] = [
     topic: "Nigeria, child nutrition financing and the Child Nutrition Fund",
     published: "Prepared 31 December 2026",
     version: "Version 1, revised with government documents",
-    status: "Live by link, noindex and unlisted; revision with government documents built locally and not yet pushed; CS-SUNN proposal prepared, not sent",
+    status: "Live by link, noindex and unlisted, revised with government documents; CS-SUNN proposal prepared, not sent",
     headline: "17 states with at least one figure from a page we read, 9 with a stated delivery of commodities and none with a count of children treated. Three national release totals (almost 8 billion naira, N7.1 billion, N9.3 billion) sit within seven months and none says how it was compiled. The revision adds 15 budget and government lines from eight state budget documents (Kebbi and Katsina) and federal releases. No budget line in any of them carries the fund's name. Katsina budgets a RUTF line every year (N500 million in 2026, unspent to June) and names a separate N700 million counterpart for a World Bank project.",
     proposal: {
       label: "CS-SUNN (prepared, not sent)",
