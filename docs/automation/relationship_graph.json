@@ -5775,6 +5775,38 @@
     "cold chain logistics firm transcorp": {
       "name": "Cold-Chain Logistics Firm Transcorp",
       "kind": "organization"
+    },
+    "nesr": {
+      "name": "NESR",
+      "kind": "organization"
+    },
+    "salttech": {
+      "name": "Salttech",
+      "kind": "organization"
+    },
+    "shoreline": {
+      "name": "Shoreline",
+      "kind": "organization"
+    },
+    "costain west africa": {
+      "name": "Costain West Africa",
+      "kind": "organization"
+    },
+    "ellah lakes plc": {
+      "name": "Ellah Lakes Plc",
+      "kind": "organization"
+    },
+    "agro allied resources and processing nigeria limited": {
+      "name": "Agro-Allied Resources and Processing Nigeria Limited",
+      "kind": "organization"
+    },
+    "rainoil": {
+      "name": "Rainoil",
+      "kind": "organization"
+    },
+    "eterna": {
+      "name": "Eterna",
+      "kind": "organization"
     }
   },
   "edges": {
@@ -15573,6 +15605,11 @@
           "title": "Access Bank Secures Final Approval to Acquire National Bank of Kenya",
           "publisher": "Khusoko",
           "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMEtMVzdJQUE2WjFsV0JWc01EUGpvWlRoZXkydjYtaGFkYnYzSWFvSXhNR0JsWWxvWXdndC1rQmNjWVVEejlUX1BxbHNSMHRTd29Td2NJeDBpaWV6Y2tfNTdJZGxiQWVvZ3E5RmNJNUtuWHNUQUstcUt6eE5aU1NyRjBhWFctQXRtUWFTWW1PNmVwNm13?oc=5"
+        },
+        {
+          "title": "Access Bank Completes Acquisition of National Bank of Kenya from KCB",
+          "publisher": "The Kenyan Wallstreet",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOTlBpTWo3SlNxVmpsYjNNMWZESE5jUmN2cGhDZ1F1NEhaOW9NVVR2RmRCY21ZOU9JbUd1Yk5Ib3o3RDBDaEZzd2xCNFNuX0JIWVpDdWJDRmVXdGpSSG9FVllYVFpHUUFiY25ta1FKRUJiZDVTOE13WUc2dVhhVFp5cHVZSWI1LVZhMk9reDBRcFBqdw?oc=5"
         }
       ]
     },
@@ -17336,6 +17373,11 @@
           "title": "Diageo sells majority stake in Guinness Nigeria to Tolaram",
           "publisher": "Just Drinks",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOa3RCUFRGakJHSGllUWs5bzRhdkR1WUlCdXJCdGFmMXNzeXFZZkxualcteHNBb0pSeWxFWWlFaTRiT1FLVkxCdFRia0RhY2VEY1lOZlM1b0JCS1BBa0o3dEpzYkF3RDZtZ3JMMG5TQ01rY042M3U2aERfcGR4OEJtVnI4dWVnTmw3S3I4bURyMEE3clQ5U0lJ?oc=5"
+        },
+        {
+          "title": "Diageo sells majority stake in Guinness Nigeria to Tolaram",
+          "publisher": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSGxqeEZjV3F2RC16NDZNWXpFYklkeVIwaDhJbExfX1lYNkpZbm5JRHVhS2V2S2dYMkJJaGkzOGJORmdxUFpoa0FVcmlWQXhhZzIwMks5Wmp2RmlyUnZncDRPVFlIWU5qdExSSXBkNGhqX3NwYmhyaFRLZW9QUmZRVnl1WHY5bzBZeGc?oc=5"
         }
       ]
     },
@@ -21877,6 +21919,11 @@
           "title": "KFC Owner to Acquire Controlling Stake in Nigeria’s Chicken Republic, PieXpress",
           "publisher": "ThisDay Nigeria",
           "url": "https://www.thisdaylive.com/2026/12/31/kfc-owner-to-acquire-controlling-stake-in-nigerias-chicken-republic-piexpress/"
+        },
+        {
+          "title": "KFC Owner to Acquire Controlling Stake in Nigeria’s Chicken Republic, PieXpress",
+          "publisher": "THISDAYLIVE",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNb0FsMHVjU3FrZzhCV3gwbVRTUm5uRlNndUtVVHZ2bzEzNnZTeFBqV1FnZllrOWZwVkw5WEx5cmMya19mcklRMnVlYS1VOW5JbnVQdGtDUF9uWllUNDBVYnZkN1Y1ZC1Iai05VHVPSnZjODFsd0N4cU9XMHVkZ2d0TFBKNlZzME5tR093c1VlQ2ZpNjRNeVpXc2FNbktSQTdfMVVkeEFCN0NIY1pPclRSb04zLWt4M3JW?oc=5"
         }
       ]
     },
@@ -22145,7 +22192,63 @@
           "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOQ0RWQjZreTE3OUp1VW4weHJiV21MMnhnaXVrWUppX3RzUkxRWkxZa0J0Nnp5RnN1eklTc01aYUg4OWhkYks5NXR6VDZ3Rlp3SWoyVjBjQVZjQklBSFVwNVBzZVVvRzJXQTVLRlhUQUJodUlzX3BNRjE3cUVkMGEtbGI5V2pqbDQ5Qk11S2Roa0ZPVDROamowYWNIWmtvRUdiQnFFazIwMlZIc2pJWnVxR1E0Mkh6RjZVUVpmNnQxWTNCXzlaeWZjUVN5aUE?oc=5"
         }
       ]
+    },
+    "781f8425797e577c3872": {
+      "id": "781f8425797e577c3872",
+      "from": "nesr",
+      "to": "salttech",
+      "type": "acquisition",
+      "first_seen": "2026-12-31",
+      "sources": [
+        {
+          "title": "NESR Acquires Salttech to Advance High-Salinity Water Treatment | Pumps Africa | Pan-African Pump, Water",
+          "publisher": "Pumps Africa Magazine",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQV2NwLU5NYXBjbkZCajZUNEo2OWFWQ0lzMFpZSkhaR1Y4WmZnNDNyeVhURmtKejNMV3ZoWmF5YjFHenFSOFVlNE05NDhUTTh6c0JMYk8tc19RUVY2V0V6UmV1ZTNJcXBmbUVpd0o3WUFGVTNjVjBhYnJBVTNldk55NTg5WmNwTlYtUHfSAZIBQVVfeXFMTzF6MVNkZVBCMDBJSzVaNVJpcmg0YTdZLW9ZdUlORzFPV1RncTFMMU9yUjNlWm1jQk8yQmVHd0RWOWlsSlRYMllqaVFxM21XM2VaanB6dFlpdDBEano4WkRqSzRlMVVrODhYWEpVd0FldU9RRktLdTJNcC1qblBMdUZOSG5ranNFd1dMVmxhNG84eFE?oc=5"
+        }
+      ]
+    },
+    "a015dc6ab19154c3951d": {
+      "id": "a015dc6ab19154c3951d",
+      "from": "shoreline",
+      "to": "costain west africa",
+      "type": "acquisition",
+      "first_seen": "2007-03-12",
+      "sources": [
+        {
+          "title": "Shoreline Acquires Costain West Africa",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcExIUWF6NUJBUXN4a1hDdlJ6Zy1KdDJ5bGhEMG5DbEo3NjNqTHdIYlc5UXM1TVNVR21TMUJTbzdNdE1pWGU4M0NqM0xjMlFyd0lSRVlSWVRZNVZwQUNvTDdXWHlmb3E0RzZLaXlpSkhMek43bXZxVnhCdERuU1Z1akl1NnZFQ1hGVnhQMzNFUjZBazQ3MVlhREVIYmtGTTZrN1EweHZaZFE2bmprNEpWRUNaNm5CRnp6Vy1pMmgwakRtY1J6?oc=5"
+        }
+      ]
+    },
+    "5bbf636e47e558c63add": {
+      "id": "5bbf636e47e558c63add",
+      "from": "ellah lakes plc",
+      "to": "agro allied resources and processing nigeria limited",
+      "type": "acquisition",
+      "first_seen": "2025-10-03",
+      "sources": [
+        {
+          "title": "Ellah Lakes Plc to Acquire Agro-Allied Resources and Processing Nigeria Limited",
+          "publisher": "Proshare",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOXlyc29CX1RCMF9wWll1ZGpDeF9BZ0hwRlM0UFZ1STZsU0Q3QnV0Q0h6OHZwaUJLOGJROGM1ZC1tVDVTZEFaVFYwblBBV256R3RndHh6M2N6RG1vZnRCRGlqMTRGM2dBakhBWFYtVVYyQ19IQnBPVEFtdXh0ekEwYVZmcjJGclp0VGphNENETWxLTnEwTG1BYjF2Uk5zZjI2Z0NGS2MzRDFzQWxhclA5UmxR?oc=5"
+        }
+      ]
+    },
+    "1df00ea513ffbe76a9b4": {
+      "id": "1df00ea513ffbe76a9b4",
+      "from": "rainoil",
+      "to": "eterna",
+      "type": "acquisition",
+      "first_seen": "2021-11-05",
+      "sources": [
+        {
+          "title": "Rainoil acquires majority stake in Eterna plc",
+          "publisher": "Business News Nigeria",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQSnJkRmx4NE5rN3I3cG0wMm9vVmIwbldidTlaZGZ1T0E4Zkx6QTVZeDdYZFpORmdwc2ZiUWEtSzhIdFRkeUNmdXhJdnZJZWRGd0ZGWEVVdnZRTnBVd2VPZ0VtYm9hYTdVNnUxazI2a2FVVlNXOExxc0ltTHNMT29jT3lvcUhHVUlkTnBqeEVzTms0TExYLWJnV3d3?oc=5"
+        }
+      ]
     }
   },
-  "updated_at": "2026-12-31T21:01:11.748656+00:00"
+  "updated_at": "2027-01-01T13:07:10.730245+00:00"
 }
