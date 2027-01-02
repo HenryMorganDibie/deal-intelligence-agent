@@ -10,7 +10,7 @@ import {
 
 export const REPORT_TITLE = "The capital is back. The easy money isn't: Africa's fund managers in 2027";
 export const REPORT_DESCRIPTION =
-  "An evidence-led 2027 outlook for African fund managers, including fundraising sequences tailored to different manager types and a map of documented capital channels—not confirmed open calls.";
+  "An evidence-led 2027 outlook for African fund managers, including fundraising sequences tailored to different manager types and a map of documented capital channels, not confirmed open calls.";
 
 const PATH = "/reports/africa-fund-managers-2027";
 const CONTACT_HREF = "/contact?topic=data#form";
