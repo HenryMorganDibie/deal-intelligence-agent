@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LINKS } from "../lib/site";
 import { Container, LogoMark } from "./primitives";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -61,9 +60,6 @@ export function SiteNav() {
 
         <div className="flex items-center gap-2 print-hide">
           <ThemeToggle />
-          <a href={LINKS.methodology} className="btn btn-ghost hidden h-9 px-3.5 text-sm xl:inline-flex">
-            Methodology
-          </a>
           <a href={appHref} className="btn btn-ghost hidden h-9 px-3.5 text-sm sm:inline-flex">
             Sign in
           </a>
@@ -102,10 +98,6 @@ export function SiteNav() {
                 {n.label}
               </a>
             ))}
-            <a href={LINKS.methodology} onClick={() => setOpen(false)}
-               className="py-3 text-[0.9375rem] text-[color:var(--muted)] hover:text-[color:var(--text)]">
-              Methodology
-            </a>
             <div className="mt-2 flex gap-2 pb-2">
               <a href={appHref} className="btn btn-ghost h-10 flex-1 text-sm">
                 Sign in
