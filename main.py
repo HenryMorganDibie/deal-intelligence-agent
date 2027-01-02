@@ -121,6 +121,8 @@ def build_parser() -> argparse.ArgumentParser:
     bt.add_argument("--historical", action="store_true",
                     help="Walk-forward replay over past dates with real filings, news and prices (writes docs/BACKTEST.md)")
     bt.add_argument("--universe", action="store_true", help="Rebuild docs/backtest_universe.csv (about 2,000 companies)")
+    bt.add_argument("--universe-uk", action="store_true",
+                    help="Add the FTSE 100 and FTSE 250 to docs/backtest_universe.csv, leaving every other row as it is")
     bt.add_argument("--workers", type=int, default=8, help="Companies run in parallel in --historical")
     bt.add_argument("--tickers", default=None,
                     help="Only these tickers (comma-separated, or @file): one shard of a run spread over machines")
@@ -667,6 +669,11 @@ def _backtest_period(args: argparse.Namespace):
 def _run_backtest(args: argparse.Namespace) -> None:
     from src.engines.backtest import BacktestEngine, get_latest_backtest
 
+    if getattr(args, "universe_uk", False):
+        from src.engines import backtest_universe
+        added, total = backtest_universe.add_uk()
+        console.print(f"[green]✓[/green] {backtest_universe.UNIVERSE_PATH}: {added} UK companies added, {total} in all")
+        return
     if getattr(args, "universe", False):
         from src.engines import backtest_universe
         rows = backtest_universe.build()

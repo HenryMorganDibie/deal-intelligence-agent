@@ -38,6 +38,7 @@ FILING_STRENGTH: dict[str, float] = {
     "8-K":                1.00,  # material event — highest
     "JSE SENS":           1.00,
     "NGX Disclosure":     0.95,
+    "NSM Disclosure":     0.95,
     "NSE Disclosure":     0.93,
     "SC 13D":             0.95,
     "SCHEDULE 13D":       0.95,

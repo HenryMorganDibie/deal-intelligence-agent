@@ -46,11 +46,12 @@ CONFIRMATION_WINDOW_DAYS = 90
 MIN_AGE_DAYS = 12
 
 AFRICAN_SUFFIXES = (".JO", ".LG", ".NR", ".GH", ".CA", ".CS", ".BV", ".TN", ".MZ", ".AO")
+UK_SUFFIX = ".L"      # London Stock Exchange listings (Yahoo Finance symbols)
 
 # Market benchmark per listing, for abnormal returns: SPY, the Satrix 40 tracker
 # (JSE), the NGX All-Share Index and the NSE All-Share Index. Other markets
 # (GSE, BRVM, EGX, ...) stay raw and say so (benchmark = None).
-BENCHMARKS = {"us": "SPY", ".JO": "STX40.JO", ".LG": "^ASI", ".NR": "^NASI"}
+BENCHMARKS = {"us": "SPY", ".JO": "STX40.JO", ".LG": "^ASI", ".NR": "^NASI", ".L": "^FTSE"}
 
 
 def default_price_moves(symbol: str, iso_date: str) -> dict:
@@ -84,12 +85,14 @@ SEC_HEADERS = {"User-Agent": "DealIntelligenceAgent research@dealintel.ai"}
 
 
 def market_for_ticker(ticker: Optional[str]) -> str:
-    """'africa' for an African listing, else 'us' (unsuffixed tickers are US-listed)."""
+    """'africa' for an African listing, 'uk' for a London one, else 'us' (unsuffixed tickers are US-listed)."""
     if not ticker:
         return "us"
     from src.engines.market_data import _resolve_ticker
     resolved = _resolve_ticker(ticker).upper()
-    return "africa" if resolved.endswith(AFRICAN_SUFFIXES) else "us"
+    if resolved.endswith(AFRICAN_SUFFIXES):
+        return "africa"
+    return "uk" if resolved.endswith(UK_SUFFIX) else "us"
 
 
 def benchmark_for(ticker: Optional[str]) -> Optional[str]:

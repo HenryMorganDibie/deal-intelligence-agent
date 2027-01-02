@@ -33,6 +33,7 @@ SOURCE_CREDIBILITY: dict[str, float] = {
     "SEC EDGAR":             1.00,
     "JSE SENS":              1.00,
     "NGX Group":             1.00,
+    "FCA NSM":               1.00,
     "NSE Kenya":             1.00,
     "Ghana Stock Exchange":  1.00,
     # Tier 2 — major global financial press
@@ -1302,7 +1303,8 @@ def _source_credibility(source_name: str) -> float:
 # Rule score for an event classified from a SENS headline: an issuer's own announcement under the JSE
 # Listings Requirements, as specific as the strongest news rules.
 SENS_RULE_SCORE = 0.80
-_EXCHANGE_FORM_TYPES = {"JSE SENS": "JSE SENS", "NGX Disclosure": "NGX Group", "NSE Disclosure": "NSE Kenya"}
+_EXCHANGE_FORM_TYPES = {"JSE SENS": "JSE SENS", "NGX Disclosure": "NGX Group", "NSE Disclosure": "NSE Kenya",
+                        "NSM Disclosure": "FCA NSM"}
 
 
 def _source_date(value: Optional[str]) -> Optional[datetime]:

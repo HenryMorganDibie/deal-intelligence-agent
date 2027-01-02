@@ -130,6 +130,10 @@ _COORDINATED_EVENT_START = re.compile(
 )
 # NGX submission types that are the event itself.
 NGX_TYPE_EVENTS = {"directorsdealings": {SignalType.INSIDER_ACTIVITY}}
+# FCA National Storage Mechanism announcement types that are the event itself: a director or PDMR dealing, and
+# an announced acquisition or disposal (the counterpart of 8-K Item 2.01, completion of an acquisition or disposal).
+NSM_TYPE_EVENTS = {"director/pdmr shareholding": {SignalType.INSIDER_ACTIVITY},
+                   "acquisition": {SignalType.MA_ACTIVITY}, "disposal": {SignalType.MA_ACTIVITY}}
 
 
 def classify(text: str, matchers: Optional[list[re.Pattern]] = None) -> set[SignalType]:
@@ -192,6 +196,16 @@ def classify(text: str, matchers: Optional[list[re.Pattern]] = None) -> set[Sign
 
 def _event(day: str, source: str, types: set[SignalType]) -> dict:
     return {"date": day[:10], "form": "", "items": set(), "source": source, "signal_types": {t.value for t in types}}
+
+
+def nsm_events(rows: list[dict]) -> list[dict]:
+    """Events in UK announcements (see tools.nsm_tool.fetch): the announcement's type, or what its headline reports."""
+    out = []
+    for r in rows:
+        types = classify(r.get("headline", "")) | NSM_TYPE_EVENTS.get((r.get("type") or "").lower(), set())
+        if types and r.get("date"):
+            out.append(_event(r["date"], f"NSM disclosure: {(r.get('headline') or r.get('type') or '')[:90]}", types))
+    return out
 
 
 def ngx_events(client: httpx.Client, symbol: Optional[str], company: str, since: date, until: date) -> Optional[list[dict]]:

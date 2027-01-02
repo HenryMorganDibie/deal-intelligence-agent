@@ -5,6 +5,9 @@ The backtest universe: about 2,000 listed companies, built from public, reproduc
                   for mid-2024), mapped to tickers with EDGAR's company_tickers.json.
   Africa          every company listed on the JSE, NGX, Egyptian Exchange, Casablanca, NSE Kenya,
                   BRVM and Ghana Stock Exchange, from African Markets' listed-company tables.
+  United Kingdom  the FTSE 100 and FTSE 250 constituents (Wikipedia, CC BY-SA), replayed on announcements
+                  from the FCA National Storage Mechanism. Added to the committed file with --universe-uk,
+                  which leaves every other row as it is.
   Original 46     the hand-picked universe, kept so earlier results remain comparable.
 
     python main.py backtest --universe       # rebuilds docs/backtest_universe.csv
@@ -133,6 +136,80 @@ def african_companies(client: httpx.Client) -> list[dict]:
     return rows
 
 
+UK_INDEXES = ("FTSE_100_Index", "FTSE_250_Index")
+UK_SOURCE = "Wikipedia FTSE 100 and FTSE 250 constituents (CC BY-SA)"
+WIKI_HEADERS = {"User-Agent": "DealIntelligenceResearch/1.0 (+https://deal-intelligence.app)"}
+
+
+def yahoo_uk_symbol(epic: str) -> Optional[str]:
+    """London EPIC -> Yahoo Finance symbol: 'VOD' -> 'VOD.L', 'BT.A' -> 'BT-A.L', 'BP.' -> 'BP.L'; None if it is not one."""
+    e = re.sub(r"\[.*?\]", "", str(epic)).strip().upper().rstrip(".").replace(".", "-")
+    return e + ".L" if re.fullmatch(r"[A-Z0-9]{1,6}(-[A-Z])?", e) else None
+
+
+def _wiki_page(client: httpx.Client, page: str) -> str:
+    """Rendered HTML of a Wikipedia page through its API. A 429 is a temporary throttle: wait as long as the
+    server asks (at most 60 s) and try again, twice. Any other error is raised."""
+    import time
+    for attempt in range(3):
+        r = client.get("https://en.wikipedia.org/w/api.php",
+                       params={"action": "parse", "page": page, "prop": "text", "format": "json"})
+        if r.status_code == 200:
+            return r.json()["parse"]["text"]["*"]
+        if r.status_code != 429 or attempt == 2:
+            r.raise_for_status()
+        time.sleep(min(60, float(r.headers.get("retry-after") or 10 * (attempt + 1))))
+    raise RuntimeError("unreachable")
+
+
+def uk_companies(client: httpx.Client) -> list[dict]:
+    """FTSE 100 and FTSE 250 constituents with their London tickers, from Wikipedia's constituent tables."""
+    import time
+
+    import pandas as pd
+    rows: list[dict] = []
+    for i, page in enumerate(UK_INDEXES):
+        if i:
+            time.sleep(2)
+        tables = pd.read_html(io.StringIO(_wiki_page(client, page)))
+        table = next(t for t in tables if any("Ticker" in str(c) for c in t.columns) and "Company" in map(str, t.columns))
+        tick = next(c for c in table.columns if "Ticker" in str(c))
+        sector = next((c for c in table.columns if "sector" in str(c).lower()), None)
+        for _, x in table.iterrows():
+            sym = None if pd.isna(x[tick]) else yahoo_uk_symbol(x[tick])
+            name = query_name(re.sub(r"\[.*?\]", "", str(x["Company"])))
+            if sym and len(name) >= 2:          # two letters is enough here: BP, BT
+                rows.append({"company": name, "ticker": sym, "cik": "", "market": "uk", "exchange": "LSE",
+                             "source": UK_SOURCE, "public_float_usd": "",
+                             "sector": re.sub(r"\[.*?\]", "", str(x[sector])) if sector is not None else ""})
+    return rows
+
+
+def add_uk(path: Optional[Path] = None, rows: Optional[list[dict]] = None) -> tuple[int, int]:
+    """Add the UK names to the committed universe file, leaving every other row untouched. Idempotent: a company
+    already in the file, by ticker or by name, is skipped. Returns (added, total)."""
+    p = path or UNIVERSE_PATH
+    with p.open(newline="") as f:
+        existing = list(csv.DictReader(f))
+    if rows is None:
+        with httpx.Client(timeout=60, headers=WIKI_HEADERS, follow_redirects=True) as c:
+            rows = uk_companies(c)
+    seen = {r["ticker"] for r in existing}
+    names = {r["company"].lower() for r in existing}
+    added = []
+    for r in rows:
+        if r["ticker"] in seen or r["company"].lower() in names:
+            continue
+        seen.add(r["ticker"])
+        names.add(r["company"].lower())
+        added.append(r)
+    with p.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLUMNS)
+        w.writeheader()
+        w.writerows(existing + added)
+    return len(added), len(existing) + len(added)
+
+
 def build() -> list[dict]:
     from src.engines.historical_backtest import UNIVERSE
     sec = httpx.Client(timeout=60, headers=SEC_HEADERS, follow_redirects=True)
@@ -143,7 +220,13 @@ def build() -> list[dict]:
     seen = {r["ticker"] for r in original}
     names = {r["company"].lower() for r in original}
     rows = list(original)
-    for r in us_companies(sec) + african_companies(web):
+    uk: list[dict] = []
+    try:
+        with httpx.Client(timeout=60, headers=WIKI_HEADERS, follow_redirects=True) as c:
+            uk = uk_companies(c)
+    except Exception as exc:  # noqa: BLE001 - the UK list is optional; the rest of the universe still builds
+        log.warning("UK constituents not added: %s", exc)
+    for r in us_companies(sec) + african_companies(web) + uk:
         if r["ticker"] in seen or r["company"].lower() in names or len(r["company"]) < 3:
             continue
         seen.add(r["ticker"])

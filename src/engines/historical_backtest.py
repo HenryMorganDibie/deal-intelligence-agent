@@ -182,6 +182,17 @@ class Sources:
             return out
         return _cached(f"ngx:{code}:{since}:{until}", fetch) or []
 
+    def uk_disclosures(self, company: str, since: date, until: date) -> list[dict]:
+        """The company's announcements in the FCA National Storage Mechanism. A period that cannot be read
+        completely raises, so it is neither cached nor used and the company is retried."""
+        from src.tools import nsm_tool
+        return _cached(f"nsm:{company}:{since}:{until}",
+                       lambda: nsm_tool.fetch(company, since, until, client=self.http)) or []
+
+    def uk_events(self, company: str, since: date, until: date) -> list[dict]:
+        from src.engines.event_sources import nsm_events
+        return nsm_events(self.uk_disclosures(company, since, until))
+
     def news(
         self, company: str, since: date, until: date, french: bool, ticker: Optional[str] = None
     ) -> list[dict]:
@@ -273,6 +284,11 @@ def detect(src: Sources, company: str, ticker: str, as_of: date, sec_rows: list[
             filings.append(SECFiling(accession_number=f"NGX-{d['url'][-24:]}", form_type="NGX Disclosure",
                                      filing_date=d["date"], company_name=d["name"] or company, cik="NGX",
                                      document_url=d["url"], description=f"{ticker.split('.')[0]}: {d['type']}: {d['title']}"))
+    if ticker.upper().endswith(".L"):
+        for d in src.uk_disclosures(company, since, as_of):
+            filings.append(SECFiling(accession_number=f"NSM-{d['disclosure_id']}", form_type="NSM Disclosure",
+                                     filing_date=d["date"], company_name=d["company"] or company, cik="NSM",
+                                     document_url=d["url"], description=f"{company}: {d['type']}: {d['headline']}"))
     news = [NewsItem(title=n["title"], source=n["publisher"] or "Google News", published_date=n["date"],
                      url=n["url"], snippet="")
             for n in src.news(company, since, as_of, french=_french(ticker), ticker=ticker)]
@@ -381,6 +397,8 @@ def _company_run(entry: tuple, start: date, end: date, dates: list[date], truth_
             "items": [r["items"] for r in sec_rows]}}})
     if ticker.upper().endswith(".LG"):
         events += src.ngx_events(ticker, company, start, horizon_end)
+    if market == "uk":
+        events += src.uk_events(company, start, horizon_end)
     # Official merger-control filings (COMESA, South Africa, Kenya, Nigeria, Namibia, Botswana) naming the company: M&A ground truth that does
     # not depend on the press, read from the committed snapshot.
     from src.engines import merger_filings
@@ -416,10 +434,10 @@ def _company_run(entry: tuple, start: date, end: date, dates: list[date], truth_
             official = None
             if o.get("event_confirmed") is not None:
                 official_events = [e for e in events if not e.get("signal_types") or e.get("official")
-                                   or e["source"].startswith(("NGX disclosure", "NSE Kenya disclosure"))]
+                                   or e["source"].startswith(("NGX disclosure", "NSE Kenya disclosure", "NSM disclosure"))]
                 hit = [e for e in confirming_events(official_events, SignalType(p.signal_type))
                        if as_of.isoformat() < e["date"] <= (as_of + timedelta(days=HORIZON_DAYS)).isoformat()]
-                official = bool(hit) if (market == "us" or ticker.upper().endswith(".LG")
+                official = bool(hit) if (market in ("us", "uk") or ticker.upper().endswith(".LG")
                                          or _merger_control_market(ticker, p.signal_type)
                                          or _sens_covers(ticker, as_of)) else None
             predictions.append({**p.__dict__, "event_confirmed": o.get("event_confirmed"),
@@ -722,7 +740,7 @@ def _rate(num: int, den: int) -> Optional[float]:
 
 def compute_metrics(predictions: list[dict], truth: list[dict], base: dict, months: dict[str, int],
                     market_of: Optional[dict[str, str]] = None) -> dict:
-    """Per signal type, per market ('all', 'us', 'africa')."""
+    """Per signal type, per market ('all', 'us', 'africa', 'uk')."""
     market_of = market_of or {p["company"]: p["market"] for p in predictions}
     by_key: dict[tuple, list[date]] = {}
     for p in predictions:
@@ -731,7 +749,7 @@ def compute_metrics(predictions: list[dict], truth: list[dict], base: dict, mont
     types = sorted({p["signal_type"] for p in predictions} | {e["signal_type"] for e in truth})
     for st in types:
         out[st] = {}
-        for mk in ("all", "us", "africa"):
+        for mk in ("all", "us", "africa", "uk"):
             ps = [p for p in predictions if p["signal_type"] == st and (mk == "all" or p["market"] == mk)]
             price_only = st in PRICE_ONLY
             labelled = [] if price_only else [p for p in ps if p["event_confirmed"] is not None]
@@ -879,7 +897,8 @@ def _fmt(v, pct=True) -> str:
 
 def _market_counts(result: dict) -> str:
     by = result.get("companies_by_market") or {}
-    return ", ".join(f"{n} {'US' if mk == 'us' else 'African'}" for mk, n in sorted(by.items(), reverse=True)) or "US and African"
+    names = {"us": "US", "uk": "UK"}
+    return ", ".join(f"{n} {names.get(mk, 'African')}" for mk, n in sorted(by.items(), reverse=True)) or "US and African"
 
 
 def _coverage_note(result: dict) -> str:
@@ -962,13 +981,15 @@ def render_report(result: dict) -> str:
                              f"{_fmt(p['high'])} | {r['spearman']} |")
             lines.append("")
     lines += ["## By market", ""]
-    for mk in ("us", "africa"):
-        lines += [f"### {'United States' if mk == 'us' else 'Africa (JSE, NGX, NSE Kenya)'}", "",
+    shown = ("us", "africa") + (("uk",) if (result.get("companies_by_market") or {}).get("uk") else ())
+    for mk in shown:
+        heading = {"us": "United States", "uk": "United Kingdom (London Stock Exchange, announcements from the FCA National Storage Mechanism)"}
+        lines += [f"### {heading.get(mk, 'Africa (JSE, NGX, NSE Kenya)')}", "",
                   "| Signal type | Predictions | Precision | Base rate | Lift | Recall | Hit rate |",
                   "|---|---:|---:|---:|---:|---:|---:|"]
         for st, by in sorted(m.items()):
-            a = by[mk]
-            if not a["predictions"] and not a["events"]:
+            a = by.get(mk)
+            if not a or (not a["predictions"] and not a["events"]):
                 continue
             lines.append(f"| {st.replace('_', ' ')} | {a['predictions']} | {_fmt(a['precision'])} ({a['labelled']}) | "
                          f"{_fmt(a['base_rate'])} | {a['lift'] if a['lift'] is not None else '–'}x | "
