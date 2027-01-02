@@ -10,12 +10,15 @@ name: Scheduled API jobs
 #   hourly at :37        election news from Nigerian publishers' feeds (src/election_feed.py), then the new
 #                        stories' full articles read with web-harvester and the stories re-tagged, then any
 #                        imported result sheets read within the day's budget (a no-op when none are queued)
+#   hourly at :47        report alerts: newly published research reports sent to the accounts subscribed to them
+#                        (src/report_alerts.py reads the public /reports/feed.json; a no-op when nothing is new)
 # GitHub can start scheduled runs late at busy times; each job is safe to run late or twice.
 on:
   schedule:
     - cron: "17 6 * * *"
     - cron: "53 6 * * *"
     - cron: "37 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
     inputs:
       job:
@@ -23,7 +26,7 @@ on:
         required: true
         default: ingest
         type: choice
-        options: [ingest, label, showcase, election-news, company-backfill, confirm-deals]
+        options: [ingest, label, showcase, election-news, report-alerts, company-backfill, confirm-deals]
       company:
         description: "company-backfill only: the company's name as the press prints it"
         required: false
@@ -93,6 +96,7 @@ jobs:
             "17 6 * * *") JOB=label ;;
             "53 6 * * *") JOB=showcase ;;
             "37 * * * *") JOB=election-news ;;
+            "47 * * * *") JOB=report-alerts ;;
           esac
           echo "job=${JOB}" >> "$GITHUB_OUTPUT"
       - name: Run the job

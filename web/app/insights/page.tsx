@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PublicPage } from "../../components/PublicPage";
+import { SubscribePanel } from "../../components/reports/SubscribePanel";
 import { Container } from "../../components/primitives";
 import { PUBLICATIONS } from "../../lib/publications";
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Four Deal Intelligence reports built from public sources. Each states its method, its sources and its limits, and offers its data to download.",
   robots: { index: true, follow: true },
+  alternates: { types: { "application/rss+xml": "/reports/feed.xml", "application/feed+json": "/reports/feed.json" } },
 };
 
 // The strongest reports, in reading order. The title, summary, date and links come from the publication list,
@@ -64,9 +66,8 @@ export default function InsightsPage() {
         </div>
         <p className="mt-8 text-sm">
           <a className="text-verified hover:underline" href="/reports">See all research reports</a>
-          <span className="text-[color:var(--dim)]"> · </span>
-          <a className="text-verified hover:underline" href="/reports/feed.xml">Subscribe via RSS</a>
         </p>
+        <SubscribePanel className="mt-6" />
         <p className="mt-4 text-xs leading-relaxed text-[color:var(--dim)]">
           Each report describes its own snapshot date, inclusion rules and limitations.
         </p>

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { PublicPage } from "../../components/PublicPage";
 import { Container } from "../../components/primitives";
+import { SubscribePanel } from "../../components/reports/SubscribePanel";
 import { PUBLICATIONS } from "../../lib/publications";
 
 export const metadata: Metadata = {
   title: "Research reports | Deal Intelligence",
   description: "Published Deal Intelligence research, with permanent report pages, versioned downloads, methods and source-level evidence.",
   robots: { index: true, follow: true },
-  alternates: { types: { "application/rss+xml": "/reports/feed.xml" } },
+  alternates: { types: { "application/rss+xml": "/reports/feed.xml", "application/feed+json": "/reports/feed.json" } },
 };
 
 export default function ReportsPage() {
@@ -20,9 +21,7 @@ export default function ReportsPage() {
           Published research with permanent reading links, dated versions, downloadable registers, methods and source links.
           New editions are added here when published; no fixed publication cadence is promised.
         </p>
-        <p className="mt-4 text-sm">
-          <a className="text-verified hover:underline" href="/reports/feed.xml">Subscribe to new reports via RSS</a>
-        </p>
+        <SubscribePanel className="mt-6" />
         <div className="mt-10 grid gap-4">
           {PUBLICATIONS.map((report) => (
             <article key={report.href} className="panel p-5 sm:p-6">

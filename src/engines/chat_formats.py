@@ -96,7 +96,8 @@ def _title(alert: dict) -> str:
 
 def summary_line(wl: dict, alerts: list[dict]) -> str:
     n = len(alerts)
-    return f"{n} new {'alert' if n == 1 else 'alerts'} for {wl.get('name') or 'your watchlist'}"
+    noun = wl.get("noun") or "alert"
+    return f"{n} new {noun if n == 1 else noun + 's'} for {wl.get('name') or 'your watchlist'}"
 
 
 # ── Slack ──

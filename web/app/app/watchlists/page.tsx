@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { ProBadge } from "../../../components/app/PlanLinks";
 import { ElectionAlerts } from "../../../components/app/ElectionAlerts";
+import { ReportAlerts } from "../../../components/app/ReportAlerts";
 import { UPCOMING_AFRICA } from "../../../lib/elections";
 import { usePlan } from "../../../lib/plan";
 import { RequestForm } from "../../../components/app/RequestForm";
@@ -76,19 +77,21 @@ export default function WatchlistsPage() {
   // The watchlist Markets > Portfolio keeps in step with its holdings, if one was made.
   const [portfolioWatchlist, setPortfolioWatchlist] = useState<string | null>(null);
   useEffect(() => { setPortfolioWatchlist(readAlertsLink()?.watchlistId ?? null); }, []);
-  const [tab, setTab] = useState<"watchlists" | "elections">("watchlists");
+  const [tab, setTab] = useState<"watchlists" | "elections" | "reports">("watchlists");
   const [formOpen, setFormOpen] = useState(false);
   // The tab follows the address (#elections), so links from the results pages open the right one.
-  const pick = (k: "watchlists" | "elections") => {
+  const pick = (k: "watchlists" | "elections" | "reports") => {
     setTab(k);
-    try { window.history.replaceState(null, "", k === "elections" ? "#elections" : window.location.pathname + window.location.search); } catch { /* ignore */ }
+    const hash = k === "elections" ? "#elections" : k === "reports" ? "#report-alerts" : null;
+    try { window.history.replaceState(null, "", hash ?? window.location.pathname + window.location.search); } catch { /* ignore */ }
   };
 
   useEffect(() => {
     const rows = readSaved();
     setSaved(rows);
     if (/^#(elections|election-alerts-title)$/.test(window.location.hash)) setTab("elections");
-    if (rows.length === 0 && !/^#elections/.test(window.location.hash)) setFormOpen(true);
+    if (/^#report-alerts$/.test(window.location.hash)) setTab("reports");
+    if (rows.length === 0 && !/^#(elections|report-alerts)/.test(window.location.hash)) setFormOpen(true);
     const params = new URLSearchParams(window.location.search);
     const followCountry = (params.get("country") || "").toUpperCase();
     if (/^[A-Z]{2}$/.test(followCountry)) {
@@ -187,11 +190,11 @@ export default function WatchlistsPage() {
     <Container className="max-w-5xl py-10 lg:py-14">
       <header className="mb-6">
         <h1 className="h2 text-[1.75rem] sm:text-[2rem]">Alerts</h1>
-        <p className="mt-2 text-[0.9375rem] text-[color:var(--muted)]">Hear about the companies, countries, portfolio holdings and elections you follow as it happens, by email or in your team&apos;s channel.</p>
+        <p className="mt-2 text-[0.9375rem] text-[color:var(--muted)]">Hear about the companies, countries, portfolio holdings, elections and research reports you follow as it happens, by email or in your team&apos;s channel.</p>
       </header>
 
       <div role="tablist" aria-label="Alert type" className="mb-8 flex gap-6 border-b hairline">
-        {([["watchlists", "Watchlists", saved.length], ["elections", "Elections", null]] as const).map(([k, label, n]) => (
+        {([["watchlists", "Watchlists", saved.length], ["elections", "Elections", null], ["reports", "Reports", null]] as const).map(([k, label, n]) => (
           <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => pick(k)}
                   className={`-mb-px border-b-2 pb-2.5 text-[0.9375rem] transition-colors ${
                     tab === k ? "border-[color:var(--text)] text-[color:var(--text)]" : "border-transparent text-[color:var(--muted)] hover:text-[color:var(--text)]"}`}>
@@ -324,6 +327,17 @@ export default function WatchlistsPage() {
               </div>
             </form>
           )}
+        </section>
+      )}
+
+      {tab === "reports" && (
+        <section aria-labelledby="report-alerts-title" id="report-alerts">
+          <h2 id="report-alerts-title" className="sr-only">Report alerts</h2>
+          <p className="max-w-2xl text-[0.875rem] text-[color:var(--muted)]">
+            Hear when a new research report is published, by email or in Slack, Teams, Discord or Google Chat. Reports come out when they are ready, with no fixed schedule.
+            Prefer a feed reader? <Link href="/reports" className="underline">Every topic has an RSS and JSON feed</Link>.
+          </p>
+          <ReportAlerts />
         </section>
       )}
 
