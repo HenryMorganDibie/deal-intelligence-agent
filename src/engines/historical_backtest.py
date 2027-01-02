@@ -304,12 +304,37 @@ def detect(src: Sources, company: str, ticker: str, as_of: date, sec_rows: list[
 
 # Raised when price outcomes are fetched differently, so finished companies get their prices filled again.
 # Version 2: the backtest machines had no Yahoo client, and every lookup was cached as "no prices".
-PRICES_VERSION = 2
+# Version 3: NGX and NSE price outcomes now read the daily closes stored in the database (see _stored_history).
+PRICES_VERSION = 3
+
+_HISTORY_LOADED = False
+
+
+def _stored_history() -> None:
+    """Once per process, use the daily NGX and NSE closes kept in the database as the price history. Quietly does
+    nothing where the database is not configured (a local run), so a replay never fails for lack of it."""
+    global _HISTORY_LOADED
+    if _HISTORY_LOADED:
+        return
+    _HISTORY_LOADED = True
+    from src import hosted_market as hm
+    from src.tools import african_prices as ap
+    if not hm._configured():
+        log.info("No database configured: NGX and NSE price outcomes use the exchanges' recent windows only.")
+        return
+
+    def fetch():
+        r = hm._rpc_sync("get_prices", {"p_since": "2024-01-01"}, 120)
+        r.raise_for_status()
+        return r.json()
+    counts = ap.use_stored_history(fetch)
+    log.info("Stored price history: %s", counts if counts else "not available")
 
 
 def _price_moves(symbol: str, iso: str) -> dict:
     """Cached price moves; a lookup that found no prices is not cached, so a later run tries again."""
     from src.engines.outcome_labeller import default_price_moves
+    _stored_history()
 
     def fetch():
         moves = default_price_moves(symbol, iso) or {}

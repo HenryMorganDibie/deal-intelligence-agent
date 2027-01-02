@@ -154,6 +154,33 @@ def load_snapshot() -> dict:
     return load_json(SNAPSHOT_PATH, dict)
 
 
+def merge_history(base: dict, stored: dict) -> dict:
+    """A new snapshot holding every close in `base` and in `stored`; a stored close wins on the same day."""
+    out: dict = {m: {s: dict(days) for s, days in series.items()} for m, series in (base or {}).items()}
+    for market, series in (stored or {}).items():
+        for sym, days in (series or {}).items():
+            out.setdefault(market, {}).setdefault(sym, {}).update(days or {})
+    return out
+
+
+def use_stored_history(fetch: Callable[[], Optional[dict]]) -> Optional[dict[str, int]]:
+    """Make the daily closes kept in the database (public.african_prices) the price history for outcomes.
+
+    `fetch` returns {"ngx": {"DANGCEM": {"2026-10-13": 1066.7}}, ...}, the shape get_prices gives. Without this a
+    replay that runs on a machine with no local snapshot sees only the exchange's last ~20 trading days, so an
+    older prediction has no price outcome. Returns {market: number of symbols}, or None (and changes nothing)
+    when the history could not be read, so a missing or failed read is never mistaken for an empty history."""
+    try:
+        stored = fetch()
+    except Exception as exc:  # noqa: BLE001 - any failure leaves the snapshot as it was
+        log.warning("Stored price history could not be read: %s", exc)
+        return None
+    if not isinstance(stored, dict) or not stored:
+        return None
+    set_snapshot(merge_history(load_snapshot(), stored))
+    return {m: len(series) for m, series in stored.items()}
+
+
 def snapshot_rows() -> list[dict]:
     """Today's NGX and NSE closes as rows, plus the NGX index's latest year."""
     rows: list[dict] = []
