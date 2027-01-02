@@ -195,7 +195,7 @@ export default async function MethodologyPage() {
               searches in every one of the 54 countries&apos; news editions and languages, every day. Each record has its type,
               parties, amount, stake, round, stage, sector and country, with every source linked. Amounts are as reported and
               converted to US dollars at the deal year&apos;s average official rate <Label kind="measured" />. Implied valuations
-              are amount ÷ stake. Reports of one transaction merge by company and month.
+              are amount ÷ stake. Reports of one transaction merge by company and month. The deals database covers Africa: US companies are covered by the signal engine, through SEC filings, and are not tracked as a deals market.
             </p>
             <p>
               Each record shows its own verification <Label kind="measured" />. Every source keeps its headline, sources are
