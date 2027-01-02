@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container, LogoMark } from "./primitives";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -24,6 +24,7 @@ export function SiteNav() {
   const signUpHref = "/account?mode=sign-up&next=%2Fdeals";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,8 +39,20 @@ export function SiteNav() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // A tap or click anywhere outside the header closes the phone menu. Taps inside it (the links, and the menu
+  // button, which toggles) are left alone.
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    return () => document.removeEventListener("pointerdown", onPointer);
+  }, [open]);
+
   return (
     <header
+      ref={headerRef}
       className={`print-hide fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || open ? "border-b hairline bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
