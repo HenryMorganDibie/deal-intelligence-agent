@@ -1,54 +1,74 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:44:34.748650+00:00",
+  "updated_at": "2027-01-02T04:10:57.072120+00:00",
   "current": {
-    "company": "ABC Bank",
-    "company_url": "/companies?name=ABC%20Bank",
-    "headline": "KDIC urges ABC Bank debtors not to default on loans",
-    "deal_type": "credit_risk",
+    "company": "Veritas Kapital Assurance",
+    "company_url": "/companies?name=Veritas%20Kapital%20Assurance",
+    "headline": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+    "deal_type": "leadership_change",
     "amount_usd": null,
-    "country": "KE",
-    "sector": "banking",
-    "announced": "2026-12-31",
-    "score": 63.6,
-    "independent_stories": 3,
+    "country": "NG",
+    "sector": "insurance",
+    "announced": "2027-01-01",
+    "score": 57.95,
+    "independent_stories": 1,
     "transaction_records": 0,
-    "related_events": 3,
+    "related_events": 1,
     "reasons": [
-      "Corporate signal: credit risk",
-      "Event rule confidence: 0.92",
-      "3 distinct source-linked corporate event(s) found in the period",
+      "Corporate signal: leadership change",
+      "Event rule confidence: 0.90",
+      "1 distinct source-linked corporate event(s) found in the period",
       "Selected from corporate-event monitoring, not the transaction headline feed"
     ],
     "sources": [
       {
-        "publisher": "The Standard",
-        "title": "KDIC urges ABC Bank debtors not to default on loans",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMmdJNXZibEhmVHNyUjlxYTFIcmhlUURaNEhTZ2syQ1dOX3dRbU13MnFzcTlUNVc2blNMeHFWZ1Bjd0UyY2hOWjNIUzFITWZ4WnN1NWswX3JPWnFoT2JxMEpjSFduaVBxcUhzTHNXbnEySTF0YlEyeUtYelZFMUhWQy16cU92NkdqeU9lbzJWRVJwYnFnSXBXdThTcmxWUWVIXzVhUGZOVG1iN1lQbTVScA?oc=5",
-        "date": "2026-12-31",
-        "kind": "corporate_event"
-      },
-      {
-        "publisher": "Sacco Review",
-        "title": "ABC Bank depositors promised protection under receivership",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
-        "date": "2026-12-27",
-        "kind": "corporate_event"
-      },
-      {
-        "publisher": "Facebook",
-        "title": "𝐀𝐁𝐂 𝐁𝐚𝐧𝐤 𝐫𝐞𝐜𝐞𝐢𝐯𝐞𝐫𝐬𝐡𝐢𝐩 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐦𝐞𝐚𝐧 𝐩𝐞𝐫𝐦𝐚𝐧𝐞𝐧𝐭 𝐜𝐥𝐨𝐬𝐮𝐫𝐞: 𝐈𝐧𝐬𝐮𝐫𝐚𝐧𝐜𝐞 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐢𝐨𝐧 The Kenya Deposit Insurance Corporation (KDIC) has assured customers of...",
-        "url": "https://news.google.com/rss/articles/CBMipwlBVV95cUxQRGdfUzZENHpPc0U5R2llR0liTTFBUXVYOXAwZDR6eTEzLUc5NWFsekpqVHFpS0doaXFWaGYwbEpES1VUOW1nZllwLXppc2RCSFl2VEUySm5Fc0ZpbVBrWXU5Wl96NnhBazM1c19GLWFhM3g5SlBUcGthVHNORWo0dXJkcVdIZ255SzZHMHFHbmhSOGY5aEU2LXZIT1V5cnljX2RzZTktMy1tMEFoZGFvdWN1UkFHaVlKRlNuZ3I3OHhCZnRnQ05abGtlLTBZYUxnLWdBcGtqUW5mTW80QXJQalotQXk1X0FPVXZhSkwycm16OU1LeklFb2g5Z3FqTmlCc2JEZTBiSllvQmZjeThDRy1Hc2lNRzAyM1pRSHdlVWlrbUJWRWVMVDhld3E5eXYwbmZxaS1tOVlBQVJ1aWlkM3JHaXQwdjF0WXphRGdqbmtaU3RBS0padzhUdk5HTnhqbGNJa3VFcGtvYnQ3bnlISENRbmFZMVYxNVRqeDlpOXRKRzRXclN1eUdGcmlqRng0a0Jjb3QzMVdIblBBLVlrbnltRUI2NXFXQnNDMmthMmtWbFd0dWU1aktiWTJUVHh3ajBaQkhaQ3NPR1RYNHJzTG9DcTB1ZEtqeVpFWXBBVWdaUlAzWGdaQ0pxbldiQ3pUejB4dG1GZXBESnJyOXFHa0xVbmcycjh6SFJ4ZlRxV2xmdVgzWkc3WkJJTGZ1YnJ5T3BpLXNFVWRvdzNuTGdWQ0JZUlZkZDQ0anhfd3NMVHIzTTFiR3FxWHI1R1k4ZHBTaEh2V1FqdHktYjR5eUU5cHU5NXcydWdiQWZjZmQyX1pFVHk1TW1uc24zczNyajNDSmhyeVhpdEEyUVVubWdTWWpTblB3X1dTWlpRS1ZVU01hNUZaSVgxd1FmMXRhOTdkQ0NRQkl0N1BtV2VMeVVpR2t5YjlrZ21hRU5WdGFRS1V6MmdPY3JCd1pRUnAtcnRpMjR6WUpvRnNQdUVPZXFQdGZuV3Zaa2xmWEVEcENxUXNhYms2V3VwNG5tUmRvaTZkdmNtRWJVNzNjeGozaXRvNHVHMmJJVVRHa1ZuN3B1SWVoTHhWdkgzY3JOU1FoMS0tTjloWHJkekQzOXRzMkdyZTU4MnQ5ZEVkQnRtZkpFbGdGV3Q0aTJfTlR1UExKaVFMT211eFpzRFVfQlo1RzVuLWYwMW4zSi05Q3h2NWxMZDk0aENRYk5tOEIxVmI3bVgxZTJUeFgxcmp6Z3lHUWkwZnRVamhaZHhPX0dkcV9rcExja01jVGFSWDdESDJwZ1dxRmRUMWp6T3dQWE8zcFlxa09tanNMT0ZfdWQxcDF1Tl9wUjBUMkN0THJ6SkFzaWEyTUxwOVh6ZU9INmtsSHJhX3EtQk1hd0xKMnRTcnhQaDNFdTlDaFBQWXF0ZEp6U21xN3NxUmswZ0FSTUNLR1JJU2xVZzBEdEIzc2FkZXhmcVhRTUgzTHpyUmJQVzJsaWJmTzRGMkhZX0JmMnpHSzl1TjY1MS1TcGtEaHlvSWFEelNpd0JwU1VCQVRjT1F5dWt1VGs3SFZPVU1GcUw4S2Q0UXo0ZzBhMUU?oc=5",
-        "date": "2026-12-30",
+        "publisher": "Nairametrics",
+        "title": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+        "url": "https://nairametrics.com/2027/01/01/veritas-kapital-assurance-executive-director-sunkanmi-adekeye-resigns/",
+        "date": "2027-01-01",
         "kind": "corporate_event"
       }
     ],
     "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-    "period_start": "2026-12-25",
-    "period_end": "2026-12-31",
-    "selected_at": "2027-01-01T23:44:34.744325+00:00",
+    "period_start": "2026-12-26",
+    "period_end": "2027-01-01",
+    "selected_at": "2027-01-02T04:10:57.067125+00:00",
     "selection_version": 6,
     "companies": [
+      {
+        "company": "Veritas Kapital Assurance",
+        "company_url": "/companies?name=Veritas%20Kapital%20Assurance",
+        "headline": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+        "deal_type": "leadership_change",
+        "amount_usd": null,
+        "country": "NG",
+        "sector": "insurance",
+        "announced": "2027-01-01",
+        "score": 57.95,
+        "independent_stories": 1,
+        "transaction_records": 0,
+        "related_events": 1,
+        "reasons": [
+          "Corporate signal: leadership change",
+          "Event rule confidence: 0.90",
+          "1 distinct source-linked corporate event(s) found in the period",
+          "Selected from corporate-event monitoring, not the transaction headline feed"
+        ],
+        "sources": [
+          {
+            "publisher": "Nairametrics",
+            "title": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+            "url": "https://nairametrics.com/2027/01/01/veritas-kapital-assurance-executive-director-sunkanmi-adekeye-resigns/",
+            "date": "2027-01-01",
+            "kind": "corporate_event"
+          }
+        ],
+        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+        "period_start": "2026-12-26",
+        "period_end": "2027-01-01",
+        "selected_at": "2027-01-02T04:10:57.067125+00:00",
+        "selection_version": 6
+      },
       {
         "company": "ABC Bank",
         "company_url": "/companies?name=ABC%20Bank",
@@ -58,7 +78,7 @@
         "country": "KE",
         "sector": "banking",
         "announced": "2026-12-31",
-        "score": 63.6,
+        "score": 62.17,
         "independent_stories": 3,
         "transaction_records": 0,
         "related_events": 3,
@@ -92,9 +112,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-25",
-        "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T23:44:34.744325+00:00",
+        "period_start": "2026-12-26",
+        "period_end": "2027-01-01",
+        "selected_at": "2027-01-02T04:10:57.067125+00:00",
         "selection_version": 6
       },
       {
@@ -106,7 +126,7 @@
         "country": "NG",
         "sector": "manufacturing",
         "announced": "2026-12-31",
-        "score": 57.2,
+        "score": 55.77,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -126,9 +146,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-25",
-        "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T23:44:34.744325+00:00",
+        "period_start": "2026-12-26",
+        "period_end": "2027-01-01",
+        "selected_at": "2027-01-02T04:10:57.067125+00:00",
         "selection_version": 6
       },
       {
@@ -140,7 +160,7 @@
         "country": "MA",
         "sector": "manufacturing",
         "announced": "2026-12-31",
-        "score": 47.6,
+        "score": 46.17,
         "independent_stories": 1,
         "transaction_records": 0,
         "related_events": 1,
@@ -160,9 +180,9 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-25",
-        "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T23:44:34.744325+00:00",
+        "period_start": "2026-12-26",
+        "period_end": "2027-01-01",
+        "selected_at": "2027-01-02T04:10:57.067125+00:00",
         "selection_version": 6
       },
       {
@@ -174,7 +194,7 @@
         "country": "ZA",
         "sector": null,
         "announced": "2026-12-30",
-        "score": 60.77,
+        "score": 59.34,
         "independent_stories": 2,
         "transaction_records": 0,
         "related_events": 2,
@@ -201,50 +221,25 @@
           }
         ],
         "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-25",
-        "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T23:44:34.744325+00:00",
-        "selection_version": 6
-      },
-      {
-        "company": "Lifezone Metals",
-        "company_url": "/companies?name=Lifezone%20Metals",
-        "headline": "Lifezone Metals signs exclusive agreement with Lygend for proposed US$831 million Kabanga stake sale",
-        "deal_type": "insider_activity",
-        "amount_usd": null,
-        "country": "TZ",
-        "sector": "mining",
-        "announced": "2026-12-30",
-        "score": 50.07,
-        "independent_stories": 1,
-        "transaction_records": 0,
-        "related_events": 1,
-        "reasons": [
-          "Corporate signal: insider activity",
-          "Event rule confidence: 0.85",
-          "1 distinct source-linked corporate event(s) found in the period",
-          "Selected from corporate-event monitoring, not the transaction headline feed"
-        ],
-        "sources": [
-          {
-            "publisher": "JournalArta",
-            "title": "Lifezone Metals signs exclusive agreement with Lygend for proposed US$831 million Kabanga stake sale",
-            "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbE11M1RpUU9BTHBUT1owODBKWnF4QkRFdVY1U2dpQ3ZZUE0xWEwyeFZhVFZvYVF3eVFvZzJ2MHVobEpuOGlxaU1Oc1hvUDZUbGpkRVVwQjBKempBSUh0QjlQVVF3U2NiR1ZvOGl1bXF1czVaUGVTTFI0VU5FX1MybWhZMlFsd2JQN013cDg4VEh0X2ZuVW9nQ3JfN1k2ZlVyWk1hX1l2VGVuQy1JZ3RqODNpa05TTmFmTk8yY09hN0JKTHFHbFl2MlRSbjJWdnlhOXp1YQ?oc=5",
-            "date": "2026-12-30",
-            "kind": "corporate_event"
-          }
-        ],
-        "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
-        "period_start": "2026-12-25",
-        "period_end": "2026-12-31",
-        "selected_at": "2027-01-01T23:44:34.744325+00:00",
+        "period_start": "2026-12-26",
+        "period_end": "2027-01-01",
+        "selected_at": "2027-01-02T04:10:57.067125+00:00",
         "selection_version": 6
       }
     ],
     "runner_ups": [
       {
+        "company": "Lifezone Metals",
+        "score": 48.64,
+        "reasons": [
+          "Corporate signal: insider activity",
+          "Event rule confidence: 0.85",
+          "1 distinct source-linked corporate event(s) found in the period"
+        ]
+      },
+      {
         "company": "Maroc Telecom",
-        "score": 50.14,
+        "score": 48.71,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.90",
@@ -253,19 +248,10 @@
       },
       {
         "company": "Caledonia",
-        "score": 50.14,
+        "score": 48.71,
         "reasons": [
           "Corporate signal: leadership change",
           "Event rule confidence: 0.90",
-          "1 distinct source-linked corporate event(s) found in the period"
-        ]
-      },
-      {
-        "company": "Sonatel",
-        "score": 49.61,
-        "reasons": [
-          "Corporate signal: regulatory action",
-          "Event rule confidence: 0.93",
           "1 distinct source-linked corporate event(s) found in the period"
         ]
       }
@@ -15602,6 +15588,262 @@
           "reasons": [
             "Corporate signal: regulatory action",
             "Event rule confidence: 0.93",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Veritas Kapital Assurance",
+      "company_url": "/companies?name=Veritas%20Kapital%20Assurance",
+      "headline": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+      "deal_type": "leadership_change",
+      "amount_usd": null,
+      "country": "NG",
+      "sector": "insurance",
+      "announced": "2027-01-01",
+      "score": 57.95,
+      "independent_stories": 1,
+      "transaction_records": 0,
+      "related_events": 1,
+      "reasons": [
+        "Corporate signal: leadership change",
+        "Event rule confidence: 0.90",
+        "1 distinct source-linked corporate event(s) found in the period",
+        "Selected from corporate-event monitoring, not the transaction headline feed"
+      ],
+      "sources": [
+        {
+          "publisher": "Nairametrics",
+          "title": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+          "url": "https://nairametrics.com/2027/01/01/veritas-kapital-assurance-executive-director-sunkanmi-adekeye-resigns/",
+          "date": "2027-01-01",
+          "kind": "corporate_event"
+        }
+      ],
+      "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+      "period_start": "2026-12-26",
+      "period_end": "2027-01-01",
+      "selected_at": "2027-01-02T04:10:57.067125+00:00",
+      "selection_version": 6,
+      "companies": [
+        {
+          "company": "Veritas Kapital Assurance",
+          "company_url": "/companies?name=Veritas%20Kapital%20Assurance",
+          "headline": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "insurance",
+          "announced": "2027-01-01",
+          "score": 57.95,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Nairametrics",
+              "title": "Veritas Kapital Assurance Executive Director Sunkanmi Adekeye resigns",
+              "url": "https://nairametrics.com/2027/01/01/veritas-kapital-assurance-executive-director-sunkanmi-adekeye-resigns/",
+              "date": "2027-01-01",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-26",
+          "period_end": "2027-01-01",
+          "selected_at": "2027-01-02T04:10:57.067125+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "ABC Bank",
+          "company_url": "/companies?name=ABC%20Bank",
+          "headline": "KDIC urges ABC Bank debtors not to default on loans",
+          "deal_type": "credit_risk",
+          "amount_usd": null,
+          "country": "KE",
+          "sector": "banking",
+          "announced": "2026-12-31",
+          "score": 62.17,
+          "independent_stories": 3,
+          "transaction_records": 0,
+          "related_events": 3,
+          "reasons": [
+            "Corporate signal: credit risk",
+            "Event rule confidence: 0.92",
+            "3 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "The Standard",
+              "title": "KDIC urges ABC Bank debtors not to default on loans",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMmdJNXZibEhmVHNyUjlxYTFIcmhlUURaNEhTZ2syQ1dOX3dRbU13MnFzcTlUNVc2blNMeHFWZ1Bjd0UyY2hOWjNIUzFITWZ4WnN1NWswX3JPWnFoT2JxMEpjSFduaVBxcUhzTHNXbnEySTF0YlEyeUtYelZFMUhWQy16cU92NkdqeU9lbzJWRVJwYnFnSXBXdThTcmxWUWVIXzVhUGZOVG1iN1lQbTVScA?oc=5",
+              "date": "2026-12-31",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Sacco Review",
+              "title": "ABC Bank depositors promised protection under receivership",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWVhaV3ZkdUppSTNwT19tUzNGTnp4UDJCcGc4VFlRRWxOYkRGemdCQ3Jmc3pzWENZU2J6SjMwSmpZZEl5TGdEYnFXZ0ZXbGFWZzhFUmRFSkhvSHRiS3B4NkNPUmdBMWhVVTJ4Tl9qZzRsWWFOdUFMUlJjcHgyaUM2QnZJc1QwcF9seU1NQkln?oc=5",
+              "date": "2026-12-27",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "Facebook",
+              "title": "𝐀𝐁𝐂 𝐁𝐚𝐧𝐤 𝐫𝐞𝐜𝐞𝐢𝐯𝐞𝐫𝐬𝐡𝐢𝐩 𝐝𝐨𝐞𝐬 𝐧𝐨𝐭 𝐦𝐞𝐚𝐧 𝐩𝐞𝐫𝐦𝐚𝐧𝐞𝐧𝐭 𝐜𝐥𝐨𝐬𝐮𝐫𝐞: 𝐈𝐧𝐬𝐮𝐫𝐚𝐧𝐜𝐞 𝐂𝐨𝐫𝐩𝐨𝐫𝐚𝐭𝐢𝐨𝐧 The Kenya Deposit Insurance Corporation (KDIC) has assured customers of...",
+              "url": "https://news.google.com/rss/articles/CBMipwlBVV95cUxQRGdfUzZENHpPc0U5R2llR0liTTFBUXVYOXAwZDR6eTEzLUc5NWFsekpqVHFpS0doaXFWaGYwbEpES1VUOW1nZllwLXppc2RCSFl2VEUySm5Fc0ZpbVBrWXU5Wl96NnhBazM1c19GLWFhM3g5SlBUcGthVHNORWo0dXJkcVdIZ255SzZHMHFHbmhSOGY5aEU2LXZIT1V5cnljX2RzZTktMy1tMEFoZGFvdWN1UkFHaVlKRlNuZ3I3OHhCZnRnQ05abGtlLTBZYUxnLWdBcGtqUW5mTW80QXJQalotQXk1X0FPVXZhSkwycm16OU1LeklFb2g5Z3FqTmlCc2JEZTBiSllvQmZjeThDRy1Hc2lNRzAyM1pRSHdlVWlrbUJWRWVMVDhld3E5eXYwbmZxaS1tOVlBQVJ1aWlkM3JHaXQwdjF0WXphRGdqbmtaU3RBS0padzhUdk5HTnhqbGNJa3VFcGtvYnQ3bnlISENRbmFZMVYxNVRqeDlpOXRKRzRXclN1eUdGcmlqRng0a0Jjb3QzMVdIblBBLVlrbnltRUI2NXFXQnNDMmthMmtWbFd0dWU1aktiWTJUVHh3ajBaQkhaQ3NPR1RYNHJzTG9DcTB1ZEtqeVpFWXBBVWdaUlAzWGdaQ0pxbldiQ3pUejB4dG1GZXBESnJyOXFHa0xVbmcycjh6SFJ4ZlRxV2xmdVgzWkc3WkJJTGZ1YnJ5T3BpLXNFVWRvdzNuTGdWQ0JZUlZkZDQ0anhfd3NMVHIzTTFiR3FxWHI1R1k4ZHBTaEh2V1FqdHktYjR5eUU5cHU5NXcydWdiQWZjZmQyX1pFVHk1TW1uc24zczNyajNDSmhyeVhpdEEyUVVubWdTWWpTblB3X1dTWlpRS1ZVU01hNUZaSVgxd1FmMXRhOTdkQ0NRQkl0N1BtV2VMeVVpR2t5YjlrZ21hRU5WdGFRS1V6MmdPY3JCd1pRUnAtcnRpMjR6WUpvRnNQdUVPZXFQdGZuV3Zaa2xmWEVEcENxUXNhYms2V3VwNG5tUmRvaTZkdmNtRWJVNzNjeGozaXRvNHVHMmJJVVRHa1ZuN3B1SWVoTHhWdkgzY3JOU1FoMS0tTjloWHJkekQzOXRzMkdyZTU4MnQ5ZEVkQnRtZkpFbGdGV3Q0aTJfTlR1UExKaVFMT211eFpzRFVfQlo1RzVuLWYwMW4zSi05Q3h2NWxMZDk0aENRYk5tOEIxVmI3bVgxZTJUeFgxcmp6Z3lHUWkwZnRVamhaZHhPX0dkcV9rcExja01jVGFSWDdESDJwZ1dxRmRUMWp6T3dQWE8zcFlxa09tanNMT0ZfdWQxcDF1Tl9wUjBUMkN0THJ6SkFzaWEyTUxwOVh6ZU9INmtsSHJhX3EtQk1hd0xKMnRTcnhQaDNFdTlDaFBQWXF0ZEp6U21xN3NxUmswZ0FSTUNLR1JJU2xVZzBEdEIzc2FkZXhmcVhRTUgzTHpyUmJQVzJsaWJmTzRGMkhZX0JmMnpHSzl1TjY1MS1TcGtEaHlvSWFEelNpd0JwU1VCQVRjT1F5dWt1VGs3SFZPVU1GcUw4S2Q0UXo0ZzBhMUU?oc=5",
+              "date": "2026-12-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-26",
+          "period_end": "2027-01-01",
+          "selected_at": "2027-01-02T04:10:57.067125+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Seplat",
+          "company_url": "/companies?name=Seplat",
+          "headline": "Elumelu to take over as Seplat chairman as ex-chair retires",
+          "deal_type": "leadership_change",
+          "amount_usd": null,
+          "country": "NG",
+          "sector": "manufacturing",
+          "announced": "2026-12-31",
+          "score": 55.77,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "Punch Nigeria",
+              "title": "Elumelu to take over as Seplat chairman as ex-chair retires",
+              "url": "https://punchng.com/elumelu-to-take-over-as-seplat-chairman-as-ex-chair-retires/?utm_source=rss.punchng.com&utm_medium=web",
+              "date": "2026-12-31",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-26",
+          "period_end": "2027-01-01",
+          "selected_at": "2027-01-02T04:10:57.067125+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Aradei Capital",
+          "company_url": "/companies?name=Aradei%20Capital",
+          "headline": "Aradei Capital : Émission obligataire garantie par placement privé de 650 MDH",
+          "deal_type": "debt_restructuring",
+          "amount_usd": null,
+          "country": "MA",
+          "sector": "manufacturing",
+          "announced": "2026-12-31",
+          "score": 46.17,
+          "independent_stories": 1,
+          "transaction_records": 0,
+          "related_events": 1,
+          "reasons": [
+            "Corporate signal: debt restructuring",
+            "Event rule confidence: 0.72",
+            "1 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "La Vie éco",
+              "title": "Aradei Capital : Émission obligataire garantie par placement privé de 650 MDH",
+              "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNmRaM2E4Q2djOTZPeGxnLUdLbmZEbEx5VHVaUWItRllTcFY1ejBRZ05tVzZVb3d3R3ZtM3gwdjZQZHByWHN3NElScWVKYm5xNUc5Wk1reEQ1d1lYUTRYMnAyQXpNYV9zSkdlQUM4LVozaXh4UDlDMHJ2TUVMVDJCZVd5eW5QWVVfZ0NHelVLUUhYOXdHR0ozdmd1ZVc3VEVFS25QSXVUNllac1dC?oc=5",
+              "date": "2026-12-31",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-26",
+          "period_end": "2027-01-01",
+          "selected_at": "2027-01-02T04:10:57.067125+00:00",
+          "selection_version": 6
+        },
+        {
+          "company": "Tongaat Hulett",
+          "company_url": "/companies?name=Tongaat%20Hulett",
+          "headline": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+          "deal_type": "distressed_asset",
+          "amount_usd": null,
+          "country": "ZA",
+          "sector": null,
+          "announced": "2026-12-30",
+          "score": 59.34,
+          "independent_stories": 2,
+          "transaction_records": 0,
+          "related_events": 2,
+          "reasons": [
+            "Corporate signal: distressed asset",
+            "Event rule confidence: 0.90",
+            "2 distinct source-linked corporate event(s) found in the period",
+            "Selected from corporate-event monitoring, not the transaction headline feed"
+          ],
+          "sources": [
+            {
+              "publisher": "IOL",
+              "title": "Tongaat Hulett remains in business rescue as funding uncertainty persists",
+              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNeC1SSTFEeEFSTVc2NmZxV2xUNk92dU9Ib0Z0RnptVUJPRGR6VGdIVXpta1JyRHk1T2FSTENzM3ZVckZQdV81S1NZRWgwQXZsUFppOXRWQWZFTXhIVUs1UFJaUlpab2IzRFVtSHhnUzB6Q3JfV01XWVdkdHBKWkdnREJTdnlhVXc5ci10MkFQTTJTVkRpYnhFNjFUVFp4QTQ1Ul81ZndVQTlBZVl2akVReHBscEg3NV90cmc?oc=5",
+              "date": "2026-12-30",
+              "kind": "corporate_event"
+            },
+            {
+              "publisher": "dailynews.co.za",
+              "title": "Vision Group's Robert Gumede plans to revive Tongaat Hulett after liquidation averted",
+              "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUDZ3RTBxeGFwUUdZM2RNMDYyaE5QcHRYTkV1WXlhNGNFX2RxcHJ4OXpldm4zR2gyeHBYWjBFa285WG5Gem1PRTNRTTJFdkhUR2FvSFRRX0tvX2N4QmN2eldKLTRYV0FSeWI0OVY1dGs5OWdHSlQzaUtOenRocWwzWjdKMGh3cTNEd3N4TGxVNHZURThPRlhCMmNaZkJYWDY0OVA4Z2VBNzlhOVlnWVZIWEFMbllnQVppUkV4SVViVkhPSnBWN09vTkJBME8yUQ?oc=5",
+              "date": "2026-12-30",
+              "kind": "corporate_event"
+            }
+          ],
+          "method": "Deterministic ranking of dated, source-linked non-transaction corporate events. M&A signals and headlines substantially duplicating the deal feed are excluded. The score is an editorial ranking aid, not a probability or investment recommendation.",
+          "period_start": "2026-12-26",
+          "period_end": "2027-01-01",
+          "selected_at": "2027-01-02T04:10:57.067125+00:00",
+          "selection_version": 6
+        }
+      ],
+      "runner_ups": [
+        {
+          "company": "Lifezone Metals",
+          "score": 48.64,
+          "reasons": [
+            "Corporate signal: insider activity",
+            "Event rule confidence: 0.85",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Maroc Telecom",
+          "score": 48.71,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
+            "1 distinct source-linked corporate event(s) found in the period"
+          ]
+        },
+        {
+          "company": "Caledonia",
+          "score": 48.71,
+          "reasons": [
+            "Corporate signal: leadership change",
+            "Event rule confidence: 0.90",
             "1 distinct source-linked corporate event(s) found in the period"
           ]
         }
