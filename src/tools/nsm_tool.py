@@ -149,3 +149,36 @@ def fetch(company: str, since: date, until: date, lei: Optional[str] = None,
     out = [r for r in rows if is_about(r, names, leis)]
     out.sort(key=lambda r: (r["date"], r["disclosure_id"]))
     return out
+
+
+REQUIRED_FIELDS = ("publication_date", "type", "headline", "company", "disclosure_id")
+CANARY_COMPANY = "Vodafone Group"
+
+
+def check(client: Optional[httpx.Client] = None, today: Optional[date] = None) -> tuple[bool, str]:
+    """Is the NSM read path still as this module expects? Runs one small search for a company that announces
+    every few days and checks the answer for results carrying every field the reader uses. Returns (ok, why).
+    A changed address, a refusal or a renamed field is reported here in plain words, before any replay depends on it."""
+    from datetime import timedelta
+    today = today or date.today()
+    own = client or httpx.Client(follow_redirects=True)
+    try:
+        data = _post(own, build_query(CANARY_COMPANY, today - timedelta(days=90), today, size=5))
+    except NsmUnavailable as exc:
+        return False, str(exc)
+    finally:
+        if client is None:
+            own.close()
+    hits = data["hits"]["hits"]
+    if not hits:
+        return False, f"The NSM returned no announcements for '{CANARY_COMPANY}' in the last 90 days; the search may have changed."
+    missing = [f for f in REQUIRED_FIELDS if f not in (hits[0].get("_source") or {})]
+    if missing:
+        return False, f"The NSM no longer returns these fields: {', '.join(missing)}."
+    return True, f"NSM read path as expected ({len(hits)} announcements sampled)."
+
+
+if __name__ == "__main__":      # python -m src.tools.nsm_tool : exit status 1 when the read path has changed
+    ok, why = check()
+    print(("OK: " if ok else "CHANGED: ") + why)
+    raise SystemExit(0 if ok else 1)

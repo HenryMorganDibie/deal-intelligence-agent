@@ -64,3 +64,34 @@ def test_add_uk_keeps_existing_rows_and_is_idempotent(tmp_path):
         out = list(csv.DictReader(f))
     assert out[:2] == existing and out[2]["ticker"] == "BT-A.L"
     assert bu.load(path)[2] == ("BT Group", "BT-A.L", None)
+
+
+@pytest.mark.parametrize("listed,yahoo,ok", [
+    ("Vodafone Group", "Vodafone Group Public Limited Company", True),
+    ("WHSmith", "WH Smith PLC", True),
+    ("Wetherspoons", "J D Wetherspoon plc", True),
+    ("BP", "BP p.l.c.", True),
+    ("Airtel Mobile Commerce", "Airtel Mobile Commerce N.V.", True),
+    ("Barclays", "Lloyds Banking Group plc", False),
+    ("Aberdeen Group", "Aviva plc", False),
+])
+def test_a_ticker_named_as_a_different_company_is_caught(listed, yahoo, ok):
+    assert bu.names_agree(listed, yahoo, None) is ok
+
+
+def test_unverified_rows_are_flagged_and_left_out_of_the_file(tmp_path, monkeypatch):
+    rows = [{"company": "Barclays", "ticker": "BARC.L", "cik": "", "market": "uk", "exchange": "LSE", "source": "s",
+             "public_float_usd": "", "sector": ""},
+            {"company": "BT Group", "ticker": "BT-A.L", "cik": "", "market": "uk", "exchange": "LSE", "source": "s",
+             "public_float_usd": "", "sector": ""},
+            {"company": "Unknown Co", "ticker": "UNK.L", "cik": "", "market": "uk", "exchange": "LSE", "source": "s",
+             "public_float_usd": "", "sector": ""}]
+    quotes = {"BARC.L": {"longName": "Lloyds Banking Group plc"}, "BT-A.L": {"longName": "BT Group plc"}}
+    monkeypatch.setattr("src.engines.yahoo.quotes", lambda syms: quotes)
+    assert [r["ticker"] for r in bu.unverified_uk(rows)] == ["BARC.L"]      # no Yahoo name: not flagged
+    path = tmp_path / "u.csv"
+    with path.open("w", newline="") as f:
+        csv.DictWriter(f, fieldnames=bu.COLUMNS).writeheader()
+    assert bu.add_uk(path, rows) == (2, 2)
+    with path.open(newline="") as f:
+        assert [r["ticker"] for r in csv.DictReader(f)] == ["BT-A.L", "UNK.L"]

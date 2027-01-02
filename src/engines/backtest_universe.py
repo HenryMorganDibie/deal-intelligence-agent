@@ -185,9 +185,48 @@ def uk_companies(client: httpx.Client) -> list[dict]:
     return rows
 
 
-def add_uk(path: Optional[Path] = None, rows: Optional[list[dict]] = None) -> tuple[int, int]:
+_NAME_FILLER = {"group", "holdings", "holding", "the", "of", "and", "plc", "ord", "ltd", "limited", "company", "co",
+                "corporation", "corp", "inc", "international", "global", "trust", "investment", "investments", "fund",
+                "capital", "uk", "nv", "sa", "ag", "se"}
+
+
+def _name_words(name: str) -> list[str]:
+    return [w for w in re.sub(r"[^a-z0-9 ]+", " ", (name or "").lower()).split() if w not in _NAME_FILLER]
+
+
+def names_agree(listed: str, *yahoo_names: Optional[str]) -> bool:
+    """True when Yahoo's name for a ticker shares the listed company's first distinctive word, so a ticker that
+    Wikipedia (or anyone) mapped to the wrong company is caught. A name with no distinctive word cannot be
+    checked and is accepted."""
+    mine = _name_words(listed)
+    if not mine:
+        return True
+    theirs = [w for n in yahoo_names for w in _name_words(n or "")]
+    joined_theirs, joined_mine = "".join(theirs), "".join(mine)
+    if joined_mine and (joined_mine in joined_theirs or (joined_theirs and joined_theirs in joined_mine)):
+        return True                                   # 'WHSmith' and 'WH Smith'
+    return any(len(w) >= 3 and (w in theirs or w.rstrip("s") in joined_theirs) for w in mine)   # 'Wetherspoons'/'Wetherspoon'
+
+
+def unverified_uk(rows: list[dict], quotes=None) -> list[dict]:
+    """The UK rows whose ticker Yahoo names as a different company. Rows Yahoo has no name for are not flagged."""
+    if quotes is None:
+        from src.engines import yahoo
+        quotes = yahoo.quotes
+    q = quotes([r["ticker"] for r in rows])
+    bad = []
+    for r in rows:
+        v = q.get(r["ticker"]) or {}
+        names = (v.get("longName"), v.get("shortName"))
+        if any(names) and not names_agree(r["company"], *names):
+            bad.append({**r, "yahoo_name": v.get("longName") or v.get("shortName")})
+    return bad
+
+
+def add_uk(path: Optional[Path] = None, rows: Optional[list[dict]] = None, verify: bool = True) -> tuple[int, int]:
     """Add the UK names to the committed universe file, leaving every other row untouched. Idempotent: a company
-    already in the file, by ticker or by name, is skipped. Returns (added, total)."""
+    already in the file, by ticker or by name, is skipped. Each new ticker is checked against Yahoo's name for
+    it, and a mismatch is left out and logged. Returns (added, total)."""
     p = path or UNIVERSE_PATH
     with p.open(newline="") as f:
         existing = list(csv.DictReader(f))
@@ -196,9 +235,15 @@ def add_uk(path: Optional[Path] = None, rows: Optional[list[dict]] = None) -> tu
             rows = uk_companies(c)
     seen = {r["ticker"] for r in existing}
     names = {r["company"].lower() for r in existing}
+    skip = set()
+    if verify:
+        fresh = [r for r in rows if r["ticker"] not in seen and r["company"].lower() not in names]
+        for r in unverified_uk(fresh):
+            log.warning("UK ticker %s is %s on Yahoo, not %s: left out", r["ticker"], r["yahoo_name"], r["company"])
+            skip.add(r["ticker"])
     added = []
     for r in rows:
-        if r["ticker"] in seen or r["company"].lower() in names:
+        if r["ticker"] in seen or r["company"].lower() in names or r["ticker"] in skip:
             continue
         seen.add(r["ticker"])
         names.add(r["company"].lower())

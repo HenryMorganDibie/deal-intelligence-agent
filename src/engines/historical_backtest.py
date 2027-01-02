@@ -110,6 +110,8 @@ def _cached(key: str, fetch: Callable[[], Any]) -> Any:
 # ── Sources ───────────────────────────────────────────────────────────────────
 
 class Sources:
+    _nsm_checked = False
+
     def __init__(self) -> None:
         self.http = httpx.Client(timeout=30, follow_redirects=True, headers={
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
@@ -186,6 +188,11 @@ class Sources:
         """The company's announcements in the FCA National Storage Mechanism. A period that cannot be read
         completely raises, so it is neither cached nor used and the company is retried."""
         from src.tools import nsm_tool
+        if not Sources._nsm_checked:                  # once per process: name a changed NSM plainly, before any company depends on it
+            ok, why = nsm_tool.check(self.http)
+            if not ok:
+                raise nsm_tool.NsmUnavailable(f"NSM canary failed: {why}")
+            Sources._nsm_checked = True
         return _cached(f"nsm:{company}:{since}:{until}",
                        lambda: nsm_tool.fetch(company, since, until, client=self.http)) or []
 

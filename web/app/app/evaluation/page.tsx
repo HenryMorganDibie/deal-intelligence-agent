@@ -7,7 +7,7 @@ import { ApiError } from "../../../lib/api";
 import { apiUrl, get } from "../../../lib/market";
 
 type CI = { value: number; low: number | null; high: number | null; k?: number; n: number; median?: number } | null;
-type Market = "all" | "us" | "africa";
+type Market = "all" | "us" | "africa" | "uk";
 
 type TypeRow = {
   predictions: number;
@@ -30,8 +30,8 @@ type SignalReport = {
     start: string;
     end: string;
     as_of_dates: number;
-    companies: { us: number; africa: number };
-    company_months: { us: number; africa: number };
+    companies: { us: number; africa: number; uk?: number };
+    company_months: { us: number; africa: number; uk?: number };
     lookback_days: number;
     horizon_days: number;
     reproduce: string;
@@ -299,14 +299,16 @@ function nextRefresh(): string {
 
 /** How current each part of the page is, and when it next changes. */
 function Freshness({ r, live }: { r: SignalReport; live: number }) {
-  const total = r.design.companies.us + r.design.companies.africa;
+  const uk = r.design.companies.uk ?? 0;
+  const total = r.design.companies.us + r.design.companies.africa + uk;
   return (
     <div className="mb-6 grid gap-3 text-[0.8125rem] sm:grid-cols-3">
       <div className="panel p-4">
         <p className="eyebrow">Signal backtest</p>
         <p className="mt-1.5 leading-relaxed">
           {r.generated_at ? <>Last run {day(r.generated_at)}</> : <>Current run</>} over {total.toLocaleString("en-US")} companies (
-          {r.design.companies.us.toLocaleString("en-US")} US, {r.design.companies.africa.toLocaleString("en-US")} African), replaying{" "}
+          {r.design.companies.us.toLocaleString("en-US")} US, {r.design.companies.africa.toLocaleString("en-US")} African
+          {uk ? <>, {uk.toLocaleString("en-US")} UK</> : null}), replaying{" "}
           {day(r.design.start)} to {day(r.design.end)}.
         </p>
         {r.design.universe_size ? (
@@ -480,10 +482,11 @@ function ReviewSection({ review, previous }: { review: Review; previous: Review[
   );
 }
 
-function MarketToggle({ market, set }: { market: Market; set: (m: Market) => void }) {
+function MarketToggle({ market, set, uk }: { market: Market; set: (m: Market) => void; uk?: boolean }) {
+  const markets: Market[] = uk ? ["all", "us", "africa", "uk"] : ["all", "us", "africa"];
   return (
     <div className="flex flex-wrap gap-2" role="group" aria-label="Market">
-      {(["all", "us", "africa"] as const).map((m) => (
+      {markets.map((m) => (
         <button
           key={m}
           type="button"
@@ -493,7 +496,7 @@ function MarketToggle({ market, set }: { market: Market; set: (m: Market) => voi
             market === m ? "border-white/30 text-[color:var(--text)]" : "hairline text-[color:var(--muted)]"
           }`}
         >
-          {m === "all" ? "All markets" : m === "us" ? "US companies" : "African companies"}
+          {m === "all" ? "All markets" : m === "us" ? "US companies" : m === "uk" ? "UK companies" : "African companies"}
         </button>
       ))}
     </div>
@@ -643,7 +646,7 @@ export default function EvaluationPage() {
             >
               <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  [r.funnel.predictions, "predictions", `every flag in the replay: ${r.design.companies.us} US and ${r.design.companies.africa} African companies × ${r.design.as_of_dates} monthly dates (${r.design.start} to ${r.design.end})`],
+                  [r.funnel.predictions, "predictions", `every flag in the replay: ${r.design.companies.us} US and ${r.design.companies.africa} African${r.design.companies.uk ? ` and ${r.design.companies.uk} UK` : ""} companies × ${r.design.as_of_dates} monthly dates (${r.design.start} to ${r.design.end})`],
                   [r.funnel.confirmation_labelled, "labelled for event confirmation", `the ${r.funnel.confirmable_predictions} flags of confirmable types (M&A, credit, distress, leadership, regulatory, restructuring); ${r.funnel.confirmation_unlabelled} could not be checked`],
                   [r.funnel.confirmed, "confirmed", "of those labelled, the event was recorded within the horizon"],
                   [r.funnel.with_market_move, "with a market move", `flags of any type with prices on both dates; ${r.funnel.price_only_predictions} earnings and insider flags are judged on price only (${r.funnel.price_only_direction_labelled} with prices)`],
@@ -676,7 +679,7 @@ export default function EvaluationPage() {
                 </>
               }
             >
-              <MarketToggle market={market} set={setMarket} />
+              <MarketToggle market={market} set={setMarket} uk={Boolean(r.design.companies.uk)} />
               <div className="mt-4">
                 <Table
                   head={["Signal type", "Predictions", "Confirmed / labelled", "Precision [95% CI]", "Official sources only", "Base rate", "Lift [95% CI]", "Recall [95% CI]"]}
@@ -746,7 +749,7 @@ export default function EvaluationPage() {
                 </>
               }
             >
-              <MarketToggle market={returnsMarket} set={setReturnsMarket} />
+              <MarketToggle market={returnsMarket} set={setReturnsMarket} uk={Boolean(r.design.companies.uk)} />
               <div className="mt-4">
                 <Table head={["Signal type", "Flags with prices", "Went the predicted way [95% CI]", "Mean move in predicted direction [95% CI]", "Median"]} minWidth="56rem">
                   {Object.entries(r.by_type).map(([st, v]) => {

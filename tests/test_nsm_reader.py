@@ -123,3 +123,24 @@ def test_a_uk_announcement_becomes_a_signal_candidate():
     found = {c.signal_type for c in state.signal_candidates}
     assert SignalType.MA_ACTIVITY in found
     assert {c.source_name for c in state.signal_candidates} == {"NSM Disclosure"}
+
+
+def test_the_canary_passes_on_the_expected_shape_and_names_what_changed():
+    good = FakeClient([[_hit(1), _hit(2)]])
+    assert n.check(good, today=date(2026, 6, 30))[0] is True
+    renamed = FakeClient([[{"_id": "x", "_source": {"publication_date": "2026-06-01", "title": "x"}}]])
+    ok, why = n.check(renamed, today=date(2026, 6, 30))
+    assert not ok and "headline" in why
+    assert not n.check(FakeClient([[]]), today=date(2026, 6, 30))[0]            # no announcements at all
+    ok, why = n.check(FakeClient([], status=403), today=date(2026, 6, 30))
+    assert not ok and "refused" in why
+
+
+def test_a_failed_canary_stops_uk_fetching_with_a_clear_message(monkeypatch):
+    from src.engines import historical_backtest as hb
+    monkeypatch.setattr(hb.Sources, "_nsm_checked", False)
+    monkeypatch.setattr(n, "check", lambda client=None, today=None: (False, "The NSM no longer returns these fields: headline."))
+    monkeypatch.setattr(n, "fetch", lambda *a, **k: pytest.fail("must not fetch after a failed canary"))
+    src = hb.Sources()
+    with pytest.raises(n.NsmUnavailable, match="canary failed"):
+        src.uk_disclosures("Vodafone Group", date(2026, 1, 1), date(2026, 2, 1))

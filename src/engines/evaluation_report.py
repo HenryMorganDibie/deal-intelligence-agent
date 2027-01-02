@@ -162,15 +162,17 @@ def build(result: dict) -> dict:
             "disclosure itself, so they are judged only on the market move. Market moves are measured for every "
             "prediction with prices, whatever its type."),
     }
+    # The UK appears once UK companies have been replayed; until then the report is exactly as it was.
+    markets = ("all", "us", "africa") + (("uk",) if by_market.get("uk") else ())
     by_type = {}
     for st in sorted(metrics):
         by_type[st] = {"price_only": st in PRICE_ONLY}
-        for mk in ("all", "us", "africa"):
+        for mk in markets:
             rows = [p for p in preds if p["signal_type"] == st and (mk == "all" or p["market"] == mk)]
             n_months = sum(months.values()) if mk == "all" else months.get(mk)
             by_type[st][mk] = _market_rows(rows, metrics[st].get(mk, {}), st, n_months)
     pooled = {mk: _market_rows([p for p in confirmable if mk == "all" or p["market"] == mk], {}, "pooled")
-              for mk in ("all", "us", "africa")}
+              for mk in markets}
 
     av = result.get("alpha_validation") or {}
     cut = av.get("cutoffs")
@@ -193,7 +195,8 @@ def build(result: dict) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "refresh": {"schedule": "monthly, on the 2nd (UTC)", "next": next_refresh(date.today()).isoformat()},
         "design": {"start": result["start"], "end": result["end"], "as_of_dates": result["as_of_dates"],
-                   "companies": {"us": by_market.get("us", 0), "africa": by_market.get("africa", 0)},
+                   "companies": {"us": by_market.get("us", 0), "africa": by_market.get("africa", 0),
+                                 **({"uk": by_market["uk"]} if by_market.get("uk") else {})},
                    "universe_size": result.get("universe_size"), "uncovered_companies": result.get("uncovered_companies"),
                    "not_yet_run": result.get("missing_companies", 0),
                    "company_months": months, "lookback_days": LOOKBACK_DAYS, "horizon_days": HORIZON_DAYS,
